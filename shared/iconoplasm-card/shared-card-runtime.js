@@ -831,22 +831,13 @@ import { resolveDisplayedColorName } from "./color-name-db.js"
     var registryLine = String(
       opts.registryLine || "ICONOPLASM HUMAN GENE REGISTRY / ACCESSION SHEET 03",
     ).trim()
-    var fullNameText = String(fullName || symbol || "").trim()
-    var nameClass = "icono-label-name"
-    if (fullNameText.length > 85) {
-      nameClass += " icono-label-name--xlong"
-    } else if (fullNameText.length > 52) {
-      nameClass += " icono-label-name--long"
-    }
     var titleInner =
       '<div class="icono-label-caption">gene name</div>' +
       '<div class="icono-label-symbol">' +
       escapeHtml(symbol) +
       "</div>" +
-      '<div class="' +
-      nameClass +
-      '">' +
-      escapeHtml(fullNameText) +
+      '<div class="icono-label-name">' +
+      escapeHtml(fullName || symbol) +
       "</div>" +
       '<div class="icono-label-registry-line">' +
       escapeHtml(registryLine) +
