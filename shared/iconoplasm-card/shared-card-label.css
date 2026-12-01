@@ -608,7 +608,7 @@
 
 .icono-label-sheet-body {
   display: grid;
-  grid-template-rows: minmax(29.97%, auto) 10.09% minmax(0, 1fr) 8.2% 7.89%;
+  grid-template-rows: 29.97% 10.09% 43.85% 8.2% 7.89%;
   min-width: 0;
   height: 100%;
   background: linear-gradient(
@@ -655,13 +655,13 @@
 .icono-label-title-block,
 .icono-label-title-link {
   display: grid;
-  grid-template-rows: min-content min-content minmax(min-content, 1fr) min-content;
+  grid-template-rows: min-content min-content minmax(0, 1fr) min-content;
   align-content: start;
-  row-gap: calc(6 / 1220 * 100cqw);
+  row-gap: calc(3 / 1220 * 100cqw);
   min-width: 0;
   height: 100%;
   box-sizing: border-box;
-  padding: calc(18 / 1220 * 100cqw);
+  padding: calc(10 / 1220 * 100cqw) calc(18 / 1220 * 100cqw) calc(8 / 1220 * 100cqw);
   color: inherit;
   text-decoration: none;
 }
@@ -686,7 +686,7 @@
   font-size: calc(60 / 1220 * 100cqw);
   font-weight: 800;
   letter-spacing: -0.05em;
-  line-height: 0.9;
+  line-height: 0.84;
 }
 
 .icono-label-name {
@@ -699,7 +699,7 @@
 }
 
 .icono-label-registry-line {
-  margin-top: calc(6 / 1220 * 100cqw);
+  margin-top: 0;
   color: #544539;
   font-family: var(--icono-label-type);
   font-size: calc(11 / 1220 * 100cqw);

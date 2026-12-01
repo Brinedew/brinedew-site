@@ -273,7 +273,7 @@ test("archival cards expose one labelled accessible equivalent of the visual cha
 
 })
 
-test("B-1307: title block expands with full-size gene names instead of shrinking or overlapping", async () => {
+test("B-1307: title block keeps invariant card geometry and full font size while tightening dead vertical space", async () => {
   const fs = await import("node:fs")
   const shared = await import(pathToFileURL(runtimePath).href)
   const sharedRuntime = shared.IconoCardShared || globalThis.IconoplasmCardShared
@@ -292,11 +292,19 @@ test("B-1307: title block expands with full-size gene names instead of shrinking
 
   assert.match(
     cssSource,
-    /\.icono-label-sheet-body\s*\{[\s\S]*grid-template-rows:\s*minmax\(29\.97%,\s*auto\)\s+10\.09%\s+minmax\(0,\s*1fr\)\s+8\.2%\s+7\.89%;/,
+    /\.icono-label-sheet-body\s*\{[\s\S]*grid-template-rows:\s*29\.97%\s+10\.09%\s+43\.85%\s+8\.2%\s+7\.89%;/,
   )
   assert.match(
     cssSource,
-    /\.icono-label-title-block,\s*\.icono-label-title-link\s*\{[\s\S]*grid-template-rows:\s*min-content\s+min-content\s+minmax\(min-content,\s*1fr\)\s+min-content;/,
+    /\.icono-label-title-block,\s*\.icono-label-title-link\s*\{[\s\S]*grid-template-rows:\s*min-content\s+min-content\s+minmax\(0,\s*1fr\)\s+min-content;[\s\S]*row-gap:\s*calc\(3\s*\/\s*1220\s*\*\s*100cqw\);/,
+  )
+  assert.match(
+    cssSource,
+    /\.icono-label-name\s*\{[\s\S]*font-size:\s*calc\(22\s*\/\s*1220\s*\*\s*100cqw\);/,
+  )
+  assert.match(
+    cssSource,
+    /\.icono-label-registry-line\s*\{[\s\S]*margin-top:\s*0;/,
   )
   assert.doesNotMatch(cssSource, /icono-label-name--(?:long|xlong)/)
 })
