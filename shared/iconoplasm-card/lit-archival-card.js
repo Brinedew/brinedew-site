@@ -249,9 +249,16 @@ function alignmentFieldTemplate(molecularAlignment, politicalNote) {
 }
 
 function titleTemplate(model) {
+  var fullNameText = String(model.fullName || model.symbol || "").trim()
+  var nameClass = "icono-label-name"
+  if (fullNameText.length > 85) {
+    nameClass += " icono-label-name--xlong"
+  } else if (fullNameText.length > 52) {
+    nameClass += " icono-label-name--long"
+  }
   var titleInner = html`<div class="icono-label-caption">gene name</div>
     <div class="icono-label-symbol">${model.symbol}</div>
-    <div class="icono-label-name">${model.fullName || model.symbol}</div>
+    <div class=${nameClass}>${fullNameText}</div>
     <div class="icono-label-registry-line">
       ICONOPLASM HUMAN GENE REGISTRY / ACCESSION SHEET 03
     </div>`

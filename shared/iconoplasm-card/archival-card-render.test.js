@@ -273,3 +273,38 @@ test("archival cards expose one labelled accessible equivalent of the visual cha
 
 })
 
+test("B-1307: long full gene names scale down and clamp so they never overlap the registry line", async () => {
+  const fs = await import("node:fs")
+  const shared = await import(pathToFileURL(runtimePath).href)
+  const sharedRuntime = shared.IconoCardShared || globalThis.IconoplasmCardShared
+  const litSource = fs.readFileSync(
+    path.join(repoRoot, "shared", "iconoplasm-card", "lit-archival-card.js"),
+    "utf8",
+  )
+  const cssSource = fs.readFileSync(
+    path.join(repoRoot, "shared", "iconoplasm-card", "shared-card-label.css"),
+    "utf8",
+  )
+
+  const cited1Name = "Cbp/p300 interacting transactivator with Glu/Asp rich carboxy-terminal domain 1"
+  const cited1Html = sharedRuntime.renderLabLabelCardHtml(
+    { symbol: "CITED1", full_name: cited1Name, essence: {} },
+    { layoutVariant: "lit-archival" },
+  )
+  assert.match(cited1Html, /class="icono-label-name icono-label-name--long"/)
+
+  const xlongName =
+    "solute carrier family 25 member 13 (aspartate/glutamate carrier, mitochondrial inner membrane protein)"
+  const xlongHtml = sharedRuntime.renderLabLabelCardHtml(
+    { symbol: "SLC25A13", full_name: xlongName, essence: {} },
+    { layoutVariant: "lit-archival" },
+  )
+  assert.match(xlongHtml, /class="icono-label-name icono-label-name--xlong"/)
+
+  assert.match(litSource, /icono-label-name--long/)
+  assert.match(litSource, /icono-label-name--xlong/)
+  assert.match(cssSource, /\.icono-label-name\s*\{[\s\S]*overflow:\s*hidden;[\s\S]*-webkit-line-clamp:\s*3;/)
+  assert.match(cssSource, /\.icono-label-name--long\s*\{/)
+  assert.match(cssSource, /\.icono-label-name--xlong\s*\{/)
+})
+

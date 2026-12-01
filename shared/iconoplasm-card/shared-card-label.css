@@ -657,11 +657,11 @@
   display: grid;
   grid-template-rows: min-content calc(56 / 1220 * 100cqw) minmax(0, 1fr) min-content;
   align-content: start;
-  row-gap: calc(7 / 1220 * 100cqw);
+  row-gap: calc(5 / 1220 * 100cqw);
   min-width: 0;
   height: 100%;
   box-sizing: border-box;
-  padding: calc(18 / 1220 * 100cqw);
+  padding: calc(14 / 1220 * 100cqw) calc(18 / 1220 * 100cqw);
   color: inherit;
   text-decoration: none;
 }
@@ -690,12 +690,28 @@
 }
 
 .icono-label-name {
+  min-height: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   color: color-mix(in srgb, var(--icono-label-ink) 92%, transparent);
   font-family: "Special Elite";
   font-size: calc(22 / 1220 * 100cqw);
   letter-spacing: 0.03em;
   line-height: 1.05;
   text-wrap: pretty;
+}
+
+.icono-label-name--long {
+  font-size: calc(17 / 1220 * 100cqw);
+  line-height: 1.06;
+}
+
+.icono-label-name--xlong {
+  font-size: calc(14.5 / 1220 * 100cqw);
+  line-height: 1.04;
+  -webkit-line-clamp: 4;
 }
 
 .icono-label-registry-line {
