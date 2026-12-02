@@ -1,4 +1,8 @@
-import { withErrorReporting, withScheduledErrorReporting } from "./lib/the-only-error-reporter.js"
+import {
+  noteReportedError,
+  withErrorReporting,
+  withScheduledErrorReporting,
+} from "./lib/the-only-error-reporter.js"
 import { withRequestRecord } from "./lib/the-only-request-record.js"
 import { iconoplasmPageTitle } from "../quartz/static/iconoplasm/page-title.js"
 import { matchIconoplasmRouteContract } from "./iconoplasm-route-contract.js"
@@ -302,6 +306,7 @@ import {
   rebuildDirtyVisionRollups,
   repairCanonInvariantsForScheduled,
   isIconoplasmAdmin,
+  handleIconoplasmAdminRemoveCandidate,
   drainIconoplasmSharedDiscoveryDeliveriesForScheduled,
   publishIconoplasmGeneStableObject,
   refreshIconoplasmRegisteredGeneSummaries,
@@ -1733,6 +1738,7 @@ const app = createIconoplasmApp({
   accountUsage: accountD1Usage,
   // The owner's session or the admin token, checked before an admin route is priced.
   isAdmin: isIconoplasmAdmin,
+  removeCandidate: handleIconoplasmAdminRemoveCandidate,
 })
 
 export default {
@@ -2576,6 +2582,7 @@ async function handleStructureToken(request, env, corsHeaders) {
     })
   } catch (err) {
     console.error("GeneGuessr: handleStructureToken unhandled error", err)
+    noteReportedError(err)
     return Response.json(
       { error: "Internal server error", details: String(err) },
       { status: 500, headers: corsHeaders },

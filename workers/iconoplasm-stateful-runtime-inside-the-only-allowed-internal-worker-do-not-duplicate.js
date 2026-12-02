@@ -112,11 +112,13 @@ import { authorizeIconoplasmAuthorityGenerationBearer } from "./iconoplasm-autho
 import { createIconoplasmGenerationExecutorHandler } from "./iconoplasm-generation-executor-routes.js"
 import { claimValidatedGenerationRequests } from "./iconoplasm-generation-claim.js"
 import { noteRequestRoute } from "./lib/the-only-request-record.js"
+import { noteReportedError } from "./lib/the-only-error-reporter.js"
 import { readPublicGeneText } from "./lib/iconoplasm-gene-text.js"
 import {
   CARETAKER_SUPERVOTES_SQL,
   caretakerSupervoteOfGeneSql,
   invalidateCaretakerSupervote,
+  invalidateCaretakerSupervoteStatements,
   readCaretakerSupervote,
   setCaretakerSupervote,
 } from "./iconoplasm/caretaker/caretaker-supervote.js"
@@ -10046,85 +10048,6 @@ async function mergeGuestGeneDiscoveries(env, { userId, symbols = [] } = {}) {
   }
 }
 
-async function queueLocalRemovalRequest(
-  env,
-  {
-    symbol,
-    assetSha256,
-    candidateImageId = null,
-    visionId = "",
-    requestedBy = "",
-    reason = "",
-    source = "admin_remove",
-  } = {},
-) {
-  if (!env.ICONOPLASM_DB) return null
-  const symbolNorm = normalizeSymbol(symbol)
-  const assetShaNorm = normalizeSha256(assetSha256)
-  if (!symbolNorm || !assetShaNorm) return null
-
-  const existing = await env.ICONOPLASM_DB.prepare(
-    `SELECT *
-     FROM icono_local_removal_requests
-     WHERE gene_symbol = ?
-       AND asset_sha256 = ?
-       AND resolved_at IS NULL
-     ORDER BY id DESC
-     LIMIT 1`,
-  )
-    .bind(symbolNorm, assetShaNorm)
-    .first()
-  if (existing) {
-    return {
-      ok: true,
-      queued: false,
-      duplicate: true,
-      request: mapLocalRemovalRequestRow(existing),
-    }
-  }
-
-  await env.ICONOPLASM_DB.prepare(
-    `INSERT INTO icono_local_removal_requests (
-       gene_symbol,
-       asset_sha256,
-       candidate_image_id,
-       vision_id,
-       requested_by,
-       reason,
-       source
-     ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-  )
-    .bind(
-      symbolNorm,
-      assetShaNorm,
-      optionalInt(candidateImageId),
-      sanitizeText(visionId || "", 255) || "",
-      normalizeUserId(requestedBy || "admin_remove"),
-      sanitizeText(reason || "", 2000) || "",
-      sanitizeText(source || "", 64) || "admin_remove",
-    )
-    .run()
-
-  const created = await env.ICONOPLASM_DB.prepare(
-    `SELECT *
-     FROM icono_local_removal_requests
-     WHERE gene_symbol = ?
-       AND asset_sha256 = ?
-       AND resolved_at IS NULL
-     ORDER BY id DESC
-     LIMIT 1`,
-  )
-    .bind(symbolNorm, assetShaNorm)
-    .first()
-
-  return {
-    ok: true,
-    queued: true,
-    duplicate: false,
-    request: mapLocalRemovalRequestRow(created),
-  }
-}
-
 async function queueArtistBlacklistSubmission(
   env,
   {
@@ -14553,6 +14476,25 @@ async function iconoplasmCandidateWasRemoved(env, symbol, assetSha256) {
   return !!row
 }
 
+async function deletePortraitStorageObjectsBestEffort(env, keys, contextLabel) {
+  const list = Array.from(keys || []).filter(Boolean)
+  if (!list.length) return 0
+  const results = await Promise.allSettled(list.map((key) => deletePortraitStorageObject(env, key)))
+  let deleted = 0
+  for (let i = 0; i < results.length; i += 1) {
+    if (results[i].status === "fulfilled") {
+      deleted += 1
+    } else {
+      console.error(
+        `Portrait storage delete failed (${contextLabel}):`,
+        list[i],
+        String(results[i].reason?.message || results[i].reason || "").slice(0, 300),
+      )
+    }
+  }
+  return deleted
+}
+
 async function removePortraitAssetAndQueueLocalRemoval(
   env,
   {
@@ -14604,67 +14546,101 @@ async function removePortraitAssetAndQueueLocalRemoval(
     .first()
   const currentAssetSha = normalizeSha256(current?.current_asset_sha256 || "")
   const isCurrent = !!(currentAssetSha && currentAssetSha === assetShaNorm)
+  const resolvedCandidateImageId = optionalInt(candidateImageId ?? existing?.candidate_image_id)
+  const resolvedVisionId = sanitizeText(existing?.vision_id || "", 255) || ""
+  const resolvedSource = sanitizeText(source || "", 64) || "admin_remove"
 
-  const queuedRemoval = await queueLocalRemovalRequest(env, {
-    symbol: symbolNorm,
-    assetSha256: assetShaNorm,
-    candidateImageId: optionalInt(candidateImageId ?? existing?.candidate_image_id),
-    visionId: sanitizeText(existing?.vision_id || "", 255) || "",
-    requestedBy: actorNorm,
-    reason: reasonNorm,
-    source,
-  })
-
-  if (isCurrent) {
-    await env.ICONOPLASM_DB.prepare(
-      "UPDATE icono_publish_state SET current_asset_sha256=NULL, admin_override=0, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE gene_symbol=?",
-    )
-      .bind(actorNorm, symbolNorm)
-      .run()
-    await env.ICONOPLASM_DB.prepare(
-      "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'unpublish', ?, ?, CURRENT_TIMESTAMP)",
-    )
-      .bind(symbolNorm, assetShaNorm, null, actorNorm, reasonNorm)
-      .run()
-  }
-
-  await env.ICONOPLASM_DB.prepare(
-    "DELETE FROM icono_image_votes WHERE gene_symbol=? AND asset_sha256=?",
-  )
-    .bind(symbolNorm, assetShaNorm)
-    .run()
-  await env.ICONOPLASM_DB.prepare(
-    "DELETE FROM icono_portrait_assets WHERE gene_symbol=? AND asset_sha256=?",
-  )
-    .bind(symbolNorm, assetShaNorm)
-    .run()
-  await iconoplasmCaretakerSupervoteInvalidate(env, {
+  const supervoteInvalidation = invalidateCaretakerSupervoteStatements(env.ICONOPLASM_DB, {
     symbol: symbolNorm,
     assetSha256: assetShaNorm,
     invalidationId: `candidate-removed:${crypto.randomUUID()}`,
-    reason: reasonNorm,
   })
-  await env.ICONOPLASM_DB.prepare(
-    "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'remove_candidate', ?, ?, CURRENT_TIMESTAMP)",
-  )
-    .bind(symbolNorm, assetShaNorm, null, actorNorm, reasonNorm)
-    .run()
 
-  // r2_key_thumb names the retired square thumb on rows from before
-  // 2026-10-28, so the small file goes by its sha.
-  const keys = new Set(
-    [
-      existing?.r2_key_full,
-      existing?.r2_key_medium,
-      existing?.r2_key_thumb,
-      portraitStorageKey(assetShaNorm, "small"),
-    ]
-      .map((value) => String(value || "").trim())
-      .filter(Boolean),
-  )
-  for (const key of keys) {
-    await deletePortraitStorageObject(env, key)
+  // icono_portrait_generation_provenance holds an un-cascaded FK to
+  // icono_portrait_assets, so all D1 deletes, publish state updates, supervote
+  // invalidation, event writes, and local-removal queueing must run in one
+  // atomic batch before touching external storage or read models.
+  const statements = [
+    env.ICONOPLASM_DB.prepare(
+      "DELETE FROM icono_portrait_generation_provenance WHERE gene_symbol=? AND asset_sha256=?",
+    ).bind(symbolNorm, assetShaNorm),
+    env.ICONOPLASM_DB.prepare(
+      "DELETE FROM icono_image_votes WHERE gene_symbol=? AND asset_sha256=?",
+    ).bind(symbolNorm, assetShaNorm),
+  ]
+  if (isCurrent) {
+    statements.push(
+      env.ICONOPLASM_DB.prepare(
+        "UPDATE icono_publish_state SET current_asset_sha256=NULL, admin_override=0, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE gene_symbol=?",
+      ).bind(actorNorm, symbolNorm),
+      env.ICONOPLASM_DB.prepare(
+        "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'unpublish', ?, ?, CURRENT_TIMESTAMP)",
+      ).bind(symbolNorm, assetShaNorm, null, actorNorm, reasonNorm),
+    )
   }
+  statements.push(
+    env.ICONOPLASM_DB.prepare(
+      "DELETE FROM icono_portrait_assets WHERE gene_symbol=? AND asset_sha256=?",
+    ).bind(symbolNorm, assetShaNorm),
+    ...supervoteInvalidation.statements,
+    env.ICONOPLASM_DB.prepare(
+      "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'remove_candidate', ?, ?, CURRENT_TIMESTAMP)",
+    ).bind(symbolNorm, assetShaNorm, null, actorNorm, reasonNorm),
+  )
+  const localRemovalIndex = statements.length
+  statements.push(
+    env.ICONOPLASM_DB.prepare(
+      `INSERT INTO icono_local_removal_requests (
+         gene_symbol,
+         asset_sha256,
+         candidate_image_id,
+         vision_id,
+         requested_by,
+         reason,
+         source
+       )
+       SELECT ?, ?, ?, ?, ?, ?, ?
+       WHERE NOT EXISTS (
+         SELECT 1
+         FROM icono_local_removal_requests
+         WHERE gene_symbol = ?
+           AND asset_sha256 = ?
+           AND resolved_at IS NULL
+       )`,
+    ).bind(
+      symbolNorm,
+      assetShaNorm,
+      resolvedCandidateImageId,
+      resolvedVisionId,
+      actorNorm,
+      reasonNorm,
+      resolvedSource,
+      symbolNorm,
+      assetShaNorm,
+    ),
+  )
+
+  const batchResults = await env.ICONOPLASM_DB.batch(statements)
+  const localRemovalInserted = Number(batchResults?.[localRemovalIndex]?.meta?.changes || 0) > 0
+  const localRemovalRow = await env.ICONOPLASM_DB.prepare(
+    `SELECT *
+     FROM icono_local_removal_requests
+     WHERE gene_symbol = ?
+       AND asset_sha256 = ?
+       AND resolved_at IS NULL
+     ORDER BY id DESC
+     LIMIT 1`,
+  )
+    .bind(symbolNorm, assetShaNorm)
+    .first()
+  const queuedRemoval = localRemovalRow
+    ? {
+        ok: true,
+        queued: localRemovalInserted,
+        duplicate: !localRemovalInserted,
+        request: mapLocalRemovalRequestRow(localRemovalRow),
+      }
+    : null
 
   const autoPromote = await autoPromoteTopVotedPortrait(env, {
     symbol: symbolNorm,
@@ -14677,18 +14653,58 @@ async function removePortraitAssetAndQueueLocalRemoval(
     autoPromote,
   })
 
+  // r2_key_thumb names the retired square thumb on rows from before
+  // 2026-10-28, so the small file goes by its sha. Delete storage best-effort
+  // after D1 has committed so a storage timeout never turns a committed delete
+  // into a 500.
+  const keys = new Set(
+    [
+      existing?.r2_key_full,
+      existing?.r2_key_medium,
+      existing?.r2_key_thumb,
+      portraitStorageKey(assetShaNorm, "small"),
+    ]
+      .map((value) => String(value || "").trim())
+      .filter(Boolean),
+  )
+  const deletedR2Keys = await deletePortraitStorageObjectsBestEffort(
+    env,
+    keys,
+    `remove_candidate:${symbolNorm}`,
+  )
+
   return {
     ok: true,
     changed: true,
     code: "REMOVED",
     symbol: symbolNorm,
     asset_sha256: assetShaNorm,
-    candidate_image_id: optionalInt(candidateImageId ?? existing?.candidate_image_id) ?? null,
+    candidate_image_id: resolvedCandidateImageId ?? null,
     unpublished_current: isCurrent,
-    deleted_r2_keys: keys.size,
-    queued_local_removal: queuedRemoval || null,
+    deleted_r2_keys: deletedR2Keys,
+    queued_local_removal: queuedRemoval,
     auto_promote: autoPromote,
   }
+}
+
+export async function handleIconoplasmAdminRemoveCandidate(request, env, p) {
+  const symbol = normalizeSymbol(p?.symbol || p?.gene_symbol || "")
+  if (!symbol) return { status: 400, body: { error: "Missing symbol" } }
+  const actorId = await actor(request, env)
+  const removeCandidate = createIconoplasmCandidateRemoval({
+    remove: (input) =>
+      removePortraitAssetAndQueueLocalRemoval(env, { ...input, source: "admin_remove" }),
+    wasRemoved: (geneSymbol, assetSha256) =>
+      iconoplasmCandidateWasRemoved(env, geneSymbol, assetSha256),
+    republish: (geneSymbol) => publishIconoplasmGeneStableObject(env, geneSymbol),
+  })
+  return removeCandidate({
+    symbol,
+    assetSha256: String(p?.asset_sha256 || "").trim(),
+    candidateImageId: optionalInt(p?.candidate_image_id ?? p?.emulsion_id),
+    actorId,
+    reason: String(p?.reason || "").slice(0, 2000) || "",
+  })
 }
 
 async function blacklistArtistStyle(
@@ -21619,7 +21635,6 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
         "/api/iconoplasm/admin/unstale",
         "/api/iconoplasm/admin/unstale-batch",
         "/api/iconoplasm/admin/purge-legacy",
-        "/api/iconoplasm/admin/remove-candidate",
       ].includes(path) &&
       request.method === "POST"
     ) {
@@ -21995,47 +22010,59 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
         if (Number(existing?.is_legacy || 0) <= 0)
           return done("purge_legacy_400", json({ error: "Asset is not marked legacy" }, 400))
 
+        const normalizedAsset = normalizeSha256(asset)
+        const purgeReason = String(p?.reason || "").slice(0, 2000) || null
         const current = await env.ICONOPLASM_DB.prepare(
           "SELECT current_asset_sha256 FROM icono_publish_state WHERE gene_symbol=? LIMIT 1",
         )
           .bind(symbol)
           .first()
         const from = normalizeSha256(current?.current_asset_sha256 || "")
-        const isCurrent = !!(from && from === normalizeSha256(asset))
-        if (isCurrent) {
-          await env.ICONOPLASM_DB.prepare(
-            "UPDATE icono_publish_state SET current_asset_sha256=NULL, admin_override=1, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE gene_symbol=?",
-          )
-            .bind(actorId, symbol)
-            .run()
-          await env.ICONOPLASM_DB.prepare(
-            "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'unpublish', ?, ?, CURRENT_TIMESTAMP)",
-          )
-            .bind(symbol, asset, null, actorId, String(p?.reason || "").slice(0, 2000) || null)
-            .run()
-        }
+        const isCurrent = !!(from && from === normalizedAsset)
 
-        await env.ICONOPLASM_DB.prepare(
-          "DELETE FROM icono_image_votes WHERE gene_symbol=? AND asset_sha256=?",
+        const statements = [
+          env.ICONOPLASM_DB.prepare(
+            "DELETE FROM icono_portrait_generation_provenance WHERE gene_symbol=? AND asset_sha256=?",
+          ).bind(symbol, normalizedAsset || asset),
+          env.ICONOPLASM_DB.prepare(
+            "DELETE FROM icono_image_votes WHERE gene_symbol=? AND asset_sha256=?",
+          ).bind(symbol, normalizedAsset || asset),
+        ]
+        if (isCurrent) {
+          statements.push(
+            env.ICONOPLASM_DB.prepare(
+              "UPDATE icono_publish_state SET current_asset_sha256=NULL, admin_override=1, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE gene_symbol=?",
+            ).bind(actorId, symbol),
+            env.ICONOPLASM_DB.prepare(
+              "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'unpublish', ?, ?, CURRENT_TIMESTAMP)",
+            ).bind(symbol, asset, null, actorId, purgeReason),
+          )
+        }
+        statements.push(
+          env.ICONOPLASM_DB.prepare(
+            "DELETE FROM icono_portrait_assets WHERE gene_symbol=? AND asset_sha256=?",
+          ).bind(symbol, asset),
         )
-          .bind(symbol, normalizeSha256(asset))
-          .run()
-        await env.ICONOPLASM_DB.prepare(
-          "DELETE FROM icono_portrait_assets WHERE gene_symbol=? AND asset_sha256=?",
+        if (normalizedAsset) {
+          statements.push(
+            ...invalidateCaretakerSupervoteStatements(env.ICONOPLASM_DB, {
+              symbol,
+              assetSha256: normalizedAsset,
+              invalidationId: `legacy-candidate-purged:${crypto.randomUUID()}`,
+            }).statements,
+          )
+        }
+        statements.push(
+          env.ICONOPLASM_DB.prepare(
+            "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'purge_legacy', ?, ?, CURRENT_TIMESTAMP)",
+          ).bind(symbol, asset, null, actorId, purgeReason),
         )
-          .bind(symbol, asset)
-          .run()
-        await iconoplasmCaretakerSupervoteInvalidate(env, {
+        await env.ICONOPLASM_DB.batch(statements)
+
+        await syncTouchedVisionReadModels(env, {
           symbol,
-          assetSha256: asset,
-          invalidationId: `legacy-candidate-purged:${crypto.randomUUID()}`,
-          reason: String(p?.reason || "").slice(0, 2000) || "Legacy candidate was purged",
+          assetVisionId: existing?.vision_id,
         })
-        await env.ICONOPLASM_DB.prepare(
-          "INSERT INTO icono_publish_events (gene_symbol, from_asset_sha256, to_asset_sha256, action, actor, reason, created_at) VALUES (?, ?, ?, 'purge_legacy', ?, ?, CURRENT_TIMESTAMP)",
-        )
-          .bind(symbol, asset, null, actorId, String(p?.reason || "").slice(0, 2000) || null)
-          .run()
 
         // r2_key_thumb names the retired square thumb on rows from before
         // 2026-10-28, so the small file goes by its sha.
@@ -22044,19 +22071,16 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
             existing?.r2_key_full,
             existing?.r2_key_medium,
             existing?.r2_key_thumb,
-            normalizeSha256(asset) ? portraitStorageKey(normalizeSha256(asset), "small") : "",
+            normalizedAsset ? portraitStorageKey(normalizedAsset, "small") : "",
           ]
             .map((value) => String(value || "").trim())
             .filter(Boolean),
         )
-        for (const key of keys) {
-          await deletePortraitStorageObject(env, key)
-        }
-
-        await syncTouchedVisionReadModels(env, {
-          symbol,
-          assetVisionId: existing?.vision_id,
-        })
+        const deletedR2Keys = await deletePortraitStorageObjectsBestEffort(
+          env,
+          keys,
+          `purge_legacy:${symbol}`,
+        )
         return done(
           "purge_legacy",
           json({
@@ -22065,33 +22089,9 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
             symbol,
             asset_sha256: asset,
             unpublished_current: isCurrent,
-            deleted_r2_keys: keys.size,
+            deleted_r2_keys: deletedR2Keys,
           }),
         )
-      }
-
-      if (path.endsWith("/remove-candidate")) {
-        const removeCandidate = createIconoplasmCandidateRemoval({
-          remove: (input) =>
-            removePortraitAssetAndQueueLocalRemoval(env, { ...input, source: "admin_remove" }),
-          wasRemoved: (geneSymbol, assetSha256) =>
-            iconoplasmCandidateWasRemoved(env, geneSymbol, assetSha256),
-          republish: (geneSymbol) => publishIconoplasmGeneStableObject(env, geneSymbol),
-        })
-        const result = await removeCandidate({
-          symbol,
-          assetSha256: String(p?.asset_sha256 || "").trim(),
-          candidateImageId: optionalInt(p?.candidate_image_id ?? p?.emulsion_id),
-          actorId,
-          reason: String(p?.reason || "").slice(0, 2000) || "",
-        })
-        const outcome =
-          result.status === 200
-            ? "remove_candidate"
-            : result.status === 400
-              ? "remove_candidate_400"
-              : "remove_candidate_404"
-        return done(outcome, json(result.body, result.status, { "Cache-Control": "no-store" }))
       }
 
       const current = await env.ICONOPLASM_DB.prepare(
@@ -22156,6 +22156,7 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
       )
     }
     console.error("[Iconoplasm] Unhandled request error:", e)
+    noteReportedError(e)
     const adminErrorDetail = hasAdminToken(request, env)
       ? {
           code: "ICONOPLASM_ADMIN_UNHANDLED_ERROR",

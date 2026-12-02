@@ -9,6 +9,14 @@
 // cookies, tokens or client IPs. A scheduled job that throws is reported the same
 // way, by its cron expression, and rethrown so Cloudflare records the invocation as
 // failed (B-918).
+import { AsyncLocalStorage } from "node:async_hooks"
+
+const reportedErrors = new AsyncLocalStorage()
+
+export function noteReportedError(error) {
+  const store = reportedErrors.getStore()
+  if (store && error != null) store.error = error
+}
 
 const DROPPED_HEADERS =
   /^(authorization|cookie|set-cookie|x-iconoplasm-|cf-connecting-ip|x-forwarded-for|x-real-ip|true-client-ip)/i
@@ -131,15 +139,21 @@ function send(env, ctx, details, fetcher) {
 }
 
 export async function withErrorReporting(env, ctx, request, worker, run, { fetcher = fetch } = {}) {
+  const box = { error: null }
   let response
   try {
-    response = await run()
+    response = await reportedErrors.run(box, run)
   } catch (error) {
     send(env, ctx, { request, worker, error, status: 500 }, fetcher)
     throw error
   }
   if (response && response.status >= 500) {
-    send(env, ctx, { request, worker, status: response.status }, fetcher)
+    send(
+      env,
+      ctx,
+      { request, worker, ...(box.error ? { error: box.error } : {}), status: response.status },
+      fetcher,
+    )
   }
   return response
 }

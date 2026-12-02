@@ -294,21 +294,36 @@ export async function setCaretakerSupervote(
  * election would ignore it anyway; clearing it advances the gene's vote
  * version, so the next election runs.
  */
-export async function invalidateCaretakerSupervote(db, { symbol, assetSha256, invalidationId }) {
+export function invalidateCaretakerSupervoteStatements(
+  db,
+  { symbol, assetSha256, invalidationId },
+) {
   const geneSymbol = normalizeSymbol(symbol)
   const asset = normalizeSha256(assetSha256)
   const mutationId = normalizeId(invalidationId, "invalidation_id")
-  const results = await db.batch([
-    db
-      .prepare(
-        `UPDATE icono_caretaker_assignments
-            SET supervote_asset_sha256 = NULL, supervote_direction = NULL,
-                supervote_version = supervote_version + 1, supervote_command_id = ?3
-          WHERE gene_symbol = ?1 AND ${OPEN_ROLE_SQL} AND supervote_asset_sha256 = ?2`,
-      )
-      .bind(geneSymbol, asset, mutationId),
-    appliedCommandBump(db, geneSymbol, mutationId),
-  ])
+  return {
+    mutationId,
+    statements: [
+      db
+        .prepare(
+          `UPDATE icono_caretaker_assignments
+              SET supervote_asset_sha256 = NULL, supervote_direction = NULL,
+                  supervote_version = supervote_version + 1, supervote_command_id = ?3
+            WHERE gene_symbol = ?1 AND ${OPEN_ROLE_SQL} AND supervote_asset_sha256 = ?2`,
+        )
+        .bind(geneSymbol, asset, mutationId),
+      appliedCommandBump(db, geneSymbol, mutationId),
+    ],
+  }
+}
+
+export async function invalidateCaretakerSupervote(db, { symbol, assetSha256, invalidationId }) {
+  const { mutationId, statements } = invalidateCaretakerSupervoteStatements(db, {
+    symbol,
+    assetSha256,
+    invalidationId,
+  })
+  const results = await db.batch(statements)
   return {
     ok: true,
     selection_cleared: Number(results?.[0]?.meta?.changes || 0) > 0,

@@ -258,6 +258,7 @@ export function createIconoplasmApp({
   caretakerSession,
   settleGene,
   isAdmin,
+  removeCandidate,
 }) {
   if (typeof isAdmin !== "function")
     throw new TypeError(
@@ -612,6 +613,29 @@ export function createIconoplasmApp({
         if (!(error instanceof GeneTextError)) throw error
         return c.json({ ok: false, code: error.code, error: error.message }, error.status)
       }
+    },
+  )
+
+  app.post(
+    "/api/iconoplasm/admin/remove-candidate",
+    requireAdmin,
+    shedBatchWork(
+      () => "critical",
+      () => ({ price: { rows_read: 0, rows_written: 0 } }),
+    ),
+    async (c) => {
+      c.header("Cache-Control", "no-store")
+      let body
+      try {
+        body = await c.req.json()
+      } catch {
+        return c.json({ error: "Invalid JSON" }, 400)
+      }
+      if (typeof removeCandidate !== "function") {
+        throw new TypeError("createIconoplasmApp needs removeCandidate")
+      }
+      const result = await removeCandidate(c.req.raw, c.env, body)
+      return c.json(result.body, result.status)
     },
   )
 
