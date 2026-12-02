@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 
 import { viaStatefulWorker } from "./test-helpers/via-stateful-worker.js"
+import worker from "./the-only-allowed-internal-stateful-worker-runtime-do-not-duplicate.js"
 import { handleIconoplasmRequestInsideTheOnlyAllowedInternalStatefulWorkerDoNotDuplicate } from "./iconoplasm-stateful-runtime-inside-the-only-allowed-internal-worker-do-not-duplicate.js"
 
 class FakeStatement {
@@ -130,7 +131,7 @@ class FakeStatement {
 
   async run() {
     this.db.calls.push({ method: "run", sql: this.sql, args: this.args })
-    return { success: true }
+    return { success: true, meta: { changes: 1 } }
   }
 }
 
@@ -419,7 +420,7 @@ test("candidate removal and rejection rebuild only touched style rollups instead
       return statement
     }
 
-    const response = await viaStatefulWorker(
+    const makeRequest = () =>
       new Request(`https://iconoplasm.brinedew.bio/api/iconoplasm/admin/${endpoint}`, {
         method: "POST",
         headers: {
@@ -431,10 +432,15 @@ test("candidate removal and rejection rebuild only touched style rollups instead
           asset_sha256: targetSha,
           reason: "multi-style regression test",
         }),
-      }),
-      env,
-      {},
-    )
+      })
+    const response =
+      endpoint === "remove-candidate"
+        ? await worker.fetch(
+            makeRequest(),
+            { ...env, ICONOPLASM_DB: env.gatewayDb },
+            { waitUntil() {} },
+          )
+        : await viaStatefulWorker(makeRequest(), env, {})
     assert.equal(response.status, 200, `${endpoint} failed`)
 
     const scannedAllStyles = env.gatewayDb.calls.some(
