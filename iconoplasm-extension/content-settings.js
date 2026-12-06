@@ -6,6 +6,7 @@
     highlightVisibility: "iconoplasm_highlight_visibility",
     pdfHighlightingEnabled: "iconoplasm_pdf_highlighting_enabled",
     cardVariant: "iconoplasm_card_variant",
+    cardSize: "iconoplasm_card_size",
     guestDiscoveries: "iconoplasm_guest_discoveries_v1",
     removedDefaults: "iconoplasm_removed_defaults",
     sharedBlocklist: "iconoplasm_extension_blocklist",
@@ -129,6 +130,16 @@
     return "image-only"
   }
 
+  function normalizeCardSize(raw) {
+    const value = String(raw || "")
+      .trim()
+      .toLowerCase()
+    if (value === "small") return "small"
+    if (value === "medium" || value === "mid") return "medium"
+    if (value === "large") return "large"
+    return "auto"
+  }
+
   function normalizeBooleanSetting(raw, defaultValue = false) {
     return typeof raw === "boolean" ? raw : Boolean(defaultValue)
   }
@@ -206,6 +217,7 @@
     normalizeHighlightMode,
     normalizeHighlightVisibility,
     normalizeCardVariant,
+    normalizeCardSize,
     normalizeBooleanSetting,
     normalizeBlocklistTerm,
     normalizeBlocklistTerms,

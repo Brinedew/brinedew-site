@@ -46,6 +46,99 @@
 
   const TOAST_TEXT_MAX = 300
 
+  // B-1329: "Large" matches the current 100%-zoom card size (never larger),
+  // "Medium" is 2x smaller per linear side (0.5x), and "Small" is 4x smaller
+  // per linear side (0.25x). "Auto" follows browser page zoom as before.
+  const CARD_SIZE_SIDE_FACTORS = Object.freeze({
+    auto: null,
+    small: 0.25,
+    medium: 0.5,
+    large: 1,
+  })
+
+  const STATIC_CARD_NATURAL_WIDTHS = Object.freeze({
+    simple: 500,
+    "lit-archival": 860,
+    "image-only": 380,
+  })
+
+  function normalizePositiveZoom(rawZoom, min = 0.2, max = 8) {
+    const value = Number(rawZoom)
+    if (!Number.isFinite(value) || value <= 0) return 1
+    return Math.min(max, Math.max(min, value))
+  }
+
+  function computeTooltipScale(options = {}) {
+    const rawSize = String(options.cardSize || "auto")
+      .trim()
+      .toLowerCase()
+    const normalizedSize = rawSize === "mid" ? "medium" : rawSize
+    const targetSideFactor =
+      normalizedSize in CARD_SIZE_SIDE_FACTORS ? CARD_SIZE_SIDE_FACTORS[normalizedSize] : null
+    const variant = String(options.cardVariant || "image-only")
+      .trim()
+      .toLowerCase()
+    const fallbackWidth =
+      STATIC_CARD_NATURAL_WIDTHS[variant] || STATIC_CARD_NATURAL_WIDTHS["image-only"]
+    const measuredWidth = Number(options.naturalWidth)
+    const naturalWidth =
+      Number.isFinite(measuredWidth) && measuredWidth > 0 ? measuredWidth : fallbackWidth
+
+    if (targetSideFactor == null) {
+      return Object.freeze({
+        isStatic: false,
+        targetSideFactor: 1,
+        effectiveZoom: 1,
+        scale: 1,
+        naturalWidth,
+      })
+    }
+
+    const tabZoom = normalizePositiveZoom(options.tabZoom)
+    const visualViewportScale = normalizePositiveZoom(options.visualViewportScale, 0.5, 8)
+    const effectiveZoom = tabZoom * visualViewportScale
+    let scale = targetSideFactor / effectiveZoom
+
+    const viewportWidth = Number(options.viewportWidth)
+    const marginPx = Number.isFinite(Number(options.marginPx)) ? Math.max(0, Number(options.marginPx)) : 8
+    if (Number.isFinite(viewportWidth) && viewportWidth > 0 && naturalWidth > 0) {
+      const maxVisualWidth = Math.max(1, viewportWidth - marginPx * 2)
+      if (naturalWidth * scale > maxVisualWidth) {
+        scale = maxVisualWidth / naturalWidth
+      }
+    }
+
+    return Object.freeze({
+      isStatic: true,
+      targetSideFactor,
+      effectiveZoom,
+      scale,
+      naturalWidth,
+    })
+  }
+
+  function chooseTooltipViewportPosition(rect, tooltipWidth, tooltipHeight, options = {}) {
+    const viewportWidth = Number(options.viewportWidth) || 0
+    const viewportHeight = Number(options.viewportHeight) || 0
+    const marginPx = Number.isFinite(Number(options.marginPx)) ? Number(options.marginPx) : 8
+    const gapPx = Number.isFinite(Number(options.gapPx)) ? Number(options.gapPx) : 8
+
+    const maxLeft = Math.max(marginPx, viewportWidth - tooltipWidth - marginPx)
+    let left = rect.left + rect.width / 2 - tooltipWidth / 2
+    left = Math.max(marginPx, Math.min(left, maxLeft))
+
+    const availableAbove = Math.max(0, rect.top - marginPx)
+    const availableBelow = Math.max(0, viewportHeight - rect.bottom - marginPx)
+    const belowFits = availableBelow >= tooltipHeight + gapPx
+    const aboveFits = availableAbove >= tooltipHeight + gapPx
+    const showBelow = belowFits || (!aboveFits && availableBelow >= availableAbove)
+    const rawTop = showBelow ? rect.bottom + gapPx : rect.top - tooltipHeight - gapPx
+    const maxTop = Math.max(marginPx, viewportHeight - tooltipHeight - marginPx)
+    const top = Math.max(marginPx, Math.min(rawTop, maxTop))
+
+    return { left, top, showBelow }
+  }
+
   // The one writer of the page's transient notice: the login prompt and a refused vote's
   // sentence both come through here, so the element has one timer and a newer notice is never
   // cut short by an older one's. The text is set as text (a refusal's sentence comes from the
@@ -340,6 +433,10 @@
   }
 
   root.IconoplasmContentTooltip = {
+    CARD_SIZE_SIDE_FACTORS,
+    STATIC_CARD_NATURAL_WIDTHS,
+    computeTooltipScale,
+    chooseTooltipViewportPosition,
     createTooltipShell,
     createAuthToast,
     showToast,

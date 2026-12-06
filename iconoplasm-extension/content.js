@@ -119,6 +119,7 @@
   const HIGHLIGHT_MODE_KEY = CONTENT_STORAGE_KEYS.highlightMode
   const HIGHLIGHT_VISIBILITY_KEY = CONTENT_STORAGE_KEYS.highlightVisibility
   const CARD_VARIANT_KEY = CONTENT_STORAGE_KEYS.cardVariant
+  const CARD_SIZE_KEY = CONTENT_STORAGE_KEYS.cardSize
   const GUEST_DISCOVERIES_STORAGE_KEY = CONTENT_STORAGE_KEYS.guestDiscoveries
   const REMOVED_DEFAULTS_KEY = CONTENT_STORAGE_KEYS.removedDefaults
   const SHARED_BLOCKLIST_KEY = CONTENT_STORAGE_KEYS.sharedBlocklist
@@ -248,6 +249,7 @@
 
   const normalizeCardVariant = (raw) =>
     IconoContentSettings.normalizeCardVariant(raw, IconoCardShared)
+  const normalizeCardSize = IconoContentSettings.normalizeCardSize
 
   async function loadHighlightMode() {
     try {
@@ -284,6 +286,67 @@
     }
   }
 
+  async function loadCardSize() {
+    try {
+      const result = await chrome.storage.local.get([CARD_SIZE_KEY])
+      cardSize = normalizeCardSize(result[CARD_SIZE_KEY])
+    } catch (_) {
+      cardSize = "auto"
+    }
+  }
+
+  function applyTooltipScale() {
+    if (!tooltip) return 1
+    const staticSize = cardSize !== "auto"
+    tooltip.classList.toggle("iconoplasm-tooltip--static-size", staticSize)
+    const naturalWidth = tooltip.offsetWidth || undefined
+    const sizing = IconoContentTooltip.computeTooltipScale({
+      cardSize,
+      cardVariant,
+      tabZoom,
+      visualViewportScale: window.visualViewport?.scale || 1,
+      viewportWidth: window.innerWidth,
+      marginPx: TOOLTIP_VIEWPORT_MARGIN_PX,
+      naturalWidth,
+    })
+    tooltipScale = sizing.scale
+    tooltip.style.setProperty("--iconoplasm-tooltip-scale", String(tooltipScale))
+    return tooltipScale
+  }
+
+  async function refreshTabZoom() {
+    if (runtimeDisconnected) return tabZoom
+    try {
+      const resp = await extensionRuntime.sendMessage({ type: "GET_TAB_ZOOM" })
+      const nextZoom = Number(resp?.zoomFactor)
+      if (resp?.ok && Number.isFinite(nextZoom) && nextZoom > 0) {
+        updateTabZoom(nextZoom)
+      }
+    } catch (_) {
+      // Fall back to the last known zoom factor (default 1).
+    }
+    return tabZoom
+  }
+
+  function updateTabZoom(nextZoom) {
+    const numeric = Number(nextZoom)
+    if (!Number.isFinite(numeric) || numeric <= 0) return
+    if (Math.abs(numeric - tabZoom) < 1e-6) return
+    tabZoom = numeric
+    applyTooltipScale()
+    positionActiveTooltip()
+  }
+
+  function scheduleTabZoomSync() {
+    if (tabZoomSyncRaf) return
+    tabZoomSyncRaf = window.requestAnimationFrame(() => {
+      tabZoomSyncRaf = 0
+      applyTooltipScale()
+      positionActiveTooltip()
+      void refreshTabZoom()
+    })
+  }
+
   function isArchivalCardVariant() {
     return cardVariant === "lit-archival"
   }
@@ -306,6 +369,7 @@
     tooltip.classList.toggle("iconoplasm-tooltip--variant-lab-label", isArchivalCardVariant())
     tooltip.classList.toggle("iconoplasm-tooltip--variant-image-only", isImageOnlyCardVariant())
     tooltip.classList.toggle("iconoplasm-tooltip--frame-card", usesTooltipFrameRenderer())
+    applyTooltipScale()
   }
 
   function applySupportedTooltipInlineMarkup(container, markup) {
@@ -547,6 +611,10 @@
   let highlightMode = highlightRuntime.setMode("pill")
   let highlightVisibility = "always"
   let cardVariant = "image-only"
+  let cardSize = "auto"
+  let tabZoom = 1
+  let tooltipScale = 1
+  let tabZoomSyncRaf = 0
   let activeGeneSummary = null
   let tooltipNavigationArmedAt = 0
   let litArchivalFrameRequestSerial = 0
@@ -789,6 +857,10 @@
     mutationScanController?.stop()
     hostBackgroundWork.cancel()
     window.clearTimeout(initializationRetryTimer)
+    if (tabZoomSyncRaf) {
+      window.cancelAnimationFrame(tabZoomSyncRaf)
+      tabZoomSyncRaf = 0
+    }
     for (const timer of discoveryTimerBySymbol.values()) window.clearTimeout(timer)
     discoveryTimerBySymbol.clear()
     if (tooltip) hideTooltip()
@@ -1358,6 +1430,9 @@
         disconnected: runtimeDisconnected,
         revision: STABLE_GENE_REVISION,
         variant: cardVariant,
+        cardSize,
+        tabZoom,
+        tooltipScale,
         detailReady: Boolean(detail),
         locatorReady: Boolean(detail),
         portraitExpected: Boolean(portraitUrl),
@@ -1509,6 +1584,8 @@
       loadHighlightMode(),
       loadHighlightVisibility(),
       loadCardVariant(),
+      loadCardSize(),
+      refreshTabZoom(),
       loadGuestDiscoverySymbols(),
     ])
 
@@ -1517,6 +1594,11 @@
     // recognition. Moving a loaded iframe would discard decoded portraits.
     if (!tooltip) createTooltip()
     if (!authToast) createAuthToast()
+    window.addEventListener("resize", scheduleTabZoomSync, { passive: true })
+    window.visualViewport?.addEventListener?.("resize", scheduleTabZoomSync, { passive: true })
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") void refreshTabZoom()
+    })
 
     // Effective blocklist = (chosen shared defaults - user-removed) + user extras.
     // The packaged defaults are used only until a valid shared projection exists.
@@ -1818,7 +1900,13 @@
           geneDetailCache.get(activeSymbol) || null,
           !geneDetailCache.has(activeSymbol),
         )
+        positionActiveTooltip()
       }
+    }
+    if (changes[CARD_SIZE_KEY]) {
+      cardSize = normalizeCardSize(changes[CARD_SIZE_KEY].newValue)
+      applyTooltipScale()
+      positionActiveTooltip()
     }
     if (
       changes[USER_BLOCKLIST_KEY] ||
@@ -1835,6 +1923,10 @@
   // published alias or blocklist revision advances. Open pages adopt the new
   // map and rescan in bounded slices; no timer or polling is added.
   chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === "ICONOPLASM_TAB_ZOOM_CHANGED") {
+      updateTabZoom(message.zoomFactor)
+      return
+    }
     if (message?.type !== "RECOGNITION_POLICY_UPDATED") return
     void refreshRecognitionPolicy()
   })
@@ -2120,31 +2212,34 @@
   }
 
   function chooseTooltipViewportPosition(rect, tooltipWidth, tooltipHeight) {
-    const maxLeft = Math.max(
-      TOOLTIP_VIEWPORT_MARGIN_PX,
-      window.innerWidth - tooltipWidth - TOOLTIP_VIEWPORT_MARGIN_PX,
-    )
-    let left = rect.left + rect.width / 2 - tooltipWidth / 2
-    left = Math.max(TOOLTIP_VIEWPORT_MARGIN_PX, Math.min(left, maxLeft))
+    return IconoContentTooltip.chooseTooltipViewportPosition(rect, tooltipWidth, tooltipHeight, {
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      marginPx: TOOLTIP_VIEWPORT_MARGIN_PX,
+      gapPx: TOOLTIP_TARGET_GAP_PX,
+    })
+  }
 
-    const availableAbove = Math.max(0, rect.top - TOOLTIP_VIEWPORT_MARGIN_PX)
-    const availableBelow = Math.max(
-      0,
-      window.innerHeight - rect.bottom - TOOLTIP_VIEWPORT_MARGIN_PX,
-    )
-    const belowFits = availableBelow >= tooltipHeight + TOOLTIP_TARGET_GAP_PX
-    const aboveFits = availableAbove >= tooltipHeight + TOOLTIP_TARGET_GAP_PX
-    const showBelow = belowFits || (!aboveFits && availableBelow >= availableAbove)
-    const rawTop = showBelow
-      ? rect.bottom + TOOLTIP_TARGET_GAP_PX
-      : rect.top - tooltipHeight - TOOLTIP_TARGET_GAP_PX
-    const maxTop = Math.max(
-      TOOLTIP_VIEWPORT_MARGIN_PX,
-      window.innerHeight - tooltipHeight - TOOLTIP_VIEWPORT_MARGIN_PX,
-    )
-    const top = Math.max(TOOLTIP_VIEWPORT_MARGIN_PX, Math.min(rawTop, maxTop))
+  function positionTooltipForAnchor(target) {
+    if (!tooltip || !target || typeof target.getBoundingClientRect !== "function") return
+    const scale = applyTooltipScale()
+    const rect = target.getBoundingClientRect()
+    const unscaledWidth = tooltip.offsetWidth || 500
+    const unscaledHeight = tooltip.offsetHeight || 248
+    const tooltipWidth = unscaledWidth * scale
+    const tooltipHeight = unscaledHeight * scale
 
-    return { left, top, showBelow }
+    const tooltipPosition = chooseTooltipViewportPosition(rect, tooltipWidth, tooltipHeight)
+
+    tooltip.style.left = tooltipPosition.left + window.scrollX + "px"
+    tooltip.style.top = tooltipPosition.top + window.scrollY + "px"
+    tooltip.dataset.placement = tooltipPosition.showBelow ? "below" : "above"
+  }
+
+  function positionActiveTooltip() {
+    if (!tooltip || !tooltip.classList.contains("iconoplasm-tooltip-visible")) return
+    if (!activeTooltipAnchor || activeTooltipAnchor.isConnected === false) return
+    positionTooltipForAnchor(activeTooltipAnchor)
   }
 
   function activateTooltipForAnchor(target) {
@@ -2210,6 +2305,7 @@
           }
           renderTooltipBody(activeGeneSummary, geneDetail, false)
           wireRenderedTooltipVoteBox(geneDetail)
+          positionActiveTooltip()
         } else {
           // A clean 404 is cached as null (`has(symbol)` is true); a transient
           // fetch error leaves `has(symbol)` false so the next hover retries.
@@ -2218,20 +2314,13 @@
             portraitRefs.portraitStatus.textContent = "Card unavailable"
           }
           renderTooltipBody(activeGeneSummary, null, false, { fetchFailed })
+          positionActiveTooltip()
         }
       })
     }
 
     // Position tooltip
-    const rect = target.getBoundingClientRect()
-    const tooltipWidth = tooltip.offsetWidth || 500
-    const tooltipHeight = tooltip.offsetHeight || 248
-
-    const tooltipPosition = chooseTooltipViewportPosition(rect, tooltipWidth, tooltipHeight)
-
-    tooltip.style.left = tooltipPosition.left + window.scrollX + "px"
-    tooltip.style.top = tooltipPosition.top + window.scrollY + "px"
-    tooltip.dataset.placement = tooltipPosition.showBelow ? "below" : "above"
+    positionTooltipForAnchor(target)
 
     tooltip.classList.add("iconoplasm-tooltip-visible")
     scheduleDiscoveryEncounter(symbol)

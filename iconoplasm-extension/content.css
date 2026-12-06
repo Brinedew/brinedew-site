@@ -44,12 +44,14 @@
     var(--iconoplasm-gene-color, #6b6b78) 20%,
     #dfe2df
   );
+  --iconoplasm-tooltip-scale: 1;
   position: absolute;
   overflow-anchor: none;
   z-index: 2147483647;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(3px) scale(0.99);
+  transform-origin: top left;
+  transform: translateY(3px) scale(calc(var(--iconoplasm-tooltip-scale, 1) * 0.99));
   transition:
     opacity 60ms linear,
     transform 60ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,7 +85,7 @@
   opacity: 1;
   pointer-events: auto;
   cursor: pointer;
-  transform: translateY(0) scale(1);
+  transform: translateY(0) scale(var(--iconoplasm-tooltip-scale, 1));
 }
 
 /* -- Portrait: left side -------------------------------------------- */
@@ -281,6 +283,19 @@
   width: min(380px, calc(100vw - 16px));
   aspect-ratio: 384 / 512;
   min-height: 0;
+}
+
+.iconoplasm-tooltip.iconoplasm-tooltip--static-size {
+  max-width: none;
+  max-inline-size: none;
+}
+
+.iconoplasm-tooltip.iconoplasm-tooltip--static-size.iconoplasm-tooltip--frame-card {
+  width: 860px;
+}
+
+.iconoplasm-tooltip--variant-image-only.iconoplasm-tooltip--static-size.iconoplasm-tooltip--frame-card {
+  width: 380px;
 }
 
 .iconoplasm-tooltip--frame-card .iconoplasm-tooltip-portrait {

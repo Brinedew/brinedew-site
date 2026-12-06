@@ -9,6 +9,8 @@ const sessionState = new Map()
 const tabsMessages = []
 let tabsQueryResult = []
 let messageListener
+let zoomChangeListener
+let tabZoomById = new Map()
 const requestedOverlay = {
   schema_version: 1,
   version: "v1-test",
@@ -113,6 +115,15 @@ globalThis.chrome = {
   },
   tabs: {
     onRemoved: { addListener() {} },
+    onZoomChange: {
+      addListener(listener) {
+        zoomChangeListener = listener
+      },
+    },
+    async getZoom(tabId) {
+      if (!tabZoomById.has(tabId)) throw new Error("no such tab")
+      return tabZoomById.get(tabId)
+    },
     query(_query, callback) {
       callback(tabsQueryResult)
     },
@@ -883,4 +894,27 @@ test("pre-load cache-only request never refreshes a stale index or downloads a m
     globalThis.fetch = originalFetch
     storageState.clear()
   }
+})
+
+test("B-1329: GET_TAB_ZOOM returns sender tab zoom and onZoomChange notifies only that tab", async () => {
+  tabZoomById = new Map([[42, 1.5]])
+  tabsMessages.length = 0
+
+  const sendZoomQuery = (sender) =>
+    new Promise((resolve) => {
+      messageListener({ type: "GET_TAB_ZOOM" }, sender, resolve)
+    })
+
+  assert.deepEqual(await sendZoomQuery({ tab: { id: 42 } }), { ok: true, zoomFactor: 1.5 })
+  assert.deepEqual(await sendZoomQuery({ tab: { id: 999 } }), { ok: false, zoomFactor: 1 })
+  assert.deepEqual(await sendZoomQuery({}), { ok: false, zoomFactor: 1 })
+
+  assert.equal(typeof zoomChangeListener, "function")
+  zoomChangeListener({ tabId: 42, oldZoomFactor: 1.5, newZoomFactor: 2 })
+  zoomChangeListener({ tabId: 42, oldZoomFactor: 2, newZoomFactor: 0 })
+  zoomChangeListener({ tabId: "bad", oldZoomFactor: 1, newZoomFactor: 1.25 })
+
+  assert.deepEqual(tabsMessages, [
+    { tabId: 42, message: { type: "ICONOPLASM_TAB_ZOOM_CHANGED", zoomFactor: 2 } },
+  ])
 })

@@ -307,6 +307,29 @@ if (chrome.tabs?.onRemoved?.addListener) {
   })
 }
 
+if (chrome.tabs?.onZoomChange?.addListener) {
+  chrome.tabs.onZoomChange.addListener((zoomChangeInfo) => {
+    const tabId = zoomChangeInfo?.tabId
+    const zoomFactor = Number(zoomChangeInfo?.newZoomFactor)
+    if (typeof tabId !== "number" || !Number.isFinite(zoomFactor) || zoomFactor <= 0) return
+    if (!chrome.tabs?.sendMessage) return
+    try {
+      const maybePromise = chrome.tabs.sendMessage(
+        tabId,
+        { type: "ICONOPLASM_TAB_ZOOM_CHANGED", zoomFactor },
+        () => {
+          void chrome.runtime?.lastError
+        },
+      )
+      if (maybePromise && typeof maybePromise.catch === "function") {
+        maybePromise.catch(() => {})
+      }
+    } catch (_error) {
+      // Tab has no Iconoplasm content script.
+    }
+  })
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "PDF_OWNERSHIP_GET_CAPABILITY") {
     getPdfOwnershipCapability().then((capability) => sendResponse({ ok: true, ...capability }))
@@ -419,6 +442,21 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === "GET_STATUS") {
     getStatus(sender?.tab?.id ?? msg.tabId).then((status) => sendResponse(status))
+    return true
+  }
+  if (msg.type === "GET_TAB_ZOOM") {
+    const tabId = sender?.tab?.id
+    if (typeof tabId !== "number" || !chrome.tabs?.getZoom) {
+      sendResponse({ ok: false, zoomFactor: 1 })
+      return false
+    }
+    Promise.resolve(chrome.tabs.getZoom(tabId))
+      .then((zoomFactor) => {
+        const numeric = Number(zoomFactor)
+        const valid = Number.isFinite(numeric) && numeric > 0
+        sendResponse({ ok: valid, zoomFactor: valid ? numeric : 1 })
+      })
+      .catch(() => sendResponse({ ok: false, zoomFactor: 1 }))
     return true
   }
   if (msg.type === "GET_PORTRAIT_DATA_URL") {

@@ -423,3 +423,114 @@ test("a missing notice element does nothing", async () => {
   assert.doesNotThrow(() => api.showToast(null, "Paused", { windowRef: rig.windowRef }))
   assert.equal(rig.timers.size, 0)
 })
+
+test("B-1329: normalizeCardSize maps valid presets and aliases, defaulting to auto", async () => {
+  const source = await readFile(new URL("./content-settings.js", import.meta.url), "utf8")
+  const sandbox = { globalThis: {} }
+  vm.runInNewContext(source, sandbox)
+  const settings = sandbox.globalThis.IconoplasmContentSettings
+
+  assert.equal(settings.storageKeys.cardSize, "iconoplasm_card_size")
+  assert.equal(settings.normalizeCardSize(undefined), "auto")
+  assert.equal(settings.normalizeCardSize(""), "auto")
+  assert.equal(settings.normalizeCardSize("unknown"), "auto")
+  assert.equal(settings.normalizeCardSize("auto"), "auto")
+  assert.equal(settings.normalizeCardSize("SMALL"), "small")
+  assert.equal(settings.normalizeCardSize(" medium "), "medium")
+  assert.equal(settings.normalizeCardSize("mid"), "medium")
+  assert.equal(settings.normalizeCardSize("Large"), "large")
+})
+
+test("B-1329: computeTooltipScale keeps static sizes zoom-invariant with 1x/0.5x/0.25x linear sides", async () => {
+  const api = await loadTooltipModule()
+
+  // Auto follows browser zoom (scale stays 1 regardless of tabZoom).
+  for (const zoom of [0.5, 1, 1.5, 2]) {
+    const auto = api.computeTooltipScale({
+      cardSize: "auto",
+      cardVariant: "image-only",
+      tabZoom: zoom,
+      viewportWidth: 1440 / zoom,
+    })
+    assert.equal(auto.isStatic, false)
+    assert.equal(auto.scale, 1)
+  }
+
+  // Large = 1.0x current size, Medium = 0.5x side, Small = 0.25x side — constant screen pixels across zoom.
+  const expected = [
+    ["large", 1],
+    ["medium", 0.5],
+    ["small", 0.25],
+  ]
+  for (const [cardSize, factor] of expected) {
+    for (const [cardVariant, naturalWidth] of [
+      ["image-only", 380],
+      ["simple", 500],
+      ["lit-archival", 860],
+    ]) {
+      for (const tabZoom of [0.5, 0.75, 1, 1.5, 2]) {
+        const result = api.computeTooltipScale({
+          cardSize,
+          cardVariant,
+          tabZoom,
+          viewportWidth: 1440 / tabZoom,
+        })
+        assert.equal(result.isStatic, true)
+        assert.equal(result.targetSideFactor, factor)
+        assert.ok(
+          Math.abs(result.scale - factor / tabZoom) < 1e-9,
+          `expected scale ${factor / tabZoom} for ${cardSize}/${cardVariant} at ${tabZoom}x`,
+        )
+        // Physical width on screen = naturalWidth * scale * tabZoom === naturalWidth * factor.
+        assert.ok(Math.abs(naturalWidth * result.scale * tabZoom - naturalWidth * factor) < 1e-6)
+      }
+    }
+  }
+
+  // Pinch-zoom (visualViewportScale) multiplies cleanly with tabZoom.
+  const pinched = api.computeTooltipScale({
+    cardSize: "medium",
+    cardVariant: "image-only",
+    tabZoom: 1.5,
+    visualViewportScale: 2,
+    viewportWidth: 960,
+  })
+  assert.ok(Math.abs(pinched.scale - 0.5 / 3) < 1e-9)
+
+  // Narrow viewport safety clamp prevents visual overflow beyond visible viewport width.
+  const clamped = api.computeTooltipScale({
+    cardSize: "large",
+    cardVariant: "lit-archival",
+    tabZoom: 1,
+    viewportWidth: 400,
+    marginPx: 8,
+  })
+  assert.ok(Math.abs(clamped.scale - 384 / 860) < 1e-9)
+  assert.ok(Math.abs(860 * clamped.scale - 384) < 1e-6)
+})
+
+test("B-1329: chooseTooltipViewportPosition centers and clamps using scaled visual dimensions", async () => {
+  const api = await loadTooltipModule()
+
+  // Small Blot-only card (95x127 visual) centered over a word near the right edge.
+  const nearRight = api.chooseTooltipViewportPosition(
+    { left: 680, top: 200, width: 32, bottom: 218 },
+    95,
+    127,
+    { viewportWidth: 720, viewportHeight: 500, marginPx: 8, gapPx: 8 },
+  )
+  assert.equal(nearRight.left, 720 - 95 - 8)
+  assert.equal(nearRight.showBelow, true)
+  assert.equal(nearRight.top, 218 + 8)
+
+  // Anchor near bottom flips above using scaled height instead of unscaled height.
+  const nearBottom = api.chooseTooltipViewportPosition(
+    { left: 300, top: 440, width: 40, bottom: 458 },
+    190,
+    253,
+    { viewportWidth: 1000, viewportHeight: 500, marginPx: 8, gapPx: 8 },
+  )
+  assert.equal(nearBottom.showBelow, false)
+  assert.equal(nearBottom.top, 440 - 253 - 8)
+  assert.equal(nearBottom.left, 300 + 20 - 95)
+})

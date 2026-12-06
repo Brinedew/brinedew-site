@@ -3,6 +3,7 @@ const CONTENT_STORAGE_KEYS = IconoplasmContentSettings.storageKeys
 const HIGHLIGHT_MODE_KEY = CONTENT_STORAGE_KEYS.highlightMode
 const HIGHLIGHT_VISIBILITY_KEY = CONTENT_STORAGE_KEYS.highlightVisibility
 const CARD_VARIANT_KEY = CONTENT_STORAGE_KEYS.cardVariant
+const CARD_SIZE_KEY = CONTENT_STORAGE_KEYS.cardSize
 const USER_BLOCKLIST_KEY = CONTENT_STORAGE_KEYS.userBlocklist
 const PDF_HIGHLIGHTING_KEY = CONTENT_STORAGE_KEYS.pdfHighlightingEnabled
 
@@ -35,6 +36,7 @@ for (const tab of tabs) {
 // ---- Appearance settings ----
 
 const normalizeCardVariant = (value) => IconoplasmContentSettings.normalizeCardVariant(value)
+const normalizeCardSize = (value) => IconoplasmContentSettings.normalizeCardSize(value)
 const normalizeHighlightMode = (value) => IconoplasmContentSettings.normalizeHighlightMode(value)
 const normalizeHighlightVisibility = (value) =>
   IconoplasmContentSettings.normalizeHighlightVisibility(value)
@@ -59,6 +61,7 @@ async function loadSettings() {
     HIGHLIGHT_MODE_KEY,
     HIGHLIGHT_VISIBILITY_KEY,
     CARD_VARIANT_KEY,
+    CARD_SIZE_KEY,
     PDF_HIGHLIGHTING_KEY,
   ])
   setCheckedValue("highlight-mode", normalizeHighlightMode(localSettings[HIGHLIGHT_MODE_KEY]))
@@ -67,12 +70,14 @@ async function loadSettings() {
     normalizeHighlightVisibility(localSettings[HIGHLIGHT_VISIBILITY_KEY]),
   )
   setCheckedValue("card-variant", normalizeCardVariant(localSettings[CARD_VARIANT_KEY]))
+  setCheckedValue("card-size", normalizeCardSize(localSettings[CARD_SIZE_KEY]))
   await loadPdfHighlightingSetting(localSettings[PDF_HIGHLIGHTING_KEY])
 }
 
 bindRadioGroup("highlight-mode", normalizeHighlightMode, HIGHLIGHT_MODE_KEY)
 bindRadioGroup("highlight-visibility", normalizeHighlightVisibility, HIGHLIGHT_VISIBILITY_KEY)
 bindRadioGroup("card-variant", normalizeCardVariant, CARD_VARIANT_KEY)
+bindRadioGroup("card-size", normalizeCardSize, CARD_SIZE_KEY)
 
 // Counts the reader's own clicks on the PDF switch. The popup asks the
 // background for the current setting when it opens, and a background that is
