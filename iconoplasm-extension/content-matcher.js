@@ -9,7 +9,7 @@
   //           drops bare Greek-subunit aliases like Beta3/beta-5 that hijack protein complexes)
   //   Tier 3: relaxed unambiguous single-token symbols, aliases, Greek-backed symbols, and
   //           single-word gene names (smart digit/Greek hyphen folding that preserves letter-letter
-  //           hyphens like CAR-T/pre-B/T-ALK; requires gene-like typography for ALL-CAPS entries)
+  //           hyphens like CAR-T/pre-B/T-ALK; collisions dropped)
   //   Tier 4: short (1-2 word, plus digit+Greek cytokine names) official gene names (`gene.n`,
   //           parenthetical-stripped only — never comma-truncated or auto-pluralized) and
   //           multi-word aliases via a fast word-level trie.
@@ -119,6 +119,31 @@
   const GENE_NAME_HAS_LIGAND_RE = /\bligand\b/i
   const APPOSITIVE_SEPARATOR_RE = /[(\-\u2010-\u2015]/
   const SENTENCE_BREAK_RE = /[.!?;\n]/
+
+  // Common English words that happen to be canonical human gene symbols.
+  // They still match in ALL-CAPS via Tier 1, but are suppressed when written as
+  // ordinary Title Case prose words in Tier 3.
+  const RELAXED_PROSE_STOPWORDS = new Set([
+    "bad",
+    "camp",
+    "cast",
+    "cat",
+    "chat",
+    "cope",
+    "max",
+    "met",
+    "palm",
+    "poll",
+    "rest",
+    "sell",
+    "set",
+    "she",
+    "ski",
+    "son",
+    "star",
+    "tank",
+    "was",
+  ])
 
   const AMBIGUOUS_OWNER = Symbol("ambiguous")
 
@@ -676,9 +701,15 @@
     if (hasUpper && !hasLower) return true
     // Internal uppercase letter (CamelCase/mixed-case like cGAS, GzmK, RhoA, pRb, mTOR)
     if (hasUpper && hasLower && ASCII_UPPER_RE.test(surfaceText.slice(1))) return true
-    // Plain Title Case or all-lowercase pure-ASCII words (e.g. "Juno", "Talk", "Impact",
-    // "Clock", "Jun", "Was", "Met") are not matched against ALL-CAPS symbols/aliases;
-    // curated mixed-case aliases and single-word gene names already return true above.
+    // Pure Title Case or lowercase ASCII word
+    const lowered = surfaceText.toLowerCase()
+    if (RELAXED_PROSE_STOPWORDS.has(lowered)) return false
+    // Title Case biological tokens (e.g. Htt, Myc, Fos, Akt, Bax, Pten, Nanog, Gzmk, Reprimo).
+    // Common English or brand-name collisions are handled via the shared blocklist rather than
+    // disabling Title Case across the genome.
+    if (hasUpper && hasLower && surfaceText.length >= 3) return true
+    // All-lowercase pure-letter tokens: require no uppercase-only acronym collision noise
+    // (names and lowercase/mixed-case word aliases already returned true above).
     return false
   }
 

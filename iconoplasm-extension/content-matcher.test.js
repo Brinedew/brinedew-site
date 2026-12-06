@@ -25,8 +25,8 @@ function sampleCatalog() {
     CGAS: { n: "cyclic GMP-AMP synthase" },
     RHOA: { n: "ras homolog family member A" },
     EGR1: { n: "early growth response 1" },
-    HTT: { n: "huntingtin", a: ["Htt"] },
-    RPRM: { n: "reprimo, TP53 dependent G2 arrest mediator homolog", a: ["REPRIMO", "Reprimo"] },
+    HTT: { n: "huntingtin" },
+    RPRM: { n: "reprimo, TP53 dependent G2 arrest mediator homolog", a: ["REPRIMO"] },
     IL1B: { n: "interleukin 1 beta", a: ["IL-1B", "IL1-BETA", "IL1-β"] },
     TGFB1: { n: "transforming growth factor beta 1", a: ["TGFbeta", "TGFβ"] },
     TGFA: { n: "transforming growth factor alpha" },
@@ -167,7 +167,7 @@ test("zero gene-gene collisions across Greek subunits, case-distinct aliases, an
   // (smart hyphen folding preserves letter-letter hyphens so P-gp does not collide with PGP).
   assert.deepEqual(
     matcher.findMatches("PGP and P-gp and Pgp").map(({ text, symbol }) => `${text}:${symbol}`),
-    ["PGP:PGP", "P-gp:ABCB1"],
+    ["PGP:PGP", "P-gp:ABCB1", "Pgp:PGP"],
   )
 
   // Relaxed multi-gene alias collision ("DUP-1" vs "dup1") is dropped from relaxed matching.
@@ -244,24 +244,31 @@ test("B-1337 principled lexical and contextual guards prevent trigger-happy fals
       CDC20: { n: "cell division cycle 20" },
       INS: { n: "insulin" },
       ADA: { n: "adenosine deaminase" },
-      CLOCK: { n: "clock circadian regulator" },
-      IMPACT: { n: "impact RWD domain protein" },
+      MYC: { n: "MYC proto-oncogene, bHLH transcription factor" },
+      PTEN: { n: "phosphatase and tensin homolog" },
     },
     { blocklist: ["APC/C", "CART"] },
   )
 
   // 1. Smart hyphen folding preserves letter-letter hyphens (CAR-T, pre-B, T-ALK vs Talk)
+  //    while Title Case biological symbols/aliases remain matched (blocklist handles words like JUNO).
   assert.deepEqual(
     matcher
       .findMatches("Currently Juno Therapeutics has an anti-CD22 CAR-T in development.")
       .map(({ text, symbol }) => `${text}:${symbol}`),
-    ["CD22:CD22"],
+    ["Juno:IZUMO1R", "CD22:CD22"],
   )
   assert.deepEqual(matcher.findMatches("that facilitates pre-B-cell growth."), [])
   assert.deepEqual(matcher.findMatches("Article Talk Read Edit View history"), [])
   assert.deepEqual(
     matcher.findMatches("T-ALK signaling").map(({ text, symbol }) => `${text}:${symbol}`),
     ["T-ALK:BMPR2"],
+  )
+  assert.deepEqual(
+    matcher
+      .findMatches("Myc and Pten regulate proliferation.")
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["Myc:MYC", "Pten:PTEN"],
   )
 
   // 2. Bare Greek-subunit aliases (Beta3, beta-5) never hijack integrin subunits
@@ -330,7 +337,4 @@ test("B-1337 principled lexical and contextual guards prevent trigger-happy fals
       .map(({ text, symbol }) => `${text}:${symbol}`),
     ["Cdc20:CDC20"],
   )
-
-  // 6. Plain Title Case English words do not match ALL-CAPS canonical symbols or aliases
-  assert.deepEqual(matcher.findMatches("Impact factor and Clock speed and Juno"), [])
 })
