@@ -1,12 +1,124 @@
 ;(function (root) {
   "use strict"
 
-  // Chesterton's fence: this matcher scores text against published data only. Broad
-  // HGNC coverage belongs in the workstation export; deliberately curated page
-  // labels belong in the administrator-owned publication-alias manifest overlay. Do not
-  // teach the content script to guess missing biology facts on its own.
+  // Matcher architecture (B-1333):
+  // All recognition derives strictly from published catalog data (canonical symbols,
+  // HGNC + curated aliases, and official gene names `gene.n`) with zero extra payload:
+  //   Tier 1: exact uppercase canonical symbols (highest priority on equal span)
+  //   Tier 2: exact case-sensitive aliases (preserves case-distinct owners like P130 vs p130)
+  //   Tier 3: relaxed unambiguous single-token symbols, aliases, Greek-backed symbols, and
+  //           single-word gene names (case/hyphen/Greek/plural normalized; collisions dropped)
+  //   Tier 4: multi-word full gene names (`gene.n`, plus parenthetical-stripped unique names)
+  //           and multi-word aliases via a fast word-level trie (case/hyphen/space/Greek/plural
+  //           normalized; collisions dropped).
+  // Any relaxed/name key claimed by >=2 different genes is dropped so relaxation never
+  // introduces gene-gene collisions.
 
   const LETTER_OR_NUMBER_RE = /[\p{L}\p{N}]/u
+  const DASH_RE = /[\u2010-\u2015\u2212]/g
+  const SEPARATOR_ONLY_RE = /^[\s\-\u2010-\u2015\u2212]+$/
+  const TRAILING_PARENS_RE = /(?:\s*\([^()]*\))+\s*$/
+  const ASCII_UPPER_RE = /[A-Z]/
+  const ASCII_LOWER_RE = /[a-z]/
+  const DIGIT_RE = /[0-9]/
+  const GREEK_CHAR_RE = /[\u0370-\u03ff]/u
+  const PURE_ASCII_LETTERS_RE = /^[A-Za-z]+$/
+  const PLURALIZABLE_WORD_RE = /^[a-z]{4,}$/
+
+  const GREEK_TO_WORD = Object.freeze({
+    "\u03b1": "alpha",
+    "\u03b2": "beta",
+    "\u03b3": "gamma",
+    "\u03b4": "delta",
+    "\u03b5": "epsilon",
+    "\u03b6": "zeta",
+    "\u03b7": "eta",
+    "\u03b8": "theta",
+    "\u03b9": "iota",
+    "\u03ba": "kappa",
+    "\u03bb": "lambda",
+    "\u03bc": "mu",
+    "\u03bd": "nu",
+    "\u03be": "xi",
+    "\u03bf": "omicron",
+    "\u03c0": "pi",
+    "\u03c1": "rho",
+    "\u03c3": "sigma",
+    "\u03c2": "sigma",
+    "\u03c4": "tau",
+    "\u03c5": "upsilon",
+    "\u03c6": "phi",
+    "\u03c7": "chi",
+    "\u03c8": "psi",
+    "\u03c9": "omega",
+    "\u0391": "alpha",
+    "\u0392": "beta",
+    "\u0393": "gamma",
+    "\u0394": "delta",
+    "\u0395": "epsilon",
+    "\u0396": "zeta",
+    "\u0397": "eta",
+    "\u0398": "theta",
+    "\u0399": "iota",
+    "\u039a": "kappa",
+    "\u039b": "lambda",
+    "\u039c": "mu",
+    "\u039d": "nu",
+    "\u039e": "xi",
+    "\u039f": "omicron",
+    "\u03a0": "pi",
+    "\u03a1": "rho",
+    "\u03a3": "sigma",
+    "\u03a4": "tau",
+    "\u03a5": "upsilon",
+    "\u03a6": "phi",
+    "\u03a7": "chi",
+    "\u03a8": "psi",
+    "\u03a9": "omega",
+  })
+
+  // Canonical symbols whose trailing ASCII letter corresponds to a Greek subunit
+  // word at the end of `gene.n` (e.g., GSK3B "glycogen synthase kinase 3 beta" ->
+  // GSK3β, TGFA -> TGF-α, IFNG -> IFN-γ). Gating on `gene.n` avoids collisions like
+  // EIF2S1 (eIF2α) vs EIF2A.
+  const GREEK_NAME_SUFFIX_TO_SYMBOL_LETTER = Object.freeze({
+    alpha: "A",
+    beta: "B",
+    gamma: "G",
+    delta: "D",
+    epsilon: "E",
+    zeta: "Z",
+    kappa: "K",
+    lambda: "L",
+    mu: "M",
+  })
+
+  // Common English words that happen to be canonical human gene symbols.
+  // They still match in ALL-CAPS via Tier 1, but are suppressed when written as
+  // ordinary lowercase or Title Case prose words in Tier 3.
+  const RELAXED_PROSE_STOPWORDS = new Set([
+    "bad",
+    "camp",
+    "cast",
+    "cat",
+    "chat",
+    "cope",
+    "max",
+    "met",
+    "palm",
+    "poll",
+    "rest",
+    "sell",
+    "set",
+    "she",
+    "ski",
+    "son",
+    "star",
+    "tank",
+    "was",
+  ])
+
+  const AMBIGUOUS_OWNER = Symbol("ambiguous")
 
   function normalizeSymbol(rawSymbol) {
     return String(rawSymbol || "")
@@ -17,7 +129,7 @@
   function normalizeBlocklistTerm(rawTerm) {
     return String(rawTerm || "")
       .trim()
-      .replace(/[\u2010-\u2015\u2212]/g, "-")
+      .replace(DASH_RE, "-")
       .toUpperCase()
   }
 
@@ -34,11 +146,36 @@
   function normalizeAliasKey(rawAlias) {
     return String(rawAlias || "")
       .trim()
-      .replace(/[\u2010-\u2015\u2212]/g, "-")
+      .replace(DASH_RE, "-")
   }
 
   function foldAliasTextForScan(rawText) {
-    return String(rawText || "").replace(/[\u2010-\u2015\u2212]/g, "-")
+    return String(rawText || "").replace(DASH_RE, "-")
+  }
+
+  function foldCompactKey(rawValue) {
+    const source = String(rawValue || "").trim()
+    if (!source) return ""
+    let out = ""
+    for (let i = 0; i < source.length; i += 1) {
+      const ch = source.charAt(i)
+      const greek = GREEK_TO_WORD[ch]
+      if (greek) {
+        out += greek
+        continue
+      }
+      if (ch === "-" || ch === " " || ch === "\t" || ch === "\n" || ch === "\r") continue
+      const code = ch.charCodeAt(0)
+      if ((code >= 0x2010 && code <= 0x2015) || code === 0x2212) continue
+      out += ch.toLowerCase()
+    }
+    return out
+  }
+
+  function isPluralizableWord(word) {
+    if (!PLURALIZABLE_WORD_RE.test(word)) return false
+    const last = word.charAt(word.length - 1)
+    return last !== "s" && last !== "x" && last !== "z"
   }
 
   function isUppercaseLetterCode(code) {
@@ -65,12 +202,44 @@
     )
   }
 
+  function isLetterOrNumber(text, index) {
+    if (index < 0 || index >= text.length) return false
+    return LETTER_OR_NUMBER_RE.test(text.charAt(index))
+  }
+
+  function isDashChar(ch) {
+    if (ch === "-") return true
+    const code = ch.charCodeAt(0)
+    return (code >= 0x2010 && code <= 0x2015) || code === 0x2212
+  }
+
+  function isRelaxedTokenChar(text, index) {
+    if (index < 0 || index >= text.length) return false
+    const ch = text.charAt(index)
+    if (LETTER_OR_NUMBER_RE.test(ch)) return true
+    if (isDashChar(ch) || ch === "/") {
+      if (index <= 0 || index >= text.length - 1) return false
+      return isLetterOrNumber(text, index - 1) && isLetterOrNumber(text, index + 1)
+    }
+    return false
+  }
+
   function hasLeftBoundary(text, index) {
     if (index <= 0) return true
     return !isLetterOrNumber(text, index - 1)
   }
 
   function hasRightBoundary(text, index) {
+    if (index >= text.length) return true
+    return !isLetterOrNumber(text, index)
+  }
+
+  function hasAliasLeftBoundary(text, index) {
+    if (index <= 0) return true
+    return !isLetterOrNumber(text, index - 1)
+  }
+
+  function hasAliasRightBoundary(text, index) {
     if (index >= text.length) return true
     return !isLetterOrNumber(text, index)
   }
@@ -133,6 +302,356 @@
       yield
     }
     return lookup
+  }
+
+  function isFastAsciiAlnumCode(code) {
+    return (
+      (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || (code >= 48 && code <= 57)
+    )
+  }
+
+  function isWordCharAt(source, index) {
+    if (index < 0 || index >= source.length) return false
+    const code = source.charCodeAt(index)
+    if (code < 128) return isFastAsciiAlnumCode(code)
+    return LETTER_OR_NUMBER_RE.test(source.charAt(index))
+  }
+
+  function isJoinableGap(source, from, to) {
+    if (from >= to) return true
+    for (let k = from; k < to; k += 1) {
+      const c = source.charCodeAt(k)
+      if (
+        c === 32 ||
+        c === 45 ||
+        c === 9 ||
+        c === 10 ||
+        c === 13 ||
+        (c >= 0x2010 && c <= 0x2015) ||
+        c === 0x2212
+      ) {
+        continue
+      }
+      return false
+    }
+    return true
+  }
+
+  // Tokenize text or a phrase into lowercase atomic words with exact UTF-16 offsets.
+  // Greek letters split into standalone word tokens ("interleukin-1β" -> ["interleukin","1","beta"],
+  // "transforming growth factor-β1" -> ["transforming","growth","factor","beta","1"]) so
+  // Greek-symbol and spelled-out forms share one normalized representation.
+  function tokenizePhraseWithOffsets(rawText) {
+    const source = String(rawText || "")
+    const len = source.length
+    const tokens = []
+    let i = 0
+    while (i < len) {
+      const code = source.charCodeAt(i)
+      if (code >= 0x0370 && code <= 0x03ff) {
+        const greek = GREEK_TO_WORD[source.charAt(i)]
+        if (greek) {
+          const prev = tokens.length ? tokens[tokens.length - 1] : null
+          tokens.push({
+            word: greek,
+            start: i,
+            end: i + 1,
+            joinableFromPrev: !!prev && isJoinableGap(source, prev.end, i),
+          })
+          i += 1
+          continue
+        }
+      }
+      if (!isWordCharAt(source, i)) {
+        i += 1
+        continue
+      }
+      const start = i
+      while (i < len) {
+        const curCode = source.charCodeAt(i)
+        if (curCode < 128) {
+          if (isFastAsciiAlnumCode(curCode)) {
+            i += 1
+            continue
+          }
+          // Keep internal slash/plus/comma/apostrophe inside biological tokens like "a/c", "h+/k+", "1,4", "5'"
+          if (
+            (curCode === 47 || curCode === 43 || curCode === 44) &&
+            i > start &&
+            i + 1 < len &&
+            isWordCharAt(source, i + 1) &&
+            !(source.charCodeAt(i + 1) >= 0x0370 && source.charCodeAt(i + 1) <= 0x03ff)
+          ) {
+            i += 1
+            continue
+          }
+          break
+        }
+        if (curCode >= 0x0370 && curCode <= 0x03ff && GREEK_TO_WORD[source.charAt(i)]) break
+        if (LETTER_OR_NUMBER_RE.test(source.charAt(i))) {
+          i += 1
+          continue
+        }
+        break
+      }
+      const prev = tokens.length ? tokens[tokens.length - 1] : null
+      tokens.push({
+        word: source.slice(start, i).toLowerCase(),
+        start,
+        end: i,
+        joinableFromPrev: !!prev && isJoinableGap(source, prev.end, start),
+      })
+    }
+    return tokens
+  }
+
+  function tokenizePhraseWords(rawText) {
+    const tokens = tokenizePhraseWithOffsets(rawText)
+    const words = new Array(tokens.length)
+    for (let i = 0; i < tokens.length; i += 1) {
+      words[i] = tokens[i].word
+    }
+    return words
+  }
+
+  function registerRelaxedToken(map, canonicalKeyOwners, key, symbol, kind) {
+    if (!key) return
+    const canonicalOwner = canonicalKeyOwners.get(key)
+    if (canonicalOwner && canonicalOwner !== symbol) return
+    const existing = map.get(key)
+    if (existing === AMBIGUOUS_OWNER) return
+    if (existing) {
+      if (existing.symbol !== symbol) {
+        map.set(key, AMBIGUOUS_OWNER)
+        return
+      }
+      // Same gene: upgrade kind if a more permissive classification arrives (name > word_alias > symbol/alias)
+      if (kind === "name" || (kind === "word_alias" && existing.kind !== "name")) {
+        existing.kind = kind
+      }
+      return
+    }
+    map.set(key, { symbol, kind })
+  }
+
+  function insertPhraseWords(rootNode, words, symbol, matchedBy) {
+    if (!Array.isArray(words) || words.length < 2) return
+    let node = rootNode
+    for (let i = 0; i < words.length; i += 1) {
+      const w = words[i]
+      let next = node.children.get(w)
+      if (!next) {
+        next = { children: new Map(), terminal: null }
+        node.children.set(w, next)
+      }
+      node = next
+    }
+    if (node.terminal === AMBIGUOUS_OWNER) return
+    if (node.terminal) {
+      if (node.terminal.symbol !== symbol) {
+        node.terminal = AMBIGUOUS_OWNER
+      }
+      return
+    }
+    node.terminal = { symbol, matchedBy }
+  }
+
+  function extractGreekBackedSymbolKey(symbol, geneName) {
+    if (!symbol || symbol.length < 3 || !geneName) return ""
+    const nameWords = tokenizePhraseWords(geneName)
+    if (nameWords.length < 2) return ""
+    const lastWord = nameWords[nameWords.length - 1]
+    const expectedLetter = GREEK_NAME_SUFFIX_TO_SYMBOL_LETTER[lastWord]
+    if (!expectedLetter) return ""
+    if (!symbol.endsWith(expectedLetter)) return ""
+    return foldCompactKey(symbol.slice(0, -1) + lastWord)
+  }
+
+  function collectNameVariants(rawName) {
+    const clean = String(rawName || "").trim()
+    if (!clean) return []
+    const variants = [clean]
+    if (clean.endsWith(")") && clean.includes("(")) {
+      const stripped = clean.replace(TRAILING_PARENS_RE, "").trim()
+      if (stripped && stripped.length >= 4 && stripped !== clean) {
+        variants.push(stripped)
+      }
+    }
+    const commaIdx = clean.indexOf(", ")
+    if (commaIdx >= 6) {
+      const prefix = clean.slice(0, commaIdx).trim()
+      if (prefix && prefix.includes(" ") && !variants.includes(prefix)) {
+        variants.push(prefix)
+      }
+    }
+    return variants
+  }
+
+  function* buildRelaxedIndexesSteps(geneMap) {
+    const safeGeneMap = geneMap && typeof geneMap === "object" ? geneMap : {}
+    const symbols = Object.keys(safeGeneMap)
+    const canonicalKeyOwners = new Map()
+    const relaxedTokenLookup = new Map()
+    const phraseTrieRoot = { children: new Map(), terminal: null }
+
+    // Pass 1: register canonical symbols so no alias of another gene can ever steal a canonical key.
+    for (let idx = 0; idx < symbols.length; idx += 1) {
+      const symbol = normalizeSymbol(symbols[idx])
+      if (!symbol) continue
+      const key = foldCompactKey(symbol)
+      if (key) {
+        if (!canonicalKeyOwners.has(key)) {
+          canonicalKeyOwners.set(key, symbol)
+        } else if (canonicalKeyOwners.get(key) !== symbol) {
+          canonicalKeyOwners.set(key, AMBIGUOUS_OWNER)
+        }
+        registerRelaxedToken(relaxedTokenLookup, canonicalKeyOwners, key, symbol, "symbol")
+      }
+      if ((idx & 7) === 7) yield
+    }
+
+    // Pass 2: register Greek-backed canonical symbols, official gene names (`gene.n`),
+    // and relaxed HGNC + curated aliases (`gene.a`) with strict multi-gene collision dropping.
+    for (let idx = 0; idx < symbols.length; idx += 1) {
+      const rawSymbol = symbols[idx]
+      const symbol = normalizeSymbol(rawSymbol)
+      const entry = safeGeneMap[rawSymbol]
+      if (!symbol || !entry || typeof entry !== "object") continue
+
+      const rawName = typeof entry.n === "string" ? entry.n.trim() : ""
+      if (rawName) {
+        const greekKey = extractGreekBackedSymbolKey(symbol, rawName)
+        if (greekKey && greekKey !== foldCompactKey(symbol)) {
+          registerRelaxedToken(relaxedTokenLookup, canonicalKeyOwners, greekKey, symbol, "symbol")
+        }
+
+        for (const nameVariant of collectNameVariants(rawName)) {
+          const words = tokenizePhraseWords(nameVariant)
+          if (words.length === 1) {
+            const singleWord = words[0]
+            if (singleWord.length >= 4 && singleWord !== foldCompactKey(symbol)) {
+              registerRelaxedToken(
+                relaxedTokenLookup,
+                canonicalKeyOwners,
+                singleWord,
+                symbol,
+                "name",
+              )
+              if (isPluralizableWord(singleWord) && singleWord.length >= 5) {
+                registerRelaxedToken(
+                  relaxedTokenLookup,
+                  canonicalKeyOwners,
+                  `${singleWord}s`,
+                  symbol,
+                  "name",
+                )
+              }
+            }
+          } else if (words.length >= 2) {
+            insertPhraseWords(phraseTrieRoot, words, symbol, "name")
+            const lastWord = words[words.length - 1]
+            if (isPluralizableWord(lastWord)) {
+              const pluralWords = words.slice(0, -1)
+              pluralWords.push(`${lastWord}s`)
+              insertPhraseWords(phraseTrieRoot, pluralWords, symbol, "name")
+            }
+          }
+        }
+      }
+
+      const aliases = Array.isArray(entry.a) ? entry.a : []
+      for (const rawAlias of aliases) {
+        const cleanAlias = normalizeAliasKey(rawAlias)
+        if (!cleanAlias) continue
+        // Register compact form first so cross-gene collisions between hyphenated and
+        // unhyphenated spellings (e.g. "DUP-1" vs "dup1", or "P-gp" vs canonical "PGP")
+        // are tracked uniformly before inserting into the relaxed phrase trie.
+        const compact = foldCompactKey(cleanAlias)
+        const isWordAlias =
+          !/\s/.test(cleanAlias) &&
+          cleanAlias.length >= 5 &&
+          PURE_ASCII_LETTERS_RE.test(cleanAlias) &&
+          ASCII_LOWER_RE.test(cleanAlias)
+        if (!/\s/.test(cleanAlias) && compact && compact.length >= 2) {
+          registerRelaxedToken(
+            relaxedTokenLookup,
+            canonicalKeyOwners,
+            compact,
+            symbol,
+            isWordAlias ? "word_alias" : "alias",
+          )
+          if (isWordAlias && isPluralizableWord(compact)) {
+            registerRelaxedToken(
+              relaxedTokenLookup,
+              canonicalKeyOwners,
+              `${compact}s`,
+              symbol,
+              "word_alias",
+            )
+          }
+        }
+      }
+
+      if ((idx & 1) === 1) yield
+    }
+
+    // Pass 3: register multi-word/hyphenated aliases into phraseTrieRoot only when their
+    // compact key is uniquely owned by this gene (never leaking a colliding hyphenated form).
+    for (let idx = 0; idx < symbols.length; idx += 1) {
+      const rawSymbol = symbols[idx]
+      const symbol = normalizeSymbol(rawSymbol)
+      const entry = safeGeneMap[rawSymbol]
+      if (!symbol || !entry || typeof entry !== "object") continue
+      const aliases = Array.isArray(entry.a) ? entry.a : []
+      for (const rawAlias of aliases) {
+        const cleanAlias = normalizeAliasKey(rawAlias)
+        if (!cleanAlias) continue
+        const words = tokenizePhraseWords(cleanAlias)
+        if (words.length < 2) continue
+        const compact = foldCompactKey(cleanAlias)
+        const canonicalOwner = compact ? canonicalKeyOwners.get(compact) : null
+        if (canonicalOwner && canonicalOwner !== symbol) continue
+        const tokenOwner = compact ? relaxedTokenLookup.get(compact) : null
+        if (tokenOwner === AMBIGUOUS_OWNER) continue
+        if (tokenOwner && tokenOwner.symbol !== symbol) continue
+        insertPhraseWords(phraseTrieRoot, words, symbol, "alias")
+        const lastWord = words[words.length - 1]
+        if (isPluralizableWord(lastWord)) {
+          const pluralWords = words.slice(0, -1)
+          pluralWords.push(`${lastWord}s`)
+          insertPhraseWords(phraseTrieRoot, pluralWords, symbol, "alias")
+        }
+      }
+      if ((idx & 7) === 7) yield
+    }
+
+    return { relaxedTokenLookup, phraseTrieRoot }
+  }
+
+  function isEligibleRelaxedTokenSurface(surfaceText, entryKind) {
+    if (entryKind === "name" || entryKind === "word_alias") return true
+    if (!surfaceText) return false
+    if (DIGIT_RE.test(surfaceText)) return true
+    if (GREEK_CHAR_RE.test(surfaceText)) return true
+    if (surfaceText.includes("-") || surfaceText.includes("/")) return true
+    if (DASH_RE.test(surfaceText)) {
+      DASH_RE.lastIndex = 0
+      return true
+    }
+    const hasUpper = ASCII_UPPER_RE.test(surfaceText)
+    const hasLower = ASCII_LOWER_RE.test(surfaceText)
+    // All-uppercase token (e.g. OCT4, CD85I, REPRIMO)
+    if (hasUpper && !hasLower) return true
+    // Internal uppercase letter (CamelCase/mixed-case like cGAS, GzmK, RhoA, pRb, mTOR)
+    if (hasUpper && hasLower && ASCII_UPPER_RE.test(surfaceText.slice(1))) return true
+    // Pure Title Case or lowercase ASCII word
+    const lowered = surfaceText.toLowerCase()
+    if (RELAXED_PROSE_STOPWORDS.has(lowered)) return false
+    // Title Case biological tokens (e.g. Htt, Myc, Fos, Akt, Bax, Gzmk, Reprimo)
+    if (hasUpper && hasLower && surfaceText.length >= 3) return true
+    // All-lowercase pure-letter tokens: require no uppercase-only acronym collision noise
+    // (names and lowercase/mixed-case word aliases already returned true above).
+    return false
   }
 
   function compareCandidateLists(left, right) {
@@ -202,6 +721,8 @@
             index: runOffset + start,
             length: cursor - start,
             text: source.slice(start, cursor),
+            matchedBy: "symbol",
+            priority: 1,
           })
         }
       }
@@ -242,21 +763,6 @@
     return matches
   }
 
-  function isLetterOrNumber(text, index) {
-    if (index < 0 || index >= text.length) return false
-    return LETTER_OR_NUMBER_RE.test(text.charAt(index))
-  }
-
-  function hasAliasLeftBoundary(text, index) {
-    if (index <= 0) return true
-    return !isLetterOrNumber(text, index - 1)
-  }
-
-  function hasAliasRightBoundary(text, index) {
-    if (index >= text.length) return true
-    return !isLetterOrNumber(text, index)
-  }
-
   function collectAliasCandidates(text, trieRoot, aliasLookup) {
     const source = String(text || "")
     if (!source || !trieRoot || !aliasLookup) return []
@@ -289,6 +795,7 @@
               length: cursor - index,
               text: source.slice(index, cursor),
               matchedBy: "alias",
+              priority: 2,
             }
           }
         }
@@ -306,17 +813,128 @@
     return matches
   }
 
+  function lookupRelaxedRunSegment(segment, offset, relaxedTokenLookup) {
+    const key = foldCompactKey(segment)
+    if (!key) return null
+    const entry = relaxedTokenLookup.get(key)
+    if (!entry || entry === AMBIGUOUS_OWNER) return null
+    if (!isEligibleRelaxedTokenSurface(segment, entry.kind)) return null
+    return {
+      symbol: entry.symbol,
+      index: offset,
+      length: segment.length,
+      text: segment,
+      matchedBy: entry.kind === "name" ? "name" : entry.kind === "symbol" ? "symbol" : "alias",
+      priority: 3,
+    }
+  }
+
+  function collectRelaxedRunCandidates(runText, runOffset, relaxedTokenLookup) {
+    const whole = lookupRelaxedRunSegment(runText, runOffset, relaxedTokenLookup)
+    if (whole) return [whole]
+    // If the run contains dashes (e.g. "Cdk1-dependent" or "Egr-1-mediated"), check
+    // dash-bounded sub-spans so biological prefixes still highlight cleanly.
+    const boundaries = [0]
+    for (let i = 0; i < runText.length; i += 1) {
+      if (isDashChar(runText.charAt(i))) {
+        boundaries.push(i)
+        boundaries.push(i + 1)
+      }
+    }
+    if (boundaries.length === 1) return []
+    boundaries.push(runText.length)
+
+    const candidates = []
+    for (let a = 0; a < boundaries.length; a += 2) {
+      const start = boundaries[a]
+      for (let b = a + 1; b < boundaries.length; b += 2) {
+        const end = boundaries[b]
+        if (start === 0 && end === runText.length) continue
+        if (end <= start) continue
+        const sub = runText.slice(start, end)
+        const hit = lookupRelaxedRunSegment(sub, runOffset + start, relaxedTokenLookup)
+        if (hit) candidates.push(hit)
+      }
+    }
+    return selectBestRunCandidates(candidates)
+  }
+
+  function collectRelaxedTokenCandidates(text, relaxedTokenLookup) {
+    const source = String(text || "")
+    if (!source || !relaxedTokenLookup || relaxedTokenLookup.size === 0) return []
+    const matches = []
+    let index = 0
+    while (index < source.length) {
+      if (!isLetterOrNumber(source, index) || !hasLeftBoundary(source, index)) {
+        index += 1
+        continue
+      }
+      let runEnd = index
+      while (runEnd < source.length && isRelaxedTokenChar(source, runEnd)) {
+        runEnd += 1
+      }
+      if (!hasRightBoundary(source, runEnd)) {
+        index = Math.max(runEnd, index + 1)
+        continue
+      }
+      const runText = source.slice(index, runEnd)
+      const runMatches = collectRelaxedRunCandidates(runText, index, relaxedTokenLookup)
+      if (runMatches.length) {
+        matches.push(...runMatches)
+      }
+      index = Math.max(runEnd, index + 1)
+    }
+    return matches
+  }
+
+  function collectPhraseCandidates(text, phraseTrieRoot) {
+    const source = String(text || "")
+    if (!source || !phraseTrieRoot || phraseTrieRoot.children.size === 0) return []
+    const tokens = tokenizePhraseWithOffsets(source)
+    if (tokens.length < 2) return []
+    const matches = []
+
+    for (let startIdx = 0; startIdx < tokens.length; startIdx += 1) {
+      let node = phraseTrieRoot.children.get(tokens[startIdx].word)
+      if (!node) continue
+      let best = null
+      for (let endIdx = startIdx + 1; endIdx < tokens.length; endIdx += 1) {
+        if (!tokens[endIdx].joinableFromPrev) break
+        node = node.children.get(tokens[endIdx].word)
+        if (!node) break
+        if (node.terminal && node.terminal !== AMBIGUOUS_OWNER) {
+          const spanStart = tokens[startIdx].start
+          const spanEnd = tokens[endIdx].end
+          if (hasAliasLeftBoundary(source, spanStart) && hasAliasRightBoundary(source, spanEnd)) {
+            best = {
+              symbol: node.terminal.symbol,
+              index: spanStart,
+              length: spanEnd - spanStart,
+              text: source.slice(spanStart, spanEnd),
+              matchedBy: node.terminal.matchedBy,
+              priority: 4,
+            }
+          }
+        }
+      }
+      if (best) {
+        matches.push(best)
+      }
+    }
+    return matches
+  }
+
   function foldBlocklistTextForScan(rawText) {
     const source = String(rawText || "")
     let folded = ""
     const originalStarts = []
     const originalEnds = []
 
-    for (let index = 0; index < source.length;) {
+    for (let index = 0; index < source.length; ) {
       const codePoint = source.codePointAt(index)
       const character = String.fromCodePoint(codePoint)
       const characterEnd = index + character.length
-      const normalized = character.replace(/[\u2010-\u2015\u2212]/g, "-").toUpperCase()
+      const normalized = character.replace(DASH_RE, "-").toUpperCase()
       folded += normalized
       for (let offset = 0; offset < normalized.length; offset += 1) {
         originalStarts.push(index)
@@ -390,15 +1008,19 @@
       if (!symbol) continue
       if (geneMap && !geneMap[symbol]) continue
       const candidateText = String(candidate.text || symbol)
-      const candidateKey = normalizeSymbol(candidateText)
+      const candidateKey = normalizeBlocklistTerm(candidateText)
       if (blocklist.has(candidateKey) || blocklist.has(symbol)) continue
-      accepted.push({
+      const out = {
         symbol,
         index: Number(candidate.index || 0),
         length: Number(candidate.length || symbol.length),
         text: candidateText,
         matchedBy: String(candidate.matchedBy || "symbol"),
-      })
+      }
+      if (typeof candidate.priority === "number") {
+        out.priority = candidate.priority
+      }
+      accepted.push(out)
     }
 
     return accepted
@@ -411,7 +1033,10 @@
       if (leftIndex !== rightIndex) return leftIndex - rightIndex
       const leftLength = Number(left && left.length) || 0
       const rightLength = Number(right && right.length) || 0
-      return rightLength - leftLength
+      if (leftLength !== rightLength) return rightLength - leftLength
+      const leftPriority = Number(left && left.priority) || 99
+      const rightPriority = Number(right && right.priority) || 99
+      return leftPriority - rightPriority
     })
   }
 
@@ -426,12 +1051,37 @@
     return false
   }
 
+  function resolveLayeredMatches(candidates) {
+    // Longest span wins so full gene names like "AKT1 substrate 1" (AKT1S1) beat
+    // embedded shorter symbols ("AKT1"). On equal length, lower tier priority wins
+    // (Tier 1 exact symbol > Tier 2 exact alias > Tier 3 relaxed token > Tier 4 phrase).
+    const ranked = [...candidates].sort((left, right) => {
+      const lenDiff = (Number(right.length) || 0) - (Number(left.length) || 0)
+      if (lenDiff !== 0) return lenDiff
+      const prioDiff = (Number(left.priority) || 99) - (Number(right.priority) || 99)
+      if (prioDiff !== 0) return prioDiff
+      return (Number(left.index) || 0) - (Number(right.index) || 0)
+    })
+    const accepted = []
+    for (const candidate of ranked) {
+      if (overlapsAccepted(candidate, accepted)) continue
+      accepted.push({
+        symbol: candidate.symbol,
+        index: candidate.index,
+        length: candidate.length,
+        text: candidate.text,
+        matchedBy: candidate.matchedBy,
+      })
+    }
+    return sortCandidates(accepted)
+  }
+
   function createGeneMatcher(geneMap, options) {
     return finishSteps(createGeneMatcherSteps(geneMap, options))
   }
 
   // One lexical implementation, two schedulers. Cached recognition must not
-  // turn building the 19k-gene tries into a long host-rendering task.
+  // turn building the 19k-gene indexes into a long host-rendering task.
   function createGeneMatcherCooperatively(geneMap, options, windowRef = root) {
     const steps = createGeneMatcherSteps(geneMap, options)
     return new Promise((resolve, reject) => {
@@ -445,17 +1095,10 @@
           let count = 0
           const loaded = windowRef.document?.readyState === "complete"
           const sliceBudgetMs = loaded ? 4 : 8
-          // Required startup cannot pay a scheduling delay for each 32-token
-          // chunk: on busy chat pages that stretches a small build into minutes.
-          // Use at most 4 ms per yielding task after load, without an idle gate.
-          // Stay below half a 60-Hz frame and stop earlier if idle time runs out.
-          // Smaller quanta pay Chrome's idle rescheduling gap for every chunk.
           while (
             now() - start < sliceBudgetMs &&
             (loaded || !deadline || deadline.timeRemaining() > 2)
           ) {
-            // Checking the clock for each trie character/token costs more than
-            // inserting it. Amortize checks over a bounded 32-token chunk.
             do {
               const step = steps.next()
               if (step.done) {
@@ -478,11 +1121,8 @@
     const safeGeneMap = geneMap && typeof geneMap === "object" ? geneMap : {}
     const exactTrie = yield* buildTrieSteps(Object.keys(safeGeneMap))
     const aliasLookup = yield* buildAliasLookupSteps(safeGeneMap)
-    // Fence: alias hover matching must stay case-sensitive. The extension's job is
-    // to instrument symbol-like tokens, not to reinterpret ordinary English prose
-    // after case-folding it into an all-caps gene namespace. Upstream publication
-    // should emit the exact alias spellings we want to recognize on-page.
     const aliasTrie = yield* buildTrieSteps(Object.keys(aliasLookup), normalizeAliasKey)
+    const { relaxedTokenLookup, phraseTrieRoot } = yield* buildRelaxedIndexesSteps(safeGeneMap)
     const blocklist = normalizeBlocklist(options && options.blocklist)
     const blocklistTrie = blocklist.size
       ? yield* buildTrieSteps([...blocklist], normalizeBlocklistTerm)
@@ -493,25 +1133,39 @@
     })
     return {
       collectCandidates(text) {
-        return collectCandidates(text, exactTrie)
+        return collectCandidates(text, exactTrie).map(({ symbol, index, length, text: t }) => ({
+          symbol,
+          index,
+          length,
+          text: t,
+        }))
       },
       collectAliasCandidates(text) {
-        return collectAliasCandidates(text, aliasTrie, aliasLookup)
+        return collectAliasCandidates(text, aliasTrie, aliasLookup).map(
+          ({ symbol, index, length, text: t, matchedBy }) => ({
+            symbol,
+            index,
+            length,
+            text: t,
+            matchedBy,
+          }),
+        )
       },
       filterCandidates(candidates) {
-        return filterCandidates(candidates, matcherOptions)
+        return filterCandidates(candidates, matcherOptions).map(
+          ({ symbol, index, length, text: t, matchedBy }) => ({
+            symbol,
+            index,
+            length,
+            text: t,
+            matchedBy,
+          }),
+        )
       },
       hasBlocklist() {
         return !!blocklistTrie
       },
       findMatches(text, surroundings = null) {
-        // A blocklist entry protects its complete source span. This is stronger
-        // than candidate equality: APC/C suppresses the otherwise-valid APC
-        // symbol inside it, while a standalone APC remains eligible.
-        // `surroundings` is the visible text just before and after this text node
-        // (B-1005): a page that writes PIP<sub>3</sub> splits the protected phrase
-        // PIP3 across two nodes. Only protected phrases read it; gene candidates
-        // still come from this node's own text.
         const before = String(surroundings?.before || "")
         const after = String(surroundings?.after || "")
         const blockedSpans =
@@ -520,20 +1174,16 @@
                 Object.assign({}, span, { index: span.index - before.length }),
               )
             : collectBlockedSpans(text, blocklistTrie)
-        const acceptedExact = sortCandidates(
-          filterCandidates(collectCandidates(text, exactTrie), matcherOptions),
-        ).filter((candidate) => !overlapsBlockedSpan(candidate, blockedSpans))
-        const aliasCandidates = sortCandidates(
-          filterCandidates(collectAliasCandidates(text, aliasTrie, aliasLookup), matcherOptions),
-        ).filter((candidate) => !overlapsBlockedSpan(candidate, blockedSpans))
-        // Fence: exact canonical symbols win. The alias layer only fills empty spans so
-        // `NFKB1` still beats `NF-κB`-style convenience names when both could plausibly fire.
-        const accepted = [...acceptedExact]
-        for (const candidate of aliasCandidates) {
-          if (overlapsAccepted(candidate, accepted)) continue
-          accepted.push(candidate)
-        }
-        return sortCandidates(accepted)
+        const allCandidates = [
+          ...collectCandidates(text, exactTrie),
+          ...collectAliasCandidates(text, aliasTrie, aliasLookup),
+          ...collectRelaxedTokenCandidates(text, relaxedTokenLookup),
+          ...collectPhraseCandidates(text, phraseTrieRoot),
+        ]
+        const surviving = filterCandidates(allCandidates, matcherOptions).filter(
+          (candidate) => !overlapsBlockedSpan(candidate, blockedSpans),
+        )
+        return resolveLayeredMatches(surviving)
       },
     }
   }
@@ -544,6 +1194,8 @@
     collectCandidates,
     collectAliasCandidates,
     filterCandidates,
+    foldCompactKey,
+    tokenizePhraseWords,
     createGeneMatcher,
     createGeneMatcherCooperatively,
   }
