@@ -12,6 +12,10 @@ draft: false
 
 ## Unreleased
 
+## 0.5.14 - 2026-12-06
+
+- Fixed overly broad highlighter string matching
+
 ## 0.5.13 - 2026-12-06
 
 - Added size options for hover cards in the extension settings

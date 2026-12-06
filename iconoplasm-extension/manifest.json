@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "105",
   "name": "Iconoplasm",
-  "version": "0.5.13",
+  "version": "0.5.14",
   "description": "Iconoplasm is a browser extension that shows an anthropomorphic character for every human gene symbol on any web page.",
   "permissions": ["storage"],
   "host_permissions": [
