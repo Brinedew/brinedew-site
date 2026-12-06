@@ -90,27 +90,29 @@ Canonical path:
 - GUI surface: `D:\Coding\Iconoplasm` -> Website Ops -> Store publish
 - GitHub Actions workflow: `.github/workflows/publish-iconoplasm-firefox.yml`
 - GitHub Actions workflow: `.github/workflows/publish-iconoplasm-edge.yml`
+- GitHub Actions workflow: `.github/workflows/publish-iconoplasm-chrome.yml`
 
-What the GUI-confirmed Firefox + Edge release does:
+What the GUI-confirmed Firefox + Edge + Chrome release does:
 
 - bumps `iconoplasm-extension/manifest.json` to the next requested version
 - prepends `iconoplasm-extension/PATCH_NOTES.md` (projected into Quartz's `/docs/patch-notes` during site builds)
 - rebuilds the public Chrome developer package and updates its release metadata in an isolated git worktree of `origin/main`
 - commits the manifest, patch notes, release metadata, and public package
 - pushes the release commit to `main`
-- pins a release tag and dispatches both store workflows from that exact commit
+- pins a release tag and dispatches all three store workflows (Firefox, Edge, Chrome) from that exact commit
 - waits for exact-commit CI, including public-package source parity
 - prepares and seals one immutable release containing the exact tested bundles
-- downloads and hash-verifies those bundles in both store jobs without rebuilding
+- downloads and hash-verifies those bundles in all three store jobs without rebuilding
 - submits Firefox to AMO for signing/review
 - submits Edge to Microsoft Edge Add-ons for package validation and review
+- submits Chrome to Chrome Web Store API v2 (`scripts/publish-iconoplasm-chrome.mjs`) for review
 - uploads store package artifacts back to the workflow runs
 
 Publish guard:
 
 - the workflow is `workflow_dispatch` only
 - the workflow requires the exact phrase `YES, I AM A HUMAN, PUBLISH ICONOPLASM`
-- the supported trigger is the Iconoplasm GUI button labeled for the next version and `Firefox + Edge`
+- the supported trigger is the Iconoplasm GUI button labeled for the next version and `Firefox, Edge, Chrome`
 - do not trigger store publish from unattended CLI, LLM, scheduled job, website deploy automation, push, or cron
 
 Required GitHub repository secrets:
@@ -119,18 +121,17 @@ Required GitHub repository secrets:
 - `AMO_JWT_SECRET`
 - `EDGE_ADDONS_CLIENT_ID`
 - `EDGE_ADDONS_API_KEY`
+- `CHROME_WEB_STORE_PUBLISHER_ID`
+- `CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON`
 
 Notes:
 
 - `manifest.json` now carries the Gecko ID `iconoplasm@brinedew.bio`, which Firefox signing requires
 - Edge Product ID is `b8547df3-4156-4b56-b7dc-3752347b6794`
+- Chrome Web Store Item ID is `hphoofaocpclmdnhknicfpfjleifpppj`
 - the workflows are manual on purpose so a website push does not accidentally submit a store build
 
-Chrome Web Store publishing remains human-dashboard only. Upload the exact
-versioned Chrome developer package committed by the GUI release transaction at
-`quartz/static/iconoplasm/downloads/iconoplasm-extension-v<version>.zip`; do not
-rebuild it with the default validation command. There is no automated Chrome
-publish runner here.
+Manual Chrome Web Store fallback: if you ever need to upload manually in the Chrome Web Store Developer Dashboard, upload the exact versioned Chrome developer package committed by the GUI release transaction at `quartz/static/iconoplasm/downloads/iconoplasm-extension-v<version>.zip`; do not rebuild it with the default validation command.
 
 Safari publishing is not another browser ZIP upload.
 `pnpm run package:iconoplasm-safari` creates validation output only. App Store

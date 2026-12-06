@@ -1,0 +1,122 @@
+name: Publish Iconoplasm Chrome extension
+
+# Store publish is deliberately workflow_dispatch-only. The supported trigger
+# surface is the local Iconoplasm GUI's human release gate, not pushes, cron, or
+# unattended LLM/CLI automation.
+on:
+  workflow_dispatch:
+    inputs:
+      human_confirmation:
+        description: "Type exactly: YES, I AM A HUMAN, PUBLISH ICONOPLASM"
+        required: true
+        type: string
+      expected_version:
+        description: Version declared by the human publisher authority
+        required: true
+        type: string
+      expected_commit:
+        description: Exact source commit approved by the Iconoplasm GUI
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  # Firefox, Edge, and Chrome consume one immutable archive. Keep the whole
+  # publish transaction serial so callers cannot race on the release draft.
+  group: iconoplasm-store-release-${{ inputs.expected_version }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-release:
+    uses: ./.github/workflows/prepare-iconoplasm-release.yml
+    with:
+      expected_version: ${{ inputs.expected_version }}
+      expected_commit: ${{ inputs.expected_commit }}
+      human_confirmation: ${{ inputs.human_confirmation }}
+  publish-chrome:
+    needs: prepare-release
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    env:
+      CHROME_WEB_STORE_ITEM_ID: hphoofaocpclmdnhknicfpfjleifpppj
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.expected_commit }}
+
+      - name: Confirm human publish intent
+        shell: bash
+        env:
+          HUMAN_CONFIRMATION: ${{ inputs.human_confirmation }}
+        run: |
+          if [ "$HUMAN_CONFIRMATION" != "YES, I AM A HUMAN, PUBLISH ICONOPLASM" ]; then
+            echo "Chrome Web Store publish requires the exact human confirmation phrase from the Iconoplasm GUI." >&2
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Set up pnpm
+        run: corepack enable
+
+      - name: Check Chrome Web Store secrets
+        shell: bash
+        env:
+          CHROME_WEB_STORE_PUBLISHER_ID: ${{ secrets.CHROME_WEB_STORE_PUBLISHER_ID }}
+          CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$CHROME_WEB_STORE_PUBLISHER_ID" ]; then
+            echo "Missing GitHub secret CHROME_WEB_STORE_PUBLISHER_ID." >&2
+            exit 1
+          fi
+          if [ -z "$CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "Missing GitHub secret CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON (Google Cloud service account JSON key linked in Chrome Web Store Developer Dashboard -> Account)." >&2
+            exit 1
+          fi
+
+      - name: Verify human publisher authority
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          node ./scripts/verify-iconoplasm-publisher-authority.mjs --expected="$EXPECTED_VERSION"
+
+      - name: Require successful Build and Test for this release commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node ./scripts/wait-for-iconoplasm-release-ci.mjs
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download and verify the sealed release bundles
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: node ./scripts/iconoplasm-release-bundle.mjs download
+
+      - name: Upload and submit package to Chrome Web Store (API v2)
+        env:
+          CHROME_WEB_STORE_PUBLISHER_ID: ${{ secrets.CHROME_WEB_STORE_PUBLISHER_ID }}
+          CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.CHROME_WEB_STORE_SERVICE_ACCOUNT_JSON }}
+          CHROME_ZIP_PATH: iconoplasm-extension/dist/iconoplasm-extension-v${{ inputs.expected_version }}.zip
+        run: node ./scripts/publish-iconoplasm-chrome.mjs
+
+      - name: Upload Chrome submission bundle
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iconoplasm-chrome-package
+          path: iconoplasm-extension/dist/iconoplasm-extension-v*.zip
+          if-no-files-found: error
