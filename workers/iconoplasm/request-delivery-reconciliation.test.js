@@ -246,3 +246,44 @@ test(
     assert.equal(failed.discord_status, "failed")
   },
 )
+
+test(
+  "stale sending Discord leases are reclaimed to retry while fresh in-flight sends stay untouched",
+  { timeout: 60000 },
+  async (t) => {
+    const db = await migratedDatabase(t)
+    await db
+      .prepare(
+        `INSERT INTO icono_generation_requests(
+           id,gene_symbol,requester_user_id,status,created_at,fulfilled_asset_sha256,fulfilled_at
+         ) VALUES
+           (1,'WNT7A','reader','delivery_pending',datetime('now','-6 hours'),printf('%064x',1),datetime('now','-6 hours')),
+           (2,'WNT7A','reader','delivery_pending',datetime('now','-1 minute'),printf('%064x',2),datetime('now','-1 minute'))`,
+      )
+      .run()
+    await db
+      .prepare(
+        `INSERT INTO icono_request_notifications(
+           notification_key,request_id,requester_user_id,gene_symbol,discord_status,
+           fulfilled_asset_sha256,fulfillment_publication_id,discord_last_attempt_at
+         ) VALUES
+           ('n-stale',1,'reader','WNT7A','sending',printf('%064x',1),'g1',datetime('now','-10 minutes')),
+           ('n-fresh',2,'reader','WNT7A','sending',printf('%064x',2),'g2',datetime('now','-1 minute'))`,
+      )
+      .run()
+
+    const result = await reconcileDeliveryBacklog(db)
+
+    assert.equal(result.reclaimed_sending, 1)
+    assert.equal(result.finalized, 0)
+    const rows = await db
+      .prepare(
+        "SELECT request_id, discord_status, discord_next_attempt_at, discord_error FROM icono_request_notifications ORDER BY request_id",
+      )
+      .all()
+    assert.equal(rows.results[0].discord_status, "retry")
+    assert.equal(rows.results[0].discord_next_attempt_at, "")
+    assert.equal(rows.results[0].discord_error, "stale_sending_lease_reclaimed")
+    assert.equal(rows.results[1].discord_status, "sending")
+  },
+)

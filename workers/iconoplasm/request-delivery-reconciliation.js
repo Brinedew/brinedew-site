@@ -4,14 +4,23 @@ import {
 } from "../lib/iconoplasm-discord-outbox.js"
 
 export const DELIVERY_RECONCILIATION_BATCH_SIZE = 50
+export const STALE_SENDING_LEASE_MS = 5 * 60 * 1000
 const DELIVERY_FAILED_NOTE =
   "The Discord message could not be delivered; the portrait is published and available on the gene page."
+const STALE_SENDING_ERROR = "stale_sending_lease_reclaimed"
 const DELIVERY_FAILED_AFTER_MS = 24 * 60 * 60 * 1000
 const OPEN_OUTBOX_STATUSES_SQL = openDiscordOutboxStorageStatuses(
   DISCORD_OUTBOX_TABLES.REQUEST_FULFILLMENT,
 )
   .map((status) => `'${status}'`)
   .join(", ")
+
+function parseSqliteUtcMs(value) {
+  const raw = String(value || "").trim()
+  if (!raw) return Number.NaN
+  if (raw.includes("T") || raw.endsWith("Z")) return Date.parse(raw)
+  return Date.parse(`${raw.replace(" ", "T")}Z`)
+}
 
 // Two bounded ranges use the existing (status, created_at, id) index; splitting
 // equal timestamps avoids SQLite scanning the entire equal-time prefix. Inspect
@@ -53,6 +62,7 @@ export async function reconcileDeliveryBacklog(db) {
       : { created_at: "", request_id: 0 }
   const statements = []
   let abandonedIds = []
+  let staleSendingIds = []
   if (rows.length) {
     const ids = rows.map((row) => row.id)
     const receipt = await db
@@ -63,6 +73,8 @@ export async function reconcileDeliveryBacklog(db) {
              ${OPEN_OUTBOX_STATUSES_SQL}
            ) THEN 1 ELSE 0 END) AS any_open,
            MAX(CASE WHEN discord_status = 'failed' THEN 1 ELSE 0 END) AS any_failed,
+           MAX(CASE WHEN discord_status = 'sending' THEN 1 ELSE 0 END) AS any_sending,
+           MIN(CASE WHEN discord_status = 'sending' THEN COALESCE(discord_last_attempt_at, created_at) END) AS oldest_sending_attempt,
            MAX(COALESCE(discord_last_attempt_at, created_at)) AS last_attempt
          FROM icono_request_notifications
          WHERE request_id IN (${ids.map(() => "?").join(",")})
@@ -70,8 +82,11 @@ export async function reconcileDeliveryBacklog(db) {
       )
       .bind(...ids)
       .all()
-    const cutoff = Date.now() - DELIVERY_FAILED_AFTER_MS
-    abandonedIds = (receipt.results || [])
+    const nowMs = Date.now()
+    const cutoff = nowMs - DELIVERY_FAILED_AFTER_MS
+    const staleSendingCutoff = nowMs - STALE_SENDING_LEASE_MS
+    const receiptRows = receipt.results || []
+    abandonedIds = receiptRows
       .filter(
         (state) =>
           Number(state.any_failed) === 1 &&
@@ -79,8 +94,20 @@ export async function reconcileDeliveryBacklog(db) {
           Number(state.any_sent) === 0,
       )
       .filter((state) => {
-        const lastAttempt = Date.parse(String(state.last_attempt || ""))
+        const lastAttempt = parseSqliteUtcMs(state.last_attempt)
         return Number.isFinite(lastAttempt) && lastAttempt <= cutoff
+      })
+      .map((state) => Number(state.request_id))
+      .filter((id) => Number.isSafeInteger(id) && id > 0)
+    // If a Worker isolate died or timed out mid-Discord-send, its outbox row
+    // stays in `sending` forever and blocks both delivery retries and request
+    // finalization. Reclaim any `sending` claim older than STALE_SENDING_LEASE_MS
+    // back to `retry` so the next scheduled pass sends the DM and closes the row.
+    staleSendingIds = receiptRows
+      .filter((state) => Number(state.any_sending) === 1 && Number(state.any_sent) === 0)
+      .filter((state) => {
+        const oldestSending = parseSqliteUtcMs(state.oldest_sending_attempt)
+        return Number.isFinite(oldestSending) && oldestSending <= staleSendingCutoff
       })
       .map((state) => Number(state.request_id))
       .filter((id) => Number.isSafeInteger(id) && id > 0)
@@ -125,6 +152,26 @@ export async function reconcileDeliveryBacklog(db) {
         .bind(DELIVERY_FAILED_NOTE, ...abandonedIds),
     )
   }
+  let staleSendingStatementIndex = -1
+  if (staleSendingIds.length) {
+    staleSendingStatementIndex = statements.length
+    statements.push(
+      db
+        .prepare(
+          `UPDATE icono_request_notifications
+      SET discord_status = 'retry',
+          discord_next_attempt_at = '',
+          discord_error = CASE
+            WHEN TRIM(COALESCE(discord_error, '')) = '' THEN ?
+            ELSE discord_error
+          END
+      WHERE request_id IN (${staleSendingIds.map(() => "?").join(",")})
+        AND discord_status = 'sending'
+      RETURNING request_id`,
+        )
+        .bind(STALE_SENDING_ERROR, ...staleSendingIds),
+    )
+  }
   if (cursor.created_at !== next.created_at || cursor.request_id !== next.request_id)
     statements.push(
       db
@@ -142,6 +189,8 @@ export async function reconcileDeliveryBacklog(db) {
     finalized: rows.length ? results[0].results.length : 0,
     delivered_unnotified:
       abandonedStatementIndex >= 0 ? results[abandonedStatementIndex].results.length : 0,
+    reclaimed_sending:
+      staleSendingStatementIndex >= 0 ? results[staleSendingStatementIndex].results.length : 0,
     considered: rows.length,
     pending_request_ids: [],
   }
