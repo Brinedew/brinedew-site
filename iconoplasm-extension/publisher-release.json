@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
-  "version": "0.5.12",
-  "minimum_supported_version": "0.5.11",
+  "version": "0.5.13",
+  "minimum_supported_version": "0.5.12",
   "declared_by": "iconoplasm-gui-human-release",
-  "declared_at": "2026-12-06T03:57:07.040203Z",
-  "publisher_action_id": "87c0e5d5-c2bf-49a8-bb39-b25fc1cafee8",
+  "declared_at": "2026-12-06T06:48:42.189265Z",
+  "publisher_action_id": "b56a66bf-a55f-4a01-8765-52a5727ef26b",
   "catalog_contract": {
     "schema_version": 5,
     "revision": 1
   },
   "compatibility_contracts": {
-    "0.5.11": {
+    "0.5.12": {
       "schema_version": 5,
       "revision": 1
     }
   },
   "stores": {
     "firefox": {
-      "version": "0.5.12",
+      "version": "0.5.13",
       "status": "submission_pending",
       "listing_url": "https://addons.mozilla.org/en-US/firefox/addon/iconoplasm-gene-illustrations/"
     },
     "edge": {
-      "version": "0.5.12",
+      "version": "0.5.13",
       "status": "submission_pending",
       "listing_url": "https://microsoftedge.microsoft.com/addons/detail/ocfhohjhkflpmaiimgjfobdoogdfpmog"
     },
     "chrome": {
-      "version": "0.5.12",
+      "version": "0.5.13",
       "status": "submission_pending",
       "listing_url": "https://chromewebstore.google.com/detail/iconoplasm/hphoofaocpclmdnhknicfpfjleifpppj"
     }

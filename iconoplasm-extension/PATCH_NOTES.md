@@ -12,6 +12,11 @@ draft: false
 
 ## Unreleased
 
+## 0.5.13 - 2026-12-06
+
+- Added size options for hover cards in the extension settings
+- Expanded string matching for different variations of gene names
+
 ## 0.5.12 - 2026-12-06
 
 - Added size options for hover cards in the extension settings
