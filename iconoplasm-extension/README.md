@@ -88,9 +88,7 @@ The local Iconoplasm GUI owns the human release trigger. GitHub Actions workflow
 Canonical path:
 
 - GUI surface: `D:\Coding\Iconoplasm` -> Website Ops -> Store publish
-- GitHub Actions workflow: `.github/workflows/publish-iconoplasm-firefox.yml`
-- GitHub Actions workflow: `.github/workflows/publish-iconoplasm-edge.yml`
-- GitHub Actions workflow: `.github/workflows/publish-iconoplasm-chrome.yml`
+- GitHub Actions workflow: `.github/workflows/publish-iconoplasm-stores.yml` (seals one immutable release, then runs `publish-firefox`, `publish-edge`, and `publish-chrome` in parallel)
 
 What the GUI-confirmed Firefox + Edge + Chrome release does:
 
@@ -99,14 +97,14 @@ What the GUI-confirmed Firefox + Edge + Chrome release does:
 - rebuilds the public Chrome developer package and updates its release metadata in an isolated git worktree of `origin/main`
 - commits the manifest, patch notes, release metadata, and public package
 - pushes the release commit to `main`
-- pins a release tag and dispatches all three store workflows (Firefox, Edge, Chrome) from that exact commit
+- pins a release tag and dispatches `.github/workflows/publish-iconoplasm-stores.yml` from that exact commit
 - waits for exact-commit CI, including public-package source parity
-- prepares and seals one immutable release containing the exact tested bundles
-- downloads and hash-verifies those bundles in all three store jobs without rebuilding
-- submits Firefox to AMO for signing/review
-- submits Edge to Microsoft Edge Add-ons for package validation and review
-- submits Chrome to Chrome Web Store API v2 (`scripts/publish-iconoplasm-chrome.mjs`) for review
-- uploads store package artifacts back to the workflow runs
+- prepares and seals one immutable release containing the exact tested bundles once
+- fans out in parallel to download and hash-verify those bundles without rebuilding:
+  - `publish-firefox`: submits Firefox to AMO for signing/review
+  - `publish-edge`: submits Edge to Microsoft Edge Add-ons for package validation and review
+  - `publish-chrome`: submits Chrome to Chrome Web Store API v2 (`scripts/publish-iconoplasm-chrome.mjs`) for review
+- uploads store package artifacts back to the workflow run (and any single failed store job can be re-run individually in GitHub Actions)
 
 Publish guard:
 
