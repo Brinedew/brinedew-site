@@ -100,7 +100,9 @@
     let scale = targetSideFactor / effectiveZoom
 
     const viewportWidth = Number(options.viewportWidth)
-    const marginPx = Number.isFinite(Number(options.marginPx)) ? Math.max(0, Number(options.marginPx)) : 8
+    const marginPx = Number.isFinite(Number(options.marginPx))
+      ? Math.max(0, Number(options.marginPx))
+      : 8
     if (Number.isFinite(viewportWidth) && viewportWidth > 0 && naturalWidth > 0) {
       const maxVisualWidth = Math.max(1, viewportWidth - marginPx * 2)
       if (naturalWidth * scale > maxVisualWidth) {

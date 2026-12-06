@@ -305,9 +305,7 @@
   }
 
   function isFastAsciiAlnumCode(code) {
-    return (
-      (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || (code >= 48 && code <= 57)
-    )
+    return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || (code >= 48 && code <= 57)
   }
 
   function isWordCharAt(source, index) {
@@ -930,7 +928,7 @@
     const originalStarts = []
     const originalEnds = []
 
-    for (let index = 0; index < source.length; ) {
+    for (let index = 0; index < source.length;) {
       const codePoint = source.codePointAt(index)
       const character = String.fromCodePoint(codePoint)
       const characterEnd = index + character.length

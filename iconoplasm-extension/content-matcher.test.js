@@ -32,7 +32,10 @@ function sampleCatalog() {
     TGFA: { n: "transforming growth factor alpha" },
     IFNG: { n: "interferon gamma" },
     GSK3B: { n: "glycogen synthase kinase 3 beta" },
-    EIF2S1: { n: "eukaryotic translation initiation factor 2 subunit alpha", a: ["EIF-2alpha", "EIF-2α"] },
+    EIF2S1: {
+      n: "eukaryotic translation initiation factor 2 subunit alpha",
+      a: ["EIF-2alpha", "EIF-2α"],
+    },
     EIF2A: { n: "eukaryotic translation initiation factor 2A" },
     CEBPB: { n: "CCAAT enhancer binding protein beta", a: ["C/EBP-beta", "C/EBP-β"] },
     CDH1: { n: "cadherin 1", a: ["E-cadherin", "uvomorulin"] },
@@ -61,26 +64,22 @@ test("official gene names highlight across case, hyphen, Greek, and qualifier va
   const cases = [
     ["Granzyme K and Granzyme M both cleave substrates.", ["Granzyme K:GZMK", "Granzyme M:GZMM"]],
     ["granzyme-M and granzyme k in NK cells", ["granzyme-M:GZMM", "granzyme k:GZMK"]],
-    ["Cyclin-H, cyclin B1, Filamin A, Lamin B1, and vimentin", [
-      "Cyclin-H:CCNH",
-      "cyclin B1:CCNB1",
-      "Filamin A:FLNA",
-      "Lamin B1:LMNB1",
-      "vimentin:VIM",
-    ]],
-    ["Interleukin-1β and transforming growth factor-β1", [
-      "Interleukin-1β:IL1B",
-      "transforming growth factor-β1:TGFB1",
-    ]],
-    ["acetylcholinesterase, aquaporin 1, and alanyl-tRNA synthetase 2", [
-      "acetylcholinesterase:ACHE",
-      "aquaporin 1:AQP1",
-      "alanyl-tRNA synthetase 2:AARS2",
-    ]],
-    ["AKT1 substrate 1 and tumor protein p53", [
-      "AKT1 substrate 1:AKT1S1",
-      "tumor protein p53:TP53",
-    ]],
+    [
+      "Cyclin-H, cyclin B1, Filamin A, Lamin B1, and vimentin",
+      ["Cyclin-H:CCNH", "cyclin B1:CCNB1", "Filamin A:FLNA", "Lamin B1:LMNB1", "vimentin:VIM"],
+    ],
+    [
+      "Interleukin-1β and transforming growth factor-β1",
+      ["Interleukin-1β:IL1B", "transforming growth factor-β1:TGFB1"],
+    ],
+    [
+      "acetylcholinesterase, aquaporin 1, and alanyl-tRNA synthetase 2",
+      ["acetylcholinesterase:ACHE", "aquaporin 1:AQP1", "alanyl-tRNA synthetase 2:AARS2"],
+    ],
+    [
+      "AKT1 substrate 1 and tumor protein p53",
+      ["AKT1 substrate 1:AKT1S1", "tumor protein p53:TP53"],
+    ],
   ]
 
   for (const [text, expected] of cases) {
@@ -96,44 +95,48 @@ test("relaxed symbol and alias rules match minor case, hyphen, Greek, and plural
   const matcher = matcherApi.createGeneMatcher(sampleCatalog())
 
   const cases = [
-    ["Cdk1, CD1a, CD3d, cGAS, GzmK, GzmM, RhoA, EGR-1, Htt", [
-      "Cdk1:CDK1",
-      "CD1a:CD1A",
-      "CD3d:CD3D",
-      "cGAS:CGAS",
-      "GzmK:GZMK",
-      "GzmM:GZMM",
-      "RhoA:RHOA",
-      "EGR-1:EGR1",
-      "Htt:HTT",
-    ]],
+    [
+      "Cdk1, CD1a, CD3d, cGAS, GzmK, GzmM, RhoA, EGR-1, Htt",
+      [
+        "Cdk1:CDK1",
+        "CD1a:CD1A",
+        "CD3d:CD3D",
+        "cGAS:CGAS",
+        "GzmK:GZMK",
+        "GzmM:GZMM",
+        "RhoA:RHOA",
+        "EGR-1:EGR1",
+        "Htt:HTT",
+      ],
+    ],
     ["Cdk1-dependent and Egr-1-mediated transcription", ["Cdk1:CDK1", "Egr-1:EGR1"]],
-    ["CD156c, CD85I, Ki67, OCT4, C/EBPβ, TGF-β, IL-1β, Reprimo, pRB", [
-      "CD156c:ADAM10",
-      "CD85I:LILRA1",
-      "Ki67:MKI67",
-      "OCT4:POU5F1",
-      "C/EBPβ:CEBPB",
-      "TGF-β:TGFB1",
-      "IL-1β:IL1B",
-      "Reprimo:RPRM",
-      "pRB:RB1",
-    ]],
-    ["GSK3β, GSK-3β, TGF-α, IFN-γ", [
-      "GSK3β:GSK3B",
-      "GSK-3β:GSK3B",
-      "TGF-α:TGFA",
-      "IFN-γ:IFNG",
-    ]],
-    ["E-cadherin, E-Cadherin, E cadherin, E Cadherins, e-cadherins, separase, separases", [
-      "E-cadherin:CDH1",
-      "E-Cadherin:CDH1",
-      "E cadherin:CDH1",
-      "E Cadherins:CDH1",
-      "e-cadherins:CDH1",
-      "separase:ESPL1",
-      "separases:ESPL1",
-    ]],
+    [
+      "CD156c, CD85I, Ki67, OCT4, C/EBPβ, TGF-β, IL-1β, Reprimo, pRB",
+      [
+        "CD156c:ADAM10",
+        "CD85I:LILRA1",
+        "Ki67:MKI67",
+        "OCT4:POU5F1",
+        "C/EBPβ:CEBPB",
+        "TGF-β:TGFB1",
+        "IL-1β:IL1B",
+        "Reprimo:RPRM",
+        "pRB:RB1",
+      ],
+    ],
+    ["GSK3β, GSK-3β, TGF-α, IFN-γ", ["GSK3β:GSK3B", "GSK-3β:GSK3B", "TGF-α:TGFA", "IFN-γ:IFNG"]],
+    [
+      "E-cadherin, E-Cadherin, E cadherin, E Cadherins, e-cadherins, separase, separases",
+      [
+        "E-cadherin:CDH1",
+        "E-Cadherin:CDH1",
+        "E cadherin:CDH1",
+        "E Cadherins:CDH1",
+        "e-cadherins:CDH1",
+        "separase:ESPL1",
+        "separases:ESPL1",
+      ],
+    ],
   ]
 
   for (const [text, expected] of cases) {
@@ -202,12 +205,16 @@ test("cooperative matcher stays lexically identical to synchronous matcher acros
   const sync = matcherApi.createGeneMatcher(genes)
   let clock = 0
   const callbacks = []
-  const pending = matcherApi.createGeneMatcherCooperatively(genes, {}, {
-    performance: { now: () => clock++ },
-    requestIdleCallback(cb) {
-      callbacks.push(cb)
+  const pending = matcherApi.createGeneMatcherCooperatively(
+    genes,
+    {},
+    {
+      performance: { now: () => clock++ },
+      requestIdleCallback(cb) {
+        callbacks.push(cb)
+      },
     },
-  })
+  )
   while (callbacks.length) {
     callbacks.shift()({ timeRemaining: () => 20 })
   }
