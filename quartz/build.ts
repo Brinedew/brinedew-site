@@ -154,6 +154,17 @@ async function buildQuartz(argv: Argv, mut: Mutex, clientRefresh: () => void) {
       ? cfg.configuration.includePatterns
       : "**/*.*"
   const allFiles = await glob(includePatterns, argv.directory, cfg.configuration.ignorePatterns)
+  if (isContentVault) {
+    // Projected from iconoplasm-extension/PATCH_NOTES.md by scripts/sync-iconoplasm-shared.mjs.
+    // content/.gitignore excludes it so Obsidian Git never tracks a duplicate copy, which also
+    // makes globby(gitignore: true) skip it unless included explicitly here.
+    const projectedFiles: FilePath[] = ["apps/iconoplasm/docs/Patch Notes.md" as FilePath]
+    for (const relPath of projectedFiles) {
+      if (!allFiles.includes(relPath) && fs.existsSync(path.join(argv.directory, relPath))) {
+        allFiles.push(relPath)
+      }
+    }
+  }
   const markdownPaths = allFiles.filter((fp) => fp.endsWith(".md")).sort()
   console.log(
     `Found ${markdownPaths.length} input files from \`${argv.directory}\` in ${perf.timeSince("glob")}`,
