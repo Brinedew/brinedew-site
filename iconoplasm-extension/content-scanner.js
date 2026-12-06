@@ -39,10 +39,10 @@
       const matcher = getMatcher()
       if (!text || !matcher || typeof matcher.findMatches !== "function") return 0
 
-      const surroundings =
-        typeof matcher.hasBlocklist === "function" && matcher.hasBlocklist()
-          ? { before: visibleText(textNode, false), after: visibleText(textNode, true) }
-          : null
+      const surroundings = {
+        before: visibleText(textNode, false),
+        after: visibleText(textNode, true),
+      }
       const matches = matcher.findMatches(text, surroundings)
       return annotations.update(textNode, matches)
     }

@@ -10765,6 +10765,7 @@ function catalogManifestEtag(manifest) {
     delivery.probe_timeout_ms || 0,
     delivery.fallback_hedge_delay_ms || 0,
   ].join(":")
+  const minExtensionVersion = String(manifest?.min_extension_version || "").trim()
   const version = [
     buildVersion,
     aliasVersion ? `aliases-${aliasVersion}` : "",
@@ -10772,6 +10773,7 @@ function catalogManifestEtag(manifest) {
       ? `blocklist-${extensionBlocklistVersion}-r${extensionBlocklistRevision}`
       : "",
     deliveryVersion ? `delivery-${encodeURIComponent(deliveryVersion)}` : "",
+    minExtensionVersion ? `minext-${minExtensionVersion}` : "",
   ]
     .filter(Boolean)
     .join("-")

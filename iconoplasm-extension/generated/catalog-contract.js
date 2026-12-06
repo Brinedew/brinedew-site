@@ -12,6 +12,6 @@ globalThis.IconoplasmCatalogContract = Object.freeze({
   }),
   extension: Object.freeze({
     version: "0.5.13",
-    minimumSupportedVersion: "0.5.12",
+    minimumSupportedVersion: "0.5.10",
   }),
 })

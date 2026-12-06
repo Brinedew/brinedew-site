@@ -1,18 +1,20 @@
 ;(function (root) {
   "use strict"
 
-  // Matcher architecture (B-1333):
+  // Matcher architecture (B-1333, tightened in B-1337):
   // All recognition derives strictly from published catalog data (canonical symbols,
-  // HGNC + curated aliases, and official gene names `gene.n`) with zero extra payload:
+  // HGNC + curated aliases, and short official gene names `gene.n`) with zero extra payload:
   //   Tier 1: exact uppercase canonical symbols (highest priority on equal span)
-  //   Tier 2: exact case-sensitive aliases (preserves case-distinct owners like P130 vs p130)
+  //   Tier 2: exact case-sensitive aliases (preserves case-distinct owners like P130 vs p130;
+  //           drops bare Greek-subunit aliases like Beta3/beta-5 that hijack protein complexes)
   //   Tier 3: relaxed unambiguous single-token symbols, aliases, Greek-backed symbols, and
-  //           single-word gene names (case/hyphen/Greek/plural normalized; collisions dropped)
-  //   Tier 4: multi-word full gene names (`gene.n`, plus parenthetical-stripped unique names)
-  //           and multi-word aliases via a fast word-level trie (case/hyphen/space/Greek/plural
-  //           normalized; collisions dropped).
-  // Any relaxed/name key claimed by >=2 different genes is dropped so relaxation never
-  // introduces gene-gene collisions.
+  //           single-word gene names (smart digit/Greek hyphen folding that preserves letter-letter
+  //           hyphens like CAR-T/pre-B/T-ALK; requires gene-like typography for ALL-CAPS entries)
+  //   Tier 4: short (1-2 word, plus digit+Greek cytokine names) official gene names (`gene.n`,
+  //           parenthetical-stripped only — never comma-truncated or auto-pluralized) and
+  //           multi-word aliases via a fast word-level trie.
+  // Any relaxed/name key claimed by >=2 different genes is dropped, and contextual guards
+  // suppress ligand-before-receptor, compound-head-noun, and redundant appositive name pills.
 
   const LETTER_OR_NUMBER_RE = /[\p{L}\p{N}]/u
   const DASH_RE = /[\u2010-\u2015\u2212]/g
@@ -93,30 +95,30 @@
     mu: "M",
   })
 
-  // Common English words that happen to be canonical human gene symbols.
-  // They still match in ALL-CAPS via Tier 1, but are suppressed when written as
-  // ordinary lowercase or Title Case prose words in Tier 3.
-  const RELAXED_PROSE_STOPWORDS = new Set([
-    "bad",
-    "camp",
-    "cast",
-    "cat",
-    "chat",
-    "cope",
-    "max",
-    "met",
-    "palm",
-    "poll",
-    "rest",
-    "sell",
-    "set",
-    "she",
-    "ski",
-    "son",
-    "star",
-    "tank",
-    "was",
-  ])
+  const GREEK_WORDS = new Set(Object.values(GREEK_TO_WORD))
+
+  // Bare Greek letters or Greek+digit subunit aliases (e.g. "Beta3", "beta-5", "Delta1",
+  // "MU-4", "sigma1C") refer to generic complex subunits across many protein families
+  // (integrins, proteasomes, adaptor complexes) and cause severe cross-gene collisions.
+  const BARE_GREEK_SUBUNIT_RE =
+    /^(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega)(?:-?[0-9]+[a-z]?)?$/
+
+  const MAX_INDEXED_GENE_NAME_LENGTH = 32
+  const PURE_DIGIT_ISOFORM_RE = /^[0-9]+[a-z]?$/
+
+  // Contextual post-filter patterns: prevent highlighting a ligand inside its receptor
+  // ("Transferrin receptor", "TNF receptor"), a gene inside a derived compound ("insulin-like",
+  // "adenosine deaminase 2"), or a redundant verbose name right next to its own symbol.
+  const TRAILING_RECEPTOR_RE = /^[\s\-\u2010-\u2015\u2212]+receptors?(?![\p{L}\p{N}])/iu
+  const TRAILING_LIGAND_RE = /^[\s\-\u2010-\u2015\u2212]+ligands?(?![\p{L}\p{N}])/iu
+  const TRAILING_NAME_MODIFIER_RE =
+    /^[\s\-\u2010-\u2015\u2212]+(?:binding|like|family|superfamily|subfamily|domain|motif|related|associated|interacting|kinase|kinases|phosphatase|phosphatases|synthase|synthases|synthetase|synthetases|transferase|transferases|transporter|transporters|channel|channels|subunit|subunits|complex|complexes|pathway|pathways|inhibitor|inhibitors|activator|activators|regulator|regulators|modulator|modulators|homolog|homologue|ortholog|paralog|pseudogene|precursor|precursors)(?![\p{L}\p{N}])/iu
+  const TRAILING_ISOFORM_DIGIT_RE = /^[\s\-\u2010-\u2015\u2212]+[0-9]+(?![\p{L}\p{N}])/u
+  const ENDS_WITH_DIGIT_RE = /[0-9]$/
+  const GENE_NAME_HAS_RECEPTOR_RE = /\breceptor\b/i
+  const GENE_NAME_HAS_LIGAND_RE = /\bligand\b/i
+  const APPOSITIVE_SEPARATOR_RE = /[(\-\u2010-\u2015]/
+  const SENTENCE_BREAK_RE = /[.!?;\n]/
 
   const AMBIGUOUS_OWNER = Symbol("ambiguous")
 
@@ -153,23 +155,68 @@
     return String(rawText || "").replace(DASH_RE, "-")
   }
 
+  function isFoldSeparatorChar(ch) {
+    if (ch === "-" || ch === " " || ch === "\t" || ch === "\n" || ch === "\r") return true
+    const code = ch.charCodeAt(0)
+    return (code >= 0x2010 && code <= 0x2015) || code === 0x2212
+  }
+
+  // Smart separator folding: strip hyphens/spaces only when adjacent to a digit or a Greek
+  // letter/word ("IL-6" -> "il6", "Egr-1" -> "egr1", "TGF-β1" -> "tgfbeta1", "TNF-alpha" ->
+  // "tnfalpha"). Preserve "-" between ordinary ASCII letters so distinct compounds like
+  // "CAR-T", "pre-B", "T-ALK", and "P-gp" never collapse into "cart", "preb", "talk", "pgp".
   function foldCompactKey(rawValue) {
     const source = String(rawValue || "").trim()
     if (!source) return ""
-    let out = ""
-    for (let i = 0; i < source.length; i += 1) {
-      const ch = source.charAt(i)
-      const greek = GREEK_TO_WORD[ch]
-      if (greek) {
-        out += greek
+    const segments = []
+    let i = 0
+    while (i < source.length) {
+      if (isFoldSeparatorChar(source.charAt(i))) {
+        while (i < source.length && isFoldSeparatorChar(source.charAt(i))) i += 1
         continue
       }
-      if (ch === "-" || ch === " " || ch === "\t" || ch === "\n" || ch === "\r") continue
-      const code = ch.charCodeAt(0)
-      if ((code >= 0x2010 && code <= 0x2015) || code === 0x2212) continue
-      out += ch.toLowerCase()
+      let text = ""
+      let hasGreekStart = false
+      let hasGreekEnd = false
+      const segStart = i
+      while (i < source.length && !isFoldSeparatorChar(source.charAt(i))) {
+        const ch = source.charAt(i)
+        const greek = GREEK_TO_WORD[ch]
+        if (greek) {
+          if (i === segStart) hasGreekStart = true
+          hasGreekEnd = true
+          text += greek
+        } else {
+          hasGreekEnd = false
+          text += ch.toLowerCase()
+        }
+        i += 1
+      }
+      if (!text) continue
+      const isGreekWord = GREEK_WORDS.has(text)
+      segments.push({
+        text,
+        startsDigitOrGreek: hasGreekStart || isGreekWord || isDigitCode(text.charCodeAt(0)),
+        endsDigitOrGreek:
+          hasGreekEnd || isGreekWord || isDigitCode(text.charCodeAt(text.length - 1)),
+      })
+    }
+    if (!segments.length) return ""
+    let out = segments[0].text
+    for (let s = 1; s < segments.length; s += 1) {
+      const prev = segments[s - 1]
+      const cur = segments[s]
+      if (!prev.endsDigitOrGreek && !cur.startsDigitOrGreek) {
+        out += "-"
+      }
+      out += cur.text
     }
     return out
+  }
+
+  function isBareGreekSubunitAlias(rawAlias) {
+    const compact = foldCompactKey(rawAlias)
+    return !!compact && BARE_GREEK_SUBUNIT_RE.test(compact)
   }
 
   function isPluralizableWord(word) {
@@ -291,6 +338,7 @@
       for (const rawAlias of aliases) {
         const aliasKey = normalizeAliasKey(rawAlias)
         if (!aliasKey || aliasKey === symbol || safeGeneMap[aliasKey]) continue
+        if (isBareGreekSubunitAlias(aliasKey)) continue
         if (duplicates.has(aliasKey)) continue
         if (lookup[aliasKey] && lookup[aliasKey] !== symbol) {
           delete lookup[aliasKey]
@@ -475,14 +523,15 @@
         variants.push(stripped)
       }
     }
-    const commaIdx = clean.indexOf(", ")
-    if (commaIdx >= 6) {
-      const prefix = clean.slice(0, commaIdx).trim()
-      if (prefix && prefix.includes(" ") && !variants.includes(prefix)) {
-        variants.push(prefix)
-      }
-    }
     return variants
+  }
+
+  function isCompactMultiWordGeneName(nameVariant, words) {
+    if (!nameVariant || nameVariant.length > MAX_INDEXED_GENE_NAME_LENGTH) return false
+    if (words.length === 2) return true
+    // Allow 2-unit cytokine/enzyme names whose digit+Greek subunit splits into 2 tokens
+    // (e.g. "interleukin 1 beta" -> "Interleukin-1β").
+    return words.length === 3 && PURE_DIGIT_ISOFORM_RE.test(words[1]) && GREEK_WORDS.has(words[2])
   }
 
   function* buildRelaxedIndexesSteps(geneMap) {
@@ -535,24 +584,9 @@
                 symbol,
                 "name",
               )
-              if (isPluralizableWord(singleWord) && singleWord.length >= 5) {
-                registerRelaxedToken(
-                  relaxedTokenLookup,
-                  canonicalKeyOwners,
-                  `${singleWord}s`,
-                  symbol,
-                  "name",
-                )
-              }
             }
-          } else if (words.length >= 2) {
+          } else if (isCompactMultiWordGeneName(nameVariant, words)) {
             insertPhraseWords(phraseTrieRoot, words, symbol, "name")
-            const lastWord = words[words.length - 1]
-            if (isPluralizableWord(lastWord)) {
-              const pluralWords = words.slice(0, -1)
-              pluralWords.push(`${lastWord}s`)
-              insertPhraseWords(phraseTrieRoot, pluralWords, symbol, "name")
-            }
           }
         }
       }
@@ -560,10 +594,10 @@
       const aliases = Array.isArray(entry.a) ? entry.a : []
       for (const rawAlias of aliases) {
         const cleanAlias = normalizeAliasKey(rawAlias)
-        if (!cleanAlias) continue
+        if (!cleanAlias || isBareGreekSubunitAlias(cleanAlias)) continue
         // Register compact form first so cross-gene collisions between hyphenated and
-        // unhyphenated spellings (e.g. "DUP-1" vs "dup1", or "P-gp" vs canonical "PGP")
-        // are tracked uniformly before inserting into the relaxed phrase trie.
+        // unhyphenated spellings (e.g. "DUP-1" vs "dup1") are tracked uniformly before
+        // inserting into the relaxed phrase trie.
         const compact = foldCompactKey(cleanAlias)
         const isWordAlias =
           !/\s/.test(cleanAlias) &&
@@ -603,7 +637,7 @@
       const aliases = Array.isArray(entry.a) ? entry.a : []
       for (const rawAlias of aliases) {
         const cleanAlias = normalizeAliasKey(rawAlias)
-        if (!cleanAlias) continue
+        if (!cleanAlias || isBareGreekSubunitAlias(cleanAlias)) continue
         const words = tokenizePhraseWords(cleanAlias)
         if (words.length < 2) continue
         const compact = foldCompactKey(cleanAlias)
@@ -642,13 +676,9 @@
     if (hasUpper && !hasLower) return true
     // Internal uppercase letter (CamelCase/mixed-case like cGAS, GzmK, RhoA, pRb, mTOR)
     if (hasUpper && hasLower && ASCII_UPPER_RE.test(surfaceText.slice(1))) return true
-    // Pure Title Case or lowercase ASCII word
-    const lowered = surfaceText.toLowerCase()
-    if (RELAXED_PROSE_STOPWORDS.has(lowered)) return false
-    // Title Case biological tokens (e.g. Htt, Myc, Fos, Akt, Bax, Gzmk, Reprimo)
-    if (hasUpper && hasLower && surfaceText.length >= 3) return true
-    // All-lowercase pure-letter tokens: require no uppercase-only acronym collision noise
-    // (names and lowercase/mixed-case word aliases already returned true above).
+    // Plain Title Case or all-lowercase pure-ASCII words (e.g. "Juno", "Talk", "Impact",
+    // "Clock", "Jun", "Was", "Met") are not matched against ALL-CAPS symbols/aliases;
+    // curated mixed-case aliases and single-word gene names already return true above.
     return false
   }
 
@@ -845,10 +875,15 @@
     const candidates = []
     for (let a = 0; a < boundaries.length; a += 2) {
       const start = boundaries[a]
+      // Never strip a 1-character dash neighbor (e.g. "CAR-T", "pre-B", "T-ALK", "B-ALL");
+      // real biological modifier compounds ("Cdk1-dependent", "Egr-1-mediated", "anti-CD22")
+      // always have >=2-character modifier segments.
+      if (a > 0 && boundaries[a - 1] - boundaries[a - 2] < 2) continue
       for (let b = a + 1; b < boundaries.length; b += 2) {
         const end = boundaries[b]
         if (start === 0 && end === runText.length) continue
         if (end <= start) continue
+        if (b + 2 < boundaries.length && boundaries[b + 2] - boundaries[b + 1] < 2) continue
         const sub = runText.slice(start, end)
         const hit = lookupRelaxedRunSegment(sub, runOffset + start, relaxedTokenLookup)
         if (hit) candidates.push(hit)
@@ -1074,6 +1109,70 @@
     return sortCandidates(accepted)
   }
 
+  function filterContextualMatches(matches, text, after, geneMap) {
+    if (!Array.isArray(matches) || !matches.length) return []
+    const safeGeneMap = geneMap && typeof geneMap === "object" ? geneMap : {}
+    const safeAfter = String(after || "")
+    const kept = []
+
+    for (const match of matches) {
+      const end = (Number(match.index) || 0) + (Number(match.length) || 0)
+      const trailingContext = text.slice(end) + safeAfter
+      const geneName = String((safeGeneMap[match.symbol] && safeGeneMap[match.symbol].n) || "")
+
+      if (
+        TRAILING_RECEPTOR_RE.test(trailingContext) &&
+        !GENE_NAME_HAS_RECEPTOR_RE.test(geneName) &&
+        !GENE_NAME_HAS_RECEPTOR_RE.test(match.text)
+      ) {
+        continue
+      }
+      if (
+        TRAILING_LIGAND_RE.test(trailingContext) &&
+        !GENE_NAME_HAS_LIGAND_RE.test(geneName) &&
+        !GENE_NAME_HAS_LIGAND_RE.test(match.text)
+      ) {
+        continue
+      }
+      if (match.matchedBy === "name") {
+        if (TRAILING_NAME_MODIFIER_RE.test(trailingContext)) continue
+        if (
+          !ENDS_WITH_DIGIT_RE.test(match.text) &&
+          TRAILING_ISOFORM_DIGIT_RE.test(trailingContext)
+        ) {
+          continue
+        }
+      }
+      kept.push(match)
+    }
+
+    // Suppress redundant verbose `name` pill when immediately followed by an appositive or
+    // parenthetical symbol/alias for the exact same gene (e.g. "Transferrin receptor (TfR1)",
+    // "Transferrin receptor protein 1 - TfR1", "vimentin (VIM)").
+    const deduped = []
+    for (let i = 0; i < kept.length; i += 1) {
+      const cur = kept[i]
+      if (cur.matchedBy === "name") {
+        const curEnd = cur.index + cur.length
+        let shadowed = false
+        for (let j = i + 1; j < kept.length; j += 1) {
+          const next = kept[j]
+          const gapLen = next.index - curEnd
+          if (gapLen > 24) break
+          if (next.symbol !== cur.symbol || next.matchedBy === "name") continue
+          const gap = text.slice(curEnd, next.index)
+          if (!SENTENCE_BREAK_RE.test(gap) && APPOSITIVE_SEPARATOR_RE.test(gap)) {
+            shadowed = true
+            break
+          }
+        }
+        if (shadowed) continue
+      }
+      deduped.push(cur)
+    }
+    return deduped
+  }
+
   function createGeneMatcher(geneMap, options) {
     return finishSteps(createGeneMatcherSteps(geneMap, options))
   }
@@ -1166,12 +1265,16 @@
       findMatches(text, surroundings = null) {
         const before = String(surroundings?.before || "")
         const after = String(surroundings?.after || "")
-        const blockedSpans =
+        const localBlockedSpans = collectBlockedSpans(text, blocklistTrie)
+        const crossTagBlockedSpans =
           before || after
             ? collectBlockedSpans(before + text + after, blocklistTrie).map((span) =>
                 Object.assign({}, span, { index: span.index - before.length }),
               )
-            : collectBlockedSpans(text, blocklistTrie)
+            : []
+        const blockedSpans = crossTagBlockedSpans.length
+          ? localBlockedSpans.concat(crossTagBlockedSpans)
+          : localBlockedSpans
         const allCandidates = [
           ...collectCandidates(text, exactTrie),
           ...collectAliasCandidates(text, aliasTrie, aliasLookup),
@@ -1181,7 +1284,7 @@
         const surviving = filterCandidates(allCandidates, matcherOptions).filter(
           (candidate) => !overlapsBlockedSpan(candidate, blockedSpans),
         )
-        return resolveLayeredMatches(surviving)
+        return filterContextualMatches(resolveLayeredMatches(surviving), text, after, safeGeneMap)
       },
     }
   }

@@ -25,8 +25,8 @@ function sampleCatalog() {
     CGAS: { n: "cyclic GMP-AMP synthase" },
     RHOA: { n: "ras homolog family member A" },
     EGR1: { n: "early growth response 1" },
-    HTT: { n: "huntingtin" },
-    RPRM: { n: "reprimo, TP53 dependent G2 arrest mediator homolog", a: ["REPRIMO"] },
+    HTT: { n: "huntingtin", a: ["Htt"] },
+    RPRM: { n: "reprimo, TP53 dependent G2 arrest mediator homolog", a: ["REPRIMO", "Reprimo"] },
     IL1B: { n: "interleukin 1 beta", a: ["IL-1B", "IL1-BETA", "IL1-β"] },
     TGFB1: { n: "transforming growth factor beta 1", a: ["TGFbeta", "TGFβ"] },
     TGFA: { n: "transforming growth factor alpha" },
@@ -68,17 +68,11 @@ test("official gene names highlight across case, hyphen, Greek, and qualifier va
       "Cyclin-H, cyclin B1, Filamin A, Lamin B1, and vimentin",
       ["Cyclin-H:CCNH", "cyclin B1:CCNB1", "Filamin A:FLNA", "Lamin B1:LMNB1", "vimentin:VIM"],
     ],
+    ["Interleukin-1β and interferon gamma", ["Interleukin-1β:IL1B", "interferon gamma:IFNG"]],
+    ["acetylcholinesterase and aquaporin 1", ["acetylcholinesterase:ACHE", "aquaporin 1:AQP1"]],
     [
-      "Interleukin-1β and transforming growth factor-β1",
-      ["Interleukin-1β:IL1B", "transforming growth factor-β1:TGFB1"],
-    ],
-    [
-      "acetylcholinesterase, aquaporin 1, and alanyl-tRNA synthetase 2",
-      ["acetylcholinesterase:ACHE", "aquaporin 1:AQP1", "alanyl-tRNA synthetase 2:AARS2"],
-    ],
-    [
-      "AKT1 substrate 1 and tumor protein p53",
-      ["AKT1 substrate 1:AKT1S1", "tumor protein p53:TP53"],
+      "Long IUPAC names like Ectonucleoside triphosphate diphosphohydrolase 1 (ENTPD1) or alanyl-tRNA synthetase 2 stay quiet.",
+      [],
     ],
   ]
 
@@ -169,10 +163,11 @@ test("zero gene-gene collisions across Greek subunits, case-distinct aliases, an
     ["P130:NOLC1", "p130:RBL2"],
   )
 
-  // Canonical symbol PGP owns relaxed key "pgp" (ABCB1's alias P-gp/PGP cannot steal it).
+  // Canonical symbol PGP owns "pgp", while hyphenated P-gp stays distinct for ABCB1
+  // (smart hyphen folding preserves letter-letter hyphens so P-gp does not collide with PGP).
   assert.deepEqual(
-    matcher.findMatches("PGP and Pgp").map(({ text, symbol }) => `${text}:${symbol}`),
-    ["PGP:PGP", "Pgp:PGP"],
+    matcher.findMatches("PGP and P-gp and Pgp").map(({ text, symbol }) => `${text}:${symbol}`),
+    ["PGP:PGP", "P-gp:ABCB1"],
   )
 
   // Relaxed multi-gene alias collision ("DUP-1" vs "dup1") is dropped from relaxed matching.
@@ -220,6 +215,122 @@ test("cooperative matcher stays lexically identical to synchronous matcher acros
   }
   const asyncMatcher = await pending
   const sample =
-    "Granzyme M, granzyme K, Cdk1, GSK3β, eIF2α, EIF2A, E-cadherins, AKT1 substrate 1, acetylcholinesterase, P130, p130"
+    "Granzyme M, granzyme K, Cdk1, GSK3β, eIF2α, EIF2A, E-cadherins, Interleukin-1β, acetylcholinesterase, P130, p130"
   assert.deepEqual(asyncMatcher.findMatches(sample), sync.findMatches(sample))
+})
+
+test("B-1337 principled lexical and contextual guards prevent trigger-happy false positives", () => {
+  const matcher = matcherApi.createGeneMatcher(
+    {
+      ...sampleCatalog(),
+      TNF: { n: "tumor necrosis factor", a: ["TNF-alpha"] },
+      NGF: { n: "nerve growth factor" },
+      IZUMO1R: { n: "IZUMO1 receptor, JUNO", a: ["JUNO"] },
+      CD22: { n: "CD22 molecule" },
+      CARTPT: { n: "CART prepropeptide", a: ["CART"] },
+      ENTPD1: { n: "ectonucleoside triphosphate diphosphohydrolase 1" },
+      TF: { n: "transferrin" },
+      TFRC: { n: "transferrin receptor", a: ["TfR1"] },
+      CEACAM1: { n: "CEA cell adhesion molecule 1" },
+      CADM1: { n: "cell adhesion molecule 1" },
+      ITGB1: { n: "integrin subunit beta 1", a: ["CD29"] },
+      ITGB3: { n: "integrin subunit beta 3", a: ["CD61"] },
+      BHLHE22: { n: "basic helix-loop-helix family member e22", a: ["Beta3"] },
+      PSMB5: { n: "proteasome 20S subunit beta 5", a: ["beta-5"] },
+      PREB: { n: "prolactin regulatory element binding" },
+      GFER: { n: "growth factor, augmenter of liver regeneration" },
+      BMPR2: { n: "bone morphogenetic protein receptor type 2", a: ["T-ALK"] },
+      APC: { n: "APC regulator of WNT signaling pathway" },
+      CDC20: { n: "cell division cycle 20" },
+      INS: { n: "insulin" },
+      ADA: { n: "adenosine deaminase" },
+      CLOCK: { n: "clock circadian regulator" },
+      IMPACT: { n: "impact RWD domain protein" },
+    },
+    { blocklist: ["APC/C", "CART"] },
+  )
+
+  // 1. Smart hyphen folding preserves letter-letter hyphens (CAR-T, pre-B, T-ALK vs Talk)
+  assert.deepEqual(
+    matcher
+      .findMatches("Currently Juno Therapeutics has an anti-CD22 CAR-T in development.")
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["CD22:CD22"],
+  )
+  assert.deepEqual(matcher.findMatches("that facilitates pre-B-cell growth."), [])
+  assert.deepEqual(matcher.findMatches("Article Talk Read Edit View history"), [])
+  assert.deepEqual(
+    matcher.findMatches("T-ALK signaling").map(({ text, symbol }) => `${text}:${symbol}`),
+    ["T-ALK:BMPR2"],
+  )
+
+  // 2. Bare Greek-subunit aliases (Beta3, beta-5) never hijack integrin subunits
+  assert.deepEqual(
+    matcher
+      .findMatches("integrin β1 (CD29), β3 (CD61), β5, β6, or β8")
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["CD29:ITGB1", "CD61:ITGB3"],
+  )
+
+  // 3. No comma-truncated or 3+/4+-word gene.n sprawl or auto-pluralized gene.n families
+  assert.deepEqual(matcher.findMatches("Growth Factors & Receptor Tyrosine Kinases"), [])
+  assert.deepEqual(
+    matcher
+      .findMatches("Also known as Ectonucleoside triphosphate diphosphohydrolase 1 (ENTPD1).")
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["ENTPD1:ENTPD1"],
+  )
+  assert.deepEqual(
+    matcher
+      .findMatches("CEACAM1 (Carcinoembryonic antigen-related cell adhesion molecule 1)")
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["CEACAM1:CEACAM1"],
+  )
+  assert.deepEqual(
+    matcher
+      .findMatches(
+        "The tumor necrosis factor receptor superfamily (TNFRSF) binds tumor necrosis factors (TNFs). Except nerve growth factor (NGF), all match TNF-alpha.",
+      )
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["NGF:NGF", "TNF-alpha:TNF"],
+  )
+
+  // 4. Contextual ligand-before-receptor (including across inline links), compound head-noun,
+  //    trailing isoform digit, and redundant appositive name deduplication
+  assert.deepEqual(
+    matcher.findMatches("Transferrin", {
+      before: "CD71 | ",
+      after: " receptor (Transferrin receptor protein 1 - TfR1)",
+    }),
+    [],
+  )
+  assert.deepEqual(
+    matcher
+      .findMatches(" receptor (Transferrin receptor protein 1 - TfR1)", {
+        before: "CD71 | Transferrin",
+        after: "",
+      })
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["TfR1:TFRC"],
+  )
+  assert.deepEqual(
+    matcher
+      .findMatches(
+        "Transferrin binds transferrin receptor, not transferrin receptor 2; insulin-like growth factor is not insulin; adenosine deaminase 2 differs from adenosine deaminase.",
+      )
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["Transferrin:TF", "transferrin receptor:TFRC", "insulin:INS", "adenosine deaminase:ADA"],
+  )
+
+  // 5. Cross-tag blocklist union prevents adjacent <sup> text from hiding local APC/C block
+  assert.deepEqual(matcher.findMatches("APC/C", { before: "by ", after: "Cdc20 inactivation" }), [])
+  assert.deepEqual(
+    matcher
+      .findMatches("Cdc20", { before: "by APC/C", after: " inactivation" })
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["Cdc20:CDC20"],
+  )
+
+  // 6. Plain Title Case English words do not match ALL-CAPS canonical symbols or aliases
+  assert.deepEqual(matcher.findMatches("Impact factor and Clock speed and Juno"), [])
 })
