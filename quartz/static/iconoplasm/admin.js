@@ -4251,6 +4251,7 @@
     return String(value || "")
       .trim()
       .replace(/[\u2010-\u2015\u2212]/g, "-")
+      .replace(/\s+/g, " ")
       .toUpperCase()
   }
 
@@ -4268,7 +4269,7 @@
   }
 
   function parseExtensionBlocklistPaste(value) {
-    return normalizeExtensionBlocklistTerms(String(value || "").split(/[\s,]+/))
+    return normalizeExtensionBlocklistTerms(String(value || "").split(/[\r\n,;]+/))
   }
 
   function extensionBlocklistTermsMatch(left, right) {
@@ -4297,7 +4298,7 @@
 
   function extensionBlocklistTermValidationMessage(term, maxTermLength) {
     if (EXTENSION_BLOCKLIST_CONTROL_CHAR_PATTERN.test(term)) {
-      return "A pasted term contains a control character. Use catalog aliases separated by commas or whitespace."
+      return "A pasted term contains a control character. Use catalog aliases or phrases separated by commas or new lines."
     }
     if (term.length > maxTermLength) {
       return term + " exceeds the " + String(maxTermLength) + " character limit."

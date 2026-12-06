@@ -295,12 +295,55 @@ export function applyIconoplasmPublicationAliasPolicyToGene(gene, symbol, overla
 
 const TRAILING_PARENS_RE = /(?:\s*\([^()]*\))+\s*$/
 const SEPARATOR_STRIP_RE = /[\s\-\u2010-\u2015\u2212]+/g
+const PURE_ASCII_LETTERS_RE = /^[A-Za-z]+$/
+const ASCII_LOWER_RE = /[a-z]/
+const PLURALIZABLE_UPPER_RE = /^[A-Z]{5,}$/
+const GREEK_WORD_TO_UPPER_LETTER = Object.freeze({
+  ALPHA: "\u0391",
+  BETA: "\u0392",
+  GAMMA: "\u0393",
+  DELTA: "\u0394",
+  EPSILON: "\u0395",
+  ZETA: "\u0396",
+  ETA: "\u0397",
+  THETA: "\u0398",
+  IOTA: "\u0399",
+  KAPPA: "\u039a",
+  LAMBDA: "\u039b",
+  MU: "\u039c",
+  NU: "\u039d",
+  XI: "\u039e",
+  OMICRON: "\u039f",
+  PI: "\u03a0",
+  RHO: "\u03a1",
+  SIGMA: "\u03a3",
+  TAU: "\u03a4",
+  UPSILON: "\u03a5",
+  PHI: "\u03a6",
+  CHI: "\u03a7",
+  PSI: "\u03a8",
+  OMEGA: "\u03a9",
+})
 
 function addSecondaryOwner(ownerMap, rawKey, symbol) {
   const key = publishedAliasTermKey(rawKey)
   if (!key || key === symbol) return
   if (!ownerMap.has(key)) ownerMap.set(key, new Set())
   ownerMap.get(key).add(symbol)
+}
+
+function isPluralizableWordAlias(rawAlias, publishedKey) {
+  if (!rawAlias || /\s/.test(rawAlias)) return false
+  if (
+    rawAlias.length < 5 ||
+    !PURE_ASCII_LETTERS_RE.test(rawAlias) ||
+    !ASCII_LOWER_RE.test(rawAlias)
+  ) {
+    return false
+  }
+  if (!PLURALIZABLE_UPPER_RE.test(publishedKey)) return false
+  const last = publishedKey.charAt(publishedKey.length - 1)
+  return last !== "S" && last !== "X" && last !== "Z"
 }
 
 export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
@@ -313,6 +356,9 @@ export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
     const symbol = normalizePublicationAliasSymbol(rawSymbol)
     if (!symbol) continue
     canonicalSymbols.add(symbol)
+    if (GREEK_WORD_TO_UPPER_LETTER[symbol]) {
+      addSecondaryOwner(secondaryOwners, GREEK_WORD_TO_UPPER_LETTER[symbol], symbol)
+    }
     const rawName = typeof gene?.n === "string" ? gene.n.trim() : ""
     if (rawName) {
       addSecondaryOwner(secondaryOwners, rawName, symbol)
@@ -339,11 +385,21 @@ export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
       if (!byOwner.has(symbol)) byOwner.set(symbol, new Set())
       byOwner.get(symbol).add(publishedKey)
       // Also record separator-stripped alias forms (e.g. "SCOT-T" -> "SCOTT", "T-ALK" ->
-      // "TALK", "Ki-67" -> "KI67", "OCT-4" -> "OCT4") so the shared blocklist can always
-      // suppress relaxed or legacy-extension highlights without rejecting the term.
+      // "TALK", "Ki-67" -> "KI67", "OCT-4" -> "OCT4"), space-separated hyphen forms ("AT-1" ->
+      // "AT 1"), and auto-pluralized word aliases ("Spike" -> "SPIKES") so the shared blocklist
+      // can always suppress relaxed or legacy-extension highlights without rejecting the term.
       const compactKey = publishedKey.replace(SEPARATOR_STRIP_RE, "")
       if (compactKey && compactKey !== publishedKey && compactKey.length >= 2) {
         addSecondaryOwner(secondaryOwners, compactKey, symbol)
+      }
+      if (publishedKey.includes("-")) {
+        const spacedKey = publishedKey.replace(/-+/g, " ").trim()
+        if (spacedKey && spacedKey !== publishedKey) {
+          addSecondaryOwner(secondaryOwners, spacedKey, symbol)
+        }
+      }
+      if (isPluralizableWordAlias(alias, publishedKey)) {
+        addSecondaryOwner(secondaryOwners, `${publishedKey}S`, symbol)
       }
     }
   }

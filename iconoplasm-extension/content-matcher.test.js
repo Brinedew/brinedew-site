@@ -246,8 +246,14 @@ test("B-1337 principled lexical and contextual guards prevent trigger-happy fals
       ADA: { n: "adenosine deaminase" },
       MYC: { n: "MYC proto-oncogene, bHLH transcription factor" },
       PTEN: { n: "phosphatase and tensin homolog" },
+      SLC33A1: { n: "solute carrier family 33 member 1", a: ["AT-1"] },
+      WDHD1: { n: "WD repeat and HMG-box DNA binding protein 1", a: ["AND-1"] },
+      ERBB2: { n: "erb-b2 receptor tyrosine kinase 2", a: ["HER-2", "HER2"] },
+      RHO: { n: "rhodopsin" },
+      CHMP5: { n: "charged multivesicular body protein 5", a: ["Spike"] },
+      CACFD1: { n: "calcium channel flower domain containing 1", a: ["Flower"] },
     },
-    { blocklist: ["APC/C", "CART"] },
+    { blocklist: ["APC/C", "CART", "SPIKE", "FLOWER"] },
   )
 
   // 1. Smart hyphen folding preserves letter-letter hyphens (CAR-T, pre-B, T-ALK vs Talk)
@@ -337,4 +343,25 @@ test("B-1337 principled lexical and contextual guards prevent trigger-happy fals
       .map(({ text, symbol }) => `${text}:${symbol}`),
     ["Cdc20:CDC20"],
   )
+
+  // 6. Hyphenated ALL-CAPS acronym+digit aliases ("AT-1", "AND-1", "HER-2") do not leak into
+  //    lowercase space-separated prose ("at 1", "and 1", "her 2") while keeping hyphen/compact hits.
+  assert.deepEqual(matcher.findMatches("measured at 1 mM between 0 and 1 for her 2 mice"), [])
+  assert.deepEqual(
+    matcher
+      .findMatches("AT-1, AND-1, HER-2, and HER2")
+      .map(({ text, symbol }) => `${text}:${symbol}`),
+    ["AT-1:SLC33A1", "AND-1:WDHD1", "HER-2:ERBB2", "HER2:ERBB2"],
+  )
+
+  // 7. Bare Greek characters ("ρ", "Ρ") never fold into canonical symbols like RHO,
+  //    while "RHO" / "Rho" and prefixed Greek tokens ("TGF-β", "GSK3β") keep matching.
+  assert.deepEqual(matcher.findMatches("Spearman ρ = 0.85 and Ρ > 0.5"), [])
+  assert.deepEqual(
+    matcher.findMatches("RHO and Rho").map(({ text, symbol }) => `${text}:${symbol}`),
+    ["RHO:RHO", "Rho:RHO"],
+  )
+
+  // 8. Blocklisting a singular word alias ("SPIKE", "FLOWER") also suppresses its auto-pluralized forms.
+  assert.deepEqual(matcher.findMatches("spikes, Spikes, SPIKES, flowers, and Flowers"), [])
 })

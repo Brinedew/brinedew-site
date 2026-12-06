@@ -620,7 +620,7 @@ export const ICONOPLASM_ADMIN_HTML = `<!doctype html>
                 <div class="extension-blocklist-composer">
                   <label for="extension-blocklist-input">Add terms to this draft</label>
                   <div class="extension-blocklist-input-row">
-                    <textarea id="extension-blocklist-input" rows="3" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="extension-blocklist-input-help" placeholder="Paste terms separated by commas, spaces, or new lines" disabled></textarea>
+                    <textarea id="extension-blocklist-input" rows="3" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="extension-blocklist-input-help" placeholder="Paste terms or phrases separated by commas or new lines" disabled></textarea>
                     <button class="btn-primary" type="button" id="extension-blocklist-add" disabled>Add to draft</button>
                   </div>
                   <p class="small" id="extension-blocklist-input-help">Use an existing non-canonical catalog alias, or protect a larger phrase that contains a recognized gene label (for example, APC/C). A protected phrase suppresses every gene highlight inside it while the same gene still highlights elsewhere. Terms are normalized to uppercase. Adding only changes the draft; nothing reaches extensions until you publish.</p>

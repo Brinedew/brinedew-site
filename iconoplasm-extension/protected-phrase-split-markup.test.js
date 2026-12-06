@@ -29,15 +29,21 @@ const GENES = {
   OXCT2: { n: "3-oxoacid CoA-transferase 2", a: ["SCOT-T"] },
   BMPR2: { n: "bone morphogenetic protein receptor type 2", a: ["T-ALK"] },
   GZMM: { n: "granzyme M" },
+  SLC33A1: { n: "solute carrier family 33 member 1", a: ["AT-1"] },
+  CHMP5: { n: "charged multivesicular body protein 5", a: ["Spike"] },
+  RHO: { n: "rhodopsin" },
 }
 
-test("the admin panel accepts PIP3, gene names, and hyphen-folded aliases while still refusing non-gene terms", () => {
+test("the admin panel accepts PIP3, gene names, plurals, Greek folded letters, and relaxed aliases while still refusing non-gene terms", () => {
   const context = buildIconoplasmPublishedAliasRecognitionContext(GENES)
   const invalid = (terms) =>
     invalidIconoplasmRequiredAliasTermsAgainstScannerContext(context, {}, terms).map(
       (entry) => `${entry.term}:${entry.reason}`,
     )
-  assert.deepEqual(invalid(["PIP3", "PIP2", "APC/C PIP", "SCOTT", "TALK", "GRANZYME M"]), [])
+  assert.deepEqual(
+    invalid(["PIP3", "PIP2", "APC/C PIP", "SCOTT", "TALK", "GRANZYME M", "AT 1", "SPIKES", "Ρ"]),
+    [],
+  )
   assert.deepEqual(invalid(["PIPELINE"]), ["PIPELINE:not_recognition_target"])
   assert.deepEqual(invalid(["CO2"]), ["CO2:not_recognition_target"])
   assert.deepEqual(invalid(["PIP"]), ["PIP:canonical_symbol"])

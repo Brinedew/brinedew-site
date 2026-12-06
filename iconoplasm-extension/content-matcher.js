@@ -485,7 +485,7 @@
     return words
   }
 
-  function registerRelaxedToken(map, canonicalKeyOwners, key, symbol, kind) {
+  function registerRelaxedToken(map, canonicalKeyOwners, key, symbol, kind, baseBlocklistKey = "") {
     if (!key) return
     const canonicalOwner = canonicalKeyOwners.get(key)
     if (canonicalOwner && canonicalOwner !== symbol) return
@@ -500,12 +500,15 @@
       if (kind === "name" || (kind === "word_alias" && existing.kind !== "name")) {
         existing.kind = kind
       }
+      if (!baseBlocklistKey) {
+        existing.baseBlocklistKey = ""
+      }
       return
     }
-    map.set(key, { symbol, kind })
+    map.set(key, { symbol, kind, baseBlocklistKey })
   }
 
-  function insertPhraseWords(rootNode, words, symbol, matchedBy) {
+  function insertPhraseWords(rootNode, words, symbol, matchedBy, baseBlocklistKey = "") {
     if (!Array.isArray(words) || words.length < 2) return
     let node = rootNode
     for (let i = 0; i < words.length; i += 1) {
@@ -521,10 +524,22 @@
     if (node.terminal) {
       if (node.terminal.symbol !== symbol) {
         node.terminal = AMBIGUOUS_OWNER
+      } else if (!baseBlocklistKey) {
+        node.terminal.baseBlocklistKey = ""
       }
       return
     }
-    node.terminal = { symbol, matchedBy }
+    node.terminal = { symbol, matchedBy, baseBlocklistKey }
+  }
+
+  function isPhraseIndexableAlias(cleanAlias) {
+    if (!cleanAlias) return false
+    // Explicit space-separated aliases ("E cadherin", "Granzyme K", "Cyclin H")
+    if (/\s/.test(cleanAlias)) return true
+    // Hyphenated prose aliases with a real lowercase word ("E-cadherin", "Cyclin-H", "β-catenin");
+    // keep ALL-CAPS acronym+digit aliases ("AT-1", "AND-1", "ALL-1", "HER-2") out of the
+    // case-insensitive space-separated phrase trie so they never match "at 1" or "and 1".
+    return /[a-z]{4,}/.test(cleanAlias)
   }
 
   function extractGreekBackedSymbolKey(symbol, geneName) {
@@ -644,6 +659,7 @@
               `${compact}s`,
               symbol,
               "word_alias",
+              normalizeBlocklistTerm(cleanAlias),
             )
           }
         }
@@ -652,8 +668,8 @@
       if ((idx & 1) === 1) yield
     }
 
-    // Pass 3: register multi-word/hyphenated aliases into phraseTrieRoot only when their
-    // compact key is uniquely owned by this gene (never leaking a colliding hyphenated form).
+    // Pass 3: register multi-word/hyphenated prose aliases into phraseTrieRoot only when their
+    // compact key is uniquely owned by this gene (never leaking ALL-CAPS "AT-1" -> "at 1").
     for (let idx = 0; idx < symbols.length; idx += 1) {
       const rawSymbol = symbols[idx]
       const symbol = normalizeSymbol(rawSymbol)
@@ -663,6 +679,7 @@
       for (const rawAlias of aliases) {
         const cleanAlias = normalizeAliasKey(rawAlias)
         if (!cleanAlias || isBareGreekSubunitAlias(cleanAlias)) continue
+        if (!isPhraseIndexableAlias(cleanAlias)) continue
         const words = tokenizePhraseWords(cleanAlias)
         if (words.length < 2) continue
         const compact = foldCompactKey(cleanAlias)
@@ -676,7 +693,13 @@
         if (isPluralizableWord(lastWord)) {
           const pluralWords = words.slice(0, -1)
           pluralWords.push(`${lastWord}s`)
-          insertPhraseWords(phraseTrieRoot, pluralWords, symbol, "alias")
+          insertPhraseWords(
+            phraseTrieRoot,
+            pluralWords,
+            symbol,
+            "alias",
+            normalizeBlocklistTerm(cleanAlias),
+          )
         }
       }
       if ((idx & 7) === 7) yield
@@ -875,6 +898,9 @@
   function lookupRelaxedRunSegment(segment, offset, relaxedTokenLookup) {
     const key = foldCompactKey(segment)
     if (!key) return null
+    // Bare Greek characters or Greek+digit tokens (e.g. mathematical "ρ", "Ρ", "β3", "Δ")
+    // must never fold into canonical symbols or aliases like RHO.
+    if (GREEK_CHAR_RE.test(segment) && BARE_GREEK_SUBUNIT_RE.test(key)) return null
     const entry = relaxedTokenLookup.get(key)
     if (!entry || entry === AMBIGUOUS_OWNER) return null
     if (!isEligibleRelaxedTokenSurface(segment, entry.kind)) return null
@@ -885,6 +911,7 @@
       text: segment,
       matchedBy: entry.kind === "name" ? "name" : entry.kind === "symbol" ? "symbol" : "alias",
       priority: 3,
+      baseBlocklistKey: entry.baseBlocklistKey || "",
     }
   }
 
@@ -977,6 +1004,7 @@
               text: source.slice(spanStart, spanEnd),
               matchedBy: node.terminal.matchedBy,
               priority: 4,
+              baseBlocklistKey: node.terminal.baseBlocklistKey || "",
             }
           }
         }
@@ -1073,7 +1101,16 @@
       if (geneMap && !geneMap[symbol]) continue
       const candidateText = String(candidate.text || symbol)
       const candidateKey = normalizeBlocklistTerm(candidateText)
-      if (blocklist.has(candidateKey) || blocklist.has(symbol)) continue
+      const baseBlocklistKey = candidate.baseBlocklistKey
+        ? normalizeBlocklistTerm(candidate.baseBlocklistKey)
+        : ""
+      if (
+        blocklist.has(candidateKey) ||
+        blocklist.has(symbol) ||
+        (baseBlocklistKey && blocklist.has(baseBlocklistKey))
+      ) {
+        continue
+      }
       const out = {
         symbol,
         index: Number(candidate.index || 0),
