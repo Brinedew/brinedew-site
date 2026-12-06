@@ -1,4 +1,5 @@
 import esbuild from "esbuild"
+import { existsSync } from "node:fs"
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -318,6 +319,17 @@ await writeFileAtomicIfChanged(
 )
 
 if (!extensionOnly) {
+  const extensionPatchNotesSource = path.join(extensionRoot, "PATCH_NOTES.md")
+  const quartzContentDir = path.join(repoRoot, "content")
+  if (existsSync(extensionPatchNotesSource) && existsSync(quartzContentDir)) {
+    const patchNotesContent = await readFile(extensionPatchNotesSource, "utf8")
+    await writeFileAtomicIfChanged(
+      path.join(quartzContentDir, "apps", "iconoplasm", "docs", "Patch Notes.md"),
+      patchNotesContent,
+      "utf8",
+    )
+  }
+
   const { ICONOPLASM_DEFAULT_PUBLICATION_ALIASES } =
     await import("../workers/iconoplasm-publication-aliases.js")
   const publicationAliasBootstrapPath = path.join(

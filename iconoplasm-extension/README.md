@@ -94,8 +94,8 @@ Canonical path:
 What the GUI-confirmed Firefox + Edge release does:
 
 - bumps `iconoplasm-extension/manifest.json` to the next requested version
-- prepends `content/apps/iconoplasm/docs/Patch Notes.md`
-- rebuilds the public Chrome developer package and updates its release metadata
+- prepends `iconoplasm-extension/PATCH_NOTES.md` (projected into Quartz's `/docs/patch-notes` during site builds)
+- rebuilds the public Chrome developer package and updates its release metadata in an isolated git worktree of `origin/main`
 - commits the manifest, patch notes, release metadata, and public package
 - pushes the release commit to `main`
 - pins a release tag and dispatches both store workflows from that exact commit
