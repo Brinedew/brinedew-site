@@ -20,15 +20,24 @@ await import("./content-scanner.js")
 //    H<sub>2</sub>AX, KRAS<sup>G12D</sup>, TP53<sup>12</sup> (a citation).
 // 6. The visible-text walk crosses a block edge (a new list item).
 
-const GENES = { PIP: {}, AKT1: {}, TP53: {}, KRAS: {}, H2AX: {} }
+const GENES = {
+  PIP: {},
+  AKT1: {},
+  TP53: {},
+  KRAS: {},
+  H2AX: {},
+  OXCT2: { n: "3-oxoacid CoA-transferase 2", a: ["SCOT-T"] },
+  BMPR2: { n: "bone morphogenetic protein receptor type 2", a: ["T-ALK"] },
+  GZMM: { n: "granzyme M" },
+}
 
-test("the admin panel accepts PIP3 and still refuses a phrase with no gene in it", () => {
+test("the admin panel accepts PIP3, gene names, and hyphen-folded aliases while still refusing non-gene terms", () => {
   const context = buildIconoplasmPublishedAliasRecognitionContext(GENES)
   const invalid = (terms) =>
     invalidIconoplasmRequiredAliasTermsAgainstScannerContext(context, {}, terms).map(
       (entry) => `${entry.term}:${entry.reason}`,
     )
-  assert.deepEqual(invalid(["PIP3", "PIP2", "APC/C PIP"]), [])
+  assert.deepEqual(invalid(["PIP3", "PIP2", "APC/C PIP", "SCOTT", "TALK", "GRANZYME M"]), [])
   assert.deepEqual(invalid(["PIPELINE"]), ["PIPELINE:not_recognition_target"])
   assert.deepEqual(invalid(["CO2"]), ["CO2:not_recognition_target"])
   assert.deepEqual(invalid(["PIP"]), ["PIP:canonical_symbol"])

@@ -29,6 +29,14 @@ function formatApiError(label, status, body) {
   return `${label} failed with HTTP ${status}: ${detail}`
 }
 
+function isInReviewUploadConflict(status, body) {
+  if (status !== 400 || !body || typeof body !== "object") return false
+  const err = body.error && typeof body.error === "object" ? body.error : {}
+  const details = Array.isArray(err.details) ? err.details : []
+  if (details.some((entry) => entry && entry.reason === "NOT_UPDATEABLE")) return true
+  return /in review/i.test(String(err.message || ""))
+}
+
 export function parseServiceAccountCredentials(rawJson) {
   const trimmed = String(rawJson || "").trim()
   if (!trimmed) {
@@ -107,17 +115,47 @@ export async function publishToChromeWebStore({
     `[chrome-web-store] Uploading package for ${cleanItemId} (${zipBytes.byteLength} bytes, sha256 ${sha256})`,
   )
 
-  // 1. Upload the sealed ZIP to Chrome Web Store API v2.
+  // 1. Upload the sealed ZIP to Chrome Web Store API v2. If an older submission is still
+  // pending review (HTTP 400 NOT_UPDATEABLE), cancel it automatically and retry upload once.
   const uploadUrl = `${baseRoot}/upload/v2/${resourceName}:upload`
-  const uploadResponse = await fetchImpl(uploadUrl, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${cleanToken}`,
-      "Content-Type": "application/zip",
-    },
-    body: zipBytes,
-  })
-  const uploadBody = parseJsonResponse(await uploadResponse.text(), "Chrome Web Store upload")
+  const attemptUpload = async () => {
+    const response = await fetchImpl(uploadUrl, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cleanToken}`,
+        "Content-Type": "application/zip",
+      },
+      body: zipBytes,
+    })
+    const body = parseJsonResponse(await response.text(), "Chrome Web Store upload")
+    return { response, body }
+  }
+
+  let { response: uploadResponse, body: uploadBody } = await attemptUpload()
+  if (!uploadResponse.ok && isInReviewUploadConflict(uploadResponse.status, uploadBody)) {
+    log(
+      `[chrome-web-store] Item ${cleanItemId} has an older submission in review; calling :cancelSubmission before retrying upload.`,
+    )
+    const cancelUrl = `${baseRoot}/v2/${resourceName}:cancelSubmission`
+    const cancelResponse = await fetchImpl(cancelUrl, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cleanToken}`,
+      },
+    })
+    const cancelBody = parseJsonResponse(
+      await cancelResponse.text(),
+      "Chrome Web Store cancelSubmission",
+    )
+    if (!cancelResponse.ok) {
+      throw new Error(
+        formatApiError("Chrome Web Store cancelSubmission", cancelResponse.status, cancelBody),
+      )
+    }
+    log(`[chrome-web-store] Pending submission cancelled; retrying package upload.`)
+    await sleepImpl(Math.min(pollIntervalMs, 2_000))
+    ;({ response: uploadResponse, body: uploadBody } = await attemptUpload())
+  }
   if (!uploadResponse.ok) {
     throw new Error(formatApiError("Chrome Web Store upload", uploadResponse.status, uploadBody))
   }

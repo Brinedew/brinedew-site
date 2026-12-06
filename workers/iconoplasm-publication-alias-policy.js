@@ -491,6 +491,7 @@ function containsRecognizedNestedTerm(term, context, publishedOwners) {
       const candidate = publishedAliasTermKey(characters.slice(start, end).join(""))
       if (!candidate) continue
       if (context.canonicalSymbols.has(candidate)) return true
+      if (context.recognizedSecondaryTerms?.has(candidate)) return true
       const owners = publishedOwners.has(candidate)
         ? publishedOwners.get(candidate)
         : context.publishedOwners.get(candidate)
@@ -526,7 +527,10 @@ function invalidRequiredAliasTerms(context, policy, terms) {
     if (!term || context.canonicalSymbols.has(term)) {
       invalidTerms.push({ term: term || String(rawTerm || ""), reason: "canonical_symbol" })
     } else if (!owners?.size) {
-      if (!containsRecognizedNestedTerm(term, context, publishedOwners)) {
+      if (
+        !context.recognizedSecondaryTerms?.has(term) &&
+        !containsRecognizedNestedTerm(term, context, publishedOwners)
+      ) {
         invalidTerms.push({ term, reason: "not_recognition_target" })
       }
     } else if (owners.size !== 1) {

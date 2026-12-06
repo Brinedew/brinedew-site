@@ -293,15 +293,36 @@ export function applyIconoplasmPublicationAliasPolicyToGene(gene, symbol, overla
   return nextGene
 }
 
+const TRAILING_PARENS_RE = /(?:\s*\([^()]*\))+\s*$/
+const SEPARATOR_STRIP_RE = /[\s\-\u2010-\u2015\u2212]+/g
+
+function addSecondaryOwner(ownerMap, rawKey, symbol) {
+  const key = publishedAliasTermKey(rawKey)
+  if (!key || key === symbol) return
+  if (!ownerMap.has(key)) ownerMap.set(key, new Set())
+  ownerMap.get(key).add(symbol)
+}
+
 export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
   const canonicalSymbols = new Set()
   const collisionOwners = new Map()
   const publishedOwners = new Map()
   const publishedKeysByCollisionOwner = new Map()
+  const secondaryOwners = new Map()
   for (const [rawSymbol, gene] of Object.entries(genes || {})) {
     const symbol = normalizePublicationAliasSymbol(rawSymbol)
     if (!symbol) continue
     canonicalSymbols.add(symbol)
+    const rawName = typeof gene?.n === "string" ? gene.n.trim() : ""
+    if (rawName) {
+      addSecondaryOwner(secondaryOwners, rawName, symbol)
+      if (rawName.endsWith(")") && rawName.includes("(")) {
+        const stripped = rawName.replace(TRAILING_PARENS_RE, "").trim()
+        if (stripped && stripped.length >= 4) {
+          addSecondaryOwner(secondaryOwners, stripped, symbol)
+        }
+      }
+    }
     for (const rawAlias of Array.isArray(gene?.a) ? gene.a : []) {
       const alias = normalizePublicationAlias(rawAlias)
       const collisionKey = publicationAliasCollisionKey(alias)
@@ -317,6 +338,19 @@ export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
       const byOwner = publishedKeysByCollisionOwner.get(collisionKey)
       if (!byOwner.has(symbol)) byOwner.set(symbol, new Set())
       byOwner.get(symbol).add(publishedKey)
+      // Also record separator-stripped alias forms (e.g. "SCOT-T" -> "SCOTT", "T-ALK" ->
+      // "TALK", "Ki-67" -> "KI67", "OCT-4" -> "OCT4") so the shared blocklist can always
+      // suppress relaxed or legacy-extension highlights without rejecting the term.
+      const compactKey = publishedKey.replace(SEPARATOR_STRIP_RE, "")
+      if (compactKey && compactKey !== publishedKey && compactKey.length >= 2) {
+        addSecondaryOwner(secondaryOwners, compactKey, symbol)
+      }
+    }
+  }
+  const recognizedSecondaryTerms = new Set()
+  for (const [key, owners] of secondaryOwners.entries()) {
+    if (owners.size === 1 && !canonicalSymbols.has(key)) {
+      recognizedSecondaryTerms.add(key)
     }
   }
   return Object.freeze({
@@ -324,6 +358,7 @@ export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
     collisionOwners,
     publishedOwners,
     publishedKeysByCollisionOwner,
+    recognizedSecondaryTerms,
   })
 }
 

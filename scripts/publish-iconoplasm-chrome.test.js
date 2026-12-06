@@ -109,6 +109,56 @@ test("publishToChromeWebStore polls fetchStatus when upload processes asynchrono
   assert.equal(result.publish.state, "PENDING_REVIEW")
 })
 
+test("publishToChromeWebStore cancels a pending in-review submission and retries upload once", async () => {
+  const requests = []
+  let uploads = 0
+  let sleeps = 0
+  const result = await publishToChromeWebStore({
+    publisherId: "pub-123",
+    itemId: "hphoofaocpclmdnhknicfpfjleifpppj",
+    zipBytes: new Uint8Array([80, 75, 3, 4]),
+    accessToken: "test-token",
+    pollIntervalMs: 1,
+    log() {},
+    async sleepImpl() {
+      sleeps += 1
+    },
+    async fetchImpl(url, init) {
+      requests.push({ url, method: init.method })
+      if (url.endsWith(":upload")) {
+        uploads += 1
+        if (uploads === 1) {
+          return jsonResponse(400, {
+            error: {
+              code: 400,
+              message: "You may not edit or publish an item that is in review.",
+              status: "FAILED_PRECONDITION",
+              details: [{ reason: "NOT_UPDATEABLE" }],
+            },
+          })
+        }
+        return jsonResponse(200, { crxVersion: "0.5.14", uploadState: "SUCCEEDED" })
+      }
+      if (url.endsWith(":cancelSubmission")) {
+        return jsonResponse(200, {})
+      }
+      if (url.endsWith(":publish")) {
+        return jsonResponse(200, { state: "PENDING_REVIEW" })
+      }
+      throw new Error(`Unexpected URL: ${url}`)
+    },
+  })
+
+  assert.equal(uploads, 2)
+  assert.equal(sleeps, 1)
+  assert.deepEqual(
+    requests.map((r) => r.url.split(":").pop()),
+    ["upload", "cancelSubmission", "upload", "publish"],
+  )
+  assert.equal(result.upload.crxVersion, "0.5.14")
+  assert.equal(result.publish.state, "PENDING_REVIEW")
+})
+
 test("publishToChromeWebStore surfaces API upload and publish failures cleanly", async () => {
   await assert.rejects(
     publishToChromeWebStore({
