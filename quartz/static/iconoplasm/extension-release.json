@@ -1,6 +1,7 @@
 {
-  "version": "0.5.11",
-  "chromeDeveloperPackageUrl": "/static/iconoplasm/downloads/iconoplasm-extension-v0.5.11.zip",
+  "version": "0.5.12",
+  "chromeDeveloperPackageUrl": "/static/iconoplasm/downloads/iconoplasm-extension-v0.5.12.zip",
+  "chromeListingUrl": "https://chromewebstore.google.com/detail/iconoplasm/hphoofaocpclmdnhknicfpfjleifpppj",
   "firefoxListingUrl": "https://addons.mozilla.org/en-US/firefox/addon/iconoplasm-gene-illustrations/",
   "edgeListingStatus": "pending",
   "edgeListingUrl": "https://microsoftedge.microsoft.com/addons/detail/ocfhohjhkflpmaiimgjfobdoogdfpmog"
