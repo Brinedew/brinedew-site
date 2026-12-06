@@ -99,14 +99,17 @@ function firstDifference(expected, actual) {
   })
 }
 
-// Store publication is a human act: both store workflows run only when someone
-// dispatches them with the confirmation phrase, never on a push or a schedule.
+// Store publication is a human act: the unified store workflow runs only when
+// someone dispatches it with the confirmation phrase, never on a push or a
+// schedule, and fans out Firefox, Edge, and Chrome in parallel after sealing.
 test("store publish workflows start only by hand, with a human confirmation input", () => {
-  for (const file of ["publish-iconoplasm-firefox.yml", "publish-iconoplasm-edge.yml"]) {
-    const workflow = parseYaml(readFileSync(`.github/workflows/${file}`, "utf8"))
-    assert.deepEqual(Object.keys(workflow.on), ["workflow_dispatch"], file)
-    assert.ok(workflow.on.workflow_dispatch.inputs.human_confirmation, file)
-    assert.ok(workflow.on.workflow_dispatch.inputs.expected_version, file)
+  const file = "publish-iconoplasm-stores.yml"
+  const workflow = parseYaml(readFileSync(`.github/workflows/${file}`, "utf8"))
+  assert.deepEqual(Object.keys(workflow.on), ["workflow_dispatch"], file)
+  assert.ok(workflow.on.workflow_dispatch.inputs.human_confirmation, file)
+  assert.ok(workflow.on.workflow_dispatch.inputs.expected_version, file)
+  for (const jobName of ["publish-firefox", "publish-edge", "publish-chrome"]) {
+    assert.equal(workflow.jobs[jobName]?.needs, "prepare-release", `${file} -> ${jobName}`)
   }
 })
 
