@@ -12,6 +12,10 @@ draft: false
 
 ## Unreleased
 
+## 0.5.15 - 2026-12-07
+
+- Improved string matching logic
+
 ## 0.5.14 - 2026-12-06
 
 - Fixed overly broad highlighter string matching
