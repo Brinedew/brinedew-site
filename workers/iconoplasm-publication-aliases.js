@@ -414,6 +414,10 @@ export function buildIconoplasmPublishedAliasRecognitionContext(genes) {
     collisionOwners,
     publishedOwners,
     publishedKeysByCollisionOwner,
+    // Raw secondary owners (including multi-owner and canonical keys) so the
+    // recognition validation index can store the same derived forms instead
+    // of re-deriving them differently (B-1367).
+    secondaryOwners,
     recognizedSecondaryTerms,
   })
 }
