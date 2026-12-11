@@ -171,8 +171,10 @@ The server enforces all of the following before the D1 CAS:
 - every desired shared-blocklist term is one unambiguous non-canonical
   alias, one unambiguous derived label form (separator-stripped, spaced,
   pluralized, or a gene name — the forms the matcher can highlight, B-1367),
-  or a larger phrase containing a recognized canonical symbol, unambiguous
-  alias, or derived form after applying the candidate policy. A larger
+  the separator-folded surface form of one (`CATCH-22` for the alias
+  `CATCH22`, B-1368), or a larger phrase containing a recognized canonical
+  symbol, unambiguous alias, or derived form after applying the candidate
+  policy. A larger
   phrase is a protected span: `APC/C` suppresses the nested `APC` highlight
   without suppressing standalone `APC` elsewhere. The sharded index stores
   derived forms under their own `x:` keys so that exact ownership still

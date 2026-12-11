@@ -482,7 +482,36 @@ function nestedLabelCanEnd(previous, next) {
   return LETTER_RE.test(previous) && NUMBER_RE.test(next)
 }
 
+const TERM_SEPARATOR_STRIP_RE = /[\s\-\u2010-\u2015\u2212]+/g
+
+// Separator-folded variants of a label the admin typed (B-1368): the
+// extension folds separators on both sides (alias "CATCH22" highlights the
+// surface "Catch-22"), so a term must also be checked with its separators
+// stripped ("CATCH-22" -> "CATCH22") and with hyphen runs spaced. The
+// stripped form needs at least two characters, mirroring the alias-side
+// compact rule in the recognition context builder.
+function foldedTermVariants(value) {
+  const key = publishedAliasTermKey(value)
+  if (!key) return []
+  const variants = new Set()
+  const stripped = key.replace(TERM_SEPARATOR_STRIP_RE, "")
+  if (stripped && stripped !== key && stripped.length >= 2) variants.add(stripped)
+  if (key.includes("-")) {
+    const spaced = key.replace(/-+/g, " ").trim()
+    if (spaced && spaced !== key) variants.add(spaced)
+  }
+  return [...variants]
+}
+
 function containsRecognizedNestedTerm(term, context, publishedOwners) {
+  const isRecognized = (key) => {
+    if (context.canonicalSymbols.has(key)) return true
+    if (context.recognizedSecondaryTerms?.has(key)) return true
+    const owners = publishedOwners.has(key)
+      ? publishedOwners.get(key)
+      : context.publishedOwners.get(key)
+    return owners?.size === 1
+  }
   const characters = Array.from(term)
   for (let start = 0; start < characters.length; start += 1) {
     if (start > 0 && RECOGNITION_BOUNDARY_CHARACTER_RE.test(characters[start - 1])) continue
@@ -491,12 +520,8 @@ function containsRecognizedNestedTerm(term, context, publishedOwners) {
       if (!nestedLabelCanEnd(characters[end - 1], characters[end])) continue
       const candidate = publishedAliasTermKey(characters.slice(start, end).join(""))
       if (!candidate) continue
-      if (context.canonicalSymbols.has(candidate)) return true
-      if (context.recognizedSecondaryTerms?.has(candidate)) return true
-      const owners = publishedOwners.has(candidate)
-        ? publishedOwners.get(candidate)
-        : context.publishedOwners.get(candidate)
-      if (owners?.size === 1) return true
+      if (isRecognized(candidate)) return true
+      if (foldedTermVariants(candidate).some(isRecognized)) return true
     }
   }
   return false
@@ -528,8 +553,17 @@ function invalidRequiredAliasTerms(context, policy, terms) {
     if (!term || context.canonicalSymbols.has(term)) {
       invalidTerms.push({ term: term || String(rawTerm || ""), reason: "canonical_symbol" })
     } else if (!owners?.size) {
+      const foldedVariantRecognized = foldedTermVariants(term).some((variant) => {
+        if (context.canonicalSymbols.has(variant)) return true
+        if (context.recognizedSecondaryTerms?.has(variant)) return true
+        const variantOwners = publishedOwners.has(variant)
+          ? publishedOwners.get(variant)
+          : context.publishedOwners.get(variant)
+        return variantOwners?.size === 1
+      })
       if (
         !context.recognizedSecondaryTerms?.has(term) &&
+        !foldedVariantRecognized &&
         !containsRecognizedNestedTerm(term, context, publishedOwners)
       ) {
         invalidTerms.push({ term, reason: "not_recognition_target" })
@@ -705,6 +739,13 @@ function recognitionCandidates(term) {
       if (candidate) candidates.add(candidate)
     }
   }
+  // Folded variants join the candidate set (B-1368): a variant is looked up
+  // under its own canonical/published/secondary keys in the same bounded
+  // shard reads, and the nested check below treats a variant as recognized
+  // nested evidence for the term.
+  for (const candidate of [...candidates]) {
+    for (const variant of foldedTermVariants(candidate)) candidates.add(variant)
+  }
   return candidates
 }
 
@@ -724,7 +765,13 @@ async function validateRequiredTermsIncrementally(
     .map(publishedAliasTermKey)
     .filter(Boolean)
     .filter((term) =>
-      [...changedPublishedKeys].some((key) => recognizedBoundaryContains(term, key)),
+      [...changedPublishedKeys].some((key) =>
+        [term, ...foldedTermVariants(term)].some((termForm) =>
+          [key, ...foldedTermVariants(key)].some((keyForm) =>
+            recognizedBoundaryContains(termForm, keyForm),
+          ),
+        ),
+      ),
     )
   if (affectedTerms.length === 0) return
 

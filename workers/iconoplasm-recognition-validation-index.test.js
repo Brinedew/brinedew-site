@@ -226,6 +226,12 @@ test("incremental alias validation agrees with full validation and the matcher o
 // 3. A derived form with two owners becomes acceptable.
 // 4. Terms with no gene label at all (PIPELINE) or a canonical symbol (PIP)
 //    become acceptable.
+// B-1368 (same test): the term-side fold. The alias "CATCH22" highlights the
+// surface "Catch-22", but both validators rejected the exact surface term
+// because the folded form is not a substring of it. Folded term variants
+// must validate identically in both validators, and CATCH22 as a blocklist
+// term must not be treated as a substitute (blocklist matching is exact
+// normalized text, which the matcher assertions below pin).
 test("derived label forms validate identically in full and indexed validation (B-1367)", async (t) => {
   const scannerVersion = "derived-label-scanner"
   const genes = {
@@ -239,6 +245,7 @@ test("derived label forms validate identically in full and indexed validation (B
     GZMM: { n: "granzyme M" },
     SLC33A1: { n: "solute carrier family 33 member 1", a: ["AT-1"] },
     CHMP5: { n: "charged multivesicular body protein 5", a: ["Spike"] },
+    TBX1: { n: "T-box transcription factor 1", a: ["CATCH22"] },
     AAA: { a: ["X-1"] },
     BBB: { a: ["X1-"] },
     CCC: { a: ["X1"] },
@@ -262,7 +269,19 @@ test("derived label forms validate identically in full and indexed validation (B
   ])
   assert.deepEqual(probe.get("x:CAB"), { o: ["NPDC1"] })
 
-  const accepted = ["CAB", "SCOTT", "TALK", "AT 1", "SPIKES", "GRANZYME M", "PIP3", "X1"]
+  const accepted = [
+    "CAB",
+    "SCOTT",
+    "TALK",
+    "AT 1",
+    "SPIKES",
+    "GRANZYME M",
+    "PIP3",
+    "X1",
+    "CATCH-22",
+    "CATCH 22",
+    "THE CATCH-22 SYNDROME",
+  ]
   const rejected = [
     { term: "PIPELINE", reason: "not_recognition_target" },
     { term: "CO2", reason: "not_recognition_target" },
@@ -321,5 +340,23 @@ test("derived label forms validate identically in full and indexed validation (B
   assert.deepEqual(
     blocked.findMatches("NPDC1 is here").map((match) => match.symbol),
     ["NPDC1"],
+  )
+
+  // B-1368: the surface the owner hit. The matcher folds "Catch-22" to the
+  // TBX1 alias "CATCH22"; only the exact surface term suppresses it.
+  assert.deepEqual(
+    matcher.findMatches("and Its Catch-22 syndrome").map((match) => match.symbol),
+    ["TBX1"],
+  )
+  const catchBlocked = globalThis.IconoplasmContentMatcher.createGeneMatcher(genes, {
+    blocklist: new Set(["CATCH-22"]),
+  })
+  assert.deepEqual(catchBlocked.findMatches("and Its Catch-22 syndrome"), [])
+  const catchUnblocked = globalThis.IconoplasmContentMatcher.createGeneMatcher(genes, {
+    blocklist: new Set(["CATCH22"]),
+  })
+  assert.deepEqual(
+    catchUnblocked.findMatches("and Its Catch-22 syndrome").map((match) => match.symbol),
+    ["TBX1"],
   )
 })
