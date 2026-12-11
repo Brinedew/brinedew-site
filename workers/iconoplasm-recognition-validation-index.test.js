@@ -7,9 +7,11 @@ import {
   buildIconoplasmRecognitionValidationIndex,
   iconoplasmRecognitionIndexCanonicalKey,
   iconoplasmRecognitionIndexCollisionKey,
+  iconoplasmRecognitionIndexSecondaryKey,
   readIconoplasmRecognitionValidationIndexRecords,
 } from "./iconoplasm-recognition-validation-index.js"
 import {
+  invalidIconoplasmRequiredAliasTermsAgainstScannerContext,
   validateIconoplasmPublicationAliasesAgainstPublishedScanner,
   validateIconoplasmPublicationAliasesIncrementallyAgainstPublishedIndex,
   validateIconoplasmRequiredAliasTermsAgainstPublishedIndex,
@@ -212,4 +214,112 @@ test("incremental alias validation agrees with full validation and the matcher o
       }
     })
   }
+})
+
+// B-1367: derived (secondary) label forms must validate identically in the
+// full-scanner checker and in the sharded index the publish route actually
+// reads. Failure modes, written before the fix:
+// 1. CAB (separator-stripped from the alias "CAB-") is rejected at publish
+//    while the extension highlights it as NPDC1.
+// 2. Merging secondary owners into the exact-alias namespace makes an exact
+//    unambiguous alias ambiguous when another gene derives the same form.
+// 3. A derived form with two owners becomes acceptable.
+// 4. Terms with no gene label at all (PIPELINE) or a canonical symbol (PIP)
+//    become acceptable.
+test("derived label forms validate identically in full and indexed validation (B-1367)", async (t) => {
+  const scannerVersion = "derived-label-scanner"
+  const genes = {
+    PIP: {},
+    NPDC1: {
+      n: "neural proliferation, differentiation and control 1",
+      a: ["DKFZp586J0523", "CAB-", "CAB1"],
+    },
+    OXCT2: { n: "3-oxoacid CoA-transferase 2", a: ["SCOT-T"] },
+    BMPR2: { n: "bone morphogenetic protein receptor type 2", a: ["T-ALK"] },
+    GZMM: { n: "granzyme M" },
+    SLC33A1: { n: "solute carrier family 33 member 1", a: ["AT-1"] },
+    CHMP5: { n: "charged multivesicular body protein 5", a: ["Spike"] },
+    AAA: { a: ["X-1"] },
+    BBB: { a: ["X1-"] },
+    CCC: { a: ["X1"] },
+    DDD: { a: ["Y-1"] },
+    EEE: { a: ["Y1-"] },
+  }
+  const index = buildIconoplasmRecognitionValidationIndex(genes, { scannerVersion })
+  const entries = Object.fromEntries(index.shards.map((shard) => [shard.key, shard.value]))
+  entries[index.manifestKey] = index.manifestValue
+  const scannerContext = {
+    scanner_version: scannerVersion,
+    ...buildIconoplasmPublishedAliasRecognitionContext(genes),
+  }
+  const emptyPolicy = { by_symbol: {}, remove_by_symbol: {} }
+
+  // The derived form is indexed under its own namespace, next to the exact
+  // alias that produced it.
+  const kvProbe = new FakeKv(entries)
+  const probe = await readIconoplasmRecognitionValidationIndexRecords(kvProbe, scannerVersion, [
+    iconoplasmRecognitionIndexSecondaryKey("CAB"),
+  ])
+  assert.deepEqual(probe.get("x:CAB"), { o: ["NPDC1"] })
+
+  const accepted = ["CAB", "SCOTT", "TALK", "AT 1", "SPIKES", "GRANZYME M", "PIP3", "X1"]
+  const rejected = [
+    { term: "PIPELINE", reason: "not_recognition_target" },
+    { term: "CO2", reason: "not_recognition_target" },
+    { term: "Y1", reason: "not_recognition_target" },
+    { term: "PIP", reason: "canonical_symbol" },
+  ]
+  for (const term of accepted) {
+    await t.test(`${term}: accepted by full and indexed validation`, async () => {
+      assert.deepEqual(
+        invalidIconoplasmRequiredAliasTermsAgainstScannerContext(scannerContext, emptyPolicy, [
+          term,
+        ]),
+        [],
+      )
+      const kv = new FakeKv(entries)
+      assert.deepEqual(
+        await validateIconoplasmRequiredAliasTermsAgainstPublishedIndex(kv, emptyPolicy, [term], {
+          scannerVersion,
+        }),
+        [term],
+      )
+    })
+  }
+  for (const { term, reason } of rejected) {
+    await t.test(`${term}: rejected identically (${reason})`, async () => {
+      assert.deepEqual(
+        invalidIconoplasmRequiredAliasTermsAgainstScannerContext(scannerContext, emptyPolicy, [
+          term,
+        ]),
+        [{ term, reason }],
+      )
+      const kv = new FakeKv(entries)
+      await assert.rejects(
+        validateIconoplasmRequiredAliasTermsAgainstPublishedIndex(kv, emptyPolicy, [term], {
+          scannerVersion,
+        }),
+        (error) => {
+          assert.deepEqual(error.details.invalid_terms, [{ term, reason }])
+          return true
+        },
+      )
+    })
+  }
+
+  // The form the owner actually hit: the matcher highlights CAB as NPDC1,
+  // and a published CAB blocklist term suppresses exactly that highlight.
+  const matcher = globalThis.IconoplasmContentMatcher.createGeneMatcher(genes)
+  assert.deepEqual(
+    matcher.findMatches("CAB IV OP").map((match) => match.symbol),
+    ["NPDC1"],
+  )
+  const blocked = globalThis.IconoplasmContentMatcher.createGeneMatcher(genes, {
+    blocklist: new Set(["CAB"]),
+  })
+  assert.deepEqual(blocked.findMatches("CAB IV OP"), [])
+  assert.deepEqual(
+    blocked.findMatches("NPDC1 is here").map((match) => match.symbol),
+    ["NPDC1"],
+  )
 })

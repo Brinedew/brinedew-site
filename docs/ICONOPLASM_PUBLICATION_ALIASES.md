@@ -91,8 +91,8 @@ gene and cannot suppress the same spelling when another gene owns it.
 Publication aliases and the shared extension blocklist are one recognition
 system even though their public payloads remain separate. Catalog publication
 already has every scanner gene in memory, so it performs the full fused
-recognition validation there, writes one immutable 64-shard canonical/alias
-lookup index, and records the exact `valid` D1 receipt before advancing the
+recognition validation there, writes one immutable 64-shard
+canonical/alias/derived-label lookup index, and records the exact `valid` D1 receipt before advancing the
 catalog manifest. A foreground semantic mutation first normalizes and
 size-checks the candidate, requires that receipt for the unchanged baseline,
 then reads only the small lookup shards touched by new or removed mappings and
@@ -168,11 +168,16 @@ The server enforces all of the following before the D1 CAS:
 - a newly added alias already generated for the same target is rejected as
   `already_generated_for_target` (the catalog already provides it);
 - a newly introduced removal must currently belong to the named target; and
-- every desired shared-blocklist term is either one unambiguous non-canonical
-  alias or a larger phrase containing a recognized canonical symbol or
-  unambiguous alias after applying the candidate policy. A larger phrase is a
-  protected span: `APC/C` suppresses the nested `APC` highlight without
-  suppressing standalone `APC` elsewhere.
+- every desired shared-blocklist term is one unambiguous non-canonical
+  alias, one unambiguous derived label form (separator-stripped, spaced,
+  pluralized, or a gene name — the forms the matcher can highlight, B-1367),
+  or a larger phrase containing a recognized canonical symbol, unambiguous
+  alias, or derived form after applying the candidate policy. A larger
+  phrase is a protected span: `APC/C` suppresses the nested `APC` highlight
+  without suppressing standalone `APC` elsewhere. The sharded index stores
+  derived forms under their own `x:` keys so that exact ownership still
+  takes precedence; full and indexed validation must agree, and a
+  regression test pins that agreement for the derived forms above.
 
 Persisted additions and removals are grandfathered when the generated scanner
 later evolves. Existing additions that become generated are harmless; an

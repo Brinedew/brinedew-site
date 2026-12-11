@@ -23,6 +23,7 @@ import {
   iconoplasmRecognitionIndexCanonicalKey,
   iconoplasmRecognitionIndexCollisionKey,
   iconoplasmRecognitionIndexPublishedKey,
+  iconoplasmRecognitionIndexSecondaryKey,
   readIconoplasmRecognitionValidationIndexRecords,
 } from "./iconoplasm-recognition-validation-index.js"
 
@@ -767,6 +768,41 @@ async function validateRequiredTermsIncrementally(
     }
   }
 
+  // Derived (secondary) labels are consulted only for terms that exact
+  // ownership did not resolve, mirroring the full-scanner checker order
+  // (B-1367): canonical, then one exact owner, then ambiguous, then a
+  // recognized secondary form, then a recognized nested label. Loading the
+  // `x:` shards only in that case keeps the common path at its old read
+  // bound. Secondary ownership is scanner-derived only; the candidate
+  // overlay does not adjust it, again as in the full checker.
+  const unresolvedTerms = affectedTerms.filter(
+    (term) => !canonicalSymbols.has(term) && !ownersByPublishedKey.get(term)?.size,
+  )
+  const recognizedSecondary = new Set()
+  if (unresolvedTerms.length > 0) {
+    const secondaryKeys = new Set()
+    for (const term of unresolvedTerms) {
+      for (const candidate of candidatesByTerm.get(term)) {
+        const key = iconoplasmRecognitionIndexSecondaryKey(candidate)
+        if (key) secondaryKeys.add(key)
+      }
+    }
+    const secondaryRecords = await readIconoplasmRecognitionValidationIndexRecords(
+      kv,
+      scannerVersion,
+      secondaryKeys,
+    )
+    for (const term of unresolvedTerms) {
+      for (const candidate of candidatesByTerm.get(term)) {
+        if (canonicalSymbols.has(candidate)) continue
+        const owners = recordOwners(
+          secondaryRecords.get(iconoplasmRecognitionIndexSecondaryKey(candidate)),
+        )
+        if (owners.size === 1) recognizedSecondary.add(candidate)
+      }
+    }
+  }
+
   const invalidTerms = []
   for (const term of affectedTerms) {
     const owners = ownersByPublishedKey.get(term)
@@ -779,10 +815,13 @@ async function validateRequiredTermsIncrementally(
       invalidTerms.push({ term, reason: "ambiguous_alias" })
       continue
     }
+    if (recognizedSecondary.has(term)) continue
     const nested = [...candidatesByTerm.get(term)].some(
       (candidate) =>
         candidate !== term &&
-        (canonicalSymbols.has(candidate) || ownersByPublishedKey.get(candidate)?.size === 1),
+        (canonicalSymbols.has(candidate) ||
+          ownersByPublishedKey.get(candidate)?.size === 1 ||
+          recognizedSecondary.has(candidate)),
     )
     if (!nested) invalidTerms.push({ term, reason: "not_recognition_target" })
   }

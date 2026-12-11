@@ -52,6 +52,7 @@ process.stdout.write(
     canonical_count: index.manifest.canonical_count,
     collision_key_count: index.manifest.collision_key_count,
     published_key_count: index.manifest.published_key_count,
+    secondary_key_count: index.manifest.secondary_key_count,
     shard_count: index.manifest.shard_count,
     max_shard_bytes: Math.max(...index.manifest.shard_byte_sizes),
     output: target,

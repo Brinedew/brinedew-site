@@ -1,4 +1,5 @@
 import {
+  buildIconoplasmPublishedAliasRecognitionContext,
   normalizePublicationAliasSymbol,
   publicationAliasCollisionKey,
   publishedAliasTermKey,
@@ -7,13 +8,18 @@ import {
 // ARCHITECTURE FENCE [IPD-008]: admin recognition validation reads only the
 // immutable lookup shards touched by a semantic change. It must never rebuild
 // the 1.9 MiB scanner artifact inside a foreground Worker request.
-export const ICONOPLASM_RECOGNITION_INDEX_SCHEMA_VERSION = 2
+// Schema v3 (B-1367) adds `x:` secondary entries: the derived label forms the
+// extension matcher can highlight (separator-stripped, spaced, pluralized and
+// gene-name forms) that the full-scanner checker already recognized. Without
+// them, the publish route rejected terms such as CAB (from the alias "CAB-")
+// that the full checker accepted and the extension highlighted.
+export const ICONOPLASM_RECOGNITION_INDEX_SCHEMA_VERSION = 3
 export const ICONOPLASM_RECOGNITION_INDEX_SHARD_COUNT = 64
 export const ICONOPLASM_RECOGNITION_INDEX_MAX_SHARD_BYTES = 128 * 1024
 export const ICONOPLASM_RECOGNITION_INDEX_MANIFEST_PREFIX =
-  "iconoplasm:recognition-validation-index:v2:manifest:"
+  "iconoplasm:recognition-validation-index:v3:manifest:"
 export const ICONOPLASM_RECOGNITION_INDEX_SHARD_PREFIX =
-  "iconoplasm:recognition-validation-index:v2:shard:"
+  "iconoplasm:recognition-validation-index:v3:shard:"
 
 const textEncoder = new TextEncoder()
 
@@ -75,22 +81,19 @@ export function iconoplasmRecognitionIndexPublishedKey(alias) {
   return normalized ? `p:${normalized}` : ""
 }
 
+// Secondary (derived) label keys live in their own namespace (`x:`) on
+// purpose: merging them into `p:` would make an exact unambiguous alias look
+// ambiguous whenever another gene derived the same spelling, which the
+// full-scanner checker does not do (B-1367).
+export function iconoplasmRecognitionIndexSecondaryKey(term) {
+  const normalized = publishedAliasTermKey(term)
+  return normalized ? `x:${normalized}` : ""
+}
+
 export function iconoplasmRecognitionIndexShardForKey(key) {
   const normalized = String(key || "")
   if (!normalized) throw new TypeError("Recognition index lookup key is required")
   return fnv1a32(normalized) % ICONOPLASM_RECOGNITION_INDEX_SHARD_COUNT
-}
-
-function addOwner(map, key, owner) {
-  if (!map.has(key)) map.set(key, new Set())
-  map.get(key).add(owner)
-}
-
-function addPublishedKeyByOwner(map, collisionKey, owner, publishedKey) {
-  if (!map.has(collisionKey)) map.set(collisionKey, new Map())
-  const byOwner = map.get(collisionKey)
-  if (!byOwner.has(owner)) byOwner.set(owner, new Set())
-  byOwner.get(owner).add(publishedKey)
 }
 
 function sortedObjectFromMap(map, project) {
@@ -104,26 +107,20 @@ export function buildIconoplasmRecognitionValidationIndex(genes, { scannerVersio
   if (!genes || typeof genes !== "object" || Array.isArray(genes)) {
     throw new TypeError("Recognition index requires a scanner genes object")
   }
-  const canonicalSymbols = new Set()
-  const collisionOwners = new Map()
-  const publishedOwners = new Map()
-  const publishedKeysByCollisionOwner = new Map()
-
-  for (const [rawSymbol, gene] of Object.entries(genes)) {
+  for (const rawSymbol of Object.keys(genes)) {
     const symbol = normalizePublicationAliasSymbol(rawSymbol)
     if (!symbol || symbol !== rawSymbol) {
       throw new TypeError(`Recognition index found invalid canonical symbol ${rawSymbol}`)
     }
-    canonicalSymbols.add(symbol)
-    for (const rawAlias of Array.isArray(gene?.a) ? gene.a : []) {
-      const collisionKey = publicationAliasCollisionKey(rawAlias)
-      const publishedKey = publishedAliasTermKey(rawAlias)
-      if (!collisionKey || !publishedKey) continue
-      addOwner(collisionOwners, collisionKey, symbol)
-      addOwner(publishedOwners, publishedKey, symbol)
-      addPublishedKeyByOwner(publishedKeysByCollisionOwner, collisionKey, symbol, publishedKey)
-    }
   }
+  // One derivation, two consumers (B-1367): the index stores exactly the
+  // recognition context the full-scanner checker uses, including the
+  // secondary (derived) label owners. Deriving a second, smaller map here
+  // is what made the publish route reject labels the full checker accepted.
+  const recognitionContext = buildIconoplasmPublishedAliasRecognitionContext(genes)
+  const { canonicalSymbols, collisionOwners, publishedOwners, publishedKeysByCollisionOwner } =
+    recognitionContext
+  const secondaryOwners = recognitionContext.secondaryOwners || new Map()
 
   const shardEntries = Array.from({ length: ICONOPLASM_RECOGNITION_INDEX_SHARD_COUNT }, () => ({}))
   const addEntry = (key, value) => {
@@ -141,6 +138,11 @@ export function buildIconoplasmRecognitionValidationIndex(genes, { scannerVersio
   }
   for (const publishedKey of [...publishedOwners.keys()].sort()) {
     addEntry(`p:${publishedKey}`, { o: [...publishedOwners.get(publishedKey)].sort() })
+  }
+  for (const secondaryKey of [...secondaryOwners.keys()].sort()) {
+    addEntry(iconoplasmRecognitionIndexSecondaryKey(secondaryKey), {
+      o: [...secondaryOwners.get(secondaryKey)].sort(),
+    })
   }
 
   const shards = shardEntries.map((entries, index) => {
@@ -169,13 +171,8 @@ export function buildIconoplasmRecognitionValidationIndex(genes, { scannerVersio
     canonical_count: canonicalSymbols.size,
     collision_key_count: collisionOwners.size,
     published_key_count: publishedOwners.size,
+    secondary_key_count: secondaryOwners.size,
     shard_byte_sizes: shards.map((shard) => shard.byte_size),
-  })
-  const recognitionContext = Object.freeze({
-    canonicalSymbols,
-    collisionOwners,
-    publishedOwners,
-    publishedKeysByCollisionOwner,
   })
   return Object.freeze({
     recognitionContext,
@@ -195,6 +192,8 @@ function validManifest(raw, scannerVersion) {
     Number.isSafeInteger(manifest.canonical_count) &&
     Number.isSafeInteger(manifest.collision_key_count) &&
     Number.isSafeInteger(manifest.published_key_count) &&
+    Number.isSafeInteger(manifest.secondary_key_count) &&
+    manifest.secondary_key_count >= 0 &&
     Array.isArray(manifest.shard_byte_sizes) &&
     manifest.shard_byte_sizes.length === ICONOPLASM_RECOGNITION_INDEX_SHARD_COUNT
     ? manifest
