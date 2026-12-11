@@ -427,8 +427,13 @@ async function main() {
       receipt.d1_rows_read = reads
       // An unchanged index can still sit on a frozen public release: the
       // release that failed last run never retries otherwise, and the job
-      // went green over a stale API for eleven weeks (B-1090).
-      if (await publicReleaseBehind(previous.genes.length, receipt)) await release(receipt)
+      // went green over a stale API for eleven weeks (B-1090). A forced
+      // release (--release, B-1367) must also run here: the index shards are
+      // rebuilt from scanner genes even when no gene changed, and ignoring
+      // the flag in this branch left a v3 index unpublished behind a green job.
+      if (FORCE_RELEASE || (await publicReleaseBehind(previous.genes.length, receipt))) {
+        await release(receipt)
+      }
       finish(receipt)
       return
     }
