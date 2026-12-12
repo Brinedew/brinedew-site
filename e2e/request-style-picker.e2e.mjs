@@ -628,8 +628,31 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
           if (!image.loaded) continue
           assert.equal(image.placeholderShown, false, `${where}: placeholder under ${image.src}`)
         }
-        for (const label of new Set(first.images.map((image) => image.card))) {
-          const tiles = first.images.filter((image) => image.card === label)
+        // B-1347: Favorites shows one large portrait per emulsion. The
+        // mosaic tile layout belongs to All styles, so tile counts are
+        // checked there; the favorites default view pins one tile per card.
+        const favoritesPressed = await page.evaluate(
+          () =>
+            document
+              .querySelector("[data-icono-request-view='favorites']")
+              ?.getAttribute("aria-pressed") === "true",
+        )
+        if (favoritesPressed) {
+          for (const label of new Set(first.images.map((image) => image.card))) {
+            assert.equal(
+              first.images.filter((image) => image.card === label).length,
+              1,
+              `${where}: favorites card ${label} must show one portrait`,
+            )
+          }
+          await page.click("[data-icono-request-view='all']")
+          await page.waitForTimeout(400)
+        }
+        const tileImages = favoritesPressed
+          ? (await page.evaluate(measurePicker)).images
+          : first.images
+        for (const label of new Set(tileImages.map((image) => image.card))) {
+          const tiles = tileImages.filter((image) => image.card === label)
           const expected = TILE_RATIOS[previewCount(Number(label))]
           assert.equal(tiles.length, expected.length, `${where}: card ${label} tiles`)
           tiles.forEach((tile, i) =>
