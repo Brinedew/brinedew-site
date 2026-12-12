@@ -26,24 +26,14 @@ process, say you chose to stop. Escalate only genuine external blockers
 
 ## Interview the owner; change the system, not the chat
 
-The full rule is in root `D:\Coding\AGENTS.md`, section "Interview the owner;
-change the system, not the chat" (added 2026-12-12 after an agent used agent
-words with the owner, recommended opening votes to anonymous visitors, and
-told the owner to write a post opening). It binds work in this repository
-too, in particular posts under `content/`:
-
-- Never tell the owner to write long-form text, and never write it for him
-  either. Interview him one question at a time; a draft may contain only
-  his own answers put in order. The thesis, then outline he approves, then
-  prose pipeline is banned.
-- Use only the owner's words with the owner (post, video, picture, adopt a
-  gene, vote, Discord login). Agent words such as tracker, demote and
-  adapted are banned in owner-facing chat unless translated in the same
-  sentence into an outcome he can see.
-- Chat changes nothing: apply a decision to the owning Linear issue or file
-  in the same turn, re-read it, and report the verified values.
-- The owner makes the video and hero pictures; the agent keeps the one
-  Ready / Not ready checklist (for the Adopt-a-Gene release: B-1381).
+The standing rules are in root `D:\Coding\AGENTS.md`, section "Interview
+the owner; change the system, not the chat". The interview procedure lives
+in the `interview-owner` skill (`D:\Coding\.claude\skills\interview-owner\SKILL.md`);
+load it whenever text must be produced in the owner's voice. In this
+repository that means posts under `content/`: the agent interviews, the
+draft contains only the owner's answers, and the owner makes the video and
+hero pictures while the agent keeps the one Ready / Not ready checklist
+(for the Adopt-a-Gene release: B-1381).
 
 ## Extension release integrity
 
