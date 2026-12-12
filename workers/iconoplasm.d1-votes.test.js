@@ -2263,6 +2263,24 @@ test("31: emulsion favorites are per account, idempotent, refused to guests, and
   }
   const mine = await routeRequest(db, "GET", favoritesPath)
   assert.deepEqual(mine.payload.favorite_emulsion_ids, ["0-19"])
+  // B-1347: a star clicked on one specific portrait records that portrait;
+  // a later ref-less or invalid-ref star never wipes it.
+  const starredRef = { symbol: "A1BG", asset_sha256: sha("a"), emulsion_id: "anima-v1-19" }
+  const putRef = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: starredRef },
+  })
+  assert.equal(putRef.status, 200, JSON.stringify(putRef.payload))
+  assert.deepEqual(putRef.payload.portrait_ref, starredRef)
+  const withRef = await routeRequest(db, "GET", favoritesPath)
+  assert.deepEqual(withRef.payload.favorite_portrait_refs, { "0-19": starredRef })
+  const putBadRef = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: { symbol: "NO GOOD" } },
+  })
+  assert.equal(putBadRef.status, 200, JSON.stringify(putBadRef.payload))
+  assert.equal(putBadRef.payload.portrait_ref, null)
+  assert.deepEqual((await routeRequest(db, "GET", favoritesPath)).payload.favorite_portrait_refs, {
+    "0-19": starredRef,
+  })
   // B-1279: a starred style whose portrait exists in icono_portrait_assets but
   // has not reached the deferred vision/factory option rollups must still show
   // up in GET /api/iconoplasm/requests/options?scope=favorites (and pick up any
@@ -2300,6 +2318,10 @@ test("31: emulsion favorites are per account, idempotent, refused to guests, and
     assert.equal(removed.status, 200)
   }
   assert.deepEqual((await routeRequest(db, "GET", favoritesPath)).payload.favorite_emulsion_ids, [])
+  assert.deepEqual(
+    (await routeRequest(db, "GET", favoritesPath)).payload.favorite_portrait_refs,
+    {},
+  )
 })
 
 // 32. One request action queues at most one order (100 styles). Above that it is refused before it

@@ -2061,6 +2061,13 @@ img-comparison-slider.rendered [slot="second"] {
   align-content: start;
 }
 
+/* B-1347: Favorites shows one large portrait per emulsion (the starred
+   portrait when the star carried one), so its cards get the wider column
+   the single 3:4 portrait deserves. */
+.icono-request-grid.is-favorites-view {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+
 .icono-request-grid-empty {
   grid-column: 1 / -1;
   margin: 1.5rem 0;

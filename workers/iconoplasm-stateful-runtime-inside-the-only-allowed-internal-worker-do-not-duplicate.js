@@ -219,6 +219,7 @@ import {
   addFavoriteEmulsion,
   listFavoriteEmulsionRows,
   normalizeFavoriteEmulsionFamilyId,
+  normalizeFavoritePortraitRef,
   removeFavoriteEmulsion,
 } from "./iconoplasm-emulsion-favorites.js"
 import {
@@ -8663,10 +8664,18 @@ function favoriteEmulsionPayload(rows) {
   const favorites = (Array.isArray(rows) ? rows : []).map((row) => ({
     emulsion_id: normalizeFavoriteEmulsionFamilyId(row?.emulsion_family_id || ""),
     created_at: String(row?.created_at || ""),
+    // B-1347: the exact portrait starred, when the click carried one.
+    portrait_ref: normalizeFavoritePortraitRef(row?.portrait_ref) || null,
   }))
+  const favoritePortraitRefs = {}
+  for (const favorite of favorites) {
+    if (favorite.emulsion_id && favorite.portrait_ref)
+      favoritePortraitRefs[favorite.emulsion_id] = favorite.portrait_ref
+  }
   return {
     ok: true,
     favorite_emulsion_ids: favorites.map((row) => row.emulsion_id),
+    favorite_portrait_refs: favoritePortraitRefs,
     favorites,
     count: favorites.length,
   }
@@ -18032,6 +18041,7 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
           }),
         )
       }
+      let savedPortraitRef = null
       if (request.method === "PUT") {
         const exists = await emulsionFamilyExistsForFavorite(env, emulsionFamilyId)
         if (!exists) {
@@ -18042,9 +18052,21 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
             }),
           )
         }
+        // B-1347: an optional portrait_ref records the exact portrait
+        // starred (gene toolbar / candidate footer). Absent or invalid
+        // refs simply keep the previous behavior: family ID only.
+        let portraitRef = null
+        try {
+          const body = await request.json()
+          portraitRef = normalizeFavoritePortraitRef(body?.portrait_ref)
+        } catch {
+          portraitRef = null
+        }
+        savedPortraitRef = portraitRef
         await addFavoriteEmulsion(env.ICONOPLASM_DB, {
           userId: sessionUser.user_id,
           emulsionFamilyId,
+          portraitRef,
         })
       } else {
         await removeFavoriteEmulsion(env.ICONOPLASM_DB, {
@@ -18059,6 +18081,7 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
             ok: true,
             emulsion_id: emulsionFamilyId,
             is_favorite: request.method === "PUT",
+            portrait_ref: savedPortraitRef,
           },
           200,
           { "Cache-Control": "no-store" },

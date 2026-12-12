@@ -16,7 +16,7 @@ import { thumbHashToDataURL } from "./vendor/thumbhash.js?v=228a125e608e4955"
 import {
   createEmulsionFavoriteStore,
   normalizeEmulsionFamilyId,
-} from "./emulsion-favorites.js?v=9dc72d17f083e4ba"
+} from "./emulsion-favorites.js?v=13822074534dcba2"
 import { createCollectionFeedController } from "./collection-feed.js?v=1d50b8633919419d"
 import { buildIconoplasmCollectionVisibleUrl } from "./iconoplasm-collection-route-state.js?v=35d012ba1da0d6a4"
 import {
@@ -846,15 +846,20 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     readFavorites: function () {
       return fetchAuthedJSON("/api/iconoplasm/emulsion-favorites")
     },
-    writeFavorite: function (emulsionId, isFavorite) {
+    writeFavorite: function (emulsionId, isFavorite, portraitRef) {
+      var init = { method: isFavorite ? "PUT" : "DELETE" }
+      if (isFavorite && portraitRef) {
+        init.headers = { "Content-Type": "application/json" }
+        init.body = JSON.stringify({ portrait_ref: portraitRef })
+      }
       return fetchAuthedJSON(
         "/api/iconoplasm/emulsion-favorites/" + encodeURIComponent(emulsionId),
-        { method: isFavorite ? "PUT" : "DELETE" },
+        init,
       )
     },
   })
 
-  function renderEmulsionFavoriteButtonMarkup(rawEmulsionId, extraClass) {
+  function renderEmulsionFavoriteButtonMarkup(rawEmulsionId, extraClass, portraitRef) {
     var emulsionId = normalizeEmulsionFamilyId(rawEmulsionId)
     if (!emulsionId) return ""
     var displayCode = displayEmulsionCode(emulsionId)
@@ -866,13 +871,30 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         ? "Remove " + displayCode + " from favorites"
         : "Add " + displayCode + " to favorites"
       : "Log in to favorite " + displayCode
+    // B-1347: when the click happens on one known portrait (gene toolbar,
+    // candidate footer), carry its identity so Favorites can show exactly
+    // that portrait. Picker-card stars pass no ref and fall back to the
+    // style's top published preview.
+    var refAttr = ""
+    if (portraitRef && typeof portraitRef === "object") {
+      try {
+        refAttr =
+          ' data-icono-emulsion-favorite-ref="' +
+          esc(encodeURIComponent(JSON.stringify(portraitRef))) +
+          '"'
+      } catch {
+        refAttr = ""
+      }
+    }
     return (
       '<button type="button" class="icono-emulsion-favorite-button' +
       (isFavorite ? " is-favorite" : "") +
       (extraClass ? " " + esc(extraClass) : "") +
       '" data-icono-emulsion-favorite="' +
       esc(emulsionId) +
-      '" aria-pressed="' +
+      '"' +
+      refAttr +
+      ' aria-pressed="' +
       (isFavorite ? "true" : "false") +
       '" aria-label="' +
       esc(label) +
@@ -950,8 +972,17 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         })
         return
       }
+      var clickedRef = null
+      var refAttr = button.getAttribute("data-icono-emulsion-favorite-ref")
+      if (refAttr) {
+        try {
+          clickedRef = JSON.parse(decodeURIComponent(refAttr))
+        } catch {
+          clickedRef = null
+        }
+      }
       emulsionFavorites
-        .toggle(emulsionId)
+        .toggle(emulsionId, clickedRef)
         .then(function () {
           announceEmulsionFavoriteStatus(
             (emulsionFavorites.has(emulsionId) ? "Added " : "Removed ") +
@@ -1441,6 +1472,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       renderEmulsionFavoriteButtonMarkup(
         emulsionInfo.emulsionId,
         "icono-emulsion-favorite-button--toolbar",
+        {
+          symbol: String((genePayload && genePayload.symbol) || ""),
+          asset_sha256: String((portrait && portrait.asset_sha256) || ""),
+          emulsion_id: emulsionInfo.emulsionId,
+        },
       ) +
       renderPrintCopyButtonMarkup(genePayload) +
       renderEditImageActionMarkup("canonical", genePayload, portrait || {}) +
@@ -6540,7 +6576,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   // the favorite star right after it (as on the gene page's "Emulsion 21329
   // ☆") and the blot count. The star is never nested in the button; a click
   // anywhere else on the card requests it.
-  function renderRequestStyleCardMarkup(option, requestedCount, firstRow) {
+  function renderRequestStyleCardMarkup(option, requestedCount, firstRow, favoritesCtx) {
     var item = option || {}
     var visionId = String(item.vision_id || "").trim()
     var label = requestOptionPrimaryLabel(item)
@@ -6549,9 +6585,34 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     // never shows a candidate and a gene is never on two cards. Portraits are
     // 3:4: one fills the card, three put one beside a stack of two 3:4 halves,
     // four make a 2x2.
-    var shown = (Array.isArray(item.preview_assets) ? item.preview_assets : [])
-      .filter(requestOptionPreviewUrl)
-      .slice(0, 4)
+    var shownAll = (Array.isArray(item.preview_assets) ? item.preview_assets : []).filter(
+      requestOptionPreviewUrl,
+    )
+    var shown = shownAll.slice(0, 4)
+    // B-1347: in Favorites, one large portrait per emulsion — the exact
+    // portrait the reader starred when the star carried one, else the
+    // top published preview. All styles keeps the mosaic.
+    if (favoritesCtx && favoritesCtx.favoritesView) {
+      var starredRef = favoritesCtx.starredRef || null
+      var starredMatch = null
+      if (starredRef && starredRef.asset_sha256) {
+        starredMatch =
+          shownAll.find(function (asset) {
+            return (
+              asset &&
+              String(asset.asset_sha256 || "").toLowerCase() ===
+                String(starredRef.asset_sha256).toLowerCase()
+            )
+          }) || null
+      }
+      if (!starredMatch && starredRef && starredRef.symbol) {
+        starredMatch =
+          shownAll.find(function (asset) {
+            return asset && asset.gene_symbol === starredRef.symbol
+          }) || null
+      }
+      shown = starredMatch ? [starredMatch] : shownAll.slice(0, 1)
+    }
     var imageCount = Number(item.canonical_count || 0) || 0
     var art = shown.length
       ? shown
@@ -9215,7 +9276,12 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
             }).length || 1
         var html = filteredOptions
           .map(function (option, index) {
-            return renderRequestStyleCardMarkup(option, styleQueuedCount(option), index < columns)
+            return renderRequestStyleCardMarkup(option, styleQueuedCount(option), index < columns, {
+              favoritesView: requestView === "favorites",
+              starredRef: emulsionFavorites.portraitRef(
+                option && (option.emulsion_family_id || option.emulsion_id),
+              ),
+            })
           })
           .join("")
         if (!html) {
@@ -9228,6 +9294,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
                 : "No styles to show.") +
             "</p>"
         }
+        results.classList.toggle("is-favorites-view", requestView === "favorites")
         results.innerHTML = html
         watchRequestPreviewPlaceholders()
         results.removeAttribute("aria-busy")
@@ -11255,6 +11322,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         ? renderEmulsionFavoriteButtonMarkup(
             emulsionInfo.emulsionId,
             "icono-emulsion-favorite-button--toolbar",
+            {
+              symbol: String((genePayload && genePayload.symbol) || ""),
+              asset_sha256: String(assetSha || ""),
+              emulsion_id: emulsionInfo.emulsionId,
+            },
           )
         : ""
       var menuKey = (assetSha || "tile-" + i).replace(/[^a-z0-9-]/g, "")

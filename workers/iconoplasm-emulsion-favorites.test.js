@@ -7,6 +7,7 @@ import {
   addFavoriteEmulsion,
   listFavoriteEmulsionRows,
   normalizeFavoriteEmulsionFamilyId,
+  normalizeFavoritePortraitRef,
   removeFavoriteEmulsion,
 } from "./iconoplasm-emulsion-favorites.js"
 
@@ -37,11 +38,22 @@ class FavoriteDb {
         var userId = String(this.args[0] || "")
         var emulsionId = String(this.args[1] || "")
         var key = userId + ":" + emulsionId
+        if (String(sql).includes("ON CONFLICT")) {
+          var existing = db.rows.get(key)
+          var refJson = String(this.args[2] || "")
+          db.rows.set(key, {
+            user_id: userId,
+            emulsion_family_id: emulsionId,
+            created_at: existing ? existing.created_at : "2026-07-20T10:00:00Z",
+            portrait_ref_json: refJson || (existing && existing.portrait_ref_json) || "",
+          })
+        }
         if (String(sql).includes("INSERT OR IGNORE") && !db.rows.has(key)) {
           db.rows.set(key, {
             user_id: userId,
             emulsion_family_id: emulsionId,
             created_at: "2026-07-20T10:00:00Z",
+            portrait_ref_json: "",
           })
         }
         if (String(sql).includes("DELETE FROM")) db.rows.delete(key)
@@ -66,7 +78,7 @@ test("favorite persistence is isolated by user and idempotent", async () => {
   await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
   await addFavoriteEmulsion(db, { userId: "user-2", emulsionFamilyId: "A1-306" })
   assert.deepEqual(await listFavoriteEmulsionRows(db, "user-1"), [
-    { emulsion_family_id: "0-255", created_at: "2026-07-20T10:00:00Z" },
+    { emulsion_family_id: "0-255", created_at: "2026-07-20T10:00:00Z", portrait_ref: null },
   ])
   await removeFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
   await removeFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
@@ -121,4 +133,54 @@ test("factory favorite repair migration converges qualified aliases on one famil
   } finally {
     db.close()
   }
+})
+
+test("favorite portrait refs normalize strictly and survive ref-less re-adds (B-1347)", async () => {
+  var sha = "a".repeat(64)
+  assert.deepEqual(
+    normalizeFavoritePortraitRef({
+      symbol: " tp53 ",
+      asset_sha256: sha.toUpperCase(),
+      emulsion_id: "A1-255-e",
+    }),
+    { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255-e" },
+  )
+  assert.equal(normalizeFavoritePortraitRef(null), null)
+  assert.equal(normalizeFavoritePortraitRef("TP53"), null)
+  assert.equal(normalizeFavoritePortraitRef({ symbol: "TP53", emulsion_id: "A1-255" }), null)
+  assert.equal(
+    normalizeFavoritePortraitRef({
+      symbol: "BAD SYMBOL",
+      asset_sha256: sha,
+      emulsion_id: "A1-255",
+    }),
+    null,
+  )
+  assert.equal(
+    normalizeFavoritePortraitRef({ symbol: "TP53", asset_sha256: "xyz", emulsion_id: "A1-255" }),
+    null,
+  )
+
+  var db = new FavoriteDb()
+  var ref = { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255-e" }
+  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
+  // A re-add without a ref (picker-card star) must not wipe the starred portrait.
+  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
+  // A new ref replaces the old one.
+  var ref2 = { symbol: "EGFR", asset_sha256: "b".repeat(64), emulsion_id: "A1-255" }
+  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref2 })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref2)
+})
+
+test("favorite portrait ref migration adds one nullable column (0157)", () => {
+  var migration = readFileSync(
+    new URL(
+      "../migrations-iconoplasm/0157_user_emulsion_favorite_portrait_ref.sql",
+      import.meta.url,
+    ),
+    "utf8",
+  )
+  assert.match(migration, /ADD COLUMN portrait_ref_json TEXT NOT NULL DEFAULT ''/)
 })
