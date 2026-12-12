@@ -102,6 +102,14 @@
         "rows_written": 0,
         "requests": 2
       }
+    },
+    "iconoplasm/0157_user_emulsion_favorite_portrait_ref.sql": {
+      "online": true,
+      "prediction": {
+        "rows_read": 0,
+        "rows_written": 0,
+        "requests": 2
+      }
     }
   }
 }
