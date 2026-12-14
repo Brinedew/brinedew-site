@@ -1,3 +1,5 @@
+import { suppressExpectedBackoff } from "./the-only-error-reporter.js"
+
 // Cloudflare's two daily D1 walls on the free plan, as its errors word them. On
 // 2026-10-09 at about 21:00 UTC the write wall answered "Your account has
 // exceeded D1's free tier daily row write limit"; the register route turned it
@@ -52,6 +54,7 @@ export function secondsUntilCloudflareDailyReset(now = Date.now(), marginSeconds
 export function d1DailyRowLimitResponse(error, now = Date.now()) {
   const kind = d1DailyRowLimitKind(error)
   if (!kind) return null
+  suppressExpectedBackoff()
   const retryAfter = secondsUntilCloudflareDailyReset(now)
   const code = kind === "write" ? "D1_ACCOUNT_WRITE_LIMIT" : "D1_ACCOUNT_READ_LIMIT"
   return Response.json(

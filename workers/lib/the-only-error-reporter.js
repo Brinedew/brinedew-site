@@ -18,6 +18,15 @@ export function noteReportedError(error) {
   if (store && error != null) store.error = error
 }
 
+// Expected backpressure responses (Cloudflare's daily D1 wall and our 85% batch
+// stop) intentionally return 503 + Retry-After so callers sleep until 00:00 UTC.
+// Marking them here stops Sentry from paging on normal backoff while keeping
+// unexpected 503s (broken meter, storage outage) and all 500/502s loud.
+export function suppressExpectedBackoff() {
+  const store = reportedErrors.getStore()
+  if (store) store.suppressed = true
+}
+
 const DROPPED_HEADERS =
   /^(authorization|cookie|set-cookie|x-iconoplasm-|cf-connecting-ip|x-forwarded-for|x-real-ip|true-client-ip)/i
 const KEPT_HEADERS = new Set(["user-agent", "referer", "origin", "content-type", "accept"])
@@ -139,7 +148,7 @@ function send(env, ctx, details, fetcher) {
 }
 
 export async function withErrorReporting(env, ctx, request, worker, run, { fetcher = fetch } = {}) {
-  const box = { error: null }
+  const box = { error: null, suppressed: false }
   let response
   try {
     response = await reportedErrors.run(box, run)
@@ -147,7 +156,7 @@ export async function withErrorReporting(env, ctx, request, worker, run, { fetch
     send(env, ctx, { request, worker, error, status: 500 }, fetcher)
     throw error
   }
-  if (response && response.status >= 500) {
+  if (response && response.status >= 500 && !box.suppressed) {
     send(
       env,
       ctx,

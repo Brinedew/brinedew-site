@@ -1,4 +1,4 @@
-import { withErrorReporting } from "./lib/the-only-error-reporter.js"
+import { suppressExpectedBackoff, withErrorReporting } from "./lib/the-only-error-reporter.js"
 import { geneguessrMolstarVendorUpstreamUrl } from "./lib/the-only-geneguessr-molstar-vendor-path-do-not-duplicate.js"
 import {
   PUBLIC_SECURITY_HEADERS,
@@ -277,6 +277,10 @@ export async function handleRequestByProxyingToTheOnlyAllowedStatefulWorkerDoNot
         redirect: "manual",
       }),
     )
+    // The internal worker already runs withErrorReporting on every response it produces
+    // (including suppressing expected D1 daily-limit 503 backoffs). Reporting proxied
+    // 5xx responses a second time here doubled every Sentry issue and leaked suppressed 503s.
+    suppressExpectedBackoff()
     return response
   } catch {
     return Response.json(

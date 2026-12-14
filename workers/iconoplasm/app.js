@@ -22,6 +22,7 @@ import {
   d1DailyRowLimitResponse,
   secondsUntilCloudflareDailyReset,
 } from "../lib/cloudflare-availability.js"
+import { suppressExpectedBackoff } from "../lib/the-only-error-reporter.js"
 import {
   BATCH_GATE,
   BATCH_PRICES,
@@ -281,6 +282,7 @@ export function createIconoplasmApp({
     const usage = await accountUsage(c.env).catch(() => null)
     const admitted = await admitBatchWork(c.env.ICONOPLASM_DB, { usage, criticality, ...priced })
     if (admitted.ok) return next()
+    if (admitted.body?.code === "D1_BATCH_SHARE_SPENT") suppressExpectedBackoff()
     c.header("Retry-After", String(admitted.retryAfter))
     c.header("Cache-Control", "no-store")
     return c.json(admitted.body, admitted.status)

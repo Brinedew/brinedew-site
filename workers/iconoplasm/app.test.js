@@ -8,6 +8,7 @@ import {
 import { iconoplasmDatabase } from "../test-helpers/account-erasure-fixture.js"
 import { MAX_GENES_PER_REQUEST, REGISTER_MAX_PORTRAITS, createIconoplasmApp } from "./app.js"
 import { BATCH_PRICES } from "./batch-admission.js"
+import { withErrorReporting } from "../lib/the-only-error-reporter.js"
 
 // B-1063: the factory's portrait registration, through the real Hono app, Zod,
 // Drizzle, the D1 schema of every production migration and the real gene object
@@ -484,4 +485,90 @@ test("legacy admin routes are let in by their price, read the body once, and nev
     blind.env,
   )
   assert.equal(blindPublish.status, 299)
+})
+
+test("expected D1 backoff 503s stay quiet in Sentry while broken-meter 503 and 500 still report", async () => {
+  const sendWithSentry = async (app, env, path, init = {}) => {
+    const envelopes = []
+    const pending = []
+    const ctx = { waitUntil: (promise) => pending.push(promise) }
+    const req = new Request(`https://iconoplasm.brinedew.bio${path}`, init)
+    const response = await withErrorReporting(
+      { ...env, SENTRY_DSN: "https://publickey@o1.ingest.us.sentry.io/42" },
+      ctx,
+      req,
+      "internal",
+      () => app.fetch(req, env, ctx),
+      {
+        fetcher: async (_url, options) => {
+          envelopes.push(String(options?.body || ""))
+          return new Response(null, { status: 200 })
+        },
+      },
+    )
+    await Promise.all(pending)
+    return { response, envelopes }
+  }
+
+  // 1. Cloudflare's own daily D1 read/write wall (503) is expected backoff: 0 Sentry alerts.
+  const hWall = harness()
+  const walledApp = createIconoplasmApp({
+    isAdmin: async () => true,
+    accountUsage: async () => ({ rows_read: 0, rows_written: 0 }),
+    legacy: async () => {
+      throw new Error("D1_ERROR: Exceeded D1's free tier daily row read limit")
+    },
+    publishGene: async () => null,
+  })
+  const wallRes = await sendWithSentry(walledApp, hWall.env, "/api/iconoplasm/admin/factory-recipe")
+  assert.equal(wallRes.response.status, 503)
+  assert.equal(wallRes.envelopes.length, 0)
+
+  // 2. Our 85% batch-share stop (D1_BATCH_SHARE_SPENT, 503) is expected backoff: 0 Sentry alerts.
+  const hFull = harness({ usage: async () => ({ rows_read: 0, rows_written: 90_000 }) })
+  const fullRes = await sendWithSentry(
+    hFull.app,
+    hFull.env,
+    "/api/iconoplasm/admin/publication/republish",
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ symbols: ["TP53"] }),
+    },
+  )
+  assert.equal(fullRes.response.status, 503)
+  assert.equal((await fullRes.response.json()).code, "D1_BATCH_SHARE_SPENT")
+  assert.equal(fullRes.envelopes.length, 0)
+
+  // 3. An unreadable D1 usage meter (D1_METER_UNAVAILABLE, 503) is a real fault: 1 Sentry alert.
+  const hBlind = harness({
+    usage: async () => {
+      throw new Error("COST_ACCOUNT_USAGE_UNAVAILABLE")
+    },
+  })
+  const blindRes = await sendWithSentry(
+    hBlind.app,
+    hBlind.env,
+    "/api/iconoplasm/admin/publication/republish",
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ symbols: ["TP53"] }),
+    },
+  )
+  assert.equal(blindRes.response.status, 503)
+  assert.equal((await blindRes.response.json()).code, "D1_METER_UNAVAILABLE")
+  assert.equal(blindRes.envelopes.length, 1)
+
+  // 4. An unexpected 500 still reports to Sentry.
+  const hBoom = harness()
+  const boomApp = createIconoplasmApp({
+    isAdmin: async () => true,
+    accountUsage: async () => ({ rows_read: 0, rows_written: 0 }),
+    legacy: async () => new Response(JSON.stringify({ error: "boom" }), { status: 500 }),
+    publishGene: async () => null,
+  })
+  const boomRes = await sendWithSentry(boomApp, hBoom.env, "/api/iconoplasm/admin/factory-recipe")
+  assert.equal(boomRes.response.status, 500)
+  assert.equal(boomRes.envelopes.length, 1)
 })
