@@ -367,3 +367,145 @@ test("gene pills paint on their word in a captioned table", async (t) => {
   assert.ok(Math.abs(centerX - wordCenterX) <= 6, `pill centre x off by ${centerX - wordCenterX}`)
   assert.ok(Math.abs(centerY - wordCenterY) <= 6, `pill centre y off by ${centerY - wordCenterY}`)
 })
+
+// B-1345: Wikipedia external citation links (<a class="external text">) carry a
+// background-image icon and often begin mid-line and wrap onto a second line.
+// When the painter chose that fragmented inline <a> as the surface, measuring
+// against <a>.getBoundingClientRect() added the first line's indent to every
+// line-1 pill (shifting it mid-word onto "spon", "nutl", "ound", "to the DNA")
+// and pushed line-2 pills below the single-line slice strip so they vanished.
+const WRAPPED_INLINE_FIXTURE = `<!doctype html><html><head><style>
+  body { font: 14px/1.6 sans-serif; margin: 24px; background: #fff; color: #202122; }
+  .reflist { width: 490px; }
+  ol.references { margin: 0; padding-left: 2em; }
+  li { margin-bottom: 10px; }
+  a.external {
+    color: #3366cc;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%2336c'/%3E%3C/svg%3E");
+    background-position: 100% 50%;
+    background-repeat: no-repeat;
+    background-size: 0.85em auto;
+    padding-right: 1em;
+  }
+  mark.wrapped { background: #fff3a3; }
+</style></head><body><div class="reflist"><ol class="references">
+  <li id="r45">Cui R, Widlund HR, Feige E, Lin JY, Wilensky DL (March 2007).
+    <a class="external text" href="#">"Central role of p53 in the suntan response and pathologic hyperpigmentation"</a>. Cell.
+  </li>
+  <li id="r177">Hansson LO, Friedler A, Freund S (2002).
+    <a class="external text" href="#">"Two sequence motifs from HIF-1alpha bind to the DNA-binding site of p53"</a>. PNAS.
+  </li>
+  <li id="rmark">A sentence with a wrapped highlight:
+    <mark class="wrapped">This long highlighted phrase mentions p53 on the first line and wraps onto a second line mentioning MDM2 here.</mark>
+  </li>
+</ol></div></body></html>`
+
+test("gene pills stay on their words inside line-wrapped external links and marks (B-1345)", async (t) => {
+  const browser = await launchChrome(t)
+  if (!browser) return
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 700, height: 500 } })
+  await page.setContent(WRAPPED_INLINE_FIXTURE)
+  await page.addScriptTag({
+    path: path.join(ROOT, "iconoplasm-extension", "content-range-paint.js"),
+  })
+
+  const painted = await page.evaluate(() => {
+    const runtime = {
+      getCanvasShape: () => ({
+        kind: "pill",
+        fillSpreadEm: 0.12,
+        ringSpreadEm: 0.2,
+        radiusEm: 0.45,
+        fillAlpha: 1,
+        ringColor: "rgb(120, 0, 0)",
+      }),
+    }
+    const paint = globalThis.IconoplasmRangePaint.createRangePaint({
+      documentRef: document,
+      highlightRuntime: runtime,
+    })
+    const measureWord = (selector, word) => {
+      const el = document.querySelector(selector)
+      const node = el.firstChild
+      const idx = node.data.indexOf(word)
+      const range = document.createRange()
+      range.setStart(node, idx)
+      range.setEnd(node, idx + word.length)
+      const rect = range.getBoundingClientRect()
+      return {
+        range,
+        rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      }
+    }
+    const targets = [
+      { id: "r45-p53", sel: "#r45 a", word: "p53", decoy: "response" },
+      { id: "r177-hif", sel: "#r177 a", word: "HIF-1alpha", decoy: "bind" },
+      { id: "r177-p53", sel: "#r177 a", word: "p53", decoy: null },
+      { id: "rmark-p53", sel: "#rmark mark", word: "p53", decoy: "second" },
+      { id: "rmark-mdm2", sel: "#rmark mark", word: "MDM2", decoy: "mentioning" },
+    ]
+    const results = []
+    for (const target of targets) {
+      const host = document.querySelector(target.sel)
+      const measured = measureWord(target.sel, target.word)
+      const decoyRect = target.decoy ? measureWord(target.sel, target.decoy).rect : null
+      const item = { range: measured.range }
+      paint.paint(item, "rgb(255, 0, 0)", 7)
+      results.push({
+        id: target.id,
+        rect: measured.rect,
+        decoyRect,
+        hostFragments: host.getClientRects().length,
+        surface: item.paintSurface?.element?.tagName || null,
+        surfaceFragments: item.paintSurface?.element?.getClientRects().length ?? null,
+      })
+    }
+    paint.flush()
+    return results
+  })
+
+  mkdirSync(OUT, { recursive: true })
+  const png = await page.screenshot()
+  writeFileSync(path.join(OUT, "extension-range-paint-wrapped-inline.png"), png)
+
+  for (const entry of painted) {
+    assert.ok(entry.hostFragments > 1, `${entry.id} fixture must wrap across multiple lines`)
+    if (entry.id.startsWith("r45") || entry.id.startsWith("r177")) {
+      assert.notEqual(entry.surface, "A", `${entry.id} must not paint on fragmented non-opaque <a>`)
+      assert.equal(entry.surfaceFragments, 1, `${entry.id} surface must not be fragmented`)
+    } else {
+      assert.equal(entry.surface, "MARK", `${entry.id} must stay on opaque <mark> above its fill`)
+    }
+    const padBox = {
+      x: Math.max(0, Math.floor(entry.rect.x - 10)),
+      y: Math.max(0, Math.floor(entry.rect.y - 10)),
+      width: Math.ceil(entry.rect.width + 20),
+      height: Math.ceil(entry.rect.height + 20),
+    }
+    const bounds = await redBounds(page, png, padBox)
+    assert.ok(bounds.count > 100, `${entry.id} pill missing (${bounds.count} red pixels)`)
+    const wordCenterX = entry.rect.x + entry.rect.width / 2 - padBox.x
+    const wordCenterY = entry.rect.y + entry.rect.height / 2 - padBox.y
+    const centerX = (bounds.minX + bounds.maxX + 1) / 2
+    const centerY = (bounds.minY + bounds.maxY + 1) / 2
+    assert.ok(
+      Math.abs(centerX - wordCenterX) <= 4,
+      `${entry.id} pill centre x off by ${centerX - wordCenterX}`,
+    )
+    assert.ok(
+      Math.abs(centerY - wordCenterY) <= 4,
+      `${entry.id} pill centre y off by ${centerY - wordCenterY}`,
+    )
+    if (entry.decoyRect) {
+      const decoyBox = {
+        x: Math.max(0, Math.floor(entry.decoyRect.x)),
+        y: Math.max(0, Math.floor(entry.decoyRect.y)),
+        width: Math.ceil(entry.decoyRect.width),
+        height: Math.ceil(entry.decoyRect.height),
+      }
+      const decoyRed = await redPixels(page, png, decoyBox)
+      assert.equal(decoyRed, 0, `${entry.id} painted ${decoyRed} stray red pixels on decoy word`)
+    }
+  }
+})

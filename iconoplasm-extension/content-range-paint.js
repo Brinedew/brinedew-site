@@ -35,10 +35,11 @@
       let selected = parent
       for (let element = parent; element; element = element.parentElement) {
         const style = win.getComputedStyle(element)
+        const rects = element.getClientRects()
         // B-837: a box split across CSS columns paints its background as one
         // unbroken strip, so a layer placed in its second column lands off to
         // the side and the pill vanishes (Wikipedia's multi-column gene lists).
-        if (style.display !== "inline" && element.getClientRects().length > 1) continue
+        if (style.display !== "inline" && rects.length > 1) continue
         // B-837: a table with a caption paints local-attachment layers displaced
         // by the caption height, so a pill placed on the table lands below its
         // word (Wikipedia's captioned gene tables). The table's row group holds
@@ -60,10 +61,22 @@
             break
           }
         }
-        const box = element.getBoundingClientRect()
-        selected = element
         const opaque =
           style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== "transparent"
+        // B-1345: a line-wrapped inline element (such as Wikipedia's external
+        // citation links with an icon background-image) fragments into multiple
+        // line boxes painted as a 1D horizontal strip (slice) or repeated per
+        // line (clone). Skip non-opaque or cloned fragmented inline elements so
+        // the enclosing block paints at exact 2D coordinates without shifting
+        // pills mid-word or clipping later lines. Keep opaque sliced inline
+        // elements (e.g., a wrapped <mark>) so the pill stays above their fill;
+        // paint() maps those into their horizontal slice strip.
+        if (style.display === "inline" && rects.length > 1) {
+          const breakMode = style.boxDecorationBreak || style.webkitBoxDecorationBreak || "slice"
+          if (!opaque || breakMode === "clone") continue
+        }
+        const box = element.getBoundingClientRect()
+        selected = element
         const scrolling = /(auto|scroll|hidden|clip)/.test(style.overflowX + style.overflowY)
         const independentlyPositioned =
           style.position === "fixed" || style.position === "sticky" || style.transform !== "none"
@@ -87,7 +100,15 @@
       return selected
     }
 
-    function svgShape(rect, em, color, seed, labelLength) {
+    function svgShape(
+      rect,
+      em,
+      color,
+      seed,
+      labelLength,
+      roomLeft = Infinity,
+      roomRight = Infinity,
+    ) {
       const shape = runtime.getCanvasShape()
       const mode = shape.kind
       let bx = em * 0.2,
@@ -103,17 +124,20 @@
         bx = inline + transfer / 2
         by = vertical - transfer / 2
       }
-      const width = rect.width + bx * 2,
+      const fullWidth = rect.width + bx * 2,
         height = rect.height + by * 2
+      const leftCrop = Math.max(0, Math.min(bx, bx - roomLeft))
+      const rightCrop = Math.max(0, Math.min(bx, bx - roomRight))
+      const width = Math.max(1, fullWidth - leftCrop - rightCrop)
       const svg =
         mode === "ellipse"
-          ? runtime.createRoughEllipseNode(width, height, { seed })
+          ? runtime.createRoughEllipseNode(fullWidth, height, { seed })
           : doc.createElementNS("http://www.w3.org/2000/svg", "svg")
       svg.setAttribute("xmlns", "http://www.w3.org/2000/svg")
       svg.setAttribute("data-iconoplasm-decoration", "v1")
       svg.setAttribute("width", width)
       svg.setAttribute("height", height)
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`)
+      svg.setAttribute("viewBox", `${leftCrop} 0 ${width} ${height}`)
       svg.style.color = color
       function rectangle(spread, fill, alpha = 1, stroke = null, strokeWidth = 0, strokeAlpha = 1) {
         const node = doc.createElementNS("http://www.w3.org/2000/svg", "rect")
@@ -168,7 +192,7 @@
         image: `url("data:image/svg+xml,${encodeURIComponent(new win.XMLSerializer().serializeToString(svg))}")`,
         width,
         height,
-        bx,
+        bx: bx - leftCrop,
         by,
       }
     }
@@ -235,17 +259,70 @@
         (rootStyle.backgroundColor === "rgba(0, 0, 0, 0)" ||
           rootStyle.backgroundColor === "transparent")
       const canvas = bodyCanvas ? doc.documentElement : element
+      const canvasStyle = win.getComputedStyle(canvas)
+      const canvasFragments =
+        canvasStyle.display === "inline"
+          ? [...canvas.getClientRects()].filter((r) => r.width > 0 && r.height > 0)
+          : []
+      const slicedInline = canvasFragments.length > 1
       const box = canvas.getBoundingClientRect()
       const documentCanvas = canvas === doc.documentElement
       const scrollLeft = documentCanvas ? 0 : element.scrollLeft
       const scrollTop = documentCanvas ? 0 : element.scrollTop
+      const borderLeft = slicedInline
+        ? parseFloat(canvasStyle.borderLeftWidth) || 0
+        : canvas.clientLeft
+      const borderTop = slicedInline
+        ? parseFloat(canvasStyle.borderTopWidth) || 0
+        : canvas.clientTop
+      const rtlInline = slicedInline && canvasStyle.direction === "rtl"
       const layers = rectangles.map((rect) => {
-        const shape = svgShape(rect, em, color, seed, range.toString().length)
+        if (!slicedInline) {
+          const shape = svgShape(rect, em, color, seed, range.toString().length)
+          return {
+            image: shape.image,
+            size: `${shape.width}px ${shape.height}px`,
+            "position-x": `${rect.left - box.left + scrollLeft - borderLeft - shape.bx}px`,
+            "position-y": `${rect.top - box.top + scrollTop - borderTop - shape.by}px`,
+            repeat: "no-repeat",
+            origin: "padding-box",
+            clip: "border-box",
+            attachment: "local",
+          }
+        }
+        const midX = rect.left + rect.width / 2
+        const midY = rect.top + rect.height / 2
+        let fragmentIndex = 0
+        let bestScore = Infinity
+        for (let i = 0; i < canvasFragments.length; i += 1) {
+          const frag = canvasFragments[i]
+          const dx = midX < frag.left ? frag.left - midX : midX > frag.right ? midX - frag.right : 0
+          const dy = midY < frag.top ? frag.top - midY : midY > frag.bottom ? midY - frag.bottom : 0
+          const score = dy * 1000 + dx
+          if (score < bestScore) {
+            bestScore = score
+            fragmentIndex = i
+          }
+        }
+        const frag = canvasFragments[fragmentIndex]
+        let stripBefore = 0
+        if (rtlInline) {
+          for (let j = fragmentIndex + 1; j < canvasFragments.length; j += 1) {
+            stripBefore += canvasFragments[j].width
+          }
+        } else {
+          for (let j = 0; j < fragmentIndex; j += 1) {
+            stripBefore += canvasFragments[j].width
+          }
+        }
+        const roomLeft = Math.max(0, rect.left - frag.left)
+        const roomRight = Math.max(0, frag.right - rect.right)
+        const shape = svgShape(rect, em, color, seed, range.toString().length, roomLeft, roomRight)
         return {
           image: shape.image,
           size: `${shape.width}px ${shape.height}px`,
-          "position-x": `${rect.left - box.left + scrollLeft - canvas.clientLeft - shape.bx}px`,
-          "position-y": `${rect.top - box.top + scrollTop - canvas.clientTop - shape.by}px`,
+          "position-x": `${stripBefore + (rect.left - frag.left) - borderLeft - shape.bx}px`,
+          "position-y": `${rect.top - frag.top - borderTop - shape.by}px`,
           repeat: "no-repeat",
           origin: "padding-box",
           clip: "border-box",
