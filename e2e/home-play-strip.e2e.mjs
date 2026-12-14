@@ -81,7 +81,7 @@ const UA = {
 }
 const DESKTOP = { viewport: { width: 1280, height: 860 } }
 const DOCS_LINE =
-  "Iconoplasm is a browser extension that highlights all the gene names on any web page."
+  "Iconoplasm is a browser extension that highlights human gene names on any web page."
 const PHONE = { viewport: { width: 402, height: 874 }, isMobile: true, hasTouch: true }
 
 // The reader falls back to the Worker when the CDN is slow, and a slow runner
