@@ -605,7 +605,7 @@ export function renderCaretakerManifestationPanel(dossier, escapeHtml, options =
         : "") +
       '<form class="icono-caretaker-editor" data-icono-caretaker-editor>' +
       '<section class="icono-caretaker-pane icono-caretaker-pane--prose">' +
-      '<label class="icono-caretaker-pane__label" for="icono-caretaker-prose">Manifestation</label>' +
+      '<label class="icono-caretaker-pane__label" for="icono-caretaker-prose">Vignette</label>' +
       '<textarea id="icono-caretaker-prose" rows="8" maxlength="' +
       MAX_PROSE_CODE_POINTS +
       '" data-icono-caretaker-prose autofocus' +
@@ -619,14 +619,14 @@ export function renderCaretakerManifestationPanel(dossier, escapeHtml, options =
       MAX_PROSE_CODE_POINTS.toLocaleString() +
       "</span>" +
       (helper
-        ? '<button type="button" class="icono-button" data-icono-caretaker-taggerize="tags_from_prose">Auto-extract tags from prose</button>'
+        ? '<button type="button" class="icono-button" data-icono-caretaker-taggerize="tags_from_prose">Auto-extract tags from vignette</button>'
         : "") +
       "</div>" +
       "</section>" +
       '<section class="icono-caretaker-pane icono-caretaker-pane--tags">' +
       '<div class="icono-caretaker-pane__label icono-caretaker-tags-heading">Generation tags</div><div class="icono-caretaker-tag-scroll" data-icono-caretaker-tag-categories></div>' +
       (helper
-        ? '<div class="icono-caretaker-editor__meta"><button type="button" class="icono-button" data-icono-caretaker-taggerize="prose_from_tags">Auto-correct prose from tags</button></div>'
+        ? '<div class="icono-caretaker-editor__meta"><button type="button" class="icono-button" data-icono-caretaker-taggerize="prose_from_tags">Auto-correct vignette from tags</button></div>'
         : "") +
       '<textarea id="icono-caretaker-tags" class="icono-caretaker-tags-source" data-icono-caretaker-tags aria-hidden="true" tabindex="-1"' +
       (tagsUnavailable ? " disabled data-icono-caretaker-disabled" : "") +
@@ -668,7 +668,7 @@ export function renderCaretakerManifestationPanel(dossier, escapeHtml, options =
       '<section class="icono-settings-group" aria-label="Gene page">' +
       '<div class="icono-setting-row"><div class="icono-setting-row__text">' +
       '<h4 id="icono-caretaker-visibility-title">Show on the gene page</h4>' +
-      "<p>Readers see your prose under the card. Tags always stay private.</p></div>" +
+      "<p>Readers see your vignette under the card. Tags always stay private.</p></div>" +
       '<label class="icono-caretaker-switch"><input type="checkbox" role="switch" aria-labelledby="icono-caretaker-visibility-title" data-icono-caretaker-visibility' +
       (visible ? " checked" : "") +
       (dossier.head?.manifestation_id ? "" : " disabled") +

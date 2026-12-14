@@ -7,8 +7,8 @@ import { classNames } from "../util/lang"
 // after that prefix; anything else stays on brinedew.bio.
 const DOCS_SECTIONS = [
   "Start here",
-  "Bring your own key",
   "Caretakers",
+  "Bring your own key",
   "Reuse and rights",
   "Updates",
 ]

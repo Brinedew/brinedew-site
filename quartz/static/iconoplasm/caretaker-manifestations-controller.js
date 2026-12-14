@@ -3,7 +3,7 @@ import {
   mountCaretakerTagEditor,
   readTagFields,
 } from "./caretaker-tag-editor.js?v=2a125dbb7104eb8e"
-import { createCaretakerManifestationEventWiring } from "./caretaker-manifestations-events.js?v=b871c3bd11511f8a"
+import { createCaretakerManifestationEventWiring } from "./caretaker-manifestations-events.js?v=ae8bb30ce9efa3d7"
 import {
   MAX_PROSE_CODE_POINTS,
   allRevisions,
@@ -20,7 +20,7 @@ import { openDialog } from "./dialog.js?v=a5c98f9ed0ae3eb6"
 import {
   renderCaretakerManifestationPanel,
   suggestionReviewMarkup,
-} from "./caretaker-manifestations-view.js?v=5710764ce1d2d4be"
+} from "./caretaker-manifestations-view.js?v=4ba4eb7d3c6897ed"
 
 export function createCaretakerManifestationPanel({
   fetchJSON,

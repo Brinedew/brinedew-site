@@ -31,7 +31,7 @@ export const HOME_STARTERS = Object.freeze([
 // The first line of docs/getting-started.md, word for word: under the cards,
 // the strip says what it was a sample of.
 export const HOME_PLAY_DOCS_LINE =
-  "Iconoplasm is a browser extension that highlights all the gene names on any web page."
+  "Iconoplasm is a browser extension that highlights human gene names on any web page."
 
 // The strip sits in a drawn browser window with the add-on's toolbar icon, the
 // way Toucan draws its own demo. The icon is the card backs' emblem, already

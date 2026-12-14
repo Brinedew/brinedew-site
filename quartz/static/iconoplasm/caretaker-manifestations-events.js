@@ -1,5 +1,5 @@
 import { revisionById } from "./caretaker-manifestations-model.js?v=33b4aba39043ff4f"
-import { historyPreviewMarkup } from "./caretaker-manifestations-view.js?v=5710764ce1d2d4be"
+import { historyPreviewMarkup } from "./caretaker-manifestations-view.js?v=4ba4eb7d3c6897ed"
 
 export function createCaretakerManifestationEventWiring({
   clearDraft,

@@ -126,10 +126,10 @@ test("switching genes shows the terms checkbox, pre-checked only for accepted te
   const { server, origin } = await startSite()
   try {
     const kept = [
-      "MFNG keeps showing your lore unless a new caretaker of MFNG saves their own. Every version stays in MFNG's lore history.",
+      "MFNG keeps showing your vignette unless a new caretaker of MFNG saves their own. Every version stays in MFNG's vignette history.",
       "You can become MFNG's caretaker again later, if nobody else has taken it.",
     ]
-    const undone = ["You can no longer edit MFNG's lore. You can now edit TP53's lore."]
+    const undone = ["You can no longer edit MFNG's vignette. You can now edit TP53's vignette."]
     const supervote =
       "Your MFNG supervote is withdrawn, so ordinary votes decide MFNG's portrait. You gain a supervote on TP53's portraits."
     const headings = ["What stays the same on MFNG", "What is undone on MFNG"]

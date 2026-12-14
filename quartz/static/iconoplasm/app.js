@@ -30,7 +30,7 @@ import {
   HOME_PLAY_DOCS_LINE,
   HOME_STARTERS,
   mountHomePlayStrip,
-} from "./home-play-strip.js?v=731614436a2f875c"
+} from "./home-play-strip.js?v=d9925ed9acd560e4"
 import {
   buildLoginUrl,
   buildSharedUserPanelMarkup,
@@ -343,9 +343,9 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       document.head.appendChild(stylesheet)
     }
     caretakerPanelPromise = Promise.all([
-      import("./caretaker-manifestations.js?v=e609ff1aef8434c7"),
+      import("./caretaker-manifestations.js?v=e8e7a34a98b9ed17"),
       import("./caretaker-supervote.js?v=dbf04f8b3796f4cc"),
-      import("./caretaker-candidate-sources.js?v=54b57ae2533a8c0b"),
+      import("./caretaker-candidate-sources.js?v=be6568d10ad24e87"),
     ]).then(function (modules) {
       var candidateSourceLinks = modules[2].createCandidateSourceLinks()
       var supervoteControls = modules[1].createCaretakerSupervoteControls({
@@ -579,11 +579,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       "</h3><ul>" +
       item(
         from +
-          " keeps showing your lore unless a new caretaker of " +
+          " keeps showing your vignette unless a new caretaker of " +
           from +
           " saves their own. Every version stays in " +
           from +
-          "'s lore history.",
+          "'s vignette history.",
       ) +
       item("You can become " + from + "'s caretaker again later, if nobody else has taken it.") +
       "</ul></section>" +
@@ -604,8 +604,8 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       item(
         "You can no longer edit " +
           from +
-          "'s lore." +
-          (to ? " You can now edit " + to + "'s lore." : ""),
+          "'s vignette." +
+          (to ? " You can now edit " + to + "'s vignette." : ""),
       ) +
       "</ul></section>" +
       "</div>"
@@ -12448,7 +12448,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     }
     return (
       '<section class="icono-public-manifestation" aria-labelledby="icono-public-manifestation-title">' +
-      '<h2 id="icono-public-manifestation-title">Lore</h2>' +
+      '<h2 id="icono-public-manifestation-title">Vignette</h2>' +
       '<p class="icono-public-manifestation__body">' +
       loreParagraphs(String(publicManifestation.prose)) +
       "</p></section>"
@@ -12484,7 +12484,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   // repository's Wiki tab while the wiki is off.
   var GENE_TABS = [
     { id: "overview", label: "Overview" },
-    { id: "lore", label: "Lore" },
+    { id: "lore", label: "Vignette" },
     { id: "comments", label: "Comments" },
     { id: "candidates", label: "Candidates" },
   ]
