@@ -1,0 +1,350 @@
+{
+  "flStatus": {
+    "List of infectious diseases": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of human anatomical features": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of mammals of Korea": {
+      "isFL": false,
+      "exists": true
+    },
+    "Timeline of peptic ulcer disease and Helicobacter pylori": {
+      "isFL": true,
+      "exists": true
+    },
+    "Timeline of tuberous sclerosis": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of birds of Thailand": {
+      "isFL": true,
+      "exists": true
+    },
+    "WHO Model List of Essential Medicines": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of primates": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of skin conditions": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of Nobel laureates in Physiology or Medicine": {
+      "isFL": true,
+      "exists": true
+    },
+    "DNA and RNA codon tables": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of genetic engineering topics": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of medical eponyms with Nazi associations": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of signs and symptoms of diving disorders": {
+      "isFL": true,
+      "exists": true
+    },
+    "List of distinct cell types in the adult human body": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of chronic pain syndromes": {
+      "isFL": true,
+      "exists": true
+    }
+  },
+  "listStatus": {
+    "Glossary of ecology": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of biomolecules": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of cognitive biases": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of longest-living organisms": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of human hormones": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of biological databases": {
+      "isFL": false,
+      "exists": true
+    },
+    "Glossary of biology": {
+      "isFL": false,
+      "exists": true
+    },
+    "Glossary of genetics and evolutionary biology": {
+      "isFL": false,
+      "exists": true
+    },
+    "Glossary of medicine": {
+      "isFL": false,
+      "exists": true
+    },
+    "List of common misconceptions about science, technology, and mathematics": {
+      "isFL": false,
+      "exists": true
+    }
+  },
+  "results": [
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_medical_eponyms_with_Nazi_associations",
+      "filename": "fl_nazi_eponyms_table.png",
+      "ok": true,
+      "title": "Error",
+      "lead": "Please respect our robot policy https://w.wiki/4wJS. (d761527)",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 1,
+      "imgs": 2
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/DNA_and_RNA_codon_tables",
+      "filename": "fl_codon_tables.png",
+      "ok": true,
+      "title": "Error",
+      "lead": "Please respect our robot policy https://w.wiki/4wJS. (d761527)",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 1,
+      "imgs": 2
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_signs_and_symptoms_of_diving_disorders",
+      "filename": "fl_diving_disorders_table.png",
+      "ok": true,
+      "title": "Error",
+      "lead": "Please respect our robot policy https://w.wiki/4wJS. (d761527)",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 1,
+      "imgs": 2
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/WHO_Model_List_of_Essential_Medicines",
+      "filename": "fl_who_essential_medicines.png",
+      "ok": true,
+      "title": "WHO Model List of Essential Medicines",
+      "lead": "The WHO Model List of Essential Medicines (a.k.a. Essential Medicines List or EML[1]), published by the World Health Organization (WHO), contains the medications considered to be most effective and safe to meet the most important needs in a health system.[2] The list is frequently used by countries to help develop thei",
+      "tableCount": 2,
+      "maxRows": 14,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": 0,
+      "svgs": 0,
+      "imgs": 4
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
+      "filename": "list_longest_living_table.png",
+      "ok": true,
+      "title": "List of longest-living organisms",
+      "lead": "This is a list of the longest-living biological organisms: the individuals or clones of a species with the longest natural maximum life spans. For a given species, such a designation may include:",
+      "tableCount": 7,
+      "maxRows": 20,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": 0,
+      "svgs": 0,
+      "imgs": 5
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_cognitive_biases",
+      "filename": "list_cognitive_biases_table.png",
+      "ok": true,
+      "title": "List of cognitive biases",
+      "lead": "In psychology and cognitive science, cognitive biases are systematic patterns of deviation from norm and/or rationality in judgment.[1][2] They are often studied in psychology, sociology and behavioral economics.[1]",
+      "tableCount": 14,
+      "maxRows": 30,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": 2,
+      "svgs": 0,
+      "imgs": 3
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Glossary_of_genetics_and_evolutionary_biology",
+      "filename": "list_glossary_genetics.png",
+      "ok": true,
+      "title": "Glossary of genetics and evolutionary biology",
+      "lead": "This glossary of genetics and evolutionary biology is a list of definitions of terms and concepts used in the study of genetics and evolutionary biology, as well as sub-disciplines and related fields, with an emphasis on classical genetics, quantitative genetics, population biology, phylogenetics, speciation, and syste",
+      "tableCount": 3,
+      "maxRows": 14,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": 0,
+      "svgs": 0,
+      "imgs": 4
+    },
+    {
+      "url": "https://grokipedia.com/page/Senescence",
+      "filename": "ai_grokipedia_senescence.png",
+      "ok": true,
+      "title": "Senescence",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 1,
+      "maxRows": 6,
+      "avgCellWords": 3.2,
+      "maxCellWords": 7,
+      "sampleTableIdx": 0,
+      "svgs": 108,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Cellular_senescence",
+      "filename": "ai_grokipedia_cellular_senescence.png",
+      "ok": true,
+      "title": "Cellular senescence",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 86,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Epigenetic_clock",
+      "filename": "ai_grokipedia_epigenetic_clock.png",
+      "ok": true,
+      "title": "Epigenetic clock",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 76,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Hallmarks_of_aging",
+      "filename": "ai_grokipedia_hallmarks.png",
+      "ok": true,
+      "title": "Hallmarks of aging",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 90,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Timeline_of_aging_research",
+      "filename": "ai_grokipedia_timeline_table.png",
+      "ok": true,
+      "title": "Timeline of aging research",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 74,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Inflammaging",
+      "filename": null,
+      "ok": true,
+      "title": "Inflammaging",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 88,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Telomere",
+      "filename": null,
+      "ok": true,
+      "title": "Telomere",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 84,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Longevity",
+      "filename": null,
+      "ok": true,
+      "title": "Longevity",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 1,
+      "maxRows": 6,
+      "avgCellWords": 1.7,
+      "maxCellWords": 4,
+      "sampleTableIdx": 0,
+      "svgs": 90,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Hayflick_limit",
+      "filename": null,
+      "ok": true,
+      "title": "Hayflick limit",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 64,
+      "imgs": 0
+    },
+    {
+      "url": "https://grokipedia.com/page/Gompertz_function",
+      "filename": null,
+      "ok": true,
+      "title": "Gompertz function",
+      "lead": "An open, comprehensive collection of all knowledge — written and fact-checked by Grok, corrected by the people who read it.",
+      "tableCount": 0,
+      "maxRows": 0,
+      "avgCellWords": 0,
+      "maxCellWords": 0,
+      "sampleTableIdx": -1,
+      "svgs": 64,
+      "imgs": 0
+    }
+  ]
+}

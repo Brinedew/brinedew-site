@@ -1,0 +1,726 @@
+{
+  "categories": {
+    "GA": [
+      {
+        "file": "GA/ga_Dirac_delta_function_mid.png",
+        "name": "ga_Dirac_delta_function_mid",
+        "bytes": 439854
+      },
+      {
+        "file": "GA/ga_Enzyme_kinetics_fig.png",
+        "name": "ga_Enzyme_kinetics_fig",
+        "bytes": 589818
+      },
+      {
+        "file": "GA/ga_Enzyme_kinetics_mid.png",
+        "name": "ga_Enzyme_kinetics_mid",
+        "bytes": 146053
+      },
+      {
+        "file": "GA/ga_Enzyme_kinetics_top.png",
+        "name": "ga_Enzyme_kinetics_top",
+        "bytes": 670664
+      },
+      {
+        "file": "GA/ga_Gene_mid.png",
+        "name": "ga_Gene_mid",
+        "bytes": 145781
+      },
+      {
+        "file": "GA/ga_Gene_top.png",
+        "name": "ga_Gene_top",
+        "bytes": 145781
+      },
+      {
+        "file": "GA/ga_hidden_markov.png",
+        "name": "ga_hidden_markov",
+        "bytes": 148958
+      },
+      {
+        "file": "GA/ga_Hidden_Markov_model_clean_fig.png",
+        "name": "ga_Hidden_Markov_model_clean_fig",
+        "bytes": 473087
+      },
+      {
+        "file": "GA/ga_Hidden_Markov_model_clean_top.png",
+        "name": "ga_Hidden_Markov_model_clean_top",
+        "bytes": 543975
+      },
+      {
+        "file": "GA/ga_Hidden_Markov_model_mid.png",
+        "name": "ga_Hidden_Markov_model_mid",
+        "bytes": 518691
+      },
+      {
+        "file": "GA/ga_Hidden_Markov_model_top.png",
+        "name": "ga_Hidden_Markov_model_top",
+        "bytes": 517431
+      },
+      {
+        "file": "GA/ga_Lipid_bilayer_fig.png",
+        "name": "ga_Lipid_bilayer_fig",
+        "bytes": 794091
+      },
+      {
+        "file": "GA/ga_Lipid_bilayer_top.png",
+        "name": "ga_Lipid_bilayer_top",
+        "bytes": 1086646
+      },
+      {
+        "file": "GA/ga_Maximum_spacing_estimation_fig.png",
+        "name": "ga_Maximum_spacing_estimation_fig",
+        "bytes": 371642
+      },
+      {
+        "file": "GA/ga_Maximum_spacing_estimation_top.png",
+        "name": "ga_Maximum_spacing_estimation_top",
+        "bytes": 479033
+      },
+      {
+        "file": "GA/ga_natural_selection.png",
+        "name": "ga_natural_selection",
+        "bytes": 174130
+      },
+      {
+        "file": "GA/ga_Protein_mid.png",
+        "name": "ga_Protein_mid",
+        "bytes": 694491
+      },
+      {
+        "file": "GA/ga_Protein_top.png",
+        "name": "ga_Protein_top",
+        "bytes": 691574
+      },
+      {
+        "file": "GA/ga_Theil-Sen_estimator_mid.png",
+        "name": "ga_Theil-Sen_estimator_mid",
+        "bytes": 145607
+      },
+      {
+        "file": "GA/ga_Theil-Sen_estimator_top.png",
+        "name": "ga_Theil-Sen_estimator_top",
+        "bytes": 145607
+      },
+      {
+        "file": "GA/ga_Theil_Sen_estimator_fig.png",
+        "name": "ga_Theil_Sen_estimator_fig",
+        "bytes": 465506
+      },
+      {
+        "file": "GA/ga_Theil_Sen_estimator_top.png",
+        "name": "ga_Theil_Sen_estimator_top",
+        "bytes": 465506
+      }
+    ],
+    "A": [],
+    "FA": [],
+    "FL": [
+      {
+        "file": "FL/fl_anatomical_terms.png",
+        "name": "fl_anatomical_terms",
+        "bytes": 151064
+      },
+      {
+        "file": "FL/fl_camouflage_methods.png",
+        "name": "fl_camouflage_methods",
+        "bytes": 315714
+      },
+      {
+        "file": "FL/fl_codon_tables.png",
+        "name": "fl_codon_tables",
+        "bytes": 206062
+      },
+      {
+        "file": "FL/fl_diving_disorders_table.png",
+        "name": "fl_diving_disorders_table",
+        "bytes": 85650
+      },
+      {
+        "file": "FL/fl_medical_eponyms.png",
+        "name": "fl_medical_eponyms",
+        "bytes": 94198
+      },
+      {
+        "file": "FL/fl_nazi_eponyms_table.png",
+        "name": "fl_nazi_eponyms_table",
+        "bytes": 92317
+      },
+      {
+        "file": "FL/fl_who_essential_medicines.png",
+        "name": "fl_who_essential_medicines",
+        "bytes": 170209
+      },
+      {
+        "file": "FL/fresh_fl_nobel_medicine.png",
+        "name": "fresh_fl_nobel_medicine",
+        "bytes": 193538
+      },
+      {
+        "file": "FL/fresh_fl_timeline_hpylori.png",
+        "name": "fresh_fl_timeline_hpylori",
+        "bytes": 331321
+      },
+      {
+        "file": "FL/j_fl_01_glossary_bird_terms_mid.png",
+        "name": "j_fl_01_glossary_bird_terms_mid",
+        "bytes": 163957
+      },
+      {
+        "file": "FL/j_fl_01_glossary_bird_terms_top.png",
+        "name": "j_fl_01_glossary_bird_terms_top",
+        "bytes": 148173
+      },
+      {
+        "file": "FL/j_fl_02_glossary_sound_laws_mid.png",
+        "name": "j_fl_02_glossary_sound_laws_mid",
+        "bytes": 221912
+      },
+      {
+        "file": "FL/j_fl_02_glossary_sound_laws_top.png",
+        "name": "j_fl_02_glossary_sound_laws_top",
+        "bytes": 299546
+      },
+      {
+        "file": "FL/j_fl_03_outline_lichens_mid.png",
+        "name": "j_fl_03_outline_lichens_mid",
+        "bytes": 234148
+      },
+      {
+        "file": "FL/j_fl_03_outline_lichens_top.png",
+        "name": "j_fl_03_outline_lichens_top",
+        "bytes": 234148
+      },
+      {
+        "file": "FL/j_fl_04_insect_orders_mid.png",
+        "name": "j_fl_04_insect_orders_mid",
+        "bytes": 205463
+      },
+      {
+        "file": "FL/j_fl_04_insect_orders_top.png",
+        "name": "j_fl_04_insect_orders_top",
+        "bytes": 173256
+      },
+      {
+        "file": "FL/j_fl_05_ant_subfamilies_mid.png",
+        "name": "j_fl_05_ant_subfamilies_mid",
+        "bytes": 119303
+      },
+      {
+        "file": "FL/j_fl_05_ant_subfamilies_top.png",
+        "name": "j_fl_05_ant_subfamilies_top",
+        "bytes": 150114
+      },
+      {
+        "file": "FL/j_fl_06_nazi_medical_eponyms_mid.png",
+        "name": "j_fl_06_nazi_medical_eponyms_mid",
+        "bytes": 92317
+      },
+      {
+        "file": "FL/j_fl_06_nazi_medical_eponyms_top.png",
+        "name": "j_fl_06_nazi_medical_eponyms_top",
+        "bytes": 116298
+      },
+      {
+        "file": "FL/j_fl_07_diving_disorders_mid.png",
+        "name": "j_fl_07_diving_disorders_mid",
+        "bytes": 115866
+      },
+      {
+        "file": "FL/j_fl_07_diving_disorders_top.png",
+        "name": "j_fl_07_diving_disorders_top",
+        "bytes": 273050
+      },
+      {
+        "file": "FL/j_fl_08_chronic_pain_top.png",
+        "name": "j_fl_08_chronic_pain_top",
+        "bytes": 197784
+      },
+      {
+        "file": "FL/j_fl_09_who_essential_medicines_top.png",
+        "name": "j_fl_09_who_essential_medicines_top",
+        "bytes": 170209
+      },
+      {
+        "file": "FL/j_fl_10_timeline_h_pylori_mid.png",
+        "name": "j_fl_10_timeline_h_pylori_mid",
+        "bytes": 331321
+      },
+      {
+        "file": "FL/j_fl_10_timeline_h_pylori_top.png",
+        "name": "j_fl_10_timeline_h_pylori_top",
+        "bytes": 331321
+      }
+    ],
+    "B": [
+      {
+        "file": "B/b_Ageing_mid.png",
+        "name": "b_Ageing_mid",
+        "bytes": 788200
+      },
+      {
+        "file": "B/b_Ageing_top.png",
+        "name": "b_Ageing_top",
+        "bytes": 724536
+      },
+      {
+        "file": "B/b_Hallmarks_of_aging_fig.png",
+        "name": "b_Hallmarks_of_aging_fig",
+        "bytes": 593465
+      },
+      {
+        "file": "B/b_Hallmarks_of_aging_top.png",
+        "name": "b_Hallmarks_of_aging_top",
+        "bytes": 435620
+      },
+      {
+        "file": "B/b_Hodgkin-Huxley_model_mid.png",
+        "name": "b_Hodgkin-Huxley_model_mid",
+        "bytes": 145724
+      },
+      {
+        "file": "B/b_Hodgkin-Huxley_model_top.png",
+        "name": "b_Hodgkin-Huxley_model_top",
+        "bytes": 145724
+      },
+      {
+        "file": "B/b_Hodgkin_Huxley_model_fig.png",
+        "name": "b_Hodgkin_Huxley_model_fig",
+        "bytes": 443595
+      },
+      {
+        "file": "B/b_Hodgkin_Huxley_model_top.png",
+        "name": "b_Hodgkin_Huxley_model_top",
+        "bytes": 421975
+      },
+      {
+        "file": "B/b_Life_expectancy_fig.png",
+        "name": "b_Life_expectancy_fig",
+        "bytes": 731852
+      },
+      {
+        "file": "B/b_Life_expectancy_mid.png",
+        "name": "b_Life_expectancy_mid",
+        "bytes": 769323
+      },
+      {
+        "file": "B/b_Life_expectancy_top.png",
+        "name": "b_Life_expectancy_top",
+        "bytes": 680661
+      },
+      {
+        "file": "B/b_Lotka-Volterra_equations_mid.png",
+        "name": "b_Lotka-Volterra_equations_mid",
+        "bytes": 778684
+      },
+      {
+        "file": "B/b_Lotka-Volterra_equations_top.png",
+        "name": "b_Lotka-Volterra_equations_top",
+        "bytes": 452171
+      },
+      {
+        "file": "B/b_Lotka_Volterra_clean_fig.png",
+        "name": "b_Lotka_Volterra_clean_fig",
+        "bytes": 652300
+      },
+      {
+        "file": "B/b_Lotka_Volterra_clean_top.png",
+        "name": "b_Lotka_Volterra_clean_top",
+        "bytes": 336995
+      },
+      {
+        "file": "B/b_Michaelis-Menten_kinetics_mid.png",
+        "name": "b_Michaelis-Menten_kinetics_mid",
+        "bytes": 587121
+      },
+      {
+        "file": "B/b_Michaelis-Menten_kinetics_top.png",
+        "name": "b_Michaelis-Menten_kinetics_top",
+        "bytes": 557523
+      },
+      {
+        "file": "B/b_Michaelis_Menten_clean_fig.png",
+        "name": "b_Michaelis_Menten_clean_fig",
+        "bytes": 523641
+      },
+      {
+        "file": "B/b_Michaelis_Menten_clean_top.png",
+        "name": "b_Michaelis_Menten_clean_top",
+        "bytes": 547018
+      }
+    ],
+    "C": [],
+    "List": [
+      {
+        "file": "List/fresh_list_life_extension.png",
+        "name": "fresh_list_life_extension",
+        "bytes": 48356
+      },
+      {
+        "file": "List/j_list_01_aging_processes_top.png",
+        "name": "j_list_01_aging_processes_top",
+        "bytes": 84062
+      },
+      {
+        "file": "List/j_list_02_glossary_genetics_top.png",
+        "name": "j_list_02_glossary_genetics_top",
+        "bytes": 103435
+      },
+      {
+        "file": "List/j_list_03_glossary_biology_top.png",
+        "name": "j_list_03_glossary_biology_top",
+        "bytes": 118102
+      },
+      {
+        "file": "List/j_list_04_glossary_medicine_top.png",
+        "name": "j_list_04_glossary_medicine_top",
+        "bytes": 124288
+      },
+      {
+        "file": "List/j_list_05_longest_living_top.png",
+        "name": "j_list_05_longest_living_top",
+        "bytes": 144365
+      },
+      {
+        "file": "List/j_list_06_outline_life_extension_top.png",
+        "name": "j_list_06_outline_life_extension_top",
+        "bytes": 90181
+      },
+      {
+        "file": "List/j_list_07_med_abbreviations_mid.png",
+        "name": "j_list_07_med_abbreviations_mid",
+        "bytes": 99827
+      },
+      {
+        "file": "List/j_list_07_med_abbreviations_top.png",
+        "name": "j_list_07_med_abbreviations_top",
+        "bytes": 119132
+      },
+      {
+        "file": "List/j_list_08_cognitive_biases_top.png",
+        "name": "j_list_08_cognitive_biases_top",
+        "bytes": 130633
+      },
+      {
+        "file": "List/j_list_09_anatomical_eponyms_top.png",
+        "name": "j_list_09_anatomical_eponyms_top",
+        "bytes": 226773
+      },
+      {
+        "file": "List/j_list_10_life_expectancy_mid.png",
+        "name": "j_list_10_life_expectancy_mid",
+        "bytes": 235257
+      },
+      {
+        "file": "List/j_list_10_life_expectancy_top.png",
+        "name": "j_list_10_life_expectancy_top",
+        "bytes": 235257
+      },
+      {
+        "file": "List/list_aging_processes.png",
+        "name": "list_aging_processes",
+        "bytes": 84262
+      },
+      {
+        "file": "List/list_clinical_research.png",
+        "name": "list_clinical_research",
+        "bytes": 112871
+      },
+      {
+        "file": "List/list_cognitive_biases_table.png",
+        "name": "list_cognitive_biases_table",
+        "bytes": 130633
+      },
+      {
+        "file": "List/list_glossary_genetics.png",
+        "name": "list_glossary_genetics",
+        "bytes": 103435
+      },
+      {
+        "file": "List/list_longest_living_table.png",
+        "name": "list_longest_living_table",
+        "bytes": 144365
+      }
+    ],
+    "ai-slop": [
+      {
+        "file": "ai-slop/ai_grok_disposable_soma_mid.png",
+        "name": "ai_grok_disposable_soma_mid",
+        "bytes": 502087
+      },
+      {
+        "file": "ai-slop/ai_grok_disposable_soma_top.png",
+        "name": "ai_grok_disposable_soma_top",
+        "bytes": 502087
+      },
+      {
+        "file": "ai-slop/ai_grok_gompertz_mid.png",
+        "name": "ai_grok_gompertz_mid",
+        "bytes": 543619
+      },
+      {
+        "file": "ai-slop/ai_grok_gompertz_scroll.png",
+        "name": "ai_grok_gompertz_scroll",
+        "bytes": 522217
+      },
+      {
+        "file": "ai-slop/ai_grok_gompertz_top.png",
+        "name": "ai_grok_gompertz_top",
+        "bytes": 543619
+      },
+      {
+        "file": "ai-slop/ai_grok_logistic_map_mid.png",
+        "name": "ai_grok_logistic_map_mid",
+        "bytes": 435573
+      },
+      {
+        "file": "ai-slop/ai_grok_logistic_map_top.png",
+        "name": "ai_grok_logistic_map_top",
+        "bytes": 525722
+      },
+      {
+        "file": "ai-slop/ai_grok_michaelis_mid.png",
+        "name": "ai_grok_michaelis_mid",
+        "bytes": 192799
+      },
+      {
+        "file": "ai-slop/ai_grok_michaelis_top.png",
+        "name": "ai_grok_michaelis_top",
+        "bytes": 192799
+      },
+      {
+        "file": "ai-slop/ai_grok_senescence_mid.png",
+        "name": "ai_grok_senescence_mid",
+        "bytes": 629437
+      },
+      {
+        "file": "ai-slop/ai_grok_senescence_scroll.png",
+        "name": "ai_grok_senescence_scroll",
+        "bytes": 627125
+      },
+      {
+        "file": "ai-slop/ai_grok_senescence_top.png",
+        "name": "ai_grok_senescence_top",
+        "bytes": 629437
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_cellular_senescence.png",
+        "name": "ai_grokipedia_cellular_senescence",
+        "bytes": 256180
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_epigenetic_clock.png",
+        "name": "ai_grokipedia_epigenetic_clock",
+        "bytes": 250851
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_hallmarks.png",
+        "name": "ai_grokipedia_hallmarks",
+        "bytes": 192888
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_hallmarks_of_aging_body.png",
+        "name": "ai_grokipedia_hallmarks_of_aging_body",
+        "bytes": 202201
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_senescence.png",
+        "name": "ai_grokipedia_senescence",
+        "bytes": 256023
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_senescence_body.png",
+        "name": "ai_grokipedia_senescence_body",
+        "bytes": 242092
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_timeline.png",
+        "name": "ai_grokipedia_timeline",
+        "bytes": 267790
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_timeline_of_aging_research_body.png",
+        "name": "ai_grokipedia_timeline_of_aging_research_body",
+        "bytes": 267253
+      },
+      {
+        "file": "ai-slop/ai_grokipedia_timeline_table.png",
+        "name": "ai_grokipedia_timeline_table",
+        "bytes": 232153
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_biological_age.png",
+        "name": "fresh_ai_grokipedia_biological_age",
+        "bytes": 70134
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_geroprotector.png",
+        "name": "fresh_ai_grokipedia_geroprotector",
+        "bytes": 69464
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_gompertz.png",
+        "name": "fresh_ai_grokipedia_gompertz",
+        "bytes": 222816
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_hayflick.png",
+        "name": "fresh_ai_grokipedia_hayflick",
+        "bytes": 210091
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_healthspan.png",
+        "name": "fresh_ai_grokipedia_healthspan",
+        "bytes": 189121
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_inflammaging.png",
+        "name": "fresh_ai_grokipedia_inflammaging",
+        "bytes": 214401
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_longevity.png",
+        "name": "fresh_ai_grokipedia_longevity",
+        "bytes": 226915
+      },
+      {
+        "file": "ai-slop/fresh_ai_grokipedia_telomere.png",
+        "name": "fresh_ai_grokipedia_telomere",
+        "bytes": 196523
+      },
+      {
+        "file": "ai-slop/j_ai_01_grok_hallmarks_mid.png",
+        "name": "j_ai_01_grok_hallmarks_mid",
+        "bytes": 227596
+      },
+      {
+        "file": "ai-slop/j_ai_01_grok_hallmarks_top.png",
+        "name": "j_ai_01_grok_hallmarks_top",
+        "bytes": 173756
+      },
+      {
+        "file": "ai-slop/j_ai_02_grok_cellular_senescence_mid.png",
+        "name": "j_ai_02_grok_cellular_senescence_mid",
+        "bytes": 237011
+      },
+      {
+        "file": "ai-slop/j_ai_02_grok_cellular_senescence_top.png",
+        "name": "j_ai_02_grok_cellular_senescence_top",
+        "bytes": 256180
+      },
+      {
+        "file": "ai-slop/j_ai_03_grok_epigenetic_clock_mid.png",
+        "name": "j_ai_03_grok_epigenetic_clock_mid",
+        "bytes": 245226
+      },
+      {
+        "file": "ai-slop/j_ai_03_grok_epigenetic_clock_top.png",
+        "name": "j_ai_03_grok_epigenetic_clock_top",
+        "bytes": 244638
+      },
+      {
+        "file": "ai-slop/j_ai_04_grok_inflammaging_mid.png",
+        "name": "j_ai_04_grok_inflammaging_mid",
+        "bytes": 214401
+      },
+      {
+        "file": "ai-slop/j_ai_04_grok_inflammaging_top.png",
+        "name": "j_ai_04_grok_inflammaging_top",
+        "bytes": 214401
+      },
+      {
+        "file": "ai-slop/j_ai_05_grok_healthspan_mid.png",
+        "name": "j_ai_05_grok_healthspan_mid",
+        "bytes": 189121
+      },
+      {
+        "file": "ai-slop/j_ai_05_grok_healthspan_top.png",
+        "name": "j_ai_05_grok_healthspan_top",
+        "bytes": 189121
+      },
+      {
+        "file": "ai-slop/j_ai_06_grok_gompertz_mid.png",
+        "name": "j_ai_06_grok_gompertz_mid",
+        "bytes": 213285
+      },
+      {
+        "file": "ai-slop/j_ai_06_grok_gompertz_top.png",
+        "name": "j_ai_06_grok_gompertz_top",
+        "bytes": 213285
+      },
+      {
+        "file": "ai-slop/j_ai_07_grok_timeline_mid.png",
+        "name": "j_ai_07_grok_timeline_mid",
+        "bytes": 232153
+      },
+      {
+        "file": "ai-slop/j_ai_07_grok_timeline_top.png",
+        "name": "j_ai_07_grok_timeline_top",
+        "bytes": 232153
+      },
+      {
+        "file": "ai-slop/j_ai_08_grok_hayflick_mid.png",
+        "name": "j_ai_08_grok_hayflick_mid",
+        "bytes": 210091
+      },
+      {
+        "file": "ai-slop/j_ai_08_grok_hayflick_top.png",
+        "name": "j_ai_08_grok_hayflick_top",
+        "bytes": 245349
+      },
+      {
+        "file": "ai-slop/j_ai_09_grok_longevity_mid.png",
+        "name": "j_ai_09_grok_longevity_mid",
+        "bytes": 226915
+      },
+      {
+        "file": "ai-slop/j_ai_09_grok_longevity_top.png",
+        "name": "j_ai_09_grok_longevity_top",
+        "bytes": 226915
+      },
+      {
+        "file": "ai-slop/j_ai_10_svgbench_mid.png",
+        "name": "j_ai_10_svgbench_mid",
+        "bytes": 268939
+      },
+      {
+        "file": "ai-slop/j_ai_10_svgbench_top.png",
+        "name": "j_ai_10_svgbench_top",
+        "bytes": 268939
+      }
+    ],
+    "metrics": [
+      {
+        "file": "metrics/all_30_exemplars.json",
+        "name": "all_30_exemplars",
+        "bytes": 11666
+      },
+      {
+        "file": "metrics/grok_extra.json",
+        "name": "grok_extra",
+        "bytes": 4339
+      },
+      {
+        "file": "metrics/judge_exemplars_report.json",
+        "name": "judge_exemplars_report",
+        "bytes": 43194
+      },
+      {
+        "file": "metrics/non-technical-language-in-longevity__exemplars_report.json",
+        "name": "non-technical-language-in-longevity__exemplars_report",
+        "bytes": 10927
+      },
+      {
+        "file": "metrics/saturating-removal-model-of-senescence__exemplars_report.json",
+        "name": "saturating-removal-model-of-senescence__exemplars_report",
+        "bytes": 22828
+      },
+      {
+        "file": "metrics/wp_metrics.json",
+        "name": "wp_metrics",
+        "bytes": 23725
+      }
+    ]
+  },
+  "total_files": 141,
+  "total_bytes": 41783118
+}

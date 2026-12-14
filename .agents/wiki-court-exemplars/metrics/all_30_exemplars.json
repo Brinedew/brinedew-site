@@ -1,0 +1,500 @@
+{
+  "flOut": [
+    {
+      "title": "List of medical eponyms with Nazi associations",
+      "filename": "fl_nazi_eponyms_table.png",
+      "ok": true,
+      "h1": "List of medical eponyms with Nazi associations",
+      "lead": "",
+      "tableCount": 1,
+      "best": {
+        "rows": 17,
+        "cols": 6,
+        "avgW": 12.4,
+        "maxW": 127,
+        "idx": 0
+      }
+    },
+    {
+      "title": "DNA and RNA codon tables",
+      "filename": "fl_codon_tables.png",
+      "ok": true,
+      "h1": "DNA and RNA codon tables",
+      "lead": "",
+      "tableCount": 8,
+      "best": {
+        "rows": 75,
+        "cols": 7,
+        "avgW": 1.7,
+        "maxW": 15,
+        "idx": 7
+      }
+    },
+    {
+      "title": "List of signs and symptoms of diving disorders",
+      "filename": "fl_diving_disorders_table.png",
+      "ok": true,
+      "h1": "List of signs and symptoms of diving disorders",
+      "lead": "",
+      "tableCount": 5,
+      "best": {
+        "rows": 22,
+        "cols": 2,
+        "avgW": 1,
+        "maxW": 1,
+        "idx": 1
+      }
+    },
+    {
+      "title": "WHO Model List of Essential Medicines",
+      "filename": "fl_who_essential_medicines.png",
+      "ok": true,
+      "h1": "WHO Model List of Essential Medicines",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of Nobel laureates in Physiology or Medicine",
+      "filename": null,
+      "ok": true,
+      "h1": "List of Nobel laureates in Physiology or Medicine",
+      "lead": "",
+      "tableCount": 1,
+      "best": {
+        "rows": 245,
+        "cols": 5,
+        "avgW": 3,
+        "maxW": 68,
+        "idx": 0
+      }
+    },
+    {
+      "title": "Timeline of tuberous sclerosis",
+      "filename": null,
+      "ok": true,
+      "h1": "Timeline of tuberous sclerosis",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "Timeline of peptic ulcer disease and Helicobacter pylori",
+      "filename": null,
+      "ok": true,
+      "h1": "Timeline of peptic ulcer disease and Helicobacter pylori",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of chronic pain syndromes",
+      "filename": null,
+      "ok": true,
+      "h1": "List of chronic pain syndromes",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of skin conditions",
+      "filename": null,
+      "ok": true,
+      "h1": "List of skin conditions",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of primates",
+      "filename": null,
+      "ok": true,
+      "h1": "List of primates",
+      "lead": "",
+      "tableCount": 22,
+      "best": {
+        "rows": 14,
+        "cols": 4,
+        "avgW": 19.3,
+        "maxW": 59,
+        "idx": 0
+      }
+    }
+  ],
+  "listOut": [
+    {
+      "title": "List of longest-living organisms",
+      "filename": "list_longest_living_table.png",
+      "ok": true,
+      "h1": "List of longest-living organisms",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of cognitive biases",
+      "filename": "list_cognitive_biases_table.png",
+      "ok": true,
+      "h1": "List of cognitive biases",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "Glossary of genetics and evolutionary biology",
+      "filename": "list_glossary_genetics.png",
+      "ok": true,
+      "h1": "Glossary of genetics and evolutionary biology",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "Glossary of biology",
+      "filename": null,
+      "ok": true,
+      "h1": "Glossary of biology",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "Glossary of medicine",
+      "filename": null,
+      "ok": true,
+      "h1": "Glossary of medicine",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "Glossary of ecology",
+      "filename": null,
+      "ok": true,
+      "h1": "Glossary of ecology",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of biological databases",
+      "filename": null,
+      "ok": true,
+      "h1": "List of biological databases",
+      "lead": "",
+      "tableCount": 1,
+      "best": {
+        "rows": 35,
+        "cols": 10,
+        "avgW": 2.1,
+        "maxW": 30,
+        "idx": 0
+      }
+    },
+    {
+      "title": "List of human hormones",
+      "filename": null,
+      "ok": true,
+      "h1": "List of human hormones",
+      "lead": "",
+      "tableCount": 5,
+      "best": {
+        "rows": 56,
+        "cols": 9,
+        "avgW": 2.8,
+        "maxW": 65,
+        "idx": 3
+      }
+    },
+    {
+      "title": "List of biomolecules",
+      "filename": null,
+      "ok": true,
+      "h1": "List of biomolecules",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    },
+    {
+      "title": "List of common misconceptions about science, technology, and mathematics",
+      "filename": null,
+      "ok": true,
+      "h1": "List of common misconceptions about science, technology, and mathematics",
+      "lead": "",
+      "tableCount": 0,
+      "best": {
+        "rows": 0,
+        "cols": 0,
+        "avgW": 0,
+        "maxW": 0,
+        "idx": -1
+      }
+    }
+  ],
+  "grokOut": [
+    {
+      "slug": "Senescence",
+      "ok": true,
+      "h1": "Senescence",
+      "headings": [
+        "Definition and Observable Features",
+        "Core Definition",
+        "Key Characteristics Across Organisms",
+        "Variation Across Species",
+        "Lifespan and Senescence Patterns",
+        "Environmental and Genetic Influences on Variation",
+        "Evolutionary Foundations of Aging",
+        "Fundamental Evolutionary Principles"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": [
+        {
+          "rows": 6,
+          "avgW": 3.2,
+          "maxW": 7
+        }
+      ]
+    },
+    {
+      "slug": "Cellular_senescence",
+      "ok": true,
+      "h1": "Cellular senescence",
+      "headings": [
+        "Introduction",
+        "Definition and Types",
+        "Historical Background",
+        "Induction Mechanisms",
+        "Replicative Senescence",
+        "Oncogene-Induced Senescence",
+        "Stress-Induced Senescence",
+        "Other Triggers"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Epigenetic_clock",
+      "ok": true,
+      "h1": "Epigenetic clock",
+      "headings": [
+        "Fundamentals",
+        "Definition and Measurement",
+        "Biological Basis in DNA Methylation",
+        "History and Development",
+        "Early Discoveries in Epigenetics and Aging",
+        "Establishment of Multi-Tissue Clocks",
+        "Construction and Properties",
+        "Statistical and Computational Methods"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Hallmarks_of_aging",
+      "ok": true,
+      "h1": "Hallmarks of aging",
+      "headings": [
+        "Introduction",
+        "Concept of Hallmarks",
+        "Historical Development",
+        "Primary Hallmarks",
+        "Genomic Instability",
+        "Telomere Attrition",
+        "Epigenetic Alterations",
+        "Loss of Proteostasis"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Timeline_of_aging_research",
+      "ok": true,
+      "h1": "Timeline of aging research",
+      "headings": [
+        "Historical and Theoretical Foundations",
+        "Ancient and Pre-Modern Perspectives",
+        "Emergence of Scientific Theories",
+        "Core Debates: Damage Accumulation vs. Programmed Aging",
+        "Early Modern Developments",
+        "19th Century Physiological Studies",
+        "Early 20th Century to World War II",
+        "Post-War Institutionalization and Basic Research"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Inflammaging",
+      "ok": true,
+      "h1": "Inflammaging",
+      "headings": [
+        "Introduction",
+        "Definition",
+        "Historical Background",
+        "Characteristics",
+        "Core Features",
+        "Differences from Acute Inflammation",
+        "Mechanisms",
+        "Inflammasome Activation"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Telomere",
+      "ok": true,
+      "h1": "Telomere",
+      "headings": [
+        "History",
+        "Discovery",
+        "Key Milestones in Research",
+        "Structure and Function",
+        "Basic Composition and Chromosomal Role",
+        "End Replication Problem",
+        "Shelterin Complex and Telomere Protection",
+        "Telomerase Mechanism"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Longevity",
+      "ok": true,
+      "h1": "Longevity",
+      "headings": [
+        "Core Concepts",
+        "Definitions and Metrics",
+        "Distinctions: Lifespan, Life Expectancy, and Healthspan",
+        "Human Longevity Patterns",
+        "Historical Increases in Life Expectancy",
+        "Current Global Trends and Projections",
+        "Exceptional Cases: Supercentenarians",
+        "Primary Biological Determinants"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": [
+        {
+          "rows": 6,
+          "avgW": 1.7,
+          "maxW": 4
+        }
+      ]
+    },
+    {
+      "slug": "Hayflick_limit",
+      "ok": true,
+      "h1": "Hayflick limit",
+      "headings": [
+        "Background and Discovery",
+        "Historical Context of Cell Immortality",
+        "Hayflick's Experiment and Initial Findings",
+        "Mechanisms of Replicative Senescence",
+        "Phases of Cell Division in Culture",
+        "Telomere Dynamics and Shortening",
+        "Biological and Pathological Implications",
+        "Cellular Senescence Processes"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    },
+    {
+      "slug": "Gompertz_function",
+      "ok": true,
+      "h1": "Gompertz function",
+      "headings": [
+        "Historical Background",
+        "Origins in Mortality Modeling",
+        "Adoption in Growth and Biology",
+        "Mathematical Formulation",
+        "Functional Form",
+        "Properties",
+        "Derivation",
+        "Applications"
+      ],
+      "lead": "",
+      "paraCount": 0,
+      "tableStats": []
+    }
+  ]
+}

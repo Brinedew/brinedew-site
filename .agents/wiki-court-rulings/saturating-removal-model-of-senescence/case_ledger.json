@@ -1,0 +1,119 @@
+{
+  "article": "Saturating-removal model of senescence",
+  "slug": "saturating-removal-model-of-senescence",
+  "target_class": "GA",
+  "round_count": 3,
+  "open_defects": [],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Article title and taxonomic framing",
+      "decision": "Keep the canonical article title \"Saturating-removal model of senescence\" anchored to Karin et al. (2019), Kowald et al. (2020), and nine incoming wiki links, while explicitly tracing its 2021-2026 generalization into a generic damage-accumulation model (SR model).",
+      "rejected_alternative": "Alex's demand to throw out the senescence frame and rename the article.",
+      "rationale": "The existing title is the canonical historical and bibliographic entry point for incoming wiki links and 2019-2020 primary literature, whereas tracing 2021-2026 generalizations within the article preserves continuity and accuracy.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Scope delegation and reciprocal wiki linking",
+      "decision": "Summarize Burd et al. (2013), Hall et al. (2016/2017), and Grosse et al. (2020) reporter and ablation confounds directly in this article, and add outbound links to sibling pages [[strehler-mildvan-theory]], [[critical-point-model-of-ageing]], and [[Rectangularization and triangularization]].",
+      "rejected_alternative": "Advocate's argument that graph-factoring excuses omitting primary reporter confounds and inbound-neighbor links.",
+      "rationale": "Burd et al. (2013) is the sole longitudinal trajectory dataset anchoring the SR model, so readers need its cancer/hemizygosity limits, macrophage confounds, and endothelial-ablation fibrosis risks directly on the main page rather than solely on a class C neighbor.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Demographic metric for senescent-cell-model.csv and Figure 2",
+      "decision": "Keep the continuous central death rate / instantaneous hazard values stored in senescent-cell-model.csv and update ## Data and figures and Figure 2's y-axis label and domain to report monthly mortality hazard rate mu(t) in month^-1 rather than bounded death probabilities q_m.",
+      "rejected_alternative": "Alex's claim that the CSV and Figure 2 plot bounded monthly death probabilities q_m and underestimate month-36 hazard by 29%.",
+      "rationale": "Direct inspection of senescent-cell-model.csv proves it tracks continuous central death rates / instantaneous hazards (0.66347 at month 36 and 0.68732 at month 37 for beta=0.15; 0.93092 at month 35 for beta=0.13), so the defect is the inverted prose definition and probability-style y-axis ticks.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Attachment metadata interpretation",
+      "decision": "Retain senescent-cell-model.csv in content/attachments/ without treating the dossier's \"0 embedded attachments\" image counter as a defect.",
+      "rejected_alternative": "Alex's \"0 embedded attachments\" metadata complaint.",
+      "rationale": "The dossier's attachment counter tracks embedded images only, while senescent-cell-model.csv resides cleanly in content/attachments/ and loads with zero HTTP errors.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "GA prose structure and WP:OR exclusion",
+      "decision": "Enforce GA encyclopedic craft: unified prose and self-contained parameter comparison tables/captions (no bold-lead bullet catalogs, tutorial imperatives, or three-peat summaries), and exclude unpublished WP:OR reanalyses such as the P = 0.19 log-scale test.",
+      "rejected_alternative": "Retaining bold-lead variable glossaries, ## Fitting bullet lists, interactive UI commands, three-peat summaries, and the unpublished P = 0.19 log-scale reanalysis.",
+      "rationale": "Empirical audit of 10 live GA/FA articles showed 0/10 use bold-lead bullet catalogs or tutorial imperatives, and the unpublished P = 0.19 log-scale reanalysis violates WP:OR while failing a Monte Carlo power check under additive noise with a reflecting wall at zero.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR6",
+      "round": 2,
+      "topic": "Round-2 title and scope demands",
+      "decision": "Keep ADR1's title and ADR2's scope boundaries; reject the demand to rename the article around a queueing analogy or to absorb negligible senescence, semelparity, immune-cell biology, clinical senolytic trials, and the Shenhar methodological controversy.",
+      "rejected_alternative": "",
+      "rationale": "Alex's demands would turn a single-model page into four other articles; Advocate's canonical-neighbor argument and ADR2 govern, and the tollbooth analogy is a teaching device rather than encyclopedic content.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-02",
+      "mode": "judge",
+      "article_sha256": "b6e01feb2634a59dcee23450e1ef998258d2016440ad4d8f3b0c6ca5325aa1b1",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 8,
+      "s1_count": 2,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/saturating-removal-model-of-senescence/2026-12-02-GA-major-revision.md"
+    },
+    {
+      "round": 2,
+      "date": "2026-12-03",
+      "mode": "judge",
+      "article_sha256": "1f4c3f88ea04b177e5ab68a31e09fa9a39d9809cdc67d91dc471fbab603ddf44",
+      "verdict": "MINOR_REVISION",
+      "s0_count": 0,
+      "s1_count": 6,
+      "s2_count": 1,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/saturating-removal-model-of-senescence/2026-12-03-GA-minor-revision.md"
+    },
+    {
+      "round": 3,
+      "date": "2026-12-03",
+      "mode": "verify",
+      "article_sha256": "3a5742abae10c1a7a5ce84b5b1860a0e56c0bd23103e38e2c1fd51d4f8667d63",
+      "verdict": "PROMOTE",
+      "s0_count": 0,
+      "s1_count": 0,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/saturating-removal-model-of-senescence/2026-12-03-GA-promote.md"
+    }
+  ]
+}

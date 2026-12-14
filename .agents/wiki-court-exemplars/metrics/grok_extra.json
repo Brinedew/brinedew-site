@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "grok_telomere",
+    "url": "https://grokipedia.com/page/Telomere",
+    "status": 200,
+    "title": "Telomere — Grokipedia",
+    "words": 9147,
+    "h2s": [
+      "History",
+      "Structure and Function",
+      "Telomere Dynamics",
+      "Telomere Sequences",
+      "Measurement Techniques",
+      "Biological Implications",
+      "Telomeres in Non-Human Organisms",
+      "References"
+    ],
+    "imgs": 0,
+    "tables": 0,
+    "bullets": 187,
+    "lead": "Contents\nHistory\nDiscovery\nKey Milestones in Research\nStructure and Function\nBasic Composition and Chromosomal Role\nEnd Replication Problem\nShelterin Complex and Telomere Protection\nTelomerase Mechanism\nTelomere Dynamics\nLength Regulation\nShortening Processes\nLengthening Processes\nTelomere Sequences\nComposition in Humans\nVariations Across Species\nMeasurement Techniques\nMethods for Length Assessment\nChallenges and Accuracy Considerations\nBiological Implications\nLink to Aging\nRole in Disease and C"
+  },
+  {
+    "slug": "grok_logistic_map",
+    "url": "https://grokipedia.com/page/Logistic_map",
+    "status": 200,
+    "title": "Logistic map — Grokipedia",
+    "words": 10233,
+    "h2s": [
+      "Introduction and Formulation",
+      "Fixed Points and Stability Analysis",
+      "Parameter-Dependent Behavior",
+      "Graphical and Iterative Analysis",
+      "Universality and Chaos Theory",
+      "Connections to Continuous Models",
+      "Biological and Ecological Interpretations",
+      "Applications and Extensions",
+      "Historical Development",
+      "Related Maps and Occurrences",
+      "References"
+    ],
+    "imgs": 0,
+    "tables": 0,
+    "bullets": 98,
+    "lead": "Contents\nIntroduction and Formulation\nDefinition of the Logistic Map\nInitial Examples in Dynamics and Biology\nFixed Points and Stability Analysis\nFinding Fixed Points\nStability and Bifurcation Basics\nParameter-Dependent Behavior\nLow-Parameter Regimes (0 ≤ r ≤ 3)\nOnset of Periodicity (3 < r ≤ 3.57)\nChaotic Dynamics (r > 3.57)\nGraphical and Iterative Analysis\nIteration Diagrams and Cobweb Plots\nSpecial Solvable Cases\nUniversality and Chaos Theory\nPeriod-Doubling Cascade\nFeigenbaum Constants and Sc"
+  },
+  {
+    "slug": "grok_apoptosis",
+    "url": "https://grokipedia.com/page/Apoptosis",
+    "status": 200,
+    "title": "Apoptosis — Grokipedia",
+    "words": 9720,
+    "h2s": [
+      "Definition and Characteristics",
+      "History and Etymology",
+      "Molecular Pathways",
+      "Regulation of Apoptosis",
+      "Execution and Consequences",
+      "Detection Methods",
+      "Biological Roles",
+      "Implications in Disease",
+      "Therapeutic Targeting",
+      "Apoptosis in Non-Animal Organisms",
+      "References"
+    ],
+    "imgs": 0,
+    "tables": 1,
+    "bullets": 172,
+    "lead": "Contents\nDefinition and Characteristics\nDefinition\nMorphological and Biochemical Features\nHistory and Etymology\nDiscovery Timeline\nEtymology and Terminology\nMolecular Pathways\nIntrinsic Pathway\nExtrinsic Pathway\nCaspase-Independent Pathways\nRegulation of Apoptosis\nPositive Regulators\nNegative Regulators\nExecution and Consequences\nCaspase Cascade\nCellular Disassembly and Clearance\nDetection Methods\nDistinguishing Apoptosis from Necrosis\nExperimental Assays\nBiological Roles\nIn Development and Tiss"
+  },
+  {
+    "slug": "grok_brownian",
+    "url": "https://grokipedia.com/page/Brownian_motion",
+    "status": 200,
+    "title": "Brownian motion — Grokipedia",
+    "words": 6608,
+    "h2s": [
+      "Historical Background",
+      "Physical Foundations",
+      "Theoretical Models in Statistical Mechanics",
+      "Mathematical Formulation",
+      "Generalizations and Applications",
+      "References"
+    ],
+    "imgs": 0,
+    "tables": 0,
+    "bullets": 76,
+    "lead": "Contents\nHistorical Background\nDiscovery and Early Studies\n19th-Century Interpretations\nPhysical Foundations\nMolecular Kinetic Explanation\nRelation to Diffusion\nTheoretical Models in Statistical Mechanics\nEinstein's 1905 Theory\nSmoluchowski's 1906 Model\nLangevin's 1908 Equation\nMathematical Formulation\nThe Wiener Process\nStatistical Properties\nLévy Characterisation\nSpectral Content\nGeneralizations and Applications\nOn Riemannian Manifolds\nIn Astrophysics\nNarrow Escape Problems\nReferences\nBrownian"
+  }
+]

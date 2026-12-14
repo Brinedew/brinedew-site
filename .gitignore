@@ -148,3 +148,6 @@ iconoplasm-extension/.wxt-*/
 # Agent scratch checkouts (Claude Code worktree isolation). Never project source;
 # the pre-push Prettier check would otherwise format their dist files.
 .claude/worktrees/
+
+# Persistent local Wiki Court exemplar screenshots (keep index.json, README.md, and metrics/*.json tracked)
+.agents/wiki-court-exemplars/**/*.png

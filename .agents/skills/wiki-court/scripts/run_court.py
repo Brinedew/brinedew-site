@@ -27,6 +27,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -423,6 +424,34 @@ async def run_render_preflight(slug: str, website_root: Path) -> tuple[str, Path
         )
 
 
+def build_shared_exemplar_catalog(
+    lib_root: Path, target_class: str, current_class: str
+) -> str:
+    """Summarize cached exemplars in `.agents/wiki-court-exemplars/` for the Judge."""
+    lib_root.mkdir(parents=True, exist_ok=True)
+    for sub in ("GA", "A", "FA", "FL", "B", "C", "List", "ai-slop", "metrics"):
+        (lib_root / sub).mkdir(parents=True, exist_ok=True)
+
+    categories_to_highlight: list[str] = []
+    for cat in (target_class, current_class, "ai-slop", "metrics"):
+        if cat and cat not in categories_to_highlight and (lib_root / cat).is_dir():
+            categories_to_highlight.append(cat)
+
+    lines: list[str] = []
+    for cat in categories_to_highlight:
+        cat_dir = lib_root / cat
+        files = sorted(f.name for f in cat_dir.iterdir() if f.is_file())
+        if files:
+            preview = ", ".join(f"`{cat}/{name}`" for name in files[:16])
+            more = f" (+{len(files) - 16} more; see `index.json`)" if len(files) > 16 else ""
+            lines.append(f"  - **{cat}** ({len(files)} cached): {preview}{more}")
+        else:
+            lines.append(
+                f"  - **{cat}** (0 cached yet — if you fetch live `{cat}` exemplars, save them here for future Courts)"
+            )
+    return "\n".join(lines)
+
+
 def fill_template(template_text: str, mapping: dict[str, str]) -> str:
     result = template_text
     for key, val in mapping.items():
@@ -444,21 +473,28 @@ if MODE not in {"prepare", "judge", "verify"}:
 
 phase("Assemble Dossier")
 WEBSITE_ROOT = locate_website_root()
+SCRIPTS_DIR = WEBSITE_ROOT / ".agents" / "skills" / "wiki-court" / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+import court_ledger
+
 WIKI_DIR = WEBSITE_ROOT / "content" / "wiki"
 REF_DIR = WEBSITE_ROOT / ".agents" / "skills" / "wiki-court" / "references"
+SHARED_EXEMPLAR_DIR = WEBSITE_ROOT / ".agents" / "wiki-court-exemplars"
 
 records = build_wiki_index(WIKI_DIR)
 target = resolve_article(records, ARTICLE_QUERY)
 local_dossier, external_digest = assemble_dossiers(target, records, WEBSITE_ROOT)
 prior_rulings = find_prior_rulings(WEBSITE_ROOT, target["slug"])
-if prior_rulings:
-    prior_lines = "\n".join(
-        f"- `{p.relative_to(WEBSITE_ROOT).as_posix()}`" for p in prior_rulings[-5:]
-    )
-    local_dossier += (
-        f"\n- **Prior Court Rulings on Record ({len(prior_rulings)} total — inspect latest to verify prior remand orders!):**\n"
-        + prior_lines
-    )
+permanent_dir = WEBSITE_ROOT / ".agents" / "wiki-court-rulings" / target["slug"]
+ledger = court_ledger.load_ledger(permanent_dir, target["title"], target["slug"], TARGET_CLASS)
+# Separation of powers (Closed-Loop PID):
+# - Alex stays 100% cold (never sees ledger or prior rounds).
+# - Advocate sees active ADRs ONLY (Law of the Case precedent in open court).
+# - Judge runs completely cold (no ledger bureaucracy or JSON instructions).
+# - Court Clerk runs separately AFTER the Judge to update case_ledger.json.
+advocate_settled_digest = court_ledger.format_advocate_settled_digest(ledger)
+judge_ledger_digest = court_ledger.format_judge_ledger_digest(ledger)
 standards_digest = build_standards_digest(TARGET_CLASS)
 render_summary, cache_dir = await run_render_preflight(target["slug"], WEBSITE_ROOT)
 article_sha256 = hashlib.sha256(target["raw"].encode("utf-8")).hexdigest()
@@ -477,9 +513,97 @@ base_vars = {
     "GRAPH_DOSSIER": local_dossier,
     "GRAPH_NEIGHBORHOOD_DIGEST": external_digest,
     "STANDARDS_DIGEST": standards_digest,
+    "SETTLED_DECISIONS_DIGEST": advocate_settled_digest,
     "ARTICLE_MARKDOWN": target["raw"],
     "RENDER_SUMMARY": render_summary,
 }
+
+
+async def reconcile_with_clerk(
+    raw_opinion: str, final_verdict: str, court_mode: str
+) -> dict:
+    phase("Court Clerk Docket & PID Reconciliation")
+    clerk_template = (REF_DIR / "clerk_prompt.md").read_text(encoding="utf-8")
+    clerk_prompt = fill_template(
+        clerk_template,
+        {
+            "ARTICLE_NAME": target["title"],
+            "TARGET_CLASS": TARGET_CLASS,
+            "COURT_MODE": court_mode,
+            "CASE_LEDGER_DIGEST": judge_ledger_digest,
+            "JUDGE_VERDICT": final_verdict,
+            "JUDGE_OPINION": raw_opinion,
+            "SHARED_EXEMPLAR_DIR": str(SHARED_EXEMPLAR_DIR),
+            "JUDGE_SCRATCH_DIR": str(cache_dir / "judge-exemplars"),
+            "COURT_SCRIPTS_DIR": str(SCRIPTS_DIR),
+            "RENDER_SUMMARY": render_summary,
+        },
+    )
+    clerk_output = await agent(
+        clerk_prompt,
+        schema=court_ledger.CLERK_OUTPUT_SCHEMA,
+        role=f"Court Clerk & IT Admin: {target['title']}",
+        type_name="self",
+        model="flash",
+    )
+
+    ruling_date = date.today().isoformat()
+    verdict_slug = final_verdict.lower().replace("_", "-")
+    permanent_dir.mkdir(parents=True, exist_ok=True)
+    permanent_ruling_file = permanent_dir / f"{ruling_date}-{TARGET_CLASS}-{verdict_slug}.md"
+    ruling_rel_path = permanent_ruling_file.relative_to(WEBSITE_ROOT).as_posix()
+
+    updated_ledger = court_ledger.apply_ledger_update(
+        ledger,
+        clerk_output if isinstance(clerk_output, dict) else None,
+        verdict=final_verdict,
+        mode=court_mode,
+        ruling_date=ruling_date,
+        article_sha256=article_sha256,
+        ruling_rel_path=ruling_rel_path,
+    )
+    ledger_path = court_ledger.save_ledger(permanent_dir, updated_ledger)
+    docket_md = court_ledger.format_clerk_docket_markdown(
+        updated_ledger,
+        clerk_output if isinstance(clerk_output, dict) else None,
+        final_verdict,
+    )
+    full_archived = raw_opinion.rstrip() + "\n\n---\n\n" + docket_md + "\n"
+    permanent_ruling_file.write_text(full_archived, encoding="utf-8")
+    judge_ruling_file.write_text(full_archived, encoding="utf-8")
+
+    latest_round_stats = updated_ledger["round_history"][-1]
+    status_map = {
+        "PROMOTE": "promoted",
+        "MINOR_REVISION": "minor_revision",
+        "MAJOR_REVISION": "major_revision",
+    }
+    court_status = status_map.get(final_verdict, "unknown")
+    update_article_court_frontmatter(
+        target["path"],
+        status=court_status,
+        target_class=TARGET_CLASS,
+        ruling_date=ruling_date,
+        ruling_rel_path=ruling_rel_path,
+    )
+    log(
+        f"{court_mode.title()} verdict for {target['title']} -> {TARGET_CLASS}: {final_verdict} "
+        f"(archived to {ruling_rel_path}, Clerk updated ledger round {updated_ledger['round_count']})"
+    )
+    return {
+        "verdict": final_verdict,
+        "court_status": court_status,
+        "round_number": updated_ledger["round_count"],
+        "escalated_defects": latest_round_stats["escalated_ids"],
+        "circuit_breaker_defects": latest_round_stats["circuit_breaker_ids"],
+        "adr_conflicts": clerk_output.get("adr_conflicts", []) if isinstance(clerk_output, dict) else [],
+        "case_ledger_file": str(ledger_path),
+        "permanent_ruling_file": str(permanent_ruling_file),
+        "court_ruling_rel": ruling_rel_path,
+        "artifacts_dir": str(cache_dir),
+        "judge_ruling_file": str(judge_ruling_file),
+        "judge_ruling": full_archived,
+    }
 
 advocate_prompt_file = cache_dir / "advocate_prompt_ready.md"
 alex_prompt_file = cache_dir / "alex_prompt_ready.md"
@@ -514,25 +638,33 @@ if MODE == "prepare":
             "action": "start",
             "slug": target["slug"],
             "model": "Gemini 4 Neon",
-            "thinking": "Extra High",
-            "fallbackThinking": "High",
+            "thinking": "High",
+            "fallbackThinking": "Medium",
             "advocatePrompt": advocate_ready,
             "alexPrompt": alex_ready,
         }
         poll_cfg = {
-            "action": "poll",
-            "slug": target["slug"],
             "waitSeconds": 45,
             "extraHighRiskMin": 11,
             "stallMin": 5,
             "timeoutMin": 18,
+            "minOutputChars": 1500,
         }
         aistudio_start_file.write_text(
             mcp_tpl.replace("__WIKI_COURT_CONFIG__", json.dumps(start_cfg, ensure_ascii=False)),
             encoding="utf-8",
         )
+        # Emit a lightweight (~8-line) poll wrapper so Playwright MCP does not echo 600+ lines on every poll slice.
+        slug_js = json.dumps(target["slug"], ensure_ascii=False)
+        poll_opts_js = json.dumps(poll_cfg, ensure_ascii=False)
         aistudio_poll_file.write_text(
-            mcp_tpl.replace("__WIKI_COURT_CONFIG__", json.dumps(poll_cfg, ensure_ascii=False)),
+            "async (page) => {\n"
+            f"  const job = page.context().__wikiCourtJobs?.get({slug_js})\n"
+            '  if (!job || typeof job.poll !== "function") {\n'
+            f"    throw new Error('No active AI Studio job found for slug ' + {slug_js} + '. Run aistudio_start.js first.')\n"
+            "  }\n"
+            f"  return await job.poll(page, {poll_opts_js})\n"
+            "}\n",
             encoding="utf-8",
         )
 
@@ -552,8 +684,8 @@ if MODE == "prepare":
             "mcp_start_script": str(aistudio_start_file),
             "mcp_poll_script": str(aistudio_poll_file),
             "model": "Gemini 4 Neon",
-            "thinking_level": "Extra High",
-            "fallback_thinking_level": "High",
+            "thinking_level": "High",
+            "fallback_thinking_level": "Medium",
             "google_search": True,
             "code_execution": True,
             "url_context": True,
@@ -566,6 +698,8 @@ if MODE == "prepare":
         "advocate_prompt_chars": len(advocate_ready),
         "alex_prompt_chars": len(alex_ready),
         "artifacts_dir": str(cache_dir),
+        "case_ledger_file": str(permanent_dir / court_ledger.LEDGER_FILENAME),
+        "prior_rounds": ledger.get("round_count", 0),
     }
     manifest_file.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     log(
@@ -593,7 +727,7 @@ elif MODE == "verify":
         f"## Local Graph Dossier\n{local_dossier}\n\n"
         f"## Fresh Quartz Render Preflight (inspect PNGs via `read_file`)\n{render_summary}\n\n"
         f"Write a concise verification opinion confirming each checklist item (pass/fail) and any regression check. "
-        f"End with a final standalone line containing literally either:\n\n"
+        f"Leave all ledger accounting to the post-ruling Court Clerk. End with a final standalone line containing literally either:\n\n"
         f"`VERDICT: PROMOTE`\n\n"
         f"`VERDICT: MINOR_REVISION`\n\n"
         f"`VERDICT: MAJOR_REVISION`"
@@ -602,9 +736,9 @@ elif MODE == "verify":
         verify_prompt,
         schema={"type": "string"},
         role=f"Verify Judge: {target['title']}",
-        type_name="research",
+        type_name="self",
+        model="pro",
     )
-    judge_ruling_file.write_text(ruling_text, encoding="utf-8")
     verdict_match = re.findall(
         r"^VERDICT:\s*(PROMOTE|MINOR_REVISION|MAJOR_REVISION|REMAND)\b", ruling_text, re.MULTILINE
     )
@@ -612,30 +746,7 @@ elif MODE == "verify":
     if final_verdict == "REMAND":
         final_verdict = "MAJOR_REVISION"
 
-    ruling_date = date.today().isoformat()
-    verdict_slug = final_verdict.lower().replace("_", "-")
-    permanent_dir = WEBSITE_ROOT / ".agents" / "wiki-court-rulings" / target["slug"]
-    permanent_dir.mkdir(parents=True, exist_ok=True)
-    permanent_ruling_file = permanent_dir / f"{ruling_date}-{TARGET_CLASS}-{verdict_slug}.md"
-    permanent_ruling_file.write_text(ruling_text, encoding="utf-8")
-    ruling_rel_path = permanent_ruling_file.relative_to(WEBSITE_ROOT).as_posix()
-    status_map = {
-        "PROMOTE": "promoted",
-        "MINOR_REVISION": "minor_revision",
-        "MAJOR_REVISION": "major_revision",
-    }
-    court_status = status_map.get(final_verdict, "unknown")
-    update_article_court_frontmatter(
-        target["path"],
-        status=court_status,
-        target_class=TARGET_CLASS,
-        ruling_date=ruling_date,
-        ruling_rel_path=ruling_rel_path,
-    )
-    log(
-        f"Verify Judge verdict for {target['title']} -> {TARGET_CLASS}: {final_verdict} "
-        f"(archived to {ruling_rel_path} and stamped into frontmatter)"
-    )
+    result = await reconcile_with_clerk(ruling_text, final_verdict, "verify")
     print(
         json.dumps(
             {
@@ -643,13 +754,7 @@ elif MODE == "verify":
                 "article": target["title"],
                 "article_path": str(target["path"]),
                 "target_class": TARGET_CLASS,
-                "verdict": final_verdict,
-                "court_status": court_status,
-                "permanent_ruling_file": str(permanent_ruling_file),
-                "court_ruling_rel": ruling_rel_path,
-                "artifacts_dir": str(cache_dir),
-                "judge_ruling_file": str(judge_ruling_file),
-                "judge_ruling": ruling_text,
+                **result,
             },
             indent=2,
             ensure_ascii=False,
@@ -657,15 +762,24 @@ elif MODE == "verify":
     )
 else:
     phase("Validate External AI Studio Briefs")
-    missing: list[str] = []
-    if not advocate_brief_file.exists() or len(advocate_brief_file.read_text(encoding="utf-8").strip()) < 300:
-        missing.append(str(advocate_brief_file))
-    if not alex_review_file.exists() or len(alex_review_file.read_text(encoding="utf-8").strip()) < 300:
-        missing.append(str(alex_review_file))
-    if missing:
-        raise FileNotFoundError(
-            "Cannot convene local Judge before both external Google AI Studio briefs exist and are populated (>= 300 chars). "
-            f"Missing/empty: {', '.join(missing)}. Run mode='prepare', then run the Playwright MCP start/poll scripts, then re-run mode='judge'."
+    def _brief_problem(path: Path, min_chars: int = 1500) -> str | None:
+        if not path.exists():
+            return f"{path} (missing)"
+        text = path.read_text(encoding="utf-8").strip()
+        if len(text) < min_chars:
+            return f"{path} (too short: {len(text)} chars < {min_chars})"
+        non_empty_lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        last_line = non_empty_lines[-1] if non_empty_lines else ""
+        if not re.search(r"[.!?)\"'\*_`|>\]-]$", last_line):
+            return f"{path} (appears truncated mid-sentence: '...{last_line[-60:]}')"
+        return None
+
+    problems = [p for p in (_brief_problem(advocate_brief_file), _brief_problem(alex_review_file)) if p]
+    if problems:
+        raise ValueError(
+            "Cannot convene local Judge because one or both external Google AI Studio briefs are missing, too short, or truncated mid-stream: "
+            + "; ".join(problems)
+            + ". Re-run the affected counsel on Google AI Studio before running mode='judge'."
         )
 
     if manifest_file.exists():
@@ -679,10 +793,31 @@ else:
     advocate_brief = advocate_brief_file.read_text(encoding="utf-8")
     alex_review = alex_review_file.read_text(encoding="utf-8")
 
+    local_target_exemplars = [
+        f"- `{r['path']}` (`{r['title']}`, `class: {r['class']}`)"
+        for r in records
+        if r["class"].lower() == TARGET_CLASS.lower() and r["path"] != target["path"]
+    ]
+    local_target_exemplars_text = (
+        "\n".join(local_target_exemplars)
+        if local_target_exemplars
+        else f"- *(None yet — zero local Brinedew wiki pages have attained `class: {TARGET_CLASS}` so far. Do NOT use lower-tier local pages as quality exemplars; draw your `class: {TARGET_CLASS}` exemplars from the live web.)*"
+    )
+    judge_scratch_dir = cache_dir / "judge-exemplars"
+    judge_scratch_dir.mkdir(parents=True, exist_ok=True)
+    shared_exemplar_catalog = build_shared_exemplar_catalog(
+        SHARED_EXEMPLAR_DIR, TARGET_CLASS, target["class"]
+    )
+
     phase("Local Judicial Ruling")
     judge_template = (REF_DIR / "judge_prompt.md").read_text(encoding="utf-8")
     judge_vars = {
         **base_vars,
+        "SLUG": target["slug"],
+        "LOCAL_TARGET_EXEMPLARS": local_target_exemplars_text,
+        "SHARED_EXEMPLAR_DIR": str(SHARED_EXEMPLAR_DIR),
+        "SHARED_EXEMPLAR_CATALOG": shared_exemplar_catalog,
+        "JUDGE_SCRATCH_DIR": str(judge_scratch_dir),
         "ADVOCATE_BRIEF": advocate_brief,
         "DEVILS_ADVOCATE_BRIEF": alex_review,
     }
@@ -690,10 +825,10 @@ else:
         fill_template(judge_template, judge_vars),
         schema={"type": "string"},
         role=f"Judge: {target['title']}",
-        type_name="research",
+        type_name="self",
+        model="pro",
     )
 
-    judge_ruling_file.write_text(ruling_text, encoding="utf-8")
     verdict_match = re.findall(
         r"^VERDICT:\s*(PROMOTE|MINOR_REVISION|MAJOR_REVISION|REMAND)\b", ruling_text, re.MULTILINE
     )
@@ -701,33 +836,7 @@ else:
     if final_verdict == "REMAND":
         final_verdict = "MAJOR_REVISION"
 
-    # Persist git-tracked ruling record and stamp article frontmatter so future
-    # agents automatically discover open remands or past rulings without memory.
-    ruling_date = date.today().isoformat()
-    verdict_slug = final_verdict.lower().replace("_", "-")
-    permanent_dir = WEBSITE_ROOT / ".agents" / "wiki-court-rulings" / target["slug"]
-    permanent_dir.mkdir(parents=True, exist_ok=True)
-    permanent_ruling_file = permanent_dir / f"{ruling_date}-{TARGET_CLASS}-{verdict_slug}.md"
-    permanent_ruling_file.write_text(ruling_text, encoding="utf-8")
-    ruling_rel_path = permanent_ruling_file.relative_to(WEBSITE_ROOT).as_posix()
-    status_map = {
-        "PROMOTE": "promoted",
-        "MINOR_REVISION": "minor_revision",
-        "MAJOR_REVISION": "major_revision",
-    }
-    court_status = status_map.get(final_verdict, "unknown")
-    update_article_court_frontmatter(
-        target["path"],
-        status=court_status,
-        target_class=TARGET_CLASS,
-        ruling_date=ruling_date,
-        ruling_rel_path=ruling_rel_path,
-    )
-    log(
-        f"Judge verdict for {target['title']} -> {TARGET_CLASS}: {final_verdict} "
-        f"(archived to {ruling_rel_path} and stamped into frontmatter)"
-    )
-
+    result = await reconcile_with_clerk(ruling_text, final_verdict, "judge")
     print(
         json.dumps(
             {
@@ -735,15 +844,9 @@ else:
                 "article": target["title"],
                 "article_path": str(target["path"]),
                 "target_class": TARGET_CLASS,
-                "verdict": final_verdict,
-                "court_status": court_status,
-                "permanent_ruling_file": str(permanent_ruling_file),
-                "court_ruling_rel": ruling_rel_path,
-                "artifacts_dir": str(cache_dir),
-                "judge_ruling_file": str(judge_ruling_file),
+                **result,
                 "alex_review_file": str(alex_review_file),
                 "advocate_brief_file": str(advocate_brief_file),
-                "judge_ruling": ruling_text,
             },
             indent=2,
             ensure_ascii=False,

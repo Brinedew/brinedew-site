@@ -132,6 +132,20 @@
     await promptBox.waitFor({ state: "visible", timeout: 25000 })
 
     // 1. Model verification / selection
+    // 0. Ensure Run Settings side panel is expanded (it may start collapsed on narrow/reused sessions)
+    const thinkingProbe = tab.getByRole("combobox", { name: /Thinking Level/i }).first()
+    if (!(await thinkingProbe.isVisible({ timeout: 2000 }).catch(() => false))) {
+      const toggleSettingsBtn = tab
+        .locator(
+          'button[aria-label="Toggle run settings panel"], button[aria-label*="run settings" i]',
+        )
+        .first()
+      if (await toggleSettingsBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
+        await toggleSettingsBtn.click()
+        await tab.waitForTimeout(500)
+      }
+    }
+
     let selectedModel = model
     const modelControl = tab
       .locator(
@@ -183,9 +197,33 @@
     )
     await ensureSwitchOn(tab, role, [/Browse the url context/i, /URL context/i], "URL context")
 
+    // 3b. Collapse Run Settings drawer and dismiss any overlay so it cannot intercept Run button clicks
+    await tab.keyboard.press("Escape").catch(() => {})
+    const closeSettingsBtn = tab
+      .locator(
+        'button[aria-label="Close run settings panel"], button[aria-label="Toggle run settings panel"], button[aria-label*="close run settings" i]',
+      )
+      .first()
+    if (await closeSettingsBtn.isVisible({ timeout: 500 }).catch(() => false)) {
+      const panelVisible = await tab
+        .locator("ms-prompt-run-settings")
+        .first()
+        .isVisible({ timeout: 300 })
+        .catch(() => false)
+      if (panelVisible) {
+        await closeSettingsBtn.click({ force: true }).catch(() => {})
+        await tab.waitForTimeout(350)
+      }
+    }
+    const sidebarOverlay = tab.locator(".sidebar-overlay").first()
+    if (await sidebarOverlay.isVisible({ timeout: 400 }).catch(() => false)) {
+      await sidebarOverlay.click({ force: true }).catch(() => {})
+      await tab.waitForTimeout(300)
+    }
+
     // 4. Fill full untruncated prompt and submit
-    await promptBox.click()
-    await promptBox.fill(promptText)
+    await promptBox.click({ force: true })
+    await promptBox.fill(promptText, { force: true, timeout: 60000 })
     await tab.waitForTimeout(400)
 
     const filledLen = await promptBox
@@ -200,8 +238,16 @@
 
     const runBtn = tab.getByRole("button", { name: /^Run\b/i }).first()
     if (await runBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await runBtn.click()
+      try {
+        await runBtn.click({ timeout: 5000 })
+      } catch {
+        await runBtn.click({ force: true }).catch(async () => {
+          await promptBox.focus().catch(() => {})
+          await tab.keyboard.press("Control+Enter")
+        })
+      }
     } else {
+      await promptBox.focus().catch(() => {})
       await tab.keyboard.press("Control+Enter")
     }
 
@@ -358,6 +404,170 @@
     return markdown.trim() + "\n"
   }
 
+  function checkTruncation(md, minChars = 1500) {
+    const trimmed = (md || "").trim()
+    if (trimmed.length < minChars) {
+      return `too short (${trimmed.length} chars < ${minChars})`
+    }
+    const lastLine =
+      trimmed
+        .split(/\r?\n/)
+        .reverse()
+        .find((l) => l.trim().length > 0)
+        ?.trim() || ""
+    // A complete markdown brief ends with sentence/quote/bracket/code/table/rule punctuation.
+    // Mid-stream aborts typically end mid-word, mid-clause, or on a dangling comma/hyphen.
+    if (!/[.!?)"'\]*_`|>]$/.test(lastLine) && !/^---+$/.test(lastLine)) {
+      return `ends mid-sentence without terminal punctuation ("...${lastLine.slice(-60)}")`
+    }
+    return null
+  }
+
+  async function pollJob(job, page, pollCfg = {}) {
+    const waitSeconds = pollCfg.waitSeconds ?? 45
+    const extraHighRiskMs = (pollCfg.extraHighRiskMin ?? 11) * 60_000
+    const stallMs = (pollCfg.stallMin ?? 5) * 60_000
+    const timeoutMs = (pollCfg.timeoutMin ?? 18) * 60_000
+    const minOutputChars = pollCfg.minOutputChars ?? 1500
+    const sliceDeadline = Date.now() + waitSeconds * 1000
+
+    while (true) {
+      for (const st of job.roles) {
+        if (st.status === "done" || st.status === "failed") continue
+
+        const snap = await readStreamSnapshot(st.page)
+        const now = Date.now()
+        const elapsedSec = Math.round((now - st.startMs) / 1000)
+        st.chatUrl = snap.url
+
+        if (snap.isRunning) st.sawRunning = true
+        if (snap.textLen > st.lastTextLen || snap.fullTurnLen > st.lastFullLen) {
+          st.lastTextLen = Math.max(st.lastTextLen, snap.textLen)
+          st.lastFullLen = Math.max(st.lastFullLen, snap.fullTurnLen)
+          st.lastProgressMs = now
+          st.stableIdlePolls = 0
+        }
+
+        if (snap.hasUnavailableBanner && !st._notedUnavailable) {
+          st._notedUnavailable = true
+          st.notes.push(
+            `[${ts()}] Transient "Model isn't available right now" at ${elapsedSec}s — keeping stream alive (textLen=${snap.textLen}, stopVisible=${snap.stopVisible}).`,
+          )
+        }
+
+        let failedReason = null
+        if (
+          !snap.isRunning &&
+          (st.sawRunning || (elapsedSec > 30 && snap.textLen >= minOutputChars))
+        ) {
+          st.stableIdlePolls += 1
+          if (st.stableIdlePolls >= 3) {
+            if (snap.hasUnavailableBanner || snap.hasFatalError) {
+              failedReason = `Stream ended with error banner still visible (${snap.textLen} chars, unavailable=${snap.hasUnavailableBanner}, fatalErr=${snap.hasFatalError})`
+            } else if (snap.textLen >= minOutputChars) {
+              try {
+                const md = await extractMarkdownViaCopyMenu(st.page, st.role)
+                const truncErr = checkTruncation(md, minOutputChars)
+                if (truncErr) {
+                  failedReason = `Output appears truncated: ${truncErr}`
+                } else {
+                  st.markdown = md
+                  st.chars = md.length
+                  st.chatUrl = st.page.url()
+                  st.status = "done"
+                  st.notes.push(
+                    `[${ts()}] Completed cleanly in ${elapsedSec}s (${md.length} chars).`,
+                  )
+                  continue
+                }
+              } catch (err) {
+                failedReason = `Copy extraction error: ${err.message || err}`
+              }
+            } else {
+              failedReason = `Ended with insufficient output (${snap.textLen} chars < ${minOutputChars}, unavailable=${snap.hasUnavailableBanner}, fatalErr=${snap.hasFatalError})`
+            }
+          }
+        } else {
+          st.stableIdlePolls = 0
+        }
+
+        const idleMs = now - st.lastProgressMs
+        if (
+          !failedReason &&
+          st.thinking.toLowerCase() === "extra high" &&
+          now - st.startMs > extraHighRiskMs &&
+          snap.textLen < 200 &&
+          idleMs > 180_000
+        ) {
+          failedReason = `Extra High thinking exceeded ${pollCfg.extraHighRiskMin ?? 11}m without streaming`
+        } else if (!failedReason && idleMs > stallMs && snap.textLen < 500 && !snap.stopVisible) {
+          failedReason = `Stalled ${Math.round(idleMs / 1000)}s with no Stop button (textLen=${snap.textLen})`
+        } else if (!failedReason && now - st.startMs > timeoutMs) {
+          failedReason = `Exceeded ${pollCfg.timeoutMin ?? 18}m hard timeout (textLen=${snap.textLen})`
+        }
+
+        if (failedReason) {
+          st.notes.push(`[${ts()}] Attempt ${st.attempt} failed: ${failedReason}`)
+          if (st.attempt < st.maxAttempts && st.fallbackThinking) {
+            st.notes.push(
+              `[${ts()}] Rescuing ${st.role} in fresh tab downgraded '${st.thinking}' -> '${st.fallbackThinking}'.`,
+            )
+            await st.page.close().catch(() => {})
+            await launchRoleTab(st, st.fallbackThinking)
+          } else {
+            st.status = "failed"
+            st.error = failedReason
+          }
+        }
+      }
+
+      const allFinished = job.roles.every((st) => st.status === "done" || st.status === "failed")
+      if (allFinished) {
+        const adv = job.roles.find((r) => r.role === "advocate")
+        const alex = job.roles.find((r) => r.role === "alex")
+        return {
+          status: job.roles.every((st) => st.status === "done") ? "done" : "partial_failure",
+          slug: job.slug,
+          roles: job.roles.map((st) => ({
+            role: st.role,
+            status: st.status,
+            thinking: st.thinking,
+            attempt: st.attempt,
+            elapsedSec: Math.round((Date.now() - st.startMs) / 1000),
+            chars: st.chars,
+            chatUrl: st.chatUrl,
+            error: st.error,
+            notes: st.notes,
+          })),
+          advocate_markdown: adv?.markdown || "",
+          alex_markdown: alex?.markdown || "",
+        }
+      }
+
+      if (Date.now() >= sliceDeadline) {
+        return {
+          status: "running",
+          slug: job.slug,
+          roles: job.roles.map((st) => ({
+            role: st.role,
+            status: st.status,
+            thinking: st.thinking,
+            attempt: st.attempt,
+            elapsedSec: Math.round((Date.now() - st.startMs) / 1000),
+            lastTextLen: st.lastTextLen,
+            lastFullLen: st.lastFullLen,
+            sawRunning: st.sawRunning,
+            chars: st.chars,
+            chatUrl: st.chatUrl,
+            notes: st.notes.slice(-4),
+          })),
+        }
+      }
+
+      await page.waitForTimeout(5000)
+    }
+  }
+
   if (CFG.action === "start") {
     await context
       .grantPermissions(["clipboard-read", "clipboard-write"], {
@@ -365,16 +575,22 @@
       })
       .catch(() => {})
 
-    const roleStates = [
+    const allRoleDefs = [
       { role: "advocate", promptText: CFG.advocatePrompt },
       { role: "alex", promptText: CFG.alexPrompt },
-    ].map((item) => ({
+    ]
+    const activeRoleDefs =
+      Array.isArray(CFG.onlyRoles) && CFG.onlyRoles.length > 0
+        ? allRoleDefs.filter((item) => CFG.onlyRoles.includes(item.role))
+        : allRoleDefs
+
+    const roleStates = activeRoleDefs.map((item) => ({
       role: item.role,
       promptText: item.promptText,
       model: CFG.model || "Gemini 4 Neon",
-      initialThinking: CFG.thinking || "Extra High",
-      fallbackThinking: CFG.fallbackThinking || "High",
-      thinking: CFG.thinking || "Extra High",
+      initialThinking: CFG.thinking || "High",
+      fallbackThinking: CFG.fallbackThinking || "Medium",
+      thinking: CFG.thinking || "High",
       attempt: 0,
       maxAttempts: 2,
       page: null,
@@ -395,11 +611,13 @@
     // Launch both isolated tabs IN PARALLEL
     await Promise.all(roleStates.map((st) => launchRoleTab(st, st.initialThinking)))
 
-    context.__wikiCourtJobs.set(CFG.slug, {
+    const jobRecord = {
       slug: CFG.slug,
       createdAt: new Date().toISOString(),
       roles: roleStates,
-    })
+      poll: (pollPage, pollOpts) => pollJob(jobRecord, pollPage, pollOpts),
+    }
+    context.__wikiCourtJobs.set(CFG.slug, jobRecord)
 
     return {
       status: "started",
@@ -415,141 +633,12 @@
     }
   }
 
-  // action === "poll"
+  // action === "poll" (legacy fallback if full template is invoked directly)
   const job = context.__wikiCourtJobs.get(CFG.slug)
   if (!job) {
     throw new Error(
       `No active AI Studio job found for slug '${CFG.slug}'. Run aistudio_start.js first.`,
     )
   }
-
-  const waitSeconds = CFG.waitSeconds ?? 45
-  const extraHighRiskMs = (CFG.extraHighRiskMin ?? 11) * 60_000
-  const stallMs = (CFG.stallMin ?? 5) * 60_000
-  const timeoutMs = (CFG.timeoutMin ?? 18) * 60_000
-  const sliceDeadline = Date.now() + waitSeconds * 1000
-
-  while (true) {
-    for (const st of job.roles) {
-      if (st.status === "done" || st.status === "failed") continue
-
-      const snap = await readStreamSnapshot(st.page)
-      const now = Date.now()
-      const elapsedSec = Math.round((now - st.startMs) / 1000)
-      st.chatUrl = snap.url
-
-      if (snap.isRunning) st.sawRunning = true
-      if (snap.textLen > st.lastTextLen || snap.fullTurnLen > st.lastFullLen) {
-        st.lastTextLen = Math.max(st.lastTextLen, snap.textLen)
-        st.lastFullLen = Math.max(st.lastFullLen, snap.fullTurnLen)
-        st.lastProgressMs = now
-        st.stableIdlePolls = 0
-      }
-
-      if (snap.hasUnavailableBanner && !st._notedUnavailable) {
-        st._notedUnavailable = true
-        st.notes.push(
-          `[${ts()}] Transient "Model isn't available right now" at ${elapsedSec}s — keeping stream alive (textLen=${snap.textLen}, stopVisible=${snap.stopVisible}).`,
-        )
-      }
-
-      let failedReason = null
-      if (!snap.isRunning && (st.sawRunning || (elapsedSec > 30 && snap.textLen >= 500))) {
-        st.stableIdlePolls += 1
-        if (st.stableIdlePolls >= 3) {
-          if (snap.textLen >= 500) {
-            try {
-              const md = await extractMarkdownViaCopyMenu(st.page, st.role)
-              st.markdown = md
-              st.chars = md.length
-              st.chatUrl = st.page.url()
-              st.status = "done"
-              st.notes.push(`[${ts()}] Completed cleanly in ${elapsedSec}s (${md.length} chars).`)
-              continue
-            } catch (err) {
-              failedReason = `Copy extraction error: ${err.message || err}`
-            }
-          } else {
-            failedReason = `Ended with insufficient output (${snap.textLen} chars, unavailable=${snap.hasUnavailableBanner}, fatalErr=${snap.hasFatalError})`
-          }
-        }
-      } else {
-        st.stableIdlePolls = 0
-      }
-
-      const idleMs = now - st.lastProgressMs
-      if (
-        !failedReason &&
-        st.thinking.toLowerCase() === "extra high" &&
-        now - st.startMs > extraHighRiskMs &&
-        snap.textLen < 200 &&
-        idleMs > 180_000
-      ) {
-        failedReason = `Extra High thinking exceeded ${CFG.extraHighRiskMin ?? 11}m without streaming`
-      } else if (!failedReason && idleMs > stallMs && snap.textLen < 500 && !snap.stopVisible) {
-        failedReason = `Stalled ${Math.round(idleMs / 1000)}s with no Stop button (textLen=${snap.textLen})`
-      } else if (!failedReason && now - st.startMs > timeoutMs) {
-        failedReason = `Exceeded ${CFG.timeoutMin ?? 18}m hard timeout (textLen=${snap.textLen})`
-      }
-
-      if (failedReason) {
-        st.notes.push(`[${ts()}] Attempt ${st.attempt} failed: ${failedReason}`)
-        if (st.attempt < st.maxAttempts && st.fallbackThinking) {
-          st.notes.push(
-            `[${ts()}] Rescuing ${st.role} in fresh tab downgraded '${st.thinking}' -> '${st.fallbackThinking}'.`,
-          )
-          await st.page.close().catch(() => {})
-          await launchRoleTab(st, st.fallbackThinking)
-        } else {
-          st.status = "failed"
-          st.error = failedReason
-        }
-      }
-    }
-
-    const allFinished = job.roles.every((st) => st.status === "done" || st.status === "failed")
-    if (allFinished) {
-      const adv = job.roles.find((r) => r.role === "advocate")
-      const alex = job.roles.find((r) => r.role === "alex")
-      return {
-        status: job.roles.every((st) => st.status === "done") ? "done" : "partial_failure",
-        slug: CFG.slug,
-        roles: job.roles.map((st) => ({
-          role: st.role,
-          status: st.status,
-          thinking: st.thinking,
-          attempt: st.attempt,
-          elapsedSec: Math.round((Date.now() - st.startMs) / 1000),
-          chars: st.chars,
-          chatUrl: st.chatUrl,
-          error: st.error,
-          notes: st.notes,
-        })),
-        advocate_markdown: adv?.markdown || "",
-        alex_markdown: alex?.markdown || "",
-      }
-    }
-
-    if (Date.now() >= sliceDeadline) {
-      return {
-        status: "running",
-        slug: CFG.slug,
-        roles: job.roles.map((st) => ({
-          role: st.role,
-          status: st.status,
-          thinking: st.thinking,
-          attempt: st.attempt,
-          elapsedSec: Math.round((Date.now() - st.startMs) / 1000),
-          lastTextLen: st.lastTextLen,
-          lastFullLen: st.lastFullLen,
-          sawRunning: st.sawRunning,
-          chars: st.chars,
-          chatUrl: st.chatUrl,
-          notes: st.notes.slice(-4),
-        })),
-      }
-    }
-
-    await page.waitForTimeout(5000)
-  }
+  return await pollJob(job, page, CFG)
 }
