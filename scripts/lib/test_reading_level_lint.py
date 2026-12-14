@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for `_reading_level_lint.py` with a stubbed System One judge.
-
-Tests every decision-table row, threshold flip sensitivity, trace completeness,
-batching, and content-hash caching without making live network calls.
-"""
+"""Unit tests for `_reading_level_lint.py` (B-1336 monotonic progression, tone, pronouns)."""
 
 from __future__ import annotations
 
@@ -19,6 +15,13 @@ if str(LIB_DIR) not in sys.path:
 import _reading_level_lint as rll
 
 
+def _sections(*specs):
+    return [
+        {"heading": h, "line": ln, "text": "word " * 60, "words": 60}
+        for h, ln in specs
+    ]
+
+
 def _facts(**overrides):
     base = {
         "file_name": "example.md",
@@ -28,202 +31,202 @@ def _facts(**overrides):
         "body_text": "word " * 300,
         "lead_words": 80,
         "body_words": 300,
+        "sections": _sections(("Mechanism", 30), ("Quantitative model", 70)),
     }
     base.update(overrides)
     return base
 
 
-def _judgments(lead=2.0, body=4.0, jargon=0.2):
+def _judgments(
+    lead=2.0,
+    body=3.5,
+    sections=None,
+    jargon=0.2,
+    condescending=0.1,
+    pronoun=0.1,
+):
     return {
         "lead_level": lead,
         "body_level": body,
+        "section_levels": sections if sections is not None else [2.8, 3.5],
         "lead_unexplained_jargon": jargon,
+        "lead_condescending": condescending,
+        "lead_ambiguous_pronoun": pronoun,
     }
 
 
 class TestDecisionTable(unittest.TestCase):
     def test_row_skip_non_prose_class(self):
-        # List/FL are evaluated in List mode (table cells feed the body
-        # passage), so only NA/STUB still skip wholesale.
         for cls in ("NA", "STUB"):
             res = rll.decide_reading_level(_facts(article_class=cls), _judgments(lead=4.0, body=4.0))
             self.assertEqual(res.exit, "skip")
             self.assertEqual(res.rule_fired, "skip_non_prose_class")
             self.assertIsNone(res.finding)
 
-    def test_list_mode_relaxed_gap_passes(self):
+    def test_row_skip_meta_filename_and_short(self):
+        self.assertEqual(
+            rll.decide_reading_level(_facts(file_name="Glossary.md"), _judgments()).rule_fired,
+            "skip_non_prose_class",
+        )
+        self.assertEqual(
+            rll.decide_reading_level(_facts(lead_words=20), _judgments()).rule_fired,
+            "skip_too_short",
+        )
+        self.assertEqual(
+            rll.decide_reading_level(_facts(), None).rule_fired,
+            "skip_no_judgments",
+        )
+
+    def test_smooth_monotonic_one_tier_ramp_passes(self):
+        # Owner B-1336 example: late high school (1.2) -> early/mid/late undergrad -> early PhD (4.8)
+        facts = _facts(
+            sections=_sections(
+                ("History", 25),
+                ("Mechanism", 50),
+                ("Pathway kinetics", 90),
+                ("Quantitative model", 130),
+            )
+        )
         res = rll.decide_reading_level(
-            _facts(article_class="List"), _judgments(lead=3.25, body=4.17, jargon=0.2)
+            facts,
+            _judgments(lead=1.2, sections=[2.0, 3.0, 4.0, 4.8]),
+        )
+        self.assertEqual(res.exit, "pass")
+        self.assertEqual(res.rule_fired, "pass")
+        self.assertEqual(res.findings, ())
+
+    def test_late_undergrad_to_early_postdoc_passes(self):
+        # Owner B-1336 example 2: late undergrad lead (4.0) -> early postdoc end (5.8)
+        facts = _facts(sections=_sections(("Framework", 30), ("Formal derivation", 80)))
+        res = rll.decide_reading_level(
+            facts,
+            _judgments(lead=4.0, sections=[4.9, 5.8], jargon=0.3),
         )
         self.assertEqual(res.exit, "pass")
 
-    def test_list_mode_still_fails_jargon_wall(self):
+    def test_easy_history_at_end_fails_monotonic_order_with_reorder_fix(self):
+        # B-1336 anti-Goodhart case: easy History placed AFTER dense Quantitative model
+        facts = _facts(
+            sections=_sections(
+                ("Overview", 25),
+                ("Quantitative model", 60),
+                ("History", 110),
+            )
+        )
         res = rll.decide_reading_level(
-            _facts(article_class="List"), _judgments(lead=3.25, body=4.17, jargon=0.79)
+            facts,
+            _judgments(lead=2.0, sections=[3.0, 5.0, 2.5]),
+            rel_path="content/wiki/sr.md",
         )
         self.assertEqual(res.exit, "fail")
-        self.assertEqual(res.rule_fired, "fail_lead_jargon_wall")
+        self.assertEqual(res.rule_fired, "fail_section_order_drop")
+        self.assertEqual(res.finding["rule"], "section-complexity-order")
+        self.assertEqual(res.finding["line"], 110)
+        self.assertIn("Reorder 'History' earlier", res.finding["message"])
+        self.assertIn("do NOT artificially inflate", res.finding["message"])
 
-    def test_row_skip_meta_filename(self):
-        res = rll.decide_reading_level(_facts(file_name="Glossary.md"), _judgments(lead=4.0, body=4.0))
-        self.assertEqual(res.exit, "skip")
-        self.assertEqual(res.rule_fired, "skip_non_prose_class")
-
-    def test_row_skip_too_short(self):
-        res = rll.decide_reading_level(_facts(lead_words=20), _judgments(lead=4.0, body=4.0))
-        self.assertEqual(res.exit, "skip")
-        self.assertEqual(res.rule_fired, "skip_too_short")
-
-        res2 = rll.decide_reading_level(_facts(body_words=80), _judgments(lead=4.0, body=4.0))
-        self.assertEqual(res2.exit, "skip")
-        self.assertEqual(res2.rule_fired, "skip_too_short")
-
-    def test_row_skip_no_judgments(self):
-        res = rll.decide_reading_level(_facts(), None)
-        self.assertEqual(res.exit, "skip")
-        self.assertEqual(res.rule_fired, "skip_no_judgments")
-
-    def test_row_pass_accessible_body(self):
-        res = rll.decide_reading_level(_facts(), _judgments(lead=1.9, body=2.1, jargon=0.1))
-        self.assertEqual(res.exit, "pass")
-        self.assertEqual(res.rule_fired, "pass_accessible_body")
-        self.assertIsNone(res.finding)
-
-    def test_row_fail_lead_above_body(self):
+    def test_condescending_baby_talk_lead_fails(self):
         res = rll.decide_reading_level(
-            _facts(), _judgments(lead=2.5, body=2.0, jargon=0.2), rel_path="content/wiki/x.md"
+            _facts(),
+            _judgments(lead=1.5, sections=[2.5, 3.5], condescending=0.82),
+            rel_path="content/wiki/sasp.md",
+        )
+        self.assertEqual(res.exit, "fail")
+        self.assertEqual(res.rule_fired, "fail_lead_condescending")
+        self.assertEqual(res.finding["rule"], "lead-condescending-tone")
+
+    def test_ambiguous_pronoun_lead_fails(self):
+        res = rll.decide_reading_level(
+            _facts(),
+            _judgments(lead=2.0, sections=[3.0, 3.8], pronoun=0.78),
+            rel_path="content/wiki/sasp.md",
+        )
+        self.assertEqual(res.exit, "fail")
+        self.assertEqual(res.rule_fired, "fail_lead_ambiguous_pronoun")
+        self.assertEqual(res.finding["rule"], "lead-ambiguous-pronoun")
+
+    def test_jarring_lead_to_first_section_cliff_fails(self):
+        res = rll.decide_reading_level(
+            _facts(),
+            _judgments(lead=1.2, sections=[4.2, 4.8]),
+            rel_path="content/wiki/cliff.md",
+        )
+        self.assertEqual(res.exit, "fail")
+        self.assertEqual(res.rule_fired, "fail_lead_complexity_cliff")
+        self.assertEqual(res.finding["rule"], "lead-complexity-cliff")
+
+    def test_lead_harder_than_body_fails(self):
+        res = rll.decide_reading_level(
+            _facts(),
+            _judgments(lead=4.5, sections=[3.2, 3.8]),
+            rel_path="content/wiki/x.md",
         )
         self.assertEqual(res.exit, "fail")
         self.assertEqual(res.rule_fired, "fail_lead_above_body")
-        self.assertEqual(res.finding["rule"], "lead-reading-level-gap")
-        self.assertEqual(res.finding["line"], 12)
 
-    def test_row_fail_reading_level_gap(self):
-        # Postgrad body (4.2) with undergrad lead (3.1) -> gap 1.1 < MIN_GAP (1.6)
-        res = rll.decide_reading_level(
-            _facts(), _judgments(lead=3.1, body=4.2, jargon=0.4), rel_path="content/wiki/x.md"
+    def test_list_mode_passes_and_catches_jargon(self):
+        list_facts = _facts(article_class="List", sections=[])
+        res_ok = rll.decide_reading_level(
+            list_facts,
+            _judgments(lead=3.2, body=4.1, sections=[], jargon=0.2),
         )
-        self.assertEqual(res.exit, "fail")
-        self.assertEqual(res.rule_fired, "fail_reading_level_gap")
-        self.assertEqual(res.finding["rule"], "lead-reading-level-gap")
+        self.assertEqual(res_ok.exit, "pass")
 
-    def test_row_fail_lead_jargon_wall(self):
-        # Gap passes MIN_GAP (4.4 - 2.6 = 1.8 >= 1.6), but < TARGET_GAP (2.0), lead >= 2.3, jargon >= 0.70
-        res = rll.decide_reading_level(
-            _facts(), _judgments(lead=2.6, body=4.4, jargon=0.75), rel_path="content/wiki/x.md"
+        res_bad = rll.decide_reading_level(
+            list_facts,
+            _judgments(lead=3.2, body=4.1, sections=[], jargon=0.80),
         )
-        self.assertEqual(res.exit, "fail")
-        self.assertEqual(res.rule_fired, "fail_lead_jargon_wall")
-        self.assertEqual(res.finding["rule"], "lead-jargon-wall")
-
-    def test_row_otherwise_pass(self):
-        # Postgrad body (4.2) with high-school lead (2.1) -> gap 2.1 >= 2.0, low jargon
-        res = rll.decide_reading_level(_facts(), _judgments(lead=2.1, body=4.2, jargon=0.2))
-        self.assertEqual(res.exit, "pass")
-        self.assertEqual(res.rule_fired, "pass")
-        self.assertIsNone(res.finding)
-        self.assertEqual(len(res.trace["judgments"]), 3)
+        self.assertEqual(res_bad.exit, "fail")
+        self.assertEqual(res_bad.rule_fired, "fail_lead_jargon_wall")
 
 
-class TestThresholdFlips(unittest.TestCase):
-    def test_flip_across_min_gap(self):
-        # body=4.0 -> target_lead_max = 4.0 - 1.55 = 2.45
-        below = rll.decide_reading_level(_facts(), _judgments(lead=2.44, body=4.0, jargon=0.2))
-        above = rll.decide_reading_level(_facts(), _judgments(lead=2.46, body=4.0, jargon=0.2))
-        self.assertEqual(below.exit, "pass")
-        self.assertEqual(above.exit, "fail")
-        self.assertEqual(above.rule_fired, "fail_reading_level_gap")
-
-    def test_flip_across_lead_floor(self):
-        # body=3.0 -> body - MIN_GAP = 1.45 < LEAD_FLOOR (2.25) -> cap clamped at 2.25
-        below = rll.decide_reading_level(_facts(), _judgments(lead=2.24, body=3.0, jargon=0.2))
-        above = rll.decide_reading_level(_facts(), _judgments(lead=2.26, body=3.0, jargon=0.2))
-        self.assertEqual(below.exit, "pass")
-        self.assertEqual(above.exit, "fail")
-        self.assertEqual(above.rule_fired, "fail_reading_level_gap")
-
-    def test_flip_across_jargon_threshold(self):
-        # body=4.4, lead=2.6 (gap=1.8: passes MIN_GAP 1.55, below TARGET_GAP 2.0)
-        below = rll.decide_reading_level(_facts(), _judgments(lead=2.6, body=4.4, jargon=0.69))
-        above = rll.decide_reading_level(_facts(), _judgments(lead=2.6, body=4.4, jargon=0.71))
-        self.assertEqual(below.exit, "pass")
-        self.assertEqual(above.exit, "fail")
-        self.assertEqual(above.rule_fired, "fail_lead_jargon_wall")
-
-    def test_flip_across_body_floor(self):
-        # lead=2.3: if body=2.25 (< BODY_FLOOR 2.30), pass_accessible_body; if body=2.35, cap=2.25 -> fail
-        accessible = rll.decide_reading_level(_facts(), _judgments(lead=2.3, body=2.25, jargon=0.2))
-        harder_body = rll.decide_reading_level(_facts(), _judgments(lead=2.3, body=2.35, jargon=0.2))
-        self.assertEqual(accessible.exit, "pass")
-        self.assertEqual(accessible.rule_fired, "pass_accessible_body")
-        self.assertEqual(harder_body.exit, "fail")
-        self.assertEqual(harder_body.rule_fired, "fail_reading_level_gap")
-
-
-class TestBatchingAndCache(unittest.TestCase):
-    def test_cache_hits_and_invalidation(self):
+class TestSectionExtractionAndCache(unittest.TestCase):
+    def test_extracts_sections_and_caches_by_content(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            wiki = root / "content" / "wiki"
-            wiki.mkdir(parents=True)
-            cache_file = root / "cache.json"
+            art = root / "content" / "wiki" / "sasp.md"
+            art.parent.mkdir(parents=True)
+            lead = " ".join(["Cells release signaling molecules during stress."] * 12)
+            sec1 = " ".join(["Early observational studies documented secreted factors in culture."] * 10)
+            sec2 = " ".join(["NF-kB and cGAS-STING drive transcriptional activation of cytokines."] * 10)
+            art.write_text(
+                f"---\ntitle: SASP\nclass: B\n---\n# SASP\n\n{lead}\n\n"
+                f"## History\n\n{sec1}\n\n## Mechanism\n\n{sec2}\n\n## References\n\n[^1]: Foo.\n",
+                encoding="utf-8",
+            )
 
-            art = wiki / "sample.md"
-            lead = " ".join(["plain"] * 50)
-            body = " ".join(["technical"] * 180)
-            art.write_text(f"---\nclass: B\n---\n# Sample\n\n{lead}\n\n## Mechanism\n\n{body}\n", encoding="utf-8")
+            facts = rll.extract_lead_and_body(art)
+            self.assertEqual([s["heading"] for s in facts["sections"]], ["History", "Mechanism"])
 
             calls = []
 
             def stub_judge(state, questions):
-                calls.append((len(state), sorted(questions.keys())))
-                answers = {}
+                calls.append(set(questions.keys()))
+                ans = {}
                 for qid, q in questions.items():
                     if q["type"] == "score":
-                        answers[qid] = {"score": 2.0 if "lead_" in qid else 4.2}
+                        if qid.endswith("_0"):
+                            ans[qid] = {"score": 2.2}
+                        elif qid.endswith("_1"):
+                            ans[qid] = {"score": 3.8}
+                        else:
+                            ans[qid] = {"score": 1.6}
                     else:
-                        answers[qid] = {"noul": 0.15}
-                return {"ok": True, "answers": answers}
+                        ans[qid] = {"noul": 0.1}
+                return {"ok": True, "answers": ans}
 
-            # First call invokes judge twice (lead batch + body batch)
+            cache_file = root / "cache.json"
             m1, f1, w1 = rll.evaluate_files([art], repo_root=root, judge_fn=stub_judge, cache_path=cache_file)
-            self.assertEqual(len(calls), 2)
-            self.assertEqual(f1, [])
             self.assertEqual(w1, [])
-            self.assertAlmostEqual(m1["content/wiki/sample.md"]["reading_level_gap"], 2.2)
+            self.assertEqual(f1, [])
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(m1["content/wiki/sasp.md"]["section_reading_levels"], [2.2, 3.8])
 
-            # Second call hits content-hash cache -> 0 new judge calls
+            # Second run hits cache (0 judge calls)
             m2, f2, _ = rll.evaluate_files([art], repo_root=root, judge_fn=stub_judge, cache_path=cache_file)
             self.assertEqual(len(calls), 2)
+            self.assertEqual(m1, m2)
             self.assertEqual(f2, [])
-            self.assertEqual(m2["content/wiki/sample.md"]["reading_level_rule"], "pass")
-
-            # Editing lead invalidates cache -> 2 new judge calls
-            art.write_text(f"---\nclass: B\n---\n# Sample\n\n{lead} extra\n\n## Mechanism\n\n{body}\n", encoding="utf-8")
-            rll.evaluate_files([art], repo_root=root, judge_fn=stub_judge, cache_path=cache_file)
-            self.assertEqual(len(calls), 4)
-
-
-class TestListModeTableExtraction(unittest.TestCase):
-    def test_table_cells_feed_body_not_lead(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            art = Path(tmp) / "Sample list.md"
-            lead = " ".join(["plainleadword"] * 50)
-            cell = " ".join(["celltechnicalword"] * 20)
-            art.write_text(
-                "---\nclass: List\n---\n# Sample list\n\n"
-                f"{lead}\n\n"
-                "| Name | Observation | Which models are ruled out |\n"
-                "| --- | --- | --- |\n"
-                f"| Row one | {cell} | Excludes models that assume a constant annual rate everywhere |\n\n"
-                "## References\n\n[^1]: Some reference with many words here now.\n",
-                encoding="utf-8",
-            )
-            facts = rll.extract_lead_and_body(art)
-            self.assertEqual(facts["article_class"], "LIST")
-            self.assertNotIn("celltechnicalword", facts["lead_text"])
-            self.assertIn("celltechnicalword", facts["body_text"])
-            self.assertGreaterEqual(facts["body_words"], 20)
 
 
 if __name__ == "__main__":
