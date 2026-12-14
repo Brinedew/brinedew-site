@@ -9,6 +9,10 @@ const SECTION_CONFIG: Record<string, { displayName: string }> = {
   meta: { displayName: "Meta" },
 }
 
+const TAG_DISPLAY_NAMES: Record<string, string> = {
+  "content/wiki": "autowiki",
+}
+
 type TagInfo = {
   fullPath: string
   displayName: string
@@ -42,7 +46,8 @@ const TagSections: QuartzComponent = ({ fileData, displayClass }: QuartzComponen
 
     const parts = normalized.split("/")
     const prefix = parts[0]
-    const displayName = parts.length > 1 ? parts.slice(1).join("/") : normalized
+    const displayName =
+      TAG_DISPLAY_NAMES[normalized] ?? (parts.length > 1 ? parts.slice(1).join("/") : normalized)
     const sectionKey = parts.length > 1 && SECTION_CONFIG[prefix] ? prefix : "general"
 
     if (!sections.has(sectionKey)) {

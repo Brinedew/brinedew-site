@@ -242,7 +242,7 @@ plugins:
     options:
       displayNames:
         content/post: Posts
-        content/wiki: Wiki
+        content/wiki: Autowiki
         content/apps: Apps
         content/meta: Meta
         meta: Meta

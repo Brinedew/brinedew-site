@@ -478,7 +478,7 @@ PageList.css = `
 var sectionTitles = {
   posts: "Posts",
   apps: "Apps",
-  wiki: "Wiki"
+  wiki: "Autowiki"
 };
 var sectionTargets = {
   posts: "tags/content/post",
@@ -1007,6 +1007,9 @@ var SECTION_CONFIG = {
   protein: { displayName: "Proteins" },
   meta: { displayName: "Meta" }
 };
+var TAG_DISPLAY_NAMES = {
+  "content/wiki": "autowiki"
+};
 var TagSections = ({ fileData, displayClass }) => {
   if (String(fileData.slug ?? "").startsWith("apps/")) return null;
   const isDraft = fileData.frontmatter?.draft === true || fileData.frontmatter?.draft === "true";
@@ -1021,7 +1024,7 @@ var TagSections = ({ fileData, displayClass }) => {
     if (!normalized) continue;
     const parts = normalized.split("/");
     const prefix = parts[0];
-    const displayName = parts.length > 1 ? parts.slice(1).join("/") : normalized;
+    const displayName = TAG_DISPLAY_NAMES[normalized] ?? (parts.length > 1 ? parts.slice(1).join("/") : normalized);
     const sectionKey = parts.length > 1 && SECTION_CONFIG[prefix] ? prefix : "general";
     if (!sections.has(sectionKey)) {
       sections.set(sectionKey, []);

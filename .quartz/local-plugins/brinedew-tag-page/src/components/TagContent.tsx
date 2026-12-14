@@ -147,7 +147,7 @@ export default ((options?: TagPageOptions) => {
 
       const heading =
         tag === "category"
-          ? "Wiki categories"
+          ? "Autowiki categories"
           : `Category: ${humanizeCategory(tag, options?.displayNames)}`
 
       return (

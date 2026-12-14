@@ -3,12 +3,12 @@ import {
   TagContent_default,
   getAllSegmentPrefixes,
   joinSegments
-} from "./chunk-CHHRQMAL.js";
+} from "./chunk-YCIIGVNJ.js";
 
 // src/pageType.ts
 var defaultDisplayNames = {
   "content/post": "Posts",
-  "content/wiki": "Wiki",
+  "content/wiki": "Autowiki",
   "content/apps": "Apps",
   "content/meta": "Meta",
   meta: "Meta",

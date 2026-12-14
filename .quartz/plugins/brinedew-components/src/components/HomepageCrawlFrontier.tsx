@@ -7,7 +7,7 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 const sectionTitles = {
   posts: "Posts",
   apps: "Apps",
-  wiki: "Wiki",
+  wiki: "Autowiki",
 }
 
 const sectionTargets = {

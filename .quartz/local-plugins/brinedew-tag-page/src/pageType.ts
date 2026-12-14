@@ -5,7 +5,7 @@ import type { TagPageOptions } from "./types"
 
 const defaultDisplayNames: Record<string, string> = {
   "content/post": "Posts",
-  "content/wiki": "Wiki",
+  "content/wiki": "Autowiki",
   "content/apps": "Apps",
   "content/meta": "Meta",
   meta: "Meta",

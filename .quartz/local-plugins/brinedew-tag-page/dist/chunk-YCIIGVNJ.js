@@ -1,7 +1,7 @@
 // ../../../node_modules/.pnpm/github-slugger@2.0.0/node_modules/github-slugger/index.js
 var own = Object.hasOwnProperty;
 
-// ../../../node_modules/.pnpm/@quartz-community+utils@0.1_236326e92195e1478e36b265a65fb1bd/node_modules/@quartz-community/utils/dist/path.js
+// ../../../node_modules/.pnpm/@quartz-community+utils@0.1_a1b824781d239cd11f3ca8dfeb35df81/node_modules/@quartz-community/utils/dist/path.js
 function simplifySlug(fp) {
   const res = stripSlashes(trimSuffix(fp, "index"), true);
   return res.length === 0 ? "/" : res;
@@ -86,7 +86,7 @@ function partitionArchive(pages, sort = byArchiveDate) {
   };
 }
 
-// ../../../node_modules/.pnpm/preact@10.29.8_preact-render-to-string@6.7.0/node_modules/preact/dist/preact.mjs
+// ../../../node_modules/.pnpm/preact@10.29.8_preact-render-to-string@6.8.3/node_modules/preact/dist/preact.mjs
 var n;
 var l;
 var u;
@@ -333,7 +333,7 @@ n = w.slice, l = { __e: function(n2, l2, u3, t2) {
   return n2.__v.__b - l2.__v.__b;
 }, H.__r = 0, f = Math.random().toString(8), c = "__d" + f, a = "__a" + f, s = /(PointerCapture)$|Capture$/i, h = 0, p = V(false), v = V(true), y = 0;
 
-// ../../../node_modules/.pnpm/preact@10.29.8_preact-render-to-string@6.7.0/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
+// ../../../node_modules/.pnpm/preact@10.29.8_preact-render-to-string@6.8.3/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
 var f2 = 0;
 function u2(e2, t2, n2, o2, i2, u3) {
   t2 || (t2 = {});
@@ -554,7 +554,7 @@ var TagContent_default = ((options) => {
       }
       const sortedBuckets = [...groups.entries()].sort((a2, b2) => a2[0].localeCompare(b2[0]));
       const parentTag = tag === "category" ? null : tag.includes("/") ? tag.slice(0, tag.lastIndexOf("/")) : null;
-      const heading = tag === "category" ? "Wiki categories" : `Category: ${humanizeCategory(tag, options?.displayNames)}`;
+      const heading = tag === "category" ? "Autowiki categories" : `Category: ${humanizeCategory(tag, options?.displayNames)}`;
       return /* @__PURE__ */ u2("main", { class: "wiki-category-page popover-hint", children: [
         /* @__PURE__ */ u2("header", { class: "wiki-category-page__header", children: /* @__PURE__ */ u2("h1", { children: heading }) }),
         subcategories.length > 0 && /* @__PURE__ */ u2("section", { class: "wiki-category-page__section", children: [
