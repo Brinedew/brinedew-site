@@ -1,40 +1,64 @@
 ---
 name: daily-note-wiki-editor
 description: >-
-  Distill, triage, and integrate Obsidian daily notes (content/YYYY-MM-DD.md)
-  into the Brinedew wiki (content/wiki/). Use when asked to process daily notes,
-  enrich the wiki from recent notes, triage daily research dumps, or act as the
-  Obsidian wiki editor.
+  Route general-purpose Obsidian daily notes (content/YYYY-MM-DD.md) by
+  destination (wiki, anki, site, post, reference) and distill, verify, and
+  integrate wiki-routed blocks into the Brinedew wiki (content/wiki/). Use when
+  asked to process daily notes, enrich the wiki from recent notes, triage daily
+  braindumps, or act as the Obsidian wiki editor.
 ---
 
-# Daily Note -> Wiki Editorial Workflow
+# Daily Note Router & Wiki Editorial Workflow
 
-Daily notes live at the vault root (`D:\Coding\Website\content\YYYY-MM-DD.md`) and often contain raw Q&A dumps, sanity checks, literature syntheses, tables, and inline SVG diagrams.
+Daily notes live at the vault root (`D:\Coding\Website\content\YYYY-MM-DD.md`) and are a **general-purpose braindump**, not a wiki-only inbox. A single daily note routinely mixes wiki leads, Anki deck drafts (`new anki deck:`), Quartz/site feature specs, blog post ideas, tweets, and clarity/reference notes. (`quartz.config.yaml` whitelists `includePatterns`, so root daily notes are never published to `brinedew.bio`.)
 
-**Never store editorial logs, intake queues, or processing state inside `content/` or `content/wiki/`.** Everything in `content/` (even `draft: true`) is compiled by Quartz and exposed on `brinedew.bio` behind a soft CSS curtain and under the `#draft` tag. Operational state belongs strictly in `.agents/skills/daily-note-wiki-editor/state/intake_ledger.json`.
+**Never store editorial logs, intake queues, or processing state inside `content/` or `content/wiki/`.** Operational state belongs strictly in `.agents/skills/daily-note-wiki-editor/state/intake_ledger.json`.
 
 ---
 
-## Step 1: Deterministic Intake & Triage
+## Step 1: Deterministic Intake & Multi-Route Triage
 
 Run the intake scanner from `D:\Coding\Website`:
 
 ```powershell
-python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py scan
+# 1) See brand-new or edited daily-note blocks needing classification
+python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py scan --unrouted
+
+# 2) See only the wiki work queue (unrouted blocks + open wiki routes; ignores Anki/site/reference)
+python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py scan --route wiki
+
+# 3) See queued Anki decks waiting for anki-deck-building + anki-deck-qc
+python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py scan --route anki
 ```
 
-To inspect a specific daily note's sections, detected tables/SVGs, and candidate `content/wiki/` matches:
+To inspect a specific daily note's sections, suggested routes, detected tables/SVGs/cards, and candidate `content/wiki/` matches:
 
 ```powershell
 python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py inspect --date YYYY-MM-DD
 ```
 
-For each substantive block in an unprocessed (or newly appended) daily note, classify its destination into one of four buckets:
+### 1a. Route every unrouted section by destination first
+
+Daily notes are not wiki-only. Classify every unrouted block into one (or more, when a block feeds two destinations) of five routes:
+
+- **`wiki`** → Brinedew wiki enrichment, new page, or glossary work (processed in Steps 2–4 below).
+- **`anki`** → Flashcard drafts or deck ideas. Route as `queued` (`route --to anki --status queued`) and hand off to `anki-deck-building` + `anki-deck-qc` — **never** copy-paste raw daily-note Cloze tables straight into Anki, and **never** leave Anki sections clogging the wiki queue.
+- **`site`** → Quartz / website / app / tooling feature requests or bugs (implement directly or file in Linear, then mark `site:done` or `site:queued`).
+- **`post`** → Blog post or essay leads (`content/posts/`).
+- **`reference`** → Clarity notes, pedagogy examples, tweets, or personal context with no build target (`reference:done` or `reference:dismissed` with a 1-line reason).
+
+Each route carries its own status (`queued` | `done` | `deferred` | `dismissed`). A single section can hold multiple independent routes (for example, `wiki:done` + `anki:queued`), so finishing the wiki half never closes or hides the Anki half. Use index ranges (`--sections "11-19"`) when routing multi-module blocks:
+
+```powershell
+python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py route --date YYYY-MM-DD --sections "1-8" --to anki --status queued --targets "Biology::PPI Methods - Postgrad,B-1343" --notes "Queued for anki-deck-building + anki-deck-qc"
+```
+
+### 1b. Classify `wiki`-routed blocks into four editorial buckets
 
 1. **Enrich existing wiki page(s):** A claim, mechanism, experiment, table, or critique belongs inside an existing article's canonical slice.
 2. **Spawn a new wiki page:** The block covers a distinct mechanism, model, experiment, or taxonomy with no existing canonical home in `content/wiki/` and enough substance to clear at least `Start` or `C` class (`>= 150` words of domain content, clear scope).
 3. **Glossary / Index / Cross-link only:** Defines a term or alias belonging in `content/wiki/Glossary.md` without warranting a standalone page.
-4. **Defer:** A block that cannot be verified or placed yet. Leave it unprocessed by marking only the sections you did integrate with `--sections`. No block is ephemeral: do not call any block scratch or close it as skipped. If a block was closed by mistake, reopen it with `unmark`.
+4. **Defer (`wiki:deferred`):** A wiki-relevant block that cannot be verified or placed yet. Route it with `--to wiki --status deferred` and log what primary source or decision is missing; do not misclassify a real wiki lead as `dismissed`. If a section was routed or closed by mistake, reopen it with `unmark`.
 
 ---
 
@@ -53,6 +77,7 @@ Before ANY claim, number, or citation from a daily note enters `content/wiki/`:
      ```
      Then nest the `> [!info]-` cropped screenshot callout (bare `![[<image.png>]]` with **no `|description` alias** + verbatim OCR text, zero pipeline/tool text) **directly inside its `[^key]:` footnote definition** (indented 4 spaces under the citation in `## References`). **Multiple passage-specific excerpts from the same paper are encouraged:** do not pigeonhole one paper into a single footnote or a single OCR crop when distinct sentences draw on different passages, tables, or figures—create passage-specific footnote keys (such as `[^harrison1987-record]` and `[^harrison1987-b6]`, repeating the citation/DOI and page/section locator) so clicking each superscript jumps directly to the screenshot relevant to that sentence (`lint-wiki.mjs` deduplicates by DOI/PMID/base key when checking distinct-source floors). **Three failure modes to avoid:** (1) **mid-page OCR screenshot inserts** in the middle of body prose, (2) **separating OCR screenshots from their footnote references** as floating callouts above or beside `## References`, and (3) **adding a `|description` caption alias under the screenshot**—use a bare `![[filename.png]]` followed only by the verbatim OCR text.
 2. **Never fabricate or infer missing bibliographic metadata:** If a daily note mentions `"Koch & Ideker (Nat Aging 2025)"` or `"Milsom et al. (2026 preprint)"` without a verified DOI/PMID and full text, do **not** invent a paper title or add it as a footnote. Either verify the exact paper first, or omit the unverified claim and log it as a deferred lead in `intake_ledger.json`.
+   - **Non-Anglophone primary sources:** Sources in languages other than English (e.g., Russian, Chinese, German, French) are welcome when verified from primary text; include both the original-language passage/title and an English translation inside the footnote excerpt callout.
 3. **Check for contradictions with the target article:** Read the entire target wiki article before editing so you never introduce a claim that contradicts an earlier section of the same page.
 
 ## Step 3: Graph Factoring & Voice Translation
@@ -90,7 +115,8 @@ Raw daily notes often carry chat residue (`"You are completely right"`, `"The sh
    - Weave the new evidence, table, or subsection into the article's logical hierarchy—never append a dated `"Update from daily note"` section at the bottom.
    - Check and update the article's `class` in frontmatter if the new additions push it across a criteria-gated threshold (`Stub -> Start -> C -> B` per `content/wiki/Wiki Assessment.md`).
 3. **Graph wiring:**
-   - Add new articles and core terms to `content/wiki/index.md` and `content/wiki/Glossary.md`.
+   - Add new articles to `content/wiki/index.md`.
+   - Add reusable, non-high-school biology, oncology, anatomy, or quantitative jargon terms **without** standalone wiki articles to `content/wiki/Glossary.md` using concrete mechanism-first definitions (no CYA hedging, at most one `or`, and `also:` callouts only for non-obvious abbreviations like `WT`/`ECM`, never duplicates of existing `content/wiki/` pages or self-defining labels).
    - Ensure reciprocal `[[wikilinks]]` from neighbor articles so no page is an orphan.
 
 ---
@@ -103,10 +129,10 @@ Raw daily notes often carry chat residue (`"You are completely right"`, `"The sh
    - Run `pnpm run lint:wiki <edited wiki files>` (the single unified wiki linter: structural/evidence checks, Vale lexical rules, Wikipedia-FA-calibrated stylometry, spaCy Biber/dependency syntax, and crash-blossom ambiguity detection). Fix every finding before marking the daily note processed.
    - Run `pnpm run check:format:changed` (note: `content/wiki/` is ignored by Prettier to preserve Obsidian wikilinks, but any scripts or config files touched must pass Prettier).
 3. **Record in the intake ledger:**
-   - Mark the daily note as processed so future sessions don't re-triage unchanged text:
+   - Mark the wiki-integrated sections done (shorthand for `route --to wiki --status done`) so future sessions don't re-triage unchanged text:
    ```powershell
-   python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py mark --date YYYY-MM-DD --targets "wiki/Page1.md,wiki/Page2.md" --notes "Brief summary of what was integrated or skipped"
+   python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py mark --date YYYY-MM-DD --sections "1-4" --targets "wiki/Page1.md,wiki/Page2.md" --notes "Brief summary of what was integrated"
    ```
-   - When a note holds several unrelated blocks, mark only the sections you processed. Add `--sections` with the `[n]` indices shown by `inspect` (or full section hashes), for example `--sections "2,3,4,5"`. Unlisted sections stay unprocessed and the note shows as `PARTIALLY_PROCESSED` in `scan` until they are handled. Omit `--sections` only when every block was integrated.
-   - If a section was marked and needs to be triaged, reopen it with `unmark --date YYYY-MM-DD --sections "n"` and a `--notes` reason. Nothing in a daily note is ephemeral, so `unmark` is the way to undo a premature close.
-   - If the owner later appends new sections to that same daily note, `scan` will detect the hash change and flag only the new/modified sections.
+   - Route non-wiki blocks explicitly (`route --to anki|site|post|reference --status queued|done|deferred|dismissed`) instead of leaving them unrouted or falsely marking them `wiki:done`. Section selectors accept comma-separated indices, ranges (`"11-19"`), or full hashes.
+   - If a section was routed or closed by mistake, reopen it with `unmark --date YYYY-MM-DD --sections "n" [--route wiki] --notes "reason"`.
+   - If the owner later appends or edits sections in that same daily note, `scan --unrouted` and `scan --route wiki` will detect the new section hash and flag only the new/modified sections.

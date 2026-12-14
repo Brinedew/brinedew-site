@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "processed_notes": {
     "2026-11-01": {
       "file_hash": "a2249c971001cff3",
@@ -84,21 +84,27 @@
         "b62724f8d61426b6",
         "b853afe8160d54ab",
         "a47be8c688cddddd",
+        "1cd0b9ee3e95164c",
+        "baa04de259279b3e",
+        "469c9af89571e316",
+        "71024457a00a3543",
         "230b0b506d9adf93",
         "32fdb7589156d454",
         "d86b2380fdd75b43",
         "5335cf7b86377a32",
         "13e5e8a46317b8b1",
         "47dbeaec36efde3e",
-        "50fd8f1462e1f973"
+        "50fd8f1462e1f973",
+        "1b7377c8f395711a",
+        "3f162e091de79d24",
+        "8a5cac2568bcac1c"
       ],
-      "processed_at": "2026-11-25T09:06:24.818620+00:00",
+      "processed_at": "2026-12-01T14:53:17.711141+00:00",
       "targets_touched": [
-        "wiki/Leveling mechanisms and collective output.md",
-        "wiki/index.md",
-        "wiki/Glossary.md"
+        "wiki/Anti-frontrunner coalitions.md",
+        "wiki/Post-genomic histological taxonomy.md"
       ],
-      "notes": "Created Post-genomic histological taxonomy.md (class: C) distilling classical vs. post-genomic frameworks (ASCT+B/FTUs, CoRC, spatial neighborhoods) and the domain-general 6-axis physical vector V=(J,P,B,M,K,V) predicting 18 architectural basins plus the 4 collision boundaries.\nIntegrated sections 13-19 into a C-class page on leveling and collective output. Verified 6 sources: Boehm 1993 reverse dominance hierarchy, Drugov & Ryvkin 2025 (the discouragement effect is not robust, contradicting the note's premise), Dogan 2019 on sabotage, Heckathorn 1989 on second-order free riders, Gelfand et al 2011 on cultural tightness, and Trevino et al 2021 replication challenging the tightness measure. Left unpromoted: the tall-poppy counter-literature specifics, anti-capture constitutional engineering claims, the toy stag hunt numbers, and the five-mechanism list. Sections 9-12 and 20-22 remain unprocessed."
+      "notes": "Created Post-genomic histological taxonomy.md (class: C) distilling classical vs. post-genomic frameworks (ASCT+B/FTUs, CoRC, spatial neighborhoods) and the domain-general 6-axis physical vector V=(J,P,B,M,K,V) predicting 18 architectural basins plus the 4 collision boundaries.\nIntegrated sections 13-19 into a C-class page on leveling and collective output. Verified 6 sources: Boehm 1993 reverse dominance hierarchy, Drugov & Ryvkin 2025 (the discouragement effect is not robust, contradicting the note's premise), Dogan 2019 on sabotage, Heckathorn 1989 on second-order free riders, Gelfand et al 2011 on cultural tightness, and Trevino et al 2021 replication challenging the tightness measure. Left unpromoted: the tall-poppy counter-literature specifics, anti-capture constitutional engineering claims, the toy stag hunt numbers, and the five-mechanism list. Sections 9-12 and 20-22 remain unprocessed.\nVerified section [9] already covered in Post-genomic histological taxonomy.md. Enriched Anti-frontrunner coalitions.md with production topology (Hirshleifer 1983, Kremer 1993), contest caps/exclusion (Baye et al. 1993, Che & Gale 1998), sabotage/pay compression (Lazear 1989, Harbring & Irlenbusch 2011, Aoki 1990), mutual policing (Frank 1995), tight norms (Talhelm 2014, Ostrom 1990), antisocial punishment (Herrmann et al. 2008, Parks & Stone 2010), and multi-stage exit-option commitment. Deferred/omitted: Bilancini & Boncinelli (2022) unverified, Dugar & Kamei (2025) unrefereed DP, Wagner (2012) corrected (models fair division from hare outside option, not superstar capture), unverified toy Stag Hunt payoff matrix, and informal blog commentary."
     },
     "2026-11-24": {
       "file_hash": "ec3085dae2a7e393",
@@ -165,6 +171,635 @@
       "processed_at": "2026-11-25T08:23:02.306205+00:00",
       "targets_touched": ["wiki/Pension financing models.md", "wiki/index.md", "wiki/Glossary.md"],
       "notes": "Integrated the filament division of labor block (sections 2-5) into a new C-class page. Verified 7 full-text sources: Sapra & Medalia 2021, Gittes et al 1993, Goldman et al 2008, Castaneda et al 2021, Sharkova et al 2022, Patel-Hett et al 2008, Xu et al 1996. Remaining unprocessed: the pension-tweet lead, the Shinsekai Yori transcription lead, the reverse-causality block and the predictive-plasticity examples. Deferred leads from the filament block: the reinforced-concrete analogy, RBC spectrin shape, oocyte spindle actin, ESCRT-III abscission, plant myosin XI streaming, septins curvature sensing, and the 1.07x/1.02x cross-species claims were not verified.\nIntegrated the causal-argument block (sections 6-11) into a new C-class page. Verified 5 full-text sources: Vakorin et al 2013, Stepp & Turvey 2010, Voss 2000, Israel et al 2016, Waddington 1961. Kept the four explicit regimes: evolutionary vs ontogenetic time, repeating cycles, anticipated synchronization, measurement order. Rejected as unverified: the Signor-Lipps first-appearance claim, the 20-minute/90-minute oscillator numbers (kept only as illustration of phase ambiguity), the aphid/umbrella examples, and all of sections 12-20 (predictive plasticity dossier and the four 2D-time patterns). Those remain unprocessed.\nIntegrated the predictive-plasticity dossier (sections 12-15) into a new C-class page. Verified 6 full-text sources: Tagkopoulos et al 2008, Mitchell et al 2009, Ballare et al 1990, Saigusa et al 2008, Naik et al 2017, Agrawal et al 1999. Covered the causal shape, microbial cue sequences, plant and single-cell anticipation, and tissue/transgenerational memory. Left as uncovered leads: yeast GAL pre-induction, Vibrio and Candida priming, Arabidopsis starch arithmetic, circadian leukocyte homing, Bicyclus eyespots, and locust swarming. Sections 16-20 (the four 2D-time patterns) remain unprocessed.\nIntegrated the 2D-time patterns (sections 16-20) into a new C-class page covering four verified patterns: bottom-up assembly of sex-determination cascades (Wilkins 1995), marsupial forelimb heterochrony (Keyte & Smith 2010) and bicoid origin (Stauber et al 1999), genetic accommodation in Manduca (Suzuki & Nijhout 2006), and pleiotropic Shh in cavefish (Yamamoto et al 2004, 2009). Imprinting is covered by pointer to the existing wiki page. Left as leads: Eleutherodactylus direct development, tailless ascidians, island tiger snakes, spadefoot toads, and the Haig 1993 citation. This completes the note.\nSkipped as ephemeral scratch: the pension-models tweet and its image are not wiki material.\nReopened: no daily-note block is ephemeral; the pension-models claim must be triaged and integrated or explicitly deferred, not closed as scratch.\nIntegrated the pension-model claim into a C-class page after verifying OECD spending and asset figures, the 2026 Global Pension Index, and Sweden's notional-account reform. Promoted only the verifiable financing comparisons; the '8 young per old' figure and the claim that one model bankrupts a country were left unpromoted."
+    },
+    "2026-11-23": {
+      "file_hash": "808c6b058d5bfed2",
+      "section_hashes": [
+        "cdf31ae4e240e67b",
+        "eb764bdbcd42fde1",
+        "3379d028219e0aa9",
+        "3fa8e536fe7d056b",
+        "0a9aac463839078a"
+      ],
+      "section_routes": {
+        "cdf31ae4e240e67b": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Glossary.md",
+              "quartz/util/glossary.ts",
+              "quartz/components/scripts/glossaryTooltips.inline.ts",
+              "quartz/components/scripts/glossaryTooltips.helpers.ts",
+              "quartz/processors/parse.ts",
+              "quartz/plugins/emitters/componentResources.ts",
+              "quartz/static/custom.css"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-01T15:19:30.231461+00:00"
+          },
+          "site": {
+            "status": "done",
+            "targets": [
+              "quartz/util/glossary.ts",
+              "quartz/components/scripts/glossaryTooltips.inline.ts"
+            ],
+            "notes": "Implemented glossary hover tooltips from daily-note spec alongside wiki page requests.",
+            "updated_at": "2026-12-06T16:33:36.569917+00:00"
+          }
+        },
+        "eb764bdbcd42fde1": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Glossary.md",
+              "quartz/util/glossary.ts",
+              "quartz/components/scripts/glossaryTooltips.inline.ts",
+              "quartz/components/scripts/glossaryTooltips.helpers.ts",
+              "quartz/processors/parse.ts",
+              "quartz/plugins/emitters/componentResources.ts",
+              "quartz/static/custom.css"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-01T15:19:30.231461+00:00"
+          },
+          "reference": {
+            "status": "done",
+            "targets": [],
+            "notes": "Clarity/pedagogy reference on human PGC specification vs. asymmetric mitosis.",
+            "updated_at": "2026-12-06T16:33:36.701971+00:00"
+          }
+        },
+        "3379d028219e0aa9": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Glossary.md",
+              "quartz/util/glossary.ts",
+              "quartz/components/scripts/glossaryTooltips.inline.ts",
+              "quartz/components/scripts/glossaryTooltips.helpers.ts",
+              "quartz/processors/parse.ts",
+              "quartz/plugins/emitters/componentResources.ts",
+              "quartz/static/custom.css"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-01T15:19:30.231461+00:00"
+          },
+          "reference": {
+            "status": "done",
+            "targets": [],
+            "notes": "Clarity/pedagogy reference on human PGC specification vs. asymmetric mitosis.",
+            "updated_at": "2026-12-06T16:33:36.701971+00:00"
+          }
+        },
+        "3fa8e536fe7d056b": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Glossary.md",
+              "quartz/util/glossary.ts",
+              "quartz/components/scripts/glossaryTooltips.inline.ts",
+              "quartz/components/scripts/glossaryTooltips.helpers.ts",
+              "quartz/processors/parse.ts",
+              "quartz/plugins/emitters/componentResources.ts",
+              "quartz/static/custom.css"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-01T15:19:30.231461+00:00"
+          },
+          "reference": {
+            "status": "done",
+            "targets": [],
+            "notes": "Clarity/pedagogy reference on human PGC specification vs. asymmetric mitosis.",
+            "updated_at": "2026-12-06T16:33:36.701971+00:00"
+          }
+        },
+        "0a9aac463839078a": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Glossary.md",
+              "quartz/util/glossary.ts",
+              "quartz/components/scripts/glossaryTooltips.inline.ts",
+              "quartz/components/scripts/glossaryTooltips.helpers.ts",
+              "quartz/processors/parse.ts",
+              "quartz/plugins/emitters/componentResources.ts",
+              "quartz/static/custom.css"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-01T15:19:30.231461+00:00"
+          },
+          "reference": {
+            "status": "done",
+            "targets": [],
+            "notes": "Clarity/pedagogy reference on human PGC specification vs. asymmetric mitosis.",
+            "updated_at": "2026-12-06T16:33:36.701971+00:00"
+          }
+        }
+      },
+      "processed_at": "2026-12-06T16:33:36.701971+00:00",
+      "targets_touched": [
+        "wiki/Glossary.md",
+        "quartz/util/glossary.ts",
+        "quartz/components/scripts/glossaryTooltips.inline.ts",
+        "quartz/components/scripts/glossaryTooltips.helpers.ts",
+        "quartz/processors/parse.ts",
+        "quartz/plugins/emitters/componentResources.ts",
+        "quartz/static/custom.css"
+      ],
+      "notes": "Implemented glossary hover tooltips from daily-note spec alongside wiki page requests.\nClarity/pedagogy reference on human PGC specification vs. asymmetric mitosis."
+    },
+    "2026-11-26": {
+      "file_hash": "f2c826d42ede4311",
+      "section_hashes": ["f2c826d42ede4311"],
+      "processed_at": "2026-12-01T14:53:17.963497+00:00",
+      "targets_touched": [
+        "wiki/Rectangularization and triangularization.md",
+        "wiki/alexander-bogdanov.md",
+        "wiki/ge-hong.md",
+        "wiki/Wiki Assessment.md"
+      ],
+      "notes": "Created Rectangularization and triangularization.md (with interactive Gompertz slider Vega-Lite chart), alexander-bogdanov.md, and ge-hong.md (including Russian and Chinese primary titles/terms with English translations), and added the non-Anglophone primary-source rule to Wiki Assessment.md and daily-note-wiki-editor/SKILL.md. Deferred: exact case-by-case exchange transfusion volumes from Bogdanov 1927 Russian full text."
+    },
+    "2026-11-28": {
+      "file_hash": "2725c19725c133f4",
+      "section_hashes": [
+        "0f8cb8d9a3637920",
+        "43645cdba7ae47af",
+        "be51815528abca10",
+        "5e7d9e624d415048",
+        "186cfaa708218f3a",
+        "0e6ca1f67acf5009",
+        "e4f68922f349c703",
+        "73f2d6f472a61e69",
+        "b8f0fd98df6cf22b",
+        "c26f1d3c6f181202",
+        "3ea688e2b4616f4e",
+        "0afa64b5360334c2"
+      ],
+      "processed_at": "2026-12-01T14:53:18.088048+00:00",
+      "targets_touched": [
+        "wiki/Character Identity Mechanisms.md",
+        "wiki/List of Character Identity Mechanisms.md",
+        "wiki/Tier list of Hill coefficients.md",
+        "wiki/Signalling pathway semanticity tier list.md"
+      ],
+      "notes": "Created Character Identity Mechanisms.md (class C, Vega-Lite chart, 5 non-TF hardware classes, verified empirical revisions), List of Character Identity Mechanisms.md (class List), Tier list of Hill coefficients.md (class List, interactive Hill-curve Vega-Lite explorer), and Signalling pathway semanticity tier list.md (class List). Corrected Krol et al. 2011 venue (Development). Deferred leads: unverified TLR4-ERK n_H ~ 1.1 full text (Elhadedy 2026), unverified sub-counts in Large 2025 (21/24, ztf-16 absence), Schmidt 2010 (12-14%, <5%), Hodge 2019 / Bakken 2021 sub-counts, Jocher 2026 TF-only F1 claim, Verster 2014 TF enrichment claim, Sonmezer 2021 50-70% occupancy, and McColgan & DiFrisco 2024 >20% essentiality attribution."
+    },
+    "2026-11-29": {
+      "file_hash": "687e9f296dc5e029",
+      "section_hashes": [
+        "6c746352fdeefb11",
+        "ff100a9ada55edd1",
+        "545993abdff7b918",
+        "ced17a9ad4d4b4f4",
+        "f065f30ed885d055"
+      ],
+      "processed_at": "2026-12-01T14:53:18.197032+00:00",
+      "targets_touched": ["wiki/myc.md", "wiki/tgfb1-tgfb1-p01137.md"],
+      "notes": "Parsed Wang et al. 2023 (Cell Reports, doi:10.1016/j.celrep.2023.112830, zotero-item-445) via occurock, generated 2 cropped passage screenshots, and upgraded myc.md to class C with Whole-body Myc inactivation and aging (58.1% WT vs 17.3% MycKO tumors, p < 0.0001). Overhauled tgfb1-tgfb1-p01137.md to class C around mechanical latency, SMAD2/3/4 context multiplexing, enhancer cooperativity/chromatin access, SMAD7/PAR6 kinetics, and cancer vs aging gate corruption across 17 verified sources (omitted image-80.png)."
+    },
+    "2026-11-30": {
+      "file_hash": "152ea1d737622187",
+      "section_hashes": [
+        "3a0c6dca914cdae0",
+        "37a5bd883818a490",
+        "25229d5474ee8af2",
+        "a127e0368b269fc1",
+        "158f336883d0bdcc",
+        "232c4a4759cfb09c",
+        "e55d54eaf889eff0",
+        "43b8693371af73f7",
+        "8eabe048344aee20",
+        "03e38874be92c60c",
+        "883bd8ebdf60af46",
+        "6d2f3e69d91a7d94",
+        "9dcafea376e9423f",
+        "a781ea1a74998d77",
+        "4e1dd78ead1bde74",
+        "67a2701c86269ad3",
+        "1fe558fd5464a3a9",
+        "05ddd3a9ab682f1c",
+        "b9da7655d362ba30",
+        "3d610460a6463a62",
+        "0161b2fcd9e45db4",
+        "66d15a1f8d0dd7c7",
+        "afeac89e570cda48",
+        "2b4c6810347f1b82",
+        "edf4bbefc545ffb7",
+        "ecbcd47b0657f32e"
+      ],
+      "processed_at": "2026-12-01T14:53:18.336811+00:00",
+      "targets_touched": [
+        "wiki/Taxonomy of high-throughput methods.md",
+        "wiki/Rectangularization and triangularization.md",
+        "wiki/Longevity winter.md"
+      ],
+      "notes": "Created Taxonomy of high-throughput methods.md (4 axes, 6 families, 7 barcode types, 3 pooling limits, verified pooled-vs-arrayed benchmarks + Vega-Lite chart), created Rectangularization and triangularization.md, and enriched Longevity winter.md (IACUC 40% CR vs 65-80% starvation, Ray 2010/Miller 2007 moribund nuance, F1 vs inbred/DO baseline drift, Ikeno 2013 competing-risks necropsy, Wei 2008/Ayyadevara 2008 2008 ceiling). Deferred leads: unverified .4B/yr VC figure, unpublished 1,730 d DO pers. comm., Di Francesco 2024 unverified sub-numbers (-29% G, +41% MDT, 724 measures), GHR-KO IF comparison, Drosophila triple-drug claim, R&D/MPrize dollar figures, NPC village r=0.77, OPS <40% decoding claim, and Yin 2024 long-ORF misattribution."
+    },
+    "2026-12-01": {
+      "file_hash": "c51e7e7aa4c1cfb2",
+      "section_hashes": [
+        "542830bf98080653",
+        "d63b9ea5330f611b",
+        "5a0ce0f130ed7229",
+        "a3fbb35ccb94f281",
+        "20eb3b84a540ddf8",
+        "21e1cfb48422b045"
+      ],
+      "processed_at": "2026-12-01T14:53:18.457850+00:00",
+      "targets_touched": [
+        "wiki/Taxonomy of high-throughput methods.md",
+        "wiki/Post-mitotic senescence.md"
+      ],
+      "notes": "Integrated the 5 Perturb-seq failure modes (barcode swapping, SCEPTRE calibration, sparsity/TAP-seq, spatial/bystander confounding, RNA-vs-phenotype / Ahlmann-Eltze 2025 Nat Methods) into Taxonomy of high-throughput methods.md, and created Post-mitotic senescence.md (Jurk 2012, Anderson 2019, Herrup & Yang 2007, Dehkordi 2021, Herdy 2022, Farr 2016/2017, Sapieha & Mallette 2018, von Zglinicki 2021). Deferred: unspecified 2025-2026 virtual-cell evaluations beyond Ahlmann-Eltze 2025."
+    },
+    "2026-12-05": {
+      "file_hash": "270968e388fc8374",
+      "section_hashes": ["270968e388fc8374"],
+      "processed_at": "2026-12-06T08:20:22.335914+00:00",
+      "targets_touched": [
+        "wiki/sasp.md",
+        "Attachments/krtolica-2001-xenograft-incidence.csv",
+        "Attachments/sasp-biphasic-tumor-balance.svg"
+      ],
+      "notes": "Folded SASP-induced tumorigenesis and the in vitro/xenograft vs. intact in vivo mismatch into canonical Vital-2 wiki/sasp.md (upgraded Start->B with alias SASP-induced tumorigenesis) rather than creating a thin fork. Added 15 verified primary references, 4 new eye-verified PMC HTML excerpt screenshots (krtolica2001, xue2007, lujambio2013, ruhland2016; 7 total), Krtolica 2001 Vega-Lite xenograft incidence chart, and theme-aware SVG architecture schematic. Partitioned immunocompetent pro-tumor exceptions (Yoshimoto 2013 DCA/HSCs, Ruhland 2016 IL-6/MDSCs, Demaria 2017 TIS relapse, Milanovic 2018 stemness) alongside intact arrest/clearance (Acosta 2008/2013, Xue 2007, Kang 2011, Lujambio 2013)."
+    },
+    "2026-12-03": {
+      "file_hash": "8a6b498ae3133137",
+      "section_hashes": [
+        "1c655e4d52a4a067",
+        "05c5b596073ffd73",
+        "308c0c607030111c",
+        "8f331f8e75b8ec86",
+        "de1c9a33c5539a98",
+        "1846975548d4eede",
+        "ac17b7a2c41b1c9f",
+        "07fd52dd97885aed",
+        "42c327f6ed1fc45a",
+        "8f1b40493a18910c",
+        "c9baf6dd4cb9e213",
+        "666f2254e10e3145",
+        "98217d850596df97"
+      ],
+      "processed_at": "2026-12-06T08:20:22.450122+00:00",
+      "targets_touched": [
+        "wiki/Epistemic taxonomy of wet lab methods.md",
+        "wiki/index.md",
+        "wiki/Taxonomy of high-throughput methods.md"
+      ],
+      "notes": "Created class: List page Epistemic taxonomy of wet lab methods covering Levels 1-4 (association, necessity, sufficiency, physical mechanism), rescue/epistasis/perturbation-screen bridges, and epistemic overreach audit table across 12 verified primary methodological sources (Machamer et al. 2000, Avery & Wasserman 1992, Rossi 2015, El-Brolosy 2019, Nishimura 2009, Nabet 2018, plus PPI methods from 2026-12-04). Stripped cheatsheet/second-person coaching prose."
+    },
+    "2026-12-02": {
+      "file_hash": "bbe8e13c52cafed6",
+      "section_hashes": [
+        "153c0b0149c6dcea",
+        "6f2e3f559e675491",
+        "f94612a0a998196e",
+        "7a2cc687c38b9a54",
+        "bf773118aae5594c",
+        "bfbfdbfd957315a3",
+        "9dac1e36b43a55b8",
+        "41cd85a00f495773",
+        "7a83bee1a90fe7ed",
+        "004f4354c2036478",
+        "dceab986bed6b4e0",
+        "f08d486893d560fd",
+        "26e41a585170db04",
+        "c3abcc3926f523fa",
+        "b76ba57f9135d8e4",
+        "841da28e2681be7a",
+        "666fd094441b9de4",
+        "03ab26fd3cbbe939",
+        "3cbcec045680db32"
+      ],
+      "section_routes": {
+        "153c0b0149c6dcea": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "6f2e3f559e675491": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "f94612a0a998196e": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "7a2cc687c38b9a54": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "bf773118aae5594c": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "bfbfdbfd957315a3": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "9dac1e36b43a55b8": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "41cd85a00f495773": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "7a83bee1a90fe7ed": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "004f4354c2036478": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Idiosyncrasy credit and norm dissolution.md",
+              "wiki/Tier list of signaling pathways by cell-type specificity.md",
+              "Attachments/hpa-signaling-pathway-breadth.csv",
+              "wiki/index.md",
+              "wiki/Anti-frontrunner coalitions.md",
+              "wiki/Signalling pathway semanticity tier list.md"
+            ],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.566464+00:00"
+          }
+        },
+        "dceab986bed6b4e0": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "f08d486893d560fd": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "26e41a585170db04": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "c3abcc3926f523fa": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "b76ba57f9135d8e4": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "841da28e2681be7a": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "666fd094441b9de4": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "03ab26fd3cbbe939": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        },
+        "3cbcec045680db32": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::DNA Damage & Repair - Undergrad", "B-1341"],
+            "notes": "Imported as 50-card raw Cloze dump; queued for contract rebuild in B-1341.",
+            "updated_at": "2026-12-06T16:33:36.285394+00:00"
+          }
+        }
+      },
+      "processed_at": "2026-12-06T16:33:36.285394+00:00",
+      "targets_touched": [
+        "wiki/Idiosyncrasy credit and norm dissolution.md",
+        "wiki/Tier list of signaling pathways by cell-type specificity.md",
+        "Attachments/hpa-signaling-pathway-breadth.csv",
+        "wiki/index.md",
+        "wiki/Anti-frontrunner coalitions.md",
+        "wiki/Signalling pathway semanticity tier list.md",
+        "Biology::DNA Damage & Repair - Undergrad",
+        "B-1341"
+      ],
+      "notes": "Section [1]: created class: C Idiosyncrasy credit and norm dissolution (9 verified sources: Hollander 1958, Van Kleef 2011, Stamkou 2019, Fischbacher 2001, Bicchieri 2022, Keizer 2008, Ostrom 1990, Boehm 1993, Frank 1995; excluded Francesca Gino papers per forensic integrity standard). Sections [2-10]: created class: List Tier list of signaling pathways by cell-type specificity with full Human Protein Atlas v25 empirical audit (155 single-cell clusters nCPM + 19 sorted peripheral blood leukocyte subsets nTPM + Yanai tau + Vega-Lite chart), correcting daily-note placements (NR3C1 upgraded to S-tier; BMP/Eph/Notch solid vs blood splits quantified; olfactory atlas gap noted). Sections [11-69] (50-card undergraduate DNA repair Anki deck) left unprocessed.\nImported as 50-card raw Cloze dump; queued for contract rebuild in B-1341."
+    },
+    "2026-12-04": {
+      "file_hash": "a1968722f539129d",
+      "section_hashes": [
+        "97c68d4982f2d6c9",
+        "9aabd1969ac37186",
+        "ca350e9b8332aa50",
+        "8baf18f018956df6",
+        "88042905fb8f2a89",
+        "b5f61b1233e95e66",
+        "6ea3bb89d0ad3b75",
+        "1d0878a343ce0c78"
+      ],
+      "section_routes": {
+        "1d0878a343ce0c78": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Epistemic taxonomy of wet lab methods.md"],
+            "notes": "",
+            "updated_at": "2026-12-06T08:20:22.691364+00:00"
+          },
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "97c68d4982f2d6c9": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "9aabd1969ac37186": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "ca350e9b8332aa50": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "8baf18f018956df6": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "88042905fb8f2a89": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "b5f61b1233e95e66": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        },
+        "6ea3bb89d0ad3b75": {
+          "anki": {
+            "status": "done",
+            "targets": ["Biology::PPI Methods - Postgrad", "B-1343"],
+            "notes": "Built 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks).",
+            "updated_at": "2026-12-06T17:04:41.500343+00:00"
+          }
+        }
+      },
+      "processed_at": "2026-12-06T17:04:41.500343+00:00",
+      "targets_touched": [
+        "wiki/Epistemic taxonomy of wet lab methods.md",
+        "Biology::PPI Methods - Postgrad",
+        "B-1343"
+      ],
+      "notes": "Integrated Module 6 PPI evidentiary scope matrix (GST pull-down, Co-IP/AP-MS, BioID/TurboID, APEX2, in situ PLA, NanoBiT/NanoBRET, XL-MS) into Epistemic taxonomy of wet lab methods.md with verified primary DOIs (Roux 2012, Branon 2018, Lam 2015, Soderberg 2006, Dixon 2016, Machleidt 2015). Sections [1-7] (raw Anki flashcard prompts/formats) left unprocessed.\n50-card PPI Methods draft queued for anki-deck-building + anki-deck-qc (B-1343); Module 6 also integrated into wiki.\nBuilt 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks)."
     }
   }
 }
