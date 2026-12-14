@@ -1,0 +1,136 @@
+{
+  "article": "Empirical constraints on longevity models",
+  "slug": "empirical-constraints-on-longevity-models",
+  "target_class": "FL",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "No lead, scope, or inclusion criteria; page does not distinguish itself from Tier list of aging theories by falsifiability; opens directly with the table",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Primary-source backfires: CTVT age >10,000 years contradicts cited Baez-Ortega 2019 (approx 6,220 years, HPDI to approx 8,500); serial-cloning generation 27-58 claim cited to Wakayama 2013 which stopped at generation 25, correct source is Wakayama 2026 Nat Commun 17:2495",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Eleven of 17 rows uncited and several overbroad or false as stated: antioxidant blanket ignores Schriner 2005 mCAT; Peto row uncited and contested by Butler 2025; Gompertz 'most vertebrates' unqualified; common-traits row vague with clade counterexamples; frailty row inverts Hamilton selection-shadow logic; social-insect same-genome claim overbroad; caloric-restriction row welds Longevity winter records to an unrelated conclusion; vitrification row uncited with invented 'cosmic death date ledger' target",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Methodological notes disproportionate (all prose and refs 7-10 for one row) and mismatched: Volkova 2020 C. elegans study cannot support mammalian methylation partition because C. elegans lacks 5mC DNA methylation; Nov 2026 bioRxiv preprint carries precise 24.3 percent figure as load-bearing evidence",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S1",
+      "summary": "Prose craft below FL standard: contractions, slash-stuffing, mechanical 'Falsifies' capitalization template, verbless fragments in row 17, inconsistent reference formatting (volumes/pages/PMID present in refs 8-10, absent in 2, 3, 5)",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Mobile rendering: 390px screenshot cuts off third table column at right edge despite preflight reporting no page scroll; table needs responsive overflow handling and preflight needs a container-overflow check",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Canonical-home factoring",
+      "decision": "Page remains a single falsification matrix; mechanisms stay on linked neighbors (Peto's paradox, Mortality rate models, Disposable soma theory, Longevity winter, CTVT, IGF-1). Rows stay one observation plus excluded proposition.",
+      "rejected_alternative": "Expanding rows into multi-paragraph mechanistic essays (Advocate correctly warns this duplicates neighbors and destroys scanability)",
+      "rationale": "FL reference artifact; nine inbound pages use it as a lookup baseline. Judges order: do not bloat rows.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Naive-model qualifier",
+      "decision": "'Naive' qualifier retained only where the exact excluded proposition is spelled out in the cell. Invented targets with no holders (cosmic death date ledger) are deleted; the vitrification constraint is restated against calendar-time-independent aging models.",
+      "rejected_alternative": "Alex demand to strip all naive qualifiers (would falsely claim Hamilton selection shadow and disposable soma are refuted) and Advocate tolerance for the joke target",
+      "rationale": "Qualifying the naive form is precision; inventing a straw target is not. Verified against Nussey 2013 and disposable soma colony-level formulation.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Citation floor and contested rows",
+      "decision": "Every row carries at least one peer-reviewed primary citation for FL. Contested rows (Peto, antioxidants, parabiosis) state effect size and name the counter-evidence (Butler 2025, Schriner 2005 mCAT exception, shared-organ confound) inside the cell.",
+      "rejected_alternative": "Leaving textbook-sounding rows uncited on the theory that neighbors carry detail",
+      "rationale": "This page is used as a canonical baseline by other Court judges and pages; an uncited baseline row launders uncertainty into dogma.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Methodological notes scope",
+      "decision": "Notes shrink to the methylation-clock partition (Kabacik 2022 vs Yang 2023). Volkova 2020 is removed from the methylation argument (C. elegans has no 5mC); the Nov 2026 preprint is demoted to preliminary/non-load-bearing or removed; the negative row claim rests on Kabacik 2022.",
+      "rejected_alternative": "Keeping a 150-word notes section litigating one row with four footnotes while eleven rows have none",
+      "rationale": "Undue weight plus organism mismatch verified against Simpson 1986 and successors.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-10",
+      "mode": "judge",
+      "article_sha256": "aa3fa586583425ecd286204043da0a9057a4e8d3f99a701b29082f4063a5a74a",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 4,
+      "s1_count": 2,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/empirical-constraints-on-longevity-models/2026-12-10-FL-major-revision.md"
+    }
+  ]
+}

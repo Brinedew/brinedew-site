@@ -2,17 +2,25 @@ import { createHash } from "crypto"
 import { FullSlug, joinSegments } from "../../util/path"
 import { QuartzEmitterPlugin } from "../types"
 
+import { Root } from "hast"
 import { emitStaticAssets } from "./staticAssets"
 // @ts-ignore
 import spaRouterScript from "../../components/scripts/spa.inline"
 // @ts-ignore
 import popoverScript from "../../components/scripts/popover.inline"
 // @ts-ignore
+import glossaryTooltipsScript from "../../components/scripts/glossaryTooltips.inline"
+// @ts-ignore
 import draftGateScript from "../../components/scripts/draftGate.inline"
 // @ts-ignore
 import vegaChartsScript from "../../components/scripts/vegaCharts.inline"
 // @ts-ignore
 import prefetchScript from "../../components/scripts/prefetch.inline"
+import {
+  buildFallbackGlossaryPayload,
+  extractGlossaryPayloadFromTree,
+  loadGlossaryEntries,
+} from "../../util/glossary"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -106,6 +114,9 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     componentResources.afterDOMLoaded.push(popoverScript)
     componentResources.css.push(popoverStyle)
   }
+
+  // inline jargon glossary cards + Glossary page live filter
+  componentResources.afterDOMLoaded.push(glossaryTooltipsScript)
 
   // Config values are written into the generated scripts as JSON string literals (`<` escaped),
   // never spliced into code or nested string templates (#2571).
@@ -311,7 +322,7 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 export const ComponentResources: QuartzEmitterPlugin = () => {
   return {
     name: "ComponentResources",
-    async *emit(ctx, _content, resources) {
+    async *emit(ctx, content, resources) {
       const cfg = ctx.cfg.configuration
       // component specific scripts and styles
       const componentResources = getComponentResources(ctx)
@@ -523,6 +534,26 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
 
       // Files plugins ship with the site (externalResources().assets) → static/plugins/<to>
       yield* emitStaticAssets(ctx, resources.assets)
+
+      // Emit pre-rendered compact glossary lookup table for hover/tap definition cards
+      const glossaryEntries = loadGlossaryEntries(ctx.argv.directory)
+      if (glossaryEntries.length > 0) {
+        const glossaryDoc = content.find(
+          ([, file]) => file.data.slug?.toLowerCase() === "wiki/glossary",
+        )
+        const payload = glossaryDoc
+          ? {
+              ...buildFallbackGlossaryPayload(glossaryEntries),
+              ...extractGlossaryPayloadFromTree(glossaryDoc[0] as Root, glossaryEntries),
+            }
+          : buildFallbackGlossaryPayload(glossaryEntries)
+        yield write({
+          ctx,
+          slug: "static/glossary" as FullSlug,
+          ext: ".json",
+          content: JSON.stringify(payload),
+        })
+      }
 
       const cssHash = useHashing ? hashContent(cssContent) : null
       const prescriptHash = useHashing ? hashContent(prescript) : null

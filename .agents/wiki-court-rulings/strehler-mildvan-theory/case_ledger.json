@@ -1,0 +1,252 @@
+{
+  "article": "Strehler–Mildvan theory",
+  "slug": "strehler-mildvan-theory",
+  "target_class": "GA",
+  "round_count": 3,
+  "open_defects": [
+    {
+      "id": "D9",
+      "severity": "S0",
+      "summary": "Correct the remaining Gavrilova & Gavrilov (2025) regional misstatement: prose states \"with Oceania excluded\" directly after naming Australia and New Zealand, whereas the paper excluded smaller Pacific Oceania nations for sparse counts while placing Europe, Northern America, Australia, and New Zealand in the 96.22-year group.",
+      "remedy_level": "structural",
+      "first_round": 2,
+      "last_round": 3,
+      "rounds_open": 2,
+      "escalated": true,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S0",
+      "summary": "Fix Figures 2 and 3 and their CSV attachment: Figure 3's OLS regression line never renders because `params: true` with `groupby: [\"b_min\", \"b_max\"]` emits `keys` rather than `datum.b_min`/`datum.b_max` (yielding `NaN` and an empty dataset, contradicting the caption); `strehler-mildvan-europe.csv` line 98 and Figure 3's dropdown mislabel France's final period as `2020-2023` (and `1985–2023` for France/Netherlands) instead of `2020-2021`; and Figure 2 suppresses Dolejš's three published estimates (`102.7`, `117.7`, `106.5`), spotlights six unpublished WP:OR era splits without error bars, and has a hardcoded legend collision at `x = 108`.",
+      "remedy_level": "section",
+      "first_round": 2,
+      "last_round": 3,
+      "rounds_open": 2,
+      "escalated": true,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D17",
+      "severity": "S0",
+      "summary": "Fix the macro-structural violations: delete `## Scope of the original theory` (folding the radiation test and human-corpus rationale into `## The theory` / `## The correlation in data`), delete `## Data and figures` (folding Figure 1 baseline parameters and the Fisher-information sample assumption briefly into captions/inline prose), and move `## History` from the middle of the article to the end of the body right before `## References`.",
+      "remedy_level": "structural",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D18",
+      "severity": "S0",
+      "summary": "Resolve the Lead self-contradiction between Para 1 (claiming Strehler–Mildvan assumed linear vitality and exponential challenges to obtain Gompertz) and Para 2 (claiming they combined Gompertz with Maxwell–Boltzmann challenges to derive linear vitality); state the exact algebraic equivalence and note that Strehler & Mildvan worked backward from Gompertz while later treatments read the identity forward.",
+      "remedy_level": "section",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D19",
+      "severity": "S0",
+      "summary": "Remove all unpublished WP:OR Dolejš era-split regressions—including the `\"about 150 years\"` / `149`-year France `1985–2021` claim in the lead and body (95% CI `[68.69, 228.57]`, sensitive to cutoff choice and invalidly comparing pure-Gompertz fits without Makeham terms)—and replace them with Dolejš's published full-series point estimates (`102.7`, `117.7`, `106.5`) and descriptive post-1950 divergence claims.",
+      "remedy_level": "section",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D20",
+      "severity": "S0",
+      "summary": "Correct the `m80/m30` \"model-free\" contradiction: Hawkes et al. (2012) measured `m_{75-79}/m_{30-34}` across 1751–1930 Sweden rather than exact ages 80/30 across all history, and raw ratios or visual convergence plots do not bypass Makeham confounding (lowering Makeham `A` from `0.008` to `0.002` at fixed senescent `(a, b)` inflates `mu(80)/mu(30)` from `11.24` to `33.29`).",
+      "remedy_level": "section",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D21",
+      "severity": "S0",
+      "summary": "Include the missing evolutionary framing and refutation: explain why the negative Strehler–Mildvan correlation is an evolutionary puzzle (reversing Medawar–Williams predictions), report Burger & Missov's (2016) explicit refutation of fixed-frailty explanations instead of omitting it under ADR2, and scope the model explicitly to adult Gompertzian senescence (excluding infant mortality, the young-adult hump, and negligible/semelparous senescence).",
+      "remedy_level": "section",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D22",
+      "severity": "S0",
+      "summary": "Fix primary-source misattributions and missing citations: replace the bogus `gavrilov2022` citation for non-human studies with Shen, Landis & Tower (2017), Golubev (2019), and Zhang et al. (2026); fix `3,662` to `3,601` for ages 60–85 in `gavrilov2022`; fix Li & Anderson's two-process vitality introduction to 2013 (not 2015); fix Sacher & Trucco (1962) venue (`Annals of the New York Academy of Sciences`) and continuous Brownian diffusion description; add Gavrilov & Gavrilova (2023) on cohort trajectories; and add citations to the uncited final paragraph of `Interpretations`.",
+      "remedy_level": "section",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D23",
+      "severity": "S0",
+      "summary": "Fix the false Figure 1 prose statement claiming `\"the dashed curve rises away from zero on both sides of age 60\"`, whereas `r(x)` increases monotonically from `-0.86` through `0` at age 60 to `+0.91` at age 140 (only `|r|` rises on both sides).",
+      "remedy_level": "surgical",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D24",
+      "severity": "S1",
+      "summary": "Fix the 3D Maxwell–Boltzmann physics error: 3D ideal-gas kinetic energies follow `Gamma(3/2, D)`, whose tail is `3.74x` larger than `e^{-V/D}` at `V/D = 10` and does not produce an exact Gompertz hazard; only a 2-DOF Boltzmann tail (`chi^2_2`) yields an exact exponential survival function.",
+      "remedy_level": "surgical",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D25",
+      "severity": "S1",
+      "summary": "Add the physical collapse of `K` at zero vitality (fitted `ln K` of `-2.51` to `-0.76`, i.e., `K = 0.08–0.47 yr^-1`, implies 2–12 years mean survival at zero vitality vs. `~0.6–0.7 yr^-1` supercentenarian hazards) and include the `D -> 0` geometric limit explaining survival-curve rectangularization.",
+      "remedy_level": "surgical",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D26",
+      "severity": "S1",
+      "summary": "Add the missing internal wikilink `[[Rectangularization and triangularization]]` where the prose discusses rectangularization and comparative species parameter shifts.",
+      "remedy_level": "surgical",
+      "first_round": 3,
+      "last_round": 3,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Human national life-table focus",
+      "decision": "Keep the human national series as the primary empirical corpus because their sample sizes make slope estimates far less noisy than small laboratory cohorts.",
+      "rejected_alternative": "",
+      "rationale": "",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Delegation of adjacent topics",
+      "decision": "Delegate reliability theory, critical-point theory, comparative CEM, and the mortality-plateau controversy to their canonical neighbour pages rather than absorbing them here.",
+      "rejected_alternative": "",
+      "rationale": "",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Period versus cohort tables",
+      "decision": "Keep period tables as the primary corpus; note cohort caveats without adding a full demographic-method section.",
+      "rejected_alternative": "",
+      "rationale": "",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 3,
+      "topic": "Macro-architecture and elimination of methods appendices",
+      "decision": "Place `## The theory` immediately after the lead, move `## History` to the end of the article body right before `## References`, and delete `## Scope of the original theory` and `## Data and figures` (folding essential parameter assumptions into captions and inline prose).",
+      "rejected_alternative": "Keeping a `## Scope` stub first, `## History` in the middle, and a `## Data and figures` appendix at the end.",
+      "rationale": "Matches Brinedew `macro.md` (`History` is first or last in the main body, never the middle) and the house GA exemplar `saturating-removal-model-of-senescence.md`, where zero Brinedew GA pages retain a `## Data and figures` methods dump.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 3,
+      "topic": "Adult-senescence scoping and concise comparative signposts",
+      "decision": "Scope the model explicitly to adult Gompertzian senescence (excluding infant mortality, the young-adult accident hump, and negligible/semelparous senescence) and add concise comparative signposts (Shen et al. 2017; Golubev 2019; Zhang et al. 2026 via `[[Rectangularization and triangularization]]`) alongside the Medawar–Williams sign reversal and Burger & Missov (2016) refutation.",
+      "rejected_alternative": "Expanding the page into an exhaustive comparative-gerontology monograph covering Hydra, naked mole-rats, bristlecone pines, salmon, and full C. elegans longitudinal morbidity data.",
+      "rationale": "Resolves the evolutionary and comparative-biology gaps cleanly without duplicating `Rectangularization and triangularization.md` and `Mortality rate models.md`.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR6",
+      "round": 3,
+      "topic": "Published-only estimates and methodological primary-source critique",
+      "decision": "Populate figures and prose strictly with published parameter estimates (e.g., Dolejš's `102.7`, `117.7`, `106.5`) and critique primary studies (such as Dolejš 2025 and Gavrilova & Gavrilov 2025) solely on methodological grounds (pure-Gompertz Makeham omission, pooled sexes, lack of statistical inference, vital-registration gaps).",
+      "rejected_alternative": "Publishing editor-computed era-split regressions (`149` / `'150 years'`) in prose or figures, or dismissing studies based on journal prestige or editorial board membership.",
+      "rationale": "Maintains WP:OR discipline and objective, method-grounded criticism appropriate for GA articles.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-03",
+      "mode": "judge",
+      "article_sha256": "35edf0e340c98d98ce18803db094bcb633bc2ecdab5f3ff751c4b5e962f640c0",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 4,
+      "s1_count": 4,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/strehler-mildvan-theory/2026-12-03-GA-major-revision.md"
+    },
+    {
+      "round": 2,
+      "date": "2026-12-03",
+      "mode": "judge",
+      "article_sha256": "35edf0e340c98d98ce18803db094bcb633bc2ecdab5f3ff751c4b5e962f640c0",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 3,
+      "s1_count": 5,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/strehler-mildvan-theory/2026-12-03-GA-major-revision-r2.md"
+    },
+    {
+      "round": 3,
+      "date": "2026-12-06",
+      "mode": "judge",
+      "article_sha256": "d9318de2a91309e869887c4d2a4e050ad2e745666bee1a49e05b51b1184721f3",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 9,
+      "s1_count": 3,
+      "s2_count": 0,
+      "escalated_ids": ["D9", "D11"],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/strehler-mildvan-theory/2026-12-06-GA-major-revision.md"
+    }
+  ]
+}

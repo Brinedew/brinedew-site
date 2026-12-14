@@ -11,6 +11,12 @@
     color: var(--darkgray);
   }
 
+  /* Transparent programmatic editorial diagrams adapt natively to dark mode */
+  :root[saved-theme="dark"] article img[src*="longevity-level-mode-matrix.png"],
+  :root[saved-theme="dark"] article img[src$="-diagram.png"] {
+    filter: invert(0.88) hue-rotate(180deg) brightness(1.08) contrast(1.04);
+  }
+
   /* Right sidebar: account above table of contents — keep at top, before CSS nesting blocks */
   .right.sidebar .brd-sidebar-stack {
     order: -1;
@@ -2355,5 +2361,189 @@
     .markdown-preview-view.markdown-rendered
     li:has(> a[data-slug="apps/iconoplasm/docs/remove-an-artists-style"]) {
     --docs-tile-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Ccircle cx='13.5' cy='6.5' r='.5' fill='currentColor'/%3E%3Ccircle cx='17.5' cy='10.5' r='.5' fill='currentColor'/%3E%3Ccircle cx='8.5' cy='7.5' r='.5' fill='currentColor'/%3E%3Ccircle cx='6.5' cy='12.5' r='.5' fill='currentColor'/%3E%3Cpath d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z'/%3E%3C/svg%3E");
+  }
+
+  /* Inline glossary jargon links: preserve body ink color, distinguish from wikilinks via dashed teal underline */
+  a.internal.glossary-term,
+  a.glossary-term {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline dashed;
+    text-decoration-color: color-mix(in srgb, var(--tertiary) 62%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      text-decoration-color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  a.internal.glossary-term:hover,
+  a.internal.glossary-term:focus-visible,
+  a.glossary-term.glossary-term-active {
+    color: var(--tertiary);
+    text-decoration-color: var(--tertiary);
+    background-color: color-mix(in srgb, var(--tertiary) 8%, transparent);
+    border-radius: 2px;
+  }
+
+  /* Compact definition tooltip card (replaces oversized full-page Quartz popover for glossary terms) */
+  .glossary-tooltip {
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+    width: min(22rem, calc(100vw - 1.5rem));
+    padding: 0.65rem 0.8rem 0.72rem;
+    border-radius: 7px;
+    border: 1px solid var(--lightgray);
+    background: var(--light);
+    color: var(--dark);
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--dark) 12%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.48;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 130ms ease,
+      visibility 130ms ease;
+  }
+
+  :root[saved-theme="dark"] .glossary-tooltip {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  .glossary-tooltip.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .glossary-tooltip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.28rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  .glossary-tooltip-term {
+    font-weight: 650;
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  .glossary-tooltip-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .glossary-tooltip-link {
+    font-size: 0.75rem;
+    color: var(--tertiary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .glossary-tooltip-link:hover,
+  .glossary-tooltip-link:focus-visible {
+    text-decoration: underline;
+  }
+
+  .glossary-tooltip-close {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer;
+    padding: 0 0.2rem;
+    font-size: 1rem;
+    line-height: 1;
+    border-radius: 3px;
+  }
+
+  .glossary-tooltip-close:hover,
+  .glossary-tooltip-close:focus-visible {
+    color: var(--dark);
+    background: color-mix(in srgb, var(--lightgray) 65%, transparent);
+  }
+
+  .glossary-tooltip-body {
+    color: var(--darkgray);
+    margin: 0;
+  }
+
+  .glossary-tooltip-body p {
+    margin: 0;
+  }
+
+  .glossary-tooltip-body em {
+    color: var(--gray);
+  }
+
+  /* Glossary page entry target highlight and live filter bar */
+  .glossary-entry {
+    scroll-margin-top: 4.5rem;
+    padding: 0.25rem 0.5rem;
+    margin: 0 0 0.7rem -0.5rem;
+    border-radius: 5px;
+    transition: background-color 220ms ease;
+  }
+
+  .glossary-entry > strong:first-child {
+    color: var(--dark);
+  }
+
+  .glossary-entry > strong:first-child::after {
+    content: " —";
+    font-weight: 400;
+    color: var(--gray);
+  }
+
+  .glossary-entry:target {
+    background-color: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  }
+
+  .glossary-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 1.25rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--lightgray) 28%, var(--light));
+  }
+
+  .glossary-filter-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--dark);
+    font: inherit;
+    font-size: 0.92rem;
+    outline: none;
+  }
+
+  .glossary-filter-input::placeholder {
+    color: var(--gray);
+  }
+
+  .glossary-filter-count {
+    font-size: 0.78rem;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+
+  .glossary-filter-empty {
+    color: var(--gray);
+    font-style: italic;
+    margin-top: 1.25rem;
   }
 }

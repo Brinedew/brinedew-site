@@ -4,7 +4,13 @@ import remarkRehype from "remark-rehype"
 import { Processor, unified } from "unified"
 import { Root as MDRoot } from "remark-parse/lib"
 import { Root as HTMLRoot } from "hast"
+import { VFile } from "vfile"
 import { MarkdownContent, ProcessedContent } from "../plugins/vfile"
+import {
+  annotateArticleWithGlossary,
+  annotateGlossaryPage,
+  loadGlossaryEntries,
+} from "../util/glossary"
 import { PerfTimer } from "../util/perf"
 import { read } from "to-vfile"
 import { FilePath, QUARTZ } from "../util/path"
@@ -54,7 +60,35 @@ export function createHtmlProcessor(ctx: BuildCtx): QuartzHtmlProcessor {
           attributePluggables(plugin.htmlPlugins?.(ctx) ?? [], originOf(plugin), "html"),
         ),
       )
+      .use(glossaryHtmlPlugin, ctx) as unknown as QuartzHtmlProcessor
   )
+}
+
+function glossaryHtmlPlugin(ctx: BuildCtx) {
+  return (tree: HTMLRoot, file: VFile) => {
+    const slug = file.data.slug
+    if (!slug) return
+    const entries = loadGlossaryEntries(ctx.argv.directory)
+    if (entries.length === 0) return
+
+    const slugLower = slug.toLowerCase()
+    if (slugLower === "wiki/glossary") {
+      annotateGlossaryPage(tree, entries)
+      return
+    }
+
+    if (
+      (slugLower.startsWith("wiki/") || slugLower.startsWith("posts/")) &&
+      !slugLower.endsWith("/index")
+    ) {
+      const fm = file.data.frontmatter as { title?: string; aliases?: string[] } | undefined
+      const skipTerms = [
+        ...(typeof fm?.title === "string" ? [fm.title] : []),
+        ...(Array.isArray(fm?.aliases) ? fm.aliases.filter((a) => typeof a === "string") : []),
+      ]
+      annotateArticleWithGlossary(tree, entries, { slug, skipTerms })
+    }
+  }
 }
 
 function* chunks<T>(arr: T[], n: number) {

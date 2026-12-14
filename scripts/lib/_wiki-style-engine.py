@@ -23,6 +23,12 @@ if os.environ.get("BRINEDEW_LINT_WIKI_INTERNAL") != "1":
 
 import spacy
 
+LIB_DIR = Path(__file__).resolve().parent
+if str(LIB_DIR) not in sys.path:
+    sys.path.insert(0, str(LIB_DIR))
+
+from _reading_level_lint import evaluate_files as evaluate_reading_levels
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WIKI_DIR = REPO_ROOT / "content" / "wiki"
 SKIP_FILES = {"Wiki Assessment.md", "index.md", "Glossary.md"}
@@ -248,6 +254,58 @@ def extract_prose_lines(path: Path) -> list[tuple[int, str, bool]]:
     return out
 
 
+def extract_table_cells(path: Path) -> list[tuple[int, str]]:
+    """Extract reader-facing Markdown table cells as (line_num, clean_text).
+
+    List/FL articles carry most of their prose inside table cells, so the
+    List-mode stylometry pass feeds cells (minus the header row) to the same
+    sentence-level checks as body paragraphs. Superscript genotype notation
+    such as ``<sup>df/df</sup>`` is removed whole so it cannot trip the
+    slash-compound rule.
+    """
+    raw = path.read_text(encoding="utf-8", errors="ignore")
+    out: list[tuple[int, str]] = []
+    in_frontmatter = False
+    in_code = False
+    in_table = False
+    for idx, line in enumerate(raw.splitlines(), 1):
+        if idx == 1 and line.strip() == "---":
+            in_frontmatter = True
+            continue
+        if in_frontmatter:
+            if line.strip() == "---":
+                in_frontmatter = False
+            continue
+        if re.match(r"^##\s+(?:See also|References)\b", line, re.I):
+            break
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            in_table = False
+            continue
+        if in_code or not line.lstrip().startswith("|"):
+            in_table = False
+            continue
+        if re.match(r"^\s*\|[\s:|-]+\|\s*$", line):
+            in_table = True
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not in_table:
+            # First row of a table block is the header row.
+            in_table = True
+            continue
+        for cell in cells:
+            clean = re.sub(r"<sup>.*?</sup>", "", cell, flags=re.I)
+            clean = re.sub(r"\[\^[^\]]+\]", "", clean)
+            clean = re.sub(r"\[\[(?:[^\]|]+\|)?([^\]]+)\]\]", r"\1", clean)
+            clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", clean)
+            clean = re.sub(r"<[^>]+>", "", clean)
+            clean = re.sub(r"https?://\S+|\$\$[\s\S]*?\$\$|\$[^$]+\$", "", clean)
+            clean = re.sub(r"[*_`]", "", clean).strip()
+            if clean:
+                out.append((idx, clean))
+    return out
+
+
 def prep_chain_depth(token) -> int:
     """Return nested prepositional chain depth starting at an ADP/prep token."""
     if token.dep_ != "prep":
@@ -264,11 +322,94 @@ def prep_chain_depth(token) -> int:
 def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
     rel = str(path.relative_to(REPO_ROOT)).replace("\\", "/")
     article_cls = _article_class(path)
-    if path.name in SKIP_FILES or article_cls in ("LIST", "FL", "NA", "STUB"):
+    if path.name in SKIP_FILES or article_cls in ("NA", "STUB"):
         return {"file": rel, "class": article_cls, "skipped": True}, []
 
+    # List mode: List/FL articles carry their prose in table cells, so cells
+    # join the ordinary prose lines and additionally get cell-specific rules
+    # (length, contractions, slash-compounds, repeated openers) below.
+    is_list_mode = article_cls in ("LIST", "FL")
+    table_cells = extract_table_cells(path) if is_list_mode else []
+
     prose_lines = extract_prose_lines(path)
+    if is_list_mode:
+        prose_lines = prose_lines + [
+            (line_num, text, False)
+            for line_num, text in table_cells
+            if len(text.split()) >= 6
+        ]
     findings: list[dict] = []
+
+    if is_list_mode:
+        _CONTRACTION_RE = re.compile(r"\b[A-Za-z]+(?:n't|'re|'ll|'ve|'d)\b", re.I)
+        _SLASH_RE = re.compile(r"\b([a-z][a-z'-]*)\/([a-z][a-z'-]*)\b")
+        _openers: dict[str, int] = {}
+        _opener_cells = 0
+        for line_num, cell in table_cells:
+            words = cell.split()
+            if len(words) > 45:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": line_num,
+                        "rule": "list-cell-too-long",
+                        "message": f"Table cell runs {len(words)} words (List-mode cap: 45). Split the observation or delegate detail to the linked canonical page: \"{cell[:110]}...\"",
+                    }
+                )
+            for sent_text in re.split(r"(?<=[.!?])\s+", cell):
+                sent_words = len(sent_text.split())
+                if sent_words > 35:
+                    findings.append(
+                        {
+                            "file": rel,
+                            "line": line_num,
+                            "rule": "list-long-sentence",
+                            "message": f"Table-cell sentence runs {sent_words} words (List-mode cap: 35): \"{sent_text[:110]}...\"",
+                        }
+                    )
+            contractions = _CONTRACTION_RE.findall(cell)
+            if contractions:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": line_num,
+                        "rule": "list-contraction",
+                        "message": f"Contraction(s) {', '.join(sorted(set(contractions))[:3])} in a table cell; encyclopedic cells use the full forms (does not, cannot, is not).",
+                    }
+                )
+            # Only lowercase common-word compounds count ("accumulation/
+            # depletion"); paired nomenclature (ATM/ATR, JAK/STAT, Traka/B
+            # style paralog shorthand) is standard in reference tables.
+            slashes = [
+                f"{a}/{b}"
+                for a, b in _SLASH_RE.findall(cell)
+                if len(a) >= 4 and len(b) >= 4 and a.isalpha() and b.isalpha()
+            ]
+            if slashes:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": line_num,
+                        "rule": "list-slash-compound",
+                        "message": f"Slash compound(s) {', '.join(sorted(set(slashes))[:3])} in a table cell; pick one term or write both words out.",
+                    }
+                )
+            if len(words) >= 6:
+                _opener_cells += 1
+                first = re.sub(r"[^A-Za-z]", "", words[0]).lower()
+                if first:
+                    _openers[first] = _openers.get(first, 0) + 1
+        if _opener_cells >= 12 and _openers:
+            top_word, top_count = max(_openers.items(), key=lambda kv: kv[1])
+            if top_count >= 8 and top_count / _opener_cells >= 0.40:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": 1,
+                        "rule": "list-template-opener",
+                        "message": f"Table cells open with \"{top_word}\" in {top_count} of {_opener_cells} cells (40%+); a repeated sentence template reads mechanically. Vary the cell openings.",
+                    }
+                )
 
     sent_lens: list[int] = []
     alpha_words: list[str] = []
@@ -635,6 +776,8 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
 
     metrics = {
         "file": rel,
+        "mode": "list" if is_list_mode else "prose",
+        "table_cells": len(table_cells),
         "tokens": tok_cnt,
         "avg_sent_len": avg_sent_len,
         "sd_sent_len": sd_sent_len,
@@ -651,9 +794,42 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
         "rhetorical_colon_per_1k": colon_1k,
     }
 
+    # List-mode aggregates: table cells legitimately run denser than FA prose
+    # paragraphs, so prose bands would false-positive on every reference
+    # table. Only gross density breaches fail here; per-cell rules above do
+    # the fine work.
+    if is_list_mode:
+        if tok_cnt >= 250 and len(sent_lens) >= 8:
+            if avg_sent_len > 25.0 or avg_sent_len < 12.0:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": 1,
+                        "rule": "list-stylometry-sent-length",
+                        "message": f"Mean table-cell sentence length is {avg_sent_len} words (List-mode band: 12.0-25.0). Shorten cell sentences or split stacked clauses.",
+                    }
+                )
+            if prep_1k > 150.0:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": 1,
+                        "rule": "list-biber-prep-density",
+                        "message": f"Preposition density in table cells is {prep_1k}/1k tokens (List-mode threshold: 150.0). Convert stacked prepositional phrases into clauses.",
+                    }
+                )
+            if pass_1k > 20.0:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": 1,
+                        "rule": "list-biber-passive-density",
+                        "message": f"Passive-voice density in table cells is {pass_1k}/1k tokens (List-mode threshold: 20.0). Prefer active cell sentences.",
+                    }
+                )
     # Quantitative stylometry gates calibrated against 8 Biology/Science Wikipedia FAs
     # and 10 Brinedew B-class articles (0 false positives on either baseline).
-    if tok_cnt >= 250 and len(sent_lens) >= 8:
+    elif tok_cnt >= 250 and len(sent_lens) >= 8:
         if avg_sent_len > 25.0 or avg_sent_len < 14.5:
             findings.append(
                 {
@@ -744,7 +920,26 @@ def main(argv: list[str]) -> int:
         all_metrics.append(m)
         all_findings.extend(f)
 
-    print(json.dumps({"metrics": all_metrics, "findings": all_findings}))
+    rl_warnings: list[str] = []
+    if os.environ.get("BRINEDEW_LINT_SKIP_READING_LEVEL") != "1":
+        rl_metrics, rl_findings, rl_warnings = evaluate_reading_levels(
+            targets, repo_root=REPO_ROOT
+        )
+        all_findings.extend(rl_findings)
+        for m in all_metrics:
+            extra = rl_metrics.get(m.get("file", ""))
+            if extra:
+                m.update(extra)
+
+    print(
+        json.dumps(
+            {
+                "metrics": all_metrics,
+                "findings": all_findings,
+                "warnings": rl_warnings,
+            }
+        )
+    )
     return 0
 
 

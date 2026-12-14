@@ -109,6 +109,198 @@ function readPngTextChunks(filePath) {
   }
 }
 
+const STOP_WORDS_GLOSSARY = new Set(["glossary.md", "index.md", "wiki assessment.md"])
+
+function normalizeGlossaryKey(text) {
+  return text
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/[^a-zA-Z0-9]+/g, " ")
+    .trim()
+    .toLowerCase()
+}
+
+function singularizeGlossaryKey(key) {
+  if (key.endsWith("ies") && key.length > 4) return `${key.slice(0, -3)}y`
+  if (
+    key.endsWith("s") &&
+    !key.endsWith("ss") &&
+    !key.endsWith("sis") &&
+    !key.endsWith("us") &&
+    !key.endsWith("ics") &&
+    key.length > 3
+  ) {
+    return key.slice(0, -1)
+  }
+  return key
+}
+
+function loadNonFictionWikiKeys() {
+  const index = new Map()
+  if (!fs.existsSync(WIKI_DIR)) return index
+
+  for (const name of fs.readdirSync(WIKI_DIR)) {
+    if (!name.endsWith(".md") || STOP_WORDS_GLOSSARY.has(name.toLowerCase())) continue
+    const raw = fs.readFileSync(path.join(WIKI_DIR, name), "utf8")
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+    const fm = fmMatch ? fmMatch[1] : ""
+    if (/^\s*-\s*category\/fiction\b/m.test(fm)) continue
+
+    const candidates = [name.slice(0, -3)]
+    const titleMatch = fm.match(/^title:\s*(.+)$/m)
+    if (titleMatch) candidates.push(titleMatch[1].replace(/^["']|["']$/g, "").trim())
+
+    const aliasesMatch = fm.match(/^aliases:\s*\r?\n((?:\s+-\s+.+\r?\n?)*)/m)
+    if (aliasesMatch) {
+      for (const line of aliasesMatch[1].split(/\r?\n/)) {
+        const item = line.match(/^\s+-\s+(.+)$/)
+        if (item) candidates.push(item[1].replace(/^["']|["']$/g, "").trim())
+      }
+    }
+
+    for (const c of candidates) {
+      const k = normalizeGlossaryKey(c)
+      if (!k) continue
+      if (!index.has(k)) index.set(k, name)
+      const s = singularizeGlossaryKey(k)
+      if (s && !index.has(s)) index.set(s, name)
+    }
+  }
+  return index
+}
+
+function isObviousGlossaryVariant(term, alias) {
+  const norm = (s) =>
+    s
+      .toLowerCase()
+      .replace(/\([^)]*\)/g, "")
+      .replace(/signalling/g, "signaling")
+      .replace(/tumour/g, "tumor")
+      .replace(/ageing/g, "aging")
+      .replace(/[^a-z0-9]+/g, "")
+      .trim()
+
+  const a = norm(term)
+  const b = norm(alias)
+  if (!a || !b) return false
+  if (a === b || singularizeGlossaryKey(a) === singularizeGlossaryKey(b)) return true
+
+  // Shared 5+ char stem on single-word morphological inflections (e.g. Epigenetics / epigenetic)
+  let shared = 0
+  while (shared < a.length && shared < b.length && a[shared] === b[shared]) shared++
+  if (shared >= 5) return true
+
+  return false
+}
+
+const GLOSSARY_OR_WHITELIST = new Map([
+  // Add rare unavoidable term -> justification entries here only if needed.
+])
+
+const WHITELISTED_OR_IDIOMS = [
+  /\b(?:two|three|four|\d+)\s+or\s+more\b/gi,
+  /(?:\b|")(?:on|off)(?:\b|")\s+or\s+(?:\b|")(?:off|on)(?:\b|")/gi,
+  /\bgaining\s+or\s+(?:losing|dropping)\b/gi,
+  /\(\s*or\s+\$[^$]+\$\s*\)/gi,
+]
+
+function findUnwhitelistedOrs(term, defText) {
+  if (GLOSSARY_OR_WHITELIST.has(term)) return 0
+  let scrubbed = defText
+  for (const re of WHITELISTED_OR_IDIOMS) {
+    scrubbed = scrubbed.replace(re, " ")
+  }
+  return (scrubbed.match(/\bor\b/gi) || []).length
+}
+
+function lintGlossaryFile(raw, relPath, findings) {
+  const wikiKeys = loadNonFictionWikiKeys()
+  const lines = raw.split(/\r?\n/)
+
+  let i = 0
+  while (i < lines.length) {
+    const line = lines[i].trim()
+    const header = line.match(/^\*\*(.+?)\*\*(?:\s+\*\(also:\s*([^)]+)\)\*)?\s*$/)
+    if (!header) {
+      i++
+      continue
+    }
+
+    const entryLine = i + 1
+    const term = header[1].trim()
+    const aliases = header[2]
+      ? header[2]
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : []
+
+    // Collect definition body lines
+    const defLines = []
+    let j = i + 1
+    while (j < lines.length) {
+      const next = lines[j].trim()
+      if (!next || /^#{1,6}\s+/.test(next) || /^\*\*(.+?)\*\*/.test(next)) break
+      defLines.push(next)
+      j++
+    }
+    const defText = defLines
+      .join(" ")
+      .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+
+    // Rule 1: Do not duplicate an existing wiki article
+    for (const candidate of [term, ...aliases]) {
+      const k = normalizeGlossaryKey(candidate)
+      const conflict = wikiKeys.get(k) ?? wikiKeys.get(singularizeGlossaryKey(k))
+      if (conflict) {
+        findings.push({
+          file: relPath,
+          line: entryLine,
+          rule: "glossary-duplicates-wiki-page",
+          message: `Glossary entry \`${term}\` duplicates existing wiki article \`${conflict}\`. Remove it or link directly to the article instead.`,
+        })
+        break
+      }
+    }
+
+    // Rule 2: Drop obvious `(also: ...)` variations handled automatically
+    for (const alias of aliases) {
+      if (isObviousGlossaryVariant(term, alias)) {
+        findings.push({
+          file: relPath,
+          line: entryLine,
+          rule: "glossary-redundant-also",
+          message: `Obvious \`(also: ${alias})\` on \`${term}\`. The auto-linker handles inflections/punctuation automatically; keep \`also:\` only for non-obvious abbreviations or synonyms.`,
+        })
+      }
+    }
+
+    // Rule 3: Strictly ban unwhitelisted `or` (prevents single-`or` CYA hedges)
+    const unwhitelistedOrCount = findUnwhitelistedOrs(term, defText)
+    if (unwhitelistedOrCount > 0) {
+      findings.push({
+        file: relPath,
+        line: entryLine,
+        rule: "glossary-unwhitelisted-or",
+        message: `Entry \`${term}\` uses an unwhitelisted \`or\`; commit to concrete direct phrasing unless it matches a narrow idiom (e.g. \`on or off\`, \`three or more\`, \`gaining or losing\`) or is explicitly justified in GLOSSARY_OR_WHITELIST.`,
+      })
+    }
+
+    // Rule 4: Keep glossary definitions crisp and scannable (<= 18 words)
+    const wordCount = defText.trim().split(/\s+/).filter(Boolean).length
+    if (wordCount > 18) {
+      findings.push({
+        file: relPath,
+        line: entryLine,
+        rule: "glossary-too-long",
+        message: `Entry \`${term}\` is ${wordCount} words; tighten to a crisp 5–15 word phrase (max 18 words).`,
+      })
+    }
+
+    i = j
+  }
+}
+
 function lintFile(filePath) {
   const relPath = path.relative(REPO_ROOT, filePath).replaceAll("\\", "/")
   const baseName = path.basename(filePath)
@@ -661,6 +853,18 @@ function lintFile(filePath) {
         }
       }
 
+      // 3g. Mid-paragraph bolded mini-thesis (`**Sentence:**` after a prior sentence in the same block)
+      const withoutListPrefix = proseText.replace(/^\s*(?:\d+\.|[-*+])\s+/, "")
+      if (/[.!?]\s+\*\*[^*\n]{8,90}:\*\*/.test(withoutListPrefix)) {
+        findings.push({
+          file: relPath,
+          line: lineNum,
+          rule: "mid-paragraph-bold-leadin",
+          message:
+            "Mid-paragraph bolded colon lead-in (`**...:**`) reads like LLM/blog emphasis rather than encyclopedic prose. State the point in plain prose or start a separate paragraph/item.",
+        })
+      }
+
       // 3f. Overuse of parentheticals (>= 3 substantive (...) in one paragraph/line)
       const strippedForParen = proseText
         .replace(/\[[^\]]*\]\([^)]*\)/g, "") // drop markdown links
@@ -714,8 +918,10 @@ function lintFile(filePath) {
     }
   }
 
-  // Lead meta-definition check
-  if (seenH1 && !["LIST", "FL", "NA"].includes(articleClass)) {
+  // Lead meta-definition check (List/FL leads are prose paragraphs, so this
+  // check applies; their table cells are covered by the List-mode pass in
+  // the Python style engine).
+  if (seenH1 && !["NA"].includes(articleClass)) {
     let inFm = false
     let pastH1 = false
     for (let i = 0; i < lines.length; i++) {
@@ -743,6 +949,10 @@ function lintFile(filePath) {
         break
       }
     }
+  }
+
+  if (baseName.toLowerCase() === "glossary.md") {
+    lintGlossaryFile(raw, relPath, findings)
   }
 
   return findings
@@ -801,6 +1011,11 @@ try {
   const parsed = JSON.parse(styleRun.stdout || "{}")
   if (Array.isArray(parsed.findings)) {
     allFindings.push(...parsed.findings)
+  }
+  if (Array.isArray(parsed.warnings)) {
+    for (const w of parsed.warnings) {
+      console.warn(`lint-wiki: WARNING: ${w}`)
+    }
   }
 } catch (err) {
   console.error(`lint-wiki: failed to parse stylometry engine output: ${err.message}`)
