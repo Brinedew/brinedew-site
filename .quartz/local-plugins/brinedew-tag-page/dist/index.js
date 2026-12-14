@@ -3,7 +3,7 @@ import {
   TagContent_default,
   getAllSegmentPrefixes,
   joinSegments
-} from "./chunk-COOAGPYG.js";
+} from "./chunk-56HNJWYL.js";
 
 // src/pageType.ts
 var defaultDisplayNames = {

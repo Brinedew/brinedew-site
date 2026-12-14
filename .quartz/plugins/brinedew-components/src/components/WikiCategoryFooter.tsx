@@ -56,9 +56,8 @@ const WikiCategoryFooter: QuartzComponent = ({ fileData, displayClass }: QuartzC
 
 WikiCategoryFooter.css = `
 .wiki-catlinks {
-  margin-top: 1.75rem;
-  padding: 0.75rem 0 0;
-  border-top: 1px solid var(--lightgray);
+  margin-top: 0.25rem;
+  padding: 0;
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--gray);
