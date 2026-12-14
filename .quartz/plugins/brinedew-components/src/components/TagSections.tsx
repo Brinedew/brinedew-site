@@ -38,11 +38,13 @@ const TagSections: QuartzComponent = ({ fileData, displayClass }: QuartzComponen
   }
 
   const sections = new Map<string, TagInfo[]>()
+  const seenTags = new Set<string>()
 
   for (const tag of pageTags) {
     if (typeof tag !== "string") continue
     const normalized = tag.trim().toLowerCase()
-    if (!normalized) continue
+    if (!normalized || seenTags.has(normalized)) continue
+    seenTags.add(normalized)
 
     const parts = normalized.split("/")
     const prefix = parts[0]

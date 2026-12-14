@@ -1018,10 +1018,12 @@ var TagSections = ({ fileData, displayClass }) => {
     return null;
   }
   const sections = /* @__PURE__ */ new Map();
+  const seenTags = /* @__PURE__ */ new Set();
   for (const tag of pageTags) {
     if (typeof tag !== "string") continue;
     const normalized = tag.trim().toLowerCase();
-    if (!normalized) continue;
+    if (!normalized || seenTags.has(normalized)) continue;
+    seenTags.add(normalized);
     const parts = normalized.split("/");
     const prefix = parts[0];
     const displayName = TAG_DISPLAY_NAMES[normalized] ?? (parts.length > 1 ? parts.slice(1).join("/") : normalized);
@@ -2240,17 +2242,17 @@ var WikiCategoryFooter = ({ fileData, displayClass }) => {
 };
 WikiCategoryFooter.css = `
 .wiki-catlinks {
-  margin-top: 2rem;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 4px;
-  background-color: color-mix(in srgb, var(--lightgray) 22%, transparent);
-  font-size: 0.9rem;
+  margin-top: 1.75rem;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--lightgray);
+  font-size: 0.88rem;
   line-height: 1.5;
+  color: var(--gray);
 }
 
 .wiki-catlinks__label {
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--darkgray);
 }
 
 .wiki-catlinks__list {
@@ -2265,9 +2267,9 @@ WikiCategoryFooter.css = `
 }
 
 .wiki-catlinks__list li + li::before {
-  content: " | ";
+  content: " \xB7 ";
   color: var(--gray);
-  padding: 0 0.2rem;
+  padding: 0 0.15rem;
 }
 `;
 var WikiCategoryFooter_default = (() => WikiCategoryFooter);

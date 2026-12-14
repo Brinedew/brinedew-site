@@ -1892,18 +1892,19 @@
     }
   }
 
-  /* Draft gate — copied from icono-card icono-guest-login-card */
+  /* Draft gate — quiet editorial eyebrow matching site section labels */
   .draft-indicator {
     display: inline-block;
-    margin-bottom: 1rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
-    color: var(--accent);
-    font-family: "Monaspace Xenon Web", monospace;
-    font-size: 0.72rem;
+    margin-bottom: 0.85rem;
+    padding: 0 0 0.18rem;
+    border-radius: 0;
+    border-bottom: 1px solid var(--lightgray);
+    background: none;
+    color: var(--gray);
+    font-family: var(--bodyFont);
+    font-size: 0.76rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .draft-locked {
