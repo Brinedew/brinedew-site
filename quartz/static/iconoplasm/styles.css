@@ -6550,15 +6550,17 @@ a.icono-clan-ae:hover {
   cursor: pointer;
 }
 
-/* Four labels and a count need about 361 px at full spacing; a 360 px phone
-   has about 328. Tighter tracking fits them in about 300. */
+/* Four labels (Overview, Vignette, Comments, Candidates) and a count need
+   compact spacing to fit a 360-400 px phone without horizontal scroll. */
 @media (max-width: 30rem) {
   .icono-gene-tablist {
-    gap: 10px;
+    gap: 8px;
   }
 
   .icono-gene-tab {
-    letter-spacing: 0.06em;
+    gap: 4px;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
   }
 }
 
