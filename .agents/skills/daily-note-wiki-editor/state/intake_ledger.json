@@ -800,6 +800,104 @@
         "B-1343"
       ],
       "notes": "Integrated Module 6 PPI evidentiary scope matrix (GST pull-down, Co-IP/AP-MS, BioID/TurboID, APEX2, in situ PLA, NanoBiT/NanoBRET, XL-MS) into Epistemic taxonomy of wet lab methods.md with verified primary DOIs (Roux 2012, Branon 2018, Lam 2015, Soderberg 2006, Dixon 2016, Machleidt 2015). Sections [1-7] (raw Anki flashcard prompts/formats) left unprocessed.\n50-card PPI Methods draft queued for anki-deck-building + anki-deck-qc (B-1343); Module 6 also integrated into wiki.\nBuilt 54-note Biology::PPI Methods - Postgrad deck (8 contrastive Cloze + 46 Basic, eye-verified figures, zero Why/Format leaks)."
+    },
+    "2026-12-07": {
+      "file_hash": "fb7e25dde37bc375",
+      "section_hashes": [
+        "acafd37faa342f78",
+        "9d2956582aed31d2",
+        "b7e2415febf99a4c",
+        "9d0eb174f9dedf59",
+        "fa670de57a257f00",
+        "9b783bc5cb8b8cc8",
+        "038cd931299558a6"
+      ],
+      "section_routes": {
+        "acafd37faa342f78": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        },
+        "9d2956582aed31d2": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        },
+        "b7e2415febf99a4c": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        },
+        "9d0eb174f9dedf59": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        },
+        "fa670de57a257f00": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        },
+        "9b783bc5cb8b8cc8": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        },
+        "038cd931299558a6": {
+          "wiki": {
+            "status": "done",
+            "targets": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+            "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing.",
+            "updated_at": "2026-12-15T19:00:44.847033+00:00"
+          }
+        }
+      },
+      "processed_at": "2026-12-15T19:00:44.847033+00:00",
+      "targets_touched": ["wiki/Taxonomy of non mechanistic models in biology.md"],
+      "notes": "Added a 'Causation by absence and disinhibition' section to Taxonomy of non-mechanistic and causal models in biology, verified against Machamer 2004, Glennan 2010/2017, Craver 2007 and the 2018 BJPS review, Barros 2013, Mebius 2014, Winning & Bechtel 2018, Woodward 2003; includes one cropped primary review passage callout. Replaced the unverified 'restrict to normal organization' attribution with Barros's documented contrastive/promiscuity framing."
+    },
+    "2026-12-08": {
+      "file_hash": "787dbdfe17c860f4",
+      "section_hashes": ["787dbdfe17c860f4"],
+      "section_routes": {
+        "787dbdfe17c860f4": {
+          "wiki": {
+            "status": "done",
+            "targets": [
+              "wiki/Vitellogenesis.md",
+              "wiki/Glossary.md",
+              "wiki/antagonistic-pleiotropy-theory.md"
+            ],
+            "notes": "Created C-class Vitellogenesis page (previously missing) from 8 verified full-text sources: Arukwe & Goksøyr 2003, Wu et al 2021, Tramunt et al 2021, Kodrík et al 2023, Hara et al 2016, Smolenaars et al 2007, Cannea et al 2025, Ezcurra et al 2018. Added 5 cropped primary HTML evidence callouts, a dense teleost-vs-insect comparison table, wikilinks, two Glossary entries, and a reciprocal wikilink from antagonistic-pleiotropy-theory. lint:wiki clean on Vitellogenesis.md.",
+            "updated_at": "2026-12-15T19:04:33.608051+00:00"
+          }
+        }
+      },
+      "processed_at": "2026-12-15T19:04:33.608051+00:00",
+      "targets_touched": [
+        "wiki/Vitellogenesis.md",
+        "wiki/Glossary.md",
+        "wiki/antagonistic-pleiotropy-theory.md"
+      ],
+      "notes": "Created C-class Vitellogenesis page (previously missing) from 8 verified full-text sources: Arukwe & Goksøyr 2003, Wu et al 2021, Tramunt et al 2021, Kodrík et al 2023, Hara et al 2016, Smolenaars et al 2007, Cannea et al 2025, Ezcurra et al 2018. Added 5 cropped primary HTML evidence callouts, a dense teleost-vs-insect comparison table, wikilinks, two Glossary entries, and a reciprocal wikilink from antagonistic-pleiotropy-theory. lint:wiki clean on Vitellogenesis.md."
     }
   }
 }
