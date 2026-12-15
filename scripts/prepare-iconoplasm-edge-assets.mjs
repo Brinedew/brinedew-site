@@ -141,7 +141,7 @@ const iconoplasmRobots = `# Model-training crawlers are blocked (also at the edg
 # cloudflare/iconoplasm-crawler-policy.json). AI search crawlers and fetches
 # made on a user's behalf (OAI-SearchBot, Claude-SearchBot, PerplexityBot,
 # ChatGPT-User, Claude-User) are welcome. Portraits and blots are CC0; see /license.
-# Every blot is also on GitHub: https://github.com/Brinedew/iconoplasm-blots
+# Every gene icon (labeled blot + unlabeled portrait) is also on GitHub: https://github.com/Brinedew/iconoplasm-icons
 User-agent: GPTBot
 Disallow: /
 
@@ -222,7 +222,10 @@ Iconoplasm maps human-gene biology onto memorable character portraits. A gene's 
 
 - Download the blots and embed them in the figure. Don't link a shared figure to /blot/ addresses: every view of one runs on our server.
 - If you can't download files at all (a sandbox with no network), link the GitHub addresses below instead of /blot/ ones.
-- [Every blot on GitHub](https://github.com/Brinedew/iconoplasm-blots), CC0, for code that can't reach this site (Claude.ai's sandbox reaches only GitHub and package registries): https://raw.githubusercontent.com/Brinedew/iconoplasm-blots/main/blot/{FIRST_LETTER}/{HGNC_SYMBOL}.webp, symbol in upper case. If only github.com is reachable: git clone --depth 1 --filter=blob:none --no-checkout https://github.com/Brinedew/iconoplasm-blots.git, then git checkout main -- blot/N/NOTCH1.webp
+- [Every gene icon on GitHub](https://github.com/Brinedew/iconoplasm-icons), CC0, for code that can't reach this site (Claude.ai's sandbox reaches only GitHub and package registries):
+  - Labeled icon (for diagrams, slides, posters): https://raw.githubusercontent.com/Brinedew/iconoplasm-icons/main/blot/{FIRST_LETTER}/{HGNC_SYMBOL}.webp
+  - Unlabeled portrait (no text, for 2D-to-3D, games, compositing): https://raw.githubusercontent.com/Brinedew/iconoplasm-icons/main/portrait/{FIRST_LETTER}/{HGNC_SYMBOL}.webp
+  - If only github.com is reachable: git clone --depth 1 --filter=blob:none --no-checkout https://github.com/Brinedew/iconoplasm-icons.git, then git checkout main -- blot/N/NOTCH1.webp (or portrait/N/NOTCH1.webp)
 `
 
 // B-818: this host has one URL convention, clean lowercase paths (a gene page
@@ -279,9 +282,10 @@ export const ICONOPLASM_REDIRECTS = `${[
 // the normal app and no Worker request is spent. The shell itself is ~340 KB
 // (inline font bootstrap), so copying it per gene would be ~6.5 GB.
 const ICONOPLASM_ORIGIN = "https://iconoplasm.brinedew.bio"
-// The public copy of every blot at blot/{FIRST LETTER}/{SYMBOL}.webp, kept by
-// the Brinedew/iconoplasm-blots repository's own hourly sync (B-1130).
-const BLOT_MIRROR_RAW = "https://raw.githubusercontent.com/Brinedew/iconoplasm-blots/main"
+// The public copy of every icon at blot/{FIRST LETTER}/{SYMBOL}.webp (labeled)
+// and portrait/{FIRST LETTER}/{SYMBOL}.webp (unlabeled), kept by the
+// Brinedew/iconoplasm-icons repository's own hourly sync (B-1130).
+const BLOT_MIRROR_RAW = "https://raw.githubusercontent.com/Brinedew/iconoplasm-icons/main"
 const PUBLICATION_CDN = "https://img.brinedew.bio"
 
 function escapeHtml(value) {

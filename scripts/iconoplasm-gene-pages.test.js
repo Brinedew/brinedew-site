@@ -67,7 +67,7 @@ test("gene documents carry their own title, canonical, description, image and li
   // download, in the mirror's blot/{FIRST LETTER}/{SYMBOL}.webp layout.
   assert.ok(
     html.includes(
-      "https://raw.githubusercontent.com/Brinedew/iconoplasm-blots/main/blot/T/TP53.webp",
+      "https://raw.githubusercontent.com/Brinedew/iconoplasm-icons/main/blot/T/TP53.webp",
     ),
   )
 })
