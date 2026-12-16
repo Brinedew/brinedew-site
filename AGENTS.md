@@ -4,6 +4,12 @@
 
 `docs/ICONOPLASM_GLOSSARY.md` defines the picture words once. A **portrait** is a character image with no text on it; a **blot** is a portrait with the gene's full name and symbol painted into the same file (owner, 2026-10-19). A **card** is neither: it is the accession sheet, the portrait combined with the specimen label of rough.js circles and handwritten notes ("seal after review / do not expose to open air"), drawn live in HTML (owner, 2026-10-19). Use them exactly; when code or an issue says "blot" for a picture without text, rename it.
 
+## Wiki glossary and List pages (owner correction, 2026-12-16)
+
+- **Glossary is only for terms with no home page.** Never add glossary entries for the title, aliases, or sub-terms of a page you are creating or expanding. A standalone article is the home for its own terminology; a page is not a reason to duplicate its terms in `content/wiki/Glossary.md`. When creating a new page, the default number of glossary additions is zero. Add a glossary term only when it is reusable jargon that lacks its own page and no article owns it.
+- **`class: List` and `class: FL` pages stay listy.** Never insert narrative sections, mini-essays, or philosophy-of-science discussions into a taxonomy/list page. Add only a table row, list item, or `See also` pointer; narrative material belongs on a standalone `C`+ article (or the existing narrative article that owns the topic), cross-linked from the list.
+- The canonical workflow and pre-completion gates live in `.agents/skills/daily-note-wiki-editor/SKILL.md` (Steps 1b, 3, and 4).
+
 ## Recovery ownership fence: RECOVERY-001
 
 The executor owns delivery through a verified user operation. Refusal is

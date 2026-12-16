@@ -55,9 +55,9 @@ python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py route
 
 ### 1b. Classify `wiki`-routed blocks into four editorial buckets
 
-1. **Enrich existing wiki page(s):** A claim, mechanism, experiment, table, or critique belongs inside an existing article's canonical slice.
-2. **Spawn a new wiki page:** The block covers a distinct mechanism, model, experiment, or taxonomy with no existing canonical home in `content/wiki/` and enough substance to clear at least `Start` or `C` class (`>= 150` words of domain content, clear scope).
-3. **Glossary / Index / Cross-link only:** Defines a term or alias belonging in `content/wiki/Glossary.md` without warranting a standalone page.
+1. **Enrich existing wiki page(s):** A claim, mechanism, experiment, table, or critique belongs inside an existing narrative article's canonical slice. **Never enrich a `class: List` or `FL` page with narrative prose or mini-essays.** Those pages are lookup/reference artifacts; add only a table row, a list item, or a `See also` pointer. If the material needs connected prose, treat it as a new standalone page.
+2. **Spawn a new wiki page:** The block covers a distinct mechanism, model, experiment, or taxonomy with no existing canonical home in `content/wiki/` and enough substance to clear at least `Start` or `C` class (`>= 150` words of domain content, clear scope). When the only candidate match for a prose block is a `List`/`FL` page, create the standalone page rather than adding a section to the list.
+3. **Glossary / Index / Cross-link only:** Only for a cross-article term that lacks a home page of its own. Never add glossary entries for the title, aliases, or component terms of a page you are creating or expanding; the page itself is their home and normal `[[wikilinks]]` handle navigation.
 4. **Defer (`wiki:deferred`):** A wiki-relevant block that cannot be verified or placed yet. Route it with `--to wiki --status deferred` and log what primary source or decision is missing; do not misclassify a real wiki lead as `dismissed`. If a section was routed or closed by mistake, reopen it with `unmark`.
 
 ---
@@ -116,7 +116,8 @@ Raw daily notes often carry chat residue (`"You are completely right"`, `"The sh
    - Check and update the article's `class` in frontmatter if the new additions push it across a criteria-gated threshold (`Stub -> Start -> C -> B` per `content/wiki/Wiki Assessment.md`).
 3. **Graph wiring:**
    - Add new articles to `content/wiki/index.md`.
-   - Add reusable, non-high-school biology, oncology, anatomy, or quantitative jargon terms **without** standalone wiki articles to `content/wiki/Glossary.md` using concrete mechanism-first definitions (no CYA hedging, at most one `or`, and `also:` callouts only for non-obvious abbreviations like `WT`/`ECM`, never duplicates of existing `content/wiki/` pages or self-defining labels).
+   - **Glossary rule (owner correction, 2026-12-16):** `content/wiki/Glossary.md` is a fallback for reusable, non-high-school jargon that **has no page and does not belong to a page you are creating or expanding**. A new article's title, aliases, protein fragments, receptors, and processes covered inside it are **not** glossary entries; a reader reaches them through the article and its `[[wikilinks]]`. When creating a new page, the default number of glossary additions is **zero**. Only add a term when it appears across articles, lacks its own page and has no canonical page covering it, and still needs a hover definition. Use concrete mechanism-first definitions (no CYA hedging, at most one `or`, and `also:` callouts only for non-obvious abbreviations like `WT`/`ECM`, never duplicates of existing `content/wiki/` pages or self-defining labels).
+   - **List/FL rule (owner correction, 2026-12-16):** `class: List` and `class: FL` pages stay listy. Do not insert narrative `##`/`###` sections, mini-essays, or philosophy-of-science discussions into them. Add only a row, list item, or `See also` pointer; put prose on a standalone `C`+ page (or the existing narrative article whose scope owns the topic) and link between them.
    - Ensure reciprocal `[[wikilinks]]` from neighbor articles so no page is an orphan.
 
 ---
@@ -128,7 +129,11 @@ Raw daily notes often carry chat residue (`"You are completely right"`, `"The sh
 2. **Wiki lint, stylometry & formatting check:**
    - Run `pnpm run lint:wiki <edited wiki files>` (the single unified wiki linter: structural/evidence checks, Vale lexical rules, Wikipedia-FA-calibrated stylometry, spaCy Biber/dependency syntax, and crash-blossom ambiguity detection). Fix every finding before marking the daily note processed.
    - Run `pnpm run check:format:changed` (note: `content/wiki/` is ignored by Prettier to preserve Obsidian wikilinks, but any scripts or config files touched must pass Prettier).
-3. **Record in the intake ledger:**
+3. **Owner-correction checklist before marking done (2026-12-16):**
+   - **Glossary gate:** For every glossary entry added this session, name the standalone page that does not exist for it. If the term is the title/alias/sub-term of a page created or edited this session, or is already covered by an existing page, delete the glossary entry. A page is not a reason to add its own terms to the Glossary.
+   - **List/FL gate:** If any edited `class: List` or `FL` page gained narrative prose rather than rows, bullets, or a `See also` pointer, move the prose to its own `C`+ page and leave only the pointer.
+   - Commit the vault/content repo and the intake ledger separately when both changed; do not leave verified work uncommitted.
+4. **Record in the intake ledger:**
    - Mark the wiki-integrated sections done (shorthand for `route --to wiki --status done`) so future sessions don't re-triage unchanged text:
    ```powershell
    python .agents/skills/daily-note-wiki-editor/scripts/triage_daily_notes.py mark --date YYYY-MM-DD --sections "1-4" --targets "wiki/Page1.md,wiki/Page2.md" --notes "Brief summary of what was integrated"
