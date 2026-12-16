@@ -445,6 +445,11 @@ function lintFile(filePath) {
       bodyVisuals++
     }
   }
+  const evidenceExcerptCount = (
+    raw.match(
+      /^[ \t]+>[ \t]*\[!info\]-[^\n]*\n(?:[ \t]*>[^\n]*\n)*?[ \t]*>[ \t]*!\[\[[^\]|]+\.(?:png|jpe?g|webp)\]\]/gim,
+    ) || []
+  ).length
   if (isBOrAbove) {
     if (leadParas < 2) {
       findings.push({
@@ -460,6 +465,14 @@ function lintFile(filePath) {
         line: 1,
         rule: "b-class-missing-visuals",
         message: `Article is marked \`class: ${articleClass}\` but has only ${bodyVisuals} body figure/vega-lite visual(s) (B-class requires >= 2 high-craft visuals/interactives; excerpt callouts and lone Mermaid flowcharts do not satisfy this gate).`,
+      })
+    }
+    if (evidenceExcerptCount < 2) {
+      findings.push({
+        file: relPath,
+        line: 1,
+        rule: "b-class-missing-excerpts",
+        message: `Article is marked \`class: ${articleClass}\` but has only ${evidenceExcerptCount} primary-source excerpt callout(s) with embedded screenshots (Wiki Assessment requires >= 2 clean \`> [!info]-\` cropped-evidence callouts nested inside its footnotes for \`B\` and above).`,
       })
     }
   }
