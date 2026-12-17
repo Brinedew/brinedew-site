@@ -147,6 +147,49 @@
       return svg
     }
 
+    function buildRoughEllipsePathMarkup(widthPx, heightPx, options = {}) {
+      const width = Math.max(4, Number(widthPx || 0))
+      const height = Math.max(4, Number(heightPx || 0))
+      const requestedSeed = Number(options.seed)
+      let loopSeed
+      if (Number.isFinite(requestedSeed) && requestedSeed > 0) {
+        loopSeed = Math.trunc(requestedSeed)
+      } else {
+        roughEllipseSerial += 1
+        loopSeed = 9001 + roughEllipseSerial * 97
+      }
+      const roughImpl = resolveRough()
+      const generator =
+        roughImpl && typeof roughImpl.generator === "function" ? roughImpl.generator() : null
+      if (!generator || typeof generator.opsToPath !== "function") {
+        return `<ellipse cx="${width / 2}" cy="${height / 2}" rx="${Math.max(
+          1,
+          width / 2 - 1,
+        )}" ry="${Math.max(
+          1,
+          height / 2 - 1,
+        )}" fill="none" stroke="currentColor" stroke-width="${ELLIPSE_STROKE_WIDTH}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
+      }
+      const drawable = generator.ellipse(width / 2, height / 2, width - 2, height - 2, {
+        seed: loopSeed,
+        strokeWidth: ELLIPSE_STROKE_WIDTH,
+        roughness: ELLIPSE_ROUGHNESS,
+        bowing: ELLIPSE_BOWING,
+        maxRandomnessOffset: ELLIPSE_RANDOMNESS,
+        curveFitting: ELLIPSE_CURVE_FITTING,
+        curveStepCount: ELLIPSE_CURVE_STEP_COUNT,
+      })
+      // B-1383: one decimal place keeps every rough stroke at 1/10 px while
+      // making a bundled ellipse path several times smaller than XML nodes
+      // serialized at full float precision.
+      const precision = Number.isInteger(options.precision) ? options.precision : 1
+      const d = (drawable.sets || [])
+        .map((set) => generator.opsToPath(set, precision))
+        .filter(Boolean)
+        .join(" ")
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${ELLIPSE_STROKE_WIDTH}" stroke-linecap="round" stroke-linejoin="round"/>`
+    }
+
     return Object.freeze({
       normalizeHighlightMode,
       setMode,
@@ -157,6 +200,9 @@
       },
       createRoughEllipseNode(widthPx, heightPx, options) {
         return buildMeasuredRoughEllipseSvgNode(widthPx, heightPx, options)
+      },
+      createRoughEllipseMarkup(widthPx, heightPx, options) {
+        return buildRoughEllipsePathMarkup(widthPx, heightPx, options)
       },
     })
   }

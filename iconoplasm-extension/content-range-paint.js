@@ -17,7 +17,26 @@
       "attachment",
     ]
     const ownStyles = new WeakMap()
-    const dirty = new Set()
+    const dirtySurfaces = new Set()
+    const SVG_NS = "http://www.w3.org/2000/svg"
+    const XML_ATTRIBUTE_ESCAPES = { "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" }
+    // B-1383: one data-URI image per highlighted word makes always-on pages
+    // stall while the browser materializes hundreds of image layers. Draw all
+    // marks that land on a surface into a few bounded SVG tiles instead.
+    const TILE_PADDING_PX = 128
+    const TILE_OVERLAP_PX = 128
+    const TILE_MIN_HEIGHT_PX = 256
+    const TILE_MAX_HEIGHT_PX = 900
+    const TILE_TARGET_AREA_PX = 2000000
+    const serializer = new win.XMLSerializer()
+
+    function xmlAttribute(value) {
+      return String(value).replace(/[&"<>]/g, (character) => XML_ATTRIBUTE_ESCAPES[character])
+    }
+
+    function markSurfaceDirty(surface) {
+      if (surface) dirtySurfaces.add(surface)
+    }
 
     function restore(surface) {
       for (const property of properties) {
@@ -100,7 +119,7 @@
       return selected
     }
 
-    function svgShape(
+    function createShape(
       rect,
       em,
       color,
@@ -129,39 +148,49 @@
       const leftCrop = Math.max(0, Math.min(bx, bx - roomLeft))
       const rightCrop = Math.max(0, Math.min(bx, bx - roomRight))
       const width = Math.max(1, fullWidth - leftCrop - rightCrop)
-      const svg =
-        mode === "ellipse"
-          ? runtime.createRoughEllipseNode(fullWidth, height, { seed })
-          : doc.createElementNS("http://www.w3.org/2000/svg", "svg")
-      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg")
-      svg.setAttribute("data-iconoplasm-decoration", "v1")
-      svg.setAttribute("width", width)
-      svg.setAttribute("height", height)
-      svg.setAttribute("viewBox", `${leftCrop} 0 ${width} ${height}`)
-      svg.style.color = color
-      function rectangle(spread, fill, alpha = 1, stroke = null, strokeWidth = 0, strokeAlpha = 1) {
-        const node = doc.createElementNS("http://www.w3.org/2000/svg", "rect")
-        for (const [name, value] of Object.entries({
-          x: bx - spread,
-          y: by - spread,
-          width: rect.width + spread * 2,
-          height: rect.height + spread * 2,
-          rx: em * (shape.radiusEm || 0) + spread,
-          fill,
-          "fill-opacity": alpha,
-          stroke: stroke || "none",
-          "stroke-width": strokeWidth,
-          "stroke-opacity": strokeAlpha,
-        }))
-          node.setAttribute(name, value)
-        svg.append(node)
+      if (mode === "ellipse") {
+        const inner =
+          typeof runtime.createRoughEllipseMarkup === "function"
+            ? runtime.createRoughEllipseMarkup(fullWidth, height, { seed })
+            : Array.from(runtime.createRoughEllipseNode(fullWidth, height, { seed }).childNodes)
+                .map((node) => serializer.serializeToString(node))
+                .join("")
+        return {
+          kind: "ellipse",
+          width,
+          height,
+          bx: bx - leftCrop,
+          by,
+          leftCrop,
+          cropped: leftCrop > 0 || rightCrop > 0,
+          color,
+          inner,
+        }
       }
+
+      function rectangle(spread, fill, alpha = 1, stroke = null, strokeWidth = 0, strokeAlpha = 1) {
+        return `<rect x="${bx - spread}" y="${by - spread}" width="${
+          rect.width + spread * 2
+        }" height="${rect.height + spread * 2}" rx="${
+          em * (shape.radiusEm || 0) + spread
+        }" fill="${xmlAttribute(fill)}" fill-opacity="${alpha}" stroke="${xmlAttribute(
+          stroke || "none",
+        )}" stroke-width="${strokeWidth}" stroke-opacity="${strokeAlpha}"/>`
+      }
+
+      let markup = ""
       if (mode === "pill") {
         const ringWidth = em * (shape.ringSpreadEm - shape.fillSpreadEm)
-        rectangle(em * shape.fillSpreadEm + ringWidth / 2, "none", 1, shape.ringColor, ringWidth)
-        rectangle(em * shape.fillSpreadEm, color, shape.fillAlpha)
+        markup += rectangle(
+          em * shape.fillSpreadEm + ringWidth / 2,
+          "none",
+          1,
+          shape.ringColor,
+          ringWidth,
+        )
+        markup += rectangle(em * shape.fillSpreadEm, color, shape.fillAlpha)
       } else if (mode === "pill-outline") {
-        rectangle(
+        markup += rectangle(
           (em * shape.outerSpreadEm) / 2,
           "none",
           1,
@@ -169,7 +198,7 @@
           em * shape.outerSpreadEm,
           shape.outerAlpha,
         )
-        rectangle(
+        markup += rectangle(
           (-em * shape.innerSpreadEm) / 2,
           "none",
           1,
@@ -177,29 +206,180 @@
           em * shape.innerSpreadEm,
         )
       } else if (mode === "underline") {
-        const node = doc.createElementNS("http://www.w3.org/2000/svg", "rect")
-        for (const [name, value] of Object.entries({
-          x: bx,
-          y: by + rect.height - em * (shape.bottomInsetEm + shape.thicknessEm),
-          width: rect.width,
-          height: em * shape.thicknessEm,
-          fill: color,
-        }))
-          node.setAttribute(name, value)
-        svg.append(node)
+        markup += `<rect x="${bx}" y="${
+          by + rect.height - em * (shape.bottomInsetEm + shape.thicknessEm)
+        }" width="${rect.width}" height="${em * shape.thicknessEm}" fill="${xmlAttribute(color)}"/>`
       }
       return {
-        image: `url("data:image/svg+xml,${encodeURIComponent(new win.XMLSerializer().serializeToString(svg))}")`,
+        kind: "vector",
         width,
         height,
         bx: bx - leftCrop,
         by,
+        leftCrop,
+        cropped: leftCrop > 0 || rightCrop > 0,
+        inner: markup,
+      }
+    }
+
+    function shapeMarkup(shape, x, y) {
+      if (!shape.cropped) {
+        const colorStyle =
+          shape.kind === "ellipse" ? ` style="color:${xmlAttribute(shape.color)}"` : ""
+        return `<g transform="translate(${x} ${y})"${colorStyle}>${shape.inner}</g>`
+      }
+      const ellipseAttributes =
+        shape.kind === "ellipse"
+          ? ` preserveAspectRatio="none" style="color:${xmlAttribute(shape.color)}"`
+          : ""
+      return `<svg xmlns="${SVG_NS}" x="${x}" y="${y}" width="${shape.width}" height="${
+        shape.height
+      }" viewBox="${shape.leftCrop} 0 ${shape.width} ${shape.height}"${ellipseAttributes}>${
+        shape.inner
+      }</svg>`
+    }
+
+    function gridKey(grid) {
+      return grid.sliced
+        ? `sliced:${grid.tileWidth}`
+        : `tiled:${grid.tileWidth}:${grid.rowHeight}:${grid.overlap}`
+    }
+
+    function buildGrid({ box, canvas, canvasFragments, slicedInline }) {
+      if (slicedInline) {
+        let stripWidth = 0
+        for (const fragment of canvasFragments) stripWidth += fragment.width
+        return {
+          sliced: true,
+          pad: TILE_PADDING_PX,
+          tileWidth: Math.max(1, Math.ceil(stripWidth)) + TILE_PADDING_PX * 2,
+          rowHeight: 0,
+          overlap: 0,
+        }
+      }
+      const contentWidth = Math.max(
+        1,
+        Number(box.width) || 0,
+        Number(canvas.scrollWidth) || 0,
+        Number(canvas.clientWidth) || 0,
+      )
+      const tileWidth = Math.ceil(contentWidth) + TILE_PADDING_PX * 2
+      const availableRowHeight = Math.floor(TILE_TARGET_AREA_PX / tileWidth) - TILE_OVERLAP_PX
+      const rowHeight = Math.min(
+        TILE_MAX_HEIGHT_PX,
+        Math.max(TILE_MIN_HEIGHT_PX, availableRowHeight),
+      )
+      return {
+        sliced: false,
+        pad: TILE_PADDING_PX,
+        tileWidth,
+        rowHeight,
+        overlap: TILE_OVERLAP_PX,
+      }
+    }
+
+    function addShapeToTile(surface, shape) {
+      const grid = surface.grid
+      const row = grid.sliced ? 0 : Math.floor(shape.y / grid.rowHeight)
+      let tile = surface.tiles.get(row)
+      if (!tile) {
+        tile = {
+          row,
+          originX: -grid.pad,
+          originY: grid.sliced ? -grid.pad : row * grid.rowHeight,
+          width: grid.tileWidth,
+          height: 0,
+          shapes: new Set(),
+          dirty: true,
+          image: "",
+        }
+        surface.tiles.set(row, tile)
+      }
+      tile.shapes.add(shape)
+      tile.dirty = true
+      shape.tile = tile
+    }
+
+    function retileSurface(surface) {
+      for (const tile of surface.tiles.values()) {
+        for (const shape of tile.shapes) shape.tile = null
+        tile.shapes.clear()
+      }
+      surface.tiles.clear()
+      for (const entry of surface.entries.values()) {
+        for (const shape of entry.shapes) {
+          shape.tile = null
+          addShapeToTile(surface, shape)
+        }
+      }
+      markSurfaceDirty(surface)
+    }
+
+    function syncSurfaceGrid(surface, grid) {
+      const key = gridKey(grid)
+      if (surface.gridKey === key) return
+      surface.grid = grid
+      surface.gridKey = key
+      retileSurface(surface)
+    }
+
+    function detachItemShapes(item) {
+      const surface = item.paintSurface
+      if (!surface || !item.paintShapes?.length) return
+      for (const shape of item.paintShapes) {
+        const tile = shape.tile
+        if (!tile) continue
+        tile.shapes.delete(shape)
+        shape.tile = null
+        tile.dirty = true
+        if (!tile.shapes.size) surface.tiles.delete(tile.row)
+      }
+      item.paintShapes = []
+      markSurfaceDirty(surface)
+    }
+
+    function buildTileImage(surface, tile) {
+      let maxBottom = 0
+      let body = ""
+      for (const shape of tile.shapes) {
+        if (shape.y + shape.height > maxBottom) maxBottom = shape.y + shape.height
+        body += shape.markup
+      }
+      const grid = surface.grid
+      const baselineHeight = grid.sliced ? 0 : grid.rowHeight + grid.overlap
+      const height = Math.max(1, Math.ceil(Math.max(baselineHeight, maxBottom - tile.originY)))
+      tile.height = height
+      const svg = `<svg xmlns="${SVG_NS}" width="${tile.width}" height="${height}" viewBox="${
+        tile.originX
+      } ${tile.originY} ${tile.width} ${height}" preserveAspectRatio="none">${body}</svg>`
+      tile.image = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+      tile.dirty = false
+    }
+
+    function tilePropertyValue(tile, property) {
+      switch (property) {
+        case "image":
+          return tile.image
+        case "position-x":
+          return `${tile.originX}px`
+        case "position-y":
+          return `${tile.originY}px`
+        case "size":
+          return `${tile.width}px ${tile.height}px`
+        case "repeat":
+          return "no-repeat"
+        case "origin":
+          return "padding-box"
+        case "clip":
+          return "border-box"
+        default:
+          return "local"
       }
     }
 
     function commit(surface) {
       restore(surface)
-      if (!surface.items.size) {
+      if (!surface.entries.size) {
         surfaces.delete(surface.element)
         return
       }
@@ -208,13 +388,23 @@
         properties.map((property) => [property, style.getPropertyValue(`background-${property}`)]),
       )
       surface.baseImage = base.image
+      const tiles = [...surface.tiles.values()]
+        .filter((tile) => tile.shapes.size)
+        .sort((a, b) => a.row - b.row)
+      if (!tiles.length) {
+        surfaces.delete(surface.element)
+        return
+      }
+      for (const tile of tiles) {
+        if (tile.dirty || !tile.image) buildTileImage(surface, tile)
+      }
       for (const property of properties) {
         const name = `background-${property}`
         surface.original[property] = {
           value: surface.element.style.getPropertyValue(name),
           priority: surface.element.style.getPropertyPriority(name),
         }
-        const layers = [...surface.items.values()].map((item) => item[property]).join(", ")
+        const layers = tiles.map((tile) => tilePropertyValue(tile, property)).join(", ")
         surface.element.style.setProperty(name, `${layers}, ${base[property]}`, "important")
         surface.applied[property] = surface.element.style.getPropertyValue(name)
       }
@@ -229,9 +419,10 @@
     function remove(item) {
       const surface = item.paintSurface
       if (!surface) return
-      surface.items.delete(item)
+      detachItemShapes(item)
+      surface.entries.delete(item)
       item.paintSurface = null
-      dirty.add(surface)
+      markSurfaceDirty(surface)
     }
 
     function paint(item, color, seed) {
@@ -241,14 +432,20 @@
       const rectangles = [...range.getClientRects()].filter(
         (rect) => rect.width > 0 && rect.height > 0,
       )
-      // A surface can carry multiple line fragments as independent small images.
-      // It never allocates a bitmap as tall as the document.
       const bounds = range.getBoundingClientRect()
       const element = selectSurface(parent, bounds, em)
       if (item.paintSurface?.element !== element) remove(item)
       let surface = surfaces.get(element)
       if (!surface) {
-        surface = { element, items: new Map(), original: {}, applied: {} }
+        surface = {
+          element,
+          entries: new Map(),
+          tiles: new Map(),
+          original: {},
+          applied: {},
+          grid: null,
+          gridKey: "",
+        }
         surfaces.set(element, surface)
       }
       const rootStyle = win.getComputedStyle(doc.documentElement)
@@ -276,35 +473,42 @@
         ? parseFloat(canvasStyle.borderTopWidth) || 0
         : canvas.clientTop
       const rtlInline = slicedInline && canvasStyle.direction === "rtl"
-      const layers = rectangles.map((rect) => {
+      const grid = buildGrid({ box, canvas, canvasFragments, slicedInline })
+      syncSurfaceGrid(surface, grid)
+      detachItemShapes(item)
+
+      const shapeData = rectangles.map((rect) => {
         if (!slicedInline) {
-          const shape = svgShape(rect, em, color, seed, range.toString().length)
-          return {
-            image: shape.image,
-            size: `${shape.width}px ${shape.height}px`,
-            "position-x": `${rect.left - box.left + scrollLeft - borderLeft - shape.bx}px`,
-            "position-y": `${rect.top - box.top + scrollTop - borderTop - shape.by}px`,
-            repeat: "no-repeat",
-            origin: "padding-box",
-            clip: "border-box",
-            attachment: "local",
-          }
+          const shape = createShape(rect, em, color, seed, range.toString().length)
+          const x = rect.left - box.left + scrollLeft - borderLeft - shape.bx
+          const y = rect.top - box.top + scrollTop - borderTop - shape.by
+          return { shape, x, y }
         }
         const midX = rect.left + rect.width / 2
         const midY = rect.top + rect.height / 2
         let fragmentIndex = 0
         let bestScore = Infinity
         for (let i = 0; i < canvasFragments.length; i += 1) {
-          const frag = canvasFragments[i]
-          const dx = midX < frag.left ? frag.left - midX : midX > frag.right ? midX - frag.right : 0
-          const dy = midY < frag.top ? frag.top - midY : midY > frag.bottom ? midY - frag.bottom : 0
+          const fragment = canvasFragments[i]
+          const dx =
+            midX < fragment.left
+              ? fragment.left - midX
+              : midX > fragment.right
+                ? midX - fragment.right
+                : 0
+          const dy =
+            midY < fragment.top
+              ? fragment.top - midY
+              : midY > fragment.bottom
+                ? midY - fragment.bottom
+                : 0
           const score = dy * 1000 + dx
           if (score < bestScore) {
             bestScore = score
             fragmentIndex = i
           }
         }
-        const frag = canvasFragments[fragmentIndex]
+        const fragment = canvasFragments[fragmentIndex]
         let stripBefore = 0
         if (rtlInline) {
           for (let j = fragmentIndex + 1; j < canvasFragments.length; j += 1) {
@@ -315,40 +519,49 @@
             stripBefore += canvasFragments[j].width
           }
         }
-        const roomLeft = Math.max(0, rect.left - frag.left)
-        const roomRight = Math.max(0, frag.right - rect.right)
-        const shape = svgShape(rect, em, color, seed, range.toString().length, roomLeft, roomRight)
-        return {
-          image: shape.image,
-          size: `${shape.width}px ${shape.height}px`,
-          "position-x": `${stripBefore + (rect.left - frag.left) - borderLeft - shape.bx}px`,
-          "position-y": `${rect.top - frag.top - borderTop - shape.by}px`,
-          repeat: "no-repeat",
-          origin: "padding-box",
-          clip: "border-box",
-          attachment: "local",
-        }
+        const roomLeft = Math.max(0, rect.left - fragment.left)
+        const roomRight = Math.max(0, fragment.right - rect.right)
+        const shape = createShape(
+          rect,
+          em,
+          color,
+          seed,
+          range.toString().length,
+          roomLeft,
+          roomRight,
+        )
+        const x = stripBefore + (rect.left - fragment.left) - borderLeft - shape.bx
+        const y = rect.top - fragment.top - borderTop - shape.by
+        return { shape, x, y }
       })
-      if (!layers.length) {
+
+      if (!shapeData.length) {
         remove(item)
         return
       }
-      surface.items.set(
-        item,
-        Object.fromEntries(
-          properties.map((property) => [
-            property,
-            layers.map((layer) => layer[property]).join(", "),
-          ]),
-        ),
-      )
+      const shapes = []
+      for (const { shape, x, y } of shapeData) {
+        const paintedShape = {
+          x,
+          y,
+          width: shape.width,
+          height: shape.height,
+          markup: shapeMarkup(shape, x, y),
+          tile: null,
+        }
+        shapes.push(paintedShape)
+      }
+      surface.entries.set(item, { shapes })
+      for (const paintedShape of shapes) addShapeToTile(surface, paintedShape)
       item.paintSurface = surface
-      dirty.add(surface)
+      item.paintShapes = shapes
+      markSurfaceDirty(surface)
+      return true
     }
 
     function flush() {
-      for (const surface of dirty) commit(surface)
-      dirty.clear()
+      for (const surface of dirtySurfaces) commit(surface)
+      dirtySurfaces.clear()
     }
 
     return {

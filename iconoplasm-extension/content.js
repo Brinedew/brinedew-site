@@ -1836,9 +1836,6 @@
       MutationObserverCtor: MutationObserver,
       shouldIgnoreNode: shouldIgnoreMutationNode,
       scanPage,
-      onScanComplete() {
-        refreshHighlights()
-      },
     })
     mutationScanController.start()
   }
