@@ -12,6 +12,10 @@ draft: false
 
 ## Unreleased
 
+## 0.5.16 - 2026-12-17
+
+- Improved performance on pages with hundreds of highlights
+
 ## 0.5.15 - 2026-12-07
 
 - Improved string matching logic
