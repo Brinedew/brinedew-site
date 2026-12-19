@@ -467,12 +467,18 @@ function lintFile(filePath) {
         message: `Article is marked \`class: ${articleClass}\` but has only ${bodyVisuals} body figure/vega-lite visual(s) (B-class requires >= 2 high-craft visuals/interactives; excerpt callouts and lone Mermaid flowcharts do not satisfy this gate).`,
       })
     }
-    if (evidenceExcerptCount < 2) {
+    // B+ excerpt floor scales with page depth (2 minimum, 1 per 15 footnote definitions, capped at 6)
+    // so long citation-dense articles cannot sit at a token two screenshots.
+    const requiredEvidenceExcerpts = Math.max(
+      2,
+      Math.min(6, Math.ceil(footnoteDefLines.length / 15)),
+    )
+    if (evidenceExcerptCount < requiredEvidenceExcerpts) {
       findings.push({
         file: relPath,
         line: 1,
         rule: "b-class-missing-excerpts",
-        message: `Article is marked \`class: ${articleClass}\` but has only ${evidenceExcerptCount} primary-source excerpt callout(s) with embedded screenshots (Wiki Assessment requires >= 2 clean \`> [!info]-\` cropped-evidence callouts nested inside its footnotes for \`B\` and above).`,
+        message: `Article is marked \`class: ${articleClass}\` but has only ${evidenceExcerptCount} primary-source excerpt callout(s) with embedded screenshots (Wiki Assessment requires at least ${requiredEvidenceExcerpts} clean \`> [!info]-\` cropped-evidence callouts nested inside its footnotes for \`B\` and above, scaling with ${footnoteDefLines.length} footnote definitions as max(2, ceil(footnotes / 15), capped at 6)).`,
       })
     }
   }
