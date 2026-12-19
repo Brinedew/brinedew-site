@@ -6343,7 +6343,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   // rest of the list is for browsers without it). A mosaic cell is half the
   // card. A style list published before small_url existed gets the medium
   // alone.
-  function renderRequestPreviewCellMarkup(asset, inMosaic, firstRow) {
+  function renderRequestPreviewCellMarkup(asset, inMosaic, firstRow, favoritesView) {
     var medium = requestOptionPreviewUrl(asset)
     if (!medium) return ""
     var small = portraitDelivery.resolve(String((asset && asset.small_url) || "").trim())
@@ -6361,7 +6361,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
           " 192w, " +
           esc(medium) +
           ' 384w" sizes="auto, ' +
-          (inMosaic ? "(max-width: 899px) 23vw, 6.5rem" : "(max-width: 899px) 46vw, 13rem") +
+          (inMosaic
+            ? "(max-width: 899px) 23vw, 6.5rem"
+            : favoritesView
+              ? "(max-width: 899px) 46vw, 9.25rem"
+              : "(max-width: 899px) 46vw, 13rem") +
           '"'
         : "") +
       ' alt="" loading="lazy" decoding="async"' +
@@ -6617,7 +6621,12 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     var art = shown.length
       ? shown
           .map(function (asset) {
-            return renderRequestPreviewCellMarkup(asset, shown.length > 1, firstRow)
+            return renderRequestPreviewCellMarkup(
+              asset,
+              shown.length > 1,
+              firstRow,
+              Boolean(favoritesCtx && favoritesCtx.favoritesView),
+            )
           })
           .join("")
       : '<span class="icono-request-card-empty">' +
@@ -9267,6 +9276,9 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         if (!requestView) requestView = emulsionFavorites.ids().length ? "favorites" : "all"
         filteredOptions = styleGridOptions(renderQuery, loadedOptions)
         rememberRequestOptions(filteredOptions)
+        // The column width depends on the view, so set it before measuring
+        // how many cards make up the first row.
+        results.classList.toggle("is-favorites-view", requestView === "favorites")
         // The first row is what the reader sees first, so its files go first.
         var columns =
           String(getComputedStyle(results).gridTemplateColumns || "")
@@ -9294,7 +9306,6 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
                 : "No styles to show.") +
             "</p>"
         }
-        results.classList.toggle("is-favorites-view", requestView === "favorites")
         results.innerHTML = html
         watchRequestPreviewPlaceholders()
         results.removeAttribute("aria-busy")
