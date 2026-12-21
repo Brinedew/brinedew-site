@@ -7,6 +7,7 @@ import {
 } from "./generated/pdfjs/pdf.mjs"
 import {
   EventBus,
+  LinkTarget,
   PDFFindController,
   PDFLinkService,
   PDFViewer,
@@ -44,15 +45,13 @@ const zoomValue = document.getElementById("zoom-value")
 const filenameElement = document.getElementById("reader-filename")
 const pageNumberElement = document.getElementById("page-number")
 const pageCountElement = document.getElementById("page-count")
-const findForm = document.getElementById("find-form")
-const findInput = document.getElementById("find-query")
-const findCount = document.getElementById("find-count")
-const findPreviousButton = document.getElementById("find-previous")
-const findNextButton = document.getElementById("find-next")
 
 const eventBus = new EventBus()
-const linkService = new PDFLinkService({ eventBus })
-const findController = new PDFFindController({ eventBus, linkService })
+const linkService = new PDFLinkService({
+  eventBus,
+  externalLinkTarget: LinkTarget.BLANK,
+})
+const findController = new PDFFindController({ eventBus, linkService, delay: 100 })
 const pdfViewer = new PDFViewer({
   container,
   viewer: viewerElement,
@@ -130,7 +129,6 @@ const documentControls = [
   document.getElementById("zoom-in"),
   document.getElementById("fit-page"),
   document.getElementById("rotate"),
-  document.getElementById("find-toggle"),
 ]
 
 function setProgress(loaded = 0, total = 0) {
@@ -176,6 +174,9 @@ function setReaderReady() {
   setControlsEnabled(true)
   nativeViewerButton.hidden = !ownedPdfSource
   setStatus("")
+  if (!document.activeElement || document.activeElement === document.body) {
+    container.focus({ preventScroll: true })
+  }
 }
 
 function setReaderEmpty() {
@@ -629,10 +630,10 @@ function refreshZoomOutput() {
 }
 
 eventBus.on("pagesinit", () => {
-  pdfViewer.currentScaleValue = "page-fit"
+  if (!location.hash) pdfViewer.currentScaleValue = "auto"
   observePages()
   refreshZoomOutput()
-  if (waitingForFirstPage) setReaderLoading("Rendering first page…")
+  if (waitingForFirstPage) setReaderLoading("Rendering PDF…")
 })
 
 eventBus.on("pagechanging", ({ pageNumber }) => {
@@ -645,7 +646,7 @@ eventBus.on("pagerendered", ({ pageNumber }) => {
   state.rendered = true
   state.visible = pageIsInWorkingSet(state.pageElement)
   if (state.visible) void scanPage(Number(pageNumber))
-  if (waitingForFirstPage && Number(pageNumber) === 1) {
+  if (waitingForFirstPage) {
     waitingForFirstPage = false
     setReaderReady()
   }
@@ -661,7 +662,10 @@ eventBus.on("textlayerrendered", ({ pageNumber }) => {
 
 eventBus.on("scalechanging", () => {
   closeActiveCard()
-  for (const state of pageState.values()) state.renderRevision += 1
+  for (const [pageNumber, state] of pageState) {
+    state.renderRevision += 1
+    removePageAnchors(pageNumber)
+  }
   window.requestAnimationFrame(refreshZoomOutput)
 })
 
@@ -677,7 +681,10 @@ eventBus.on("optionalcontentconfigchanged", () => {
 
 eventBus.on("rotationchanging", () => {
   closeActiveCard()
-  for (const state of pageState.values()) state.renderRevision += 1
+  for (const [pageNumber, state] of pageState) {
+    state.renderRevision += 1
+    removePageAnchors(pageNumber)
+  }
 })
 
 function transitionActiveAnchor(next, relatedTarget = null) {
@@ -767,7 +774,7 @@ async function loadPdf(bytes, name = "document.pdf") {
   pendingPasswordUpdate = null
   document.title = `${sourceName} — Iconoplasm Reader`
   waitingForFirstPage = true
-  setReaderLoading("Rendering first page…")
+  setReaderLoading("Rendering PDF…")
   pdfViewer.setDocument(pdfDocument)
   linkService.setDocument(pdfDocument, null)
   readerControls.setDocument(pdfDocument)
@@ -873,62 +880,6 @@ document.getElementById("rotate").addEventListener("click", () => {
 })
 document.getElementById("fit-page").addEventListener("click", () => {
   pdfViewer.currentScaleValue = "page-fit"
-})
-function dispatchFind(findPrevious = false) {
-  const query = findInput.value
-  if (!query) {
-    findCount.value = ""
-    return
-  }
-  eventBus.dispatch("find", {
-    source: window,
-    type: "",
-    query,
-    phraseSearch: true,
-    caseSensitive: false,
-    entireWord: false,
-    highlightAll: true,
-    findPrevious,
-  })
-}
-
-findForm.addEventListener("submit", (event) => {
-  event.preventDefault()
-  dispatchFind(false)
-})
-findInput.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter") return
-  event.preventDefault()
-  dispatchFind(event.shiftKey)
-})
-findInput.addEventListener("input", () => dispatchFind(false))
-findPreviousButton.addEventListener("click", () => dispatchFind(true))
-findNextButton.addEventListener("click", () => dispatchFind(false))
-eventBus.on("updatefindmatchescount", ({ matchesCount }) => {
-  const { current = 0, total = 0 } = matchesCount || {}
-  findCount.value = total ? `${current} / ${total}` : "0 / 0"
-})
-eventBus.on("updatefindcontrolstate", ({ matchesCount }) => {
-  const { current = 0, total = 0 } = matchesCount || {}
-  findCount.value = total ? `${current} / ${total}` : "0 / 0"
-})
-
-function toggleFind(forceOpen) {
-  const nextOpen = typeof forceOpen === "boolean" ? forceOpen : findForm.hidden
-  findForm.hidden = !nextOpen
-  if (nextOpen) {
-    findInput.focus()
-    findInput.select()
-  }
-}
-
-document.getElementById("find-toggle").addEventListener("click", () => toggleFind())
-document.addEventListener("keydown", (event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
-    event.preventDefault()
-    toggleFind(true)
-  }
-  if (event.key === "Escape" && !findForm.hidden) toggleFind(false)
 })
 
 downloadButton.addEventListener("click", () => {

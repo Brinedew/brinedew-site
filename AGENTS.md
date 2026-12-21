@@ -50,6 +50,24 @@ output roots and never replace real release artifacts. Store submission consumes
 the verified immutable bundle for one exact tagged commit; it must not rebuild
 current `main` under an already approved version. Preserve the human GUI gate.
 
+The owner deploys **all three stores simultaneously (Chrome, Edge, and Firefox)**
+by pressing the human release button in the Iconoplasm Workstation
+(`D:\Coding\Iconoplasm\src\workstation_api\services\store_release.py`). That
+button requires `iconoplasm-extension/` to have **no uncommitted changes** on
+`main` (it pushes local `main` and runs `publish-iconoplasm-stores.yml` for all
+three stores). After any extension modification:
+
+- Verify packaging for all three browser targets (`package:iconoplasm-extension`,
+  `package:iconoplasm-edge`, `package:iconoplasm-firefox`) and run the unit +
+  Firefox PDF E2E tests (the shared PDF reader runs across Chrome, Edge, and
+  Firefox; the automated live-browser E2E suite happens to use Firefox).
+- Commit the extension changes to `main` once verified (or explicitly tell the
+  owner why they are not committed yet).
+- End with an explicit **Workstation deploy status: READY / NOT READY** line so
+  the owner always knows immediately whether it is safe to press the
+  simultaneous 3-store release button (and include short ready-to-paste patch
+  notes when READY).
+
 This `AGENTS.md` is loaded automatically when work happens inside `D:\Coding\Website\`. Root `D:\Coding\AGENTS.md` rules still apply — these are project-specific additions.
 
 ## Pull requests from feature worktrees

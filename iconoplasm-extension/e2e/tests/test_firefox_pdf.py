@@ -5,6 +5,7 @@ from pathlib import Path
 from selenium.common.exceptions import JavascriptException, TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -456,4 +457,257 @@ def test_card_keeps_focus_when_its_iframe_is_focused(firefox, pdf_server) -> Non
         "message": "the card closed when its iframe took focus",
         "documentHasFocus": driver.execute_script("return document.hasFocus()"),
         "activeElement": driver.execute_script("return document.activeElement?.tagName"),
+    }
+
+
+def _find_match_snapshot(driver) -> dict:
+    return driver.execute_script(
+        """
+        const form = document.getElementById("find-form");
+        const input = document.getElementById("find-query");
+        const count = document.getElementById("find-count");
+        const prev = document.getElementById("find-previous");
+        const next = document.getElementById("find-next");
+        const highlights = document.querySelectorAll(".textLayer .highlight");
+        const selected = document.querySelector(".textLayer .highlight.selected");
+        const selectedPage = selected?.closest(".page")?.dataset?.pageNumber || null;
+        return {
+          open: !form.hidden,
+          query: input.value,
+          count: (count.textContent || "").trim(),
+          state: form.dataset.findState || null,
+          prevDisabled: prev.disabled,
+          nextDisabled: next.disabled,
+          highlightCount: highlights.length,
+          selectedText: selected?.textContent || null,
+          selectedPage,
+          selectedTop: selected ? Math.round(selected.getBoundingClientRect().top) : null,
+        };
+        """
+    )
+
+
+def test_pdf_find_navigates_clears_highlights_and_supports_options(
+    firefox, pdf_server, artifacts: Path
+) -> None:
+    driver, runtime_uuid = firefox
+    driver.get(f"{pdf_server.origin}/form/post.html")
+    set_pdf_highlighting(driver, runtime_uuid, True)
+    driver.get(f"{pdf_server.origin}/pdf/get.pdf")
+    wait_for_reader(driver, runtime_uuid)
+    wait(
+        driver,
+        lambda current: current.find_element(
+            By.CSS_SELECTOR, '.page[data-loaded="true"] .textLayer'
+        ),
+        timeout=60,
+    )
+
+    # Open Find bar via Ctrl+F and verify focus lands in the query input.
+    ActionChains(driver).key_down(Keys.CONTROL).send_keys("f").key_up(Keys.CONTROL).perform()
+    wait(driver, lambda current: _find_match_snapshot(current)["open"] is True)
+    assert driver.execute_script("return document.activeElement?.id") == "find-query"
+
+    find_input = driver.find_element(By.ID, "find-query")
+    find_input.send_keys("BRCA1")
+
+    def has_multiple_matches(current) -> bool:
+        snap = _find_match_snapshot(current)
+        if "/" not in snap["count"]:
+            return False
+        cur_str, tot_str = [part.strip() for part in snap["count"].split("/", 1)]
+        return (
+            cur_str.isdigit()
+            and tot_str.isdigit()
+            and int(cur_str) == 1
+            and int(tot_str) >= 3
+            and snap["highlightCount"] > 0
+            and snap["selectedText"] is not None
+        )
+
+    wait(driver, has_multiple_matches, timeout=30)
+    first = _find_match_snapshot(driver)
+    total = int(first["count"].split("/", 1)[1].strip())
+    assert first["prevDisabled"] is False
+    assert first["nextDisabled"] is False
+    capture(driver, artifacts / "firefox-pdf-find-active.png")
+
+    # Next arrow advances from 1 / N to 2 / N (previously reset back to 1 / N).
+    driver.find_element(By.ID, "find-next").click()
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"2 / {total}")
+
+    # Enter in the input advances to 3 / N.
+    find_input.click()
+    find_input.send_keys(Keys.ENTER)
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"3 / {total}")
+
+    # Previous arrow steps back to 2 / N.
+    driver.find_element(By.ID, "find-previous").click()
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"2 / {total}")
+
+    # Shift+Enter in the input steps back to 1 / N, and once more wraps to N / N.
+    find_input.click()
+    ActionChains(driver).key_down(Keys.SHIFT).send_keys(Keys.ENTER).key_up(Keys.SHIFT).perform()
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"1 / {total}")
+    ActionChains(driver).key_down(Keys.SHIFT).send_keys(Keys.ENTER).key_up(Keys.SHIFT).perform()
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"{total} / {total}")
+
+    # F3 wraps forward back to 1 / N.
+    ActionChains(driver).send_keys(Keys.F3).perform()
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"1 / {total}")
+
+    # Match case filters out uppercase BRCA1 when searching lowercase "brca1".
+    find_input.send_keys(Keys.CONTROL, "a")
+    find_input.send_keys("brca1")
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"1 / {total}")
+    driver.find_element(By.ID, "find-match-case").click()
+    wait(
+        driver,
+        lambda current: (
+            _find_match_snapshot(current)["state"] == "not-found"
+            and _find_match_snapshot(current)["count"] == "0 / 0"
+            and _find_match_snapshot(current)["highlightCount"] == 0
+        ),
+    )
+    # Turning Match case back off restores matches.
+    driver.find_element(By.ID, "find-match-case").click()
+    wait(driver, lambda current: _find_match_snapshot(current)["count"] == f"1 / {total}")
+
+    # Erasing the query must immediately clear every highlight and the counter.
+    find_input.send_keys(Keys.CONTROL, "a")
+    find_input.send_keys(Keys.BACKSPACE)
+    wait(
+        driver,
+        lambda current: (
+            _find_match_snapshot(current)["query"] == ""
+            and _find_match_snapshot(current)["highlightCount"] == 0
+            and _find_match_snapshot(current)["count"] == ""
+        ),
+    )
+    cleared = _find_match_snapshot(driver)
+    assert cleared["prevDisabled"] is True
+    assert cleared["nextDisabled"] is True
+
+    # Nonexistent query reports 0 / 0 not-found and disables navigation arrows.
+    find_input.send_keys("zzznohit999")
+    wait(
+        driver,
+        lambda current: (
+            _find_match_snapshot(current)["state"] == "not-found"
+            and _find_match_snapshot(current)["count"] == "0 / 0"
+        ),
+    )
+    not_found = _find_match_snapshot(driver)
+    assert not_found["prevDisabled"] is True
+    assert not_found["nextDisabled"] is True
+    assert not_found["highlightCount"] == 0
+
+    # Escape closes the find bar and clears highlights; Ctrl+F re-opens and restores them.
+    find_input.send_keys(Keys.CONTROL, "a")
+    find_input.send_keys("BRCA1")
+    wait(driver, lambda current: _find_match_snapshot(current)["highlightCount"] > 0)
+    find_input.send_keys(Keys.ESCAPE)
+    wait(
+        driver,
+        lambda current: (
+            _find_match_snapshot(current)["open"] is False
+            and _find_match_snapshot(current)["highlightCount"] == 0
+        ),
+    )
+    ActionChains(driver).key_down(Keys.CONTROL).send_keys("f").key_up(Keys.CONTROL).perform()
+    wait(
+        driver,
+        lambda current: (
+            _find_match_snapshot(current)["open"] is True
+            and _find_match_snapshot(current)["highlightCount"] > 0
+        ),
+    )
+
+    # Light-page highlights use multiply so black ink stays sharp; dark-page theme switches to screen.
+    blend_modes = driver.execute_script(
+        """
+        const layer = document.querySelector(".pdfViewer .textLayer");
+        const lightBlend = getComputedStyle(layer).mixBlendMode;
+        document.documentElement.dataset.pageTheme = "dark";
+        const darkBlend = getComputedStyle(layer).mixBlendMode;
+        delete document.documentElement.dataset.pageTheme;
+        return { lightBlend, darkBlend };
+        """
+    )
+    assert blend_modes == {"lightBlend": "multiply", "darkBlend": "screen"}
+
+
+def test_pdf_reader_navigation_zoom_and_hash_reload(
+    firefox, pdf_server, request
+) -> None:
+    driver, runtime_uuid = firefox
+    paper = Path(request.config.getoption("--paper")).resolve()
+    driver.get(f"{pdf_server.origin}/form/post.html")
+    set_pdf_highlighting(driver, runtime_uuid, True)
+    driver.get(f"{pdf_server.origin}/pdf/get.pdf")
+    wait_for_reader(driver, runtime_uuid)
+    wait(
+        driver,
+        lambda current: current.execute_script(
+            "return document.body.dataset.readerState === 'ready'"
+        ),
+        timeout=60,
+    )
+
+    # ArrowDown scrolls smoothly on page 1 instead of warping straight to page 2.
+    before_scroll = driver.execute_script(
+        """
+        const c = document.getElementById("viewerContainer");
+        c.focus({ preventScroll: true });
+        return { scrollTop: c.scrollTop, page: Number(document.getElementById("page-number").value) };
+        """
+    )
+    assert before_scroll["page"] == 1
+    ActionChains(driver).send_keys(Keys.ARROW_DOWN).perform()
+    wait(
+        driver,
+        lambda current: current.execute_script(
+            "return document.getElementById('viewerContainer').scrollTop"
+        )
+        > before_scroll["scrollTop"],
+    )
+    assert driver.execute_script("return Number(document.getElementById('page-number').value)") == 1
+
+    # Ctrl++ zooms the PDF viewer itself and Ctrl+0 resets to auto.
+    initial_zoom = driver.execute_script("return document.getElementById('zoom-value').textContent")
+    ActionChains(driver).key_down(Keys.CONTROL).send_keys("=").key_up(Keys.CONTROL).perform()
+    wait(
+        driver,
+        lambda current: current.execute_script("return document.getElementById('zoom-value').textContent")
+        != initial_zoom,
+    )
+    zoomed_in = driver.execute_script("return document.getElementById('zoom-value').textContent")
+    assert int(zoomed_in.rstrip("%")) > int(initial_zoom.rstrip("%"))
+
+    # Opening a PDF with a non-first page hash must still become ready and keep page + zoom.
+    driver.get(f"moz-extension://{runtime_uuid}/pdf-reader.html#page=5&zoom=140&rotation=0")
+    wait_for_reader(driver, runtime_uuid)
+    driver.find_element(By.ID, "pdf-file").send_keys(str(paper))
+    wait(
+        driver,
+        lambda current: current.execute_script(
+            "return document.body.dataset.readerState === 'ready'"
+        ),
+        timeout=60,
+    )
+    restored = driver.execute_script(
+        """
+        return {
+          page: Number(document.getElementById("page-number").value),
+          zoom: document.getElementById("zoom-value").textContent,
+          findDisabled: document.getElementById("find-toggle").disabled,
+          statusHidden: document.getElementById("reader-status").hidden,
+        };
+        """
+    )
+    assert restored == {
+        "page": 5,
+        "zoom": "140%",
+        "findDisabled": False,
+        "statusHidden": True,
     }
