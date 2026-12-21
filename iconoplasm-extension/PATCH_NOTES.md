@@ -12,6 +12,11 @@ draft: false
 
 ## Unreleased
 
+## 0.5.17 - 2026-12-21
+
+- Fixed bugs in PDF viewer Ctrl+F: fixed match stepping (arrows, Enter/Shift+Enter, F3, Ctrl+G), instant highlight clearing when erasing or closing search, Match Case and Whole Words toggles, floating find bar, and crisp ink-preserving highlight blending
+- Improved PDF reader scrolling, Ctrl+zoom/wheel zoom, default zoom, external link handling, and reloading on later pages
+
 ## 0.5.16 - 2026-12-17
 
 - Improved performance on pages with hundreds of highlights
