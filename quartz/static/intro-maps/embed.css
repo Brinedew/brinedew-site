@@ -89,3 +89,289 @@
   border: 0;
   background: #ffffff;
 }
+
+/* ============================================================================
+   Intro Archetype: 3-column (Lead + Ch. 1) -> 2-column Sticky Stage (Ch. 2+)
+   Widescreen desktop (>= 1200px) only; tablet & mobile stay single-column inline.
+   ============================================================================ */
+
+/* Draft-locked stage stays hidden until draftGate.inline.ts adds body.draft-unlocked */
+.intro-stage.draft-locked {
+  display: none;
+}
+
+body.draft-unlocked .intro-stage.draft-locked {
+  display: block;
+}
+
+.intro-stage {
+  grid-area: grid-intro-stage;
+  width: 100%;
+  min-width: 0;
+}
+
+.intro-stage-rail {
+  display: none;
+}
+
+.intro-stage-article {
+  min-width: 0;
+}
+
+.intro-stage-prose {
+  min-width: 0;
+}
+
+.intro-chapter-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--essay-block-gap, 1.05em);
+}
+
+.intro-chapter-section > * {
+  margin: 0;
+}
+
+.intro-chapter-section > h2 {
+  padding-top: 0.85em;
+  line-height: 1.25;
+}
+
+.intro-chapter-section:first-child > h2:first-child {
+  padding-top: 0;
+}
+
+.intro-chapter-section > h3 {
+  padding-top: 0.6em;
+  line-height: 1.3;
+}
+
+.intro-chapter-section > :is(h4, h5, h6) {
+  padding-top: 0.4em;
+  line-height: 1.35;
+}
+
+.intro-stage-after {
+  margin-bottom: 1.5rem;
+}
+
+@media all and (max-width: 799px) {
+  body.intro-has-stage .page > #quartz-body {
+    grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas:
+      "grid-sidebar-left"
+      "grid-header"
+      "grid-center"
+      "grid-intro-stage"
+      "grid-sidebar-right"
+      "grid-footer";
+  }
+}
+
+@media all and (min-width: 800px) and (max-width: 1199px) {
+  body.intro-has-stage .page > #quartz-body {
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-intro-stage"
+      "grid-sidebar-left grid-sidebar-right"
+      "grid-sidebar-left grid-footer";
+  }
+}
+
+@media all and (min-width: 1200px) {
+  /* Allow position: sticky inside .intro-stage-rail to work cleanly */
+  html:has(body.intro-has-stage) {
+    overflow-x: clip;
+  }
+
+  /* Band 1 (rows 1-2): normal 3-column layout for Lead + Chapter 1.
+     Sidebars span ONLY rows 1-2, so they naturally unstick & scroll away as Chapter 2 enters.
+     Band 2 (row 3): full-width 2-column scrollytelling split for Chapter 2+. */
+  body.intro-has-stage .page > #quartz-body {
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "grid-sidebar-left grid-header grid-sidebar-right"
+      "grid-sidebar-left grid-center grid-sidebar-right"
+      "grid-intro-stage grid-intro-stage grid-intro-stage"
+      "grid-footer grid-footer grid-footer";
+  }
+
+  body.intro-has-stage .intro-stage {
+    margin-top: 1.5rem;
+    padding: 2rem 2rem 1rem;
+    border-top: 1px solid var(--lightgray, #e2e8f0);
+    box-sizing: border-box;
+  }
+
+  body.intro-has-stage .intro-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(450px, 43%) minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  /* On widescreen desktop, the sticky right rail owns the chapter Grand Map;
+     hide duplicate inline Grand Maps inside Chapter 2+ prose. */
+  body.intro-has-stage .intro-stage-prose .intro-map-wrap {
+    display: none;
+  }
+
+  /* Keep generous breathing room between chapters so the scroll boundary feels intentional */
+  body.intro-has-stage .intro-chapter-section + .intro-chapter-section {
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--lightgray, #cbd5e1) 55%, transparent);
+  }
+
+  body.intro-has-stage .intro-stage-rail {
+    display: block;
+    position: sticky;
+    top: 1.25rem;
+    align-self: start;
+    min-width: 0;
+  }
+
+  body.intro-has-stage .intro-stage-card {
+    display: flex;
+    flex-direction: column;
+    height: min(calc(100vh - 2.5rem), 780px);
+    border: 1px solid var(--lightgray, #e2e8f0);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  :root[saved-theme="dark"] body.intro-has-stage .intro-stage-card {
+    border-color: rgba(148, 163, 184, 0.28);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  }
+
+  body.intro-has-stage .intro-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding: 0.45rem 0.75rem;
+    background: var(--lightgray, #f1f5f9);
+    color: var(--darkgray, #334155);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    font-size: 0.78rem;
+    line-height: 1.25;
+    flex: 0 0 auto;
+  }
+
+  :root[saved-theme="dark"] body.intro-has-stage .intro-stage-bar {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-bottom-color: rgba(148, 163, 184, 0.22);
+  }
+
+  body.intro-has-stage .intro-stage-title {
+    font-weight: 600;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body.intro-has-stage .intro-stage-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  body.intro-has-stage .intro-stage-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding-right: 0.25rem;
+    border-right: 1px solid rgba(148, 163, 184, 0.3);
+  }
+
+  body.intro-has-stage .intro-stage-pill {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    opacity: 0.65;
+    border-radius: 5px;
+    padding: 0.14rem 0.42rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      opacity 140ms ease;
+  }
+
+  body.intro-has-stage .intro-stage-pill:hover {
+    opacity: 1;
+    background: rgba(148, 163, 184, 0.16);
+  }
+
+  body.intro-has-stage .intro-stage-pill[aria-current="true"] {
+    opacity: 1;
+    background: var(--secondary, #0f766e);
+    color: #ffffff;
+  }
+
+  :root[saved-theme="dark"] body.intro-has-stage .intro-stage-pill[aria-current="true"] {
+    background: #0f766e;
+    color: #ffffff;
+  }
+
+  body.intro-has-stage .intro-stage-viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #ffffff;
+  }
+
+  body.intro-has-stage .intro-stage-pane {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+  }
+
+  body.intro-has-stage .intro-stage-pane.is-active {
+    display: flex;
+  }
+
+  body.intro-has-stage .intro-stage-pane iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #ffffff;
+  }
+
+  body.intro-has-stage .intro-stage-pane img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  body.intro-has-stage .intro-stage-after {
+    max-width: 660px;
+    margin: 2.5rem auto 0;
+  }
+
+  body.intro-has-stage .page > #quartz-body > footer {
+    max-width: 660px;
+    margin: 1rem auto 2rem;
+  }
+}

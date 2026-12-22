@@ -11,8 +11,12 @@
   } catch (e) {
     isEmbedded = true
   }
+  var isStage = isEmbedded && /[?&]stage=1(?:&|$)/.test(location.search)
   if (isEmbedded) {
     document.documentElement.classList.add("is-embedded")
+  }
+  if (isStage) {
+    document.documentElement.classList.add("is-stage")
   }
 
   function findMainSvg() {
@@ -161,7 +165,7 @@
   }
 
   function postHeight() {
-    if (!isEmbedded) return
+    if (!isEmbedded || isStage) return
     var body = document.body
     if (!body) return
     var rectH = Math.ceil(body.getBoundingClientRect().height)
@@ -179,6 +183,7 @@
 
   function init() {
     var svg = findMainSvg()
+    if (svg) svg.classList.add("intro-main-svg")
     var headerInfo = classifyHeader()
     wireControlsAndIconoplasm(svg, headerInfo)
     postHeight()

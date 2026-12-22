@@ -131,3 +131,55 @@ svg.intro-hgnc-universal .intro-hgnc-box {
   border-color: #0f766e;
   color: #ffffff;
 }
+
+/* Sticky split-screen stage mode (?stage=1): scale the full pathway diagram cleanly
+   inside the sticky viewport card with zero inner scrollbars or bottom clipping. */
+html.is-stage,
+html.is-stage body {
+  height: 100% !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.is-stage header.intro-header-has-controls,
+html.is-stage .intro-map-subbar {
+  flex: 0 0 auto !important;
+}
+
+html.is-stage main,
+html.is-stage body > div:not(.intro-map-subbar):not([id*="tooltip"]):not([class*="tooltip"]) {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 6px 8px 8px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+html.is-stage main > div,
+html.is-stage main > section {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+html.is-stage svg.intro-main-svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  display: block !important;
+}

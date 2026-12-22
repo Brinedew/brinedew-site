@@ -520,6 +520,10 @@ export function renderPage(
     componentData.ctx.argv.serve || !cfg.baseUrl
       ? ""
       : new URL(`https://${cfg.baseUrl}`).pathname.replace(/\/$/, "")
+  const wikiClass =
+    typeof componentData.fileData.frontmatter?.class === "string"
+      ? componentData.fileData.frontmatter.class.trim()
+      : undefined
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
@@ -527,6 +531,7 @@ export function renderPage(
         data-slug={slug}
         data-basepath={basePath}
         data-page-draft={isDraftPage ? "true" : undefined}
+        data-wiki-class={wikiClass || undefined}
       >
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>

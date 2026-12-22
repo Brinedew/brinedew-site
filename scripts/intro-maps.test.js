@@ -36,6 +36,10 @@ test("intro-maps shared runtime, stylesheets, and manifest exist with zero local
     false,
     "embed.js should use the dynamic chapter heading rather than verbose boilerplate",
   )
+  assert.ok(
+    embedJs.includes("setupIntroStage") && embedJs.includes('dataset.wikiClass !== "Intro"'),
+    "embed.js must scope the desktop 3-to-2 sticky stage strictly to Intro wiki pages",
+  )
 })
 
 test("every manifest entry has valid interactive HTML, static SVG, small.webp CDN portraits, and zero syntax errors", () => {
