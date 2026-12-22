@@ -11,11 +11,11 @@ function rule(selector: string): string {
   return match[1]
 }
 
-test("essay rhythm has explicit leading and parent-owned block gaps", () => {
+test("essay rhythm has explicit LessWrong-matched leading and parent-owned block gaps", () => {
   const essay = rule(".markdown-preview-view.markdown-rendered")
-  assert.match(essay, /--essay-leading:\s*1\.85rem;/)
-  assert.match(essay, /--essay-block-gap:\s*0\.7em;/)
-  assert.match(essay, /--essay-caption-gap:\s*0\.35em;/)
+  assert.match(essay, /--essay-leading:\s*1\.44em;/)
+  assert.match(essay, /--essay-block-gap:\s*1\.05em;/)
+  assert.match(essay, /--essay-caption-gap:\s*0\.45em;/)
   assert.match(essay, /gap:\s*var\(--essay-block-gap\);/)
   assert.match(essay, /line-height:\s*var\(--essay-leading\);/)
   assert.match(essay, /font-kerning:\s*normal;/)
@@ -23,6 +23,11 @@ test("essay rhythm has explicit leading and parent-owned block gaps", () => {
 
   const prose = rule(".markdown-preview-view.markdown-rendered :is(p, li, blockquote)")
   assert.match(prose, /line-height:\s*var\(--essay-leading\);/)
+
+  const unlockedDraft = rule(".draft-unlocked .draft-locked")
+  assert.match(unlockedDraft, /display:\s*flex;/)
+  assert.match(unlockedDraft, /flex-direction:\s*column;/)
+  assert.match(unlockedDraft, /gap:\s*var\(--essay-block-gap/)
 })
 
 test("raised and lowered inline annotations cannot enlarge a prose line box", () => {
