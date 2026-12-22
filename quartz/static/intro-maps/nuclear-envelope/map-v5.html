@@ -1,0 +1,2071 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Map — Chapter 5: The Pulling Cable and the Fat Shelf</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <style>
+      :root {
+        --teal-main: #0f766e;
+        --teal-dark: #0f5c55;
+        --terra-main: #c2410c;
+        --terra-dark: #9a3412;
+        --ink: #0f172a;
+        --muted: #475569;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: #ffffff;
+        color: var(--ink);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Slim, clean top header bar */
+      .top-bar {
+        width: 100%;
+        max-width: 1044px;
+        margin: 12px auto 10px;
+        padding: 10px 18px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 20px;
+      }
+
+      .title-main {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+
+      .toggles-group {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      /* Global toggle switches */
+      .toggle-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #334155;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .toggle-input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .toggle-track {
+        position: relative;
+        width: 36px;
+        height: 20px;
+        background: #cbd5e1;
+        border-radius: 999px;
+        transition: background-color 0.2s ease;
+      }
+
+      .toggle-thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        background: #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+        transition: transform 0.2s ease;
+      }
+
+      .toggle-input:checked + .toggle-track {
+        background: var(--teal-main);
+      }
+
+      .toggle-input:checked + .toggle-track .toggle-thumb {
+        transform: translateX(16px);
+      }
+
+      .toggle-input:focus-visible + .toggle-track {
+        outline: 2px solid var(--teal-main);
+        outline-offset: 2px;
+      }
+
+      /* Centered responsive SVG container */
+      .canvas-shell {
+        width: 100%;
+        max-width: 1044px;
+        padding: 0 12px 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .svg-frame {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        overflow: hidden;
+      }
+
+      svg#grand-map {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+      }
+
+      /* Smooth transitions for interactive states */
+      .map-node,
+      .map-pill,
+      .territory,
+      .map-edge,
+      .edge-pip {
+        transition:
+          opacity 0.22s ease,
+          filter 0.22s ease;
+      }
+
+      /* Subtle hover zoom on protein nodes */
+      .protein-inner {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .map-node,
+      .map-pill {
+        cursor: pointer;
+      }
+
+      .map-node:hover .protein-inner {
+        transform: scale(1.03);
+      }
+
+      /* HGNC box toggle state */
+      .hgnc-box {
+        display: none;
+      }
+
+      svg.hgnc-mode .portrait-view {
+        display: none;
+      }
+
+      svg.hgnc-mode .hgnc-box {
+        display: inline;
+      }
+
+      /* Chapter focus mode (default ON) */
+      svg.chapter-focus .settled {
+        opacity: 0.55;
+      }
+
+      svg:not(.chapter-focus) .settled {
+        opacity: 1;
+      }
+
+      svg:not(.chapter-focus) .edge-pip {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Edge hover & spotlight highlight */
+      .map-edge {
+        cursor: pointer;
+      }
+
+      .edge-stroke {
+        transition:
+          stroke-width 0.18s ease,
+          filter 0.18s ease;
+      }
+
+      .map-edge:hover .edge-stroke,
+      .map-edge.is-spotlight .edge-stroke {
+        stroke-width: 3.4;
+        filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.22));
+      }
+
+      /* Pip hover & active state */
+      .edge-pip {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 0.18s ease,
+          opacity 0.22s ease;
+      }
+
+      .edge-pip:hover,
+      .edge-pip.is-spotlight {
+        transform: scale(1.16);
+      }
+
+      /* Spotlight dimming (non-spotlighted elements to 0.22) */
+      svg.spotlight-active .map-node:not(.is-spotlight),
+      svg.spotlight-active .map-pill:not(.is-spotlight),
+      svg.spotlight-active .map-edge:not(.is-spotlight),
+      svg.spotlight-active .edge-pip:not(.is-spotlight) {
+        opacity: 0.22 !important;
+      }
+
+      svg.spotlight-active .is-spotlight {
+        opacity: 1 !important;
+      }
+
+      /* Compact floating one-sentence tooltip */
+      #map-tooltip {
+        position: fixed;
+        z-index: 50;
+        pointer-events: none;
+        max-width: 320px;
+        padding: 8px 12px;
+        background: rgba(15, 23, 42, 0.94);
+        color: #f8fafc;
+        font-size: 12.5px;
+        line-height: 1.4;
+        font-weight: 500;
+        border-radius: 10px;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.14s ease,
+          transform 0.14s ease;
+      }
+
+      #map-tooltip.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body>
+    <!-- Slim Top Header Bar -->
+    <header class="top-bar" role="banner">
+      <h1 class="title-main">Grand Map — Chapter 5: The Pulling Cable and the Fat Shelf</h1>
+
+      <div class="toggles-group">
+        <label class="toggle-label" for="toggle-hgnc">
+          <input type="checkbox" id="toggle-hgnc" class="toggle-input" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span>HGNC boxes</span>
+        </label>
+
+        <label class="toggle-label" for="toggle-focus">
+          <input type="checkbox" id="toggle-focus" class="toggle-input" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span>Chapter focus</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Centered Responsive Inline DOM SVG Map -->
+    <main class="canvas-shell">
+      <div class="svg-frame">
+        <svg
+          id="grand-map"
+          class="chapter-focus"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 0 1020 820"
+          width="1020"
+          height="820"
+          role="img"
+          aria-label="Interactive Grand Map for Chapter 5: The Pulling Cable and the Fat Shelf"
+        >
+          <defs>
+            <!-- Restrained arrowheads matching source faction hues -->
+            <marker
+              id="arr-teal"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#0f766e" />
+            </marker>
+            <marker
+              id="arr-terra"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#c2410c" />
+            </marker>
+          </defs>
+
+          <!-- White canvas background -->
+          <rect x="0" y="0" width="1020" height="820" fill="#ffffff" />
+
+          <!-- 1. FACTION BACKDROPS (Soft Borderless Tint Washes) -->
+          <g id="factions">
+            <rect x="10" y="10" width="772" height="788" rx="16" fill="#eef7f6" />
+            <text
+              x="24"
+              y="30"
+              font-size="13"
+              font-weight="800"
+              letter-spacing="1.2"
+              fill="#0f5c55"
+            >
+              RENEWAL &amp; INTEGRITY
+            </text>
+
+            <rect x="794" y="10" width="216" height="788" rx="16" fill="#fdf2ef" />
+            <text
+              x="808"
+              y="30"
+              font-size="13"
+              font-weight="800"
+              letter-spacing="1.2"
+              fill="#9a3412"
+            >
+              STRAIN &amp; ARREST
+            </text>
+          </g>
+
+          <!-- 2. COMPARTMENT DIVIDERS -->
+          <g id="compartments" pointer-events="none">
+            <text
+              x="24"
+              y="54"
+              font-size="10.5"
+              font-weight="700"
+              letter-spacing="1"
+              fill="#527976"
+            >
+              CYTOPLASM
+            </text>
+            <!-- Outer Nuclear Membrane (dashed) -->
+            <line
+              x1="18"
+              y1="206"
+              x2="1002"
+              y2="206"
+              stroke="#94a3b8"
+              stroke-width="2"
+              stroke-dasharray="8 5"
+            />
+            <text
+              x="24"
+              y="224"
+              font-size="10.5"
+              font-weight="700"
+              letter-spacing="1"
+              fill="#527976"
+            >
+              NUCLEAR ENVELOPE
+            </text>
+            <!-- Inner Nuclear Membrane (solid) -->
+            <line x1="18" y1="402" x2="1002" y2="402" stroke="#64748b" stroke-width="2.4" />
+            <text
+              x="24"
+              y="422"
+              font-size="10.5"
+              font-weight="700"
+              letter-spacing="1"
+              fill="#527976"
+            >
+              NUCLEOPLASM
+            </text>
+          </g>
+
+          <!-- 3. BORDERLESS TERRITORY TINT WASHES (All 6 Territories) -->
+          <g id="territories" pointer-events="none">
+            <!-- Force bridge (ACTIVE) -->
+            <g class="territory active" data-territory="force-bridge">
+              <rect x="804" y="36" width="196" height="358" rx="14" fill="#f9dcd3" />
+              <text
+                x="902"
+                y="48"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#7c2d12"
+              >
+                Force bridge
+              </text>
+            </g>
+
+            <!-- Shell assembly (settled) -->
+            <g class="territory settled" data-territory="shell-assembly">
+              <rect x="196" y="36" width="540" height="358" rx="14" fill="#cde9e5" />
+              <text x="212" y="52" font-size="12" font-weight="700" fill="#134e4a">
+                Shell assembly
+              </text>
+            </g>
+
+            <!-- Lineage dock (ACTIVE) -->
+            <g class="territory active" data-territory="lineage-dock">
+              <rect x="18" y="226" width="142" height="168" rx="14" fill="#cde9e5" />
+              <text
+                x="89"
+                y="239"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#134e4a"
+              >
+                Lineage dock
+              </text>
+            </g>
+
+            <!-- DNA repair (settled) -->
+            <g class="territory settled" data-territory="dna-repair">
+              <rect x="18" y="436" width="150" height="356" rx="14" fill="#cde9e5" />
+              <text
+                x="93"
+                y="454"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#134e4a"
+              >
+                DNA repair
+              </text>
+            </g>
+
+            <!-- Chromatin tether (settled) -->
+            <g class="territory settled" data-territory="chromatin-tether">
+              <rect x="278" y="436" width="492" height="180" rx="14" fill="#cde9e5" />
+              <text
+                x="524"
+                y="454"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#134e4a"
+              >
+                Chromatin tether
+              </text>
+            </g>
+
+            <!-- Damage brake (settled) -->
+            <g class="territory settled" data-territory="damage-brake">
+              <rect x="804" y="436" width="196" height="356" rx="14" fill="#f9dcd3" />
+              <text
+                x="902"
+                y="454"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#7c2d12"
+              >
+                Damage brake
+              </text>
+            </g>
+          </g>
+
+          <!-- 4. BIOLOGICAL EDGES LAYER (15 Settled + 4 Active = 19 Total) -->
+          <g id="edges-layer">
+            <!-- SETTLED CHAPTER 2–4 EDGES (15 edges) -->
+
+            <!-- FNTB -> LMNB1 -->
+            <g
+              class="map-edge settled"
+              data-from="FNTB"
+              data-to="LMNB1"
+              data-tooltip="FNTB attaches a permanent farnesyl anchor to LMNB1."
+            >
+              <path
+                d="M 336 206 C 322 222 273 214 273 222 L 273 236"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 336 206 C 322 222 273 214 273 222 L 273 236"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- FNTB -> LMNA -->
+            <g
+              class="map-edge settled"
+              data-from="FNTB"
+              data-to="LMNA"
+              data-tooltip="FNTB attaches a temporary farnesyl anchor to newly made LMNA."
+            >
+              <path
+                d="M 410 206 C 424 222 469 214 469 222 L 469 236"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 410 206 C 424 222 469 214 469 222 L 469 236"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- ZMPSTE24 -> LMNA -->
+            <g
+              class="map-edge settled"
+              data-from="ZMPSTE24"
+              data-to="LMNA"
+              data-tooltip="ZMPSTE24 cleaves the farnesyl tail off LMNA to release a flexible mesh."
+            >
+              <path d="M 586 304 L 542 304" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 586 304 L 542 304"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- LMNB1 -> BANF1 -->
+            <g
+              class="map-edge settled"
+              data-from="LMNB1"
+              data-to="BANF1"
+              data-tooltip="LMNB1 helps anchor BANF1 along the inner nuclear rim."
+            >
+              <path
+                d="M 288 398 C 314 432 486 418 486 440 L 486 454"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 288 398 C 314 432 486 418 486 440 L 486 454"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- LMNA -> BANF1 -->
+            <g
+              class="map-edge settled"
+              data-from="LMNA"
+              data-to="BANF1"
+              data-tooltip="Mobile mature LMNA is recruited by BANF1 to reinforce nuclear tears."
+            >
+              <path
+                d="M 480 398 C 488 424 523 424 523 440 L 523 454"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 480 398 C 488 424 523 424 523 440 L 523 454"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- LMNA -> EMD -->
+            <g
+              class="map-edge settled"
+              data-from="LMNA"
+              data-to="EMD"
+              data-tooltip="LMNA anchors EMD inside the inner nuclear membrane."
+            >
+              <path
+                d="M 514 398 C 544 430 658 420 658 440 L 658 454"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 514 398 C 544 430 658 420 658 440 L 658 454"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- LMNA -> PCNA -->
+            <g
+              class="map-edge settled"
+              data-from="LMNA"
+              data-to="PCNA"
+              data-tooltip="Flexible mature LMNA leaves PCNA free to load onto replicating DNA forks."
+            >
+              <path
+                d="M 420 398 C 380 444 220 426 220 486 C 220 510 202 514 180 514 L 166 514"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 420 398 C 380 444 220 426 220 486 C 220 510 202 514 180 514 L 166 514"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- LMNA -> TP53BP1 -->
+            <g
+              class="map-edge settled"
+              data-from="LMNA"
+              data-to="TP53BP1"
+              data-tooltip="Soluble mature LMNA stabilizes TP53BP1 in the nucleoplasm."
+            >
+              <path
+                d="M 448 398 C 406 452 236 436 236 530 L 236 654 C 236 676 210 682 180 682 L 166 682"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 448 398 C 406 452 236 436 236 530 L 236 654 C 236 676 210 682 180 682 L 166 682"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- BANF1 -> LEMD2 -->
+            <g
+              class="map-edge settled"
+              data-from="BANF1"
+              data-to="LEMD2"
+              data-tooltip="BANF1 recruits LEMD2 directly to exposed chromatin at rupture edges."
+            >
+              <path d="M 450 535 L 426 535" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 450 535 L 426 535"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- BANF1 -> EMD -->
+            <g
+              class="map-edge settled"
+              data-from="BANF1"
+              data-to="EMD"
+              data-tooltip="BANF1 binds EMD at the inner nuclear membrane."
+            >
+              <path d="M 596 535 L 620 535" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 596 535 L 620 535"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+
+            <!-- LEMD2 -| DNA breaks -->
+            <g
+              class="map-edge settled"
+              data-from="LEMD2"
+              data-to="dna-breaks"
+              data-tooltip="LEMD2 reseals nuclear ruptures to keep cytoplasmic nucleases from breaking DNA."
+            >
+              <path
+                d="M 368 616 C 386 654 498 646 498 662 L 498 676"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 368 616 C 386 654 498 646 498 662 L 498 676"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+              />
+              <line
+                class="edge-stroke"
+                x1="493"
+                y1="676"
+                x2="503"
+                y2="676"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- PCNA -| DNA breaks (with halo over LMNA -> TP53BP1 near x=236) -->
+            <g
+              class="map-edge settled"
+              data-from="PCNA"
+              data-to="dna-breaks"
+              data-tooltip="PCNA stabilizes replication forks so they do not collapse into DNA breaks."
+            >
+              <path
+                d="M 166 578 C 214 596 290 696 446 696 L 460 696"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                d="M 218 608 C 232 618 246 628 258 636"
+                fill="none"
+                stroke="#eef7f6"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 166 578 C 214 596 290 696 446 696 L 460 696"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+              />
+              <line
+                class="edge-stroke"
+                x1="460"
+                y1="691"
+                x2="460"
+                y2="701"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- TP53BP1 -| DNA breaks -->
+            <g
+              class="map-edge settled"
+              data-from="TP53BP1"
+              data-to="dna-breaks"
+              data-tooltip="TP53BP1 shields broken DNA ends and drives double-strand repair."
+            >
+              <path d="M 166 722 L 460 722" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 166 722 L 460 722"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+              />
+              <line
+                class="edge-stroke"
+                x1="460"
+                y1="717"
+                x2="460"
+                y2="727"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- DNA breaks -> ATM -->
+            <g
+              class="map-edge settled"
+              data-from="dna-breaks"
+              data-to="ATM"
+              data-tooltip="Persistent double-strand DNA breaks activate the sensor kinase ATM."
+            >
+              <path
+                d="M 612 708 C 724 708 756 558 815 558 L 829 558"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 612 708 C 724 708 756 558 815 558 L 829 558"
+                fill="none"
+                stroke="#c2410c"
+                stroke-width="2.2"
+                marker-end="url(#arr-terra)"
+              />
+            </g>
+
+            <!-- ATM -> TP53 -->
+            <g
+              class="map-edge settled"
+              data-from="ATM"
+              data-to="TP53"
+              data-tooltip="Active ATM phosphorylates and stabilizes TP53 to lock in growth arrest."
+            >
+              <path d="M 902 616 L 902 634" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 902 616 L 902 634"
+                fill="none"
+                stroke="#c2410c"
+                stroke-width="2.2"
+                marker-end="url(#arr-terra)"
+              />
+            </g>
+
+            <!-- ACTIVE CHAPTER 5 EDGES (4 edges with Pips 1–4) -->
+
+            <!-- Pip 1: SYNE1 -> SUN1 -->
+            <g
+              class="map-edge active"
+              data-pip="1"
+              data-from="SYNE1"
+              data-to="SUN1"
+              data-tooltip="SYNE1 locks onto SUN1 in the perinuclear gap to transmit cytoplasmic tension."
+            >
+              <path d="M 902 206 L 902 236" fill="none" stroke="transparent" stroke-width="16" />
+              <path
+                class="edge-stroke"
+                d="M 902 206 L 902 236"
+                fill="none"
+                stroke="#c2410c"
+                stroke-width="2.2"
+                marker-end="url(#arr-terra)"
+              />
+            </g>
+
+            <!-- Pip 2: SUN1 -| LMNA (with crisp halo where it crosses LMNA -> EMD near x=578, y=418) -->
+            <g
+              class="map-edge active"
+              data-pip="2"
+              data-from="SUN1"
+              data-to="LMNA"
+              data-tooltip="SUN1 binds LMNA directly, delivering cytoskeletal pull straight onto the load-bearing shell."
+            >
+              <path
+                d="M 829 366 C 786 382 740 430 659 430 C 594 430 582 366 560 366 L 542 366"
+                fill="none"
+                stroke="transparent"
+                stroke-width="16"
+              />
+              <!-- Crossing halo over LMNA -> EMD -->
+              <path
+                d="M 624 426 C 602 422 590 404 580 390"
+                fill="none"
+                stroke="#eef7f6"
+                stroke-width="7.5"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 829 366 C 786 382 740 430 659 430 C 594 430 582 366 560 366 L 542 366"
+                fill="none"
+                stroke="#c2410c"
+                stroke-width="2.2"
+              />
+              <line
+                class="edge-stroke"
+                x1="542"
+                y1="361"
+                x2="542"
+                y2="371"
+                stroke="#c2410c"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Pip 3: SUN1 -| EMD -->
+            <g
+              class="map-edge active"
+              data-pip="3"
+              data-from="SUN1"
+              data-to="EMD"
+              data-tooltip="SUN1 couples directly onto EMD to transmit contractile tension into the inner-membrane brace."
+            >
+              <path
+                d="M 868 398 C 858 468 814 514 782 514 L 766 514"
+                fill="none"
+                stroke="transparent"
+                stroke-width="16"
+              />
+              <path
+                class="edge-stroke"
+                d="M 868 398 C 858 468 814 514 782 514 L 766 514"
+                fill="none"
+                stroke="#c2410c"
+                stroke-width="2.2"
+              />
+              <line
+                class="edge-stroke"
+                x1="766"
+                y1="509"
+                x2="766"
+                y2="519"
+                stroke="#c2410c"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Pip 4: LMNA -> SREBF1 (with crisp halo where it crosses LMNB1 -> BANF1 / LMNA -> PCNA) -->
+            <g
+              class="map-edge active"
+              data-pip="4"
+              data-from="LMNA"
+              data-to="SREBF1"
+              data-tooltip="Mature LMNA binds SREBF1 directly on its folded tail surface to keep adipogenic transcription regulated."
+            >
+              <path
+                d="M 396 366 C 360 388 334 430 273 430 C 186 430 106 432 106 414 L 106 398"
+                fill="none"
+                stroke="transparent"
+                stroke-width="16"
+              />
+              <!-- Crossing halo over settled edges beneath LMNB1 -->
+              <path
+                d="M 358 396 C 330 418 304 430 273 430 C 246 430 220 430 198 430"
+                fill="none"
+                stroke="#eef7f6"
+                stroke-width="7.5"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 396 366 C 360 388 334 430 273 430 C 186 430 106 432 106 414 L 106 398"
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.2"
+                marker-end="url(#arr-teal)"
+              />
+            </g>
+          </g>
+
+          <!-- 5. ALL 14 PROTEIN NODES (Exact 130x146 Footprints) + 1 NON-PROTEIN PILL -->
+          <g id="nodes-layer">
+            <!-- ROW 1 (y=52..198) -->
+
+            <!-- FNTB (settled, Shell assembly) -->
+            <g
+              class="map-node settled"
+              data-id="FNTB"
+              data-tooltip="FNTB attaches a temporary farnesyl lipid anchor to newly made LMNA and LMNB1 strands."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="FNTB"
+                    x="308"
+                    y="52"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/91/917e7f087fa42ca9c8524b7556ac5f206e96e85dbddbdc40bf153e1b11d27ee7/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/91/917e7f087fa42ca9c8524b7556ac5f206e96e85dbddbdc40bf153e1b11d27ee7/small.webp"
+                  />
+                  <text
+                    x="373"
+                    y="196"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    FNTB
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="308"
+                    y="52"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="373"
+                    y="130"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    FNTB
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- SYNE1 (ACTIVE, Force bridge) -->
+            <g
+              class="map-node active"
+              data-id="SYNE1"
+              data-tooltip="SYNE1 spans the outer nuclear membrane, hooking cytoplasmic force cables into SUN1."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="SYNE1"
+                    x="837"
+                    y="52"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/25/25f23acc05229d2b288f842b55b45d3dd033c4275321bd281329bf0b7626db83/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/25/25f23acc05229d2b288f842b55b45d3dd033c4275321bd281329bf0b7626db83/small.webp"
+                  />
+                  <text
+                    x="902"
+                    y="196"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    SYNE1
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="837"
+                    y="52"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#c2410c"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="902"
+                    y="130"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    SYNE1
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- ROW 2 (y=244..390) -->
+
+            <!-- SREBF1 (ACTIVE, Lineage dock) -->
+            <g
+              class="map-node active"
+              data-id="SREBF1"
+              data-tooltip="SREBF1 docks on mature LMNA to regulate adipocyte lipid-storage transcription."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="SREBF1"
+                    x="24"
+                    y="244"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/ab/ab9b9c31f96c71b216d8c4af2808dc33090e4f534321581a21eba3933bb12dad/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/ab/ab9b9c31f96c71b216d8c4af2808dc33090e4f534321581a21eba3933bb12dad/small.webp"
+                  />
+                  <text
+                    x="89"
+                    y="388"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    SREBF1
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="24"
+                    y="244"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="89"
+                    y="322"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    SREBF1
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- LMNB1 (settled, Shell assembly) -->
+            <g
+              class="map-node settled"
+              data-id="LMNB1"
+              data-tooltip="LMNB1 stays permanently farnesylated as a thin, compliant inner-membrane liner."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="LMNB1"
+                    x="208"
+                    y="244"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/8b/8b5be6403ed157604bbadb15db98cc63bd23c66b44929cac6f2806e8473e725e/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/8b/8b5be6403ed157604bbadb15db98cc63bd23c66b44929cac6f2806e8473e725e/small.webp"
+                  />
+                  <text
+                    x="273"
+                    y="388"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    LMNB1
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="208"
+                    y="244"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="273"
+                    y="322"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    LMNB1
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- LMNA (settled, Shell assembly) -->
+            <g
+              class="map-node settled"
+              data-id="LMNA"
+              data-tooltip="Mature LMNA builds the flexible load-bearing lamina that anchors SREBF1, BANF1, PCNA, and TP53BP1."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="LMNA"
+                    x="404"
+                    y="244"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/bf/bfb0c8cd854abe8d0b57ab1675de09ef1520025c126bbdb77f8d517fd06977dd/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/bf/bfb0c8cd854abe8d0b57ab1675de09ef1520025c126bbdb77f8d517fd06977dd/small.webp"
+                  />
+                  <text
+                    x="469"
+                    y="388"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    LMNA
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="404"
+                    y="244"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="469"
+                    y="322"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    LMNA
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- ZMPSTE24 (settled, Shell assembly) -->
+            <g
+              class="map-node settled"
+              data-id="ZMPSTE24"
+              data-tooltip="ZMPSTE24 clips the farnesyl tail off prelamin A so mature LMNA detaches into a flexible mesh."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="ZMPSTE24"
+                    x="594"
+                    y="244"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/c3/c33dac5b1c2c790e126849ea6d5ebe315f11546409a6317fe08bd54d3c657e99/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/c3/c33dac5b1c2c790e126849ea6d5ebe315f11546409a6317fe08bd54d3c657e99/small.webp"
+                  />
+                  <text
+                    x="659"
+                    y="388"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    ZMPSTE24
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="594"
+                    y="244"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="659"
+                    y="322"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    ZMPSTE24
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- SUN1 (ACTIVE, Force bridge) -->
+            <g
+              class="map-node active"
+              data-id="SUN1"
+              data-tooltip="SUN1 bridges SYNE1 across the inner membrane to transmit pull onto LMNA and EMD; it over-accumulates in progeria."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="SUN1"
+                    x="837"
+                    y="244"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/97/9779f447af12a2a582758cefeec4a251eabadac313603f4614834a65ac19ae93/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/97/9779f447af12a2a582758cefeec4a251eabadac313603f4614834a65ac19ae93/small.webp"
+                  />
+                  <text
+                    x="902"
+                    y="388"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    SUN1
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="837"
+                    y="244"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#c2410c"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="902"
+                    y="322"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    SUN1
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- ROW 3 (y=462..608) -->
+
+            <!-- PCNA (settled, DNA repair) -->
+            <g
+              class="map-node settled"
+              data-id="PCNA"
+              data-tooltip="PCNA forms the sliding DNA replication clamp that keeps forks from collapsing; unclipped LMNA traps it at the rim."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="PCNA"
+                    x="28"
+                    y="462"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp"
+                  />
+                  <text
+                    x="93"
+                    y="606"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    PCNA
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="28"
+                    y="462"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="93"
+                    y="540"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    PCNA
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- LEMD2 (settled, Chromatin tether) -->
+            <g
+              class="map-node settled"
+              data-id="LEMD2"
+              data-tooltip="LEMD2 is recruited by BANF1 to pull fresh inner-membrane lipid across nuclear tears and reseal breaches."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="LEMD2"
+                    x="288"
+                    y="462"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/15/153bd0068de9c776080c2013dc84cd1d0af37df09b1e61bcbbc6b10801918b46/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/15/153bd0068de9c776080c2013dc84cd1d0af37df09b1e61bcbbc6b10801918b46/small.webp"
+                  />
+                  <text
+                    x="353"
+                    y="606"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    LEMD2
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="288"
+                    y="462"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="353"
+                    y="540"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    LEMD2
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- BANF1 (settled, Chromatin tether) -->
+            <g
+              class="map-node settled"
+              data-id="BANF1"
+              data-tooltip="BANF1 floods onto exposed DNA at nuclear tears, recruiting mobile LMNA and LEMD2 to seal the breach."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="BANF1"
+                    x="458"
+                    y="462"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/f6/f68b72c731cd132115531630aded0d096c371bb24e56a69c5d93940ab1f2a6ff/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/f6/f68b72c731cd132115531630aded0d096c371bb24e56a69c5d93940ab1f2a6ff/small.webp"
+                  />
+                  <text
+                    x="523"
+                    y="606"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    BANF1
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="458"
+                    y="462"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="523"
+                    y="540"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    BANF1
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- EMD (settled, Chromatin tether) -->
+            <g
+              class="map-node settled"
+              data-id="EMD"
+              data-tooltip="EMD braces the inner nuclear membrane against SUN1 force pull; losing it causes muscle disease without progeria."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="EMD"
+                    x="628"
+                    y="462"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/2f/2fd548c0c78c4f5c82637eb749de50e4c0d750f55d124c1c1560c9c869e2d537/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/2f/2fd548c0c78c4f5c82637eb749de50e4c0d750f55d124c1c1560c9c869e2d537/small.webp"
+                  />
+                  <text
+                    x="693"
+                    y="606"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    EMD
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="628"
+                    y="462"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="693"
+                    y="540"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    EMD
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- ATM (settled, Damage brake) -->
+            <g
+              class="map-node settled"
+              data-id="ATM"
+              data-tooltip="ATM loads onto persistent double-strand DNA breaks and switches on the arrest kinase cascade."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="ATM"
+                    x="837"
+                    y="462"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp"
+                  />
+                  <text
+                    x="902"
+                    y="606"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    ATM
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="837"
+                    y="462"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#c2410c"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="902"
+                    y="540"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    ATM
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- ROW 4 (y=642..788) -->
+
+            <!-- TP53BP1 (settled, DNA repair) -->
+            <g
+              class="map-node settled"
+              data-id="TP53BP1"
+              data-tooltip="TP53BP1 depends on mature soluble LMNA for stability and shields DNA breaks to drive double-strand repair."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="TP53BP1"
+                    x="28"
+                    y="642"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/b6/b6bdaf17ac28b77f2d8e30d7d6114d82ae949a5547c552a64f521ec9e2564d5d/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/b6/b6bdaf17ac28b77f2d8e30d7d6114d82ae949a5547c552a64f521ec9e2564d5d/small.webp"
+                  />
+                  <text
+                    x="93"
+                    y="786"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    TP53BP1
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="28"
+                    y="642"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#0f766e"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="93"
+                    y="720"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    TP53BP1
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- DNA breaks (settled, non-protein pill) -->
+            <g
+              class="map-pill settled"
+              data-id="dna-breaks"
+              data-tooltip="Unrepaired double-strand lesions accumulate when rupture sealing or fork repair fails."
+            >
+              <rect
+                x="468"
+                y="684"
+                width="136"
+                height="54"
+                rx="27"
+                fill="#fff7ed"
+                stroke="#c2410c"
+                stroke-width="2"
+              />
+              <text
+                x="536"
+                y="716"
+                text-anchor="middle"
+                font-size="14"
+                font-weight="700"
+                fill="#9a3412"
+              >
+                DNA breaks
+              </text>
+            </g>
+
+            <!-- TP53 (settled, Damage brake) -->
+            <g
+              class="map-node settled"
+              data-id="TP53"
+              data-tooltip="Stabilized by ATM, TP53 locks dividing progenitor cells into permanent growth arrest, driving systemic progeria."
+            >
+              <g class="protein-inner">
+                <g class="portrait-view">
+                  <image
+                    class="iconoplasm-img"
+                    data-gene="TP53"
+                    x="837"
+                    y="642"
+                    width="130"
+                    height="130"
+                    preserveAspectRatio="xMidYMid meet"
+                    href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp"
+                    xlink:href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp"
+                  />
+                  <text
+                    x="902"
+                    y="786"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    TP53
+                  </text>
+                </g>
+                <g class="hgnc-box">
+                  <rect
+                    x="837"
+                    y="642"
+                    width="130"
+                    height="146"
+                    rx="14"
+                    fill="#ffffff"
+                    stroke="#c2410c"
+                    stroke-width="2.2"
+                  />
+                  <text
+                    x="902"
+                    y="720"
+                    text-anchor="middle"
+                    font-size="16"
+                    font-weight="800"
+                    fill="#0f172a"
+                  >
+                    TP53
+                  </text>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- 6. NUMBERED GAZE-SWITCHING PIPS (1–4) -->
+          <g id="edge-pips">
+            <g
+              class="edge-pip"
+              data-pip="1"
+              data-tooltip="1. SYNE1 locks onto SUN1 in the perinuclear gap to transmit cytoplasmic tension."
+            >
+              <circle cx="924" cy="221" r="11" fill="#c2410c" />
+              <text
+                x="924"
+                y="225"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                1
+              </text>
+            </g>
+            <g
+              class="edge-pip"
+              data-pip="2"
+              data-tooltip="2. SUN1 binds LMNA directly, delivering cytoskeletal pull straight onto the load-bearing shell."
+            >
+              <circle cx="659" cy="415" r="11" fill="#c2410c" />
+              <text
+                x="659"
+                y="419"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                2
+              </text>
+            </g>
+            <g
+              class="edge-pip"
+              data-pip="3"
+              data-tooltip="3. SUN1 couples directly onto EMD to transmit contractile tension into the inner-membrane brace."
+            >
+              <circle cx="808" cy="464" r="11" fill="#c2410c" />
+              <text
+                x="808"
+                y="468"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                3
+              </text>
+            </g>
+            <g
+              class="edge-pip"
+              data-pip="4"
+              data-tooltip="4. Mature LMNA binds SREBF1 directly on its folded tail surface to keep adipogenic transcription regulated."
+            >
+              <circle cx="273" cy="415" r="11" fill="#0f766e" />
+              <text
+                x="273"
+                y="419"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                4
+              </text>
+            </g>
+          </g>
+
+          <!-- 7. COMPACT BOTTOM LEGEND STRIP (y=809) -->
+          <g id="svg-legend" pointer-events="none">
+            <line
+              x1="24"
+              y1="809"
+              x2="48"
+              y2="809"
+              stroke="#0f766e"
+              stroke-width="2.2"
+              marker-end="url(#arr-teal)"
+            />
+            <text x="56" y="813" font-size="11" font-weight="600" fill="#475569">
+              Supports / activates
+            </text>
+
+            <line x1="184" y1="809" x2="208" y2="809" stroke="#475569" stroke-width="2.2" />
+            <line
+              x1="208"
+              y1="804"
+              x2="208"
+              y2="814"
+              stroke="#475569"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <text x="216" y="813" font-size="11" font-weight="600" fill="#475569">
+              Strains / suppresses
+            </text>
+
+            <text x="356" y="813" font-size="11" font-weight="600" fill="#64748b">
+              Hover icons, edges, or pips 1–4 to spotlight
+            </text>
+          </g>
+        </svg>
+      </div>
+    </main>
+
+    <!-- Compact Floating One-Sentence Tooltip -->
+    <div id="map-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const svg = document.getElementById("grand-map")
+        const tooltip = document.getElementById("map-tooltip")
+        const toggleHgnc = document.getElementById("toggle-hgnc")
+        const toggleFocus = document.getElementById("toggle-focus")
+
+        // 1. Canonical Iconoplasm Portraits (img.brinedew.bio small.webp — pre-bound in markup)
+        const ICON_FALLBACK = {
+          FNTB: "https://img.brinedew.bio/portraits/v1/91/917e7f087fa42ca9c8524b7556ac5f206e96e85dbddbdc40bf153e1b11d27ee7/small.webp",
+          SYNE1:
+            "https://img.brinedew.bio/portraits/v1/25/25f23acc05229d2b288f842b55b45d3dd033c4275321bd281329bf0b7626db83/small.webp",
+          SREBF1:
+            "https://img.brinedew.bio/portraits/v1/ab/ab9b9c31f96c71b216d8c4af2808dc33090e4f534321581a21eba3933bb12dad/small.webp",
+          LMNB1:
+            "https://img.brinedew.bio/portraits/v1/8b/8b5be6403ed157604bbadb15db98cc63bd23c66b44929cac6f2806e8473e725e/small.webp",
+          LMNA: "https://img.brinedew.bio/portraits/v1/bf/bfb0c8cd854abe8d0b57ab1675de09ef1520025c126bbdb77f8d517fd06977dd/small.webp",
+          ZMPSTE24:
+            "https://img.brinedew.bio/portraits/v1/c3/c33dac5b1c2c790e126849ea6d5ebe315f11546409a6317fe08bd54d3c657e99/small.webp",
+          SUN1: "https://img.brinedew.bio/portraits/v1/97/9779f447af12a2a582758cefeec4a251eabadac313603f4614834a65ac19ae93/small.webp",
+          PCNA: "https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp",
+          LEMD2:
+            "https://img.brinedew.bio/portraits/v1/15/153bd0068de9c776080c2013dc84cd1d0af37df09b1e61bcbbc6b10801918b46/small.webp",
+          BANF1:
+            "https://img.brinedew.bio/portraits/v1/f6/f68b72c731cd132115531630aded0d096c371bb24e56a69c5d93940ab1f2a6ff/small.webp",
+          EMD: "https://img.brinedew.bio/portraits/v1/2f/2fd548c0c78c4f5c82637eb749de50e4c0d750f55d124c1c1560c9c869e2d537/small.webp",
+          ATM: "https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp",
+          TP53BP1:
+            "https://img.brinedew.bio/portraits/v1/b6/b6bdaf17ac28b77f2d8e30d7d6114d82ae949a5547c552a64f521ec9e2564d5d/small.webp",
+          TP53: "https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp",
+        }
+        svg.querySelectorAll("image[data-gene]").forEach((el) => {
+          const g = (el.getAttribute("data-gene") || "").toUpperCase()
+          const url = ICON_FALLBACK[g]
+          if (url && !el.getAttribute("href")) {
+            el.setAttribute("href", url)
+            el.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", url)
+          }
+          el.addEventListener("error", () => {
+            const parentNode = el.closest(".map-node")
+            if (parentNode) parentNode.classList.add("img-fallback")
+          })
+        })
+
+        // 2. Global Header Toggles
+        toggleHgnc.addEventListener("change", () => {
+          svg.classList.toggle("hgnc-mode", toggleHgnc.checked)
+        })
+
+        toggleFocus.addEventListener("change", () => {
+          svg.classList.toggle("chapter-focus", toggleFocus.checked)
+          if (!toggleFocus.checked && lockedPip !== null) {
+            clearSpotlight()
+          }
+        })
+
+        // 3. Compact Floating One-Sentence Tooltips
+        const positionTooltip = (e) => {
+          const pad = 14
+          const rect = tooltip.getBoundingClientRect()
+          let x = e.clientX + pad
+          let y = e.clientY + pad
+
+          if (x + rect.width > window.innerWidth - 10) {
+            x = e.clientX - rect.width - pad
+          }
+          if (y + rect.height > window.innerHeight - 10) {
+            y = e.clientY - rect.height - pad
+          }
+          tooltip.style.left = Math.max(8, x) + "px"
+          tooltip.style.top = Math.max(8, y) + "px"
+        }
+
+        const showTooltip = (text, e) => {
+          if (!text) return
+          tooltip.textContent = text
+          tooltip.classList.add("visible")
+          tooltip.setAttribute("aria-hidden", "false")
+          positionTooltip(e)
+        }
+
+        const hideTooltip = () => {
+          tooltip.classList.remove("visible")
+          tooltip.setAttribute("aria-hidden", "true")
+        }
+
+        document.querySelectorAll("[data-tooltip]").forEach((el) => {
+          el.addEventListener("mouseenter", (e) => {
+            showTooltip(el.getAttribute("data-tooltip"), e)
+          })
+          el.addEventListener("mousemove", positionTooltip)
+          el.addEventListener("mouseleave", hideTooltip)
+        })
+
+        // 4. Pip Spotlight Logic (hover previews, click locks/unlocks, background or Escape clears)
+        let lockedPip = null
+
+        const clearSpotlightClasses = () => {
+          svg.classList.remove("spotlight-active")
+          svg.querySelectorAll(".is-spotlight").forEach((el) => el.classList.remove("is-spotlight"))
+        }
+
+        const clearSpotlight = () => {
+          lockedPip = null
+          clearSpotlightClasses()
+        }
+
+        const applySpotlight = (pipNum) => {
+          clearSpotlightClasses()
+          const edge = svg.querySelector(`.map-edge[data-pip="${pipNum}"]`)
+          const pip = svg.querySelector(`.edge-pip[data-pip="${pipNum}"]`)
+          if (!edge || !pip) return
+
+          const fromId = edge.getAttribute("data-from")
+          const toId = edge.getAttribute("data-to")
+          const fromEl = svg.querySelector(`[data-id="${fromId}"]`)
+          const toEl = svg.querySelector(`[data-id="${toId}"]`)
+
+          svg.classList.add("spotlight-active")
+          edge.classList.add("is-spotlight")
+          pip.classList.add("is-spotlight")
+          if (fromEl) fromEl.classList.add("is-spotlight")
+          if (toEl) toEl.classList.add("is-spotlight")
+        }
+
+        document.querySelectorAll(".edge-pip").forEach((pip) => {
+          const pipNum = pip.getAttribute("data-pip")
+
+          pip.addEventListener("mouseenter", () => {
+            if (lockedPip === null) {
+              applySpotlight(pipNum)
+            }
+          })
+
+          pip.addEventListener("mouseleave", () => {
+            if (lockedPip === null) {
+              clearSpotlightClasses()
+            }
+          })
+
+          pip.addEventListener("click", (e) => {
+            e.stopPropagation()
+            if (lockedPip === pipNum) {
+              clearSpotlight()
+            } else {
+              lockedPip = pipNum
+              applySpotlight(pipNum)
+            }
+          })
+        })
+
+        // Clicking empty canvas clears a locked spotlight
+        svg.addEventListener("click", (e) => {
+          if (!e.target.closest(".edge-pip") && lockedPip !== null) {
+            clearSpotlight()
+          }
+        })
+
+        // Pressing Escape clears a locked spotlight
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && lockedPip !== null) {
+            clearSpotlight()
+          }
+        })
+      })
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

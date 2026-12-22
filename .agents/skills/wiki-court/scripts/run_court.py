@@ -305,12 +305,17 @@ def assemble_dossiers(
 
 def build_standards_digest(target_class: str) -> str:
     is_featured_list = target_class.upper() == "FL"
+    is_featured_intro = target_class.upper() == "FI"
     lines = [
         f"- **Target tier:** `class: {target_class}` (Court-gated promotion; promotes ONLY if the page makes the whole wiki stronger).",
     ]
     if is_featured_list:
         lines.append(
             "- **Featured List (`FL`) format & craft:** This is a **structured reference artifact** (glossary, taxonomy, spectrum, conversion table, or cheatsheet)—NOT a narrative essay. A scannable primary layout (tables, structured lists, concise thought experiments, explicit classification/inclusion criteria) is EXPECTED and PREFERRED over padded prose. Judge rigorously on conceptual airtightness, crystal-clear criteria, primary-source verification on every entry, edge-case robustness, and zero internal contradictions—especially when other wiki pages and Court Judges rely on it as a canonical baseline."
+        )
+    elif is_featured_intro:
+        lines.append(
+            "- **Featured Introduction (`FI`) format & craft:** This is a **guided `\"Introduction to ...\"` companion page** modeled on Wikipedia introductory articles and the `gene-chapters` method—NOT a comprehensive reference article. Judge on sequential gap-earned pedagogy (Chapter 1 frames the problem and compartments with zero named gene symbols; later chapters add 1–5 gap-earned actors in plain text), crisp short paragraphs, zero chat residue or dangling map references, verified primary/review citations (`[^key]`), persistent visual map progression, and clean delegation to canonical protein/pathway articles."
         )
     else:
         lines.append(

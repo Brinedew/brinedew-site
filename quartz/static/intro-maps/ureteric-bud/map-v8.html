@@ -1,0 +1,2812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ureteric Bud — Grand Map V8</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <style>
+      /* Clean neutral foundation and crisp Inter typography */
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: #f8fafc;
+        margin: 0;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      svg text {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        user-select: none;
+      }
+
+      /* Settled Chapters 2–7 baseline opacity (0.52) */
+      .settled.protein-node,
+      .settled.badge-node,
+      .settled.edge-group {
+        opacity: 0.52;
+      }
+
+      /* Interactive protein icons & non-protein pills: smooth hover zoom and full-contrast lift */
+      .protein-node,
+      .badge-node {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 180ms ease,
+          filter 180ms ease;
+      }
+
+      .protein-node:hover:not(.is-dimmed),
+      .badge-node:hover:not(.is-dimmed) {
+        transform: scale(1.06);
+        opacity: 1;
+        filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.14));
+      }
+
+      /* Borderless inner territory washes */
+      .territory-wash {
+        transition: opacity 200ms ease;
+      }
+
+      /* Edges: crisp hover lift and faction-matched spotlight glow */
+      .edge-group {
+        cursor: pointer;
+        transition:
+          opacity 200ms ease,
+          filter 180ms ease;
+      }
+
+      .edge-group:hover:not(.is-dimmed) {
+        opacity: 1;
+      }
+
+      .edge-group:hover:not(.is-dimmed) .edge-stroke {
+        stroke-width: 2.9;
+      }
+
+      .edge-group.edge-outgrowth:hover:not(.is-dimmed),
+      .edge-group.edge-outgrowth.is-spotlight {
+        filter: drop-shadow(0 0 4px rgba(5, 150, 105, 0.44));
+      }
+
+      .edge-group.edge-restraint:hover:not(.is-dimmed),
+      .edge-group.edge-restraint.is-spotlight {
+        filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.42));
+      }
+
+      .edge-group.edge-stalk:hover:not(.is-dimmed),
+      .edge-group.edge-stalk.is-spotlight {
+        filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.42));
+      }
+
+      .edge-group.is-spotlight {
+        opacity: 1 !important;
+      }
+
+      .edge-group.is-spotlight .edge-stroke {
+        stroke-width: 3;
+      }
+
+      /* Gaze-anchoring spotlight pips (①–④) */
+      .pip-node {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 200ms ease,
+          filter 180ms ease;
+      }
+
+      .pip-node:hover {
+        transform: scale(1.13);
+        filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.24));
+      }
+
+      .pip-node .pip-lock-ring {
+        opacity: 0;
+        transition: opacity 160ms ease;
+      }
+
+      .pip-node.is-locked .pip-lock-ring {
+        opacity: 1;
+      }
+
+      /* Spotlight dimming & full-contrast highlight overrides */
+      .is-dimmed {
+        opacity: 0.22 !important;
+      }
+
+      .is-spotlight {
+        opacity: 1 !important;
+      }
+
+      /* Compact single-sentence floating cursor tooltip */
+      #map-tooltip {
+        position: fixed;
+        z-index: 50;
+        pointer-events: none;
+        max-width: 320px;
+        padding: 8px 11px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.94);
+        color: #f8fafc;
+        font-size: 12.5px;
+        line-height: 1.42;
+        box-shadow:
+          0 10px 25px -5px rgba(15, 23, 42, 0.26),
+          0 4px 10px -4px rgba(15, 23, 42, 0.16);
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 110ms ease,
+          transform 110ms ease;
+      }
+
+      #map-tooltip.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body
+    class="min-h-screen w-full flex flex-col items-center justify-center bg-[#f8fafc] p-3 sm:p-6 md:p-8"
+  >
+    <!-- Centered white card wrapping the inline DOM SVG -->
+    <div
+      class="w-full max-w-[1420px] mx-auto bg-white rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-200/80 overflow-hidden"
+    >
+      <!-- Compact title bar + 1-line hint -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-slate-100"
+      >
+        <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-800 m-0">
+          Ureteric Bud — Grand Map V8
+        </h1>
+        <p class="text-xs font-medium text-slate-400 m-0">
+          Hover icons or edges for details • Click or hover ①–④ to spotlight Chapter 8
+        </p>
+      </header>
+
+      <!-- Responsive inline DOM SVG -->
+      <main class="w-full p-2 sm:p-4 flex items-center justify-center bg-white">
+        <svg
+          id="grand-map"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 0 1380 960"
+          width="1380"
+          height="960"
+          class="w-full max-w-[1380px] h-auto block overflow-visible"
+          role="img"
+          aria-label="Ureteric Bud — Grand Map V8"
+        >
+          <!-- Transparent backdrop click target to clear pinned spotlight -->
+          <rect id="canvas-backdrop" x="0" y="0" width="1380" height="960" fill="transparent" />
+
+          <!-- ================================================================
+             1. FACTION BACKDROPS (Borderless soft tint washes)
+             ================================================================ -->
+          <g id="layer-factions">
+            <!-- Left faction: OUTGROWTH -->
+            <rect x="18" y="16" width="664" height="928" rx="16" fill="#ecfdf5" />
+            <text
+              x="350"
+              y="42"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="800"
+              letter-spacing="1.6"
+              fill="#047857"
+            >
+              OUTGROWTH
+            </text>
+
+            <!-- Right faction: RESTRAINT -->
+            <rect x="702" y="16" width="660" height="928" rx="16" fill="#fff1f2" />
+            <text
+              x="1032"
+              y="42"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="800"
+              letter-spacing="1.6"
+              fill="#be123c"
+            >
+              RESTRAINT
+            </text>
+          </g>
+
+          <!-- ================================================================
+             2. BORDERLESS TERRITORY WASHES (Active Ch8 + Settled Context)
+             ================================================================ -->
+          <g id="layer-territories">
+            <!-- Active Ch8: Bootstrap complex wash (HOXA11, PAX2, EYA1 -> GDNF enhancer) -->
+            <g id="wash-ch8-bootstrap" class="territory-wash dimmable">
+              <rect
+                x="34"
+                y="76"
+                width="300"
+                height="176"
+                rx="16"
+                fill="#d1fae5"
+                fill-opacity="0.82"
+              />
+              <text
+                x="48"
+                y="242"
+                text-anchor="start"
+                font-size="11"
+                font-weight="700"
+                fill="#065f46"
+                opacity="0.62"
+              >
+                Bootstrap complex
+              </text>
+            </g>
+
+            <!-- Active Ch8 target wash behind GDNF -->
+            <rect
+              id="wash-ch8-gdnf"
+              class="territory-wash dimmable"
+              x="136"
+              y="306"
+              width="96"
+              height="124"
+              rx="16"
+              fill="#d1fae5"
+              fill-opacity="0.82"
+            />
+
+            <!-- Settled subtle territory washes for persistent spatial memory -->
+            <rect
+              class="territory-wash dimmable"
+              x="352"
+              y="114"
+              width="144"
+              height="64"
+              rx="14"
+              fill="#d1fae5"
+              fill-opacity="0.38"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="544"
+              y="92"
+              width="88"
+              height="108"
+              rx="14"
+              fill="#d1fae5"
+              fill-opacity="0.38"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="710"
+              y="96"
+              width="228"
+              height="114"
+              rx="14"
+              fill="#ffe4e6"
+              fill-opacity="0.42"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="986"
+              y="96"
+              width="264"
+              height="114"
+              rx="14"
+              fill="#ffe4e6"
+              fill-opacity="0.42"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="710"
+              y="288"
+              width="228"
+              height="258"
+              rx="14"
+              fill="#ffe4e6"
+              fill-opacity="0.38"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="986"
+              y="278"
+              width="264"
+              height="214"
+              rx="14"
+              fill="#ffe4e6"
+              fill-opacity="0.38"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="34"
+              y="612"
+              width="484"
+              height="122"
+              rx="14"
+              fill="#d1fae5"
+              fill-opacity="0.38"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="732"
+              y="612"
+              width="88"
+              height="122"
+              rx="14"
+              fill="#ffe4e6"
+              fill-opacity="0.38"
+            />
+            <rect
+              class="territory-wash dimmable"
+              x="398"
+              y="794"
+              width="262"
+              height="114"
+              rx="14"
+              fill="#d1fae5"
+              fill-opacity="0.38"
+            />
+          </g>
+
+          <!-- ================================================================
+             3. FOUR COMPARTMENT BANDS & CRISP DASHED DIVIDER LINES
+             ================================================================ -->
+          <g id="layer-compartments">
+            <!-- Band 1 label -->
+            <text
+              x="34"
+              y="68"
+              font-size="11"
+              font-weight="700"
+              letter-spacing="0.9"
+              fill="#64748b"
+            >
+              MESENCHYME NUCLEUS
+            </text>
+
+            <!-- Divider 1: Mesenchyme nuclear envelope (y = 268, pill centered in gutter x = 692) -->
+            <line
+              x1="18"
+              y1="268"
+              x2="1362"
+              y2="268"
+              stroke="#94a3b8"
+              stroke-width="1.5"
+              stroke-dasharray="6 5"
+            />
+            <rect
+              x="604"
+              y="256"
+              width="176"
+              height="24"
+              rx="12"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              stroke-width="1.2"
+            />
+            <text
+              x="692"
+              y="272"
+              text-anchor="middle"
+              font-size="10.5"
+              font-weight="600"
+              fill="#475569"
+            >
+              Mesenchyme nuclear envelope
+            </text>
+
+            <!-- Band 2 label -->
+            <text
+              x="34"
+              y="288"
+              font-size="11"
+              font-weight="700"
+              letter-spacing="0.9"
+              fill="#64748b"
+            >
+              MESENCHYME &amp; EXTRACELLULAR SPACE
+            </text>
+
+            <!-- Divider 2: Duct plasma membrane (y = 580, pill centered in gutter x = 692) -->
+            <line
+              x1="18"
+              y1="580"
+              x2="1362"
+              y2="580"
+              stroke="#94a3b8"
+              stroke-width="1.5"
+              stroke-dasharray="6 5"
+            />
+            <rect
+              x="614"
+              y="568"
+              width="156"
+              height="24"
+              rx="12"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              stroke-width="1.2"
+            />
+            <text
+              x="692"
+              y="584"
+              text-anchor="middle"
+              font-size="10.5"
+              font-weight="600"
+              fill="#475569"
+            >
+              Duct plasma membrane
+            </text>
+
+            <!-- Band 3 label -->
+            <text
+              x="34"
+              y="600"
+              font-size="11"
+              font-weight="700"
+              letter-spacing="0.9"
+              fill="#64748b"
+            >
+              DUCT MEMBRANE &amp; CYTOPLASM
+            </text>
+
+            <!-- Divider 3: Duct nuclear envelope (y = 762, pill centered in gutter x = 692) -->
+            <line
+              x1="18"
+              y1="762"
+              x2="1362"
+              y2="762"
+              stroke="#94a3b8"
+              stroke-width="1.5"
+              stroke-dasharray="6 5"
+            />
+            <rect
+              x="614"
+              y="750"
+              width="156"
+              height="24"
+              rx="12"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              stroke-width="1.2"
+            />
+            <text
+              x="692"
+              y="766"
+              text-anchor="middle"
+              font-size="10.5"
+              font-weight="600"
+              fill="#475569"
+            >
+              Duct nuclear envelope
+            </text>
+
+            <!-- Band 4 label -->
+            <text
+              x="34"
+              y="782"
+              font-size="11"
+              font-weight="700"
+              letter-spacing="0.9"
+              fill="#64748b"
+            >
+              DUCT NUCLEUS
+            </text>
+          </g>
+
+          <!-- ================================================================
+             4. SETTLED CHAPTERS 2–7 EDGES (opacity: 0.52)
+             ================================================================ -->
+          <g id="layer-settled-edges">
+            <!-- ==================== CHAPTER 2 SETTLED ==================== -->
+
+            <!-- GDNF -> GFRA1 -->
+            <g
+              id="edge-s-gdnf-gfra1"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="GDNF diffuses across the extracellular gap to bind membrane-tethered GFRA1."
+            >
+              <path d="M 184 424 L 184 619" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 184 424 L 184 611"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="184,619 179.5,610 188.5,610" fill="#059669" />
+            </g>
+
+            <!-- GFRA1 -> RET -->
+            <g
+              id="edge-s-gfra1-ret"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="GDNF-loaded GFRA1 dimerizes two RET receptors so their kinases cross-phosphorylate."
+            >
+              <path d="M 226 672 L 254 672" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 226 672 L 246 672"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="254,672 245,667.5 245,676.5" fill="#059669" />
+            </g>
+
+            <!-- RET -> Kinase relay -->
+            <g
+              id="edge-s-ret-relay"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Active RET fires the intracellular Kinase relay."
+            >
+              <path d="M 338 672 L 376 672" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 338 672 L 368 672"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="376,672 367,667.5 367,676.5" fill="#059669" />
+            </g>
+
+            <!-- Kinase relay -> ETV4 -->
+            <g
+              id="edge-s-relay-etv4"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="The Kinase relay enters the duct nucleus to activate ETV4."
+            >
+              <path d="M 444 698 L 444 797" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 444 698 L 444 789"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="444,797 439.5,788 448.5,788" fill="#059669" />
+            </g>
+
+            <!-- ETV4 -> Bud genes -->
+            <g
+              id="edge-s-etv4-budgenes"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="ETV4 turns on Bud genes inside the advancing ureteric tip nucleus."
+            >
+              <path d="M 486 850 L 520 850" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 486 850 L 512 850"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="520,850 511,845.5 511,854.5" fill="#059669" />
+            </g>
+
+            <!-- ETV4 -> SPRY1 (clean curve below Duct nuclear envelope pill) -->
+            <g
+              id="edge-s-etv4-spry1"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="ETV4 drives transcription of the cytoplasmic feedback brake SPRY1."
+            >
+              <path
+                d="M 474 800 Q 474 790 490 790 L 760 790 Q 776 790 776 774 L 776 725"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 474 800 Q 474 790 490 790 L 760 790 Q 776 790 776 774 L 776 733"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="5 4"
+              />
+              <polygon points="776,725 771.5,734 780.5,734" fill="#059669" />
+            </g>
+
+            <!-- SPRY1 ⊣ Kinase relay -->
+            <g
+              id="edge-s-spry1-relay"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="SPRY1 physically jams the shared Kinase relay downstream of RET and FGFR2."
+            >
+              <path d="M 734 672 L 512 672" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 734 672 L 512 672"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                class="edge-stroke"
+                x1="512"
+                y1="667"
+                x2="512"
+                y2="677"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- ==================== CHAPTER 3 SETTLED ==================== -->
+
+            <!-- GREM1 ⊣ BMP4 (routed cleanly at y = 554 below Band 2 icons) -->
+            <g
+              id="edge-s-grem1-bmp4"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="GREM1 traps BMP4 in the extracellular gap to carve out the caudal budding pocket."
+            >
+              <path
+                d="M 616 541 Q 616 554 630 554 L 1272 554 Q 1286 554 1286 541"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 616 541 Q 616 554 630 554 L 1272 554 Q 1286 554 1286 541"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                class="edge-stroke"
+                x1="1281"
+                y1="541"
+                x2="1291"
+                y2="541"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- BMP4 -> BMPR1A -->
+            <g
+              id="edge-s-bmp4-bmpr1a"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Stromal BMP4 activates transmembrane BMPR1A along the nephric duct."
+            >
+              <path d="M 1306 541 L 1306 619" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1306 541 L 1306 611"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1306,619 1301.5,610 1310.5,610" fill="#e11d48" />
+            </g>
+
+            <!-- BMPR1A -> SMAD1 -->
+            <g
+              id="edge-s-bmpr1a-smad1"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="BMPR1A phosphorylates SMAD1 so it enters the duct nucleus."
+            >
+              <path d="M 1306 725 L 1306 797" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1306 725 L 1306 789"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1306,797 1301.5,788 1310.5,788" fill="#e11d48" />
+            </g>
+
+            <!-- SMAD1 ⊣ Bud genes (cleanly routed underneath Bud stalk at y = 906) -->
+            <g
+              id="edge-s-smad1-budgenes"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Nuclear SMAD1 binds chromatin and silences Bud genes along the flat duct shaft."
+            >
+              <path
+                d="M 1264 872 Q 1264 906 1246 906 L 672 906 Q 656 906 656 890 L 656 850"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 1264 872 Q 1264 906 1246 906 L 672 906 Q 656 906 656 890 L 656 850"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                class="edge-stroke"
+                x1="651"
+                y1="850"
+                x2="661"
+                y2="850"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- ==================== CHAPTER 4 SETTLED ==================== -->
+
+            <!-- Bud genes -> WNT11 -->
+            <g
+              id="edge-s-budgenes-wnt11"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Bud genes turn on WNT11 in the advancing tip to sustain the overlying mesenchyme cap."
+            >
+              <path
+                d="M 556 824 L 556 798 Q 556 782 540 782 L 528 782 Q 512 782 512 766 L 512 541"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                d="M 512 680 L 512 664"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 556 824 L 556 798 Q 556 782 540 782 L 528 782 Q 512 782 512 766 L 512 549"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="512,541 507.5,550 516.5,550" fill="#059669" />
+            </g>
+
+            <!-- WNT11 -> Cap relay -->
+            <g
+              id="edge-s-wnt11-cap"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Tip-secreted WNT11 signals across the gap to reinforce the mesenchyme Cap relay."
+            >
+              <path
+                d="M 512 435 L 512 162 Q 512 146 496 146 L 492 146"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 512 435 L 512 162 Q 512 146 496 146 L 500 146"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="492,146 501,141.5 501,150.5" fill="#059669" />
+            </g>
+
+            <!-- NPNT -> ITGA8 -->
+            <g
+              id="edge-s-npnt-itga8"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Basement-membrane NPNT on the bud wall physically engages mesenchyme integrin ITGA8."
+            >
+              <path
+                d="M 362 488 L 312 488 Q 296 488 296 472 L 296 445"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 362 488 L 312 488 Q 296 488 296 472 L 296 453"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="296,445 291.5,454 300.5,454" fill="#059669" />
+            </g>
+
+            <!-- ITGA8 -> Cap relay -->
+            <g
+              id="edge-s-itga8-cap"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Engaged ITGA8 signals inside cap mesenchyme cells to sustain the Cap relay."
+            >
+              <path
+                d="M 296 339 L 296 312 Q 296 296 312 296 L 408 296 Q 424 296 424 280 L 424 172"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 296 339 L 296 312 Q 296 296 312 296 L 408 296 Q 424 296 424 280 L 424 180"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="424,172 419.5,181 428.5,181" fill="#059669" />
+            </g>
+
+            <!-- Cap relay -> GDNF -->
+            <g
+              id="edge-s-cap-gdnf"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="The active Cap relay sustains GDNF transcription ahead of every advancing tip."
+            >
+              <path
+                d="M 390 172 L 390 352 Q 390 368 374 368 L 228 368"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                d="M 382 296 L 398 296"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 390 172 L 390 352 Q 390 368 374 368 L 236 368"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="228,368 237,363.5 237,372.5" fill="#059669" />
+            </g>
+
+            <!-- ==================== CHAPTER 5 SETTLED ==================== -->
+
+            <!-- Bud stalk -> WNT9B (halo over GREM1 ⊣ BMP4 at y = 554) -->
+            <g
+              id="edge-s-stalk-wnt9b"
+              class="edge-group edge-stalk settled dimmable"
+              data-tooltip="The differentiating bud stalk secretes WNT9B into the cleft facing mesenchyme behind the fork."
+            >
+              <path
+                d="M 1140 824 L 1140 508 Q 1140 492 1156 492 L 1190 492 Q 1206 492 1206 476 L 1206 465"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                d="M 1140 562 L 1140 546"
+                fill="none"
+                stroke="#fff1f2"
+                stroke-width="6.5"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 1140 824 L 1140 508 Q 1140 492 1156 492 L 1190 492 Q 1206 492 1206 476 L 1206 473"
+                fill="none"
+                stroke="#2563eb"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1206,465 1201.5,474 1210.5,474" fill="#2563eb" />
+            </g>
+
+            <!-- WNT9B -> Wnt sensor -->
+            <g
+              id="edge-s-wnt9b-sensor"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Stalk-secreted WNT9B binds the Wnt sensor on adjacent mesenchyme cells."
+            >
+              <path d="M 1206 359 L 1206 330" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1206 359 L 1206 338"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1206,330 1201.5,339 1210.5,339" fill="#e11d48" />
+            </g>
+
+            <!-- Wnt sensor -> CTNNB1 -->
+            <g
+              id="edge-s-sensor-ctnnb1"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Active Wnt sensor stabilizes CTNNB1 so it enters the mesenchyme nucleus."
+            >
+              <path d="M 1206 278 L 1206 207" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1206 278 L 1206 215"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1206,207 1201.5,216 1210.5,216" fill="#e11d48" />
+            </g>
+
+            <!-- CTNNB1 -> Nephron genes -->
+            <g
+              id="edge-s-ctnnb1-nephron"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="High nuclear CTNNB1 overrides SIX2 repression in branch corners to switch on Nephron genes."
+            >
+              <path d="M 1164 154 L 1136 154" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1164 154 L 1144 154"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1136,154 1145,149.5 1145,158.5" fill="#e11d48" />
+            </g>
+
+            <!-- SIX2 ⊣ Nephron genes (clean high arch at y = 78) -->
+            <g
+              id="edge-s-six2-nephron"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="SIX2 holds Nephron genes shut at the cap apex so progenitor cells stay stem-like."
+            >
+              <path
+                d="M 588 93 L 588 86 Q 588 74 602 74 L 1048 74 Q 1062 74 1062 88 L 1062 128"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 588 93 L 588 86 Q 588 74 602 74 L 1048 74 Q 1062 74 1062 88 L 1062 128"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                class="edge-stroke"
+                x1="1057"
+                y1="128"
+                x2="1067"
+                y2="128"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Nephron genes -> WNT4 -->
+            <g
+              id="edge-s-nephron-wnt4"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Switched-on Nephron genes drive transcription and secretion of autocrine WNT4."
+            >
+              <path d="M 1062 180 L 1062 311" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1062 180 L 1062 303"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1062,311 1057.5,302 1066.5,302" fill="#e11d48" />
+            </g>
+
+            <!-- WNT4 -> Nephron fold -->
+            <g
+              id="edge-s-wnt4-fold"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Secreted WNT4 triggers local condensation and folding into a hollow epithelial nephron vesicle."
+            >
+              <path d="M 1062 417 L 1062 430" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 1062 417 L 1062 423"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="1062,430 1057.5,422 1066.5,422" fill="#e11d48" />
+            </g>
+
+            <!-- ==================== CHAPTER 6 SETTLED ==================== -->
+
+            <!-- FGF10 -> FGFR2 -->
+            <g
+              id="edge-s-fgf10-fgfr2"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Parallel mesenchyme cue FGF10 binds FGFR2 on the bud membrane to supply bulk growth."
+            >
+              <path d="M 76 421 L 76 619" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 76 421 L 76 611"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="76,619 71.5,610 80.5,610" fill="#059669" />
+            </g>
+
+            <!-- FGFR2 -> Kinase relay (clean halo over GDNF -> GFRA1 at y = 608) -->
+            <g
+              id="edge-s-fgfr2-relay"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="FGFR2 feeds directly into the same shared Kinase relay as RET."
+            >
+              <path
+                d="M 96 619 Q 96 608 110 608 L 430 608 Q 444 608 444 622 L 444 646"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                d="M 174 608 L 194 608"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6.5"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 96 619 Q 96 608 110 608 L 430 608 Q 444 608 444 622 L 444 638"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="444,646 439.5,637 448.5,637" fill="#059669" />
+            </g>
+
+            <!-- Bud genes -> RET (self-amplification loop cleanly underneath ETV4 at y = 918) -->
+            <g
+              id="edge-s-budgenes-ret"
+              class="edge-group edge-outgrowth settled dimmable"
+              data-tooltip="Self-amplification: active Bud genes boost RET transcription inside tip cells to drive bifurcation."
+            >
+              <path
+                d="M 588 876 L 588 902 Q 588 918 572 918 L 312 918 Q 296 918 296 902 L 296 725"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-stroke"
+                d="M 588 876 L 588 902 Q 588 918 572 918 L 312 918 Q 296 918 296 902 L 296 733"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="296,725 291.5,734 300.5,734" fill="#059669" />
+            </g>
+
+            <!-- ==================== CHAPTER 7 SETTLED ==================== -->
+
+            <!-- SLIT2 -> ROBO2 -->
+            <g
+              id="edge-s-slit2-robo2"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Duct-secreted SLIT2 binds mesenchyme ROBO2 to trigger anterior cord repulsion."
+            >
+              <path d="M 894 435 L 894 397" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 894 435 L 894 405"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="894,397 889.5,406 898.5,406" fill="#e11d48" />
+            </g>
+
+            <!-- ROBO2 -> Cord separation -->
+            <g
+              id="edge-s-robo2-cord"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="ROBO2 drives Cord separation, physically pushing anterior mesenchyme away from the duct."
+            >
+              <path d="M 852 344 L 846 344" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 852 344 L 848 344"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="844,344 851,340 851,348" fill="#e11d48" />
+            </g>
+
+            <!-- Cord separation ⊣ GDNF (routed cleanly at y = 344 across Band 2) -->
+            <g
+              id="edge-s-cord-gdnf"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Displaced anterior mesenchyme shuts down GDNF production away from the duct."
+            >
+              <path d="M 706 344 L 228 344" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                d="M 504 344 L 520 344"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 382 344 L 398 344"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 706 344 L 228 344"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                class="edge-stroke"
+                x1="228"
+                y1="339"
+                x2="228"
+                y2="349"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- FOXC1 -> Anterior border -->
+            <g
+              id="edge-s-foxc1-border"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="Anterior-high FOXC1 activates the Anterior border program in trunk mesenchyme."
+            >
+              <path d="M 852 154 L 846 154" fill="none" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-stroke"
+                d="M 852 154 L 848 154"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <polygon points="844,154 851,150 851,158" fill="#e11d48" />
+            </g>
+
+            <!-- Anterior border ⊣ GDNF enhancer (routed cleanly at y = 224 into right side of GDNF enhancer) -->
+            <g
+              id="edge-s-border-gdnf"
+              class="edge-group edge-restraint settled dimmable"
+              data-tooltip="The Anterior border program suppresses GDNF expression across the anterior trunk."
+            >
+              <path
+                d="M 776 180 L 776 208 Q 776 224 760 224 L 268 224"
+                fill="none"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                d="M 504 224 L 520 224"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 416 224 L 432 224"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 382 224 L 398 224"
+                fill="none"
+                stroke="#ecfdf5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                class="edge-stroke"
+                d="M 776 180 L 776 208 Q 776 224 760 224 L 268 224"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                class="edge-stroke"
+                x1="268"
+                y1="219"
+                x2="268"
+                y2="229"
+                stroke="#e11d48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </g>
+          </g>
+
+          <!-- ================================================================
+             5. ACTIVE CHAPTER 8 EDGES (100% vivid emerald #059669, sw 2.6)
+             ================================================================ -->
+          <g id="layer-active-edges">
+            <!-- Pip ①: HOXA11 -> GDNF enhancer -->
+            <g
+              id="edge-c8-1"
+              class="edge-group edge-outgrowth dimmable"
+              data-pip="1"
+              data-tooltip="HOXA11 marks the posterior axial band and docks on the GDNF enhancer."
+            >
+              <path
+                d="M 84 182 L 84 190 Q 84 202 96 202 L 122 202 Q 134 202 134 206"
+                fill="none"
+                stroke="transparent"
+                stroke-width="16"
+              />
+              <path
+                class="edge-stroke"
+                d="M 84 182 Q 84 218 100 222"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <polygon points="106,223 96,217.5 97.5,227.5" fill="#059669" />
+            </g>
+
+            <!-- Pip ②: PAX2 -> GDNF enhancer -->
+            <g
+              id="edge-c8-2"
+              class="edge-group edge-outgrowth dimmable"
+              data-pip="2"
+              data-tooltip="PAX2 marks the kidney-lineage strip and binds the GDNF enhancer."
+            >
+              <path d="M 184 182 L 184 202" fill="none" stroke="transparent" stroke-width="16" />
+              <path
+                class="edge-stroke"
+                d="M 184 182 L 184 195"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <polygon points="184,203 179,193 189,193" fill="#059669" />
+            </g>
+
+            <!-- Pip ③: EYA1 -> GDNF enhancer -->
+            <g
+              id="edge-c8-3"
+              class="edge-group edge-outgrowth dimmable"
+              data-pip="3"
+              data-tooltip="EYA1 physically bridges HOXA11 and PAX2 into an active complex."
+            >
+              <path
+                d="M 284 182 Q 284 218 268 222"
+                fill="none"
+                stroke="transparent"
+                stroke-width="16"
+              />
+              <path
+                class="edge-stroke"
+                d="M 284 182 Q 284 218 268 222"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <polygon points="262,223 270.5,227.5 272,217.5" fill="#059669" />
+            </g>
+
+            <!-- Pip ④: GDNF enhancer -> GDNF -->
+            <g
+              id="edge-c8-4"
+              class="edge-group edge-outgrowth dimmable"
+              data-pip="4"
+              data-tooltip="The assembled enhancer fires initial caudal GDNF transcription before any bud exists."
+            >
+              <path d="M 184 244 L 184 316" fill="none" stroke="transparent" stroke-width="16" />
+              <path
+                class="edge-stroke"
+                d="M 184 244 L 184 306"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <polygon points="184,315 179,305 189,305" fill="#059669" />
+            </g>
+          </g>
+
+          <!-- ================================================================
+             6. BARE ICONOPLASM PROTEIN ICONS & NON-PROTEIN PILL BADGES
+             ================================================================ -->
+          <g id="layer-nodes">
+            <!-- ==================== ACTIVE CHAPTER 8 ACTORS (100% CONTRAST) ==================== -->
+
+            <!-- Band 1: HOXA11 (72x96) -->
+            <g
+              id="node-HOXA11"
+              class="protein-node dimmable"
+              data-symbol="HOXA11"
+              data-faction="outgrowth"
+              data-tooltip="HOXA11: Posterior axial homeodomain factor that restricts initial GDNF activation to the caudal trunk."
+            >
+              <image
+                data-gene="HOXA11"
+                x="53.6"
+                y="84.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/64/648eb4f0515bfa0e82040bccfbedc77f14af15906ffcdb306821f27f85c8a942/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/64/648eb4f0515bfa0e82040bccfbedc77f14af15906ffcdb306821f27f85c8a942/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="84.0"
+                y="178.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                HOXA11
+              </text>
+            </g>
+
+            <!-- Band 1: PAX2 (72x96) -->
+            <g
+              id="node-PAX2"
+              class="protein-node dimmable"
+              data-symbol="PAX2"
+              data-faction="outgrowth"
+              data-tooltip="PAX2: Intermediate-mesoderm transcription factor marking the kidney-lineage strip."
+            >
+              <image
+                data-gene="PAX2"
+                x="153.6"
+                y="84.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/8e/8ee0d3ca5da72c588668a24ea7a4e44a9c96e96f0fb2b493051ce47e9d211915/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/8e/8ee0d3ca5da72c588668a24ea7a4e44a9c96e96f0fb2b493051ce47e9d211915/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="184.0"
+                y="178.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                PAX2
+              </text>
+            </g>
+
+            <!-- Band 1: EYA1 (72x96) -->
+            <g
+              id="node-EYA1"
+              class="protein-node dimmable"
+              data-symbol="EYA1"
+              data-faction="outgrowth"
+              data-tooltip="EYA1: Transcriptional co-activator that bridges HOXA11 and PAX2 into a functional complex."
+            >
+              <image
+                data-gene="EYA1"
+                x="253.6"
+                y="84.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/7a/7a46d9e07c8214bcfcdfde8ce9d2c3e7c4df5faa472195e8d5cfc2b3bc76b7ef/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/7a/7a46d9e07c8214bcfcdfde8ce9d2c3e7c4df5faa472195e8d5cfc2b3bc76b7ef/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="284.0"
+                y="178.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                EYA1
+              </text>
+            </g>
+
+            <!-- Band 1: GDNF enhancer (chromatin pill badge) -->
+            <g
+              id="node-gdnf-enhancer"
+              class="badge-node dimmable"
+              data-tooltip="GDNF enhancer: Regulatory chromatin element requiring HOXA11, PAX2, and EYA1 to fire initial caudal GDNF."
+            >
+              <rect
+                x="108"
+                y="206"
+                width="152"
+                height="36"
+                rx="18"
+                fill="#d1fae5"
+                stroke="#059669"
+                stroke-width="2.1"
+              />
+              <text
+                x="184"
+                y="228.5"
+                text-anchor="middle"
+                font-size="13.5"
+                font-weight="800"
+                fill="#065f46"
+              >
+                GDNF enhancer
+              </text>
+            </g>
+
+            <!-- Band 2: GDNF (ACTIVE 100%, 72x96) -->
+            <g
+              id="node-GDNF"
+              class="protein-node dimmable"
+              data-symbol="GDNF"
+              data-faction="outgrowth"
+              data-tooltip="GDNF: Primary mesenchymal growth factor bootstrapped at the caudal launch site before any bud exists."
+            >
+              <image
+                data-gene="GDNF"
+                x="153.6"
+                y="320.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/dc/dc62ec79893bf92a3c017f35c43bcf3f5905897d91fcb86b9ee71249e08a65a7/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/dc/dc62ec79893bf92a3c017f35c43bcf3f5905897d91fcb86b9ee71249e08a65a7/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="184.0"
+                y="414.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                GDNF
+              </text>
+            </g>
+
+            <!-- ==================== SETTLED CHAPTERS 2–7 ACTORS (0.52) ==================== -->
+
+            <!-- Band 1: Cap relay -->
+            <g
+              id="node-cap-relay"
+              class="badge-node settled dimmable"
+              data-tooltip="Cap relay: Mesenchyme hub integrating WNT11 and ITGA8 to keep GDNF active ahead of moving tips."
+            >
+              <rect
+                x="364"
+                y="128"
+                width="120"
+                height="36"
+                rx="18"
+                fill="#d1fae5"
+                stroke="#059669"
+                stroke-width="1.8"
+              />
+              <text
+                x="424"
+                y="150.5"
+                text-anchor="middle"
+                font-size="13"
+                font-weight="700"
+                fill="#065f46"
+              >
+                Cap relay
+              </text>
+            </g>
+
+            <!-- Band 1: SIX2 -->
+            <g
+              id="node-SIX2"
+              class="protein-node settled dimmable"
+              data-symbol="SIX2"
+              data-faction="outgrowth"
+              data-tooltip="SIX2: Cap progenitor lock that holds Nephron genes shut at the advancing tip apex."
+            >
+              <image
+                data-gene="SIX2"
+                x="559.7"
+                y="101.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/79/79ffc5af46a7249df3c46a605138f5293da1e6c49e615836d6c3edf5af1fb69f/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/79/79ffc5af46a7249df3c46a605138f5293da1e6c49e615836d6c3edf5af1fb69f/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="588.0"
+                y="189.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                SIX2
+              </text>
+            </g>
+
+            <!-- Band 1: Anterior border -->
+            <g
+              id="node-anterior-border"
+              class="badge-node settled dimmable"
+              data-tooltip="Anterior border: Nuclear repression program suppressing GDNF across the anterior trunk."
+            >
+              <rect
+                x="714"
+                y="136"
+                width="124"
+                height="36"
+                rx="18"
+                fill="#ffe4e6"
+                stroke="#e11d48"
+                stroke-width="1.8"
+              />
+              <text
+                x="776"
+                y="158.5"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#9f1239"
+              >
+                Anterior border
+              </text>
+            </g>
+
+            <!-- Band 1: FOXC1 -->
+            <g
+              id="node-FOXC1"
+              class="protein-node settled dimmable"
+              data-symbol="FOXC1"
+              data-faction="restraint"
+              data-tooltip="FOXC1: Anterior-high transcription factor trimming the GDNF domain from the front."
+            >
+              <image
+                data-gene="FOXC1"
+                x="865.7"
+                y="109.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/67/675c5ec38877492531500820f564ea33fc962b16b1ec090b63716bd6fc863f60/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/67/675c5ec38877492531500820f564ea33fc962b16b1ec090b63716bd6fc863f60/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="894.0"
+                y="197.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                FOXC1
+              </text>
+            </g>
+
+            <!-- Band 1: Nephron genes -->
+            <g
+              id="node-nephron-genes"
+              class="badge-node settled dimmable"
+              data-tooltip="Nephron genes: Chromatin program converting mesenchyme behind the fork into nephrons."
+            >
+              <rect
+                x="996"
+                y="136"
+                width="132"
+                height="36"
+                rx="18"
+                fill="#ffe4e6"
+                stroke="#e11d48"
+                stroke-width="1.8"
+              />
+              <text
+                x="1062"
+                y="158.5"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#9f1239"
+              >
+                Nephron genes
+              </text>
+            </g>
+
+            <!-- Band 1: CTNNB1 -->
+            <g
+              id="node-CTNNB1"
+              class="protein-node settled dimmable"
+              data-symbol="CTNNB1"
+              data-faction="restraint"
+              data-tooltip="CTNNB1: Canonical Wnt effector stabilized by WNT9B to override SIX2 in branch corners."
+            >
+              <image
+                data-gene="CTNNB1"
+                x="1177.7"
+                y="109.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/00/0075996be28f1ab13aa12caa3b40e12d2ff6b72d36100d9bc1e1544332fd00a9/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/00/0075996be28f1ab13aa12caa3b40e12d2ff6b72d36100d9bc1e1544332fd00a9/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="1206.0"
+                y="197.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                CTNNB1
+              </text>
+            </g>
+
+            <!-- Band 2: FGF10 -->
+            <g
+              id="node-FGF10"
+              class="protein-node settled dimmable"
+              data-symbol="FGF10"
+              data-faction="outgrowth"
+              data-tooltip="FGF10: Parallel mesenchyme growth factor supplying bulk tip proliferation and backup branching drive."
+            >
+              <image
+                data-gene="FGF10"
+                x="47.7"
+                y="323.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/82/822eaeb1849045977c442c17d3f92f8c1d0f135760ae34fd5137768a3f2e429d/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/82/822eaeb1849045977c442c17d3f92f8c1d0f135760ae34fd5137768a3f2e429d/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="76.0"
+                y="411.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                FGF10
+              </text>
+            </g>
+
+            <!-- Band 2: ITGA8 -->
+            <g
+              id="node-ITGA8"
+              class="protein-node settled dimmable"
+              data-symbol="ITGA8"
+              data-faction="outgrowth"
+              data-tooltip="ITGA8: Mesenchyme integrin receptor that binds NPNT on the bud basement membrane."
+            >
+              <image
+                data-gene="ITGA8"
+                x="267.7"
+                y="347.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/7f/7f7934e4c61ea67e03631bf3e469995651760fbb9d5357f4216454c5696a5c7f/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/7f/7f7934e4c61ea67e03631bf3e469995651760fbb9d5357f4216454c5696a5c7f/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="296.0"
+                y="435.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                ITGA8
+              </text>
+            </g>
+
+            <!-- Band 2: NPNT -->
+            <g
+              id="node-NPNT"
+              class="protein-node settled dimmable"
+              data-symbol="NPNT"
+              data-faction="outgrowth"
+              data-tooltip="NPNT: Basement-membrane anchor deposited by the invading bud wall to verify tissue contact."
+            >
+              <image
+                data-gene="NPNT"
+                x="375.7"
+                y="443.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/81/81b4b03ef58467041cfc888b02e25ab2b43a233bfd0c0937a8230c628537a73f/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/81/81b4b03ef58467041cfc888b02e25ab2b43a233bfd0c0937a8230c628537a73f/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="404.0"
+                y="531.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                NPNT
+              </text>
+            </g>
+
+            <!-- Band 2: WNT11 -->
+            <g
+              id="node-WNT11"
+              class="protein-node settled dimmable"
+              data-symbol="WNT11"
+              data-faction="outgrowth"
+              data-tooltip="WNT11: Short-range tip return cue turned on by Bud genes to reinforce the Cap relay."
+            >
+              <image
+                data-gene="WNT11"
+                x="483.7"
+                y="443.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/e2/e2907e1d87cfc95edeb52cffa2c408330557b538d504aa9aadbbe2e2344f6035/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/e2/e2907e1d87cfc95edeb52cffa2c408330557b538d504aa9aadbbe2e2344f6035/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="512.0"
+                y="531.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                WNT11
+              </text>
+            </g>
+
+            <!-- Band 2: GREM1 -->
+            <g
+              id="node-GREM1"
+              class="protein-node settled dimmable"
+              data-symbol="GREM1"
+              data-faction="outgrowth"
+              data-tooltip="GREM1: Local mesenchymal decoy that intercepts BMP4 at the caudal launch site."
+            >
+              <image
+                data-gene="GREM1"
+                x="587.7"
+                y="443.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/a5/a512fc7693a6b219767c8eff89f37ec886c322c8129a6010842267c5094dfbcb/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/a5/a512fc7693a6b219767c8eff89f37ec886c322c8129a6010842267c5094dfbcb/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="616.0"
+                y="531.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                GREM1
+              </text>
+            </g>
+
+            <!-- Band 2: Cord separation -->
+            <g
+              id="node-cord-separation"
+              class="badge-node settled dimmable"
+              data-tooltip="Cord separation: Physical displacement of anterior nephrogenic cord away from the nephric duct."
+            >
+              <rect
+                x="714"
+                y="326"
+                width="124"
+                height="36"
+                rx="18"
+                fill="#ffe4e6"
+                stroke="#e11d48"
+                stroke-width="1.8"
+              />
+              <text
+                x="776"
+                y="348.5"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#9f1239"
+              >
+                Cord separation
+              </text>
+            </g>
+
+            <!-- Band 2: ROBO2 -->
+            <g
+              id="node-ROBO2"
+              class="protein-node settled dimmable"
+              data-symbol="ROBO2"
+              data-faction="restraint"
+              data-tooltip="ROBO2: Mesenchyme repulsion receptor that reads SLIT2 to separate the anterior cord."
+            >
+              <image
+                data-gene="ROBO2"
+                x="865.7"
+                y="299.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/be/be7d94c1a478c0a08734b29941f6b29d188de0929e2c5cb9e8080e825357afe4/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/be/be7d94c1a478c0a08734b29941f6b29d188de0929e2c5cb9e8080e825357afe4/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="894.0"
+                y="387.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                ROBO2
+              </text>
+            </g>
+
+            <!-- Band 2: SLIT2 -->
+            <g
+              id="node-SLIT2"
+              class="protein-node settled dimmable"
+              data-symbol="SLIT2"
+              data-faction="restraint"
+              data-tooltip="SLIT2: Short-range repulsive cue secreted by the nephric duct to push anterior mesenchyme away."
+            >
+              <image
+                data-gene="SLIT2"
+                x="865.7"
+                y="443.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/95/951e6eb3fce3e35ace46174315065393f3b0a348b1f48b54bbd9201cf1a30300/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/95/951e6eb3fce3e35ace46174315065393f3b0a348b1f48b54bbd9201cf1a30300/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="894.0"
+                y="531.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                SLIT2
+              </text>
+            </g>
+
+            <!-- Band 2: WNT4 -->
+            <g
+              id="node-WNT4"
+              class="protein-node settled dimmable"
+              data-symbol="WNT4"
+              data-faction="restraint"
+              data-tooltip="WNT4: Autocrine mesenchyme signal driving condensation into hollow epithelial nephrons."
+            >
+              <image
+                data-gene="WNT4"
+                x="1033.7"
+                y="319.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/ff/ff7b7c6b921915e26134ae7c1901806d21d2c1d0303d2a4d1c05f1b799d94915/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/ff/ff7b7c6b921915e26134ae7c1901806d21d2c1d0303d2a4d1c05f1b799d94915/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="1062.0"
+                y="407.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                WNT4
+              </text>
+            </g>
+
+            <!-- Band 2: Nephron fold -->
+            <g
+              id="node-nephron-fold"
+              class="badge-node settled dimmable"
+              data-tooltip="Nephron fold: Mesenchymal-to-epithelial transition forming a hollow renal vesicle."
+            >
+              <rect
+                x="1004"
+                y="438"
+                width="116"
+                height="36"
+                rx="18"
+                fill="#ffe4e6"
+                stroke="#e11d48"
+                stroke-width="1.7"
+              />
+              <text
+                x="1062"
+                y="460.5"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#9f1239"
+              >
+                Nephron fold
+              </text>
+            </g>
+
+            <!-- Band 2: Wnt sensor -->
+            <g
+              id="node-wnt-sensor"
+              class="badge-node settled dimmable"
+              data-tooltip="Wnt sensor: Mesenchyme membrane receptor complex that transduces stalk-derived WNT9B."
+            >
+              <rect
+                x="1152"
+                y="286"
+                width="108"
+                height="36"
+                rx="18"
+                fill="#ffe4e6"
+                stroke="#e11d48"
+                stroke-width="1.7"
+              />
+              <text
+                x="1206"
+                y="308.5"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#9f1239"
+              >
+                Wnt sensor
+              </text>
+            </g>
+
+            <!-- Band 2: WNT9B -->
+            <g
+              id="node-WNT9B"
+              class="protein-node settled dimmable"
+              data-symbol="WNT9B"
+              data-faction="restraint"
+              data-tooltip="WNT9B: Stalk-secreted cue that pushes mesenchyme behind the fork toward nephron fate."
+            >
+              <image
+                data-gene="WNT9B"
+                x="1177.7"
+                y="367.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/92/922d7b942fed244ec4473554baf8694d1fcf93bfb861c175d3f49257b7da6332/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/92/922d7b942fed244ec4473554baf8694d1fcf93bfb861c175d3f49257b7da6332/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="1206.0"
+                y="455.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                WNT9B
+              </text>
+            </g>
+
+            <!-- Band 2: BMP4 -->
+            <g
+              id="node-BMP4"
+              class="protein-node settled dimmable"
+              data-symbol="BMP4"
+              data-faction="restraint"
+              data-tooltip="BMP4: Stromal global fence coating the nephric duct to suppress ectopic buds."
+            >
+              <image
+                data-gene="BMP4"
+                x="1277.7"
+                y="443.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/c4/c482903903aaf9cc58ec4a810b0f7a1a51ee03563a07f17a5295c17865c0ebd8/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/c4/c482903903aaf9cc58ec4a810b0f7a1a51ee03563a07f17a5295c17865c0ebd8/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="1306.0"
+                y="531.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                BMP4
+              </text>
+            </g>
+
+            <!-- Band 3: FGFR2 -->
+            <g
+              id="node-FGFR2"
+              class="protein-node settled dimmable"
+              data-symbol="FGFR2"
+              data-faction="outgrowth"
+              data-tooltip="FGFR2: Parallel receptor tyrosine kinase on the bud membrane reading FGF10 into the shared Kinase relay."
+            >
+              <image
+                data-gene="FGFR2"
+                x="47.7"
+                y="627.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/7c/7c33168f8544b0b4ae902fd9cb53bb6367f9d2114daa4374026cf9444072af62/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/7c/7c33168f8544b0b4ae902fd9cb53bb6367f9d2114daa4374026cf9444072af62/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="76.0"
+                y="715.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                FGFR2
+              </text>
+            </g>
+
+            <!-- Band 3: GFRA1 -->
+            <g
+              id="node-GFRA1"
+              class="protein-node settled dimmable"
+              data-symbol="GFRA1"
+              data-faction="outgrowth"
+              data-tooltip="GFRA1: Outer-membrane docking partner that binds GDNF and recruits RET."
+            >
+              <image
+                data-gene="GFRA1"
+                x="155.7"
+                y="627.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/6c/6cb39e8296285c5a55f25a4af44183c81a84f6ac78ceb039112efec960b92077/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/6c/6cb39e8296285c5a55f25a4af44183c81a84f6ac78ceb039112efec960b92077/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="184.0"
+                y="715.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                GFRA1
+              </text>
+            </g>
+
+            <!-- Band 3: RET -->
+            <g
+              id="node-RET"
+              class="protein-node settled dimmable"
+              data-symbol="RET"
+              data-faction="outgrowth"
+              data-tooltip="RET: Primary bud receptor tyrosine kinase self-amplified by Bud genes to drive bifurcation."
+            >
+              <image
+                data-gene="RET"
+                x="267.7"
+                y="627.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/ca/ca9ebf92370fbe98bb5a946efa860b0a47215167722571d0edd2a81fe98a7261/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/ca/ca9ebf92370fbe98bb5a946efa860b0a47215167722571d0edd2a81fe98a7261/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="296.0"
+                y="715.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                RET
+              </text>
+            </g>
+
+            <!-- Band 3: Kinase relay -->
+            <g
+              id="node-kinase-relay"
+              class="badge-node settled dimmable"
+              data-tooltip="Kinase relay: Shared cytoplasmic cascade integrating both RET and FGFR2 inputs under SPRY1 restraint."
+            >
+              <rect
+                x="384"
+                y="654"
+                width="120"
+                height="36"
+                rx="18"
+                fill="#d1fae5"
+                stroke="#059669"
+                stroke-width="1.8"
+              />
+              <text
+                x="444"
+                y="676.5"
+                text-anchor="middle"
+                font-size="13"
+                font-weight="700"
+                fill="#065f46"
+              >
+                Kinase relay
+              </text>
+            </g>
+
+            <!-- Band 3: SPRY1 -->
+            <g
+              id="node-SPRY1"
+              class="protein-node settled dimmable"
+              data-symbol="SPRY1"
+              data-faction="restraint"
+              data-tooltip="SPRY1: Cytoplasmic feedback brake dampening the shared Kinase relay."
+            >
+              <image
+                data-gene="SPRY1"
+                x="747.7"
+                y="627.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/79/79c6fc14ffe5c5edf9dc2ab62dcc28af58dd4a1bfdf715e471a3e578264b58e8/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/79/79c6fc14ffe5c5edf9dc2ab62dcc28af58dd4a1bfdf715e471a3e578264b58e8/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="776.0"
+                y="715.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                SPRY1
+              </text>
+            </g>
+
+            <!-- Band 3: BMPR1A -->
+            <g
+              id="node-BMPR1A"
+              class="protein-node settled dimmable"
+              data-symbol="BMPR1A"
+              data-faction="restraint"
+              data-tooltip="BMPR1A: Transmembrane fence sensor on the duct wall that phosphorylates SMAD1."
+            >
+              <image
+                data-gene="BMPR1A"
+                x="1277.7"
+                y="627.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/4b/4b9b76ed2964621e8973576d03194357930d6eb088321b318d6f9381050c8c08/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/4b/4b9b76ed2964621e8973576d03194357930d6eb088321b318d6f9381050c8c08/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="1306.0"
+                y="715.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                BMPR1A
+              </text>
+            </g>
+
+            <!-- Band 4: ETV4 -->
+            <g
+              id="node-ETV4"
+              class="protein-node settled dimmable"
+              data-symbol="ETV4"
+              data-faction="outgrowth"
+              data-tooltip="ETV4: Nuclear transcription factor driving tip outgrowth, Bud genes, and SPRY1."
+            >
+              <image
+                data-gene="ETV4"
+                x="415.7"
+                y="805.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/18/18ffd4139feb3f0ce716651fc3993a72f96d64ae8529d9aa2e219dd5872446e9/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/18/18ffd4139feb3f0ce716651fc3993a72f96d64ae8529d9aa2e219dd5872446e9/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="444.0"
+                y="893.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                ETV4
+              </text>
+            </g>
+
+            <!-- Band 4: Bud genes -->
+            <g
+              id="node-bud-genes"
+              class="badge-node settled dimmable"
+              data-tooltip="Bud genes: Nuclear tip program driving WNT11 return signaling and RET self-amplification."
+            >
+              <rect
+                x="528"
+                y="832"
+                width="120"
+                height="36"
+                rx="18"
+                fill="#d1fae5"
+                stroke="#059669"
+                stroke-width="1.8"
+              />
+              <text
+                x="588"
+                y="854.5"
+                text-anchor="middle"
+                font-size="13"
+                font-weight="700"
+                fill="#065f46"
+              >
+                Bud genes
+              </text>
+            </g>
+
+            <!-- Band 4: Bud stalk -->
+            <g
+              id="node-bud-stalk"
+              class="badge-node settled dimmable"
+              data-tooltip="Bud stalk: Differentiating epithelial trunk behind the tip that secretes WNT9B."
+            >
+              <rect
+                x="1086"
+                y="832"
+                width="108"
+                height="36"
+                rx="18"
+                fill="#dbeafe"
+                stroke="#2563eb"
+                stroke-width="1.7"
+              />
+              <text
+                x="1140"
+                y="854.5"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#1d4ed8"
+              >
+                Bud stalk
+              </text>
+            </g>
+
+            <!-- Band 4: SMAD1 -->
+            <g
+              id="node-SMAD1"
+              class="protein-node settled dimmable"
+              data-symbol="SMAD1"
+              data-faction="restraint"
+              data-tooltip="SMAD1: Transcription factor phosphorylated by BMPR1A to repress Bud genes."
+            >
+              <image
+                data-gene="SMAD1"
+                x="1277.7"
+                y="805.0"
+                width="56.7"
+                height="75.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/4b/4b9174e004ead97306e37cf8c03430cf05a856f6f769d7044c126dafb8bc448b/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/4b/4b9174e004ead97306e37cf8c03430cf05a856f6f769d7044c126dafb8bc448b/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="1306.0"
+                y="893.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                SMAD1
+              </text>
+            </g>
+          </g>
+
+          <!-- ================================================================
+             7. INTERACTIVE CHAPTER 8 SPOTLIGHT PIPS (①–④)
+             ================================================================ -->
+          <g id="layer-pips">
+            <!-- Pip ①: HOXA11 -> GDNF enhancer -->
+            <g
+              id="pip-1"
+              class="pip-node dimmable"
+              data-pip="1"
+              data-tooltip="HOXA11 marks the posterior axial band and docks on the GDNF enhancer."
+              role="button"
+              tabindex="0"
+              aria-label="Spotlight step 1: HOXA11 to GDNF enhancer"
+            >
+              <circle
+                class="pip-lock-ring"
+                cx="72"
+                cy="206"
+                r="16"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                opacity="0.55"
+              />
+              <circle cx="72" cy="206" r="12" fill="#059669" />
+              <text
+                x="72"
+                y="210.3"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                1
+              </text>
+            </g>
+
+            <!-- Pip ②: PAX2 -> GDNF enhancer -->
+            <g
+              id="pip-2"
+              class="pip-node dimmable"
+              data-pip="2"
+              data-tooltip="PAX2 marks the kidney-lineage strip and binds the GDNF enhancer."
+              role="button"
+              tabindex="0"
+              aria-label="Spotlight step 2: PAX2 to GDNF enhancer"
+            >
+              <circle
+                class="pip-lock-ring"
+                cx="164"
+                cy="192"
+                r="16"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                opacity="0.55"
+              />
+              <circle cx="164" cy="192" r="12" fill="#059669" />
+              <text
+                x="164"
+                y="196.3"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                2
+              </text>
+            </g>
+
+            <!-- Pip ③: EYA1 -> GDNF enhancer -->
+            <g
+              id="pip-3"
+              class="pip-node dimmable"
+              data-pip="3"
+              data-tooltip="EYA1 physically bridges HOXA11 and PAX2 into an active complex."
+              role="button"
+              tabindex="0"
+              aria-label="Spotlight step 3: EYA1 to GDNF enhancer"
+            >
+              <circle
+                class="pip-lock-ring"
+                cx="296"
+                cy="206"
+                r="16"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                opacity="0.55"
+              />
+              <circle cx="296" cy="206" r="12" fill="#059669" />
+              <text
+                x="296"
+                y="210.3"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                3
+              </text>
+            </g>
+
+            <!-- Pip ④: GDNF enhancer -> GDNF -->
+            <g
+              id="pip-4"
+              class="pip-node dimmable"
+              data-pip="4"
+              data-tooltip="The assembled enhancer fires initial caudal GDNF transcription before any bud exists."
+              role="button"
+              tabindex="0"
+              aria-label="Spotlight step 4: GDNF enhancer to GDNF"
+            >
+              <circle
+                class="pip-lock-ring"
+                cx="206"
+                cy="284"
+                r="16"
+                fill="none"
+                stroke="#059669"
+                stroke-width="2"
+                opacity="0.55"
+              />
+              <circle cx="206" cy="284" r="12" fill="#059669" />
+              <text
+                x="206"
+                y="288.3"
+                text-anchor="middle"
+                font-size="12.5"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                4
+              </text>
+            </g>
+          </g>
+        </svg>
+      </main>
+    </div>
+
+    <!-- Compact single-sentence floating cursor tooltip -->
+    <div id="map-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <script>
+      ;(function () {
+        "use strict"
+
+        /**
+         * Spotlight mapping for Chapter 8 pips ①–④:
+         * Each pip spotlights its exact edge, directly connected source & target nodes, hosting wash, and pip.
+         */
+        const SPOTLIGHT_MAP = {
+          1: ["edge-c8-1", "node-HOXA11", "node-gdnf-enhancer", "wash-ch8-bootstrap", "pip-1"],
+          2: ["edge-c8-2", "node-PAX2", "node-gdnf-enhancer", "wash-ch8-bootstrap", "pip-2"],
+          3: ["edge-c8-3", "node-EYA1", "node-gdnf-enhancer", "wash-ch8-bootstrap", "pip-3"],
+          4: [
+            "edge-c8-4",
+            "node-gdnf-enhancer",
+            "node-GDNF",
+            "wash-ch8-bootstrap",
+            "wash-ch8-gdnf",
+            "pip-4",
+          ],
+        }
+
+        const svg = document.getElementById("grand-map")
+        const tooltipEl = document.getElementById("map-tooltip")
+        const dimmables = Array.from(svg.querySelectorAll(".dimmable"))
+        const pipNodes = Array.from(svg.querySelectorAll(".pip-node"))
+        const tooltipTargets = Array.from(svg.querySelectorAll("[data-tooltip]"))
+
+        let pinnedPip = null
+        let hoveredPip = null
+
+        /**
+         * Applies or clears spotlight opacity states across all dimmable SVG elements.
+         */
+        function renderSpotlight() {
+          const activePip = hoveredPip || pinnedPip
+
+          pipNodes.forEach((pip) => {
+            pip.classList.toggle("is-locked", pip.dataset.pip === pinnedPip)
+          })
+
+          if (!activePip || !SPOTLIGHT_MAP[activePip]) {
+            dimmables.forEach((el) => {
+              el.classList.remove("is-dimmed", "is-spotlight")
+            })
+            return
+          }
+
+          const keepIds = new Set(SPOTLIGHT_MAP[activePip])
+          dimmables.forEach((el) => {
+            if (keepIds.has(el.id)) {
+              el.classList.remove("is-dimmed")
+              el.classList.add("is-spotlight")
+            } else {
+              el.classList.add("is-dimmed")
+              el.classList.remove("is-spotlight")
+            }
+          })
+        }
+
+        /**
+         * Shows and tracks the floating tooltip without clipping viewport edges.
+         */
+        function showTooltip(text, clientX, clientY) {
+          if (!text) return
+          tooltipEl.textContent = text
+          tooltipEl.classList.add("visible")
+          tooltipEl.setAttribute("aria-hidden", "false")
+          positionTooltip(clientX, clientY)
+        }
+
+        function positionTooltip(clientX, clientY) {
+          const offset = 14
+          const pad = 12
+          const rect = tooltipEl.getBoundingClientRect()
+          let left = clientX + offset
+          let top = clientY + offset
+
+          if (left + rect.width + pad > window.innerWidth) {
+            left = clientX - rect.width - offset
+          }
+          if (top + rect.height + pad > window.innerHeight) {
+            top = clientY - rect.height - offset
+          }
+
+          tooltipEl.style.left = Math.max(pad, left) + "px"
+          tooltipEl.style.top = Math.max(pad, top) + "px"
+        }
+
+        function hideTooltip() {
+          tooltipEl.classList.remove("visible")
+          tooltipEl.setAttribute("aria-hidden", "true")
+        }
+
+        // Attach cursor-following tooltips to all annotated icons, pills, edges, and pips
+        tooltipTargets.forEach((target) => {
+          target.addEventListener("mouseenter", (event) => {
+            showTooltip(target.dataset.tooltip, event.clientX, event.clientY)
+          })
+          target.addEventListener("mousemove", (event) => {
+            if (tooltipEl.classList.contains("visible")) {
+              positionTooltip(event.clientX, event.clientY)
+            }
+          })
+          target.addEventListener("mouseleave", hideTooltip)
+        })
+
+        // Attach hover and click-to-pin spotlight handlers on pips ①–④
+        pipNodes.forEach((pip) => {
+          const pipId = pip.dataset.pip
+
+          pip.addEventListener("mouseenter", () => {
+            hoveredPip = pipId
+            renderSpotlight()
+          })
+
+          pip.addEventListener("mouseleave", () => {
+            hoveredPip = null
+            renderSpotlight()
+          })
+
+          pip.addEventListener("click", (event) => {
+            event.stopPropagation()
+            pinnedPip = pinnedPip === pipId ? null : pipId
+            renderSpotlight()
+          })
+
+          pip.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault()
+              pinnedPip = pinnedPip === pipId ? null : pipId
+              renderSpotlight()
+            }
+          })
+        })
+
+        // Clicking empty canvas clears any pinned spotlight
+        document.addEventListener("click", (event) => {
+          if (!event.target.closest(".pip-node") && pinnedPip !== null) {
+            pinnedPip = null
+            hoveredPip = null
+            renderSpotlight()
+          }
+        })
+
+        // Pressing Escape also clears any pinned spotlight
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && pinnedPip !== null) {
+            pinnedPip = null
+            hoveredPip = null
+            renderSpotlight()
+          }
+        })
+
+        // Graceful SVG fallback badge if any external Iconoplasm blot image fails to load
+        svg.querySelectorAll(".protein-node image").forEach((imgEl) => {
+          imgEl.addEventListener("error", () => {
+            const parentGroup = imgEl.parentNode
+            if (!parentGroup || parentGroup.querySelector(".fallback-badge")) return
+
+            const x = parseFloat(imgEl.getAttribute("x") || "0")
+            const y = parseFloat(imgEl.getAttribute("y") || "0")
+            const w = parseFloat(imgEl.getAttribute("width") || "68")
+            const h = parseFloat(imgEl.getAttribute("height") || "90")
+            const symbol = parentGroup.dataset.symbol || ""
+            const isRestraint = parentGroup.dataset.faction === "restraint"
+
+            const ns = "http://www.w3.org/2000/svg"
+            const rect = document.createElementNS(ns, "rect")
+            rect.setAttribute("class", "fallback-badge")
+            rect.setAttribute("x", x)
+            rect.setAttribute("y", y)
+            rect.setAttribute("width", w)
+            rect.setAttribute("height", h)
+            rect.setAttribute("rx", "12")
+            rect.setAttribute("fill", "#ffffff")
+            rect.setAttribute("stroke", isRestraint ? "#e11d48" : "#059669")
+            rect.setAttribute("stroke-width", "2")
+
+            const label = document.createElementNS(ns, "text")
+            label.setAttribute("class", "fallback-badge")
+            label.setAttribute("x", x + w / 2)
+            label.setAttribute("y", y + h / 2 + 5)
+            label.setAttribute("text-anchor", "middle")
+            label.setAttribute("font-size", "12.5")
+            label.setAttribute("font-weight", "700")
+            label.setAttribute("fill", isRestraint ? "#9f1239" : "#065f46")
+            label.textContent = symbol
+
+            parentGroup.appendChild(rect)
+            parentGroup.appendChild(label)
+          })
+        })
+      })()
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

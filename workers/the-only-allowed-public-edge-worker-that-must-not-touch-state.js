@@ -24,17 +24,26 @@ const SUPPORT_ALIAS_PATHS = new Set([
   "/posts/Support-me.html",
 ])
 
+function isIntroMapPath(pathname) {
+  return pathname.startsWith("/static/intro-maps/")
+}
+
 function publicContentSecurityPolicy(request) {
   const url = new URL(request.url)
   return policyContentSecurityPolicy({
     geneguessrGame: url.hostname === GENEGUESSR_HOST && ROOT_DOCUMENT_PATHS.has(url.pathname),
+    allowSameOriginFrame: isIntroMapPath(url.pathname),
   })
 }
 
 function applyPublicDocumentHeaders(response, request) {
+  const url = new URL(request.url)
   const headers = new Headers(response.headers)
   for (const [name, value] of Object.entries(PUBLIC_SECURITY_HEADERS)) {
     headers.set(name, value)
+  }
+  if (isIntroMapPath(url.pathname)) {
+    headers.set("X-Frame-Options", "SAMEORIGIN")
   }
   headers.set("Content-Security-Policy", publicContentSecurityPolicy(request))
   headers.set("X-Brinedew-Static-Route", "public-edge")

@@ -1,0 +1,2632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G1/S Checkpoint — Grand Map V3</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <style>
+      body {
+        background-color: #faf8f4;
+        color: #1e242b;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #grand-map-svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .map-node,
+      .map-edge,
+      .overlay-badge,
+      .ch3-indicator {
+        transition:
+          opacity 220ms ease,
+          filter 220ms ease;
+      }
+
+      .map-node {
+        cursor: pointer;
+        outline: none;
+      }
+
+      .map-edge {
+        cursor: pointer;
+        outline: none;
+      }
+
+      .map-node .node-surface {
+        transition:
+          stroke-width 180ms ease,
+          filter 180ms ease;
+      }
+
+      .map-node:hover .node-surface,
+      .map-node:focus-visible .node-surface,
+      .map-node.is-focused .node-surface {
+        stroke-width: 2.3;
+        filter: drop-shadow(0 3px 8px rgba(30, 36, 43, 0.1));
+      }
+
+      .protein-node image {
+        transition:
+          filter 180ms ease,
+          opacity 220ms ease,
+          transform 180ms ease;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .protein-node:hover image,
+      .protein-node:focus-visible image,
+      .protein-node.is-focused image {
+        filter: drop-shadow(0 5px 11px rgba(30, 36, 43, 0.25));
+        transform: scale(1.045);
+      }
+
+      .protein-node.is-ch3:hover image,
+      .protein-node.is-ch3:focus-visible image {
+        filter: drop-shadow(0 4px 12px rgba(212, 122, 42, 0.34));
+      }
+
+      .protein-node.is-ghosted image {
+        opacity: 0.16;
+        filter: grayscale(1);
+      }
+
+      .map-edge .edge-stroke {
+        transition:
+          stroke-width 180ms ease,
+          opacity 220ms ease;
+      }
+
+      .map-edge:hover .edge-stroke,
+      .map-edge:focus-visible .edge-stroke,
+      .map-edge.is-highlighted .edge-stroke {
+        stroke-width: 2.75;
+      }
+
+      .is-dimmed {
+        opacity: 0.14;
+      }
+
+      .is-soft-target {
+        opacity: 0.5;
+      }
+
+      .is-neighbor {
+        opacity: 0.8;
+      }
+
+      @keyframes subtleFlow {
+        from {
+          stroke-dashoffset: 18;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .map-edge.is-highlighted .edge-animated {
+        animation: subtleFlow 1.2s linear infinite;
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body class="min-h-screen bg-paper text-ink">
+    <main class="mx-auto w-full max-w-[1040px] px-3 py-4 sm:px-6 sm:py-5">
+      <!-- Compact Header: Title + 5 Mode Selector Pills -->
+      <header class="mb-3 flex flex-col gap-2.5">
+        <div class="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
+          <h1 class="text-lg font-bold tracking-tight text-ink sm:text-xl">
+            G1/S Checkpoint — Grand Map V3
+          </h1>
+
+          <div
+            id="mode-toolbar"
+            role="tablist"
+            aria-label="Checkpoint state modes"
+            class="inline-flex flex-wrap items-center gap-1 rounded-full border border-ink/12 bg-white/85 p-1 shadow-sm"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-mode="overview"
+              aria-selected="true"
+              class="mode-btn rounded-full px-3 py-1.5 text-xs font-semibold transition-all bg-ink text-paper shadow-sm"
+            >
+              Overview
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-mode="g1-hold"
+              aria-selected="false"
+              class="mode-btn rounded-full px-3 py-1.5 text-xs font-semibold text-ink/75 transition-all hover:bg-ink/5 hover:text-ink"
+            >
+              G1 Hold
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-mode="commit"
+              aria-selected="false"
+              class="mode-btn rounded-full px-3 py-1.5 text-xs font-semibold text-ink/75 transition-all hover:bg-ink/5 hover:text-ink"
+            >
+              Commit (S Phase)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-mode="ccne1-amp"
+              aria-selected="false"
+              class="mode-btn rounded-full px-3 py-1.5 text-xs font-semibold text-ink/75 transition-all hover:bg-ink/5 hover:text-ink"
+            >
+              CCNE1 Amplified
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-mode="skp2-loss"
+              aria-selected="false"
+              class="mode-btn rounded-full px-3 py-1.5 text-xs font-semibold text-ink/75 transition-all hover:bg-ink/5 hover:text-ink"
+            >
+              SKP2 Loss
+            </button>
+          </div>
+        </div>
+
+        <!-- Concise 1-Line Hover / Click Inspector & Mode Status Bar -->
+        <div
+          aria-live="polite"
+          class="flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white/75 px-3.5 py-2 text-xs text-ink/85 sm:text-[13px]"
+        >
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span
+              id="status-dot"
+              class="h-2 w-2 shrink-0 rounded-full bg-ink/60 transition-colors"
+              aria-hidden="true"
+            ></span>
+            <p id="status-text" class="m-0 truncate sm:whitespace-normal">
+              Amplifier (CCNE1, CDK2, SKP2) and the second Lock clamp (CDKN1B) revealed inside the
+              G1/S architecture.
+            </p>
+          </div>
+          <button
+            id="clear-pin-btn"
+            type="button"
+            class="hidden shrink-0 rounded-md border border-ink/15 bg-paper px-2 py-0.5 text-[11px] font-semibold text-ink/70 transition hover:bg-ink hover:text-paper"
+          >
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <!-- Primary Cartographic SVG Frame -->
+      <section
+        aria-label="G1/S Checkpoint Grand Map V3 Diagram"
+        class="overflow-hidden rounded-2xl border border-ink/12 bg-paper shadow-[0_6px_24px_rgba(30,36,43,0.05)]"
+      >
+        <div class="w-full p-2 sm:p-3">
+          <!-- Responsive inline SVG so external Iconoplasm .webp images render natively -->
+          <svg
+            id="grand-map-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 0 960 820"
+            width="960"
+            height="820"
+            class="select-none"
+            role="img"
+            aria-labelledby="svg-title svg-desc"
+          >
+            <title id="svg-title">G1/S Checkpoint — Grand Map V3</title>
+            <desc id="svg-desc">
+              Interactive cartographic diagram showing HOLD and COMMIT territories, CHROMATIN floor,
+              fog-of-war regions, and eight bare Iconoplasm protein icons for CCND1, CDK4, RB1,
+              E2F1, CCNE1, CDK2, CDKN1B, and SKP2.
+            </desc>
+
+            <defs>
+              <!-- Subtle dot grids for unrevealed fog-of-war boxes -->
+              <pattern id="fog-grid-hold" width="11" height="11" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.85" fill="#7A9BB8" fill-opacity="0.3" />
+              </pattern>
+              <pattern id="fog-grid-commit" width="11" height="11" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.85" fill="#C99652" fill-opacity="0.32" />
+              </pattern>
+
+              <!-- Activation arrowhead (#1D7A5F) -->
+              <marker
+                id="arrow-activate"
+                viewBox="0 0 10 10"
+                refX="8.2"
+                refY="5"
+                markerWidth="7.2"
+                markerHeight="7.2"
+                orient="auto"
+              >
+                <path d="M 1.2 1.6 L 8.8 5 L 1.2 8.4 L 2.8 5 Z" fill="#1D7A5F" />
+              </marker>
+
+              <!-- Inhibition flat perpendicular T-bar (#C0392B) -->
+              <marker
+                id="tbar-inhibit"
+                viewBox="0 0 10 14"
+                refX="6"
+                refY="7"
+                markerWidth="8.5"
+                markerHeight="12"
+                orient="auto"
+              >
+                <line
+                  x1="6"
+                  y1="1.5"
+                  x2="6"
+                  y2="12.5"
+                  stroke="#C0392B"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </marker>
+
+              <!-- Proteolysis flat perpendicular T-bar (#A93226) -->
+              <marker
+                id="tbar-proteolysis"
+                viewBox="0 0 10 14"
+                refX="6"
+                refY="7"
+                markerWidth="8.5"
+                markerHeight="12"
+                orient="auto"
+              >
+                <line
+                  x1="6"
+                  y1="1.5"
+                  x2="6"
+                  y2="12.5"
+                  stroke="#A93226"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </marker>
+
+              <!-- Substrate handoff arrowhead (#5B6B7C) -->
+              <marker
+                id="arrow-substrate"
+                viewBox="0 0 10 10"
+                refX="8.2"
+                refY="5"
+                markerWidth="7.2"
+                markerHeight="7.2"
+                orient="auto"
+              >
+                <path d="M 1.2 1.6 L 8.8 5 L 1.2 8.4 L 2.8 5 Z" fill="#5B6B7C" />
+              </marker>
+            </defs>
+
+            <!-- Paper backdrop (click to clear pinned selection) -->
+            <rect id="map-backdrop" x="0" y="0" width="960" height="820" fill="#FAF8F4" />
+
+            <!-- ============================================================ -->
+            <!-- LAYER 1: HOLD & COMMIT TERRITORIES + CHROMATIN FLOOR         -->
+            <!-- ============================================================ -->
+            <g id="layer-territories">
+              <!-- Left Territory: HOLD (x=24..446, y=24..790) -->
+              <rect
+                x="24"
+                y="24"
+                width="422"
+                height="766"
+                rx="14"
+                fill="#F2F6FA"
+                stroke="#7A9BB8"
+                stroke-width="1.6"
+                stroke-dasharray="7 5"
+              />
+              <!-- Subtle CHROMATIN floor tint inside HOLD -->
+              <path
+                d="M 25 658 H 445 V 776 Q 445 789 432 789 H 38 Q 25 789 25 776 Z"
+                fill="#E8F0F7"
+                pointer-events="none"
+              />
+              <text
+                x="42"
+                y="52"
+                fill="#5D80A0"
+                fill-opacity="0.58"
+                font-size="17"
+                font-weight="700"
+                letter-spacing="0.2em"
+                pointer-events="none"
+              >
+                HOLD
+              </text>
+
+              <!-- Right Territory: COMMIT (x=514..936, y=24..790) -->
+              <rect
+                x="514"
+                y="24"
+                width="422"
+                height="766"
+                rx="14"
+                fill="#FDF9F1"
+                stroke="#C99652"
+                stroke-width="1.6"
+                stroke-dasharray="7 5"
+              />
+              <!-- Subtle CHROMATIN floor tint inside COMMIT -->
+              <path
+                d="M 515 658 H 935 V 776 Q 935 789 922 789 H 528 Q 515 789 515 776 Z"
+                fill="#F7EEDF"
+                pointer-events="none"
+              />
+              <text
+                x="918"
+                y="52"
+                text-anchor="end"
+                fill="#B37D36"
+                fill-opacity="0.58"
+                font-size="17"
+                font-weight="700"
+                letter-spacing="0.2em"
+                pointer-events="none"
+              >
+                COMMIT
+              </text>
+
+              <!-- Horizontal CHROMATIN divider at y=658 -->
+              <line
+                x1="24"
+                y1="658"
+                x2="936"
+                y2="658"
+                stroke="#7A8694"
+                stroke-width="1.35"
+                stroke-dasharray="5 5"
+                stroke-opacity="0.65"
+                pointer-events="none"
+              />
+              <text
+                x="42"
+                y="675"
+                fill="#5B6B7C"
+                fill-opacity="0.72"
+                font-size="10.5"
+                font-weight="700"
+                letter-spacing="0.18em"
+                pointer-events="none"
+              >
+                CHROMATIN
+              </text>
+              <text
+                x="918"
+                y="675"
+                text-anchor="end"
+                fill="#8D6E4E"
+                fill-opacity="0.68"
+                font-size="10.5"
+                font-weight="700"
+                letter-spacing="0.18em"
+                pointer-events="none"
+              >
+                CHROMATIN
+              </text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- LAYER 2: OPEN REGIONS, FOG-OF-WAR BOXES & SIGNAL PILLS       -->
+            <!-- ============================================================ -->
+            <g id="layer-regions">
+              <!-- OPEN REGION: Lock (HOLD, x=76..422, y=300..626) -->
+              <g
+                class="map-node region-container"
+                data-id="lock"
+                tabindex="0"
+                role="button"
+                aria-label="Lock region"
+              >
+                <rect
+                  class="node-surface"
+                  x="76"
+                  y="300"
+                  width="346"
+                  height="326"
+                  rx="12"
+                  fill="#FFFFFF"
+                  fill-opacity="0.62"
+                  stroke="#7A9BB8"
+                  stroke-width="1.4"
+                />
+                <text
+                  x="92"
+                  y="323"
+                  fill="#5A7D9F"
+                  fill-opacity="0.54"
+                  font-size="13.5"
+                  font-weight="700"
+                  letter-spacing="0.06em"
+                >
+                  Lock
+                </text>
+              </g>
+
+              <!-- OPEN REGION: Integrator (COMMIT, x=540..908, y=96..226) -->
+              <g
+                class="map-node region-container"
+                data-id="integrator"
+                tabindex="0"
+                role="button"
+                aria-label="Integrator region"
+              >
+                <rect
+                  class="node-surface"
+                  x="540"
+                  y="96"
+                  width="368"
+                  height="130"
+                  rx="12"
+                  fill="#FFFFFF"
+                  fill-opacity="0.64"
+                  stroke="#C99652"
+                  stroke-width="1.4"
+                />
+                <text
+                  x="556"
+                  y="119"
+                  fill="#B37D36"
+                  fill-opacity="0.56"
+                  font-size="13.5"
+                  font-weight="700"
+                  letter-spacing="0.06em"
+                >
+                  Integrator
+                </text>
+              </g>
+
+              <!-- OPEN REGION: Drive (COMMIT, x=540..908, y=292..632) -->
+              <g
+                class="map-node region-container"
+                data-id="drive"
+                tabindex="0"
+                role="button"
+                aria-label="Drive region"
+              >
+                <rect
+                  class="node-surface"
+                  x="540"
+                  y="292"
+                  width="368"
+                  height="340"
+                  rx="12"
+                  fill="#FFFFFF"
+                  fill-opacity="0.62"
+                  stroke="#C99652"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="556"
+                  y="315"
+                  fill="#B37D36"
+                  fill-opacity="0.56"
+                  font-size="13.5"
+                  font-weight="700"
+                  letter-spacing="0.06em"
+                >
+                  Drive
+                </text>
+                <!-- Subtle faded inner sub-label "Amplifier" in lower-right portion of Drive -->
+                <text
+                  x="892"
+                  y="617"
+                  text-anchor="end"
+                  fill="#B37D36"
+                  fill-opacity="0.46"
+                  font-size="12"
+                  font-weight="700"
+                  letter-spacing="0.12em"
+                  pointer-events="none"
+                >
+                  AMPLIFIER
+                </text>
+              </g>
+
+              <!-- PILL 1: DNA damage (top of HOLD) -->
+              <g
+                class="map-node"
+                data-id="dna-damage"
+                tabindex="0"
+                role="button"
+                aria-label="DNA damage input signal"
+              >
+                <rect
+                  class="node-surface"
+                  x="157"
+                  y="38"
+                  width="156"
+                  height="30"
+                  rx="15"
+                  fill="#FCEEEE"
+                  stroke="#C97A7A"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="235"
+                  y="57.5"
+                  text-anchor="middle"
+                  fill="#8B2D2D"
+                  font-size="12.5"
+                  font-weight="600"
+                >
+                  DNA damage
+                </text>
+              </g>
+
+              <!-- PILL 2: Growth signals (top of COMMIT, centered over CCND1) -->
+              <g
+                class="map-node"
+                data-id="growth-signals"
+                tabindex="0"
+                role="button"
+                aria-label="Growth signals input"
+              >
+                <rect
+                  class="node-surface"
+                  x="720"
+                  y="38"
+                  width="157"
+                  height="30"
+                  rx="15"
+                  fill="#ECF6F1"
+                  stroke="#5A9A81"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="798.5"
+                  y="57.5"
+                  text-anchor="middle"
+                  fill="#1C5C44"
+                  font-size="12.5"
+                  font-weight="600"
+                >
+                  Growth signals
+                </text>
+              </g>
+
+              <!-- PILL 3: DNA replication (centered under Firing at y=768) -->
+              <g
+                class="map-node"
+                data-id="dna-replication"
+                tabindex="0"
+                role="button"
+                aria-label="DNA replication output"
+              >
+                <rect
+                  class="node-surface"
+                  x="638"
+                  y="754"
+                  width="176"
+                  height="28"
+                  rx="14"
+                  fill="#FBF0DC"
+                  stroke="#C99652"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="726"
+                  y="772.5"
+                  text-anchor="middle"
+                  fill="#7A4912"
+                  font-size="12.5"
+                  font-weight="600"
+                >
+                  DNA replication
+                </text>
+              </g>
+
+              <!-- FOG-OF-WAR: Damage sensor (x=88..382, y=96..152) -->
+              <g
+                class="map-node"
+                data-id="damage-sensor"
+                tabindex="0"
+                role="button"
+                aria-label="Damage sensor fog of war region"
+              >
+                <rect
+                  class="node-surface"
+                  x="88"
+                  y="96"
+                  width="294"
+                  height="56"
+                  rx="10"
+                  fill="#FFFFFF"
+                  fill-opacity="0.92"
+                  stroke="#7A9BB8"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="96"
+                  y="124"
+                  width="278"
+                  height="21"
+                  rx="5"
+                  fill="url(#fog-grid-hold)"
+                  pointer-events="none"
+                />
+                <text
+                  x="235"
+                  y="117"
+                  text-anchor="middle"
+                  fill="#1E242B"
+                  font-size="13.5"
+                  font-weight="700"
+                >
+                  Damage sensor
+                </text>
+              </g>
+
+              <!-- FOG-OF-WAR: Slow brake (x=48..222, y=194..254) -->
+              <g
+                class="map-node"
+                data-id="slow-brake"
+                tabindex="0"
+                role="button"
+                aria-label="Slow brake fog of war region"
+              >
+                <rect
+                  class="node-surface"
+                  x="48"
+                  y="194"
+                  width="174"
+                  height="60"
+                  rx="10"
+                  fill="#FFFFFF"
+                  fill-opacity="0.92"
+                  stroke="#7A9BB8"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="56"
+                  y="222"
+                  width="158"
+                  height="25"
+                  rx="5"
+                  fill="url(#fog-grid-hold)"
+                  pointer-events="none"
+                />
+                <text
+                  x="135"
+                  y="215"
+                  text-anchor="middle"
+                  fill="#1E242B"
+                  font-size="13.5"
+                  font-weight="700"
+                >
+                  Slow brake
+                </text>
+              </g>
+
+              <!-- FOG-OF-WAR: Fast brake (x=242..416, y=194..254) -->
+              <g
+                class="map-node"
+                data-id="fast-brake"
+                tabindex="0"
+                role="button"
+                aria-label="Fast brake fog of war region"
+              >
+                <rect
+                  class="node-surface"
+                  x="242"
+                  y="194"
+                  width="174"
+                  height="60"
+                  rx="10"
+                  fill="#FFFFFF"
+                  fill-opacity="0.92"
+                  stroke="#7A9BB8"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="250"
+                  y="222"
+                  width="158"
+                  height="25"
+                  rx="5"
+                  fill="url(#fog-grid-hold)"
+                  pointer-events="none"
+                />
+                <text
+                  x="329"
+                  y="215"
+                  text-anchor="middle"
+                  fill="#1E242B"
+                  font-size="13.5"
+                  font-weight="700"
+                >
+                  Fast brake
+                </text>
+              </g>
+
+              <!-- FOG-OF-WAR: Licensing (HOLD CHROMATIN, x=88..382, y=684..748) -->
+              <g
+                class="map-node"
+                data-id="licensing"
+                tabindex="0"
+                role="button"
+                aria-label="Licensing chromatin region"
+              >
+                <rect
+                  class="node-surface"
+                  x="88"
+                  y="684"
+                  width="294"
+                  height="64"
+                  rx="10"
+                  fill="#FFFFFF"
+                  fill-opacity="0.92"
+                  stroke="#7A9BB8"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="96"
+                  y="714"
+                  width="278"
+                  height="27"
+                  rx="5"
+                  fill="url(#fog-grid-hold)"
+                  pointer-events="none"
+                />
+                <text
+                  x="235"
+                  y="706"
+                  text-anchor="middle"
+                  fill="#1E242B"
+                  font-size="13.5"
+                  font-weight="700"
+                >
+                  Licensing
+                </text>
+              </g>
+
+              <!-- FOG-OF-WAR: Firing (COMMIT CHROMATIN, x=580..872, y=684..734) -->
+              <g
+                class="map-node"
+                data-id="firing"
+                tabindex="0"
+                role="button"
+                aria-label="Firing chromatin region"
+              >
+                <rect
+                  class="node-surface"
+                  x="580"
+                  y="684"
+                  width="292"
+                  height="50"
+                  rx="10"
+                  fill="#FFFFFF"
+                  fill-opacity="0.92"
+                  stroke="#C99652"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="588"
+                  y="711"
+                  width="276"
+                  height="16"
+                  rx="4"
+                  fill="url(#fog-grid-commit)"
+                  pointer-events="none"
+                />
+                <text
+                  x="726"
+                  y="704"
+                  text-anchor="middle"
+                  fill="#1E242B"
+                  font-size="13.5"
+                  font-weight="700"
+                >
+                  Firing
+                </text>
+              </g>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- LAYER 3: EXACT 21 DIRECTED WIRING ARROWS WITH BRIDGE HALOS   -->
+            <!-- ============================================================ -->
+            <g id="layer-edges" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 1. DNA damage -> Damage sensor -->
+              <g
+                class="map-edge"
+                data-edge="e1"
+                data-from="dna-damage"
+                data-to="damage-sensor"
+                tabindex="0"
+                role="button"
+                aria-label="DNA damage activates Damage sensor"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 235 68 L 235 90"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 235 68 L 235 90"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 2. Damage sensor -> Slow brake -->
+              <g
+                class="map-edge"
+                data-edge="e2"
+                data-from="damage-sensor"
+                data-to="slow-brake"
+                tabindex="0"
+                role="button"
+                aria-label="Damage sensor activates Slow brake"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 185 152 C 185 173, 135 168, 135 188"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 185 152 C 185 173, 135 168, 135 188"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 3. Damage sensor -> Fast brake -->
+              <g
+                class="map-edge"
+                data-edge="e3"
+                data-from="damage-sensor"
+                data-to="fast-brake"
+                tabindex="0"
+                role="button"
+                aria-label="Damage sensor activates Fast brake"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 285 152 C 285 173, 329 168, 329 188"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 285 152 C 285 173, 329 168, 329 188"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 6. Growth signals -> CCND1 -->
+              <g
+                class="map-edge"
+                data-edge="e6"
+                data-from="growth-signals"
+                data-to="ccnd1"
+                tabindex="0"
+                role="button"
+                aria-label="Growth signals induce CCND1"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 798.5 68 L 798.5 120"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 798.5 68 L 798.5 120"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 7. CCND1 -> CDK4 (right-to-left inside Integrator) -->
+              <g
+                class="map-edge"
+                data-edge="e7"
+                data-from="ccnd1"
+                data-to="cdk4"
+                tabindex="0"
+                role="button"
+                aria-label="CCND1 activates CDK4"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 766 164 L 667 164"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 766 164 L 667 164"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 12. E2F1 -> SKP2 (vertical on left of Drive; drawn beneath horizontal crossings so crossing halos bridge cleanly over it) -->
+              <g
+                class="map-edge"
+                data-edge="e12"
+                data-from="e2f1"
+                data-to="skp2"
+                tabindex="0"
+                role="button"
+                aria-label="E2F1 transcribes SKP2"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 598.5 416 L 598.5 538"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 598.5 416 L 598.5 538"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 4. Slow brake -| CDK2 (corridor rail x=468 into CDK2 left edge y=486) -->
+              <g
+                class="map-edge"
+                data-edge="e4"
+                data-from="slow-brake"
+                data-to="cdk2"
+                tabindex="0"
+                role="button"
+                aria-label="Slow brake inhibits CDK2"
+              >
+                <!-- Halo where Slow brake crosses E2F1 -> SKP2 at (598.5, 486) -->
+                <path
+                  d="M 588 486 L 609 486"
+                  stroke="#FAF8F4"
+                  stroke-width="7"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 135 254 L 135 278 Q 135 288 145 288 L 458 288 Q 468 288 468 298 L 468 476 Q 468 486 478 486 L 720 486"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 135 254 L 135 278 Q 135 288 145 288 L 458 288 Q 468 288 468 298 L 468 476 Q 468 486 478 486 L 720 486"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+              </g>
+
+              <!-- 5. Fast brake -| CDK2 (corridor rail x=490 into CDK2 upper-left y=466) -->
+              <g
+                class="map-edge"
+                data-edge="e5"
+                data-from="fast-brake"
+                data-to="cdk2"
+                tabindex="0"
+                role="button"
+                aria-label="Fast brake inhibits CDK2"
+              >
+                <!-- Halo where Fast brake crosses E2F1 -> SKP2 at (598.5, 466) -->
+                <path
+                  d="M 588 466 L 609 466"
+                  stroke="#FAF8F4"
+                  stroke-width="7"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 416 224 L 480 224 Q 490 224 490 234 L 490 456 Q 490 466 500 466 L 720 466"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 416 224 L 480 224 Q 490 224 490 234 L 490 456 Q 490 466 500 466 L 720 466"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+              </g>
+
+              <!-- 8. CDK4 -| RB1 (pill badge "mono-P"; bridges over Fast brake at (490, 268) and Slow brake at (344.5, 288)) -->
+              <g
+                class="map-edge"
+                data-edge="e8"
+                data-from="cdk4"
+                data-to="rb1"
+                tabindex="0"
+                role="button"
+                aria-label="CDK4 mono-phosphorylates RB1"
+              >
+                <!-- Crisp bridge halos at orthogonal crossings -->
+                <path
+                  d="M 479 268 L 501 268"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  d="M 344.5 278 L 344.5 298"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 632.5 202 L 632.5 258 Q 632.5 268 622.5 268 L 354.5 268 Q 344.5 268 344.5 278 L 344.5 330"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 632.5 202 L 632.5 258 Q 632.5 268 622.5 268 L 354.5 268 Q 344.5 268 344.5 278 L 344.5 330"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+                <!-- Pill badge: mono-P -->
+                <g pointer-events="none">
+                  <rect
+                    x="538"
+                    y="259"
+                    width="52"
+                    height="18"
+                    rx="9"
+                    fill="#FFF8F7"
+                    stroke="#E3B3AE"
+                    stroke-width="1"
+                  />
+                  <text
+                    x="564"
+                    y="271.5"
+                    text-anchor="middle"
+                    fill="#A63024"
+                    font-size="10"
+                    font-weight="600"
+                  >
+                    mono-P
+                  </text>
+                </g>
+              </g>
+
+              <!-- 9. RB1 -| E2F1 (horizontal across border; bridges over Slow brake x=468 & Fast brake x=490) -->
+              <g
+                class="map-edge"
+                data-edge="e9"
+                data-from="rb1"
+                data-to="e2f1"
+                tabindex="0"
+                role="button"
+                aria-label="RB1 clamps and inhibits E2F1"
+              >
+                <path
+                  d="M 457 374 L 501 374"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 377 374 L 564 374"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 377 374 L 564 374"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+              </g>
+
+              <!-- 10. E2F1 -> E2F1 (self-activation loop on top of E2F1) -->
+              <g
+                class="map-edge"
+                data-edge="e10"
+                data-from="e2f1"
+                data-to="e2f1"
+                tabindex="0"
+                role="button"
+                aria-label="E2F1 activates its own promoter"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 594 334 C 584 297, 634 297, 620 330"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 594 334 C 584 297, 634 297, 620 330"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 11. E2F1 -> CCNE1 (horizontal right across Drive) -->
+              <g
+                class="map-edge"
+                data-edge="e11"
+                data-from="e2f1"
+                data-to="ccne1"
+                tabindex="0"
+                role="button"
+                aria-label="E2F1 transcribes CCNE1"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 631 374 L 792 374"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 631 374 L 792 374"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 13. CCNE1 -> CDK2 (cleanly down-left to CDK2) -->
+              <g
+                class="map-edge"
+                data-edge="e13"
+                data-from="ccne1"
+                data-to="cdk2"
+                tabindex="0"
+                role="button"
+                aria-label="CCNE1 binds and activates CDK2"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 826.5 416 L 826.5 476 Q 826.5 486 816.5 486 L 789 486"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 826.5 416 L 826.5 476 Q 826.5 486 816.5 486 L 789 486"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 14. CDK2 -| RB1 (routed up-left across border to RB1 with pill badge "hyper-P") -->
+              <g
+                class="map-edge"
+                data-edge="e14"
+                data-from="cdk2"
+                data-to="rb1"
+                tabindex="0"
+                role="button"
+                aria-label="CDK2 hyper-phosphorylates and inactivates RB1"
+              >
+                <!-- Crisp bridge halos over E2F1->SKP2 (598.5), Fast brake (490), Slow brake (468) -->
+                <path
+                  d="M 588 434 L 609 434"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  d="M 457 434 L 501 434"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 744 452 L 744 442 Q 744 434 736 434 L 354.5 434 Q 344.5 434 344.5 424 L 344.5 418"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 744 452 L 744 442 Q 744 434 736 434 L 354.5 434 Q 344.5 434 344.5 424 L 344.5 418"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+                <!-- Pill badge: hyper-P -->
+                <g pointer-events="none">
+                  <rect
+                    x="385"
+                    y="425"
+                    width="54"
+                    height="18"
+                    rx="9"
+                    fill="#FFF8F7"
+                    stroke="#E3B3AE"
+                    stroke-width="1"
+                  />
+                  <text
+                    x="412"
+                    y="437.5"
+                    text-anchor="middle"
+                    fill="#A63024"
+                    font-size="10"
+                    font-weight="600"
+                  >
+                    hyper-P
+                  </text>
+                </g>
+              </g>
+
+              <!-- 15. CDKN1B -| CDK2 (upper arc across border clamping CDK2) -->
+              <g
+                class="map-edge"
+                data-edge="e15"
+                data-from="cdkn1b"
+                data-to="cdk2"
+                tabindex="0"
+                role="button"
+                aria-label="CDKN1B stoichiometrically clamps CDK2"
+              >
+                <!-- Halo over E2F1->SKP2 at x=598.5 -->
+                <path
+                  d="M 588 504 L 609 504"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 377 512 C 490 500, 610 500, 720 508"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 377 512 C 490 500, 610 500, 720 508"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+              </g>
+
+              <!-- 16. CDK2 -| CDKN1B (lower arc across border with pill badge "P-tag") -->
+              <g
+                class="map-edge"
+                data-edge="e16"
+                data-from="cdk2"
+                data-to="cdkn1b"
+                tabindex="0"
+                role="button"
+                aria-label="CDK2 phosphorylates CDKN1B with a degradation tag"
+              >
+                <!-- Halo over E2F1->SKP2 at x=598.5 -->
+                <path
+                  d="M 588 530 L 609 531"
+                  stroke="#FAF8F4"
+                  stroke-width="7.5"
+                  stroke-linecap="butt"
+                  pointer-events="none"
+                />
+                <path
+                  class="edge-hit"
+                  d="M 720 524 C 615 529, 495 542, 378 538"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 720 524 C 615 529, 495 542, 378 538"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+                <!-- Pill badge: P-tag -->
+                <g pointer-events="none">
+                  <rect
+                    x="458"
+                    y="529"
+                    width="44"
+                    height="18"
+                    rx="9"
+                    fill="#FFF8F7"
+                    stroke="#E3B3AE"
+                    stroke-width="1"
+                  />
+                  <text
+                    x="480"
+                    y="541.5"
+                    text-anchor="middle"
+                    fill="#A63024"
+                    font-size="10"
+                    font-weight="600"
+                  >
+                    P-tag
+                  </text>
+                </g>
+              </g>
+
+              <!-- 17. SKP2 -| CDKN1B (dashed red proteolysis T-bar across border with pill badge "proteolysis") -->
+              <g
+                class="map-edge"
+                data-edge="e17"
+                data-from="skp2"
+                data-to="cdkn1b"
+                tabindex="0"
+                role="button"
+                aria-label="SKP2 targets P-tagged CDKN1B for proteolysis"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 566 582 C 510 582, 438 580, 378 566"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke edge-animated"
+                  d="M 566 582 C 510 582, 438 580, 378 566"
+                  stroke="#A93226"
+                  stroke-width="2"
+                  stroke-dasharray="6 4"
+                  marker-end="url(#tbar-proteolysis)"
+                />
+                <!-- Pill badge: proteolysis -->
+                <g pointer-events="none">
+                  <rect
+                    x="447"
+                    y="571"
+                    width="66"
+                    height="18"
+                    rx="9"
+                    fill="#FFF6F5"
+                    stroke="#DBA29C"
+                    stroke-width="1"
+                  />
+                  <text
+                    x="480"
+                    y="583.5"
+                    text-anchor="middle"
+                    fill="#922B21"
+                    font-size="10"
+                    font-weight="600"
+                  >
+                    proteolysis
+                  </text>
+                </g>
+              </g>
+
+              <!-- 18. CDK2 -> Firing (straight down into CHROMATIN) -->
+              <g
+                class="map-edge"
+                data-edge="e18"
+                data-from="cdk2"
+                data-to="firing"
+                tabindex="0"
+                role="button"
+                aria-label="CDK2 activates Firing"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 754.5 532 L 754.5 678"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 754.5 532 L 754.5 678"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+
+              <!-- 19. CDK2 -| Licensing (down to chromatin boundary then left to Licensing) -->
+              <g
+                class="map-edge"
+                data-edge="e19"
+                data-from="cdk2"
+                data-to="licensing"
+                tabindex="0"
+                role="button"
+                aria-label="CDK2 blocks origin Licensing"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 738 532 L 738 636 Q 738 646 728 646 L 330 646 Q 320 646 320 656 L 320 678"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 738 532 L 738 636 Q 738 646 728 646 L 330 646 Q 320 646 320 656 L 320 678"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  marker-end="url(#tbar-inhibit)"
+                />
+              </g>
+
+              <!-- 20. Licensing --(primed origins)-->
+              Firing (dashed slate substrate handoff) -->
+              <g
+                class="map-edge"
+                data-edge="e20"
+                data-from="licensing"
+                data-to="firing"
+                tabindex="0"
+                role="button"
+                aria-label="Licensing supplies primed origins to Firing"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 382 710 L 573 710"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke edge-animated"
+                  d="M 382 710 L 573 710"
+                  stroke="#5B6B7C"
+                  stroke-width="2"
+                  stroke-dasharray="6 4"
+                  marker-end="url(#arrow-substrate)"
+                />
+                <text
+                  x="480"
+                  y="729"
+                  text-anchor="middle"
+                  fill="#5B6B7C"
+                  font-size="11.5"
+                  font-weight="500"
+                  font-style="italic"
+                  style="paint-order: stroke; stroke: #faf8f4; stroke-width: 4px"
+                >
+                  primed origins
+                </text>
+              </g>
+
+              <!-- 21. Firing -> DNA replication -->
+              <g
+                class="map-edge"
+                data-edge="e21"
+                data-from="firing"
+                data-to="dna-replication"
+                tabindex="0"
+                role="button"
+                aria-label="Firing initiates DNA replication"
+              >
+                <path
+                  class="edge-hit"
+                  d="M 726 734 L 726 749"
+                  stroke="transparent"
+                  stroke-width="14"
+                />
+                <path
+                  class="edge-stroke"
+                  d="M 726 734 L 726 749"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  marker-end="url(#arrow-activate)"
+                />
+              </g>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- LAYER 4: 8 BARE ICONOPLASM PROTEIN ICONS (NO BOX, NO TEXT)   -->
+            <!-- ============================================================ -->
+            <g id="layer-proteins">
+              <!-- 1. CCND1 (Integrator right, 57x76) -->
+              <g
+                class="map-node protein-node"
+                data-id="ccnd1"
+                tabindex="0"
+                role="button"
+                aria-label="CCND1 protein"
+              >
+                <image
+                  data-gene="CCND1"
+                  x="775.6"
+                  y="126.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/aa/aa383ffcc2c3691e373bdf4fceb4c0f2db04514ee528698129c167240564a8e5/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/aa/aa383ffcc2c3691e373bdf4fceb4c0f2db04514ee528698129c167240564a8e5/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="798.5"
+                  y="200.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  CCND1
+                </text>
+              </g>
+
+              <!-- 2. CDK4 (Integrator left, 57x76) -->
+              <g
+                class="map-node protein-node"
+                data-id="cdk4"
+                tabindex="0"
+                role="button"
+                aria-label="CDK4 protein"
+              >
+                <image
+                  data-gene="CDK4"
+                  x="609.6"
+                  y="126.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="632.5"
+                  y="200.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  CDK4
+                </text>
+              </g>
+
+              <!-- 3. RB1 (Lock upper-right, 57x76) -->
+              <g
+                class="map-node protein-node"
+                data-id="rb1"
+                tabindex="0"
+                role="button"
+                aria-label="RB1 protein"
+              >
+                <image
+                  data-gene="RB1"
+                  x="321.6"
+                  y="336.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/17/178acfff24131306ee7b5df7c1a99b63e9c629e9f11cb496b87fe5df53c18fe5/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/17/178acfff24131306ee7b5df7c1a99b63e9c629e9f11cb496b87fe5df53c18fe5/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="344.5"
+                  y="410.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  RB1
+                </text>
+              </g>
+
+              <!-- 4. E2F1 (Drive top-left, 57x76) -->
+              <g
+                class="map-node protein-node"
+                data-id="e2f1"
+                tabindex="0"
+                role="button"
+                aria-label="E2F1 protein"
+              >
+                <image
+                  data-gene="E2F1"
+                  x="575.6"
+                  y="336.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/3a/3a4dc5d71e0606ca46022aac7e836b8b9bc2cab942701f219329180d6c065746/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/3a/3a4dc5d71e0606ca46022aac7e836b8b9bc2cab942701f219329180d6c065746/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="598.5"
+                  y="410.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  E2F1
+                </text>
+              </g>
+
+              <!-- 5. CCNE1 (Drive top-right, 57x76, Ch 3) -->
+              <g
+                class="map-node protein-node is-ch3"
+                data-id="ccne1"
+                tabindex="0"
+                role="button"
+                aria-label="CCNE1 protein"
+              >
+                <image
+                  data-gene="CCNE1"
+                  x="803.6"
+                  y="336.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/c4/c491aebb9ac69730656eff6fe461bfdbbcb7796c37297d1ffcc169afbaca6321/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/c4/c491aebb9ac69730656eff6fe461bfdbbcb7796c37297d1ffcc169afbaca6321/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="826.5"
+                  y="410.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  CCNE1
+                </text>
+              </g>
+
+              <!-- 6. CDK2 (Drive middle-right/center, 57x76, Ch 3) -->
+              <g
+                class="map-node protein-node is-ch3"
+                data-id="cdk2"
+                tabindex="0"
+                role="button"
+                aria-label="CDK2 protein"
+              >
+                <image
+                  data-gene="CDK2"
+                  x="731.6"
+                  y="452.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/f9/f9c1570baad747c660ca3cca00ba8df9e8a44e998eaa1335ef5a4bcde0b9c752/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/f9/f9c1570baad747c660ca3cca00ba8df9e8a44e998eaa1335ef5a4bcde0b9c752/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="754.5"
+                  y="526.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  CDK2
+                </text>
+              </g>
+
+              <!-- 7. CDKN1B (Lock lower-right, 57x76, Ch 3) -->
+              <g
+                class="map-node protein-node is-ch3"
+                data-id="cdkn1b"
+                tabindex="0"
+                role="button"
+                aria-label="CDKN1B protein"
+              >
+                <image
+                  data-gene="CDKN1B"
+                  x="321.6"
+                  y="498.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/c0/c0672d5bdb8ad4678a828de0ed8f55f0e261946ad9e6eb2b4637b192c2d514f7/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/c0/c0672d5bdb8ad4678a828de0ed8f55f0e261946ad9e6eb2b4637b192c2d514f7/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="344.5"
+                  y="572.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  CDKN1B
+                </text>
+              </g>
+
+              <!-- 8. SKP2 (Drive bottom-left, 57x76, Ch 3) -->
+              <g
+                class="map-node protein-node is-ch3"
+                data-id="skp2"
+                tabindex="0"
+                role="button"
+                aria-label="SKP2 protein"
+              >
+                <image
+                  data-gene="SKP2"
+                  x="575.6"
+                  y="544.0"
+                  width="45.8"
+                  height="61.0"
+                  href="https://img.brinedew.bio/portraits/v1/40/405391a0bc26bc322f980fc90b2e9fcd05eddf64fa6258dd50d4cd0765323486/small.webp"
+                  xlink:href="https://img.brinedew.bio/portraits/v1/40/405391a0bc26bc322f980fc90b2e9fcd05eddf64fa6258dd50d4cd0765323486/small.webp"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+                <text
+                  class="intro-hgnc-sub"
+                  x="598.5"
+                  y="618.0"
+                  text-anchor="middle"
+                  font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  font-size="12.2"
+                  font-weight="800"
+                  fill="#0f172a"
+                  letter-spacing="0.02em"
+                  pointer-events="none"
+                >
+                  SKP2
+                </text>
+              </g>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- LAYER 5: SUBTLE CH 3 DOTS & PERTURBATION OVERLAYS            -->
+            <!-- ============================================================ -->
+            <g id="layer-overlays" pointer-events="none">
+              <!-- Subtle discreet Ch 3 dots (Overview mode only; no frames around icons) -->
+              <g id="ch3-dots" class="ch3-indicator" opacity="1">
+                <!-- CCNE1 dot -->
+                <circle cx="857" cy="340" r="7" fill="#D47A2A" fill-opacity="0.16" />
+                <circle cx="857" cy="340" r="3.4" fill="#D47A2A" />
+                <!-- CDK2 dot -->
+                <circle cx="785" cy="456" r="7" fill="#D47A2A" fill-opacity="0.16" />
+                <circle cx="785" cy="456" r="3.4" fill="#D47A2A" />
+                <!-- CDKN1B dot -->
+                <circle cx="314" cy="502" r="7" fill="#D47A2A" fill-opacity="0.16" />
+                <circle cx="314" cy="502" r="3.4" fill="#D47A2A" />
+                <!-- SKP2 dot -->
+                <circle cx="629" cy="548" r="7" fill="#D47A2A" fill-opacity="0.16" />
+                <circle cx="629" cy="548" r="3.4" fill="#D47A2A" />
+              </g>
+
+              <!-- CCNE1 Amplified mode indicator badge -->
+              <g id="ccne1-amp-overlay" class="overlay-badge" opacity="0">
+                <circle
+                  cx="826.5"
+                  cy="374"
+                  r="41"
+                  fill="#D47A2A"
+                  fill-opacity="0.09"
+                  stroke="#D47A2A"
+                  stroke-width="1.6"
+                  stroke-dasharray="4 3"
+                />
+                <rect x="786" y="308" width="81" height="18" rx="9" fill="#B85D14" />
+                <text
+                  x="826.5"
+                  y="320.5"
+                  text-anchor="middle"
+                  fill="#FFFFFF"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  CCNE1 amp
+                </text>
+              </g>
+
+              <!-- SKP2 Loss mode dashed X overlay -->
+              <g id="skp2-loss-overlay" class="overlay-badge" opacity="0">
+                <line
+                  x1="581"
+                  y1="559"
+                  x2="616"
+                  y2="604"
+                  stroke="#C0392B"
+                  stroke-width="2.6"
+                  stroke-dasharray="5 3"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="616"
+                  y1="559"
+                  x2="581"
+                  y2="604"
+                  stroke="#C0392B"
+                  stroke-width="2.6"
+                  stroke-dasharray="5 3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="562"
+                  y="622"
+                  width="73"
+                  height="18"
+                  rx="9"
+                  fill="#FCECEC"
+                  stroke="#C0392B"
+                  stroke-width="1"
+                  stroke-dasharray="3 2"
+                />
+                <text
+                  x="598.5"
+                  y="634.5"
+                  text-anchor="middle"
+                  fill="#A63024"
+                  font-size="10"
+                  font-weight="700"
+                >
+                  SKP2 lost
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Compact Bottom Legend Bar -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-ink/10 bg-white/65 px-4 py-2.5 text-[11.5px] text-ink/75 sm:px-5"
+        >
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true">
+                <line
+                  x1="1"
+                  y1="6"
+                  x2="17"
+                  y2="6"
+                  stroke="#1D7A5F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path d="M 15 2 L 23 6 L 15 10 L 17 6 Z" fill="#1D7A5F" />
+              </svg>
+              Activation
+            </span>
+
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+                <line
+                  x1="1"
+                  y1="6"
+                  x2="18"
+                  y2="6"
+                  stroke="#C0392B"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="18"
+                  y1="1.5"
+                  x2="18"
+                  y2="10.5"
+                  stroke="#C0392B"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Inhibition
+            </span>
+
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true">
+                <line
+                  x1="1"
+                  y1="6"
+                  x2="19"
+                  y2="6"
+                  stroke="#A93226"
+                  stroke-width="2"
+                  stroke-dasharray="4 3"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="20"
+                  y1="1.5"
+                  x2="20"
+                  y2="10.5"
+                  stroke="#A93226"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Proteolysis
+            </span>
+
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
+                <line
+                  x1="1"
+                  y1="6"
+                  x2="18"
+                  y2="6"
+                  stroke="#5B6B7C"
+                  stroke-width="2"
+                  stroke-dasharray="4 3"
+                  stroke-linecap="round"
+                />
+                <path d="M 16 2 L 24 6 L 16 10 L 18 6 Z" fill="#5B6B7C" />
+              </svg>
+              Substrate handoff
+            </span>
+
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
+                <circle cx="8" cy="6" r="5.5" fill="#D47A2A" fill-opacity="0.18" />
+                <circle cx="8" cy="6" r="2.8" fill="#D47A2A" />
+              </svg>
+              New in Ch 3
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <span
+                class="inline-block h-3 w-4 rounded border border-dashed border-holdBorder bg-holdFill"
+              ></span>
+              HOLD
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <span
+                class="inline-block h-3 w-4 rounded border border-dashed border-commitBorder bg-commitFill"
+              ></span>
+              COMMIT
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      ;(function () {
+        "use strict"
+
+        try {
+          // Concise 1-line functional roles for all nodes and regions
+          const NODES = {
+            ccnd1: {
+              note: "CCND1 — Short-lived mitogen-induced cyclin that integrates sustained growth signals to activate CDK4.",
+              dot: "bg-commitBorder",
+            },
+            cdk4: {
+              note: "CDK4 — Constitutive G1 kinase activated by CCND1 to place a priming mono-P mark on RB1.",
+              dot: "bg-commitBorder",
+            },
+            rb1: {
+              note: "RB1 — Stoichiometric pocket clamp silencing E2F1 until hyper-phosphorylated by CDK2.",
+              dot: "bg-holdBorder",
+            },
+            e2f1: {
+              note: "E2F1 — Master S-phase transcription factor driving its own promoter plus CCNE1 and SKP2.",
+              dot: "bg-commitBorder",
+            },
+            ccne1: {
+              note: "CCNE1 (Ch 3) — E2F1-induced cyclin partner that activates CDK2 to ignite the Amplifier.",
+              dot: "bg-ch3",
+            },
+            cdk2: {
+              note: "CDK2 (Ch 3) — Commitment kinase that hyper-phosphorylates RB1, P-tags CDKN1B, fires origins, and blocks re-licensing.",
+              dot: "bg-ch3",
+            },
+            cdkn1b: {
+              note: "CDKN1B / p27 (Ch 3) — Stoichiometric CDK2 clamp holding the Amplifier off until P-tagged and destroyed.",
+              dot: "bg-ch3",
+            },
+            skp2: {
+              note: "SKP2 (Ch 3) — SCF E3 ubiquitin-ligase substrate receptor that destroys P-tagged CDKN1B via proteolysis.",
+              dot: "bg-ch3",
+            },
+            integrator: {
+              note: "Integrator — Converts sustained external growth signals into accumulating CCND1–CDK4 activity.",
+              dot: "bg-commitBorder",
+              members: ["ccnd1", "cdk4"],
+            },
+            lock: {
+              note: "Lock — Dual-clamp G1 holding compartment housing RB1 (silencing E2F1) and CDKN1B (silencing CDK2).",
+              dot: "bg-holdBorder",
+              members: ["rb1", "cdkn1b"],
+            },
+            drive: {
+              note: "Drive — Self-reinforcing commitment engine combining E2F1 transcription with the CCNE1–CDK2–SKP2 Amplifier.",
+              dot: "bg-commitBorder",
+              members: ["e2f1", "ccne1", "cdk2", "skp2"],
+            },
+            "damage-sensor": {
+              note: "Damage sensor (fog of war) — Detects chromosomal lesions and triggers parallel Fast and Slow brakes.",
+              dot: "bg-holdBorder",
+            },
+            "fast-brake": {
+              note: "Fast brake (fog of war) — Rapidly disables CDK2 within minutes of DNA damage.",
+              dot: "bg-holdBorder",
+            },
+            "slow-brake": {
+              note: "Slow brake (fog of war) — Builds durable CDK2 inhibition to hold arrest during prolonged DNA repair.",
+              dot: "bg-holdBorder",
+            },
+            licensing: {
+              note: "Licensing (fog of war) — Loads replication machinery onto origins while CDK2 is OFF.",
+              dot: "bg-holdBorder",
+            },
+            firing: {
+              note: "Firing (fog of war) — Ignites primed origins once CDK2 surges ON to launch DNA replication.",
+              dot: "bg-commitBorder",
+            },
+            "dna-damage": {
+              note: "DNA damage — Double-strand breaks or base lesions that override growth cues.",
+              dot: "bg-[#C97A7A]",
+            },
+            "growth-signals": {
+              note: "Growth signals — Sustained extracellular mitogenic cues required to accumulate CCND1.",
+              dot: "bg-[#5A9A81]",
+            },
+            "dna-replication": {
+              note: "DNA replication — Complete, once-per-cycle duplication of the genome.",
+              dot: "bg-commitBorder",
+            },
+          }
+
+          // Exact 21 directed edges with concise 1-line functional roles
+          const EDGES = {
+            e1: {
+              from: "dna-damage",
+              to: "damage-sensor",
+              dot: "bg-activate",
+              note: "DNA damage → Damage sensor: lesions activate checkpoint sensing kinases.",
+            },
+            e2: {
+              from: "damage-sensor",
+              to: "slow-brake",
+              dot: "bg-activate",
+              note: "Damage sensor → Slow brake: initiates durable transcriptional arrest signaling.",
+            },
+            e3: {
+              from: "damage-sensor",
+              to: "fast-brake",
+              dot: "bg-activate",
+              note: "Damage sensor → Fast brake: triggers rapid post-translational arrest signaling.",
+            },
+            e4: {
+              from: "slow-brake",
+              to: "cdk2",
+              dot: "bg-inhibit",
+              note: "Slow brake ⊣ CDK2: maintains long-term CDK2 suppression during DNA repair.",
+            },
+            e5: {
+              from: "fast-brake",
+              to: "cdk2",
+              dot: "bg-inhibit",
+              note: "Fast brake ⊣ CDK2: shuts down CDK2 within minutes to stop imminent S-phase entry.",
+            },
+            e6: {
+              from: "growth-signals",
+              to: "ccnd1",
+              dot: "bg-activate",
+              note: "Growth signals → CCND1: sustained mitogens induce and stabilize CCND1.",
+            },
+            e7: {
+              from: "ccnd1",
+              to: "cdk4",
+              dot: "bg-activate",
+              note: "CCND1 → CDK4: rate-limiting cyclin binds and switches on CDK4 kinase activity.",
+            },
+            e8: {
+              from: "cdk4",
+              to: "rb1",
+              dot: "bg-inhibit",
+              note: "CDK4 ⊣ RB1 (mono-P): places a single priming phosphate that loosens RB1 grip.",
+            },
+            e9: {
+              from: "rb1",
+              to: "e2f1",
+              dot: "bg-inhibit",
+              note: "RB1 ⊣ E2F1: stoichiometric pocket clamp silences E2F1 on target promoters.",
+            },
+            e10: {
+              from: "e2f1",
+              to: "e2f1",
+              dot: "bg-activate",
+              note: "E2F1 → E2F1: positive transcriptional auto-activation amplifies free E2F1.",
+            },
+            e11: {
+              from: "e2f1",
+              to: "ccne1",
+              dot: "bg-activate",
+              note: "E2F1 → CCNE1: transcribes Cyclin E1 to assemble the Amplifier kinase.",
+            },
+            e12: {
+              from: "e2f1",
+              to: "skp2",
+              dot: "bg-activate",
+              note: "E2F1 → SKP2: induces the E3 receptor needed to clear the CDKN1B clamp.",
+            },
+            e13: {
+              from: "ccne1",
+              to: "cdk2",
+              dot: "bg-activate",
+              note: "CCNE1 → CDK2: forms active CCNE1–CDK2 holoenzyme.",
+            },
+            e14: {
+              from: "cdk2",
+              to: "rb1",
+              dot: "bg-inhibit",
+              note: "CDK2 ⊣ RB1 (hyper-P): floods RB1 with phosphates, collapsing its pocket and locking COMMIT.",
+            },
+            e15: {
+              from: "cdkn1b",
+              to: "cdk2",
+              dot: "bg-inhibit",
+              note: "CDKN1B ⊣ CDK2: binds and blocks CDK2 active site to prevent premature firing.",
+            },
+            e16: {
+              from: "cdk2",
+              to: "cdkn1b",
+              dot: "bg-inhibit",
+              note: "CDK2 ⊣ CDKN1B (P-tag): phosphorylates CDKN1B (Thr187), marking it for SKP2 recognition.",
+            },
+            e17: {
+              from: "skp2",
+              to: "cdkn1b",
+              dot: "bg-proteolysis",
+              note: "SKP2 ⊣ CDKN1B (proteolysis): ubiquitinates P-tagged CDKN1B for irreversible proteasomal destruction.",
+            },
+            e18: {
+              from: "cdk2",
+              to: "firing",
+              dot: "bg-activate",
+              note: "CDK2 → Firing: triggers helicase activation at primed origins to launch S phase.",
+            },
+            e19: {
+              from: "cdk2",
+              to: "licensing",
+              dot: "bg-inhibit",
+              note: "CDK2 ⊣ Licensing: shuts down origin loading once S phase starts to prevent re-replication.",
+            },
+            e20: {
+              from: "licensing",
+              to: "firing",
+              dot: "bg-substrate",
+              note: "Licensing ⇢ Firing (primed origins): supplies pre-loaded replication origins on chromatin.",
+            },
+            e21: {
+              from: "firing",
+              to: "dna-replication",
+              dot: "bg-activate",
+              note: "Firing → DNA replication: bidirectional forks duplicate the genome once per cycle.",
+            },
+          }
+
+          // 5 interactive modes
+          const MODES = {
+            overview: {
+              note: "Amplifier (CCNE1, CDK2, SKP2) and the second Lock clamp (CDKN1B) revealed inside the G1/S architecture.",
+              dot: "bg-ink/60",
+              activeNodes: null,
+              softTargets: null,
+              activeEdges: null,
+              showCh3Dots: true,
+              ccne1AmpOverlay: false,
+              skp2LossOverlay: false,
+            },
+            "g1-hold": {
+              note: "G1 Hold: RB1 clamps E2F1 and CDKN1B clamps CDK2, keeping COMMIT silent while Licensing primes origins.",
+              dot: "bg-holdBorder",
+              activeNodes: new Set(["lock", "rb1", "cdkn1b", "licensing"]),
+              softTargets: new Set(["e2f1", "cdk2", "firing"]),
+              activeEdges: new Set(["e9", "e15", "e20"]),
+              showCh3Dots: false,
+              ccne1AmpOverlay: false,
+              skp2LossOverlay: false,
+            },
+            commit: {
+              note: "Commit (S Phase): CCND1–CDK4 primes RB1; E2F1 induces CCNE1 & SKP2; CDK2 destroys CDKN1B, hyper-phosphorylates RB1, fires origins, and blocks re-licensing.",
+              dot: "bg-commitBorder",
+              activeNodes: new Set([
+                "growth-signals",
+                "integrator",
+                "ccnd1",
+                "cdk4",
+                "drive",
+                "e2f1",
+                "ccne1",
+                "cdk2",
+                "skp2",
+                "firing",
+                "dna-replication",
+              ]),
+              softTargets: new Set(["rb1", "cdkn1b", "licensing"]),
+              activeEdges: new Set([
+                "e6",
+                "e7",
+                "e8",
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "e14",
+                "e16",
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "e21",
+              ]),
+              showCh3Dots: false,
+              ccne1AmpOverlay: false,
+              skp2LossOverlay: false,
+            },
+            "ccne1-amp": {
+              note: "CCNE1 Amplified (palbociclib-resistant): overexpressed CCNE1–CDK2 bypasses CCND1–CDK4, clears CDKN1B via P-tag/SKP2, hyper-phosphorylates RB1, and drives Firing.",
+              dot: "bg-ch3",
+              activeNodes: new Set([
+                "drive",
+                "ccne1",
+                "cdk2",
+                "e2f1",
+                "skp2",
+                "firing",
+                "dna-replication",
+              ]),
+              softTargets: new Set(["rb1", "cdkn1b", "licensing"]),
+              activeEdges: new Set([
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "e14",
+                "e16",
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "e21",
+              ]),
+              showCh3Dots: false,
+              ccne1AmpOverlay: true,
+              skp2LossOverlay: false,
+            },
+            "skp2-loss": {
+              note: "SKP2 Loss: without SKP2 proteolysis, P-tagged CDKN1B accumulates and clamps CDK2 shut—stalling E2F1→CCNE1→CDK2 and blocking Firing.",
+              dot: "bg-inhibit",
+              activeNodes: new Set([
+                "lock",
+                "cdkn1b",
+                "drive",
+                "e2f1",
+                "ccne1",
+                "cdk2",
+                "skp2",
+                "licensing",
+              ]),
+              softTargets: new Set(["firing"]),
+              activeEdges: new Set(["e10", "e11", "e13", "e15", "e16", "e20"]),
+              showCh3Dots: false,
+              ccne1AmpOverlay: false,
+              skp2LossOverlay: true,
+            },
+          }
+
+          const modeButtons = Array.from(document.querySelectorAll(".mode-btn"))
+          const statusText = document.getElementById("status-text")
+          const statusDot = document.getElementById("status-dot")
+          const clearPinBtn = document.getElementById("clear-pin-btn")
+          const nodeElements = Array.from(document.querySelectorAll(".map-node"))
+          const edgeElements = Array.from(document.querySelectorAll(".map-edge"))
+          const ch3Dots = document.getElementById("ch3-dots")
+          const ccne1AmpOverlay = document.getElementById("ccne1-amp-overlay")
+          const skp2LossOverlay = document.getElementById("skp2-loss-overlay")
+          const skp2NodeEl = document.querySelector('[data-id="skp2"]')
+          const backdrop = document.getElementById("map-backdrop")
+
+          let currentMode = "overview"
+          let hoveredTarget = null // { type: 'node' | 'edge', id: string }
+          let pinnedTarget = null
+
+          function renderState() {
+            const inspect = hoveredTarget || pinnedTarget
+            const modeCfg = MODES[currentMode] || MODES.overview
+
+            // Update mode overlays
+            ch3Dots.setAttribute("opacity", !inspect && modeCfg.showCh3Dots ? "1" : "0")
+            ccne1AmpOverlay.setAttribute("opacity", modeCfg.ccne1AmpOverlay ? "1" : "0")
+            skp2LossOverlay.setAttribute("opacity", modeCfg.skp2LossOverlay ? "1" : "0")
+            if (skp2NodeEl) {
+              skp2NodeEl.classList.toggle("is-ghosted", Boolean(modeCfg.skp2LossOverlay))
+            }
+
+            clearPinBtn.classList.toggle("hidden", !pinnedTarget)
+
+            // Case 1: Inspecting a specific edge
+            if (inspect && inspect.type === "edge" && EDGES[inspect.id]) {
+              const edgeObj = EDGES[inspect.id]
+              statusText.textContent = edgeObj.note
+              statusDot.className = "h-2 w-2 shrink-0 rounded-full transition-colors " + edgeObj.dot
+
+              const endpointSet = new Set([edgeObj.from, edgeObj.to])
+              // Keep parent open regions readable
+              Object.keys(NODES).forEach((k) => {
+                const members = NODES[k].members
+                if (members && members.some((m) => endpointSet.has(m))) {
+                  endpointSet.add(k)
+                }
+              })
+
+              nodeElements.forEach((el) => {
+                const id = el.dataset.id
+                el.classList.remove("is-dimmed", "is-neighbor", "is-soft-target", "is-focused")
+                if (id === edgeObj.from || id === edgeObj.to) {
+                  el.classList.add("is-focused")
+                } else if (endpointSet.has(id)) {
+                  el.classList.add("is-neighbor")
+                } else {
+                  el.classList.add("is-dimmed")
+                }
+              })
+
+              edgeElements.forEach((el) => {
+                const eid = el.dataset.edge
+                el.classList.remove("is-dimmed", "is-highlighted")
+                if (eid === inspect.id) {
+                  el.classList.add("is-highlighted")
+                } else {
+                  el.classList.add("is-dimmed")
+                }
+              })
+              return
+            }
+
+            // Case 2: Inspecting a specific node or region
+            if (inspect && inspect.type === "node" && NODES[inspect.id]) {
+              const nodeCfg = NODES[inspect.id]
+              statusText.textContent = nodeCfg.note
+              statusDot.className = "h-2 w-2 shrink-0 rounded-full transition-colors " + nodeCfg.dot
+
+              const focusSet = new Set([inspect.id])
+              if (nodeCfg.members) {
+                nodeCfg.members.forEach((m) => focusSet.add(m))
+              }
+
+              const connectedEdges = new Set()
+              const neighborNodes = new Set()
+
+              Object.keys(EDGES).forEach((eid) => {
+                const edge = EDGES[eid]
+                if (focusSet.has(edge.from) || focusSet.has(edge.to)) {
+                  connectedEdges.add(eid)
+                  if (!focusSet.has(edge.from)) neighborNodes.add(edge.from)
+                  if (!focusSet.has(edge.to)) neighborNodes.add(edge.to)
+                }
+              })
+
+              // Keep enclosing open regions readable when any child icon is focused or connected
+              Object.keys(NODES).forEach((k) => {
+                const members = NODES[k].members
+                if (members && members.some((m) => focusSet.has(m) || neighborNodes.has(m))) {
+                  neighborNodes.add(k)
+                }
+              })
+
+              nodeElements.forEach((el) => {
+                const id = el.dataset.id
+                el.classList.remove("is-dimmed", "is-neighbor", "is-soft-target", "is-focused")
+                if (focusSet.has(id)) {
+                  el.classList.add("is-focused")
+                } else if (neighborNodes.has(id)) {
+                  el.classList.add("is-neighbor")
+                } else {
+                  el.classList.add("is-dimmed")
+                }
+              })
+
+              edgeElements.forEach((el) => {
+                const eid = el.dataset.edge
+                el.classList.remove("is-dimmed", "is-highlighted")
+                if (connectedEdges.has(eid)) {
+                  el.classList.add("is-highlighted")
+                } else {
+                  el.classList.add("is-dimmed")
+                }
+              })
+              return
+            }
+
+            // Case 3: Active Mode filtering
+            statusText.textContent = modeCfg.note
+            statusDot.className = "h-2 w-2 shrink-0 rounded-full transition-colors " + modeCfg.dot
+
+            nodeElements.forEach((el) => {
+              const id = el.dataset.id
+              el.classList.remove("is-dimmed", "is-neighbor", "is-soft-target", "is-focused")
+              if (modeCfg.activeNodes) {
+                if (modeCfg.activeNodes.has(id)) {
+                  // full opacity
+                } else if (modeCfg.softTargets && modeCfg.softTargets.has(id)) {
+                  el.classList.add("is-soft-target")
+                } else {
+                  el.classList.add("is-dimmed")
+                }
+              }
+            })
+
+            edgeElements.forEach((el) => {
+              const eid = el.dataset.edge
+              el.classList.remove("is-dimmed", "is-highlighted")
+              if (modeCfg.activeEdges) {
+                if (modeCfg.activeEdges.has(eid)) {
+                  el.classList.add("is-highlighted")
+                } else {
+                  el.classList.add("is-dimmed")
+                }
+              }
+            })
+          }
+
+          function setMode(modeKey) {
+            if (!MODES[modeKey]) return
+            currentMode = modeKey
+            pinnedTarget = null
+            hoveredTarget = null
+
+            modeButtons.forEach((btn) => {
+              const isActive = btn.dataset.mode === modeKey
+              btn.setAttribute("aria-selected", String(isActive))
+              btn.className = isActive
+                ? "mode-btn rounded-full px-3 py-1.5 text-xs font-semibold transition-all bg-ink text-paper shadow-sm"
+                : "mode-btn rounded-full px-3 py-1.5 text-xs font-semibold text-ink/75 transition-all hover:bg-ink/5 hover:text-ink"
+            })
+
+            renderState()
+          }
+
+          modeButtons.forEach((btn) => {
+            btn.addEventListener("click", () => setMode(btn.dataset.mode))
+          })
+
+          nodeElements.forEach((el) => {
+            const id = el.dataset.id
+            const target = { type: "node", id }
+
+            el.addEventListener("mouseenter", () => {
+              hoveredTarget = target
+              renderState()
+            })
+
+            el.addEventListener("mouseleave", () => {
+              if (hoveredTarget && hoveredTarget.type === "node" && hoveredTarget.id === id) {
+                hoveredTarget = null
+                renderState()
+              }
+            })
+
+            el.addEventListener("click", (event) => {
+              event.stopPropagation()
+              const isSame = pinnedTarget && pinnedTarget.type === "node" && pinnedTarget.id === id
+              pinnedTarget = isSame ? null : target
+              renderState()
+            })
+
+            el.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                const isSame =
+                  pinnedTarget && pinnedTarget.type === "node" && pinnedTarget.id === id
+                pinnedTarget = isSame ? null : target
+                renderState()
+              }
+            })
+          })
+
+          edgeElements.forEach((el) => {
+            const id = el.dataset.edge
+            const target = { type: "edge", id }
+
+            el.addEventListener("mouseenter", () => {
+              hoveredTarget = target
+              renderState()
+            })
+
+            el.addEventListener("mouseleave", () => {
+              if (hoveredTarget && hoveredTarget.type === "edge" && hoveredTarget.id === id) {
+                hoveredTarget = null
+                renderState()
+              }
+            })
+
+            el.addEventListener("click", (event) => {
+              event.stopPropagation()
+              const isSame = pinnedTarget && pinnedTarget.type === "edge" && pinnedTarget.id === id
+              pinnedTarget = isSame ? null : target
+              renderState()
+            })
+
+            el.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                const isSame =
+                  pinnedTarget && pinnedTarget.type === "edge" && pinnedTarget.id === id
+                pinnedTarget = isSame ? null : target
+                renderState()
+              }
+            })
+          })
+
+          backdrop.addEventListener("click", () => {
+            if (pinnedTarget) {
+              pinnedTarget = null
+              hoveredTarget = null
+              renderState()
+            }
+          })
+
+          clearPinBtn.addEventListener("click", () => {
+            pinnedTarget = null
+            hoveredTarget = null
+            renderState()
+          })
+
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && (pinnedTarget || hoveredTarget)) {
+              pinnedTarget = null
+              hoveredTarget = null
+              renderState()
+            }
+          })
+
+          renderState()
+        } catch (err) {
+          console.error("Failed to initialize G1/S Checkpoint Grand Map V3:", err)
+        }
+      })()
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

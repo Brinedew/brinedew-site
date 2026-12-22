@@ -322,7 +322,7 @@ def prep_chain_depth(token) -> int:
 def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
     rel = str(path.relative_to(REPO_ROOT)).replace("\\", "/")
     article_cls = _article_class(path)
-    if path.name in SKIP_FILES or article_cls in ("NA", "STUB"):
+    if path.name in SKIP_FILES or article_cls in ("NA", "STUB", "INTRO", "FI"):
         return {"file": rel, "class": article_cls, "skipped": True}, []
 
     # List mode: List/FL articles carry their prose in table cells, so cells
@@ -921,9 +921,10 @@ def main(argv: list[str]) -> int:
         all_findings.extend(f)
 
     rl_warnings: list[str] = []
-    if os.environ.get("BRINEDEW_LINT_SKIP_READING_LEVEL") != "1":
+    rl_targets = [p for p in targets if _article_class(p) not in ("INTRO", "FI")]
+    if rl_targets and os.environ.get("BRINEDEW_LINT_SKIP_READING_LEVEL") != "1":
         rl_metrics, rl_findings, rl_warnings = evaluate_reading_levels(
-            targets, repo_root=REPO_ROOT
+            rl_targets, repo_root=REPO_ROOT
         )
         all_findings.extend(rl_findings)
         for m in all_metrics:

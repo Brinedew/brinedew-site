@@ -26,7 +26,7 @@ Evaluating an article with ad-hoc, hand-authored prompts introduces coordinator 
 1. Ensure the latest Quartz static build exists (`node ./quartz/bootstrap-cli.mjs build -d content` inside `D:\Coding\Website`) if prose, formulas, or Vega-Lite charts changed.
 2. Call `run_workflow` with:
    - `ScriptPath`: `D:\Coding\Website\.agents\skills\wiki-court\scripts\run_court.py`
-   - `Args`: `{"article": "<Article Name>", "mode": "prepare"}` (optional: `"target_class": "GA" | "A" | "FA" | "FL"`, default `"GA"`; use `"FL"` for `class: List` reference artifacts)
+   - `Args`: `{"article": "<Article Name>", "mode": "prepare"}` (optional: `"target_class": "GA" | "A" | "FA" | "FL" | "FI"`, default `"GA"`; use `"FL"` for `class: List` reference artifacts and `"FI"` for `class: Intro` guided pathway introductions)
    - `Cwd`: `D:\Coding\Website`
    - `Description`: `Prepare Wiki Court dossier for <Article Name>`
 3. Never inject per-article hints or author framing. The script deterministically builds the render preflight and writes self-contained external prompt packets (inlining the article Markdown, a compact standards & forensics digest, and a neighborhood digest of outbound/inbound/unlinked wiki pages):

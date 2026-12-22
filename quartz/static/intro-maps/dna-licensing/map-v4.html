@@ -1,0 +1,2289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Map V4 — Ignition and the Fork Shredder</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <!-- Tailwind CSS for responsive layout and compact floating tooltip -->
+    <style>
+      /* Full-viewport clean canvas without scrollbars */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #f8fafc;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Centered responsive SVG scaling smoothly across desktop and mobile */
+      #map-svg {
+        width: 100%;
+        height: 100%;
+        max-width: 1240px;
+        max-height: calc(100vh - 58px);
+        display: block;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+      }
+
+      /* Protein icons & physical intermediate visual hierarchy */
+      .actor-node {
+        cursor: pointer;
+        opacity: 1;
+        transition:
+          transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 200ms ease,
+          filter 180ms ease;
+      }
+
+      .actor-node.is-settled-55 {
+        opacity: 0.55;
+      }
+
+      .actor-node.is-settled-65 {
+        opacity: 0.65;
+      }
+
+      .actor-node.is-settled-75 {
+        opacity: 0.75;
+      }
+
+      .actor-node.is-hovered,
+      .actor-node.is-connected-focus {
+        transform: scale(1.07);
+        opacity: 1;
+        filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16));
+      }
+
+      .actor-node.is-spotlight-focus {
+        opacity: 1 !important;
+        filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.14));
+      }
+
+      /* Region tint washes and labels */
+      .dimmable-region {
+        transition: opacity 200ms ease;
+      }
+
+      .dimmable-region.is-spotlight-region {
+        opacity: 1 !important;
+      }
+
+      /* Edge rendering and hover/spotlight states */
+      .map-edge {
+        cursor: pointer;
+        transition: opacity 200ms ease;
+      }
+
+      .map-edge .edge-stroke {
+        transition:
+          stroke-width 160ms ease,
+          opacity 200ms ease;
+      }
+
+      .map-edge .edge-visual {
+        transition: opacity 200ms ease;
+      }
+
+      .settled-edge .edge-visual {
+        opacity: 0.42;
+      }
+
+      .map-edge.is-highlighted .edge-stroke {
+        stroke-width: 3.3;
+      }
+
+      .settled-edge.is-highlighted .edge-visual {
+        opacity: 0.95;
+      }
+
+      .map-edge.is-spotlight-edge {
+        opacity: 1 !important;
+      }
+
+      .map-edge.is-spotlight-edge .edge-visual {
+        opacity: 1 !important;
+      }
+
+      .map-edge.is-spotlight-edge .edge-stroke {
+        stroke-width: 3.2;
+      }
+
+      /* Numbered callout pips */
+      .edge-pip {
+        cursor: pointer;
+        transition:
+          transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 200ms ease;
+      }
+
+      .edge-pip:hover,
+      .edge-pip.is-active {
+        transform: scale(1.14);
+      }
+
+      .edge-pip .pip-ring {
+        opacity: 0;
+        transition: opacity 160ms ease;
+      }
+
+      .edge-pip.is-locked .pip-ring {
+        opacity: 1;
+      }
+
+      /* Spotlight dimming (~25% opacity) */
+      .is-dimmed {
+        opacity: 0.25 !important;
+      }
+
+      .settled-edge.is-dimmed .edge-visual {
+        opacity: 0.25 !important;
+      }
+
+      /* Crisp knockout stroke on bottom region titles so vertical edges never slash through letters */
+      .bottom-region-title {
+        paint-order: stroke;
+        stroke: #ffedd5;
+        stroke-width: 6px;
+        stroke-linejoin: round;
+      }
+
+      /* Compact floating viewport-clamped tooltip */
+      #tooltip {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 4px, 0);
+        transition:
+          opacity 130ms ease,
+          transform 130ms ease;
+        max-width: 340px;
+      }
+
+      #tooltip.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body
+    class="bg-[#F8FAFC] text-slate-800 flex flex-col items-center justify-center h-screen w-screen px-3 py-2 sm:px-5 sm:py-3"
+  >
+    <!-- Minimal top title bar with unobtrusive interaction hint -->
+    <header
+      class="w-full max-w-[1240px] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-2 pb-1.5 shrink-0 select-none"
+    >
+      <h1 class="text-[13px] sm:text-sm font-semibold tracking-wide text-slate-700">
+        Grand Map V4 — Ignition and the Fork Shredder
+      </h1>
+      <p class="text-[11px] sm:text-xs text-slate-400">
+        Hover actors or click pips ①–⑩ to spotlight
+      </p>
+    </header>
+
+    <!-- Centered inline SVG viewport -->
+    <main class="w-full flex-1 min-h-0 flex items-center justify-center">
+      <svg
+        id="map-svg"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 0 1240 680"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Grand Map V4 — Ignition and the Fork Shredder interactive pathway diagram"
+      >
+        <!-- Full-canvas backdrop (click to release any locked spotlight) -->
+        <rect id="svg-backdrop" x="0" y="0" width="1240" height="680" fill="#F8FAFC" />
+
+        <!-- =================================================================== -->
+        <!-- LAYER 1: FACTION WASHES & BORDERLESS REGION BACKDROPS               -->
+        <!-- =================================================================== -->
+        <g id="layer-zones">
+          <!-- TOP FACTION: LICENSING · G1 -->
+          <rect x="24" y="18" width="1192" height="218" rx="16" fill="#EFF6FF" />
+          <text
+            x="46"
+            y="42"
+            font-family="system-ui, -apple-system, sans-serif"
+            font-size="13"
+            font-weight="700"
+            letter-spacing="1.2"
+            fill="#1E40AF"
+          >
+            LICENSING · G1
+          </text>
+
+          <!-- Region 1: G1 sweeper -->
+          <g class="dimmable-region" data-region="g1-sweeper">
+            <rect x="42" y="58" width="124" height="162" rx="12" fill="#DBEAFE" />
+            <text
+              x="104"
+              y="80"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#1E3A8A"
+            >
+              G1 sweeper
+            </text>
+          </g>
+
+          <!-- Region 2: Origin dock -->
+          <g class="dimmable-region" data-region="origin-dock">
+            <rect x="194" y="58" width="124" height="162" rx="12" fill="#DBEAFE" />
+            <text
+              x="256"
+              y="80"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#1E3A8A"
+            >
+              Origin dock
+            </text>
+          </g>
+
+          <!-- Region 3: Ring loader -->
+          <g class="dimmable-region" data-region="ring-loader">
+            <rect x="346" y="58" width="254" height="162" rx="12" fill="#DBEAFE" />
+            <text
+              x="473"
+              y="80"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#1E3A8A"
+            >
+              Ring loader
+            </text>
+          </g>
+
+          <!-- Region 4: Unwinding ring -->
+          <g class="dimmable-region" data-region="unwinding-ring">
+            <rect x="736" y="58" width="236" height="162" rx="12" fill="#DBEAFE" />
+            <text
+              x="854"
+              y="80"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#1E3A8A"
+            >
+              Unwinding ring
+            </text>
+          </g>
+
+          <!-- BOTTOM FACTION: FIRING & LOCKOUT · S–M -->
+          <rect x="24" y="428" width="1192" height="232" rx="16" fill="#FFF7ED" />
+          <text
+            x="46"
+            y="646"
+            font-family="system-ui, -apple-system, sans-serif"
+            font-size="13"
+            font-weight="700"
+            letter-spacing="1.2"
+            fill="#9A3412"
+          >
+            FIRING &amp; LOCKOUT · S–M
+          </text>
+
+          <!-- Region 5: S-phase engine -->
+          <g class="dimmable-region" data-region="s-phase-engine">
+            <rect x="42" y="444" width="332" height="178" rx="12" fill="#FFEDD5" />
+          </g>
+
+          <!-- Region 6: Loader cage -->
+          <g class="dimmable-region" data-region="loader-cage">
+            <rect x="464" y="444" width="136" height="178" rx="12" fill="#FFEDD5" />
+          </g>
+
+          <!-- Region 7: Origin firing -->
+          <g class="dimmable-region" data-region="origin-firing">
+            <rect x="622" y="444" width="332" height="178" rx="12" fill="#FFEDD5" />
+          </g>
+
+          <!-- Region 8: Fork shredder -->
+          <g class="dimmable-region" data-region="fork-shredder">
+            <rect x="974" y="444" width="224" height="178" rx="12" fill="#FFEDD5" />
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- LAYER 2: SETTLED EDGES (V2–V3, rest opacity 0.42, below active)     -->
+        <!-- =================================================================== -->
+        <g id="layer-settled-edges">
+          <!-- ORC1 -> CDC6 (blue) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-orc1-cdc6"
+            data-connected="ORC1,CDC6"
+            data-regions="origin-dock,ring-loader"
+            data-tooltip="ORC1 recruits CDC6 to close the C-shaped origin dock into a complete collar around duplex DNA."
+          >
+            <g class="edge-visual">
+              <line
+                class="edge-stroke"
+                x1="300"
+                y1="150"
+                x2="358"
+                y2="150"
+                stroke="#2563EB"
+                stroke-width="1.9"
+              />
+              <polygon points="366,150 357,145.3 357,154.7" fill="#2563EB" />
+            </g>
+            <line x1="300" y1="150" x2="366" y2="150" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- CDC6 -> CDT1 (blue) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-cdc6-cdt1"
+            data-connected="CDC6,CDT1"
+            data-regions="ring-loader"
+            data-tooltip="The ORC1–CDC6 collar cooperates with CDT1 to seat the open unwinding ring onto origin DNA."
+          >
+            <g class="edge-visual">
+              <line
+                class="edge-stroke"
+                x1="454"
+                y1="150"
+                x2="480"
+                y2="150"
+                stroke="#2563EB"
+                stroke-width="1.9"
+              />
+              <polygon points="488,150 479,145.3 479,154.7" fill="#2563EB" />
+            </g>
+            <line x1="454" y1="150" x2="488" y2="150" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- CDT1 -> MCM2 (blue) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-cdt1-mcm2"
+            data-connected="CDT1,MCM2"
+            data-regions="ring-loader,unwinding-ring"
+            data-tooltip="CDT1 wedges open the MCM2 ring gate and loads head-to-head hexamers around unbroken duplex DNA."
+          >
+            <g class="edge-visual">
+              <line
+                class="edge-stroke"
+                x1="576"
+                y1="150"
+                x2="802"
+                y2="150"
+                stroke="#2563EB"
+                stroke-width="1.9"
+              />
+              <polygon points="810,150 801,145.3 801,154.7" fill="#2563EB" />
+            </g>
+            <line x1="576" y1="150" x2="810" y2="150" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- CCNE1 -> CDK2 (orange) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-ccne1-cdk2"
+            data-connected="CCNE1,CDK2"
+            data-regions="s-phase-engine"
+            data-tooltip="FZR1-resistant CCNE1 accumulates in late G1, binding and switching on CDK2."
+          >
+            <g class="edge-visual">
+              <line
+                class="edge-stroke"
+                x1="241"
+                y1="540"
+                x2="251"
+                y2="540"
+                stroke="#EA580C"
+                stroke-width="1.9"
+              />
+              <polygon points="259,540 250,535.3 250,544.7" fill="#EA580C" />
+            </g>
+            <line x1="241" y1="540" x2="259" y2="540" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- FBXO5 ⊣ FZR1 (orange, far-left corridor into FZR1 left face at x=60 y=150) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-fbxo5-fzr1"
+            data-connected="FBXO5,FZR1"
+            data-regions="s-phase-engine,g1-sweeper"
+            data-tooltip="FBXO5 plugs FZR1's catalytic pocket as a non-degradable pseudosubstrate through S and G2."
+          >
+            <g class="edge-visual">
+              <path
+                class="edge-stroke"
+                d="M 50 540 L 44 540 Q 30 540 30 526 L 30 164 Q 30 150 44 150 L 60 150"
+                fill="none"
+                stroke="#EA580C"
+                stroke-width="1.9"
+              />
+              <line
+                x1="60"
+                y1="145"
+                x2="60"
+                y2="155"
+                stroke="#EA580C"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+            <path
+              d="M 50 540 L 44 540 Q 30 540 30 526 L 30 164 Q 30 150 44 150 L 60 150"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- CDK2 ⊣ FZR1 (orange, lower corridor lane y=394 up to FZR1 bottom-left x=78 y=206) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-cdk2-fzr1"
+            data-connected="CDK2,FZR1"
+            data-regions="s-phase-engine,g1-sweeper"
+            data-tooltip="Active CCNE1–CDK2 phosphorylates FZR1, dissociating it from the ubiquitin ligase at G1/S."
+          >
+            <g class="edge-visual">
+              <path
+                class="edge-stroke"
+                d="M 268 482 L 268 408 Q 268 394 254 394 L 92 394 Q 78 394 78 380 L 78 206"
+                fill="none"
+                stroke="#EA580C"
+                stroke-width="1.9"
+              />
+              <line
+                x1="73"
+                y1="206"
+                x2="83"
+                y2="206"
+                stroke="#EA580C"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+            <path
+              d="M 268 482 L 268 408 Q 268 394 254 394 L 92 394 Q 78 394 78 380 L 78 206"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- FZR1 ⊣ GMNN (blue, middle corridor lane y=310 down to GMNN top-left x=500 y=482) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-fzr1-gmnn"
+            data-connected="FZR1,GMNN"
+            data-regions="g1-sweeper,loader-cage"
+            data-tooltip="Throughout G1, FZR1 routes GMNN to the proteasome so CDT1 stays free to load unwinding rings."
+          >
+            <g class="edge-visual">
+              <path
+                class="edge-stroke"
+                d="M 108 206 L 108 296 Q 108 310 122 310 L 486 310 Q 500 310 500 324 L 500 482"
+                fill="none"
+                stroke="#2563EB"
+                stroke-width="1.9"
+              />
+              <line
+                x1="495"
+                y1="482"
+                x2="505"
+                y2="482"
+                stroke="#2563EB"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+            <path
+              d="M 108 206 L 108 296 Q 108 310 122 310 L 486 310 Q 500 310 500 324 L 500 482"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- GMNN ⊣ CDT1 (orange, straight vertical up from x=528 y=482 to x=528 y=206) -->
+          <g
+            class="map-edge settled-edge"
+            data-edge-id="settled-gmnn-cdt1"
+            data-connected="GMNN,CDT1"
+            data-regions="loader-cage,ring-loader"
+            data-tooltip="Once FZR1 shuts off, GMNN accumulates and clamps across soluble CDT1 to block MCM2 loading."
+          >
+            <g class="edge-visual">
+              <line
+                class="edge-stroke"
+                x1="528"
+                y1="482"
+                x2="528"
+                y2="206"
+                stroke="#EA580C"
+                stroke-width="1.9"
+              />
+              <line
+                x1="523"
+                y1="206"
+                x2="533"
+                y2="206"
+                stroke="#EA580C"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+            <line x1="528" y1="482" x2="528" y2="206" stroke="transparent" stroke-width="14" />
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- LAYER 3: ACTIVE CHAPTER 4 EDGES (100% opacity, ordered for halos)   -->
+        <!-- =================================================================== -->
+        <g id="layer-active-edges">
+          <!-- Edge ⑨: CDK2 ⊣ ORC1 (#EA580C) — passes over FZR1 ⊣ GMNN at (256, 310) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-9"
+            data-pip-id="9"
+            data-connected="CDK2,ORC1"
+            data-regions="s-phase-engine,origin-dock"
+            data-tooltip="⑨ CDK2 phosphorylates ORC1 in S phase, detaching it from chromatin and marking it for turnover."
+          >
+            <!-- Crossing halo over FZR1 ⊣ GMNN at (256, 310) -->
+            <line
+              x1="256"
+              y1="298"
+              x2="256"
+              y2="322"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <path
+              class="edge-stroke"
+              d="M 296 482 L 296 420 C 296 382, 256 382, 256 344 L 256 206"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <line
+              x1="251"
+              y1="206"
+              x2="261"
+              y2="206"
+              stroke="#EA580C"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 296 482 L 296 420 C 296 382, 256 382, 256 344 L 256 206"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- Edge ⑩: CDK2 ⊣ CDC6 (#EA580C) — passes over FZR1 ⊣ GMNN at (410, 310) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-10"
+            data-pip-id="10"
+            data-connected="CDK2,CDC6"
+            data-regions="s-phase-engine,ring-loader"
+            data-tooltip="⑩ CDK2 phosphorylates CDC6 in S phase, driving its export out of the nucleus."
+          >
+            <!-- Crossing halo over FZR1 ⊣ GMNN at (410, 310) -->
+            <line
+              x1="410"
+              y1="298"
+              x2="410"
+              y2="322"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <path
+              class="edge-stroke"
+              d="M 326 482 L 326 420 C 326 376, 410 376, 410 338 L 410 206"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <line
+              x1="405"
+              y1="206"
+              x2="415"
+              y2="206"
+              stroke="#EA580C"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 326 482 L 326 420 C 326 376, 410 376, 410 338 L 410 206"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- Edge ①: FZR1 ⊣ DBF4 (#2563EB) — passes over ⑨ (256, 266), ⑩ (410, 266), GMNN ⊣ CDT1 (528, 266) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-1"
+            data-pip-id="1"
+            data-connected="FZR1,DBF4"
+            data-regions="g1-sweeper,origin-firing"
+            data-tooltip="① In G1, FZR1 ubiquitinates DBF4 for proteasomal degradation, keeping origin firing silent."
+          >
+            <!-- Crossing halos along upper corridor lane y=266 -->
+            <line
+              x1="244"
+              y1="266"
+              x2="268"
+              y2="266"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <line
+              x1="398"
+              y1="266"
+              x2="422"
+              y2="266"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <line
+              x1="516"
+              y1="266"
+              x2="540"
+              y2="266"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <path
+              class="edge-stroke"
+              d="M 136 206 L 136 252 Q 136 266 150 266 L 660 266 Q 674 266 674 280 L 674 482"
+              fill="none"
+              stroke="#2563EB"
+              stroke-width="2.4"
+            />
+            <line
+              x1="669"
+              y1="482"
+              x2="679"
+              y2="482"
+              stroke="#2563EB"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 136 206 L 136 252 Q 136 266 150 266 L 660 266 Q 674 266 674 280 L 674 482"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- Edge ②: DBF4 -> CDC7 (#EA580C) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-2"
+            data-pip-id="2"
+            data-connected="DBF4,CDC7"
+            data-regions="origin-firing"
+            data-tooltip="② Once FZR1 is shut off, DBF4 accumulates and binds CDC7 to switch the kinase on."
+          >
+            <line
+              class="edge-stroke"
+              x1="718"
+              y1="540"
+              x2="733"
+              y2="540"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <polygon points="742,540 732,534.8 732,545.2" fill="#EA580C" />
+            <line x1="718" y1="540" x2="742" y2="540" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- Edge ③: CDC7 -> MCM2 (#EA580C) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-3"
+            data-pip-id="3"
+            data-connected="CDC7,MCM2"
+            data-regions="origin-firing,unwinding-ring"
+            data-tooltip="③ Active CDC7 phosphorylates the regulatory tails of loaded MCM2 rings."
+          >
+            <path
+              class="edge-stroke"
+              d="M 786 482 L 786 434 C 786 404, 834 404, 834 374 L 834 215"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <polygon points="834,206 828.8,216 839.2,216" fill="#EA580C" />
+            <path
+              d="M 786 482 L 786 434 C 786 404, 834 404, 834 374 L 834 206"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- Edge ④: CDC45 -> MCM2 (#EA580C) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-4"
+            data-pip-id="4"
+            data-connected="CDC45,MCM2"
+            data-regions="origin-firing,unwinding-ring"
+            data-tooltip="④ CDC45 clamps across MCM2's side gate to switch on the helicase and split the double ring."
+          >
+            <path
+              class="edge-stroke"
+              d="M 898 482 L 898 434 C 898 408, 874 408, 874 382 L 874 215"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <polygon points="874,206 868.8,216 879.2,216" fill="#EA580C" />
+            <path
+              d="M 898 482 L 898 434 C 898 408, 874 408, 874 382 L 874 206"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- Edge ⑤: MCM2 -> Active fork (#2563EB) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-5"
+            data-pip-id="5"
+            data-connected="MCM2,ACTIVE_FORK"
+            data-regions="unwinding-ring"
+            data-tooltip="⑤ Activated MCM2 rings eject one DNA strand and unzip the duplex in opposite directions as an Active fork."
+          >
+            <path
+              class="edge-stroke"
+              d="M 898 150 L 1120 150 Q 1136 150 1136 166 L 1136 265"
+              fill="none"
+              stroke="#2563EB"
+              stroke-width="2.4"
+            />
+            <polygon points="1136,274 1130.8,264 1141.2,264" fill="#2563EB" />
+            <path
+              d="M 898 150 L 1120 150 Q 1136 150 1136 166 L 1136 274"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+
+          <!-- Edge ⑥: Active fork -> PCNA (#EA580C, pure straight vertical down at x=1136) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-6"
+            data-pip-id="6"
+            data-connected="ACTIVE_FORK,PCNA"
+            data-regions="fork-shredder"
+            data-tooltip="⑥ Opening an Active fork triggers loading of the PCNA sliding clamp onto newly replicating DNA."
+          >
+            <line
+              class="edge-stroke"
+              x1="1136"
+              y1="346"
+              x2="1136"
+              y2="473"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <polygon points="1136,482 1130.8,472 1141.2,472" fill="#EA580C" />
+            <line x1="1136" y1="346" x2="1136" y2="482" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- Edge ⑦: PCNA -> DTL (#EA580C) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-7"
+            data-pip-id="7"
+            data-connected="PCNA,DTL"
+            data-regions="fork-shredder"
+            data-tooltip="⑦ DNA-bound PCNA paired with chromatin-bound CDT1 forms the docking pocket that recruits DTL."
+          >
+            <line
+              class="edge-stroke"
+              x1="1092"
+              y1="540"
+              x2="1077"
+              y2="540"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <polygon points="1068,540 1078,534.8 1078,545.2" fill="#EA580C" />
+            <line x1="1092" y1="540" x2="1068" y2="540" stroke="transparent" stroke-width="14" />
+          </g>
+
+          <!-- Edge ⑧: DTL ⊣ CDT1 (#EA580C) — passes over ④ (874, 348), ③ (834, 348), ① drop (674, 348), and ① lane (560, 266) -->
+          <g
+            class="map-edge active-edge"
+            data-edge-id="edge-8"
+            data-pip-id="8"
+            data-connected="DTL,CDT1"
+            data-regions="fork-shredder,ring-loader"
+            data-tooltip="⑧ DTL ubiquitinates PCNA-bound CDT1 right at the replication fork for immediate proteasomal destruction."
+          >
+            <!-- Crossing halos over ④, ③, ① vertical drop, and ① upper horizontal lane -->
+            <line
+              x1="862"
+              y1="348"
+              x2="886"
+              y2="348"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <line
+              x1="822"
+              y1="348"
+              x2="846"
+              y2="348"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <line
+              x1="662"
+              y1="348"
+              x2="686"
+              y2="348"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <line
+              x1="560"
+              y1="254"
+              x2="560"
+              y2="278"
+              stroke="#F8FAFC"
+              stroke-width="8"
+              pointer-events="none"
+            />
+            <path
+              class="edge-stroke"
+              d="M 1024 482 L 1024 362 Q 1024 348 1010 348 L 574 348 Q 560 348 560 334 L 560 206"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.4"
+            />
+            <line
+              x1="555"
+              y1="206"
+              x2="565"
+              y2="206"
+              stroke="#EA580C"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 1024 482 L 1024 362 Q 1024 348 1010 348 L 574 348 Q 560 348 560 334 L 560 206"
+              fill="none"
+              stroke="transparent"
+              stroke-width="14"
+            />
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- LAYER 3B: BOTTOM REGION TITLES (at y=466 with clean #FFEDD5 halos)  -->
+        <!-- =================================================================== -->
+        <g id="layer-bottom-region-titles" pointer-events="none">
+          <g class="dimmable-region" data-region="s-phase-engine">
+            <text
+              class="bottom-region-title"
+              x="208"
+              y="466"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#9A3412"
+            >
+              S-phase engine
+            </text>
+          </g>
+
+          <g class="dimmable-region" data-region="loader-cage">
+            <text
+              class="bottom-region-title"
+              x="532"
+              y="466"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#9A3412"
+            >
+              Loader cage
+            </text>
+          </g>
+
+          <g class="dimmable-region" data-region="origin-firing">
+            <text
+              class="bottom-region-title"
+              x="788"
+              y="466"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#9A3412"
+            >
+              Origin firing
+            </text>
+          </g>
+
+          <g class="dimmable-region" data-region="fork-shredder">
+            <text
+              class="bottom-region-title"
+              x="1086"
+              y="466"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#9A3412"
+            >
+              Fork shredder
+            </text>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- LAYER 4: PROTEINS (BARE ICONOPLASM .WEBP ICONS) & ACTIVE FORK PILL  -->
+        <!-- =================================================================== -->
+        <g id="layer-actors">
+          <!-- TOP FACTION: LICENSING · G1 -->
+
+          <!-- FZR1 (settled ~55%) — x=68 y=102 w=72 h=96 (center 104, 150) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="FZR1"
+            data-region="g1-sweeper"
+            data-tooltip="FZR1 — G1 ubiquitin-ligase adapter that degrades GMNN and DBF4 until CDK2 and FBXO5 shut it off."
+            style="transform-origin: 104px 150px"
+            tabindex="0"
+            role="button"
+            aria-label="FZR1"
+          >
+            <image
+              data-gene="FZR1"
+              x="73.6"
+              y="102.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/02/02685ef1adcacb066001908cf79a73454271ab59d043f91a47a09513516c22ff/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/02/02685ef1adcacb066001908cf79a73454271ab59d043f91a47a09513516c22ff/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="104.0"
+              y="196.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              FZR1
+            </text>
+          </g>
+
+          <!-- ORC1 (settled ~55%) — x=220 y=102 w=72 h=96 (center 256, 150) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="ORC1"
+            data-region="origin-dock"
+            data-tooltip="ORC1 — Lead ATPase subunit of the origin dock; detached and turned over once CDK2 phosphorylates it in S phase."
+            style="transform-origin: 256px 150px"
+            tabindex="0"
+            role="button"
+            aria-label="ORC1"
+          >
+            <image
+              data-gene="ORC1"
+              x="225.6"
+              y="102.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/b0/b0888ce6cb335c5f5cc43f3854edb5908a1276824668bf0cbffd6e1de7840280/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/b0/b0888ce6cb335c5f5cc43f3854edb5908a1276824668bf0cbffd6e1de7840280/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="256.0"
+              y="196.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              ORC1
+            </text>
+          </g>
+
+          <!-- CDC6 (settled ~55%) — x=374 y=102 w=72 h=96 (center 410, 150) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="CDC6"
+            data-region="ring-loader"
+            data-tooltip="CDC6 — Closes the ORC1 origin dock in G1 and is exported from the nucleus after CDK2 phosphorylation in S phase."
+            style="transform-origin: 410px 150px"
+            tabindex="0"
+            role="button"
+            aria-label="CDC6"
+          >
+            <image
+              data-gene="CDC6"
+              x="379.6"
+              y="102.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/2b/2b2e5685a5a6f09209fe61e31b94ed9002c00a25c03eed11398f6cffdd501d88/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/2b/2b2e5685a5a6f09209fe61e31b94ed9002c00a25c03eed11398f6cffdd501d88/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="410.0"
+              y="196.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              CDC6
+            </text>
+          </g>
+
+          <!-- CDT1 (settled ~55%) — x=496 y=102 w=72 h=96 (center 532, 150) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="CDT1"
+            data-region="ring-loader"
+            data-tooltip="CDT1 — Delivers open MCM2 rings in G1, then is caged in solution by GMNN and shredded on chromatin by DTL."
+            style="transform-origin: 532px 150px"
+            tabindex="0"
+            role="button"
+            aria-label="CDT1"
+          >
+            <image
+              data-gene="CDT1"
+              x="501.6"
+              y="102.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/bc/bc924dbeda10633cef6fd21f0efb02c4baf9874eb09a86ecf957c502587499b0/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/bc/bc924dbeda10633cef6fd21f0efb02c4baf9874eb09a86ecf957c502587499b0/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="532.0"
+              y="196.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              CDT1
+            </text>
+          </g>
+
+          <!-- MCM2 (settled ~65% for crisp target clarity) — x=818 y=102 w=72 h=96 (center 854, 150) -->
+          <g
+            class="actor-node is-settled-65"
+            data-actor="MCM2"
+            data-region="unwinding-ring"
+            data-tooltip="MCM2 — Gate-flanking subunit of the head-to-head unwinding ring ignited by CDC7 and CDC45 into active forks."
+            style="transform-origin: 854px 150px"
+            tabindex="0"
+            role="button"
+            aria-label="MCM2"
+          >
+            <image
+              data-gene="MCM2"
+              x="823.6"
+              y="102.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/23/23abd07f41f816edbd13c56976068b73adcf23ead3263816354def796b3c6538/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/23/23abd07f41f816edbd13c56976068b73adcf23ead3263816354def796b3c6538/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="854.0"
+              y="196.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              MCM2
+            </text>
+          </g>
+
+          <!-- NON-PROTEIN PHYSICAL INTERMEDIATE: ACTIVE FORK (ACTIVE 100%, centered at x=1136 over PCNA) -->
+          <g
+            class="actor-node"
+            data-actor="ACTIVE_FORK"
+            data-region="corridor"
+            data-tooltip="Active fork — Bidirectionally unwound DNA replication bubble where PCNA clamps load onto newly copied strands."
+            style="transform-origin: 1136px 310px"
+            tabindex="0"
+            role="button"
+            aria-label="Active fork"
+          >
+            <rect
+              x="1068"
+              y="282"
+              width="136"
+              height="56"
+              rx="28"
+              fill="#FFF7ED"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <!-- Stylized mini DNA replication bubble graphic -->
+            <g transform="translate(1078, 294)">
+              <line
+                x1="2"
+                y1="14"
+                x2="10"
+                y2="14"
+                stroke="#475569"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="18"
+                x2="10"
+                y2="18"
+                stroke="#475569"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="34"
+                y1="14"
+                x2="42"
+                y2="14"
+                stroke="#475569"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="34"
+                y1="18"
+                x2="42"
+                y2="18"
+                stroke="#475569"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path d="M 10 14 Q 22 2 34 14" fill="none" stroke="#475569" stroke-width="2" />
+              <path d="M 10 18 Q 22 30 34 18" fill="none" stroke="#475569" stroke-width="2" />
+              <path
+                d="M 14 13 Q 22 7 30 13"
+                fill="none"
+                stroke="#EA580C"
+                stroke-width="1.8"
+                stroke-dasharray="3 2"
+              />
+              <path
+                d="M 14 19 Q 22 25 30 19"
+                fill="none"
+                stroke="#EA580C"
+                stroke-width="1.8"
+                stroke-dasharray="3 2"
+              />
+            </g>
+            <text
+              x="1158"
+              y="310.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#9A3412"
+            >
+              Active fork
+            </text>
+          </g>
+
+          <!-- BOTTOM FACTION: FIRING & LOCKOUT · S–M -->
+
+          <!-- FBXO5 (settled ~55%) — x=58 y=492 w=72 h=96 (center 94, 540) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="FBXO5"
+            data-region="s-phase-engine"
+            data-tooltip="FBXO5 — Non-degradable pseudosubstrate plug that locks FZR1 shut across S and G2."
+            style="transform-origin: 94px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="FBXO5"
+          >
+            <image
+              data-gene="FBXO5"
+              x="63.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/c7/c786573ae7f976a0a1c66fbf582b57efca8754fb40882319a9a918caddd702bb/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/c7/c786573ae7f976a0a1c66fbf582b57efca8754fb40882319a9a918caddd702bb/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="94.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              FBXO5
+            </text>
+          </g>
+
+          <!-- CCNE1 (settled ~55%) — x=162 y=492 w=72 h=96 (center 198, 540) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="CCNE1"
+            data-region="s-phase-engine"
+            data-tooltip="CCNE1 — FZR1-resistant cyclin partner that builds up in late G1 to activate CDK2."
+            style="transform-origin: 198px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="CCNE1"
+          >
+            <image
+              data-gene="CCNE1"
+              x="167.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/c4/c491aebb9ac69730656eff6fe461bfdbbcb7796c37297d1ffcc169afbaca6321/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/c4/c491aebb9ac69730656eff6fe461bfdbbcb7796c37297d1ffcc169afbaca6321/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="198.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              CCNE1
+            </text>
+          </g>
+
+          <!-- CDK2 (elevated ~75% as active kinase for ⑨ and ⑩) — x=266 y=492 w=72 h=96 (center 302, 540) -->
+          <g
+            class="actor-node is-settled-75"
+            data-actor="CDK2"
+            data-region="s-phase-engine"
+            data-tooltip="CDK2 — S-phase kinase that shuts off FZR1 and phosphorylates ORC1 and CDC6 to dismantle licensing."
+            style="transform-origin: 302px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="CDK2"
+          >
+            <image
+              data-gene="CDK2"
+              x="271.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/f9/f9c1570baad747c660ca3cca00ba8df9e8a44e998eaa1335ef5a4bcde0b9c752/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/f9/f9c1570baad747c660ca3cca00ba8df9e8a44e998eaa1335ef5a4bcde0b9c752/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="302.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              CDK2
+            </text>
+          </g>
+
+          <!-- GMNN (settled ~55%, directly beneath CDT1) — x=496 y=492 w=72 h=96 (center 532, 540) -->
+          <g
+            class="actor-node is-settled-55"
+            data-actor="GMNN"
+            data-region="loader-cage"
+            data-tooltip="GMNN — Coiled-coil dimer that sequesters soluble CDT1 from S phase until mitosis."
+            style="transform-origin: 532px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="GMNN"
+          >
+            <image
+              data-gene="GMNN"
+              x="501.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/54/544e7f7aadc310e58fcb1d957cd36fc92ce067c0ab840a2b2d561136f7b4321f/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/54/544e7f7aadc310e58fcb1d957cd36fc92ce067c0ab840a2b2d561136f7b4321f/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="532.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              GMNN
+            </text>
+          </g>
+
+          <!-- DBF4 (ACTIVE 100%) — x=638 y=492 w=72 h=96 (center 674, 540) -->
+          <g
+            class="actor-node"
+            data-actor="DBF4"
+            data-region="origin-firing"
+            data-tooltip="DBF4 — Regulatory subunit degraded by FZR1 in G1; accumulates in S phase to activate CDC7."
+            style="transform-origin: 674px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="DBF4"
+          >
+            <image
+              data-gene="DBF4"
+              x="643.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/20/206ad15c95a40dd38864ca9a003542c3fffa2cfa4862703cd0bebc85f6ac195d/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/20/206ad15c95a40dd38864ca9a003542c3fffa2cfa4862703cd0bebc85f6ac195d/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="674.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              DBF4
+            </text>
+          </g>
+
+          <!-- CDC7 (ACTIVE 100%) — x=750 y=492 w=72 h=96 (center 786, 540) -->
+          <g
+            class="actor-node"
+            data-actor="CDC7"
+            data-region="origin-firing"
+            data-tooltip="CDC7 — DBF4-dependent firing kinase that phosphorylates loaded MCM2 tails to prime helicase ignition."
+            style="transform-origin: 786px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="CDC7"
+          >
+            <image
+              data-gene="CDC7"
+              x="755.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/f7/f737fad71eca63cd531c4671eb0e25510c7ac019a18c96fd24cd0429a130d0cf/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/f7/f737fad71eca63cd531c4671eb0e25510c7ac019a18c96fd24cd0429a130d0cf/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="786.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              CDC7
+            </text>
+          </g>
+
+          <!-- CDC45 (ACTIVE 100%) — x=862 y=492 w=72 h=96 (center 898, 540) -->
+          <g
+            class="actor-node"
+            data-actor="CDC45"
+            data-region="origin-firing"
+            data-tooltip="CDC45 — Helicase activator that clamps across MCM2's side gate to engage unwinding and split the double ring."
+            style="transform-origin: 898px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="CDC45"
+          >
+            <image
+              data-gene="CDC45"
+              x="867.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/3b/3bfc479c7921524afbce9bd1d841d85231269c3e48c1a40ff826d61484402130/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/3b/3bfc479c7921524afbce9bd1d841d85231269c3e48c1a40ff826d61484402130/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="898.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              CDC45
+            </text>
+          </g>
+
+          <!-- DTL (ACTIVE 100%, left side of Fork shredder facing CDT1) — x=988 y=492 w=72 h=96 (center 1024, 540) -->
+          <g
+            class="actor-node"
+            data-actor="DTL"
+            data-region="fork-shredder"
+            data-tooltip="DTL — Replication-coupled ubiquitin-ligase receptor recruited to PCNA–CDT1 to destroy chromatin-bound CDT1."
+            style="transform-origin: 1024px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="DTL"
+          >
+            <image
+              data-gene="DTL"
+              x="993.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/4c/4c466fb1ddec0f0a1b3a5ff20c84e0b08c3ca216485d2555afc50b25f6bc08a9/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/4c/4c466fb1ddec0f0a1b3a5ff20c84e0b08c3ca216485d2555afc50b25f6bc08a9/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="1024.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              DTL
+            </text>
+          </g>
+
+          <!-- PCNA (ACTIVE 100%, right side straight under Active fork) — x=1100 y=492 w=72 h=96 (center 1136, 540) -->
+          <g
+            class="actor-node"
+            data-actor="PCNA"
+            data-region="fork-shredder"
+            data-tooltip="PCNA — Sliding DNA clamp loaded at active forks that forms the chromatin docking platform for DTL."
+            style="transform-origin: 1136px 540px"
+            tabindex="0"
+            role="button"
+            aria-label="PCNA"
+          >
+            <image
+              data-gene="PCNA"
+              x="1105.6"
+              y="492.0"
+              width="60.8"
+              height="81.0"
+              href="https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp"
+              xlink:href="https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp"
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <text
+              class="intro-hgnc-sub"
+              x="1136.0"
+              y="586.0"
+              text-anchor="middle"
+              font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+              font-size="12.2"
+              font-weight="800"
+              fill="#0f172a"
+              letter-spacing="0.02em"
+              pointer-events="none"
+            >
+              PCNA
+            </text>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- LAYER 5: INTERACTIVE CALLOUT PIPS (① through ⑩)                     -->
+        <!-- =================================================================== -->
+        <g id="layer-pips">
+          <!-- Pip ①: FZR1 ⊣ DBF4 (#1E3A8A) at (596, 248) -->
+          <g
+            class="edge-pip"
+            data-pip-id="1"
+            data-edge-id="edge-1"
+            data-connected="FZR1,DBF4"
+            data-regions="g1-sweeper,origin-firing"
+            data-tooltip="① In G1, FZR1 ubiquitinates DBF4 for proteasomal degradation, keeping origin firing silent."
+            style="transform-origin: 596px 248px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 1: FZR1 degrades DBF4"
+          >
+            <circle
+              class="pip-ring"
+              cx="596"
+              cy="248"
+              r="14.5"
+              fill="none"
+              stroke="#2563EB"
+              stroke-width="2.2"
+            />
+            <circle cx="596" cy="248" r="11" fill="#1E3A8A" />
+            <text
+              x="596"
+              y="248.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              1
+            </text>
+          </g>
+
+          <!-- Pip ②: DBF4 -> CDC7 (#9A3412) at (730, 514) -->
+          <g
+            class="edge-pip"
+            data-pip-id="2"
+            data-edge-id="edge-2"
+            data-connected="DBF4,CDC7"
+            data-regions="origin-firing"
+            data-tooltip="② Once FZR1 is shut off, DBF4 accumulates and binds CDC7 to switch the kinase on."
+            style="transform-origin: 730px 514px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 2: DBF4 activates CDC7"
+          >
+            <circle
+              class="pip-ring"
+              cx="730"
+              cy="514"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="730" cy="514" r="11" fill="#9A3412" />
+            <text
+              x="730"
+              y="514.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              2
+            </text>
+          </g>
+
+          <!-- Pip ③: CDC7 -> MCM2 (#9A3412) at (794, 386) -->
+          <g
+            class="edge-pip"
+            data-pip-id="3"
+            data-edge-id="edge-3"
+            data-connected="CDC7,MCM2"
+            data-regions="origin-firing,unwinding-ring"
+            data-tooltip="③ Active CDC7 phosphorylates the regulatory tails of loaded MCM2 rings."
+            style="transform-origin: 794px 386px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 3: CDC7 phosphorylates MCM2"
+          >
+            <circle
+              class="pip-ring"
+              cx="794"
+              cy="386"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="794" cy="386" r="11" fill="#9A3412" />
+            <text
+              x="794"
+              y="386.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              3
+            </text>
+          </g>
+
+          <!-- Pip ④: CDC45 -> MCM2 (#9A3412) at (906, 386) -->
+          <g
+            class="edge-pip"
+            data-pip-id="4"
+            data-edge-id="edge-4"
+            data-connected="CDC45,MCM2"
+            data-regions="origin-firing,unwinding-ring"
+            data-tooltip="④ CDC45 clamps across MCM2's side gate to switch on the helicase and split the double ring."
+            style="transform-origin: 906px 386px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 4: CDC45 activates MCM2"
+          >
+            <circle
+              class="pip-ring"
+              cx="906"
+              cy="386"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="906" cy="386" r="11" fill="#9A3412" />
+            <text
+              x="906"
+              y="386.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              4
+            </text>
+          </g>
+
+          <!-- Pip ⑤: MCM2 -> Active fork (#1E3A8A) at (1048, 174) -->
+          <g
+            class="edge-pip"
+            data-pip-id="5"
+            data-edge-id="edge-5"
+            data-connected="MCM2,ACTIVE_FORK"
+            data-regions="unwinding-ring"
+            data-tooltip="⑤ Activated MCM2 rings eject one DNA strand and unzip the duplex in opposite directions as an Active fork."
+            style="transform-origin: 1048px 174px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 5: MCM2 forms Active fork"
+          >
+            <circle
+              class="pip-ring"
+              cx="1048"
+              cy="174"
+              r="14.5"
+              fill="none"
+              stroke="#2563EB"
+              stroke-width="2.2"
+            />
+            <circle cx="1048" cy="174" r="11" fill="#1E3A8A" />
+            <text
+              x="1048"
+              y="174.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              5
+            </text>
+          </g>
+
+          <!-- Pip ⑥: Active fork -> PCNA (#9A3412) at (1158, 404) -->
+          <g
+            class="edge-pip"
+            data-pip-id="6"
+            data-edge-id="edge-6"
+            data-connected="ACTIVE_FORK,PCNA"
+            data-regions="fork-shredder"
+            data-tooltip="⑥ Opening an Active fork triggers loading of the PCNA sliding clamp onto newly replicating DNA."
+            style="transform-origin: 1158px 404px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 6: Active fork loads PCNA"
+          >
+            <circle
+              class="pip-ring"
+              cx="1158"
+              cy="404"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="1158" cy="404" r="11" fill="#9A3412" />
+            <text
+              x="1158"
+              y="404.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              6
+            </text>
+          </g>
+
+          <!-- Pip ⑦: PCNA -> DTL (#9A3412) at (1080, 514) -->
+          <g
+            class="edge-pip"
+            data-pip-id="7"
+            data-edge-id="edge-7"
+            data-connected="PCNA,DTL"
+            data-regions="fork-shredder"
+            data-tooltip="⑦ DNA-bound PCNA paired with chromatin-bound CDT1 forms the docking pocket that recruits DTL."
+            style="transform-origin: 1080px 514px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 7: PCNA recruits DTL"
+          >
+            <circle
+              class="pip-ring"
+              cx="1080"
+              cy="514"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="1080" cy="514" r="11" fill="#9A3412" />
+            <text
+              x="1080"
+              y="514.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              7
+            </text>
+          </g>
+
+          <!-- Pip ⑧: DTL ⊣ CDT1 (#9A3412) at (618, 330) -->
+          <g
+            class="edge-pip"
+            data-pip-id="8"
+            data-edge-id="edge-8"
+            data-connected="DTL,CDT1"
+            data-regions="fork-shredder,ring-loader"
+            data-tooltip="⑧ DTL ubiquitinates PCNA-bound CDT1 right at the replication fork for immediate proteasomal destruction."
+            style="transform-origin: 618px 330px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 8: DTL destroys CDT1"
+          >
+            <circle
+              class="pip-ring"
+              cx="618"
+              cy="330"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="618" cy="330" r="11" fill="#9A3412" />
+            <text
+              x="618"
+              y="330.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              8
+            </text>
+          </g>
+
+          <!-- Pip ⑨: CDK2 ⊣ ORC1 (#9A3412) at (234, 366) -->
+          <g
+            class="edge-pip"
+            data-pip-id="9"
+            data-edge-id="edge-9"
+            data-connected="CDK2,ORC1"
+            data-regions="s-phase-engine,origin-dock"
+            data-tooltip="⑨ CDK2 phosphorylates ORC1 in S phase, detaching it from chromatin and marking it for turnover."
+            style="transform-origin: 234px 366px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 9: CDK2 phosphorylates ORC1"
+          >
+            <circle
+              class="pip-ring"
+              cx="234"
+              cy="366"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="234" cy="366" r="11" fill="#9A3412" />
+            <text
+              x="234"
+              y="366.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              9
+            </text>
+          </g>
+
+          <!-- Pip ⑩: CDK2 ⊣ CDC6 (#9A3412) at (392, 386) -->
+          <g
+            class="edge-pip"
+            data-pip-id="10"
+            data-edge-id="edge-10"
+            data-connected="CDK2,CDC6"
+            data-regions="s-phase-engine,ring-loader"
+            data-tooltip="⑩ CDK2 phosphorylates CDC6 in S phase, driving its export out of the nucleus."
+            style="transform-origin: 392px 386px"
+            tabindex="0"
+            role="button"
+            aria-label="Spotlight step 10: CDK2 phosphorylates CDC6"
+          >
+            <circle
+              class="pip-ring"
+              cx="392"
+              cy="386"
+              r="14.5"
+              fill="none"
+              stroke="#EA580C"
+              stroke-width="2.2"
+            />
+            <circle cx="392" cy="386" r="11" fill="#9A3412" />
+            <text
+              x="392"
+              y="386.5"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="system-ui, -apple-system, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#FFFFFF"
+            >
+              10
+            </text>
+          </g>
+        </g>
+      </svg>
+    </main>
+
+    <!-- Compact viewport-clamped floating tooltip -->
+    <div
+      id="tooltip"
+      role="tooltip"
+      class="bg-slate-900/95 text-slate-50 text-[12.5px] leading-snug px-3 py-2 rounded-lg shadow-lg border border-slate-700/60"
+    ></div>
+
+    <script>
+      ;(function () {
+        try {
+          const svg = document.getElementById("map-svg")
+          const tooltip = document.getElementById("tooltip")
+          const actorNodes = Array.from(svg.querySelectorAll(".actor-node"))
+          const mapEdges = Array.from(svg.querySelectorAll(".map-edge"))
+          const edgePips = Array.from(svg.querySelectorAll(".edge-pip"))
+          const regions = Array.from(svg.querySelectorAll(".dimmable-region"))
+
+          // Locked pip ID when user clicks a numbered pip (null when unlocked)
+          let lockedPipId = null
+
+          /**
+           * Position and display the compact tooltip near pointer coordinates,
+           * clamping cleanly inside the visible viewport.
+           */
+          function showTooltip(text, clientX, clientY) {
+            if (!text) return
+            tooltip.textContent = text
+            tooltip.classList.add("is-visible")
+
+            const pad = 12
+            const offset = 14
+            const rect = tooltip.getBoundingClientRect()
+            const vw = window.innerWidth
+            const vh = window.innerHeight
+
+            let left = clientX + offset
+            let top = clientY + offset
+
+            if (left + rect.width + pad > vw) {
+              left = clientX - rect.width - offset
+            }
+            if (top + rect.height + pad > vh) {
+              top = clientY - rect.height - offset
+            }
+
+            left = Math.max(pad, Math.min(left, vw - rect.width - pad))
+            top = Math.max(pad, Math.min(top, vh - rect.height - pad))
+
+            tooltip.style.left = left + "px"
+            tooltip.style.top = top + "px"
+          }
+
+          function hideTooltip() {
+            tooltip.classList.remove("is-visible")
+          }
+
+          /**
+           * Clear temporary hover highlights without disrupting a locked spotlight.
+           */
+          function clearHoverHighlights() {
+            actorNodes.forEach((n) => n.classList.remove("is-hovered", "is-connected-focus"))
+            mapEdges.forEach((e) => e.classList.remove("is-highlighted"))
+          }
+
+          /**
+           * Reset all spotlight dimming and lock visual states to neutral rest styling.
+           */
+          function clearSpotlight() {
+            actorNodes.forEach((n) =>
+              n.classList.remove(
+                "is-dimmed",
+                "is-spotlight-focus",
+                "is-connected-focus",
+                "is-hovered",
+              ),
+            )
+            mapEdges.forEach((e) =>
+              e.classList.remove("is-dimmed", "is-highlighted", "is-spotlight-edge"),
+            )
+            edgePips.forEach((p) => p.classList.remove("is-dimmed", "is-active", "is-locked"))
+            regions.forEach((r) => r.classList.remove("is-dimmed", "is-spotlight-region"))
+          }
+
+          /**
+           * Spotlight a single pip's edge and its two connected endpoints at 100% contrast,
+           * dimming all other actors, edges, pips, and unrelated regions to ~25%.
+           */
+          function applySpotlight(pipId, isLocked) {
+            const pipEl = edgePips.find((p) => p.dataset.pipId === String(pipId))
+            if (!pipEl) return
+
+            const targetEdgeId = pipEl.dataset.edgeId
+            const connectedActors = (pipEl.dataset.connected || "").split(",").filter(Boolean)
+            const connectedRegions = (pipEl.dataset.regions || "").split(",").filter(Boolean)
+
+            actorNodes.forEach((node) => {
+              const match = connectedActors.includes(node.dataset.actor)
+              node.classList.toggle("is-dimmed", !match)
+              node.classList.toggle("is-spotlight-focus", match)
+            })
+
+            mapEdges.forEach((edge) => {
+              const match = edge.dataset.edgeId === targetEdgeId
+              edge.classList.toggle("is-dimmed", !match)
+              edge.classList.toggle("is-spotlight-edge", match)
+              edge.classList.toggle("is-highlighted", match)
+            })
+
+            edgePips.forEach((pip) => {
+              const match = pip.dataset.pipId === String(pipId)
+              pip.classList.toggle("is-dimmed", !match)
+              pip.classList.toggle("is-active", match)
+              pip.classList.toggle("is-locked", match && Boolean(isLocked))
+            })
+
+            regions.forEach((region) => {
+              const match = connectedRegions.includes(region.dataset.region)
+              region.classList.toggle("is-dimmed", !match)
+              region.classList.toggle("is-spotlight-region", match)
+            })
+          }
+
+          /**
+           * Restore either the currently locked pip spotlight or the default map state.
+           */
+          function restoreBaseState() {
+            clearSpotlight()
+            if (lockedPipId !== null) {
+              applySpotlight(lockedPipId, true)
+            }
+          }
+
+          /**
+           * Highlight an edge and its two connected endpoints on hover when unlocked.
+           */
+          function highlightEdgeAndActors(edgeEl) {
+            if (lockedPipId !== null) return
+            edgeEl.classList.add("is-highlighted")
+            const connected = (edgeEl.dataset.connected || "").split(",").filter(Boolean)
+            actorNodes.forEach((node) => {
+              if (connected.includes(node.dataset.actor)) {
+                node.classList.add("is-connected-focus")
+              }
+            })
+          }
+
+          // -----------------------------------------------------------------
+          // 1. ACTOR INTERACTIVITY (proteins + Active fork pill)
+          // -----------------------------------------------------------------
+          actorNodes.forEach((node) => {
+            const actorName = node.dataset.actor
+            const tipText = node.dataset.tooltip
+
+            node.addEventListener("pointerenter", (e) => {
+              node.classList.add("is-hovered")
+              if (lockedPipId === null) {
+                mapEdges.forEach((edge) => {
+                  const connected = (edge.dataset.connected || "").split(",").filter(Boolean)
+                  if (connected.includes(actorName)) {
+                    edge.classList.add("is-highlighted")
+                  }
+                })
+              }
+              showTooltip(tipText, e.clientX, e.clientY)
+            })
+
+            node.addEventListener("pointermove", (e) => {
+              showTooltip(tipText, e.clientX, e.clientY)
+            })
+
+            node.addEventListener("pointerleave", () => {
+              node.classList.remove("is-hovered")
+              if (lockedPipId === null) {
+                mapEdges.forEach((edge) => edge.classList.remove("is-highlighted"))
+              }
+              hideTooltip()
+            })
+
+            node.addEventListener("focus", () => {
+              const rect = node.getBoundingClientRect()
+              node.classList.add("is-hovered")
+              showTooltip(tipText, rect.left + rect.width / 2, rect.top)
+            })
+
+            node.addEventListener("blur", () => {
+              node.classList.remove("is-hovered")
+              hideTooltip()
+            })
+
+            // Graceful text fallback ONLY if a remote .webp blot fails to load
+            const img = node.querySelector("image")
+            if (img) {
+              img.addEventListener("error", () => {
+                const cx =
+                  parseFloat(img.getAttribute("x")) + parseFloat(img.getAttribute("width")) / 2
+                const cy =
+                  parseFloat(img.getAttribute("y")) + parseFloat(img.getAttribute("height")) / 2
+                const fallback = document.createElementNS("http://www.w3.org/2000/svg", "text")
+                fallback.setAttribute("x", cx)
+                fallback.setAttribute("y", cy)
+                fallback.setAttribute("text-anchor", "middle")
+                fallback.setAttribute("dominant-baseline", "central")
+                fallback.setAttribute("font-size", "14")
+                fallback.setAttribute("font-weight", "700")
+                fallback.setAttribute("fill", "#1E3A8A")
+                fallback.textContent = actorName
+                img.remove()
+                node.appendChild(fallback)
+              })
+            }
+          })
+
+          // -----------------------------------------------------------------
+          // 2. EDGE INTERACTIVITY (stroke highlight + connected focus + tooltip)
+          // -----------------------------------------------------------------
+          mapEdges.forEach((edge) => {
+            const tipText = edge.dataset.tooltip
+
+            edge.addEventListener("pointerenter", (e) => {
+              highlightEdgeAndActors(edge)
+              showTooltip(tipText, e.clientX, e.clientY)
+            })
+
+            edge.addEventListener("pointermove", (e) => {
+              showTooltip(tipText, e.clientX, e.clientY)
+            })
+
+            edge.addEventListener("pointerleave", () => {
+              clearHoverHighlights()
+              hideTooltip()
+            })
+          })
+
+          // -----------------------------------------------------------------
+          // 3. PIP SPOTLIGHTING (hover preview + click to lock/unlock)
+          // -----------------------------------------------------------------
+          edgePips.forEach((pip) => {
+            const pipId = pip.dataset.pipId
+            const tipText = pip.dataset.tooltip
+
+            pip.addEventListener("pointerenter", (e) => {
+              applySpotlight(pipId, lockedPipId === pipId)
+              showTooltip(tipText, e.clientX, e.clientY)
+            })
+
+            pip.addEventListener("pointermove", (e) => {
+              showTooltip(tipText, e.clientX, e.clientY)
+            })
+
+            pip.addEventListener("pointerleave", () => {
+              restoreBaseState()
+              hideTooltip()
+            })
+
+            pip.addEventListener("click", (e) => {
+              e.stopPropagation()
+              if (lockedPipId === pipId) {
+                lockedPipId = null
+                clearSpotlight()
+              } else {
+                lockedPipId = pipId
+                applySpotlight(pipId, true)
+                showTooltip(tipText, e.clientX, e.clientY)
+              }
+            })
+
+            pip.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault()
+                if (lockedPipId === pipId) {
+                  lockedPipId = null
+                  clearSpotlight()
+                } else {
+                  lockedPipId = pipId
+                  applySpotlight(pipId, true)
+                }
+              }
+            })
+          })
+
+          // -----------------------------------------------------------------
+          // 4. RELEASE LOCKED SPOTLIGHT ON EMPTY CANVAS CLICK OR ESCAPE
+          // -----------------------------------------------------------------
+          svg.addEventListener("click", (e) => {
+            const clickedPip = e.target.closest(".edge-pip")
+            if (!clickedPip && lockedPipId !== null) {
+              lockedPipId = null
+              clearSpotlight()
+              hideTooltip()
+            }
+          })
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lockedPipId !== null) {
+              lockedPipId = null
+              clearSpotlight()
+              hideTooltip()
+            }
+          })
+        } catch (err) {
+          console.error("Grand Map V4 initialization error:", err)
+        }
+      })()
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

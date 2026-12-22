@@ -391,6 +391,40 @@ export function transformPageContent(
 
   // transformers' render-time transforms of the finished content (e.g. encrypting it)
   for (const transform of after) transform(root, slug, componentData)
+
+  // brinedew.bio enforces `Content-Security-Policy: object-src 'none'`, which
+  // blocks `<object type="image/svg+xml">` emitted by ObsidianFlavoredMarkdown
+  // for `![[file.svg]]` embeds. Convert SVG `<object>` embeds to `<img>` so
+  // static diagrams render cleanly without weakening `object-src` (B-1387).
+  const convertSvgObjectsToImg = (node: Root | Element): void => {
+    if (!("children" in node) || !Array.isArray(node.children)) return
+    for (const child of node.children) {
+      if (child.type !== "element") continue
+      if (
+        child.tagName === "object" &&
+        child.properties?.type === "image/svg+xml" &&
+        typeof child.properties?.data === "string"
+      ) {
+        const src = child.properties.data
+        const alt =
+          typeof child.properties.ariaLabel === "string"
+            ? child.properties.ariaLabel
+            : typeof child.properties["aria-label"] === "string"
+              ? child.properties["aria-label"]
+              : ""
+        child.tagName = "img"
+        child.properties = {
+          src,
+          alt,
+          loading: "lazy",
+        }
+        child.children = []
+      } else {
+        convertSvgObjectsToImg(child)
+      }
+    }
+  }
+  convertSvgObjectsToImg(root)
   return root
 }
 

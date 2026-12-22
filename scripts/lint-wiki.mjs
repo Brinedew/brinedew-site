@@ -484,8 +484,8 @@ function lintFile(filePath) {
   }
 
   // Macro / Meso / Micro Wikipedia FA structural hallmarks (calibrated against 10 non-bio FAs
-  // + 8 bio FAs + 11 Brinedew B-class articles; skipped for List, FL, NA, Stub, and fiction).
-  if (seenH1 && !["LIST", "FL", "NA", "STUB"].includes(articleClass) && !isFiction) {
+  // + 8 bio FAs + 11 Brinedew B-class articles; skipped for List, FL, Intro, FI, NA, Stub, and fiction).
+  if (seenH1 && !["LIST", "FL", "INTRO", "FI", "NA", "STUB"].includes(articleClass) && !isFiction) {
     const fmStrip = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "")
     const bodyBeforeEnd = fmStrip.split(/^##\s+(?:See also|References|Data and figures)\b/im)[0]
     const bodyNoCode = bodyBeforeEnd.replace(/```[\s\S]*?```/g, "")
@@ -966,6 +966,177 @@ function lintFile(filePath) {
           message: `Bloated meta-definition opener in lead ("${l.match(META_DEF_LEAD_RE)[0]}"). Define the phenomenon directly.`,
         })
         break
+      }
+    }
+  }
+
+  // Flag obligatory `*See also:*` hatnotes sitting between `# Title` and first `##` heading
+  // (See also belongs at the bottom; top hatnotes are strictly for real disambiguation or Main article links).
+  if (seenH1 && articleClass !== "NA") {
+    let inFmSa = false
+    let pastH1Sa = false
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i]
+      if (i === 0 && l.trim() === "---") {
+        inFmSa = true
+        continue
+      }
+      if (inFmSa) {
+        if (l.trim() === "---") inFmSa = false
+        continue
+      }
+      if (!pastH1Sa) {
+        if (/^#\s+/.test(l)) pastH1Sa = true
+        continue
+      }
+      if (/^##\s+/.test(l)) break
+      if (/^\*?\s*See also\s*:/i.test(l.trim())) {
+        findings.push({
+          file: relPath,
+          line: i + 1,
+          rule: "top-see-also-hatnote",
+          message:
+            "Obligatory `See also:` line placed at the top of the article. Top hatnotes are only for real disambiguation or `*Main article:*` delegation; move `See also` to the bottom or remove it.",
+        })
+      }
+    }
+  }
+
+  // Intro / FI archetype checks (guided "Introduction to ..." companion pages).
+  if (["INTRO", "FI"].includes(articleClass)) {
+    const chapterHeadings = [...raw.matchAll(/^##\s+Chapter\s+\d+\b/gim)]
+    if (chapterHeadings.length < 3) {
+      findings.push({
+        file: relPath,
+        line: 1,
+        rule: "intro-missing-chapters",
+        message: `Article is marked \`class: ${articleClass}\` but has only ${chapterHeadings.length} \`## Chapter N\` section(s) (Intro/FI archetype requires >= 3 sequential chapters).`,
+      })
+    }
+    const introChatRe =
+      /(?:\bReply next\b|\bReady for Chapter\b|\bsay ["']?next["']?\b|\bI will now (?:generate|build|create)\b|\bI have (?:generated|created|built)\b|\bcall:web_code_canvas\b|\bWant me to write Chapter\b|\bPoke at anything on\b|\bYou have asked for\b|\bblithering (?:idiot|amateur|optimist|enthusiast|simpleton|novice)s?\b|\bordinary mind\b|\bfog[- ]of[- ]war\b|\b(?:under|behind) fog\b|\bstill-unmapped\b|\bunmask(?:ed|ing)?\b|\b(?:left|right) wing\b|\bcenter spine\b|\b(?:the|this|our|whole|entire|completed) board\b|\bthis chapter (?:examines|introduces|opens|builds|explains)\b|\b(?:in|across) this chapter\b|\bbefore moving on\b|\btest your intuition\b|\bstress-test your grasp\b|\bwork out a precise prediction\b|\bwe shall\b|\blet us\b|\bI am placing\b|\byou will meet\b|\b[a-z0-9_-]+-map\.html\b|\bgrand_map_[a-z0-9_]*\.html\b)/i
+    const introMetaLeadRe =
+      /(?:\*\*Introduction to [^*]+\*\*\s+(?:builds|constructs|explains|traces|maps|walks|introduces)\b|\bChapter\s+1\s+(?:lays out|frames|builds|develops|outlines|introduces)\b|\bChapters?\s+\d+\s+(?:through|to|–|-)\s+\d+\b|\b(?:Use|Read|Pair) this (?:page|guide) (?:as|with)\b)/i
+    const hasEmbeddedMap = /!\[\[[^\]|]+\.(?:png|jpe?g|webp|svg)(?:\|[^\]]+)?\]\]/i.test(raw)
+    // Require visual maps/SVGs across chapters (not text-only stripped dumps).
+    const chapterStarts = []
+    for (let i = 0; i < lines.length; i++) {
+      if (/^##\s+Chapter\s+\d+\b/i.test(lines[i])) chapterStarts.push(i)
+    }
+    if (chapterStarts.length > 0) {
+      let missingVisualChapters = 0
+      for (let ci = 0; ci < chapterStarts.length; ci++) {
+        const s = chapterStarts[ci]
+        const e = ci + 1 < chapterStarts.length ? chapterStarts[ci + 1] : lines.length
+        const chText = lines.slice(s, e).join("\n")
+        if (!/!\[\[[^\]|]+\.(?:svg|png|jpe?g|webp)(?:\|[^\]]+)?\]\]/i.test(chText)) {
+          missingVisualChapters++
+          findings.push({
+            file: relPath,
+            line: s + 1,
+            rule: "intro-chapter-missing-visual",
+            message: `Chapter section \`${lines[s].trim()}\` has no embedded map or SVG diagram. Intro pages carry their persistent Grand Map and chapter SVGs alongside the prose.`,
+          })
+        }
+      }
+      if (missingVisualChapters === chapterStarts.length && bodyVisuals === 0) {
+        findings.push({
+          file: relPath,
+          line: 1,
+          rule: "intro-missing-visuals",
+          message: `Article is marked \`class: ${articleClass}\` with 0 embedded SVGs or maps across ${chapterStarts.length} chapters.`,
+        })
+      }
+    }
+    let inFmIntro = false
+    let inCodeIntro = false
+    let seenH1Intro = false
+    let seenH2Intro = false
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i]
+      if (i === 0 && l.trim() === "---") {
+        inFmIntro = true
+        continue
+      }
+      if (inFmIntro) {
+        if (l.trim() === "---") inFmIntro = false
+        continue
+      }
+      if (/^```/.test(l.trim())) {
+        inCodeIntro = !inCodeIntro
+        continue
+      }
+      if (inCodeIntro) continue
+      if (!seenH1Intro && /^#\s+/.test(l)) {
+        seenH1Intro = true
+        continue
+      }
+      if (seenH1Intro && !seenH2Intro && /^##\s+/.test(l)) {
+        seenH2Intro = true
+      }
+      if (seenH1Intro && !seenH2Intro && introMetaLeadRe.test(l)) {
+        findings.push({
+          file: relPath,
+          line: i + 1,
+          rule: "intro-meta-lead",
+          message: `Meta-waffling roadmap lead (\`${l.match(introMetaLeadRe)[0]}\`). Teach the phenomenon directly instead of announcing what the page and its chapters do.`,
+        })
+      }
+      if (introChatRe.test(l)) {
+        findings.push({
+          file: relPath,
+          line: i + 1,
+          rule: "intro-chat-scaffolding",
+          message: `Chat residue or meta-scaffolding in Intro page (\`${l.match(introChatRe)[0]}\`). Replace turn-taking prompts, map/board meta-talk, and "fog of war / unmasked" narration with direct biological prose.`,
+        })
+      }
+      // Gene/protein symbols in Intro prose must be plain text, not backticked code spans
+      const backtickGeneRe = /`([A-Z][A-Z0-9-]{1,10})`/g
+      for (const gm of l.matchAll(backtickGeneRe)) {
+        if (
+          [
+            "HTML",
+            "SVG",
+            "DNA",
+            "RNA",
+            "ATP",
+            "ADP",
+            "GTP",
+            "GDP",
+            "CAMP",
+            "AMP",
+            "PDF",
+            "DOI",
+            "RNA",
+            "MAPK",
+            "WNT",
+            "HH",
+            "SHH",
+            "MET",
+            "AND",
+            "OR",
+            "NOT",
+            "ON",
+            "OFF",
+          ].includes(gm[1])
+        ) {
+          // Only flag likely HGNC-style gene symbols, excluding generic acronyms/states
+          if (!["SHH", "MET", "WNT"].includes(gm[1])) continue
+        }
+        findings.push({
+          file: relPath,
+          line: i + 1,
+          rule: "intro-backtick-gene",
+          message: `Gene/protein symbol \`${gm[1]}\` is wrapped in backticks; write gene symbols as plain prose in Intro pages.`,
+        })
+      }
+      if (!hasEmbeddedMap && /\bGrand Map V\d+\b/i.test(l)) {
+        findings.push({
+          file: relPath,
+          line: i + 1,
+          rule: "intro-orphan-map-ref",
+          message: `References \`${l.match(/\bGrand Map V\d+\b/i)[0]}\`, but no visual diagram is embedded in the article.`,
+        })
       }
     }
   }

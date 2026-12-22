@@ -32,10 +32,31 @@ test("every static response carries the security headers and the default CSP", (
 
 test("only the GeneGuessr game document gets the Mol* CSP", () => {
   const headers = pagesHeadersFile()
-  const game = headers.slice(headers.indexOf("/apps/geneguessr/*"))
+  const game = headers.slice(
+    headers.indexOf("/apps/geneguessr/*"),
+    headers.indexOf("/static/intro-maps/*"),
+  )
   assert.match(game, /! Content-Security-Policy/)
   assert.match(game, /script-src [^;]*'unsafe-eval'/)
   assert.match(game, /connect-src 'self' data: blob:/)
+  assert.match(game, /frame-ancestors 'none'/)
+})
+
+test("only /static/intro-maps/* allows same-origin iframe embedding", () => {
+  const headers = pagesHeadersFile()
+  const global = headers.slice(headers.indexOf("/*\n"), headers.indexOf("/apps/geneguessr/*"))
+  assert.match(global, /X-Frame-Options: DENY/)
+  assert.match(global, /frame-ancestors 'none'/)
+
+  const maps = headers.slice(
+    headers.indexOf("/static/intro-maps/*"),
+    headers.indexOf("/static/vendor/*"),
+  )
+  assert.match(maps, /! X-Frame-Options/)
+  assert.match(maps, /X-Frame-Options: SAMEORIGIN/)
+  assert.match(maps, /! Content-Security-Policy/)
+  assert.match(maps, /frame-ancestors 'self'/)
+  assert.doesNotMatch(maps, /unsafe-eval/)
 })
 
 test("no redirect is issued for the GeneGuessr game document path", () => {

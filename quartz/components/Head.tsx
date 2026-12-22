@@ -634,6 +634,16 @@ body[data-slug^="apps/iconoplasm"] #iconoplasm-root {
         {/* Custom CSS last. Use the build cache key; a hand-bumped version left
             browsers running old sidebar CSS after the request inbox shipped. */}
         <link href={`/static/custom.css?v=${CACHE_BUST}`} rel="stylesheet" type="text/css" />
+        {!slugValue?.startsWith("apps/") && (
+          <>
+            <link
+              href={`/static/intro-maps/embed.css?v=${CACHE_BUST}`}
+              rel="stylesheet"
+              type="text/css"
+            />
+            <script defer src={`/static/intro-maps/embed.js?v=${CACHE_BUST}`}></script>
+          </>
+        )}
         {iconoplasmBootstrapScript && (
           <script dangerouslySetInnerHTML={{ __html: iconoplasmBootstrapScript }} />
         )}

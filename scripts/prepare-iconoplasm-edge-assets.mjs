@@ -773,14 +773,18 @@ export async function prepareIconoplasmEdgeAssets({
   await rm(resolvedOutput, { recursive: true, force: true })
   await mkdir(resolvedOutput, { recursive: true })
 
-  // B-1165: GeneGuessr's files serve geneguessr.brinedew.bio only; on this host
-  // they would spend 24 of Cloudflare's 20,000 files on nothing.
-  const geneGuessrStatic = path.join(resolvedSource, "static", "geneguessr")
+  // B-1165 & B-1387: GeneGuessr and brinedew.bio wiki intro maps do not serve
+  // on iconoplasm.brinedew.bio; excluding them keeps the Worker bundle under
+  // Cloudflare's 20,000-file static asset limit.
+  const excludedStaticDirs = [
+    path.join(resolvedSource, "static", "geneguessr"),
+    path.join(resolvedSource, "static", "intro-maps"),
+  ]
   await cp(path.join(resolvedSource, "static"), path.join(resolvedOutput, "static"), {
     recursive: true,
     force: true,
     filter: (source) =>
-      source !== geneGuessrStatic && !source.startsWith(geneGuessrStatic + path.sep),
+      !excludedStaticDirs.some((dir) => source === dir || source.startsWith(dir + path.sep)),
   })
 
   const rootEntries = await readdir(resolvedSource, { withFileTypes: true })

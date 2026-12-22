@@ -1,0 +1,266 @@
+{
+  "intro-dna-licensing-map-v2.svg": {
+    "title": "Grand Map V2 · Origin Licensing",
+    "svg": "intro-dna-licensing-map-v2.svg",
+    "width": 1120,
+    "height": 640,
+    "interactive": true,
+    "html": "/static/intro-maps/dna-licensing/map-v2.html"
+  },
+  "intro-dna-licensing-map-v3.svg": {
+    "title": "Grand Map V3 — Origin Licensing & The G1/S Switch",
+    "svg": "intro-dna-licensing-map-v3.svg",
+    "width": 1140,
+    "height": 640,
+    "interactive": true,
+    "html": "/static/intro-maps/dna-licensing/map-v3.html"
+  },
+  "intro-dna-licensing-map-v4.svg": {
+    "title": "Grand Map V4 — Ignition and the Fork Shredder",
+    "svg": "intro-dna-licensing-map-v4.svg",
+    "width": 1240,
+    "height": 680,
+    "interactive": true,
+    "html": "/static/intro-maps/dna-licensing/map-v4.html"
+  },
+  "intro-dna-licensing-map-v5.svg": {
+    "title": "Grand Map V5 — The Mitotic Reset",
+    "svg": "intro-dna-licensing-map-v5.svg",
+    "width": 1420,
+    "height": 700,
+    "interactive": true,
+    "html": "/static/intro-maps/dna-licensing/map-v5.html"
+  },
+  "intro-dna-licensing-map-v6.svg": {
+    "title": "Grand Map V6 — Holding the Trigger (Spindle Brake & Complete Licensing Oscillator)",
+    "svg": "intro-dna-licensing-map-v6.svg",
+    "width": 1560,
+    "height": 720,
+    "interactive": true,
+    "html": "/static/intro-maps/dna-licensing/map-v6.html"
+  },
+  "intro-g1s-map-v3.svg": {
+    "title": "G1/S Checkpoint — Grand Map V3",
+    "svg": "intro-g1s-map-v3.svg",
+    "width": 960,
+    "height": 820,
+    "interactive": true,
+    "html": "/static/intro-maps/g1s/map-v3.html"
+  },
+  "intro-g1s-map-v4.svg": {
+    "title": "G1/S Checkpoint — Grand Map V4",
+    "svg": "intro-g1s-map-v4.svg",
+    "width": 1080,
+    "height": 820,
+    "interactive": true,
+    "html": "/static/intro-maps/g1s/map-v4.html"
+  },
+  "intro-g1s-map-v5.svg": {
+    "title": "G1/S Checkpoint — Grand Map V5",
+    "svg": "intro-g1s-map-v5.svg",
+    "width": 1260,
+    "height": 980,
+    "interactive": true,
+    "html": "/static/intro-maps/g1s/map-v5.html"
+  },
+  "intro-hedgehog-map-v2.svg": {
+    "title": "Hedgehog Pathway · Grand Map V2",
+    "svg": "intro-hedgehog-map-v2.svg",
+    "width": 980,
+    "height": 736,
+    "interactive": true,
+    "html": "/static/intro-maps/hedgehog/map-v2.html"
+  },
+  "intro-hedgehog-map-v3.svg": {
+    "title": "Hedgehog Pathway · Grand Map V3",
+    "svg": "intro-hedgehog-map-v3.svg",
+    "width": 1060,
+    "height": 890,
+    "interactive": true,
+    "html": "/static/intro-maps/hedgehog/map-v3.html"
+  },
+  "intro-hedgehog-map-v4.svg": {
+    "title": "Hedgehog Pathway · Grand Map V4",
+    "svg": "intro-hedgehog-map-v4.svg",
+    "width": 1120,
+    "height": 980,
+    "interactive": true,
+    "html": "/static/intro-maps/hedgehog/map-v4.html"
+  },
+  "intro-hedgehog-map-v5.svg": {
+    "title": "Hedgehog Pathway · Grand Map V5",
+    "svg": "intro-hedgehog-map-v5.svg",
+    "width": 1160,
+    "height": 1060,
+    "interactive": true,
+    "html": "/static/intro-maps/hedgehog/map-v5.html"
+  },
+  "intro-hedgehog-map-v7.svg": {
+    "title": "Hedgehog Pathway · Grand Map V7",
+    "svg": "intro-hedgehog-map-v7.svg",
+    "width": 1320,
+    "height": 1316,
+    "interactive": true,
+    "html": "/static/intro-maps/hedgehog/map-v7.html"
+  },
+  "intro-mtor-map-v3.svg": {
+    "title": "Grand Map V3 — mTOR in Aging (Wolf's Tumor Suppression Lens)",
+    "svg": "intro-mtor-map-v3.svg",
+    "width": 1160,
+    "height": 880,
+    "interactive": true,
+    "html": "/static/intro-maps/mtor/map-v3.html"
+  },
+  "intro-mtor-map-v4.svg": {
+    "title": "Grand Map V4 — mTOR in Aging (Wolf's Tumor Suppression Lens)",
+    "svg": "intro-mtor-map-v4.svg",
+    "width": 1200,
+    "height": 940,
+    "interactive": true,
+    "html": "/static/intro-maps/mtor/map-v4.html"
+  },
+  "intro-mtor-map-v5.svg": {
+    "title": "Grand Map V5 — mTOR in Aging (Wolf's Tumor Suppression Lens)",
+    "svg": "intro-mtor-map-v5.svg",
+    "width": 1240,
+    "height": 1120,
+    "interactive": true,
+    "html": "/static/intro-maps/mtor/map-v5.html"
+  },
+  "intro-nuclear-envelope-map-v2.svg": {
+    "title": "Chapter 2: Shell Assembly — Grand Map",
+    "svg": "intro-nuclear-envelope-map-v2.svg",
+    "width": 1020,
+    "height": 800,
+    "interactive": true,
+    "html": "/static/intro-maps/nuclear-envelope/map-v2.html"
+  },
+  "intro-nuclear-envelope-map-v3.svg": {
+    "title": "Grand Map — Chapter 3: Chromatin tether",
+    "svg": "intro-nuclear-envelope-map-v3.svg",
+    "width": 1020,
+    "height": 820,
+    "interactive": true,
+    "html": "/static/intro-maps/nuclear-envelope/map-v3.html"
+  },
+  "intro-nuclear-envelope-map-v4.svg": {
+    "title": "Grand Map — Chapter 4: The Arrest Trap",
+    "svg": "intro-nuclear-envelope-map-v4.svg",
+    "width": 1020,
+    "height": 820,
+    "interactive": true,
+    "html": "/static/intro-maps/nuclear-envelope/map-v4.html"
+  },
+  "intro-nuclear-envelope-map-v5.svg": {
+    "title": "Grand Map — Chapter 5: The Pulling Cable and the Fat Shelf",
+    "svg": "intro-nuclear-envelope-map-v5.svg",
+    "width": 1020,
+    "height": 820,
+    "interactive": true,
+    "html": "/static/intro-maps/nuclear-envelope/map-v5.html"
+  },
+  "intro-nuclear-envelope-map-v6.svg": {
+    "title": "Grand Map — Chapter 6: Why Blocking the Anchor Isn't Enough",
+    "svg": "intro-nuclear-envelope-map-v6.svg",
+    "width": 1040,
+    "height": 880,
+    "interactive": true,
+    "html": "/static/intro-maps/nuclear-envelope/map-v6.html"
+  },
+  "intro-ureteric-bud-map-v2.svg": {
+    "title": "Ureteric Bud — Grand Map V2",
+    "svg": "intro-ureteric-bud-map-v2.svg",
+    "width": 1120,
+    "height": 720,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v2.html"
+  },
+  "intro-ureteric-bud-map-v3.svg": {
+    "title": "Ureteric Bud — Grand Map V3",
+    "svg": "intro-ureteric-bud-map-v3.svg",
+    "width": 1120,
+    "height": 720,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v3.html"
+  },
+  "intro-ureteric-bud-map-v4.svg": {
+    "title": "Ureteric Bud — Grand Map V4",
+    "svg": "intro-ureteric-bud-map-v4.svg",
+    "width": 1240,
+    "height": 760,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v4.html"
+  },
+  "intro-ureteric-bud-map-v5.svg": {
+    "title": "Ureteric Bud — Grand Map V5",
+    "svg": "intro-ureteric-bud-map-v5.svg",
+    "width": 1320,
+    "height": 890,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v5.html"
+  },
+  "intro-ureteric-bud-map-v6.svg": {
+    "title": "Ureteric Bud — Grand Map V6",
+    "svg": "intro-ureteric-bud-map-v6.svg",
+    "width": 1340,
+    "height": 900,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v6.html"
+  },
+  "intro-ureteric-bud-map-v8.svg": {
+    "title": "Ureteric Bud — Grand Map V8",
+    "svg": "intro-ureteric-bud-map-v8.svg",
+    "width": 1380,
+    "height": 960,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v8.html"
+  },
+  "intro-ureteric-bud-map-v9.svg": {
+    "title": "Ureteric Bud — Grand Map V9",
+    "svg": "intro-ureteric-bud-map-v9.svg",
+    "width": 1380,
+    "height": 980,
+    "interactive": true,
+    "html": "/static/intro-maps/ureteric-bud/map-v9.html"
+  },
+  "intro-wnt-map-v2.svg": {
+    "title": "Grand Map V2 — Wnt Signaling Architecture",
+    "svg": "intro-wnt-map-v2.svg",
+    "width": 1120,
+    "height": 790,
+    "interactive": true,
+    "html": "/static/intro-maps/wnt/map-v2.html"
+  },
+  "intro-wnt-map-v3.svg": {
+    "title": "Grand Map V3 — Wnt Signaling Architecture (Chapter 3)",
+    "svg": "intro-wnt-map-v3.svg",
+    "width": 1120,
+    "height": 760,
+    "interactive": true,
+    "html": "/static/intro-maps/wnt/map-v3.html"
+  },
+  "intro-wnt-map-v4.svg": {
+    "title": "Grand Map V4 — Wnt Signaling Architecture (Chapter 4)",
+    "svg": "intro-wnt-map-v4.svg",
+    "width": 1120,
+    "height": 760,
+    "interactive": true,
+    "html": "/static/intro-maps/wnt/map-v4.html"
+  },
+  "intro-wnt-map-v5.svg": {
+    "title": "Grand Map V5 — Wnt Signaling Architecture (Chapter 5)",
+    "svg": "intro-wnt-map-v5.svg",
+    "width": 1160,
+    "height": 790,
+    "interactive": true,
+    "html": "/static/intro-maps/wnt/map-v5.html"
+  },
+  "intro-wnt-map-v6.svg": {
+    "title": "Grand Map V6 — Wnt Signaling Architecture (Chapter 6: Complete Board)",
+    "svg": "intro-wnt-map-v6.svg",
+    "width": 1320,
+    "height": 840,
+    "interactive": true,
+    "html": "/static/intro-maps/wnt/map-v6.html"
+  }
+}

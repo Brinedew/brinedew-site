@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hedgehog Pathway · Grand Map V3</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <style>
+      :root {
+        --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      body {
+        font-family: var(--font-sans);
+        background-color: #ffffff;
+        color: #0f172a;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Smooth transitions for nodes, edges, pips, and settled layers */
+      .map-node,
+      .map-edge,
+      .pip-group,
+      .settled {
+        transition:
+          opacity 0.2s ease,
+          transform 0.18s ease,
+          stroke-width 0.15s ease;
+      }
+
+      /* Subtle 1.04x hover focus around icon/node center */
+      .map-node {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .map-node:hover {
+        transform: scale(1.04);
+      }
+
+      /* Edge hit area & hover widening */
+      .map-edge {
+        cursor: pointer;
+      }
+      .map-edge .edge-stroke {
+        transition: stroke-width 0.15s ease;
+      }
+      .map-edge:hover .edge-stroke {
+        stroke-width: 3.3;
+      }
+
+      /* Interactive numbered pips */
+      .pip-group {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .pip-group:hover {
+        transform: scale(1.14);
+      }
+      .pip-group.pip-locked circle {
+        stroke-width: 2.8;
+        filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.24));
+      }
+
+      /* Chapter 3 Focus Mode (ON by default) */
+      svg.focus-on .settled {
+        opacity: 0.55;
+      }
+      svg.focus-off .settled {
+        opacity: 1;
+      }
+      svg.focus-off .pip-group {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Pip Spotlight Mode overrides Focus Mode (~25% opacity on non-lit elements) */
+      svg.spotlight-active .map-node,
+      svg.spotlight-active .map-edge,
+      svg.spotlight-active .pip-group,
+      svg.spotlight-active .territory-wash {
+        opacity: 0.25 !important;
+      }
+      svg.spotlight-active .spotlight-lit {
+        opacity: 1 !important;
+      }
+      svg.spotlight-active .map-edge.spotlight-lit .edge-stroke {
+        stroke-width: 3.2;
+      }
+
+      /* Iconoplasm Blots vs HGNC Text mode (zero coordinate shift) */
+      .hgnc-box {
+        display: none;
+      }
+      svg.mode-hgnc .blot-img {
+        display: none;
+      }
+      svg.mode-hgnc .hgnc-box {
+        display: block;
+      }
+
+      /* Compact floating 1-sentence tooltip */
+      #map-tooltip {
+        position: fixed;
+        z-index: 50;
+        max-width: 300px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.94);
+        color: #f8fafc;
+        font-size: 12.5px;
+        line-height: 1.42;
+        pointer-events: none;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.28);
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.14s ease,
+          transform 0.14s ease;
+      }
+      #map-tooltip.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body class="min-h-screen flex flex-col items-center bg-white selection:bg-teal-100">
+    <!-- Minimal Compact Top UI Bar -->
+    <header class="w-full bg-white border-b border-slate-200/80 sticky top-0 z-30">
+      <div
+        class="max-w-[1060px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-800">
+            Hedgehog Pathway · Grand Map V3
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Toggle 1: Iconoplasm Blots / HGNC Text -->
+          <button
+            id="btn-mode-toggle"
+            type="button"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+            aria-pressed="false"
+          >
+            Iconoplasm Blots
+          </button>
+
+          <!-- Toggle 2: Chapter 3 Focus (ON by default) -->
+          <button
+            id="btn-focus-toggle"
+            type="button"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 transition-colors cursor-pointer"
+            aria-pressed="true"
+          >
+            Chapter 3 Focus: ON
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Inline DOM SVG Map -->
+    <main class="w-full max-w-[1060px] px-2 sm:px-3 py-3 flex justify-center">
+      <svg
+        id="grand-map-svg"
+        class="focus-on block w-full h-auto"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 0 1060 890"
+        role="img"
+        aria-label="Hedgehog Pathway Grand Map V3"
+      >
+        <!-- Clean white canvas hit target (clicking clears locked pip spotlight) -->
+        <rect id="svg-bg-hit" x="0" y="0" width="1060" height="890" fill="#ffffff" />
+
+        <!-- Top Safe Header Strip (y=0..44) -->
+        <text
+          x="28"
+          y="28"
+          font-size="14"
+          font-weight="700"
+          fill="#0f766e"
+          letter-spacing="0.03em"
+          pointer-events="none"
+        >
+          ACTIVATION
+        </text>
+        <text
+          x="530"
+          y="28"
+          text-anchor="middle"
+          font-size="12"
+          font-weight="600"
+          fill="#64748b"
+          letter-spacing="0.04em"
+          pointer-events="none"
+        >
+          HEDGEHOG PATHWAY · GRAND MAP V3
+        </text>
+        <text
+          x="1032"
+          y="28"
+          text-anchor="end"
+          font-size="14"
+          font-weight="700"
+          fill="#be3a2b"
+          letter-spacing="0.03em"
+          pointer-events="none"
+        >
+          SILENCING
+        </text>
+
+        <!-- Two Borderless Horizontal Faction Tint Washes (y=46..876) -->
+        <rect x="16" y="46" width="502" height="830" rx="14" fill="#eef8f5" pointer-events="none" />
+        <rect
+          x="542"
+          y="46"
+          width="502"
+          height="830"
+          rx="14"
+          fill="#fdf1ef"
+          pointer-events="none"
+        />
+
+        <!-- Membrane Highlight Wash (y=210..378) -->
+        <rect
+          x="16"
+          y="210"
+          width="1028"
+          height="168"
+          fill="#f8fafc"
+          fill-opacity="0.52"
+          pointer-events="none"
+        />
+
+        <!-- Four Cellular Compartment Dashed Dividers -->
+        <line
+          x1="16"
+          y1="210"
+          x2="1044"
+          y2="210"
+          stroke="#cbd5e1"
+          stroke-width="1.5"
+          stroke-dasharray="6,4"
+          pointer-events="none"
+        />
+        <line
+          x1="16"
+          y1="378"
+          x2="1044"
+          y2="378"
+          stroke="#cbd5e1"
+          stroke-width="1.5"
+          stroke-dasharray="6,4"
+          pointer-events="none"
+        />
+        <line
+          x1="16"
+          y1="768"
+          x2="1044"
+          y2="768"
+          stroke="#94a3b8"
+          stroke-width="1.8"
+          stroke-dasharray="7,5"
+          pointer-events="none"
+        />
+
+        <!-- Compartment Labels in Safe Margin -->
+        <text
+          x="28"
+          y="64"
+          font-size="10"
+          font-weight="700"
+          fill="#64748b"
+          letter-spacing="0.05em"
+          pointer-events="none"
+        >
+          EXTRACELLULAR
+        </text>
+        <text
+          x="28"
+          y="226"
+          font-size="10"
+          font-weight="700"
+          fill="#64748b"
+          letter-spacing="0.05em"
+          pointer-events="none"
+        >
+          CILIUM MEMBRANE
+        </text>
+        <text
+          x="28"
+          y="396"
+          font-size="10"
+          font-weight="700"
+          fill="#64748b"
+          letter-spacing="0.05em"
+          pointer-events="none"
+        >
+          CILIUM &amp; CYTOPLASM
+        </text>
+        <text
+          x="28"
+          y="786"
+          font-size="10"
+          font-weight="700"
+          fill="#64748b"
+          letter-spacing="0.05em"
+          pointer-events="none"
+        >
+          NUCLEUS
+        </text>
+
+        <!-- Dual Switch Territory Split Wash (straddling midline behind GLI2 and GLI3) -->
+        <g class="territory-wash" pointer-events="none">
+          <path
+            d="M 318 584 L 530 584 L 530 748 L 318 748 A 12 12 0 0 1 306 736 L 306 596 A 12 12 0 0 1 318 584 Z"
+            fill="#d3f0e6"
+            fill-opacity="0.45"
+          />
+          <path
+            d="M 530 584 L 772 584 A 12 12 0 0 1 784 596 L 784 736 A 12 12 0 0 1 772 748 L 530 748 Z"
+            fill="#fadcd7"
+            fill-opacity="0.45"
+          />
+          <text
+            x="530"
+            y="742"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#475569"
+            opacity="0.65"
+          >
+            Dual switch
+          </text>
+        </g>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 2 SETTLED NODES (class="settled")                 -->
+        <!-- ========================================================= -->
+
+        <!-- 1. SHH -->
+        <g
+          class="map-node settled"
+          data-node="shh"
+          data-tip="SHH: Extracellular Hedgehog morphogen whose palmitate tail plugs PTCH1's sterol tunnel."
+        >
+          <text
+            x="180"
+            y="64"
+            text-anchor="middle"
+            font-size="11"
+            font-weight="700"
+            fill="#0f766e"
+            opacity="0.62"
+          >
+            Signal
+          </text>
+          <image
+            data-gene="SHH"
+            class="blot-img"
+            x="138.4"
+            y="70.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/9c/9ce44ae36e6a0619b300cc060b673368a8a39c9b8b9a655f7c846bc7aac2d2ff/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/9c/9ce44ae36e6a0619b300cc060b673368a8a39c9b8b9a655f7c846bc7aac2d2ff/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="180.0"
+            y="196.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            SHH
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="132"
+              y="70"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#0f766e"
+              stroke-width="2"
+            />
+            <text
+              x="180"
+              y="140"
+              text-anchor="middle"
+              font-size="17"
+              font-weight="800"
+              fill="#0d5c56"
+            >
+              SHH
+            </text>
+          </g>
+        </g>
+
+        <!-- 2. SMO -->
+        <g
+          class="map-node settled"
+          data-node="smo"
+          data-tip="SMO: Seven-pass ciliary transducer activated by accessible cholesterol; exposes a cytoplasmic decoy tail to trap PRKACA."
+        >
+          <text
+            x="180"
+            y="234"
+            text-anchor="middle"
+            font-size="11"
+            font-weight="700"
+            fill="#0f766e"
+            opacity="0.62"
+          >
+            Transducer
+          </text>
+          <image
+            data-gene="SMO"
+            class="blot-img"
+            x="138.4"
+            y="240.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/0a/0a26e5bef44cbcb3e6b5171c9fb965a88b8a0ea4ef7ead74b4a1be2ddf07022e/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/0a/0a26e5bef44cbcb3e6b5171c9fb965a88b8a0ea4ef7ead74b4a1be2ddf07022e/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="180.0"
+            y="366.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            SMO
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="132"
+              y="240"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#0f766e"
+              stroke-width="2"
+            />
+            <text
+              x="180"
+              y="310"
+              text-anchor="middle"
+              font-size="17"
+              font-weight="800"
+              fill="#0d5c56"
+            >
+              SMO
+            </text>
+          </g>
+        </g>
+
+        <!-- 3. Membrane cholesterol -->
+        <g
+          class="map-node settled"
+          data-node="cholesterol"
+          data-tip="Membrane cholesterol: Accessible ciliary sterol pool depleted by PTCH1 and sensed directly by SMO."
+        >
+          <rect
+            x="442"
+            y="281"
+            width="176"
+            height="46"
+            rx="23"
+            fill="#fef3c7"
+            stroke="#d97706"
+            stroke-width="1.5"
+          />
+          <text
+            x="530"
+            y="309"
+            text-anchor="middle"
+            font-size="13"
+            font-weight="600"
+            fill="#92400e"
+          >
+            Membrane cholesterol
+          </text>
+        </g>
+
+        <!-- 4. PTCH1 -->
+        <g
+          class="map-node settled"
+          data-node="ptch1"
+          data-tip="PTCH1: Ciliary sterol exporter that drains accessible membrane cholesterol until plugged by SHH."
+        >
+          <text
+            x="926"
+            y="248"
+            text-anchor="start"
+            font-size="11"
+            font-weight="700"
+            fill="#be3a2b"
+            opacity="0.62"
+          >
+            Sterol pump
+          </text>
+          <image
+            data-gene="PTCH1"
+            class="blot-img"
+            x="828.4"
+            y="240.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/bf/bfd01575803811b7ab05b791eb21fd114e3f70d7508d049bf09f485480cbf4c4/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/bf/bfd01575803811b7ab05b791eb21fd114e3f70d7508d049bf09f485480cbf4c4/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="870.0"
+            y="366.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            PTCH1
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="822"
+              y="240"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#be3a2b"
+              stroke-width="2"
+            />
+            <text
+              x="870"
+              y="310"
+              text-anchor="middle"
+              font-size="17"
+              font-weight="800"
+              fill="#9a2b1f"
+            >
+              PTCH1
+            </text>
+          </g>
+        </g>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 3 ACTIVE NODES (100% contrast)                    -->
+        <!-- ========================================================= -->
+
+        <!-- 5. PRKACA -->
+        <g
+          class="map-node"
+          data-node="prkaca"
+          data-tip="PRKACA: Active PKA catalytic subunit; phosphorylates GLI3 for trimming and stabilizes SUFU until trapped by SMO."
+        >
+          <text
+            x="868"
+            y="396"
+            text-anchor="middle"
+            font-size="11"
+            font-weight="700"
+            fill="#be3a2b"
+            opacity="0.62"
+          >
+            Kinase brake
+          </text>
+          <image
+            data-gene="PRKACA"
+            class="blot-img"
+            x="826.4"
+            y="402.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/84/847ea1bac66e008c62405123489efbdfe7bf163c740dd3b2f262b36e394e7379/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/84/847ea1bac66e008c62405123489efbdfe7bf163c740dd3b2f262b36e394e7379/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="868.0"
+            y="528.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            PRKACA
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="820"
+              y="402"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#be3a2b"
+              stroke-width="2"
+            />
+            <text
+              x="868"
+              y="472"
+              text-anchor="middle"
+              font-size="16"
+              font-weight="800"
+              fill="#9a2b1f"
+            >
+              PRKACA
+            </text>
+          </g>
+        </g>
+
+        <!-- 6. SUFU -->
+        <g
+          class="map-node"
+          data-node="sufu"
+          data-tip="SUFU: Cytoplasmic anchor that clamps intact GLI2 outside the nucleus until ciliary PRKACA is trapped."
+        >
+          <text
+            x="594"
+            y="458"
+            text-anchor="middle"
+            font-size="11"
+            font-weight="700"
+            fill="#be3a2b"
+            opacity="0.62"
+          >
+            Anchor
+          </text>
+          <image
+            data-gene="SUFU"
+            class="blot-img"
+            x="552.4"
+            y="464.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/e6/e6f68dc7784ac839583a5aa68b896d3ab76fa53df21ab820ce491f773bfa752d/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/e6/e6f68dc7784ac839583a5aa68b896d3ab76fa53df21ab820ce491f773bfa752d/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="594.0"
+            y="590.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            SUFU
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="546"
+              y="464"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#be3a2b"
+              stroke-width="2"
+            />
+            <text
+              x="594"
+              y="534"
+              text-anchor="middle"
+              font-size="17"
+              font-weight="800"
+              fill="#9a2b1f"
+            >
+              SUFU
+            </text>
+          </g>
+        </g>
+
+        <!-- 7a. GLI2 (Activation side of Dual switch) -->
+        <g
+          class="map-node"
+          data-node="gli2"
+          data-tip="GLI2: Primary full-length transcriptional activator; enters the nucleus to switch Target genes on once released from SUFU."
+        >
+          <image
+            data-gene="GLI2"
+            class="blot-img"
+            x="336.4"
+            y="602.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/6b/6b1cb3f749a75424e59b641ae0dfa5039b6f0ce97f1ef247935abce5976e3be4/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/6b/6b1cb3f749a75424e59b641ae0dfa5039b6f0ce97f1ef247935abce5976e3be4/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="378.0"
+            y="728.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            GLI2
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="330"
+              y="602"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#0f766e"
+              stroke-width="2"
+            />
+            <text
+              x="378"
+              y="672"
+              text-anchor="middle"
+              font-size="17"
+              font-weight="800"
+              fill="#0d5c56"
+            >
+              GLI2
+            </text>
+          </g>
+        </g>
+
+        <!-- 7b. GLI3 (Silencing side of Dual switch) -->
+        <g
+          class="map-node"
+          data-node="gli3"
+          data-tip="GLI3: Primary repressor paralog; phosphorylated by PRKACA and clipped by the Trimmer to silence Target genes."
+        >
+          <image
+            data-gene="GLI3"
+            class="blot-img"
+            x="670.4"
+            y="602.0"
+            width="83.3"
+            height="111.0"
+            href="https://img.brinedew.bio/portraits/v1/06/064f4bf6ed57dc4eccc035f2507482b10a398eb0b8f749296d6fbb8b8e6569a1/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/06/064f4bf6ed57dc4eccc035f2507482b10a398eb0b8f749296d6fbb8b8e6569a1/small.webp"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="712.0"
+            y="728.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            GLI3
+          </text>
+          <g class="hgnc-box">
+            <rect
+              x="664"
+              y="602"
+              width="96"
+              height="128"
+              rx="10"
+              fill="#ffffff"
+              fill-opacity="0.88"
+              stroke="#be3a2b"
+              stroke-width="2"
+            />
+            <text
+              x="712"
+              y="672"
+              text-anchor="middle"
+              font-size="17"
+              font-weight="800"
+              fill="#9a2b1f"
+            >
+              GLI3
+            </text>
+          </g>
+        </g>
+
+        <!-- 8. Trimmer (still-masked fog-of-war territory) -->
+        <g
+          class="map-node"
+          data-node="trimmer"
+          data-tip="Trimmer (unmasked later): Proteolytic machinery that clips phosphorylated GLI3 into a short nuclear repressor."
+        >
+          <rect x="852" y="638" width="164" height="56" rx="12" fill="#fadcd7" />
+          <text
+            x="934"
+            y="671"
+            text-anchor="middle"
+            font-size="15"
+            font-weight="700"
+            fill="#9a2b1f"
+          >
+            Trimmer
+          </text>
+        </g>
+
+        <!-- 9. Target genes (Nucleus band) -->
+        <g
+          class="map-node"
+          data-node="target-genes"
+          data-tip="Target genes: Hedgehog transcriptional program silenced by trimmed GLI3 and activated by intact GLI2."
+        >
+          <rect
+            x="310"
+            y="808"
+            width="470"
+            height="54"
+            rx="10"
+            fill="#f1f5f9"
+            stroke="#475569"
+            stroke-width="1.5"
+          />
+          <text
+            x="545"
+            y="840"
+            text-anchor="middle"
+            font-size="15"
+            font-weight="700"
+            fill="#1e293b"
+          >
+            Target genes
+          </text>
+        </g>
+
+        <!-- ========================================================= -->
+        <!-- SETTLED EDGES (Chapter 2, class="settled")                -->
+        <!-- ========================================================= -->
+
+        <!-- SHH ⊣ PTCH1 -->
+        <g
+          class="map-edge settled"
+          data-edge="edge-shh-ptch1"
+          data-tip="SHH inserts its palmitate tail into PTCH1's tunnel, blocking sterol export."
+        >
+          <path
+            d="M 238 134 L 846 134 Q 870 134 870 158 L 870 230"
+            fill="none"
+            stroke="transparent"
+            stroke-width="14"
+          />
+          <path
+            class="edge-stroke"
+            d="M 238 134 L 846 134 Q 870 134 870 158 L 870 230"
+            fill="none"
+            stroke="#0f766e"
+            stroke-width="2.2"
+          />
+          <line
+            class="edge-stroke"
+            x1="865"
+            y1="230"
+            x2="875"
+            y2="230"
+            stroke="#0f766e"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- PTCH1 ⊣ Membrane cholesterol -->
+        <g
+          class="map-edge settled"
+          data-edge="edge-ptch1-chol"
+          data-tip="PTCH1 drains accessible cholesterol out of the ciliary membrane."
+        >
+          <line x1="812" y1="304" x2="628" y2="304" stroke="transparent" stroke-width="14" />
+          <line
+            class="edge-stroke"
+            x1="812"
+            y1="304"
+            x2="628"
+            y2="304"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+          />
+          <line
+            class="edge-stroke"
+            x1="628"
+            y1="299"
+            x2="628"
+            y2="309"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Membrane cholesterol → SMO -->
+        <g
+          class="map-edge settled"
+          data-edge="edge-chol-smo"
+          data-tip="Accessible cholesterol binds SMO's sterol pocket and shifts it active."
+        >
+          <line x1="432" y1="304" x2="238" y2="304" stroke="transparent" stroke-width="14" />
+          <line
+            class="edge-stroke"
+            x1="432"
+            y1="304"
+            x2="244"
+            y2="304"
+            stroke="#d97706"
+            stroke-width="2.2"
+          />
+          <polygon points="238,304 247,299 247,309" fill="#d97706" />
+        </g>
+
+        <!-- ========================================================= -->
+        <!-- ACTIVE EDGES (Chapter 3, full contrast)                   -->
+        <!-- ========================================================= -->
+
+        <!-- Edge 1 (Pip 1): SMO ⊣ PRKACA -->
+        <g
+          class="map-edge"
+          data-edge="edge-1"
+          data-tip="① Active SMO exposes a cytoplasmic decoy tail that binds and traps PRKACA's active cleft."
+        >
+          <path
+            d="M 180 378 L 180 400 Q 180 416 196 416 L 810 416"
+            fill="none"
+            stroke="transparent"
+            stroke-width="14"
+          />
+          <path
+            class="edge-stroke"
+            d="M 180 378 L 180 400 Q 180 416 196 416 L 810 416"
+            fill="none"
+            stroke="#0f766e"
+            stroke-width="2.2"
+          />
+          <line
+            class="edge-stroke"
+            x1="810"
+            y1="411"
+            x2="810"
+            y2="421"
+            stroke="#0f766e"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 2 (Pip 2): PRKACA → GLI3 -->
+        <g
+          class="map-edge"
+          data-edge="edge-2"
+          data-tip="② Free PRKACA puts phosphate tags along GLI3, flagging it for trimming."
+        >
+          <path
+            d="M 868 540 L 868 552 Q 868 566 854 566 L 728 566 Q 712 566 712 580 L 712 586"
+            fill="none"
+            stroke="transparent"
+            stroke-width="14"
+          />
+          <path
+            class="edge-stroke"
+            d="M 868 540 L 868 552 Q 868 566 854 566 L 728 566 Q 712 566 712 580 L 712 586"
+            fill="none"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+          />
+          <polygon points="712,592 707,583 717,583" fill="#be3a2b" />
+        </g>
+
+        <!-- Edge 3 (Pip 3): Trimmer → GLI3 -->
+        <g
+          class="map-edge"
+          data-edge="edge-3"
+          data-tip="③ The Trimmer partially digests phosphorylated GLI3, removing its activation tail."
+        >
+          <line x1="842" y1="666" x2="770" y2="666" stroke="transparent" stroke-width="14" />
+          <line
+            class="edge-stroke"
+            x1="842"
+            y1="666"
+            x2="776"
+            y2="666"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+          />
+          <polygon points="770,666 779,661 779,671" fill="#be3a2b" />
+        </g>
+
+        <!-- Edge 4 (Pip 4): GLI3 ⊣ Target genes -->
+        <g
+          class="map-edge"
+          data-edge="edge-4"
+          data-tip="④ Trimmed GLI3 enters the nucleus and actively silences Target genes."
+        >
+          <line x1="712" y1="740" x2="712" y2="798" stroke="transparent" stroke-width="14" />
+          <line
+            class="edge-stroke"
+            x1="712"
+            y1="740"
+            x2="712"
+            y2="798"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+          />
+          <line
+            class="edge-stroke"
+            x1="707"
+            y1="798"
+            x2="717"
+            y2="798"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <text x="726" y="760" font-size="11" font-weight="600" fill="#be3a2b">Trimmed</text>
+        </g>
+
+        <!-- Edge 5 (Pip 5): SUFU ⊣ GLI2 -->
+        <g
+          class="map-edge"
+          data-edge="edge-5"
+          data-tip="⑤ SUFU clamps intact GLI2 in the cytoplasm, blocking nuclear entry."
+        >
+          <path
+            d="M 536 538 L 396 538 Q 378 538 378 556 L 378 592"
+            fill="none"
+            stroke="transparent"
+            stroke-width="14"
+          />
+          <path
+            class="edge-stroke"
+            d="M 536 538 L 396 538 Q 378 538 378 556 L 378 592"
+            fill="none"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+          />
+          <line
+            class="edge-stroke"
+            x1="373"
+            y1="592"
+            x2="383"
+            y2="592"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 6 (Pip 6): PRKACA → SUFU -->
+        <g
+          class="map-edge"
+          data-edge="edge-6"
+          data-tip="⑥ Free PRKACA phosphorylates SUFU, stabilizing the anchor and its grip on GLI2."
+        >
+          <line x1="810" y1="498" x2="652" y2="498" stroke="transparent" stroke-width="14" />
+          <line
+            class="edge-stroke"
+            x1="810"
+            y1="498"
+            x2="658"
+            y2="498"
+            stroke="#be3a2b"
+            stroke-width="2.2"
+          />
+          <polygon points="652,498 661,493 661,503" fill="#be3a2b" />
+        </g>
+
+        <!-- Edge 7 (Pip 7): GLI2 → Target genes -->
+        <g
+          class="map-edge"
+          data-edge="edge-7"
+          data-tip="⑦ Released from SUFU, intact GLI2 enters the nucleus and activates Target genes."
+        >
+          <line x1="378" y1="740" x2="378" y2="798" stroke="transparent" stroke-width="14" />
+          <line
+            class="edge-stroke"
+            x1="378"
+            y1="740"
+            x2="378"
+            y2="792"
+            stroke="#0f766e"
+            stroke-width="2.2"
+          />
+          <polygon points="378,798 373,789 383,789" fill="#0f766e" />
+          <text x="364" y="760" text-anchor="end" font-size="11" font-weight="600" fill="#0f766e">
+            Intact
+          </text>
+        </g>
+
+        <!-- ========================================================= -->
+        <!-- INTERACTIVE NUMBERED PIPS (Chapter 3: 1–7)                -->
+        <!-- ========================================================= -->
+
+        <!-- Pip 1: SMO ⊣ PRKACA -->
+        <g
+          class="pip-group"
+          data-pip="1"
+          data-edge="edge-1"
+          data-nodes="smo,prkaca"
+          data-tip="① Active SMO exposes a cytoplasmic decoy tail that binds and traps PRKACA's active cleft."
+        >
+          <circle cx="496" cy="396" r="12" fill="#ffffff" stroke="#0f766e" stroke-width="1.9" />
+          <text
+            x="496"
+            y="400"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#0f766e"
+          >
+            1
+          </text>
+        </g>
+
+        <!-- Pip 2: PRKACA → GLI3 -->
+        <g
+          class="pip-group"
+          data-pip="2"
+          data-edge="edge-2"
+          data-nodes="prkaca,gli3"
+          data-tip="② Free PRKACA puts phosphate tags along GLI3, flagging it for trimming."
+        >
+          <circle cx="790" cy="548" r="12" fill="#ffffff" stroke="#be3a2b" stroke-width="1.9" />
+          <text
+            x="790"
+            y="552"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#be3a2b"
+          >
+            2
+          </text>
+        </g>
+
+        <!-- Pip 3: Trimmer → GLI3 -->
+        <g
+          class="pip-group"
+          data-pip="3"
+          data-edge="edge-3"
+          data-nodes="trimmer,gli3"
+          data-tip="③ The Trimmer partially digests phosphorylated GLI3, removing its activation tail."
+        >
+          <circle cx="808" cy="646" r="12" fill="#ffffff" stroke="#be3a2b" stroke-width="1.9" />
+          <text
+            x="808"
+            y="650"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#be3a2b"
+          >
+            3
+          </text>
+        </g>
+
+        <!-- Pip 4: GLI3 ⊣ Target genes -->
+        <g
+          class="pip-group"
+          data-pip="4"
+          data-edge="edge-4"
+          data-nodes="gli3,target-genes"
+          data-tip="④ Trimmed GLI3 enters the nucleus and actively silences Target genes."
+        >
+          <circle cx="690" cy="768" r="12" fill="#ffffff" stroke="#be3a2b" stroke-width="1.9" />
+          <text
+            x="690"
+            y="772"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#be3a2b"
+          >
+            4
+          </text>
+        </g>
+
+        <!-- Pip 5: SUFU ⊣ GLI2 -->
+        <g
+          class="pip-group"
+          data-pip="5"
+          data-edge="edge-5"
+          data-nodes="sufu,gli2"
+          data-tip="⑤ SUFU clamps intact GLI2 in the cytoplasm, blocking nuclear entry."
+        >
+          <circle cx="458" cy="518" r="12" fill="#ffffff" stroke="#be3a2b" stroke-width="1.9" />
+          <text
+            x="458"
+            y="522"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#be3a2b"
+          >
+            5
+          </text>
+        </g>
+
+        <!-- Pip 6: PRKACA → SUFU -->
+        <g
+          class="pip-group"
+          data-pip="6"
+          data-edge="edge-6"
+          data-nodes="prkaca,sufu"
+          data-tip="⑥ Free PRKACA phosphorylates SUFU, stabilizing the anchor and its grip on GLI2."
+        >
+          <circle cx="732" cy="478" r="12" fill="#ffffff" stroke="#be3a2b" stroke-width="1.9" />
+          <text
+            x="732"
+            y="482"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#be3a2b"
+          >
+            6
+          </text>
+        </g>
+
+        <!-- Pip 7: GLI2 → Target genes -->
+        <g
+          class="pip-group"
+          data-pip="7"
+          data-edge="edge-7"
+          data-nodes="gli2,target-genes"
+          data-tip="⑦ Released from SUFU, intact GLI2 enters the nucleus and activates Target genes."
+        >
+          <circle cx="400" cy="768" r="12" fill="#ffffff" stroke="#0f766e" stroke-width="1.9" />
+          <text
+            x="400"
+            y="772"
+            text-anchor="middle"
+            font-size="11.5"
+            font-weight="700"
+            fill="#0f766e"
+          >
+            7
+          </text>
+        </g>
+
+        <!-- ========================================================= -->
+        <!-- TINY UNOBTRUSIVE BOTTOM LEGEND (y=882)                    -->
+        <!-- ========================================================= -->
+        <g pointer-events="none">
+          <line x1="382" y1="882" x2="402" y2="882" stroke="#475569" stroke-width="2" />
+          <polygon points="409,882 401,878 401,886" fill="#475569" />
+          <text x="417" y="886" font-size="11" fill="#475569">activates / converts</text>
+
+          <line x1="552" y1="882" x2="574" y2="882" stroke="#475569" stroke-width="2" />
+          <line
+            x1="574"
+            y1="877"
+            x2="574"
+            y2="887"
+            stroke="#475569"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <text x="582" y="886" font-size="11" fill="#475569">inhibits / depletes</text>
+        </g>
+      </svg>
+    </main>
+
+    <!-- Compact Floating Tooltip -->
+    <div id="map-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <script>
+      ;(function () {
+        const svg = document.getElementById("grand-map-svg")
+        const bgHit = document.getElementById("svg-bg-hit")
+        const tooltip = document.getElementById("map-tooltip")
+        const btnMode = document.getElementById("btn-mode-toggle")
+        const btnFocus = document.getElementById("btn-focus-toggle")
+
+        let isHgncMode = false
+        let isFocusOn = true
+        let lockedPipId = null
+
+        // Toggle 1: Iconoplasm Blots vs HGNC Text
+        btnMode.addEventListener("click", () => {
+          isHgncMode = !isHgncMode
+          svg.classList.toggle("mode-hgnc", isHgncMode)
+          btnMode.textContent = isHgncMode ? "HGNC Text" : "Iconoplasm Blots"
+          btnMode.setAttribute("aria-pressed", String(isHgncMode))
+        })
+
+        // Toggle 2: Chapter 3 Focus ON / OFF
+        btnFocus.addEventListener("click", () => {
+          isFocusOn = !isFocusOn
+          svg.classList.toggle("focus-on", isFocusOn)
+          svg.classList.toggle("focus-off", !isFocusOn)
+          btnFocus.textContent = isFocusOn ? "Chapter 3 Focus: ON" : "Chapter 3 Focus: OFF"
+          btnFocus.setAttribute("aria-pressed", String(isFocusOn))
+
+          if (isFocusOn) {
+            btnFocus.className =
+              "px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 transition-colors cursor-pointer"
+          } else {
+            btnFocus.className =
+              "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+            clearSpotlight()
+          }
+        })
+
+        // Tooltip helpers (clamped inside viewport)
+        function showTooltip(text, clientX, clientY) {
+          if (!text) return
+          tooltip.textContent = text
+          tooltip.classList.add("visible")
+          tooltip.setAttribute("aria-hidden", "false")
+          moveTooltip(clientX, clientY)
+        }
+
+        function moveTooltip(clientX, clientY) {
+          const pad = 14
+          const rect = tooltip.getBoundingClientRect()
+          let left = clientX + pad
+          let top = clientY + pad
+
+          if (left + rect.width > window.innerWidth - 10) {
+            left = clientX - rect.width - pad
+          }
+          if (top + rect.height > window.innerHeight - 10) {
+            top = clientY - rect.height - pad
+          }
+          tooltip.style.left = Math.max(8, left) + "px"
+          tooltip.style.top = Math.max(8, top) + "px"
+        }
+
+        function hideTooltip() {
+          tooltip.classList.remove("visible")
+          tooltip.setAttribute("aria-hidden", "true")
+        }
+
+        // Pip spotlighting logic
+        function applySpotlight(pipEl) {
+          clearSpotlightVisuals()
+          svg.classList.add("spotlight-active")
+          pipEl.classList.add("spotlight-lit")
+
+          const edgeId = pipEl.getAttribute("data-edge")
+          const edgeEl = svg.querySelector(`.map-edge[data-edge="${edgeId}"]`)
+          if (edgeEl) edgeEl.classList.add("spotlight-lit")
+
+          const nodeIds = (pipEl.getAttribute("data-nodes") || "").split(",")
+          nodeIds.forEach((id) => {
+            const nodeEl = svg.querySelector(`.map-node[data-node="${id.trim()}"]`)
+            if (nodeEl) nodeEl.classList.add("spotlight-lit")
+          })
+        }
+
+        function clearSpotlightVisuals() {
+          svg.classList.remove("spotlight-active")
+          svg
+            .querySelectorAll(".spotlight-lit")
+            .forEach((el) => el.classList.remove("spotlight-lit"))
+        }
+
+        function clearSpotlight() {
+          lockedPipId = null
+          svg.querySelectorAll(".pip-locked").forEach((el) => el.classList.remove("pip-locked"))
+          clearSpotlightVisuals()
+        }
+
+        // Hover tooltips on nodes & edges
+        svg.querySelectorAll(".map-node, .map-edge").forEach((el) => {
+          el.addEventListener("mouseenter", (e) => {
+            showTooltip(el.getAttribute("data-tip"), e.clientX, e.clientY)
+          })
+          el.addEventListener("mousemove", (e) => {
+            moveTooltip(e.clientX, e.clientY)
+          })
+          el.addEventListener("mouseleave", () => {
+            hideTooltip()
+          })
+        })
+
+        // Hover & click spotlighting on numbered pips (1–7)
+        svg.querySelectorAll(".pip-group").forEach((pipEl) => {
+          pipEl.addEventListener("mouseenter", (e) => {
+            showTooltip(pipEl.getAttribute("data-tip"), e.clientX, e.clientY)
+            if (!lockedPipId) {
+              applySpotlight(pipEl)
+            }
+          })
+
+          pipEl.addEventListener("mousemove", (e) => {
+            moveTooltip(e.clientX, e.clientY)
+          })
+
+          pipEl.addEventListener("mouseleave", () => {
+            hideTooltip()
+            if (!lockedPipId) {
+              clearSpotlightVisuals()
+            }
+          })
+
+          pipEl.addEventListener("click", (e) => {
+            e.stopPropagation()
+            const pipId = pipEl.getAttribute("data-pip")
+            if (lockedPipId === pipId) {
+              clearSpotlight()
+            } else {
+              clearSpotlight()
+              lockedPipId = pipId
+              pipEl.classList.add("pip-locked")
+              applySpotlight(pipEl)
+            }
+          })
+        })
+
+        // Clicking blank SVG background clears locked spotlight
+        bgHit.addEventListener("click", () => {
+          if (lockedPipId) clearSpotlight()
+        })
+      })()
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

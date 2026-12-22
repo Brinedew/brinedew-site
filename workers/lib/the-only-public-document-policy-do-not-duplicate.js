@@ -30,7 +30,10 @@ export const PUBLIC_SECURITY_HEADERS = Object.freeze({
 // shared with the Worker's fetch allowlist and the page's own check), and it reads the "Top
 // Streaks" board from the Bunny CDN (B-965; the Worker route is its fallback). Every other public
 // document needs none of that.
-export function publicContentSecurityPolicy({ geneguessrGame = false } = {}) {
+export function publicContentSecurityPolicy({
+  geneguessrGame = false,
+  allowSameOriginFrame = false,
+} = {}) {
   const scriptSrc = [
     "script-src",
     "'self'",
@@ -56,5 +59,6 @@ export function publicContentSecurityPolicy({ geneguessrGame = false } = {}) {
       ? ["https://img.brinedew.bio", "https://iconoplasmportraits.b-cdn.net"]
       : []),
   ].join(" ")
-  return `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: blob: https://cdn.discordapp.com https://img.brinedew.bio https://iconoplasmportraits.b-cdn.net; font-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; ${scriptSrc}; ${connectSrc}; frame-src 'self' https://brinedew.bio https://www.youtube.com https://www.youtube-nocookie.com https://assets.pinterest.com https://challenges.cloudflare.com chrome-extension: moz-extension: safari-web-extension:; worker-src 'self' blob:; form-action 'self'; upgrade-insecure-requests`
+  const frameAncestors = allowSameOriginFrame ? "'self'" : "'none'"
+  return `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors ${frameAncestors}; img-src 'self' data: blob: https://cdn.discordapp.com https://img.brinedew.bio https://iconoplasmportraits.b-cdn.net; font-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; ${scriptSrc}; ${connectSrc}; frame-src 'self' https://brinedew.bio https://www.youtube.com https://www.youtube-nocookie.com https://assets.pinterest.com https://challenges.cloudflare.com chrome-extension: moz-extension: safari-web-extension:; worker-src 'self' blob:; form-action 'self'; upgrade-insecure-requests`
 }

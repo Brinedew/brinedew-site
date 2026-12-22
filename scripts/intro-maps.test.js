@@ -1,0 +1,83 @@
+import assert from "node:assert/strict"
+import fs from "node:fs"
+import path from "node:path"
+import test from "node:test"
+import { fileURLToPath } from "node:url"
+import vm from "node:vm"
+
+const ROOT = fileURLToPath(new URL("../", import.meta.url))
+const STATIC_DIR = path.join(ROOT, "quartz", "static", "intro-maps")
+const ATT_DIR = path.join(ROOT, "content", "Attachments")
+const MANIFEST_PATH = path.join(STATIC_DIR, "manifest.json")
+
+const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"))
+const entries = Object.entries(manifest)
+
+test("intro-maps shared runtime, stylesheets, and manifest exist with zero local icon copies", () => {
+  for (const rel of ["tailwind.css", "host.css", "runtime.js", "embed.css", "embed.js"]) {
+    assert.ok(fs.existsSync(path.join(STATIC_DIR, rel)), `missing ${rel}`)
+  }
+  assert.equal(
+    fs.existsSync(path.join(STATIC_DIR, "icons")),
+    false,
+    "icons/ directory must not duplicate Iconoplasm CDN portraits into git",
+  )
+  assert.ok(entries.length >= 33, `expected at least 33 manifest entries, found ${entries.length}`)
+})
+
+test("every manifest entry has valid interactive HTML, static SVG, small.webp CDN portraits, and zero syntax errors", () => {
+  for (const [key, entry] of entries) {
+    assert.equal(entry.interactive, true, `${key} should be interactive`)
+    assert.ok(entry.html?.startsWith("/static/intro-maps/"), `${key} bad html path`)
+
+    const htmlPath = path.join(ROOT, "quartz", entry.html.replace(/^\//, ""))
+    const svgPath = path.join(ATT_DIR, entry.svg)
+    assert.ok(fs.existsSync(htmlPath), `missing interactive HTML: ${htmlPath}`)
+    assert.ok(fs.existsSync(svgPath), `missing static SVG: ${svgPath}`)
+
+    const html = fs.readFileSync(htmlPath, "utf8")
+    assert.ok(
+      html.includes('href="/static/intro-maps/tailwind.css"'),
+      `${entry.html} missing tailwind.css`,
+    )
+    assert.ok(html.includes('href="/static/intro-maps/host.css"'), `${entry.html} missing host.css`)
+    assert.ok(
+      html.includes('src="/static/intro-maps/runtime.js"'),
+      `${entry.html} missing runtime.js`,
+    )
+
+    // No external CDN/GitHub/Google Fonts URLs; only img.brinedew.bio small.webp portraits and W3C XML namespaces
+    const urls = (html.match(/https?:\/\/[^"'\s<>`)]+/g) || []).filter(
+      (u) => !u.startsWith("http://www.w3.org/"),
+    )
+    for (const u of urls) {
+      assert.match(
+        u,
+        /^https:\/\/img\.brinedew\.bio\/portraits\/v1\/[a-f0-9]{2}\/[a-f0-9]{64}\/small\.webp$/,
+        `disallowed external URL in ${entry.html}: ${u}`,
+      )
+    }
+
+    // Every <image> carries data-gene and uses small.webp
+    const images = html.match(/<image\b[^>]*>/gis) || []
+    assert.ok(images.length > 0, `${entry.html} has zero <image> portraits`)
+    for (const tag of images) {
+      assert.match(tag, /\bdata-gene="[A-Z0-9-]+"/, `${entry.html} <image> missing data-gene`)
+      assert.match(tag, /\/small\.webp"/, `${entry.html} <image> not using small.webp`)
+    }
+
+    // No invalid <svg height="auto"> or <svg width="auto">
+    assert.doesNotMatch(
+      html,
+      /<svg\b[^>]*\b(?:width|height)=["']auto["']/i,
+      `${entry.html} has invalid SVG auto length attribute`,
+    )
+
+    // Every inline <script> parses cleanly
+    for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+      const code = m[1].trim()
+      if (!code) continue
+      new vm.Script(code, { filename: entry.html })
+    }
+  }
+})

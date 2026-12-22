@@ -1,0 +1,2885 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Map V5 — mTOR in Aging (Wolf's Tumor Suppression Lens)</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <style>
+      /* Museum-grade warm off-white paper canvas */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #fafaf8;
+        color: #1e242b;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Bare Iconoplasm protein icons: smooth hover lift with zero box chrome */
+      .actor {
+        cursor: pointer;
+        outline: none;
+      }
+
+      .actor image {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+          filter 190ms ease,
+          opacity 170ms ease;
+      }
+
+      .actor:hover image,
+      .actor:focus-visible image,
+      .actor.is-active image {
+        transform: scale(1.065);
+        filter: drop-shadow(0 6px 12px rgba(30, 36, 43, 0.17));
+      }
+
+      /* Compact non-protein pills */
+      .pill {
+        cursor: pointer;
+        outline: none;
+        transition: opacity 170ms ease;
+      }
+
+      .pill .pill-shape {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+          filter 180ms ease;
+      }
+
+      .pill:hover .pill-shape,
+      .pill:focus-visible .pill-shape,
+      .pill.is-active .pill-shape {
+        transform: scale(1.05);
+        filter: drop-shadow(0 4px 10px rgba(30, 36, 43, 0.13));
+      }
+
+      /* Pathway edges and gentle focus dimming */
+      .edge {
+        cursor: pointer;
+        outline: none;
+        transition: opacity 170ms ease;
+      }
+
+      .edge .edge-stroke {
+        transition:
+          stroke-width 170ms ease,
+          filter 170ms ease;
+      }
+
+      svg.has-highlight .edge {
+        opacity: 0.17;
+      }
+
+      svg.has-highlight .edge.is-highlighted {
+        opacity: 1;
+      }
+
+      svg.has-highlight .edge.is-highlighted .edge-stroke {
+        stroke-width: 2.8;
+        filter: drop-shadow(0 0 2.5px rgba(30, 36, 43, 0.16));
+      }
+
+      svg.has-highlight .actor.is-dimmed image {
+        opacity: 0.38;
+      }
+
+      svg.has-highlight .pill.is-dimmed {
+        opacity: 0.4;
+      }
+
+      /* Compact single-sentence floating tooltip with smart viewport clamping */
+      #map-tooltip {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        max-width: 360px;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+        transition:
+          opacity 125ms ease,
+          transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+        background: rgba(24, 30, 37, 0.95);
+        color: #f8fafc;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        line-height: 1.44;
+        box-shadow:
+          0 10px 24px rgba(15, 23, 42, 0.22),
+          0 1px 2px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(6px);
+      }
+
+      #map-tooltip.visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      #map-tooltip .tt-lead {
+        font-weight: 600;
+        color: #fde6c4;
+      }
+
+      #map-tooltip .tt-lead.tt-blue {
+        color: #bfdbfe;
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body
+    class="min-h-screen w-full flex flex-col items-center justify-center px-2 py-3 sm:px-4 sm:py-4"
+  >
+    <!-- Subtle top title bar -->
+    <header
+      class="w-full max-w-[1240px] flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1.5"
+    >
+      <div class="flex flex-wrap items-baseline gap-2.5">
+        <h1 class="text-sm sm:text-base font-bold tracking-wider uppercase text-[#1E242B]">
+          Grand Map V5 — mTOR in Aging
+        </h1>
+        <span class="text-xs sm:text-sm font-medium text-[#475569]">
+          Wolf's Tumor Suppression Lens · All 9 Territories Unmasked
+        </span>
+      </div>
+      <span class="text-[11px] sm:text-xs font-medium text-[#64748B]">
+        Hover or tap any actor, pill, or edge · Click empty space to clear
+      </span>
+    </header>
+
+    <!-- Responsive standalone SVG diagram -->
+    <main class="w-full max-w-[1240px] flex items-center justify-center">
+      <svg
+        id="grand-map-v5"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 0 1240 1120"
+        class="w-full h-auto max-h-[93vh] block select-none rounded-2xl"
+        role="img"
+        aria-label="Grand Map V5 — mTOR in Aging (Wolf's Tumor Suppression Lens)"
+      >
+        <!-- Archival warm paper backdrop -->
+        <rect x="0" y="0" width="1240" height="1120" fill="#FAFAF8" />
+
+        <!-- Subtle internal archival header strip -->
+        <text
+          x="24"
+          y="34"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="16"
+          font-weight="700"
+          letter-spacing="0.5"
+          fill="#1E242B"
+        >
+          GRAND MAP V5
+        </text>
+        <text
+          x="162"
+          y="34"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="12.5"
+          font-weight="500"
+          fill="#475569"
+        >
+          mTOR in Aging (Wolf's Tumor Suppression Lens)
+        </text>
+        <text
+          x="1216"
+          y="34"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="11"
+          font-weight="600"
+          text-anchor="end"
+          fill="#475569"
+        >
+          19 Proteins · 9 Territories · 34 Contacts
+        </text>
+
+        <!-- ================================================================= -->
+        <!-- 1. TWO TALL SIDE-BY-SIDE FACTION BACKDROPS (48px MIDLINE GAP)     -->
+        <!-- ================================================================= -->
+        <rect x="24" y="56" width="572" height="1008" rx="16" fill="#FDF5EA" />
+        <text
+          x="310"
+          y="77"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="13.5"
+          font-weight="700"
+          text-anchor="middle"
+          letter-spacing="1.5"
+          fill="#9A5518"
+        >
+          PROLIFERATION DRIVE
+        </text>
+
+        <rect x="644" y="56" width="572" height="1008" rx="16" fill="#EEF4FA" />
+        <text
+          x="930"
+          y="77"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="13.5"
+          font-weight="700"
+          text-anchor="middle"
+          letter-spacing="1.5"
+          fill="#1E5280"
+        >
+          TUMOR SUPPRESSION
+        </text>
+
+        <!-- ================================================================= -->
+        <!-- 2. HORIZONTAL COMPARTMENT DIVIDERS (ZERO COLLINEAR WIRES)         -->
+        <!-- ================================================================= -->
+        <!-- Between SENSORS and CENTRAL SWITCH (y=316) -->
+        <line
+          x1="24"
+          y1="316"
+          x2="1216"
+          y2="316"
+          stroke="#CBD5E1"
+          stroke-width="1.2"
+          stroke-dasharray="4 5"
+        />
+        <text
+          x="32"
+          y="310"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="9"
+          font-weight="700"
+          letter-spacing="1"
+          fill="#475569"
+        >
+          SENSORS
+        </text>
+        <text
+          x="32"
+          y="329"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="9"
+          font-weight="700"
+          letter-spacing="1"
+          fill="#475569"
+        >
+          CENTRAL SWITCH
+        </text>
+
+        <!-- Between CENTRAL SWITCH and CYTOSOLIC OUTPUTS (y=548) -->
+        <line
+          x1="24"
+          y1="548"
+          x2="1216"
+          y2="548"
+          stroke="#CBD5E1"
+          stroke-width="1.2"
+          stroke-dasharray="4 5"
+        />
+        <text
+          x="32"
+          y="561"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="9"
+          font-weight="700"
+          letter-spacing="1"
+          fill="#475569"
+        >
+          CYTOSOLIC OUTPUTS
+        </text>
+
+        <!-- Double-dashed NUCLEAR ENVELOPE divider (y=776 and y=782) -->
+        <line
+          x1="24"
+          y1="776"
+          x2="1216"
+          y2="776"
+          stroke="#475569"
+          stroke-width="1.6"
+          stroke-dasharray="8 5"
+        />
+        <line
+          x1="24"
+          y1="782"
+          x2="1216"
+          y2="782"
+          stroke="#475569"
+          stroke-width="1.6"
+          stroke-dasharray="8 5"
+        />
+        <rect x="36" y="768" width="148" height="22" rx="6" fill="#FAFAF8" />
+        <text
+          x="110"
+          y="782.5"
+          font-family="Inter, system-ui, -apple-system, sans-serif"
+          font-size="10"
+          font-weight="700"
+          text-anchor="middle"
+          letter-spacing="1"
+          fill="#334155"
+        >
+          NUCLEAR ENVELOPE
+        </text>
+
+        <!-- ================================================================= -->
+        <!-- 3. ALL 9 SOFT BORDERLESS INNER TERRITORY WASHES & HEADERS         -->
+        <!-- ================================================================= -->
+        <!-- Row 1 — SENSORS (y=88 to 300) -->
+        <g class="territory-zone">
+          <rect x="42" y="88" width="178" height="212" rx="12" fill="#F8E6CE" opacity="0.72" />
+          <text
+            x="131"
+            y="106"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#7C4415"
+          >
+            1. Nutrient input
+          </text>
+        </g>
+
+        <g class="territory-zone">
+          <rect x="236" y="88" width="342" height="212" rx="12" fill="#F8E6CE" opacity="0.72" />
+          <text
+            x="407"
+            y="106"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#7C4415"
+          >
+            2. Growth input
+          </text>
+        </g>
+
+        <g class="territory-zone">
+          <rect x="662" y="88" width="536" height="212" rx="12" fill="#DAE8F6" opacity="0.72" />
+          <text
+            x="930"
+            y="106"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#1F4E78"
+          >
+            3. Stress input
+          </text>
+        </g>
+
+        <!-- Row 2 — CENTRAL SWITCH (y=336 to 532) -->
+        <g class="territory-zone">
+          <rect x="42" y="336" width="536" height="196" rx="12" fill="#F8E6CE" opacity="0.72" />
+          <!-- Padded header strip positioned clear of RRAGA->RPTOR (x=124), feedback (x=228), and AKT1-|TSC2 -->
+          <text
+            x="410"
+            y="354"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#7C4415"
+          >
+            4. Growth integrator
+          </text>
+          <!-- Subtle curved dashed arc representing the Lysosomal membrane -->
+          <path
+            d="M 58 498 Q 310 486 562 498"
+            fill="none"
+            stroke="#8C5A2B"
+            stroke-width="1.35"
+            stroke-dasharray="5 4"
+            opacity="0.65"
+          />
+          <text
+            x="56"
+            y="514"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="9.5"
+            font-weight="600"
+            letter-spacing="0.4"
+            fill="#7C4415"
+          >
+            Lysosomal membrane
+          </text>
+        </g>
+
+        <g class="territory-zone">
+          <rect x="662" y="336" width="536" height="196" rx="12" fill="#DAE8F6" opacity="0.72" />
+          <text
+            x="930"
+            y="354"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#1F4E78"
+          >
+            5. Clamp
+          </text>
+        </g>
+
+        <!-- Row 3 — CYTOSOLIC OUTPUTS (y=568 to 758) -->
+        <g class="territory-zone">
+          <rect x="42" y="568" width="536" height="190" rx="12" fill="#F8E6CE" opacity="0.72" />
+          <text
+            x="336"
+            y="586"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#7C4415"
+          >
+            6. Biomass arm
+          </text>
+        </g>
+
+        <g class="territory-zone">
+          <rect x="662" y="568" width="536" height="190" rx="12" fill="#DAE8F6" opacity="0.72" />
+          <text
+            x="965"
+            y="586"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#1F4E78"
+          >
+            7. Recycling arm
+          </text>
+        </g>
+
+        <!-- Row 4 — NUCLEAR COLLISION (y=802 to 1044) -->
+        <g class="territory-zone">
+          <rect x="42" y="802" width="536" height="242" rx="12" fill="#F8E6CE" opacity="0.72" />
+          <text
+            x="114"
+            y="820"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#7C4415"
+          >
+            8. Cycle entry
+          </text>
+        </g>
+
+        <g class="territory-zone">
+          <rect x="662" y="802" width="536" height="242" rx="12" fill="#DAE8F6" opacity="0.72" />
+          <text
+            x="1136"
+            y="820"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#1F4E78"
+          >
+            9. Arrest lock
+          </text>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 4. ALL 10 NON-PROTEIN PILLS (ZERO NAMED PROTEINS AS PILLS)        -->
+        <!-- ================================================================= -->
+        <!-- 1. Amino acids (top of 1. Nutrient input) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="amino_acids"
+          data-tone="warm"
+          data-lead="Amino acids"
+          data-tooltip="Local lysosomal and cytosolic amino acid reserves required to load RRAGA with GTP before growth can launch."
+        >
+          <g class="pill-shape">
+            <rect
+              x="83"
+              y="120"
+              width="96"
+              height="26"
+              rx="13"
+              fill="#FFFDF9"
+              stroke="#C26D1F"
+              stroke-width="1.5"
+            />
+            <text
+              x="131"
+              y="137"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#7C3F0E"
+            >
+              Amino acids
+            </text>
+          </g>
+        </g>
+
+        <!-- 2. Receptor coupling (top of 2. Growth input) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="receptor_coupling"
+          data-tone="warm"
+          data-lead="Receptor coupling"
+          data-tooltip="Insulin and growth-factor receptor adaptors translating systemic permission to PIK3CA while receiving RPS6KB1 damped feedback."
+        >
+          <g class="pill-shape">
+            <rect
+              x="246"
+              y="120"
+              width="124"
+              height="26"
+              rx="13"
+              fill="#FFFDF9"
+              stroke="#C26D1F"
+              stroke-width="1.5"
+            />
+            <text
+              x="308"
+              y="137"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#7C3F0E"
+            >
+              Receptor coupling
+            </text>
+          </g>
+        </g>
+
+        <!-- 3. PIP2 / PIP3 (between PIK3CA and AKT1, directly opposite PTEN across midline) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="pip2_pip3"
+          data-tone="warm"
+          data-lead="PIP2 / PIP3"
+          data-tooltip="Plasma-membrane lipid tug-of-war written into PIP3 by PIK3CA and erased back to PIP2 by PTEN to gate AKT1 recruitment."
+        >
+          <g class="pill-shape">
+            <rect
+              x="456"
+              y="134"
+              width="96"
+              height="26"
+              rx="13"
+              fill="#FEF3C7"
+              stroke="#C26D1F"
+              stroke-width="1.8"
+            />
+            <text
+              x="504"
+              y="151"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              text-anchor="middle"
+              fill="#7C3F0E"
+            >
+              PIP2 / PIP3
+            </text>
+          </g>
+        </g>
+
+        <!-- 4. AMP / ATP (top-right of 3. Stress input) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="amp_atp"
+          data-tone="blue"
+          data-lead="AMP / ATP"
+          data-tooltip="Rising cellular energy deficit ratio that switches PRKAA1 on to clamp growth and trigger organelle clearance."
+        >
+          <g class="pill-shape">
+            <rect
+              x="1048"
+              y="120"
+              width="96"
+              height="26"
+              rx="13"
+              fill="#F8FBFF"
+              stroke="#1E5280"
+              stroke-width="1.5"
+            />
+            <text
+              x="1096"
+              y="137"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#164066"
+            >
+              AMP / ATP
+            </text>
+          </g>
+        </g>
+
+        <!-- 5. Autophagy (bottom-right of 7. Recycling arm, below ULK1) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="autophagy"
+          data-tone="blue"
+          data-lead="Autophagy"
+          data-tooltip="Immediate engulfment of leaking mitochondria and damaged cargo that prevents ROS-driven nuclear DNA lesions."
+        >
+          <g class="pill-shape">
+            <rect
+              x="1044"
+              y="724"
+              width="104"
+              height="26"
+              rx="13"
+              fill="#F8FBFF"
+              stroke="#1E5280"
+              stroke-width="1.5"
+            />
+            <text
+              x="1096"
+              y="741"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#164066"
+            >
+              Autophagy
+            </text>
+          </g>
+        </g>
+
+        <!-- 6. Lysosome genes (nuclear, directly below TFEB inside upper 9. Arrest lock) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="lysosome_genes"
+          data-tone="blue"
+          data-lead="Lysosome genes"
+          data-tooltip="Nuclear transcriptional suite driven by dephosphorylated TFEB to expand lysosomal and hydrolytic recycling capacity."
+        >
+          <g class="pill-shape">
+            <rect
+              x="774"
+              y="808"
+              width="120"
+              height="26"
+              rx="13"
+              fill="#F8FBFF"
+              stroke="#1E5280"
+              stroke-width="1.5"
+            />
+            <text
+              x="834"
+              y="825"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#164066"
+            >
+              Lysosome genes
+            </text>
+          </g>
+        </g>
+
+        <!-- 7. G1 biomass (upper-left of 8. Cycle entry) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="g1_biomass"
+          data-tone="warm"
+          data-lead="G1 biomass"
+          data-tooltip="Accumulated ribosomes, proteins, and D-type cyclins supplying the biosynthetic threshold required to activate CDK4."
+        >
+          <g class="pill-shape">
+            <rect
+              x="218"
+              y="858"
+              width="116"
+              height="28"
+              rx="14"
+              fill="#FFFDF9"
+              stroke="#C26D1F"
+              stroke-width="1.5"
+            />
+            <text
+              x="276"
+              y="876"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#7C3F0E"
+            >
+              G1 biomass
+            </text>
+          </g>
+        </g>
+
+        <!-- 8. DNA replication (lower-left of 8. Cycle entry) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="dna_replication"
+          data-tone="warm"
+          data-lead="DNA replication"
+          data-tooltip="S-phase genome copying that permanently fixes transient DNA lesions into irreversible somatic mutations."
+        >
+          <g class="pill-shape">
+            <rect
+              x="212"
+              y="974"
+              width="132"
+              height="28"
+              rx="14"
+              fill="#FFFDF9"
+              stroke="#C26D1F"
+              stroke-width="1.5"
+            />
+            <text
+              x="278"
+              y="992"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#7C3F0E"
+            >
+              DNA replication
+            </text>
+          </g>
+        </g>
+
+        <!-- 9. Senescent SASP (between CDKN1A and TP53 in 9. Arrest lock) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="senescent_sasp"
+          data-tone="blue"
+          data-lead="Senescent SASP"
+          data-tooltip="Irreversible inflammatory secretory state forged when sustained EIF4E translation collides with a locked CDKN1A arrest."
+        >
+          <g class="pill-shape">
+            <rect
+              x="902"
+              y="846"
+              width="124"
+              height="28"
+              rx="14"
+              fill="#F8FBFF"
+              stroke="#1E5280"
+              stroke-width="1.6"
+            />
+            <text
+              x="964"
+              y="864"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              text-anchor="middle"
+              fill="#164066"
+            >
+              Senescent SASP
+            </text>
+          </g>
+        </g>
+
+        <!-- 10. DNA lesions (lower-right of 9. Arrest lock, below TP53) -->
+        <g
+          class="pill"
+          tabindex="0"
+          data-id="dna_lesions"
+          data-tone="blue"
+          data-lead="DNA lesions"
+          data-tooltip="Replication stress, telomere erosion, and somatic mutation burden that trip nuclear tumor suppression via TP53."
+        >
+          <g class="pill-shape">
+            <rect
+              x="1048"
+              y="986"
+              width="116"
+              height="28"
+              rx="14"
+              fill="#F8FBFF"
+              stroke="#1E5280"
+              stroke-width="1.5"
+            />
+            <text
+              x="1106"
+              y="1004"
+              font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="11.5"
+              font-weight="600"
+              text-anchor="middle"
+              fill="#164066"
+            >
+              DNA lesions
+            </text>
+          </g>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 5. ALL 19 BARE ICONOPLASM PROTEIN ICONS (72x96, 3:4, ZERO BOXES)  -->
+        <!-- ================================================================= -->
+
+        <!-- ROW 1: SENSORS (5 icons) -->
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="RRAGA"
+          data-tone="warm"
+          data-lead="RRAGA"
+          data-tooltip="Lysosomal Rag GTPase that loads GTP upon amino acid sufficiency to capture RPTOR at the organelle surface."
+        >
+          <rect x="95" y="180" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="RRAGA"
+            x="100.6"
+            y="180.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/35/359202291bda6e5131083cc843da216ea39c60c0af4f9306369448a6cb16c2ea/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/35/359202291bda6e5131083cc843da216ea39c60c0af4f9306369448a6cb16c2ea/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="131.0"
+            y="274.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            RRAGA
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="PIK3CA"
+          data-tone="warm"
+          data-lead="PIK3CA"
+          data-tooltip="Catalytic lipid kinase that phosphorylates PIP2 into PIP3 at the plasma membrane when systemic growth cues arrive."
+        >
+          <rect x="272" y="184" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="PIK3CA"
+            x="277.6"
+            y="184.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/14/1412ac9a03035d26e58b97d2ddfb4c12fc46810d974de62ee65e61ef72db4dac/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/14/1412ac9a03035d26e58b97d2ddfb4c12fc46810d974de62ee65e61ef72db4dac/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="308.0"
+            y="278.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            PIK3CA
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="AKT1"
+          data-tone="warm"
+          data-lead="AKT1"
+          data-tooltip="PIP3-recruited growth and survival kinase that phosphorylates and evicts TSC2 from the lysosomal membrane."
+        >
+          <rect x="468" y="194" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="AKT1"
+            x="473.6"
+            y="194.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/e8/e84e089c390d8d91b4264f4728eeba2422c3d888733022af178df7a504bc4cce/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/e8/e84e089c390d8d91b4264f4728eeba2422c3d888733022af178df7a504bc4cce/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="504.0"
+            y="288.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            AKT1
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="PTEN"
+          data-tone="blue"
+          data-lead="PTEN"
+          data-tooltip="Constitutive tumor-suppressive lipid phosphatase that strips PIP3 back to PIP2 to filter receptor noise and prevent malignancy."
+        >
+          <rect x="686" y="122" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="PTEN"
+            x="691.6"
+            y="122.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/c8/c8146643b478d449ef45e4810be19c0b2c35fbc2d990d06b9d2e211bcb5e5e7e/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/c8/c8146643b478d449ef45e4810be19c0b2c35fbc2d990d06b9d2e211bcb5e5e7e/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="722.0"
+            y="216.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            PTEN
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="PRKAA1"
+          data-tone="blue"
+          data-lead="PRKAA1"
+          data-tooltip="AMPK catalytic energy sensor that activates TSC2, directly silences RPTOR, and phosphorylates ULK1 to initiate autophagy."
+        >
+          <rect x="1060" y="184" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="PRKAA1"
+            x="1065.6"
+            y="184.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/e5/e556f456c020564ef4254ea3a8389eb0d34578e7d32d13f966d0afe0d35dac90/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/e5/e556f456c020564ef4254ea3a8389eb0d34578e7d32d13f966d0afe0d35dac90/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="1096.0"
+            y="278.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            PRKAA1
+          </text>
+        </g>
+
+        <!-- ROW 2: CENTRAL SWITCH (4 icons) -->
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="RPTOR"
+          data-tone="warm"
+          data-lead="RPTOR"
+          data-tooltip="Scaffold subunit docking MTOR onto lysosomal RRAGA while serving as PRKAA1's direct energy-stress bypass brake."
+        >
+          <rect x="95" y="384" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="RPTOR"
+            x="100.6"
+            y="384.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/a4/a4788c154df394a494016329bbf28768e09c5f68fad0764196dab5559814405e/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/a4/a4788c154df394a494016329bbf28768e09c5f68fad0764196dab5559814405e/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="131.0"
+            y="478.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            RPTOR
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="MTOR"
+          data-tone="warm"
+          data-lead="MTOR"
+          data-tooltip="Central coincidence-gated kinase setting the pace of biomass synthesis and somatic replication while suppressing recycling."
+        >
+          <rect x="276" y="384" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="MTOR"
+            x="281.6"
+            y="384.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/45/458041dc8f3ec39a5ecf867965b71833cf9937793fd648351330f6c5361a815f/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/45/458041dc8f3ec39a5ecf867965b71833cf9937793fd648351330f6c5361a815f/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="312.0"
+            y="478.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            MTOR
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="RHEB"
+          data-tone="warm"
+          data-lead="RHEB"
+          data-tooltip="Lysosome-tethered small GTPase that allosterically opens MTOR's kinase domain when bound to GTP."
+        >
+          <rect x="472" y="384" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="RHEB"
+            x="477.6"
+            y="384.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/64/642a350794e6a4311f386c141d62b603f955470ff6529747611667994dcac3de/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/64/642a350794e6a4311f386c141d62b603f955470ff6529747611667994dcac3de/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="508.0"
+            y="478.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            RHEB
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="TSC2"
+          data-tone="blue"
+          data-lead="TSC2"
+          data-tooltip="Catalytic GAP clamp hydrolyzing RHEB-GTP into inactive RHEB-GDP to hold the growth switch off by default."
+        >
+          <rect x="686" y="384" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="TSC2"
+            x="691.6"
+            y="384.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/47/47742477c7e740d8cd796dd5421586faf0932d9c8dd9b45f5b5332a4ef70ea2f/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/47/47742477c7e740d8cd796dd5421586faf0932d9c8dd9b45f5b5332a4ef70ea2f/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="722.0"
+            y="478.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            TSC2
+          </text>
+        </g>
+
+        <!-- ROW 3: CYTOSOLIC OUTPUTS (5 icons) -->
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="RPS6KB1"
+          data-tone="warm"
+          data-lead="RPS6KB1"
+          data-tooltip="MTOR effector kinase accelerating ribosome biogenesis for G1 biomass while feeding back to damp receptor coupling."
+        >
+          <rect x="95" y="596" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="RPS6KB1"
+            x="100.6"
+            y="596.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/df/dfecd720b484d4df030ad44c1b9c5fd8a6626443fe4dda0ec1d72a80ce201d4e/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/df/dfecd720b484d4df030ad44c1b9c5fd8a6626443fe4dda0ec1d72a80ce201d4e/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="131.0"
+            y="690.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            RPS6KB1
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="EIF4E"
+          data-tone="warm"
+          data-lead="EIF4E"
+          data-tooltip="Cap-binding translation initiator driving proliferative cyclins and converting arrested cells into inflammatory SASP."
+        >
+          <rect x="446" y="596" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="EIF4E"
+            x="451.6"
+            y="596.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/9a/9a0bf2477afce0370e28809236c400e1671616bf7e129be80e13508204229841/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/9a/9a0bf2477afce0370e28809236c400e1671616bf7e129be80e13508204229841/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="482.0"
+            y="690.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            EIF4E
+          </text>
+        </g>
+
+        <!-- EIF4EBP1 straddling exact central midline x=620 -->
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="EIF4EBP1"
+          data-tone="blue"
+          data-lead="EIF4EBP1"
+          data-tooltip="Midline translational brake sequestering EIF4E until MTOR phosphorylates and releases its grip."
+        >
+          <rect x="584" y="596" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="EIF4EBP1"
+            x="589.6"
+            y="596.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/a8/a88ee9e994e5ee6de7d41697f261628aad993515c523afe9f7a3bfbd044e685c/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/a8/a88ee9e994e5ee6de7d41697f261628aad993515c523afe9f7a3bfbd044e685c/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="620.0"
+            y="690.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            EIF4EBP1
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="TFEB"
+          data-tone="blue"
+          data-lead="TFEB"
+          data-tooltip="Master lysosomal transcription factor trapped in the cytosol by MTOR until metabolic restraint frees nuclear entry."
+        >
+          <rect x="798" y="596" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="TFEB"
+            x="803.6"
+            y="596.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/bb/bbb74ebed145e0124c8306007d2f6c38df1a16ec1c6219a84961d241809be74b/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/bb/bbb74ebed145e0124c8306007d2f6c38df1a16ec1c6219a84961d241809be74b/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="834.0"
+            y="690.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            TFEB
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="ULK1"
+          data-tone="blue"
+          data-lead="ULK1"
+          data-tooltip="Autophagy-initiating kinase held silent by MTOR and switched on by PRKAA1 to clear damaged mitochondria."
+        >
+          <rect x="1060" y="596" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="ULK1"
+            x="1065.6"
+            y="596.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/a4/a46511b313c18b3b860d7b2bcaf54932b728533d484bb188ccb6e9cf17f47b2f/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/a4/a46511b313c18b3b860d7b2bcaf54932b728533d484bb188ccb6e9cf17f47b2f/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="1096.0"
+            y="690.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            ULK1
+          </text>
+        </g>
+
+        <!-- ROW 4: NUCLEAR COLLISION (5 icons) -->
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="CDK4"
+          data-tone="warm"
+          data-lead="CDK4"
+          data-tooltip="G1 cyclin-dependent kinase converting biomass momentum into RB1 phosphorylation to unlock S-phase commitment."
+        >
+          <rect x="472" y="824" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="CDK4"
+            x="477.6"
+            y="824.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="508.0"
+            y="918.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            CDK4
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="E2F1"
+          data-tone="warm"
+          data-lead="E2F1"
+          data-tooltip="Proliferative transcription factor freed from RB1 to trigger S-phase DNA replication and fix somatic mutations."
+        >
+          <rect x="472" y="940" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="E2F1"
+            x="477.6"
+            y="940.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/3a/3a4dc5d71e0606ca46022aac7e836b8b9bc2cab942701f219329180d6c065746/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/3a/3a4dc5d71e0606ca46022aac7e836b8b9bc2cab942701f219329180d6c065746/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="508.0"
+            y="1034.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            E2F1
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="CDKN1A"
+          data-tone="blue"
+          data-lead="CDKN1A"
+          data-tooltip="TP53-induced CDK inhibitor (p21) clamping CDK4 shut to stop mutant clones while exposing arrested cells to geroconversion."
+        >
+          <rect x="686" y="824" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="CDKN1A"
+            x="691.6"
+            y="824.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="722.0"
+            y="918.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            CDKN1A
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="RB1"
+          data-tone="blue"
+          data-lead="RB1"
+          data-tooltip="Pocket tumor suppressor binding and silencing E2F1 across the midline until CDK4 phosphorylates it."
+        >
+          <rect x="686" y="940" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="RB1"
+            x="691.6"
+            y="940.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/17/178acfff24131306ee7b5df7c1a99b63e9c629e9f11cb496b87fe5df53c18fe5/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/17/178acfff24131306ee7b5df7c1a99b63e9c629e9f11cb496b87fe5df53c18fe5/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="722.0"
+            y="1034.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            RB1
+          </text>
+        </g>
+
+        <g
+          class="actor"
+          tabindex="0"
+          data-id="TP53"
+          data-tone="blue"
+          data-lead="TP53"
+          data-tooltip="Guardian tumor suppressor sensing replication stress and DNA lesions to transcribe CDKN1A and retire compromised clones."
+        >
+          <rect x="1070" y="836" width="72" height="96" fill="transparent" />
+          <image
+            data-gene="TP53"
+            x="1075.6"
+            y="836.0"
+            width="60.8"
+            height="81.0"
+            preserveAspectRatio="xMidYMid meet"
+            href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp"
+            xlink:href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp"
+          />
+          <text
+            class="intro-hgnc-sub"
+            x="1106.0"
+            y="930.0"
+            text-anchor="middle"
+            font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+            font-size="12.2"
+            font-weight="800"
+            fill="#0f172a"
+            letter-spacing="0.02em"
+            pointer-events="none"
+          >
+            TP53
+          </text>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 6. ALL 34 PHYSICAL-CONTACT EDGES (PRECISION LAYERED ROUTING)      -->
+        <!-- ================================================================= -->
+
+        <!-- Edge 1: Amino acids -> RRAGA -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="amino_acids"
+          data-to="RRAGA"
+          data-tone="warm"
+          data-lead="Amino acids → RRAGA"
+          data-tooltip="Abundant local amino acids load RRAGA with GTP on the outer lysosomal membrane."
+        >
+          <path d="M 131 154 L 131 172" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 131 154 L 131 167"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="126.8,164.5 131,172 135.2,164.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 2: RRAGA -> RPTOR -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="RRAGA"
+          data-to="RPTOR"
+          data-tone="warm"
+          data-lead="RRAGA → RPTOR"
+          data-tooltip="GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface."
+        >
+          <path d="M 124 284 L 124 376" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 124 284 L 124 371"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="119.8,368.5 124,376 128.2,368.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 3: RPTOR -> MTOR -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="RPTOR"
+          data-to="MTOR"
+          data-tone="warm"
+          data-lead="RPTOR → MTOR"
+          data-tooltip="RPTOR assembles the mTORC1 complex and presents downstream substrates to MTOR's catalytic cleft."
+        >
+          <path d="M 175 432 L 268 432" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 175 432 L 263 432"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="260.5,427.8 268,432 260.5,436.2" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 4: Receptor coupling -> PIK3CA -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="receptor_coupling"
+          data-to="PIK3CA"
+          data-tone="warm"
+          data-lead="Receptor coupling → PIK3CA"
+          data-tooltip="Phosphorylated receptor adaptors recruit and relieve autoinhibition on PIK3CA at the plasma membrane."
+        >
+          <path d="M 308 154 L 308 176" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 308 154 L 308 171"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="303.8,168.5 308,176 312.2,168.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 5: PIK3CA -> PIP2 / PIP3 -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="PIK3CA"
+          data-to="pip2_pip3"
+          data-tone="warm"
+          data-lead="PIK3CA → PIP2 / PIP3"
+          data-tooltip="PIK3CA phosphorylates membrane PIP2 into active PIP3 to establish a local recruitment patch."
+        >
+          <path
+            d="M 352 214 L 368 214 C 398 214, 404 147, 434 147 L 448 147"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 352 214 L 368 214 C 398 214, 404 147, 434 147 L 443 147"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="440.5,142.8 448,147 440.5,151.2" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 6: PIP2 / PIP3 -> AKT1 -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="pip2_pip3"
+          data-to="AKT1"
+          data-tone="warm"
+          data-lead="PIP2 / PIP3 → AKT1"
+          data-tooltip="Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation."
+        >
+          <path d="M 504 168 L 504 186" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 504 168 L 504 181"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="499.8,178.5 504,186 508.2,178.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 7: PTEN -| PIP2 / PIP3 -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="PTEN"
+          data-to="pip2_pip3"
+          data-tone="blue"
+          data-lead="PTEN ⊣ PIP2 / PIP3"
+          data-tooltip="PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent."
+        >
+          <path d="M 678 147 L 560 147" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 678 147 L 560 147"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="560"
+            y1="142.5"
+            x2="560"
+            y2="151.5"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 8: AKT1 -| TSC2 (rendered before PRKAA1 -| RPTOR so bypass halo cleanly bridges at (504, 308)) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="AKT1"
+          data-to="TSC2"
+          data-tone="warm"
+          data-lead="AKT1 ⊣ TSC2"
+          data-tooltip="Active AKT1 phosphorylates TSC2 and evicts it from the lysosome, freeing RHEB to load GTP."
+        >
+          <path
+            d="M 504 298 L 504 326 C 504 348, 722 332, 722 356 L 722 376"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 504 298 L 504 326 C 504 348, 722 332, 722 356 L 722 376"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="717.5"
+            y1="376"
+            x2="726.5"
+            y2="376"
+            stroke="#C26D1F"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 9: AMP / ATP -> PRKAA1 -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="amp_atp"
+          data-to="PRKAA1"
+          data-tone="blue"
+          data-lead="AMP / ATP → PRKAA1"
+          data-tooltip="Elevated AMP-to-ATP ratios allosterically activate PRKAA1 to enforce metabolic restraint."
+        >
+          <path d="M 1096 154 L 1096 176" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 1096 154 L 1096 171"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="1091.8,168.5 1096,176 1100.2,168.5" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 10: PRKAA1 -> TSC2 (docks cleanly on TSC2 right face, completely distinct from AKT1 top face) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="PRKAA1"
+          data-to="TSC2"
+          data-tone="blue"
+          data-lead="PRKAA1 → TSC2"
+          data-tooltip="PRKAA1 phosphorylates TSC2 at activating sites to tighten its lysosomal GAP clamp on RHEB."
+        >
+          <path
+            d="M 1096 288 L 1096 416 Q 1096 432 1080 432 L 766 432"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 1096 288 L 1096 416 Q 1096 432 1080 432 L 771 432"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="773.5,427.8 766,432 773.5,436.2" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 11: PRKAA1 -| RPTOR (direct midline bypass along y=308 with crisp halo over AKT1 -| TSC2) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="PRKAA1"
+          data-to="RPTOR"
+          data-tone="blue"
+          data-lead="PRKAA1 ⊣ RPTOR"
+          data-tooltip="PRKAA1 directly phosphorylates RPTOR to shut down MTOR under energy stress even if TSC2 is lost."
+        >
+          <!-- Crisp halo over AKT1 -| TSC2 exact 90° crossing at (504, 308) -->
+          <line
+            x1="494"
+            y1="308"
+            x2="514"
+            y2="308"
+            stroke="#FDF5EA"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 1052 256 L 1036 256 Q 1020 256 1020 272 L 1020 292 Q 1020 308 1004 308 L 172 308 Q 156 308 156 324 L 156 376"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 1052 256 L 1036 256 Q 1020 256 1020 272 L 1020 292 Q 1020 308 1004 308 L 172 308 Q 156 308 156 324 L 156 376"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="151.5"
+            y1="376"
+            x2="160.5"
+            y2="376"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 12: PRKAA1 -> ULK1 (routed cleanly down right margin x=1164 into ULK1 right face) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="PRKAA1"
+          data-to="ULK1"
+          data-tone="blue"
+          data-lead="PRKAA1 → ULK1"
+          data-tooltip="PRKAA1 directly phosphorylates ULK1 on activating serines to launch autophagosome nucleation."
+        >
+          <path
+            d="M 1140 232 L 1148 232 Q 1164 232 1164 248 L 1164 628 Q 1164 644 1148 644 L 1140 644"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 1140 232 L 1148 232 Q 1164 232 1164 248 L 1164 628 Q 1164 644 1148 644 L 1145 644"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="1147.5,639.8 1140,644 1147.5,648.2" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 13: TSC2 -| RHEB -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="TSC2"
+          data-to="RHEB"
+          data-tone="blue"
+          data-lead="TSC2 ⊣ RHEB (GAP)"
+          data-tooltip="TSC2 accelerates GTP hydrolysis on RHEB, keeping the lysosomal growth switch clamped OFF."
+        >
+          <path d="M 678 432 L 552 432" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 678 432 L 552 432"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="552"
+            y1="427.5"
+            x2="552"
+            y2="436.5"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <text
+            x="620"
+            y="422"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="10"
+            font-weight="700"
+            text-anchor="middle"
+            letter-spacing="0.5"
+            fill="#1E5280"
+          >
+            GAP
+          </text>
+        </g>
+
+        <!-- Edge 14: RHEB -> MTOR -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="RHEB"
+          data-to="MTOR"
+          data-tone="warm"
+          data-lead="RHEB → MTOR (GTP)"
+          data-tooltip="GTP-bound RHEB contacts lysosome-docked MTOR to twist its catalytic cleft open."
+        >
+          <path d="M 464 432 L 356 432" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 464 432 L 361 432"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="363.5,427.8 356,432 363.5,436.2" fill="#C26D1F" />
+          <text
+            x="410"
+            y="422"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="10"
+            font-weight="700"
+            text-anchor="middle"
+            letter-spacing="0.5"
+            fill="#9A5518"
+          >
+            GTP
+          </text>
+        </g>
+
+        <!-- Edge 15: MTOR -> RPS6KB1 (zero crossing among MTOR outputs) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="MTOR"
+          data-to="RPS6KB1"
+          data-tone="warm"
+          data-lead="MTOR → RPS6KB1"
+          data-tooltip="Active MTOR phosphorylates RPS6KB1 to drive ribosome production and upward negative feedback."
+        >
+          <path
+            d="M 288 488 L 288 518 Q 288 534 272 534 L 147 534 Q 131 534 131 550 L 131 588"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 288 488 L 288 518 Q 288 534 272 534 L 147 534 Q 131 534 131 550 L 131 583"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="126.8,580.5 131,588 135.2,580.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 16: MTOR -| EIF4EBP1 (lower horizontal bus y=562) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="MTOR"
+          data-to="EIF4EBP1"
+          data-tone="warm"
+          data-lead="MTOR ⊣ EIF4EBP1"
+          data-tooltip="MTOR hyperphosphorylates EIF4EBP1, forcing it to release EIF4E for cap-dependent translation."
+        >
+          <path
+            d="M 304 488 L 304 548 Q 304 562 318 562 L 606 562 Q 620 562 620 576 L 620 588"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 304 488 L 304 548 Q 304 562 318 562 L 606 562 Q 620 562 620 576 L 620 588"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="615.5"
+            y1="588"
+            x2="624.5"
+            y2="588"
+            stroke="#C26D1F"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 17: EIF4EBP1 -| EIF4E -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="EIF4EBP1"
+          data-to="EIF4E"
+          data-tone="blue"
+          data-lead="EIF4EBP1 ⊣ EIF4E"
+          data-tooltip="Unphosphorylated EIF4EBP1 binds and clamps EIF4E shut to restrain proliferative and SASP translation."
+        >
+          <path d="M 576 644 L 526 644" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 576 644 L 526 644"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="526"
+            y1="639.5"
+            x2="526"
+            y2="648.5"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 18: MTOR -| TFEB (middle horizontal bus y=534, 28px above EIF4EBP1 lane) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="MTOR"
+          data-to="TFEB"
+          data-tone="warm"
+          data-lead="MTOR ⊣ TFEB"
+          data-tooltip="MTOR phosphorylates TFEB at the lysosome to strand it outside the nucleus and suppress lysosome biogenesis."
+        >
+          <path
+            d="M 320 488 L 320 520 Q 320 534 334 534 L 820 534 Q 834 534 834 548 L 834 588"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 320 488 L 320 520 Q 320 534 334 534 L 820 534 Q 834 534 834 548 L 834 588"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="829.5"
+            y1="588"
+            x2="838.5"
+            y2="588"
+            stroke="#C26D1F"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 19: MTOR -| ULK1 (upper horizontal bus y=516, 18px above TFEB lane) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="MTOR"
+          data-to="ULK1"
+          data-tone="warm"
+          data-lead="MTOR ⊣ ULK1"
+          data-tooltip="MTOR places an inhibitory phosphate on ULK1 so autophagy cannot run concurrently with biomass growth."
+        >
+          <path
+            d="M 336 488 L 336 502 Q 336 516 350 516 L 1082 516 Q 1096 516 1096 530 L 1096 588"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 336 488 L 336 502 Q 336 516 350 516 L 1082 516 Q 1096 516 1096 530 L 1096 588"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="1091.5"
+            y1="588"
+            x2="1100.5"
+            y2="588"
+            stroke="#C26D1F"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 20: RPS6KB1 -| Receptor coupling (dashed feedback up x=228 open corridor with 3 crisp 90° halos) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="RPS6KB1"
+          data-to="receptor_coupling"
+          data-tone="warm"
+          data-lead="RPS6KB1 ⊣ Receptor coupling"
+          data-tooltip="Damped negative feedback: RPS6KB1 phosphorylates receptor adaptors to cap runaway growth amplification."
+        >
+          <!-- Crisp local halos at the 3 exact 90° crossings along x=228 -->
+          <line
+            x1="228"
+            y1="524"
+            x2="228"
+            y2="544"
+            stroke="#FDF5EA"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <line
+            x1="228"
+            y1="422"
+            x2="228"
+            y2="442"
+            stroke="#F8E6CE"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <line
+            x1="228"
+            y1="298"
+            x2="228"
+            y2="318"
+            stroke="#FDF5EA"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 175 622 L 214 622 Q 228 622 228 608 L 228 147 Q 228 133 238 133 L 238 133"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 175 622 L 214 622 Q 228 622 228 608 L 228 147 Q 228 133 238 133"
+            fill="none"
+            stroke="#9A5518"
+            stroke-width="2"
+            stroke-dasharray="5 3"
+            stroke-linecap="round"
+          />
+          <line
+            x1="238"
+            y1="128.5"
+            x2="238"
+            y2="137.5"
+            stroke="#9A5518"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <text
+            x="220"
+            y="352"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="9.5"
+            font-weight="600"
+            text-anchor="end"
+            fill="#7C4415"
+          >
+            feedback
+          </text>
+        </g>
+
+        <!-- Edge 21: RPS6KB1 -> G1 biomass (clears NUCLEAR ENVELOPE label x=36..184 cleanly at x=248) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="RPS6KB1"
+          data-to="g1_biomass"
+          data-tone="warm"
+          data-lead="RPS6KB1 → G1 biomass"
+          data-tooltip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold."
+        >
+          <line x1="248" y1="772" x2="248" y2="786" stroke="#FDF5EA" stroke-width="7" />
+          <path
+            d="M 131 700 L 131 734 Q 131 748 145 748 L 234 748 Q 248 748 248 762 L 248 850"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 131 700 L 131 734 Q 131 748 145 748 L 234 748 Q 248 748 248 762 L 248 845"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="243.8,842.5 248,850 252.2,842.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 22: EIF4E -> G1 biomass -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="EIF4E"
+          data-to="g1_biomass"
+          data-tone="warm"
+          data-lead="EIF4E → G1 biomass"
+          data-tooltip="Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression."
+        >
+          <line x1="304" y1="772" x2="304" y2="786" stroke="#FDF5EA" stroke-width="7" />
+          <path
+            d="M 464 700 L 464 734 Q 464 748 450 748 L 318 748 Q 304 748 304 762 L 304 850"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 464 700 L 464 734 Q 464 748 450 748 L 318 748 Q 304 748 304 762 L 304 845"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="299.8,842.5 304,850 308.2,842.5" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 24: ULK1 -> Autophagy -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="ULK1"
+          data-to="autophagy"
+          data-tone="blue"
+          data-lead="ULK1 → Autophagy"
+          data-tooltip="Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates."
+        >
+          <path d="M 1096 700 L 1096 716" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 1096 700 L 1096 712"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="1091.8,709.5 1096,717 1100.2,709.5" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 25: TFEB -> Lysosome genes (rendered before EIF4E -> Senescent SASP so halo bridges at (834, 748)) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="TFEB"
+          data-to="lysosome_genes"
+          data-tone="blue"
+          data-lead="TFEB → Lysosome genes"
+          data-tooltip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery."
+        >
+          <line x1="834" y1="772" x2="834" y2="786" stroke="#EEF4FA" stroke-width="7" />
+          <path d="M 834 700 L 834 800" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 834 700 L 834 795"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="829.8,792.5 834,800 838.2,792.5" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 23: EIF4E -> Senescent SASP (dashed amber geroconversion wire with crisp halos) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="EIF4E"
+          data-to="senescent_sasp"
+          data-tone="warm"
+          data-lead="EIF4E → Senescent SASP (geroconversion)"
+          data-tooltip="Sustained cap-dependent translation during cell-cycle arrest converts reversible pause into tissue-aging inflammatory SASP."
+        >
+          <!-- Crisp halos at TFEB crossing (834, 748) and nuclear envelope (964, 779) -->
+          <line
+            x1="824"
+            y1="748"
+            x2="844"
+            y2="748"
+            stroke="#DAE8F6"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <line x1="964" y1="772" x2="964" y2="786" stroke="#EEF4FA" stroke-width="7" />
+          <path
+            d="M 500 700 L 500 734 Q 500 748 514 748 L 950 748 Q 964 748 964 762 L 964 838"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 500 700 L 500 734 Q 500 748 514 748 L 950 748 Q 964 748 964 762 L 964 833"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-dasharray="6 3"
+            stroke-linecap="round"
+          />
+          <polygon points="959.8,830.5 964,838 968.2,830.5" fill="#C26D1F" />
+          <text
+            x="620"
+            y="739"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="9.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#9A5518"
+          >
+            geroconversion
+          </text>
+        </g>
+
+        <!-- Edge 26: G1 biomass -> CDK4 -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="g1_biomass"
+          data-to="CDK4"
+          data-tone="warm"
+          data-lead="G1 biomass → CDK4"
+          data-tooltip="Accumulated D-type cyclins and G1 mass assemble and activate nuclear CDK4 complexes."
+        >
+          <path d="M 342 872 L 464 872" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 342 872 L 459 872"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="456.5,867.8 464,872 456.5,876.2" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 27: CDK4 -| RB1 (smooth diagonal curve across midline with >=18px straight stubs) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="CDK4"
+          data-to="RB1"
+          data-tone="warm"
+          data-lead="CDK4 ⊣ RB1"
+          data-tooltip="Active CDK4 phosphorylates RB1, dismantling its pocket-domain clamp over E2F1."
+        >
+          <path
+            d="M 552 896 L 570 896 C 608 896, 622 964, 660 964 L 678 964"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 552 896 L 570 896 C 608 896, 622 964, 660 964 L 678 964"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="678"
+            y1="959.5"
+            x2="678"
+            y2="968.5"
+            stroke="#C26D1F"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 28: RB1 -| E2F1 (straight horizontal across midline) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="RB1"
+          data-to="E2F1"
+          data-tone="blue"
+          data-lead="RB1 ⊣ E2F1"
+          data-tooltip="Hypophosphorylated RB1 sequesters E2F1 to lock quiescent cells out of S-phase replication."
+        >
+          <path d="M 678 994 L 552 994" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 678 994 L 552 994"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="552"
+            y1="989.5"
+            x2="552"
+            y2="998.5"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 29: E2F1 -> DNA replication -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="E2F1"
+          data-to="dna_replication"
+          data-tone="warm"
+          data-lead="E2F1 → DNA replication"
+          data-tooltip="Free E2F1 transcribes S-phase polymerases and nucleotide enzymes, committing the cell to genome copying."
+        >
+          <path d="M 464 988 L 352 988" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 464 988 L 357 988"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="359.5,983.8 352,988 359.5,992.2" fill="#C26D1F" />
+        </g>
+
+        <!-- Edge 30: DNA replication -> DNA lesions (dashed amber mutation load crossing bottom midline cleanly) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="dna_replication"
+          data-to="dna_lesions"
+          data-tone="warm"
+          data-lead="DNA replication → DNA lesions"
+          data-tooltip="Each round of DNA copying fixes transient lesions into permanent somatic mutations and replication stress."
+        >
+          <path
+            d="M 278 1010 L 278 1038 Q 278 1052 292 1052 L 1092 1052 Q 1106 1052 1106 1038 L 1106 1022"
+            fill="none"
+            stroke="transparent"
+            stroke-width="16"
+          />
+          <path
+            class="edge-stroke"
+            d="M 278 1010 L 278 1038 Q 278 1052 292 1052 L 1092 1052 Q 1106 1052 1106 1038 L 1106 1027"
+            fill="none"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-dasharray="6 3"
+            stroke-linecap="round"
+          />
+          <polygon points="1101.8,1029.5 1106,1022 1110.2,1029.5" fill="#C26D1F" />
+          <text
+            x="620"
+            y="1043"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="9.5"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#9A5518"
+          >
+            mutation fixation &amp; stress
+          </text>
+        </g>
+
+        <!-- Edge 31: DNA lesions -> TP53 -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="dna_lesions"
+          data-to="TP53"
+          data-tone="blue"
+          data-lead="DNA lesions → TP53"
+          data-tooltip="DNA double-strand breaks and replication stress stabilize and activate nuclear TP53."
+        >
+          <path d="M 1106 978 L 1106 940" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 1106 978 L 1106 945"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="1101.8,947.5 1106,940 1110.2,947.5" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 32: TP53 -> CDKN1A -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="TP53"
+          data-to="CDKN1A"
+          data-tone="blue"
+          data-lead="TP53 → CDKN1A"
+          data-tooltip="Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages."
+        >
+          <path d="M 1062 906 L 766 906" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 1062 906 L 771 906"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="773.5,901.8 766,906 773.5,910.2" fill="#1E5280" />
+        </g>
+
+        <!-- Edge 33: CDKN1A -| CDK4 (straight horizontal across midline) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="CDKN1A"
+          data-to="CDK4"
+          data-tone="blue"
+          data-lead="CDKN1A ⊣ CDK4"
+          data-tooltip="CDKN1A binds and inhibits CDK4, locking RB1 active and shutting the cell cycle down."
+        >
+          <path d="M 678 860 L 552 860" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 678 860 L 552 860"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="552"
+            y1="855.5"
+            x2="552"
+            y2="864.5"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Edge 34: CDKN1A -> Senescent SASP (solid steel-blue arrest lock) -->
+        <g
+          class="edge"
+          tabindex="0"
+          data-from="CDKN1A"
+          data-to="senescent_sasp"
+          data-tone="blue"
+          data-lead="CDKN1A → Senescent SASP"
+          data-tooltip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP."
+        >
+          <path d="M 766 860 L 894 860" fill="none" stroke="transparent" stroke-width="16" />
+          <path
+            class="edge-stroke"
+            d="M 766 860 L 889 860"
+            fill="none"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="886.5,855.8 894,860 886.5,864.2" fill="#1E5280" />
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 7. COMPACT SINGLE-ROW BOTTOM LEGEND (y=1086)                      -->
+        <!-- ================================================================= -->
+        <g aria-label="Diagram Legend">
+          <!-- Solid amber arrow: Proliferation activation -->
+          <line
+            x1="26"
+            y1="1086"
+            x2="58"
+            y2="1086"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="55.5,1081.8 63,1086 55.5,1090.2" fill="#C26D1F" />
+          <text
+            x="72"
+            y="1090"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="600"
+            fill="#334155"
+          >
+            Proliferation activation
+          </text>
+
+          <!-- Solid blue T-bar / arrow: Tumor-suppressive inhibition / activation -->
+          <line
+            x1="234"
+            y1="1086"
+            x2="262"
+            y2="1086"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <line
+            x1="262"
+            y1="1081.5"
+            x2="262"
+            y2="1090.5"
+            stroke="#1E5280"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <line
+            x1="274"
+            y1="1086"
+            x2="300"
+            y2="1086"
+            stroke="#1E5280"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <polygon points="297.5,1081.8 305,1086 297.5,1090.2" fill="#1E5280" />
+          <text
+            x="314"
+            y="1090"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="600"
+            fill="#334155"
+          >
+            Tumor-suppressive inhibition / activation
+          </text>
+
+          <!-- Dashed amber line: Feedback, mutation load, or geroconversion -->
+          <line
+            x1="582"
+            y1="1086"
+            x2="616"
+            y2="1086"
+            stroke="#C26D1F"
+            stroke-width="2.1"
+            stroke-dasharray="5 3"
+            stroke-linecap="round"
+          />
+          <polygon points="613.5,1081.8 621,1086 613.5,1090.2" fill="#C26D1F" />
+          <text
+            x="630"
+            y="1090"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11.5"
+            font-weight="600"
+            fill="#334155"
+          >
+            Feedback, mutation load, or geroconversion
+          </text>
+
+          <!-- Archival plate stamp -->
+          <text
+            x="1216"
+            y="1090"
+            font-family="Inter, system-ui, -apple-system, sans-serif"
+            font-size="11"
+            font-weight="600"
+            text-anchor="end"
+            fill="#64748B"
+          >
+            Plate V · Complete Circuit
+          </text>
+        </g>
+      </svg>
+    </main>
+
+    <!-- Floating single-sentence dark-slate tooltip -->
+    <div id="map-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <script>
+      ;(function initGrandMapV5() {
+        try {
+          const svg = document.getElementById("grand-map-v5")
+          const tooltip = document.getElementById("map-tooltip")
+          if (!svg || !tooltip) return
+
+          const actors = Array.from(svg.querySelectorAll(".actor"))
+          const pills = Array.from(svg.querySelectorAll(".pill"))
+          const edges = Array.from(svg.querySelectorAll(".edge"))
+          const nodes = [...actors, ...pills]
+          const interactives = [...nodes, ...edges]
+
+          let pinnedTarget = null
+
+          /**
+           * Graceful fallback text badge ONLY if an external Iconoplasm webp fails to load.
+           */
+          actors.forEach((group) => {
+            const img = group.querySelector("image")
+            if (!img) return
+            img.addEventListener("error", () => {
+              if (group.querySelector(".fallback-badge")) return
+              const x = parseFloat(img.getAttribute("x")) || 0
+              const y = parseFloat(img.getAttribute("y")) || 0
+              const w = parseFloat(img.getAttribute("width")) || 72
+              const h = parseFloat(img.getAttribute("height")) || 96
+              const isBlue = group.dataset.tone === "blue"
+              const stroke = isBlue ? "#1E5280" : "#9A5518"
+              const fill = isBlue ? "#EEF4FA" : "#FDF5EA"
+
+              const ns = "http://www.w3.org/2000/svg"
+              const badge = document.createElementNS(ns, "g")
+              badge.setAttribute("class", "fallback-badge")
+
+              const rect = document.createElementNS(ns, "rect")
+              rect.setAttribute("x", String(x + 4))
+              rect.setAttribute("y", String(y + 28))
+              rect.setAttribute("width", String(w - 8))
+              rect.setAttribute("height", String(h - 56))
+              rect.setAttribute("rx", "8")
+              rect.setAttribute("fill", fill)
+              rect.setAttribute("stroke", stroke)
+              rect.setAttribute("stroke-width", "1.6")
+
+              const label = document.createElementNS(ns, "text")
+              label.setAttribute("x", String(x + w / 2))
+              label.setAttribute("y", String(y + h / 2 + 4))
+              label.setAttribute("text-anchor", "middle")
+              label.setAttribute("font-size", "11")
+              label.setAttribute("font-weight", "700")
+              label.setAttribute("fill", stroke)
+              label.textContent = group.dataset.id || ""
+
+              badge.appendChild(rect)
+              badge.appendChild(label)
+              group.appendChild(badge)
+            })
+          })
+
+          /**
+           * Clear all highlight and dimming states across nodes and edges.
+           */
+          function clearHighlights() {
+            svg.classList.remove("has-highlight")
+            edges.forEach((edge) => edge.classList.remove("is-highlighted"))
+            nodes.forEach((node) => node.classList.remove("is-active", "is-dimmed"))
+          }
+
+          /**
+           * Highlight the hovered/tapped actor, pill, or edge along with its directly connected partners.
+           */
+          function applyHighlight(target) {
+            clearHighlights()
+            svg.classList.add("has-highlight")
+
+            const activeIds = new Set()
+
+            if (target.classList.contains("edge")) {
+              target.classList.add("is-highlighted")
+              if (target.dataset.from) activeIds.add(target.dataset.from)
+              if (target.dataset.to) activeIds.add(target.dataset.to)
+            } else {
+              const id = target.dataset.id
+              if (id) activeIds.add(id)
+
+              edges.forEach((edge) => {
+                const fromId = edge.dataset.from
+                const toId = edge.dataset.to
+                if (fromId === id || toId === id) {
+                  edge.classList.add("is-highlighted")
+                  if (fromId) activeIds.add(fromId)
+                  if (toId) activeIds.add(toId)
+                }
+              })
+            }
+
+            nodes.forEach((node) => {
+              if (activeIds.has(node.dataset.id)) {
+                node.classList.add("is-active")
+              } else {
+                node.classList.add("is-dimmed")
+              }
+            })
+          }
+
+          /**
+           * Populate compact floating tooltip safely without HTML injection.
+           */
+          function setTooltipContent(target) {
+            const lead = target.dataset.lead || ""
+            const body = target.dataset.tooltip || ""
+            const tone = target.dataset.tone || "warm"
+
+            tooltip.textContent = ""
+            if (lead) {
+              const span = document.createElement("span")
+              span.className = "tt-lead" + (tone === "blue" ? " tt-blue" : "")
+              span.textContent = lead + ": "
+              tooltip.appendChild(span)
+            }
+            tooltip.appendChild(document.createTextNode(body))
+          }
+
+          /**
+           * Clamp tooltip coordinates cleanly within the browser viewport.
+           */
+          function positionTooltip(clientX, clientY) {
+            const pad = 14
+            const offset = 16
+            const rect = tooltip.getBoundingClientRect()
+            const vw = window.innerWidth
+            const vh = window.innerHeight
+
+            let left = clientX + offset
+            let top = clientY + offset
+
+            if (left + rect.width + pad > vw) {
+              left = Math.max(pad, clientX - rect.width - offset)
+            }
+            if (top + rect.height + pad > vh) {
+              top = Math.max(pad, clientY - rect.height - offset)
+            }
+
+            tooltip.style.left = left + "px"
+            tooltip.style.top = top + "px"
+          }
+
+          function showTooltip(target, clientX, clientY) {
+            setTooltipContent(target)
+            tooltip.classList.add("visible")
+            tooltip.setAttribute("aria-hidden", "false")
+            positionTooltip(clientX, clientY)
+          }
+
+          function hideTooltip() {
+            tooltip.classList.remove("visible")
+            tooltip.setAttribute("aria-hidden", "true")
+          }
+
+          // Pointer, keyboard focus, and touch tap listeners
+          interactives.forEach((el) => {
+            el.addEventListener("pointerenter", (e) => {
+              if (e.pointerType === "touch") return
+              pinnedTarget = null
+              applyHighlight(el)
+              showTooltip(el, e.clientX, e.clientY)
+            })
+
+            el.addEventListener("pointermove", (e) => {
+              if (e.pointerType === "touch") return
+              positionTooltip(e.clientX, e.clientY)
+            })
+
+            el.addEventListener("pointerleave", (e) => {
+              if (e.pointerType === "touch" || pinnedTarget) return
+              clearHighlights()
+              hideTooltip()
+            })
+
+            el.addEventListener("focus", () => {
+              const box = el.getBoundingClientRect()
+              applyHighlight(el)
+              showTooltip(el, box.left + box.width / 2, box.top)
+            })
+
+            el.addEventListener("blur", () => {
+              if (!pinnedTarget) {
+                clearHighlights()
+                hideTooltip()
+              }
+            })
+
+            el.addEventListener("click", (e) => {
+              e.stopPropagation()
+              if (pinnedTarget === el) {
+                pinnedTarget = null
+                clearHighlights()
+                hideTooltip()
+                return
+              }
+              pinnedTarget = el
+              const box = el.getBoundingClientRect()
+              const cx = e.clientX || box.left + box.width / 2
+              const cy = e.clientY || box.top + box.height / 2
+              applyHighlight(el)
+              showTooltip(el, cx, cy)
+            })
+          })
+
+          // Clicking empty canvas clears pinned selection
+          document.addEventListener("click", () => {
+            if (pinnedTarget) {
+              pinnedTarget = null
+              clearHighlights()
+              hideTooltip()
+            }
+          })
+        } catch (err) {
+          console.error("Grand Map V5 initialization error:", err)
+        }
+      })()
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

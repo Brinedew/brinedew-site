@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Map V2 — Wnt Signaling Architecture</title>
+    <link rel="stylesheet" href="/static/intro-maps/tailwind.css" />
+    <style>
+      /* Minimal SVG interaction transitions and typography polish */
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: #f7f5f0;
+        color: #2d2a26;
+      }
+
+      svg text {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        user-select: none;
+      }
+
+      .protein-node {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+          filter 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .protein-node:hover,
+      .protein-node.is-active {
+        transform: scale(1.07) translateY(-2px);
+        filter: drop-shadow(0 6px 12px rgba(45, 42, 38, 0.16));
+      }
+
+      .fog-node {
+        cursor: pointer;
+        transition:
+          filter 160ms ease,
+          opacity 180ms ease;
+      }
+
+      .fog-node:hover,
+      .fog-node.is-active {
+        filter: brightness(0.965);
+      }
+
+      .edge-group {
+        cursor: pointer;
+        transition: opacity 180ms ease;
+      }
+
+      .edge-group .edge-visible {
+        transition:
+          stroke-width 160ms ease,
+          filter 160ms ease;
+      }
+
+      .edge-group.is-dimmed {
+        opacity: 0.2;
+      }
+
+      .edge-group.is-highlighted {
+        opacity: 1;
+      }
+
+      .edge-group.is-highlighted .edge-visible {
+        stroke-width: 2.8;
+        filter: drop-shadow(0 1px 3px rgba(45, 42, 38, 0.18));
+      }
+
+      .edge-group.edge-internal.is-highlighted .edge-visible {
+        stroke-width: 2.5;
+      }
+
+      #floating-tooltip {
+        pointer-events: none;
+        transition: opacity 120ms ease;
+      }
+    </style>
+    <link rel="stylesheet" href="/static/intro-maps/host.css" />
+  </head>
+  <body
+    class="min-h-screen w-full flex flex-col items-center justify-center px-3 py-4 sm:px-6 sm:py-5 antialiased"
+  >
+    <!-- Main centered single-screen container -->
+    <main class="w-full max-w-[1120px] flex flex-col gap-2.5">
+      <!-- Compact Header Bar -->
+      <header class="w-full flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
+        <h1 class="text-[13px] sm:text-[14px] font-bold tracking-[0.06em] text-[#2d2a26] uppercase">
+          GRAND MAP V2 — WNT SIGNALING ARCHITECTURE
+        </h1>
+        <p class="text-[11px] sm:text-[12px] text-[#6b665e] tracking-[0.01em]">
+          <span class="font-medium text-[#4a453e]">→ Activation</span>
+          <span class="mx-2.5 text-[#c2bbb0]">|</span>
+          <span class="font-medium text-[#4a453e]">⊣ Inhibition</span>
+          <span class="mx-2.5 text-[#c2bbb0]">|</span>
+          <span>Hover icons or edges for concise roles</span>
+        </p>
+      </header>
+
+      <!-- Clean Diagram Surface -->
+      <section
+        class="w-full rounded-xl bg-[#fbfaf7] shadow-[0_2px_12px_rgba(45,42,38,0.06)] ring-1 ring-[#e5dfd3] overflow-hidden"
+      >
+        <svg
+          id="wnt-grand-map"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 0 1120 790"
+          class="w-full h-auto block"
+          role="img"
+          aria-label="Grand Map V2 — Wnt Signaling Architecture (Chapter 2)"
+        >
+          <!-- Canvas Background -->
+          <rect x="0" y="0" width="1120" height="790" fill="#fbfaf7" />
+
+          <!-- ========================================================= -->
+          <!-- CELLULAR COMPARTMENT BANDS & DIVIDERS                     -->
+          <!-- ========================================================= -->
+          <g id="compartments" pointer-events="none">
+            <!-- Plasma membrane band (y: 172 to 296) -->
+            <rect x="0" y="172" width="1120" height="124" fill="#f2efe8" opacity="0.55" />
+            <line x1="16" y1="172" x2="1104" y2="172" stroke="#b5afa4" stroke-width="1.5" />
+            <line x1="16" y1="296" x2="1104" y2="296" stroke="#b5afa4" stroke-width="1.5" />
+
+            <!-- Nuclear envelope dashed divider (y: 606) -->
+            <line
+              x1="16"
+              y1="606"
+              x2="1104"
+              y2="606"
+              stroke="#8f897e"
+              stroke-width="1.5"
+              stroke-dasharray="8,6"
+            />
+
+            <!-- Compartment Labels (right-aligned, subtle uppercase) -->
+            <text
+              x="1096"
+              y="64"
+              font-size="10.5"
+              font-weight="700"
+              fill="#7d776d"
+              text-anchor="end"
+              letter-spacing="0.9"
+            >
+              EXTRACELLULAR
+            </text>
+            <text
+              x="1096"
+              y="190"
+              font-size="10.5"
+              font-weight="700"
+              fill="#7d776d"
+              text-anchor="end"
+              letter-spacing="0.9"
+            >
+              PLASMA MEMBRANE
+            </text>
+            <text
+              x="1096"
+              y="316"
+              font-size="10.5"
+              font-weight="700"
+              fill="#7d776d"
+              text-anchor="end"
+              letter-spacing="0.9"
+            >
+              CYTOSOL
+            </text>
+            <text
+              x="1096"
+              y="628"
+              font-size="10.5"
+              font-weight="700"
+              fill="#7d776d"
+              text-anchor="end"
+              letter-spacing="0.9"
+            >
+              NUCLEUS
+            </text>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- UNMASKED PROVINCE WASHES (CHAPTER 2)                      -->
+          <!-- ========================================================= -->
+          <g id="unmasked-provinces" pointer-events="none">
+            <!-- 12. Destruction complex (Cytosol, left-center) -->
+            <rect x="145" y="330" width="345" height="264" rx="14" fill="#f7dfdf" opacity="0.62" />
+            <text
+              x="474"
+              y="348"
+              font-size="11"
+              font-weight="700"
+              fill="#9e5a5a"
+              text-anchor="end"
+              letter-spacing="0.8"
+            >
+              DESTRUCTION COMPLEX
+            </text>
+
+            <!-- 13. Cytosolic effector (Cytosol, lower center) -->
+            <rect x="540" y="444" width="195" height="148" rx="14" fill="#fae7c3" opacity="0.65" />
+            <text
+              x="556"
+              y="464"
+              font-size="11"
+              font-weight="700"
+              fill="#9c6c28"
+              letter-spacing="0.8"
+            >
+              CYTOSOLIC EFFECTOR
+            </text>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- FOG-OF-WAR TERRITORIES (11 BOXES, FIXED V1 TOPOLOGY)      -->
+          <!-- ========================================================= -->
+          <g id="fog-territories">
+            <!-- 1. Niche potentiator -->
+            <g
+              class="fog-node"
+              data-id="niche-potentiator"
+              data-tooltip="Unmasked in a later chapter — locally disables receptor clearance inside the stem-cell niche to lift membrane gain."
+            >
+              <rect x="50" y="62" width="185" height="80" rx="12" fill="#d9f2ec" />
+              <text
+                x="142.5"
+                y="106"
+                font-size="13.5"
+                font-weight="700"
+                fill="#1b5951"
+                text-anchor="middle"
+              >
+                Niche potentiator
+              </text>
+            </g>
+
+            <!-- 2. Extracellular antagonist -->
+            <g
+              class="fog-node"
+              data-id="extracellular-antagonist"
+              data-tooltip="Unmasked in a later chapter — sequesters or enzymatically disables stray extracellular signal to sharpen gradient boundaries."
+            >
+              <rect x="265" y="62" width="205" height="80" rx="12" fill="#f7dfdf" />
+              <text
+                x="367.5"
+                y="106"
+                font-size="13.5"
+                font-weight="700"
+                fill="#7a2929"
+                text-anchor="middle"
+              >
+                Extracellular antagonist
+              </text>
+            </g>
+
+            <!-- 3. Short-range signal -->
+            <g
+              class="fog-node"
+              data-id="short-range-signal"
+              data-tooltip="Unmasked in a later chapter — lipid-tethered extracellular ligand restricted to short-range handoff across neighboring cells."
+            >
+              <rect x="515" y="62" width="230" height="80" rx="12" fill="#fae7c3" />
+              <text
+                x="630"
+                y="106"
+                font-size="13.5"
+                font-weight="700"
+                fill="#784809"
+                text-anchor="middle"
+              >
+                Short-range signal
+              </text>
+            </g>
+
+            <!-- 4. Receptor clearance -->
+            <g
+              class="fog-node"
+              data-id="receptor-clearance"
+              data-tooltip="Unmasked in a later chapter — constitutive membrane disposal machinery that keeps surface receptor density low outside the niche."
+            >
+              <rect x="50" y="190" width="185" height="88" rx="12" fill="#f7dfdf" />
+              <text
+                x="142.5"
+                y="238"
+                font-size="13.5"
+                font-weight="700"
+                fill="#7a2929"
+                text-anchor="middle"
+              >
+                Receptor clearance
+              </text>
+            </g>
+
+            <!-- 5. Canonical receptor -->
+            <g
+              class="fog-node"
+              data-id="canonical-receptor"
+              data-tooltip="Unmasked in a later chapter — plasma membrane receptor complex that transduces scalar signal into destruction-complex inhibition."
+            >
+              <rect x="295" y="190" width="265" height="88" rx="12" fill="#fae7c3" />
+              <text
+                x="427.5"
+                y="238"
+                font-size="13.5"
+                font-weight="700"
+                fill="#784809"
+                text-anchor="middle"
+              >
+                Canonical receptor
+              </text>
+            </g>
+
+            <!-- 6. Non-canonical receptor -->
+            <g
+              class="fog-node"
+              data-id="non-canonical-receptor"
+              data-tooltip="Unmasked in a later chapter — alternative receptor complexes that route the same extracellular ligand into vectorial polarity and calcium branches."
+            >
+              <rect x="745" y="190" width="315" height="88" rx="12" fill="#dde5f7" />
+              <text
+                x="902.5"
+                y="238"
+                font-size="13.5"
+                font-weight="700"
+                fill="#233d6b"
+                text-anchor="middle"
+              >
+                Non-canonical receptor
+              </text>
+            </g>
+
+            <!-- 7. Membrane hub -->
+            <g
+              class="fog-node"
+              data-id="membrane-hub"
+              data-tooltip="Unmasked in a later chapter — shared cytosolic relay that recruits to activated receptors and branches signal between canonical and polarity arms."
+            >
+              <rect x="545" y="326" width="190" height="74" rx="12" fill="#ede5d4" />
+              <text
+                x="640"
+                y="367"
+                font-size="13.5"
+                font-weight="700"
+                fill="#4d4435"
+                text-anchor="middle"
+              >
+                Membrane hub
+              </text>
+            </g>
+
+            <!-- 8. Planar polarity -->
+            <g
+              class="fog-node"
+              data-id="planar-polarity"
+              data-tooltip="Unmasked in a later chapter — mutually antagonistic lateral complexes that orient cytoskeletal tension across the plane of an epithelium."
+            >
+              <rect x="790" y="326" width="190" height="74" rx="12" fill="#dde5f7" />
+              <text
+                x="885"
+                y="367"
+                font-size="13.5"
+                font-weight="700"
+                fill="#233d6b"
+                text-anchor="middle"
+              >
+                Planar polarity
+              </text>
+            </g>
+
+            <!-- 9. Calcium release -->
+            <g
+              class="fog-node"
+              data-id="calcium-release"
+              data-tooltip="Unmasked in a later chapter — rapid intracellular calcium transients that regulate motility and actively damp canonical signaling."
+            >
+              <rect x="790" y="462" width="270" height="92" rx="12" fill="#dde5f7" />
+              <text
+                x="925"
+                y="512"
+                font-size="13.5"
+                font-weight="700"
+                fill="#233d6b"
+                text-anchor="middle"
+              >
+                Calcium release
+              </text>
+            </g>
+
+            <!-- 10. Feedback targets -->
+            <g
+              class="fog-node"
+              data-id="feedback-targets"
+              data-tooltip="Unmasked in a later chapter — induced negative-feedback genes that replenish rate-limiting brakes to drive adaptation and oscillations."
+            >
+              <rect x="55" y="644" width="280" height="96" rx="12" fill="#f7dfdf" />
+              <text
+                x="195"
+                y="696"
+                font-size="13.5"
+                font-weight="700"
+                fill="#7a2929"
+                text-anchor="middle"
+              >
+                Feedback targets
+              </text>
+            </g>
+
+            <!-- 11. Nuclear switch -->
+            <g
+              class="fog-node"
+              data-id="nuclear-switch"
+              data-tooltip="Unmasked in a later chapter — enhancer-bound transcriptional switch held actively repressed until stabilized CTNNB1 evicts corepressors."
+            >
+              <rect x="470" y="644" width="270" height="96" rx="12" fill="#fae7c3" />
+              <text
+                x="605"
+                y="696"
+                font-size="13.5"
+                font-weight="700"
+                fill="#784809"
+                text-anchor="middle"
+              >
+                Nuclear switch
+              </text>
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- INTERACTION EDGES (24 TOTAL, CLEAN STUBS & GAPS)          -->
+          <!-- ========================================================= -->
+          <g id="edges-layer" fill="none">
+            <!-- 1. Niche potentiator ⊣ Receptor clearance -->
+            <g
+              class="edge-group"
+              data-from="niche-potentiator"
+              data-to="receptor-clearance"
+              data-tooltip="Niche potentiator disables receptor clearance, selectively boosting receptor gain inside the stem-cell zone."
+            >
+              <path d="M 142.5 151 L 142.5 181" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 142.5 151 L 142.5 181"
+                stroke="#1b7a6e"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="136.5"
+                y1="181"
+                x2="148.5"
+                y2="181"
+                stroke="#1b7a6e"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 2. Extracellular antagonist ⊣ Canonical receptor -->
+            <g
+              class="edge-group"
+              data-from="extracellular-antagonist"
+              data-to="canonical-receptor"
+              data-tooltip="Extracellular antagonist blocks ligand engagement or receptor assembly to hold a crisp spatial boundary."
+            >
+              <path d="M 367.5 151 L 367.5 181" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 367.5 151 L 367.5 181"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="361.5"
+                y1="181"
+                x2="373.5"
+                y2="181"
+                stroke="#a83b3b"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 3. Short-range signal → Canonical receptor -->
+            <g
+              class="edge-group"
+              data-from="short-range-signal"
+              data-to="canonical-receptor"
+              data-tooltip="Lipid-tethered signal engages the canonical receptor complex to initiate scalar signaling."
+            >
+              <path
+                d="M 580 151 C 580 158, 512 155, 512 165 L 512 174"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 580 151 C 580 158, 512 155, 512 165 L 512 174"
+                stroke="#b87314"
+                stroke-width="2"
+              />
+              <polygon points="512,181 508,172 516,172" fill="#b87314" />
+            </g>
+
+            <!-- 4. Short-range signal → Non-canonical receptor -->
+            <g
+              class="edge-group"
+              data-from="short-range-signal"
+              data-to="non-canonical-receptor"
+              data-tooltip="The same ligand family engages alternative co-receptors to trigger vectorial polarity or calcium signaling."
+            >
+              <path
+                d="M 685 151 C 685 158, 815 155, 815 165 L 815 174"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 685 151 C 685 158, 815 155, 815 165 L 815 174"
+                stroke="#33538c"
+                stroke-width="2"
+              />
+              <polygon points="815,181 811,172 819,172" fill="#33538c" />
+            </g>
+
+            <!-- 5. Receptor clearance ⊣ Canonical receptor -->
+            <g
+              class="edge-group"
+              data-from="receptor-clearance"
+              data-to="canonical-receptor"
+              data-tooltip="Constitutive membrane disposal tags canonical receptors for endocytosis and lysosomal degradation."
+            >
+              <path d="M 244 234 L 286 234" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 244 234 L 286 234"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="286"
+                y1="228"
+                x2="286"
+                y2="240"
+                stroke="#a83b3b"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 6. Canonical receptor ⊣ AXIN1 -->
+            <g
+              class="edge-group"
+              data-from="canonical-receptor"
+              data-to="AXIN1"
+              data-tooltip="Activated canonical receptor recruits AXIN1 to the plasma membrane, stalling cytosolic destruction-complex assembly."
+            >
+              <path
+                d="M 312 287 L 312 291 C 312 300, 304 304, 292 304 L 208 304 C 196 304, 192 309, 192 320 L 192 348"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 312 287 L 312 291 C 312 300, 304 304, 292 304 L 208 304 C 196 304, 192 309, 192 320 L 192 348"
+                stroke="#b87314"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="186"
+                y1="348"
+                x2="198"
+                y2="348"
+                stroke="#b87314"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 7. Canonical receptor → Membrane hub -->
+            <g
+              class="edge-group"
+              data-from="canonical-receptor"
+              data-to="membrane-hub"
+              data-tooltip="Canonical receptor activation recruits and polymerizes the cytosolic membrane hub."
+            >
+              <path
+                d="M 532 287 C 532 296, 592 293, 592 301 L 592 310"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 532 287 C 532 296, 592 293, 592 301 L 592 310"
+                stroke="#b87314"
+                stroke-width="2"
+              />
+              <polygon points="592,317 588,308 596,308" fill="#b87314" />
+            </g>
+
+            <!-- 8. Non-canonical receptor → Membrane hub -->
+            <g
+              class="edge-group"
+              data-from="non-canonical-receptor"
+              data-to="membrane-hub"
+              data-tooltip="Non-canonical receptors engage the shared membrane hub to organize planar asymmetry."
+            >
+              <path
+                d="M 780 287 C 780 296, 688 293, 688 301 L 688 310"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 780 287 C 780 296, 688 293, 688 301 L 688 310"
+                stroke="#33538c"
+                stroke-width="2"
+              />
+              <polygon points="688,317 684,308 692,308" fill="#33538c" />
+            </g>
+
+            <!-- 9. Non-canonical receptor → Planar polarity -->
+            <g
+              class="edge-group"
+              data-from="non-canonical-receptor"
+              data-to="planar-polarity"
+              data-tooltip="Alternative co-receptors couple directly to asymmetric lateral polarity complexes."
+            >
+              <path d="M 885 287 L 885 310" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 885 287 L 885 310"
+                stroke="#33538c"
+                stroke-width="2"
+              />
+              <polygon points="885,317 881,308 889,308" fill="#33538c" />
+            </g>
+
+            <!-- 10. Non-canonical receptor → Calcium release -->
+            <g
+              class="edge-group"
+              data-from="non-canonical-receptor"
+              data-to="calcium-release"
+              data-tooltip="Non-canonical receptor coupling triggers rapid intracellular calcium transients."
+            >
+              <path d="M 1022 287 L 1022 446" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 1022 287 L 1022 446"
+                stroke="#33538c"
+                stroke-width="2"
+              />
+              <polygon points="1022,453 1018,444 1026,444" fill="#33538c" />
+            </g>
+
+            <!-- 11. Membrane hub ⊣ AXIN1 -->
+            <g
+              class="edge-group"
+              data-from="membrane-hub"
+              data-to="AXIN1"
+              data-tooltip="Polymerized membrane hub captures AXIN1 at the membrane, neutralizing destruction-complex throughput."
+            >
+              <path
+                d="M 536 346 C 518 346, 514 321, 496 321 L 244 321 C 232 321, 228 325, 228 332 L 228 348"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 536 346 C 518 346, 514 321, 496 321 L 244 321 C 232 321, 228 325, 228 332 L 228 348"
+                stroke="#6b5c43"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="222"
+                y1="348"
+                x2="234"
+                y2="348"
+                stroke="#6b5c43"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 12. Membrane hub → Planar polarity -->
+            <g
+              class="edge-group"
+              data-from="membrane-hub"
+              data-to="planar-polarity"
+              data-tooltip="The shared membrane hub routes polarized recruitment to planar cell polarity effectors."
+            >
+              <path d="M 744 363 L 774 363" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 744 363 L 774 363"
+                stroke="#33538c"
+                stroke-width="2"
+              />
+              <polygon points="781,363 772,359 772,367" fill="#33538c" />
+            </g>
+
+            <!-- 13. AXIN1 → CSNK1A1 (Internal Destruction Complex) -->
+            <g
+              class="edge-group edge-internal"
+              data-from="AXIN1"
+              data-to="CSNK1A1"
+              data-tooltip="AXIN1 scaffolds CSNK1A1 directly beside CTNNB1."
+            >
+              <path d="M 253 406 L 368 406" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 253 406 L 368 406"
+                stroke="#8f4747"
+                stroke-width="1.8"
+              />
+              <polygon points="375,406 366,402 366,410" fill="#8f4747" />
+            </g>
+
+            <!-- 14. AXIN1 → GSK3B (Internal Destruction Complex) -->
+            <g
+              class="edge-group edge-internal"
+              data-from="AXIN1"
+              data-to="GSK3B"
+              data-tooltip="AXIN1 tethers a small dedicated pool of GSK3B insulated from bulk metabolic signaling."
+            >
+              <path
+                d="M 253 434 C 314 434, 314 516, 357 516 L 368 516"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 253 434 C 314 434, 314 516, 357 516 L 368 516"
+                stroke="#8f4747"
+                stroke-width="1.8"
+              />
+              <polygon points="375,516 366,512 366,520" fill="#8f4747" />
+            </g>
+
+            <!-- 15. AXIN1 → APC (Internal Destruction Complex) -->
+            <g
+              class="edge-group edge-internal"
+              data-from="AXIN1"
+              data-to="APC"
+              data-tooltip="AXIN1 binds APC to couple kinase phosphorylation directly to phospho-degron capture."
+            >
+              <path d="M 208 462 L 208 473" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 208 462 L 208 473"
+                stroke="#8f4747"
+                stroke-width="1.8"
+              />
+              <polygon points="208,480 204,471 212,471" fill="#8f4747" />
+            </g>
+
+            <!-- 16. GSK3B → APC (Internal Destruction Complex) -->
+            <g
+              class="edge-group edge-internal"
+              data-from="GSK3B"
+              data-to="APC"
+              data-tooltip="GSK3B phosphorylates APC 20-aa repeats, raising APC affinity for CTNNB1 to drive handoff off AXIN1."
+            >
+              <path d="M 375 550 L 260 550" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 375 550 L 260 550"
+                stroke="#8f4747"
+                stroke-width="1.8"
+              />
+              <polygon points="253,550 262,546 262,554" fill="#8f4747" />
+            </g>
+
+            <!-- 17. CSNK1A1 ⊣ CTNNB1 -->
+            <g
+              class="edge-group"
+              data-from="CSNK1A1"
+              data-to="CTNNB1"
+              data-tooltip="CSNK1A1 primes CTNNB1 at Ser45, licensing destruction."
+            >
+              <path
+                d="M 465 406 C 514 406, 514 494, 570 494 L 588 494"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 465 406 C 514 406, 514 494, 570 494 L 588 494"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="588"
+                y1="488"
+                x2="588"
+                y2="500"
+                stroke="#a83b3b"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 18. GSK3B ⊣ CTNNB1 -->
+            <g
+              class="edge-group"
+              data-from="GSK3B"
+              data-to="CTNNB1"
+              data-tooltip="GSK3B processively phosphorylates Thr41, Ser37, and Ser33 on CTNNB1, building the phospho-degron for proteasomal destruction."
+            >
+              <path d="M 465 530 L 588 530" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 465 530 L 588 530"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="588"
+                y1="524"
+                x2="588"
+                y2="536"
+                stroke="#a83b3b"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 19. APC ⊣ CTNNB1 -->
+            <g
+              class="edge-group"
+              data-from="APC"
+              data-to="CTNNB1"
+              data-tooltip="APC captures phosphorylated CTNNB1 off AXIN1, shields the degron from phosphatases, and hands it off for proteolysis."
+            >
+              <path
+                d="M 232 592 C 232 597, 238 597, 248 597 L 494 597 C 524 597, 532 566, 568 566 L 588 566"
+                stroke="transparent"
+                stroke-width="14"
+              />
+              <path
+                class="edge-visible"
+                d="M 232 592 C 232 597, 238 597, 248 597 L 494 597 C 524 597, 532 566, 568 566 L 588 566"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="588"
+                y1="560"
+                x2="588"
+                y2="572"
+                stroke="#a83b3b"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 20. Calcium release ⊣ CTNNB1 -->
+            <g
+              class="edge-group"
+              data-from="calcium-release"
+              data-to="CTNNB1"
+              data-tooltip="Non-canonical calcium release actively antagonizes CTNNB1 stability."
+            >
+              <path d="M 780 528 L 686 528" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 780 528 L 686 528"
+                stroke="#33538c"
+                stroke-width="2"
+              />
+              <line
+                class="edge-visible"
+                x1="686"
+                y1="522"
+                x2="686"
+                y2="534"
+                stroke="#33538c"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- 21. CTNNB1 → Nuclear switch -->
+            <g
+              class="edge-group"
+              data-from="CTNNB1"
+              data-to="nuclear-switch"
+              data-tooltip="Stabilized cytosolic CTNNB1 enters the nucleus and flips the fold-change transcriptional switch."
+            >
+              <path d="M 637 589 L 637 627" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 637 589 L 637 627"
+                stroke="#b87314"
+                stroke-width="2"
+              />
+              <polygon points="637,634 633,625 641,625" fill="#b87314" />
+            </g>
+
+            <!-- 22. Nuclear switch → Feedback targets -->
+            <g
+              class="edge-group"
+              data-from="nuclear-switch"
+              data-to="feedback-targets"
+              data-tooltip="Nuclear switch activation induces delayed negative-feedback genes to restore homeostasis."
+            >
+              <path d="M 461 692 L 351 692" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 461 692 L 351 692"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <polygon points="344,692 353,688 353,696" fill="#a83b3b" />
+            </g>
+
+            <!-- 23. Feedback targets → Destruction complex -->
+            <g
+              class="edge-group"
+              data-from="feedback-targets"
+              data-to="destruction-complex"
+              data-tooltip="Transcriptional negative feedback induces fresh rate-limiting destruction scaffold copies."
+            >
+              <path d="M 158 635 L 158 610" stroke="transparent" stroke-width="14" />
+              <path
+                class="edge-visible"
+                d="M 158 635 L 158 610"
+                stroke="#a83b3b"
+                stroke-width="2"
+              />
+              <polygon points="158,603 154,612 162,612" fill="#a83b3b" />
+            </g>
+
+            <!-- 24. Feedback targets → Receptor clearance -->
+            <g
+              class="edge-group"
+              data-from="feedback-targets"
+              data-to="receptor-clearance"
+              data-tooltip="Transcriptional negative feedback upregulates receptor clearance to restore membrane restraint."
+            >
+              <path d="M 96 635 L 96 294" stroke="transparent" stroke-width="14" />
+              <path class="edge-visible" d="M 96 635 L 96 294" stroke="#a83b3b" stroke-width="2" />
+              <polygon points="96,287 92,296 100,296" fill="#a83b3b" />
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- UNMASKED ICONOPLASM PROTEIN ICONS (BARE, NO BOXES/LABELS) -->
+          <!-- ========================================================= -->
+          <g id="protein-icons">
+            <!-- AXIN1 (72x96 at x=172, y=358) -->
+            <g
+              class="protein-node"
+              data-id="AXIN1"
+              data-tooltip="AXIN1 — Ultra-low-abundance rate-limiting scaffold that tethers the destruction complex and insulates its GSK3B pool."
+            >
+              <g class="icon-fallback" style="display: none">
+                <rect
+                  x="174"
+                  y="366"
+                  width="68"
+                  height="80"
+                  rx="10"
+                  fill="#efe2e2"
+                  stroke="#9e5a5a"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="208"
+                  y="410"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#7a2929"
+                  text-anchor="middle"
+                >
+                  AXIN1
+                </text>
+              </g>
+              <image
+                data-gene="AXIN1"
+                x="177.6"
+                y="358.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/af/af580ad3bc85e4e0696562412bd8ef5f6e4509ddd80028f8595d760ee2695ce4/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/af/af580ad3bc85e4e0696562412bd8ef5f6e4509ddd80028f8595d760ee2695ce4/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="208.0"
+                y="452.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                AXIN1
+              </text>
+            </g>
+
+            <!-- CSNK1A1 (72x96 at x=384, y=358) -->
+            <g
+              class="protein-node"
+              data-id="CSNK1A1"
+              data-tooltip="CSNK1A1 — Priming kinase that phosphorylates CTNNB1 at Ser45 to create the recognition pocket for GSK3B."
+            >
+              <g class="icon-fallback" style="display: none">
+                <rect
+                  x="386"
+                  y="366"
+                  width="68"
+                  height="80"
+                  rx="10"
+                  fill="#efe2e2"
+                  stroke="#9e5a5a"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="420"
+                  y="410"
+                  font-size="11"
+                  font-weight="700"
+                  fill="#7a2929"
+                  text-anchor="middle"
+                >
+                  CSNK1A1
+                </text>
+              </g>
+              <image
+                data-gene="CSNK1A1"
+                x="389.6"
+                y="358.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/8b/8ba4de3c3b8158b0dded07918e2de9323041776ad8bcfa813fd574e5be176411/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/8b/8ba4de3c3b8158b0dded07918e2de9323041776ad8bcfa813fd574e5be176411/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="420.0"
+                y="452.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                CSNK1A1
+              </text>
+            </g>
+
+            <!-- APC (72x96 at x=172, y=488) -->
+            <g
+              class="protein-node"
+              data-id="APC"
+              data-tooltip="APC — High-capacity scaffold that captures phosphorylated CTNNB1, shields its phospho-degron from phosphatases, and hands it off for proteolysis."
+            >
+              <g class="icon-fallback" style="display: none">
+                <rect
+                  x="174"
+                  y="496"
+                  width="68"
+                  height="80"
+                  rx="10"
+                  fill="#efe2e2"
+                  stroke="#9e5a5a"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="208"
+                  y="540"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#7a2929"
+                  text-anchor="middle"
+                >
+                  APC
+                </text>
+              </g>
+              <image
+                data-gene="APC"
+                x="177.6"
+                y="488.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/c1/c1f0b0405912b17b8ff7f7daa454ef2d826c58cd47a2efd441e7c651ab93c1d0/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/c1/c1f0b0405912b17b8ff7f7daa454ef2d826c58cd47a2efd441e7c651ab93c1d0/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="208.0"
+                y="582.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                APC
+              </text>
+            </g>
+
+            <!-- GSK3B (72x96 at x=384, y=488) -->
+            <g
+              class="protein-node"
+              data-id="GSK3B"
+              data-tooltip="GSK3B — Processive kinase that phosphorylates primed CTNNB1 (Thr41, Ser37, Ser33) and phosphorylates APC to accelerate handoff."
+            >
+              <g class="icon-fallback" style="display: none">
+                <rect
+                  x="386"
+                  y="496"
+                  width="68"
+                  height="80"
+                  rx="10"
+                  fill="#efe2e2"
+                  stroke="#9e5a5a"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="420"
+                  y="540"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#7a2929"
+                  text-anchor="middle"
+                >
+                  GSK3B
+                </text>
+              </g>
+              <image
+                data-gene="GSK3B"
+                x="389.6"
+                y="488.0"
+                width="60.8"
+                height="81.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/12/121f895debc3acfccb8b08587141189ca19fd0ddd176f4584527380bdddbfb2e/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/12/121f895debc3acfccb8b08587141189ca19fd0ddd176f4584527380bdddbfb2e/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="420.0"
+                y="582.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                GSK3B
+              </text>
+            </g>
+
+            <!-- CTNNB1 (78x104 at x=598, y=476) -->
+            <g
+              class="protein-node"
+              data-id="CTNNB1"
+              data-tooltip="CTNNB1 — Dual-pool effector: structural at adherens junctions, while its free cytosolic pool drives fold-change transcriptional switching."
+            >
+              <g class="icon-fallback" style="display: none">
+                <rect
+                  x="600"
+                  y="484"
+                  width="74"
+                  height="88"
+                  rx="10"
+                  fill="#f7e2bc"
+                  stroke="#9c6c28"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="637"
+                  y="532"
+                  font-size="11.5"
+                  font-weight="700"
+                  fill="#784809"
+                  text-anchor="middle"
+                >
+                  CTNNB1
+                </text>
+              </g>
+              <image
+                data-gene="CTNNB1"
+                x="603.6"
+                y="476.0"
+                width="66.8"
+                height="89.0"
+                preserveAspectRatio="xMidYMid meet"
+                href="https://img.brinedew.bio/portraits/v1/00/0075996be28f1ab13aa12caa3b40e12d2ff6b72d36100d9bc1e1544332fd00a9/small.webp"
+                xlink:href="https://img.brinedew.bio/portraits/v1/00/0075996be28f1ab13aa12caa3b40e12d2ff6b72d36100d9bc1e1544332fd00a9/small.webp"
+              />
+              <text
+                class="intro-hgnc-sub"
+                x="637.0"
+                y="578.0"
+                text-anchor="middle"
+                font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                font-size="12.2"
+                font-weight="800"
+                fill="#0f172a"
+                letter-spacing="0.02em"
+                pointer-events="none"
+              >
+                CTNNB1
+              </text>
+            </g>
+          </g>
+        </svg>
+      </section>
+    </main>
+
+    <!-- Compact Floating Tooltip -->
+    <div
+      id="floating-tooltip"
+      class="fixed z-50 max-w-[320px] rounded-lg bg-[#2a2723]/95 px-3 py-2 text-[12px] leading-snug text-[#faf8f4] shadow-lg ring-1 ring-white/10 opacity-0"
+      style="left: -9999px; top: -9999px"
+      role="tooltip"
+      aria-hidden="true"
+    ></div>
+
+    <script>
+      ;(function () {
+        try {
+          const svg = document.getElementById("wnt-grand-map")
+          const tooltip = document.getElementById("floating-tooltip")
+          const proteinNodes = Array.from(svg.querySelectorAll(".protein-node"))
+          const fogNodes = Array.from(svg.querySelectorAll(".fog-node"))
+          const edgeGroups = Array.from(svg.querySelectorAll(".edge-group"))
+
+          // Graceful fallback reveal ONLY if an external Iconoplasm image fails to load
+          proteinNodes.forEach((node) => {
+            const img = node.querySelector("image")
+            const fallback = node.querySelector(".icon-fallback")
+            if (img && fallback) {
+              img.addEventListener("error", () => {
+                img.style.display = "none"
+                fallback.style.display = "block"
+              })
+            }
+          })
+
+          // Position tooltip near cursor while keeping it safely inside viewport bounds
+          function positionTooltip(clientX, clientY) {
+            const offset = 14
+            const margin = 12
+            const rect = tooltip.getBoundingClientRect()
+            let x = clientX + offset
+            let y = clientY + offset
+
+            if (x + rect.width > window.innerWidth - margin) {
+              x = clientX - rect.width - offset
+            }
+            if (x < margin) {
+              x = margin
+            }
+            if (y + rect.height > window.innerHeight - margin) {
+              y = clientY - rect.height - offset
+            }
+            if (y < margin) {
+              y = margin
+            }
+
+            tooltip.style.left = x + "px"
+            tooltip.style.top = y + "px"
+          }
+
+          function showTooltip(text, evt) {
+            if (!text) return
+            tooltip.textContent = text
+            tooltip.classList.remove("opacity-0")
+            tooltip.classList.add("opacity-100")
+            tooltip.setAttribute("aria-hidden", "false")
+            positionTooltip(evt.clientX, evt.clientY)
+          }
+
+          function hideTooltip() {
+            tooltip.classList.remove("opacity-100")
+            tooltip.classList.add("opacity-0")
+            tooltip.setAttribute("aria-hidden", "true")
+          }
+
+          // Clear all highlights/dimming
+          function resetHighlights() {
+            proteinNodes.forEach((n) => n.classList.remove("is-active"))
+            fogNodes.forEach((n) => n.classList.remove("is-active"))
+            edgeGroups.forEach((e) => {
+              e.classList.remove("is-highlighted", "is-dimmed")
+            })
+          }
+
+          // Highlight edges directly connected to a node ID (protein or fog territory)
+          function highlightNodeConnections(nodeId) {
+            edgeGroups.forEach((edge) => {
+              const from = edge.getAttribute("data-from")
+              const to = edge.getAttribute("data-to")
+              if (from === nodeId || to === nodeId) {
+                edge.classList.add("is-highlighted")
+                edge.classList.remove("is-dimmed")
+              } else {
+                edge.classList.add("is-dimmed")
+                edge.classList.remove("is-highlighted")
+              }
+            })
+          }
+
+          // Highlight a single hovered edge
+          function highlightSingleEdge(targetEdge) {
+            edgeGroups.forEach((edge) => {
+              if (edge === targetEdge) {
+                edge.classList.add("is-highlighted")
+                edge.classList.remove("is-dimmed")
+              } else {
+                edge.classList.add("is-dimmed")
+                edge.classList.remove("is-highlighted")
+              }
+            })
+          }
+
+          // Bind hover + tap interactions for Iconoplasm protein icons
+          proteinNodes.forEach((node) => {
+            const id = node.getAttribute("data-id")
+            const tip = node.getAttribute("data-tooltip")
+
+            node.addEventListener("pointerenter", (evt) => {
+              resetHighlights()
+              node.classList.add("is-active")
+              highlightNodeConnections(id)
+              showTooltip(tip, evt)
+            })
+
+            node.addEventListener("pointermove", (evt) => {
+              positionTooltip(evt.clientX, evt.clientY)
+            })
+
+            node.addEventListener("pointerleave", () => {
+              resetHighlights()
+              hideTooltip()
+            })
+
+            node.addEventListener("click", (evt) => {
+              evt.stopPropagation()
+              resetHighlights()
+              node.classList.add("is-active")
+              highlightNodeConnections(id)
+              showTooltip(tip, evt)
+            })
+          })
+
+          // Bind hover + tap interactions for fog-of-war territory boxes
+          fogNodes.forEach((node) => {
+            const id = node.getAttribute("data-id")
+            const tip = node.getAttribute("data-tooltip")
+
+            node.addEventListener("pointerenter", (evt) => {
+              resetHighlights()
+              node.classList.add("is-active")
+              highlightNodeConnections(id)
+              showTooltip(tip, evt)
+            })
+
+            node.addEventListener("pointermove", (evt) => {
+              positionTooltip(evt.clientX, evt.clientY)
+            })
+
+            node.addEventListener("pointerleave", () => {
+              resetHighlights()
+              hideTooltip()
+            })
+
+            node.addEventListener("click", (evt) => {
+              evt.stopPropagation()
+              resetHighlights()
+              node.classList.add("is-active")
+              highlightNodeConnections(id)
+              showTooltip(tip, evt)
+            })
+          })
+
+          // Bind hover + tap interactions for edges
+          edgeGroups.forEach((edge) => {
+            const tip = edge.getAttribute("data-tooltip")
+
+            edge.addEventListener("pointerenter", (evt) => {
+              resetHighlights()
+              highlightSingleEdge(edge)
+              showTooltip(tip, evt)
+            })
+
+            edge.addEventListener("pointermove", (evt) => {
+              positionTooltip(evt.clientX, evt.clientY)
+            })
+
+            edge.addEventListener("pointerleave", () => {
+              resetHighlights()
+              hideTooltip()
+            })
+
+            edge.addEventListener("click", (evt) => {
+              evt.stopPropagation()
+              resetHighlights()
+              highlightSingleEdge(edge)
+              showTooltip(tip, evt)
+            })
+          })
+
+          // Clear selection when clicking empty canvas space (helpful on touch devices)
+          svg.addEventListener("click", () => {
+            resetHighlights()
+            hideTooltip()
+          })
+        } catch (err) {
+          console.error("Interactive diagram initialization error:", err)
+        }
+      })()
+    </script>
+    <script defer src="/static/intro-maps/runtime.js"></script>
+  </body>
+</html>

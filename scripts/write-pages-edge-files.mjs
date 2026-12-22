@@ -71,6 +71,17 @@ export function pagesHeadersFile() {
       { "Content-Security-Policy": publicContentSecurityPolicy({ geneguessrGame: true }) },
       ["Content-Security-Policy"],
     ),
+    // Interactive Grand Map HTML viewers are embedded inside brinedew.bio wiki
+    // articles via same-origin iframes (B-1387). Keep every other document
+    // unframeable (`X-Frame-Options: DENY`, `frame-ancestors 'none'`).
+    headerBlock(
+      "/static/intro-maps/*",
+      {
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": publicContentSecurityPolicy({ allowSameOriginFrame: true }),
+      },
+      ["X-Frame-Options", "Content-Security-Policy"],
+    ),
     headerBlock("/static/vendor/*", {
       "Cache-Control": "public, max-age=31536000, immutable",
     }),
