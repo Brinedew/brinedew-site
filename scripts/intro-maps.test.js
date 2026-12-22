@@ -53,9 +53,14 @@ test("every manifest entry has valid interactive HTML, static SVG, small.webp CD
       html.includes('href="/static/intro-maps/tailwind.css"'),
       `${entry.html} missing tailwind.css`,
     )
-    assert.ok(html.includes('href="/static/intro-maps/host.css"'), `${entry.html} missing host.css`)
-    assert.ok(
-      html.includes('src="/static/intro-maps/runtime.js"'),
+    assert.match(
+      html,
+      /href="\/static\/intro-maps\/host\.css(?:\?v=\d+)?"/,
+      `${entry.html} missing host.css`,
+    )
+    assert.match(
+      html,
+      /src="\/static\/intro-maps\/runtime\.js(?:\?v=\d+)?"/,
       `${entry.html} missing runtime.js`,
     )
 

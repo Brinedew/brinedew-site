@@ -79,6 +79,7 @@ export function pagesHeadersFile() {
       {
         "X-Frame-Options": "SAMEORIGIN",
         "Content-Security-Policy": publicContentSecurityPolicy({ allowSameOriginFrame: true }),
+        "Cache-Control": "public, max-age=0, must-revalidate",
       },
       ["X-Frame-Options", "Content-Security-Policy"],
     ),
