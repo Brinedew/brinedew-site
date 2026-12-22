@@ -176,6 +176,7 @@ test("the no-JavaScript contact form returns to /about with its notice showing",
     for (const { state, message, limited } of cases) {
       const context = await browser.newContext({
         javaScriptEnabled: false,
+        reducedMotion: "reduce",
         viewport: { width: 1100, height: 900 },
       })
       const page = await context.newPage()
