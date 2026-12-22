@@ -66,6 +66,10 @@ test("intro-maps shared runtime, stylesheets, and manifest exist with zero local
     false,
     "runtime.js must not inject a hover-mutating top-left link that shifts map headers",
   )
+  assert.ok(
+    runtimeJs.includes('replace(/\\.html$/i, "")'),
+    "runtime.js must strip .html when matching masterHtml for Cloudflare Pages clean URLs",
+  )
   const embedJs = fs.readFileSync(path.join(STATIC_DIR, "embed.js"), "utf8")
   assert.equal(
     embedJs.includes("interactive viewer"),

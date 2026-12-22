@@ -184,7 +184,7 @@ function rewriteInteractiveHtml(pw, ver, rawHtml, portraitByGene) {
   // Link shared host overrides stylesheet right before </head>
   html = html.replace(
     /<\/head>/i,
-    '  <link rel="stylesheet" href="/static/intro-maps/host.css?v=4" />\n</head>',
+    '  <link rel="stylesheet" href="/static/intro-maps/host.css?v=5" />\n</head>',
   )
 
   const hasNativeSubscripts = /class="[^"]*portrait-view[^"]*"/i.test(html)
@@ -268,7 +268,7 @@ function rewriteInteractiveHtml(pw, ver, rawHtml, portraitByGene) {
   // Reference shared runtime once before </body>
   html = html.replace(
     /<\/body>/i,
-    '  <script defer src="/static/intro-maps/runtime.js?v=4"></script>\n</body>',
+    '  <script defer src="/static/intro-maps/runtime.js?v=5"></script>\n</body>',
   )
 
   const leftover = (html.match(/https?:\/\/[^"'\s<>`)]+/g) || []).filter(

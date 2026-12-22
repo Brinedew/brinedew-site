@@ -530,10 +530,16 @@
       })
       .then(function (cfg) {
         if (!cfg || !cfg.families) return null
-        var pathNow = location.pathname
+        var normPath = function (p) {
+          return String(p || "")
+            .replace(/\.html$/i, "")
+            .replace(/\/+$/, "")
+            .toLowerCase()
+        }
+        var pathNow = normPath(location.pathname)
         var familyCfg = null
         Object.keys(cfg.families).forEach(function (k) {
-          if (cfg.families[k].masterHtml === pathNow) familyCfg = cfg.families[k]
+          if (normPath(cfg.families[k].masterHtml) === pathNow) familyCfg = cfg.families[k]
         })
         if (!familyCfg) return null
         engine = buildMaskEngine(svg, familyCfg)
