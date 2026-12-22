@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pathway Map</title>
+    <link rel="stylesheet" href="/static/intro-maps/renderer.css?v=2" />
+  </head>
+  <body>
+    <header class="im-topbar" id="im-topbar">
+      <span class="im-topbar-title" id="im-topbar-title"></span>
+      <div class="im-topbar-controls">
+        <button type="button" class="im-toggle" id="im-btn-hgnc" aria-pressed="false">
+          HGNC boxes
+        </button>
+        <button type="button" class="im-toggle" id="im-btn-focus" aria-pressed="true">
+          Chapter focus
+        </button>
+      </div>
+    </header>
+    <main class="im-canvas-wrap" id="im-canvas-wrap"></main>
+    <div class="im-tooltip" id="im-tooltip" role="tooltip" aria-hidden="true"></div>
+    <script defer src="/static/intro-maps/renderer.js?v=2"></script>
+  </body>
+</html>

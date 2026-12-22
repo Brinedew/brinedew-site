@@ -1,5 +1,5 @@
 // Refreshes every `<image data-gene="...">` portrait URL across
-// `quartz/static/intro-maps/*/*.html` against Iconoplasm's live published
+// `quartz/static/intro-maps/maps/*.svg` against Iconoplasm's live published
 // catalog (`https://img.brinedew.bio/catalog/v3/index.json`).
 //
 // Usage: node ./scripts/sync-intro-map-portraits.mjs [--check]
@@ -45,12 +45,11 @@ export async function syncIntroMapPortraits({
   let urlsUpdated = 0
   const missingGenes = new Set()
 
-  for (const entry of fs.readdirSync(staticDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue
-    const subDir = path.join(staticDir, entry.name)
-    for (const file of fs.readdirSync(subDir).sort()) {
-      if (!file.endsWith(".html")) continue
-      const fullPath = path.join(subDir, file)
+  const mapsDir = path.join(staticDir, "maps")
+  if (fs.existsSync(mapsDir)) {
+    for (const file of fs.readdirSync(mapsDir).sort()) {
+      if (!file.endsWith(".svg")) continue
+      const fullPath = path.join(mapsDir, file)
       const before = fs.readFileSync(fullPath, "utf8")
       filesChecked++
       let fileUpdates = 0
@@ -67,9 +66,7 @@ export async function syncIntroMapPortraits({
         const curHref = (tag.match(/\bhref="([^"]+)"/i) || [])[1] || ""
         if (curHref === latest) return tag
         fileUpdates++
-        let updated = tag.replace(/\s+(?:xlink:)?href="[^"]*"/gi, "")
-        updated = updated.replace(/(\s*\/?>)$/, ` href="${latest}" xlink:href="${latest}"$1`)
-        return updated
+        return tag.replace(/\bhref="[^"]*"/i, `href="${latest}"`)
       })
 
       if (after !== before) {

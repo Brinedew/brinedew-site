@@ -229,6 +229,9 @@ importers:
       jszip:
         specifier: 3.10.1
         version: 3.10.1
+      libavoid-js:
+        specifier: ^0.5.0
+        version: 0.5.0
       pdfjs-dist:
         specifier: 6.2.108
         version: 6.2.108
@@ -2791,6 +2794,9 @@ packages:
 
   leac@0.7.0:
     resolution: {integrity: sha512-qMrZeyEekgdRQ9o6a4NAB2EQZrv827GJdn1vnapwSJ90hWRB4TzUSunvacPkxQ2TnNqHNI1/zSt0hlo0crG8Jw==}
+
+  libavoid-js@0.5.0:
+    resolution: {integrity: sha512-YCVSiaL8N05nIadQvjlDuS3l0yHX5DoCk4PZTATd4J4J2GbGfmvKTghdHE4qtNKmnDpB6vr9Z0EYCmK9uI2yfg==}
 
   lie@3.3.0:
     resolution: {integrity: sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==}
@@ -5947,6 +5953,8 @@ snapshots:
   kleur@4.1.5: {}
 
   leac@0.7.0: {}
+
+  libavoid-js@0.5.0: {}
 
   lie@3.3.0:
     dependencies:

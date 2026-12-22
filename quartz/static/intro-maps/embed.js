@@ -1,7 +1,15 @@
 ;(() => {
-  const MANIFEST_URL = "/static/intro-maps/manifest.json"
+  const MANIFEST_URL = "/static/intro-maps/manifest.json?v=2"
   let manifestPromise = null
   const framesByPath = new Map()
+
+  function appendQuery(baseUrl, paramsObj) {
+    const pairs = Object.entries(paramsObj || {})
+      .filter(([, v]) => v !== undefined && v !== null && v !== "")
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
+    if (!pairs.length) return baseUrl
+    return baseUrl + (baseUrl.includes("?") ? "&" : "?") + pairs.join("&")
+  }
 
   function loadManifest() {
     if (!manifestPromise) {
@@ -86,8 +94,7 @@
     toggle.className = "intro-map-btn"
     toggle.textContent = "Static SVG"
 
-    const chapterQuery = entry.chapter ? `?chapter=${encodeURIComponent(entry.chapter)}` : ""
-    const frameUrl = `${entry.html}${chapterQuery}`
+    const frameUrl = appendQuery(entry.html, { chapter: entry.chapter })
 
     const openLink = document.createElement("a")
     openLink.className = "intro-map-link"
@@ -317,6 +324,20 @@
       pillButtons.push({ idx, el: pill })
     })
 
+    const focusBtn = document.createElement("button")
+    focusBtn.type = "button"
+    focusBtn.className = "intro-map-btn"
+    focusBtn.textContent = "Focus"
+    focusBtn.title = "Dim earlier chapters to highlight newly introduced genes"
+    focusBtn.setAttribute("aria-pressed", "true")
+
+    const hgncBtn = document.createElement("button")
+    hgncBtn.type = "button"
+    hgncBtn.className = "intro-map-btn"
+    hgncBtn.textContent = "HGNC"
+    hgncBtn.title = "Switch between Iconoplasm portraits and plain HGNC gene boxes"
+    hgncBtn.setAttribute("aria-pressed", "false")
+
     const staticBtn = document.createElement("button")
     staticBtn.type = "button"
     staticBtn.className = "intro-map-btn"
@@ -329,7 +350,7 @@
     fullLink.textContent = "Full screen \u2197"
 
     if (pillButtons.length > 1) controls.appendChild(pillsWrap)
-    controls.append(staticBtn, fullLink)
+    controls.append(focusBtn, hgncBtn, staticBtn, fullLink)
     bar.append(stageTitle, controls)
 
     const viewport = document.createElement("div")
@@ -366,6 +387,8 @@
     const panesByKey = new Map()
     let activeIdx = -1
     let staticMode = false
+    let hgncMode = false
+    let focusMode = true
 
     function paneKeyFor(asset) {
       return asset.kind === "iframe" ? asset.html : asset.key
@@ -377,6 +400,16 @@
       try {
         record.iframe.contentWindow?.postMessage(
           { type: "intro-map-chapter", chapter: chapterVal },
+          window.location.origin,
+        )
+      } catch {}
+    }
+
+    function sendOptionsToFrame(record) {
+      if (!record || !record.iframe) return
+      try {
+        record.iframe.contentWindow?.postMessage(
+          { type: "intro-map-options", hgnc: hgncMode, focus: focusMode },
           window.location.origin,
         )
       } catch {}
@@ -400,15 +433,18 @@
       }
 
       if (asset.kind === "iframe") {
-        const chParam = record.desiredChapter
-          ? `&chapter=${encodeURIComponent(record.desiredChapter)}`
-          : ""
         iframe = document.createElement("iframe")
-        iframe.src = `${asset.html}?stage=1${chParam}`
+        iframe.src = appendQuery(asset.html, {
+          stage: "1",
+          chapter: record.desiredChapter,
+          hgnc: hgncMode ? "1" : "",
+          focus: focusMode ? "" : "0",
+        })
         iframe.title = asset.entry?.title || "Pathway map"
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin")
         iframe.addEventListener("load", () => {
           if (record.desiredChapter) sendChapterToFrame(record, record.desiredChapter)
+          sendOptionsToFrame(record)
         })
         pane.appendChild(iframe)
 
@@ -437,15 +473,22 @@
       if (!record) return
       const asset = ch?.asset || record.asset
       if (asset.kind !== "iframe") {
+        focusBtn.style.display = "none"
+        hgncBtn.style.display = "none"
         staticBtn.style.display = "none"
         fullLink.style.display = "none"
         return
       }
       const targetChapter = ch?.chapterNum ? Number(ch.chapterNum) : asset.entry?.chapter || null
-      const chQuery = targetChapter ? `?chapter=${encodeURIComponent(targetChapter)}` : ""
+      focusBtn.style.display = staticMode ? "none" : ""
+      hgncBtn.style.display = staticMode ? "none" : ""
       staticBtn.style.display = ""
       fullLink.style.display = ""
-      fullLink.href = `${asset.html}${chQuery}`
+      fullLink.href = appendQuery(asset.html, {
+        chapter: targetChapter,
+        hgnc: hgncMode ? "1" : "",
+        focus: focusMode ? "" : "0",
+      })
       staticBtn.textContent = staticMode ? "Interactive" : "Static SVG"
       if (record.img && asset.svgSrc && record.img.getAttribute("src") !== asset.svgSrc) {
         record.img.src = asset.svgSrc
@@ -476,9 +519,28 @@
       }
       if (record && ch.asset?.kind === "iframe" && targetChapter) {
         sendChapterToFrame(record, targetChapter)
+        sendOptionsToFrame(record)
       }
       applyStaticMode(record, ch)
     }
+
+    focusBtn.addEventListener("click", () => {
+      focusMode = !focusMode
+      focusBtn.setAttribute("aria-pressed", focusMode ? "true" : "false")
+      const ch = chapters[activeIdx]
+      const rec = ch && ch.asset ? panesByKey.get(paneKeyFor(ch.asset)) : null
+      if (rec) sendOptionsToFrame(rec)
+      if (rec && ch) applyStaticMode(rec, ch)
+    })
+
+    hgncBtn.addEventListener("click", () => {
+      hgncMode = !hgncMode
+      hgncBtn.setAttribute("aria-pressed", hgncMode ? "true" : "false")
+      const ch = chapters[activeIdx]
+      const rec = ch && ch.asset ? panesByKey.get(paneKeyFor(ch.asset)) : null
+      if (rec) sendOptionsToFrame(rec)
+      if (rec && ch) applyStaticMode(rec, ch)
+    })
 
     staticBtn.addEventListener("click", () => {
       staticMode = !staticMode

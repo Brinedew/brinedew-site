@@ -83,6 +83,18 @@
   color: #5eead4;
 }
 
+.intro-map-btn[aria-pressed="true"] {
+  background: var(--secondary, #0f766e);
+  border-color: var(--secondary, #0f766e);
+  color: #ffffff;
+}
+
+:root[saved-theme="dark"] .intro-map-btn[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
 .intro-map-frame {
   display: block;
   width: 100%;
@@ -279,7 +291,7 @@ body.draft-unlocked .intro-stage.draft-locked {
   body.intro-has-stage .intro-stage-controls {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.35rem;
     flex-shrink: 0;
   }
 
