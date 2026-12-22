@@ -1,0 +1,1065 @@
+{
+  "version": 1,
+  "families": {
+    "dna-licensing": {
+      "masterHtml": "/static/intro-maps/dna-licensing/map-v6.html",
+      "maxChapter": 6,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-dna-licensing-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-dna-licensing-ch1-step2.svg" },
+        { "id": "1.3", "file": "intro-dna-licensing-ch1-step3.svg" },
+        { "id": "1", "file": "intro-dna-licensing-02.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-dna-licensing-map-v2.svg",
+        "3": "intro-dna-licensing-map-v3.svg",
+        "4": "intro-dna-licensing-map-v4.svg",
+        "5": "intro-dna-licensing-map-v5.svg",
+        "6": "intro-dna-licensing-map-v6.svg"
+      },
+      "territories": [
+        {
+          "id": "origin-dock",
+          "label": "Origin dock",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["ORC1"],
+          "regionSelector": "[data-region='origin-dock']"
+        },
+        {
+          "id": "ring-loader",
+          "label": "Ring loader",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["CDC6", "CDT1"],
+          "regionSelector": "[data-region='ring-loader']"
+        },
+        {
+          "id": "unwinding-ring",
+          "label": "Unwinding ring",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["MCM2"],
+          "regionSelector": "[data-region='unwinding-ring']"
+        },
+        {
+          "id": "g1-sweeper",
+          "label": "G1 sweeper",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["FZR1"],
+          "regionSelector": "[data-region='g1-sweeper']"
+        },
+        {
+          "id": "s-phase-engine",
+          "label": "S-phase engine",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["FBXO5", "CDK2", "CCNE1"],
+          "regionSelector": "[data-region='s-phase-engine']"
+        },
+        {
+          "id": "loader-cage",
+          "label": "Loader cage",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["GMNN"],
+          "regionSelector": "[data-region='loader-cage']"
+        },
+        {
+          "id": "origin-firing",
+          "label": "Origin firing",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["DBF4", "CDC7", "CDC45"],
+          "regionSelector": "[data-region='origin-firing']"
+        },
+        {
+          "id": "fork-shredder",
+          "label": "Fork shredder",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["PCNA", "DTL", "ACTIVE_FORK"],
+          "regionSelector": "[data-region='fork-shredder']"
+        },
+        {
+          "id": "mitotic-hold",
+          "label": "Mitotic hold",
+          "tone": "indigo",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["CCNB1", "CDK1"],
+          "regionSelector": "[data-region='mitotic-hold']"
+        },
+        {
+          "id": "mitotic-reset",
+          "label": "Mitotic reset",
+          "tone": "indigo",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["CDC20", "PLK1", "TRIP13"],
+          "regionSelector": "[data-region='mitotic-reset']"
+        },
+        {
+          "id": "spindle-brake",
+          "label": "Spindle brake",
+          "tone": "slate",
+          "ch1Step": 4,
+          "unmaskChapter": 6,
+          "nodes": ["MAD1L1", "MAD2L1", "BUB1B", "UNATTACHED_KINETOCHORE"],
+          "regionSelector": "[data-region='spindle-brake']"
+        }
+      ],
+      "nodeChapter": {
+        "ORC1": 2,
+        "CDC6": 2,
+        "CDT1": 2,
+        "MCM2": 2,
+        "FZR1": 3,
+        "FBXO5": 3,
+        "CDK2": 3,
+        "CCNE1": 3,
+        "GMNN": 3,
+        "DBF4": 4,
+        "CDC7": 4,
+        "CDC45": 4,
+        "PCNA": 4,
+        "DTL": 4,
+        "ACTIVE_FORK": 4,
+        "CCNB1": 5,
+        "CDK1": 5,
+        "CDC20": 5,
+        "PLK1": 5,
+        "MAD1L1": 6,
+        "MAD2L1": 6,
+        "BUB1B": 6,
+        "TRIP13": 6,
+        "UNATTACHED_KINETOCHORE": 6
+      }
+    },
+    "nuclear-envelope": {
+      "masterHtml": "/static/intro-maps/nuclear-envelope/map-v6.html",
+      "maxChapter": 6,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-nuclear-envelope-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-nuclear-envelope-ch1-step2.svg" },
+        { "id": "1.3", "file": "intro-nuclear-envelope-ch1-step3.svg" },
+        { "id": "1.4", "file": "intro-nuclear-envelope-ch1-step4.svg" },
+        { "id": "1", "file": "intro-nuclear-envelope-02.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-nuclear-envelope-map-v2.svg",
+        "3": "intro-nuclear-envelope-map-v3.svg",
+        "4": "intro-nuclear-envelope-map-v4.svg",
+        "5": "intro-nuclear-envelope-map-v5.svg",
+        "6": "intro-nuclear-envelope-map-v6.svg"
+      },
+      "territories": [
+        {
+          "id": "force-bridge",
+          "label": "Force bridge",
+          "tone": "rose",
+          "ch1Step": 1,
+          "unmaskChapter": 5,
+          "nodes": ["SYNE1", "SUN1"],
+          "box": [730, 62, 284, 366]
+        },
+        {
+          "id": "shell-assembly",
+          "label": "Shell assembly",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["FNTB", "ZMPSTE24", "LMNA", "LMNB1", "PGGT1B"],
+          "box": [184, 62, 510, 366]
+        },
+        {
+          "id": "lineage-dock",
+          "label": "Lineage dock",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 5,
+          "nodes": ["SREBF1"],
+          "box": [20, 260, 146, 168]
+        },
+        {
+          "id": "chromatin-tether",
+          "label": "Chromatin tether",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 3,
+          "nodes": ["BANF1", "LEMD2", "EMD"],
+          "box": [214, 450, 480, 176]
+        },
+        {
+          "id": "dna-repair",
+          "label": "DNA repair",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["PCNA", "TP53BP1", "SIRT6"],
+          "box": [18, 652, 474, 182]
+        },
+        {
+          "id": "damage-brake",
+          "label": "Damage brake",
+          "tone": "rose",
+          "ch1Step": 5,
+          "unmaskChapter": 4,
+          "nodes": ["ATM", "TP53"],
+          "box": [720, 652, 304, 182]
+        }
+      ],
+      "nodeChapter": {
+        "dna-breaks": 1.4,
+        "FNTB": 2,
+        "ZMPSTE24": 2,
+        "LMNA": 2,
+        "LMNB1": 2,
+        "BANF1": 3,
+        "LEMD2": 3,
+        "EMD": 3,
+        "PCNA": 4,
+        "TP53BP1": 4,
+        "ATM": 4,
+        "TP53": 4,
+        "SYNE1": 5,
+        "SUN1": 5,
+        "SREBF1": 5,
+        "PGGT1B": 6,
+        "SIRT6": 6
+      }
+    },
+    "mtor": {
+      "masterHtml": "/static/intro-maps/mtor/map-v5.html",
+      "maxChapter": 5,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-mtor-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-mtor-ch1-step2.svg" },
+        { "id": "1.3", "file": "intro-mtor-ch1-step3.svg" },
+        { "id": "1", "file": "intro-mtor-03.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-mtor-map-v2.svg",
+        "3": "intro-mtor-map-v3.svg",
+        "4": "intro-mtor-map-v4.svg",
+        "5": "intro-mtor-map-v5.svg"
+      },
+      "territories": [
+        {
+          "id": "nutrient-input",
+          "label": "1. Nutrient input",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["RRAGA", "amino_acids"],
+          "box": [42, 88, 178, 212]
+        },
+        {
+          "id": "growth-input",
+          "label": "2. Growth input",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 3,
+          "nodes": ["PIK3CA", "AKT1", "receptor_coupling", "pip2_pip3"],
+          "box": [236, 88, 342, 212]
+        },
+        {
+          "id": "stress-input",
+          "label": "3. Stress input",
+          "tone": "rose",
+          "ch1Step": 1,
+          "unmaskChapter": 3,
+          "nodes": ["PTEN", "PRKAA1", "amp_atp"],
+          "box": [662, 88, 536, 212]
+        },
+        {
+          "id": "growth-integrator",
+          "label": "4. Growth integrator",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 2,
+          "nodes": ["RPTOR", "MTOR", "RHEB"],
+          "box": [42, 336, 536, 196]
+        },
+        {
+          "id": "clamp",
+          "label": "5. Clamp",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 2,
+          "nodes": ["TSC2"],
+          "box": [662, 336, 536, 196]
+        },
+        {
+          "id": "biomass-arm",
+          "label": "6. Biomass arm",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["RPS6KB1", "EIF4E", "EIF4EBP1"],
+          "box": [42, 568, 536, 190]
+        },
+        {
+          "id": "recycling-arm",
+          "label": "7. Recycling arm",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["TFEB", "ULK1", "autophagy", "lysosome_genes"],
+          "box": [662, 568, 536, 190]
+        },
+        {
+          "id": "cycle-entry",
+          "label": "8. Cycle entry",
+          "tone": "indigo",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["CDK4", "E2F1", "g1_biomass", "dna_replication"],
+          "box": [42, 802, 536, 242]
+        },
+        {
+          "id": "arrest-lock-brake",
+          "label": "9a. Cycle brake",
+          "tone": "rose",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["CDKN1A", "RB1"],
+          "box": [662, 814, 108, 230]
+        },
+        {
+          "id": "arrest-lock-damage",
+          "label": "9b. Arrest lock",
+          "tone": "rose",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["TP53", "senescent_sasp", "dna_lesions"],
+          "box": [898, 814, 300, 230]
+        }
+      ],
+      "nodeChapter": {
+        "amino_acids": 2,
+        "RRAGA": 2,
+        "RPTOR": 2,
+        "MTOR": 2,
+        "RHEB": 2,
+        "TSC2": 2,
+        "receptor_coupling": 3,
+        "PIK3CA": 3,
+        "pip2_pip3": 3,
+        "AKT1": 3,
+        "PTEN": 3,
+        "amp_atp": 3,
+        "PRKAA1": 3,
+        "RPS6KB1": 4,
+        "EIF4E": 4,
+        "EIF4EBP1": 4,
+        "TFEB": 4,
+        "ULK1": 4,
+        "autophagy": 4,
+        "lysosome_genes": 4,
+        "g1_biomass": 5,
+        "CDK4": 5,
+        "E2F1": 5,
+        "dna_replication": 5,
+        "CDKN1A": 5,
+        "RB1": 5,
+        "TP53": 5,
+        "senescent_sasp": 5,
+        "dna_lesions": 5
+      }
+    },
+    "g1s": {
+      "masterHtml": "/static/intro-maps/g1s/map-v5.html",
+      "maxChapter": 5,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-g1s-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-g1s-ch1-step2.svg" },
+        { "id": "1.3", "file": "intro-g1s-ch1-step3.svg" },
+        { "id": "1", "file": "intro-g1s-ch1-step4.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-g1s-map-v2.svg",
+        "3": "intro-g1s-map-v3.svg",
+        "4": "intro-g1s-map-v4.svg",
+        "5": "intro-g1s-map-v5.svg"
+      },
+      "territories": [
+        {
+          "id": "integrator",
+          "label": "Integrator",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["CDK4", "CCND1"],
+          "box": [656, 146, 560, 136]
+        },
+        {
+          "id": "lock",
+          "label": "Lock",
+          "tone": "amber",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["RB1"],
+          "box": [386, 146, 198, 136]
+        },
+        {
+          "id": "transcription-drive",
+          "label": "Transcription drive",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 2,
+          "nodes": ["E2F1"],
+          "box": [656, 302, 560, 136]
+        },
+        {
+          "id": "threshold-brake",
+          "label": "Threshold brake",
+          "tone": "amber",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["CDKN1B"],
+          "box": [386, 302, 198, 136]
+        },
+        {
+          "id": "drive",
+          "label": "S-phase drive",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["CDK2", "CCNE1"],
+          "box": [882, 456, 334, 132]
+        },
+        {
+          "id": "damage-sensor",
+          "label": "Damage sensor",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["ATM", "CHEK2"],
+          "box": [38, 456, 372, 132]
+        },
+        {
+          "id": "slow-brake",
+          "label": "Slow brake",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["TP53", "CDKN1A"],
+          "box": [38, 302, 340, 136]
+        },
+        {
+          "id": "fast-brake",
+          "label": "Fast brake",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["CDC25A"],
+          "box": [656, 456, 214, 132]
+        },
+        {
+          "id": "lockout-switch",
+          "label": "G1/S lockout",
+          "tone": "indigo",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["FZR1", "FBXO5"],
+          "box": [370, 606, 480, 130]
+        },
+        {
+          "id": "licensing",
+          "label": "Origin licensing",
+          "tone": "teal",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["MCM2", "CDT1", "GMNN"],
+          "box": [254, 772, 564, 136]
+        },
+        {
+          "id": "firing",
+          "label": "Origin firing",
+          "tone": "teal",
+          "ch1Step": 4,
+          "unmaskChapter": 5,
+          "nodes": ["TICRR", "CDC45"],
+          "box": [882, 772, 334, 136]
+        }
+      ],
+      "nodeChapter": {
+        "growth-input": 1.1,
+        "dna-damage": 1.3,
+        "CCND1": 2,
+        "CDK4": 2,
+        "RB1": 2,
+        "E2F1": 2,
+        "CDKN1B": 3,
+        "CDK2": 3,
+        "CCNE1": 3,
+        "ATM": 4,
+        "CHEK2": 4,
+        "TP53": 4,
+        "CDKN1A": 4,
+        "CDC25A": 4,
+        "FZR1": 5,
+        "FBXO5": 5,
+        "MCM2": 5,
+        "CDT1": 5,
+        "GMNN": 5,
+        "TICRR": 5,
+        "CDC45": 5
+      }
+    },
+    "wnt": {
+      "masterHtml": "/static/intro-maps/wnt/map-v6.html",
+      "maxChapter": 6,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-wnt-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-wnt-ch1-step2.svg" },
+        { "id": "1.3", "file": "intro-wnt-ch1-step3.svg" },
+        { "id": "1", "file": "intro-wnt-05.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-wnt-map-v2.svg",
+        "3": "intro-wnt-map-v3.svg",
+        "4": "intro-wnt-map-v4.svg",
+        "5": "intro-wnt-map-v5.svg",
+        "6": "intro-wnt-map-v6.svg"
+      },
+      "territories": [
+        {
+          "id": "short-range-signal",
+          "label": "Short-range signal",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 3,
+          "nodes": ["WNT3A"],
+          "box": [614, 46, 140, 150]
+        },
+        {
+          "id": "extracellular-antagonists",
+          "label": "Extracellular antagonists",
+          "tone": "rose",
+          "ch1Step": 1,
+          "unmaskChapter": 4,
+          "nodes": ["DKK1", "NOTUM"],
+          "box": [292, 46, 256, 150]
+        },
+        {
+          "id": "canonical-receptor",
+          "label": "Canonical receptor",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 3,
+          "nodes": ["LRP6", "CSNK1G1", "FZD8"],
+          "box": [316, 218, 422, 138]
+        },
+        {
+          "id": "destruction-complex",
+          "label": "Destruction complex",
+          "tone": "amber",
+          "ch1Step": 2,
+          "unmaskChapter": 2,
+          "nodes": ["APC", "AXIN1", "CSNK1A1", "GSK3B"],
+          "box": [140, 380, 340, 270]
+        },
+        {
+          "id": "membrane-hub",
+          "label": "Membrane hub",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["DVL2"],
+          "box": [576, 380, 184, 122]
+        },
+        {
+          "id": "cytosolic-effector",
+          "label": "Cytosolic effector",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 2,
+          "nodes": ["CTNNB1"],
+          "box": [576, 530, 184, 120]
+        },
+        {
+          "id": "niche-potentiator",
+          "label": "Niche potentiator",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["RSPO3", "LGR5"],
+          "box": [48, 46, 128, 310]
+        },
+        {
+          "id": "receptor-clearance",
+          "label": "Receptor clearance",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["RNF43"],
+          "box": [176, 218, 122, 138]
+        },
+        {
+          "id": "feedback-targets",
+          "label": "Feedback target",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 5,
+          "nodes": ["AXIN2"],
+          "box": [140, 678, 220, 136]
+        },
+        {
+          "id": "nuclear-switch",
+          "label": "Nuclear switch",
+          "tone": "indigo",
+          "ch1Step": 3,
+          "unmaskChapter": 5,
+          "nodes": ["TLE1", "TCF7L2", "BCL9", "EP300"],
+          "box": [434, 678, 664, 136]
+        },
+        {
+          "id": "non-canonical-signal",
+          "label": "Non-canonical ligand",
+          "tone": "slate",
+          "ch1Step": 4,
+          "unmaskChapter": 6,
+          "nodes": ["WNT5A"],
+          "box": [762, 46, 112, 150]
+        },
+        {
+          "id": "non-canonical-receptor",
+          "label": "Non-canonical receptor",
+          "tone": "slate",
+          "ch1Step": 4,
+          "unmaskChapter": 6,
+          "nodes": ["ROR2", "VANGL2"],
+          "box": [786, 218, 378, 138]
+        },
+        {
+          "id": "planar-polarity",
+          "label": "Planar cell polarity",
+          "tone": "slate",
+          "ch1Step": 4,
+          "unmaskChapter": 6,
+          "nodes": ["formin-bridge", "RHOA"],
+          "box": [814, 380, 340, 122]
+        },
+        {
+          "id": "calcium-release",
+          "label": "Calcium signaling",
+          "tone": "slate",
+          "ch1Step": 4,
+          "unmaskChapter": 6,
+          "nodes": ["ca2", "CAMK2A", "kinase-relay"],
+          "box": [814, 530, 424, 120]
+        }
+      ],
+      "nodeChapter": {
+        "APC": 2,
+        "AXIN1": 2,
+        "CSNK1A1": 2,
+        "GSK3B": 2,
+        "CTNNB1": 2,
+        "WNT3A": 3,
+        "LRP6": 3,
+        "CSNK1G1": 3,
+        "FZD8": 3,
+        "DVL2": 3,
+        "RSPO3": 4,
+        "LGR5": 4,
+        "RNF43": 4,
+        "DKK1": 4,
+        "NOTUM": 4,
+        "AXIN2": 5,
+        "TLE1": 5,
+        "TCF7L2": 5,
+        "BCL9": 5,
+        "EP300": 5,
+        "WNT5A": 6,
+        "ROR2": 6,
+        "VANGL2": 6,
+        "formin-bridge": 6,
+        "RHOA": 6,
+        "ca2": 6,
+        "CAMK2A": 6,
+        "kinase-relay": 6
+      }
+    },
+    "hedgehog": {
+      "masterHtml": "/static/intro-maps/hedgehog/map-v7.html",
+      "maxChapter": 7,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-hedgehog-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-hedgehog-ch1-step2.svg" },
+        { "id": "1", "file": "intro-hedgehog-ch1-svg2.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-hedgehog-map-v2.svg",
+        "3": "intro-hedgehog-map-v3.svg",
+        "4": "intro-hedgehog-map-v4.svg",
+        "5": "intro-hedgehog-map-v5.svg",
+        "6": "intro-hedgehog-map-v6.svg",
+        "7": "intro-hedgehog-map-v7.svg"
+      },
+      "territories": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["SHH"]
+        },
+        {
+          "id": "transducer",
+          "label": "Transducer",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["SMO"]
+        },
+        {
+          "id": "sterol-pump",
+          "label": "Sterol pump",
+          "tone": "rose",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["PTCH1"]
+        },
+        {
+          "id": "kinase-brake",
+          "label": "Kinase brake",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["PRKACA"]
+        },
+        {
+          "id": "dual-switch",
+          "label": "Dual switch & anchor",
+          "tone": "indigo",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["GLI2", "SUFU", "GLI3"]
+        },
+        {
+          "id": "trimmer",
+          "label": "Multi-lock trimmer",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 5,
+          "nodes": ["CSNK1A1", "GSK3B", "BTRC"]
+        },
+        {
+          "id": "amplifier",
+          "label": "Amplifier",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["GLI1"]
+        },
+        {
+          "id": "ligand-trap",
+          "label": "Ligand trap",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["HHIP"]
+        },
+        {
+          "id": "camp-switch",
+          "label": "Ciliary cAMP switch",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 6,
+          "nodes": ["GPR161", "ADCY6", "GNAS", "camp"]
+        },
+        {
+          "id": "receptor-clearance",
+          "label": "Receptor clearance",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 6,
+          "nodes": ["GRK2", "ARRB2"]
+        },
+        {
+          "id": "signal-launch",
+          "label": "Signal release",
+          "tone": "slate",
+          "ch1Step": 3,
+          "unmaskChapter": 7,
+          "nodes": ["SCUBE2", "DISP1"]
+        }
+      ],
+      "nodeChapter": {
+        "cholesterol": 1.1,
+        "target-genes": 3,
+        "SHH": 2,
+        "SMO": 2,
+        "PTCH1": 2,
+        "PRKACA": 3,
+        "GLI2": 3,
+        "SUFU": 3,
+        "GLI3": 3,
+        "GLI1": 4,
+        "HHIP": 4,
+        "CSNK1A1": 5,
+        "GSK3B": 5,
+        "BTRC": 5,
+        "GPR161": 6,
+        "ADCY6": 6,
+        "GNAS": 6,
+        "camp": 6,
+        "GRK2": 6,
+        "ARRB2": 6,
+        "SCUBE2": 7,
+        "DISP1": 7,
+        "CDON": 7,
+        "GAS1": 7
+      },
+      "edgeChapter": {
+        "edge-target-ptch1": 4,
+        "edge-target-hhip": 4
+      }
+    },
+    "ureteric-bud": {
+      "masterHtml": "/static/intro-maps/ureteric-bud/map-v9.html",
+      "maxChapter": 9,
+      "ch1Steps": [
+        { "id": "1.1", "file": "intro-ureteric-bud-ch1-step1.svg" },
+        { "id": "1.2", "file": "intro-ureteric-bud-ch1-step2.svg" },
+        { "id": "1", "file": "intro-ureteric-bud-02.svg" }
+      ],
+      "chapterSvgs": {
+        "2": "intro-ureteric-bud-map-v2.svg",
+        "3": "intro-ureteric-bud-map-v3.svg",
+        "4": "intro-ureteric-bud-map-v4.svg",
+        "5": "intro-ureteric-bud-map-v5.svg",
+        "6": "intro-ureteric-bud-map-v6.svg",
+        "7": "intro-ureteric-bud-map-v7.svg",
+        "8": "intro-ureteric-bud-map-v8.svg",
+        "9": "intro-ureteric-bud-map-v9.svg"
+      },
+      "territories": [
+        {
+          "id": "bud-cue",
+          "label": "Bud cue",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["GDNF"]
+        },
+        {
+          "id": "bud-sensor",
+          "label": "Bud sensor",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["GFRA1", "RET", "node-kinase-relay"],
+          "box": [134, 592, 348, 118]
+        },
+        {
+          "id": "tip-drive",
+          "label": "Tip drive",
+          "tone": "teal",
+          "ch1Step": 1,
+          "unmaskChapter": 2,
+          "nodes": ["ETV4", "node-bud-genes", "node-bud-stalk"],
+          "box": [370, 784, 234, 134]
+        },
+        {
+          "id": "shared-brake",
+          "label": "Shared brake",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 2,
+          "nodes": ["SPRY1"]
+        },
+        {
+          "id": "fence-blocker",
+          "label": "Fence blocker",
+          "tone": "teal",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["GREM1"]
+        },
+        {
+          "id": "global-fence-cue",
+          "label": "Global fence",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["BMP4"]
+        },
+        {
+          "id": "global-fence-relay",
+          "label": "Fence relay",
+          "tone": "rose",
+          "ch1Step": 2,
+          "unmaskChapter": 3,
+          "nodes": ["BMPR1A", "SMAD1"]
+        },
+        {
+          "id": "tip-feedback",
+          "label": "Tip feedback",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 4,
+          "nodes": ["node-cap-relay", "ITGA8", "NPNT", "WNT11"]
+        },
+        {
+          "id": "cap-self-renewal",
+          "label": "Progenitor cap",
+          "tone": "indigo",
+          "ch1Step": 3,
+          "unmaskChapter": 5,
+          "nodes": ["SIX2", "node-nephron-genes"]
+        },
+        {
+          "id": "nephron-induction",
+          "label": "Nephron induction",
+          "tone": "indigo",
+          "ch1Step": 3,
+          "unmaskChapter": 5,
+          "nodes": ["WNT4", "WNT9B", "node-nephron-fold"],
+          "box": [962, 282, 198, 200]
+        },
+        {
+          "id": "wnt-response",
+          "label": "Corner Wnt response",
+          "tone": "indigo",
+          "ch1Step": 3,
+          "unmaskChapter": 5,
+          "nodes": ["node-wnt-sensor", "CTNNB1"],
+          "box": [826, 568, 122, 162]
+        },
+        {
+          "id": "anterior-border",
+          "label": "Anterior border",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 7,
+          "nodes": ["FOXC1", "node-anterior-border"]
+        },
+        {
+          "id": "cord-repulsion",
+          "label": "Cord repulsion",
+          "tone": "rose",
+          "ch1Step": 3,
+          "unmaskChapter": 7,
+          "nodes": ["SLIT2", "ROBO2", "node-cord-separation"],
+          "box": [734, 290, 222, 224]
+        },
+        {
+          "id": "launch-pad",
+          "label": "Mesenchyme specification",
+          "tone": "teal",
+          "ch1Step": 3,
+          "unmaskChapter": 8,
+          "nodes": ["HOXA11", "PAX2", "EYA1", "node-gdnf-enhancer"],
+          "box": [34, 78, 284, 152]
+        },
+        {
+          "id": "lumen-fusion",
+          "label": "Vesicle & lumen fusion",
+          "tone": "amber",
+          "ch1Step": 3,
+          "unmaskChapter": 9,
+          "nodes": ["CDH1", "node-lumen-fusion", "JAG1", "NOTCH2", "LHX1"],
+          "box": [956, 564, 392, 346]
+        }
+      ],
+      "nodeChapter": {
+        "GDNF": 2,
+        "GFRA1": 2,
+        "RET": 2,
+        "node-kinase-relay": 2,
+        "ETV4": 2,
+        "node-bud-genes": 2,
+        "node-bud-stalk": 2,
+        "SPRY1": 2,
+        "GREM1": 3,
+        "BMP4": 3,
+        "BMPR1A": 3,
+        "SMAD1": 3,
+        "node-cap-relay": 4,
+        "ITGA8": 4,
+        "NPNT": 4,
+        "WNT11": 4,
+        "SIX2": 5,
+        "node-nephron-genes": 5,
+        "WNT4": 5,
+        "WNT9B": 5,
+        "node-nephron-fold": 5,
+        "node-wnt-sensor": 5,
+        "CTNNB1": 5,
+        "FGF10": 6,
+        "FGFR2": 6,
+        "FOXC1": 7,
+        "node-anterior-border": 7,
+        "SLIT2": 7,
+        "ROBO2": 7,
+        "node-cord-separation": 7,
+        "HOXA11": 8,
+        "PAX2": 8,
+        "EYA1": 8,
+        "node-gdnf-enhancer": 8,
+        "CDH1": 9,
+        "node-lumen-fusion": 9,
+        "JAG1": 9,
+        "NOTCH2": 9,
+        "LHX1": 9
+      },
+      "edgeEndpoints": {
+        "edge-s-hoxa11-enh": ["HOXA11", "node-gdnf-enhancer"],
+        "edge-s-pax2-enh": ["PAX2", "node-gdnf-enhancer"],
+        "edge-s-eya1-enh": ["EYA1", "node-gdnf-enhancer"],
+        "edge-s-enh-gdnf": ["node-gdnf-enhancer", "GDNF"],
+        "edge-s-fgf10-fgfr2": ["FGF10", "FGFR2"],
+        "edge-s-gdnf-gfra1": ["GDNF", "GFRA1"],
+        "edge-s-gfra1-ret": ["GFRA1", "RET"],
+        "edge-s-ret-relay": ["RET", "node-kinase-relay"],
+        "edge-s-fgfr2-relay": ["FGFR2", "node-kinase-relay"],
+        "edge-s-relay-etv4": ["node-kinase-relay", "ETV4"],
+        "edge-s-etv4-budgenes": ["ETV4", "node-bud-genes"],
+        "edge-s-etv4-spry1": ["ETV4", "SPRY1"],
+        "edge-s-spry1-relay": ["SPRY1", "node-kinase-relay"],
+        "edge-s-budgenes-ret": ["node-bud-genes", "RET"],
+        "edge-s-budgenes-wnt11": ["node-bud-genes", "WNT11"],
+        "edge-s-wnt11-cap": ["WNT11", "node-cap-relay"],
+        "edge-s-npnt-itga8": ["NPNT", "ITGA8"],
+        "edge-s-itga8-cap": ["ITGA8", "node-cap-relay"],
+        "edge-s-cap-gdnf": ["node-cap-relay", "GDNF"],
+        "edge-s-grem1-bmp4": ["GREM1", "BMP4"],
+        "edge-s-bmp4-bmpr1a": ["BMP4", "BMPR1A"],
+        "edge-s-bmpr1a-smad1": ["BMPR1A", "SMAD1"],
+        "edge-s-smad1-budgenes": ["SMAD1", "node-bud-genes"],
+        "edge-s-slit2-robo2": ["SLIT2", "ROBO2"],
+        "edge-s-robo2-cord": ["ROBO2", "node-cord-separation"],
+        "edge-s-foxc1-border": ["FOXC1", "node-anterior-border"],
+        "edge-s-six2-nephron": ["SIX2", "node-nephron-genes"],
+        "edge-s-nephron-wnt4": ["node-nephron-genes", "WNT4"],
+        "edge-s-wnt4-fold": ["WNT4", "node-nephron-fold"],
+        "edge-s-wnt9b-sensor": ["WNT9B", "node-wnt-sensor"],
+        "edge-s-sensor-ctnnb1": ["node-wnt-sensor", "CTNNB1"],
+        "edge-c9-1": ["node-nephron-fold", "LHX1"],
+        "edge-c9-2": ["LHX1", "JAG1"],
+        "edge-c9-3": ["JAG1", "NOTCH2"],
+        "edge-c9-4a": ["LHX1", "CDH1"],
+        "edge-c9-4b": ["CDH1", "node-lumen-fusion"],
+        "edge-c9-4c": ["node-lumen-fusion", "node-bud-stalk"]
+      },
+      "chapterWashes": {
+        "wash-ch9-membrane": 9,
+        "wash-ch9-nucleus": 9
+      }
+    }
+  }
+}

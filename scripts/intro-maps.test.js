@@ -14,7 +14,14 @@ const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"))
 const entries = Object.entries(manifest)
 
 test("intro-maps shared runtime, stylesheets, and manifest exist with zero local icon copies", () => {
-  for (const rel of ["tailwind.css", "host.css", "runtime.js", "embed.css", "embed.js"]) {
+  for (const rel of [
+    "tailwind.css",
+    "host.css",
+    "runtime.js",
+    "embed.css",
+    "embed.js",
+    "fog-config.json",
+  ]) {
     assert.ok(fs.existsSync(path.join(STATIC_DIR, rel)), `missing ${rel}`)
   }
   assert.equal(
@@ -22,7 +29,36 @@ test("intro-maps shared runtime, stylesheets, and manifest exist with zero local
     false,
     "icons/ directory must not duplicate Iconoplasm CDN portraits into git",
   )
-  assert.ok(entries.length >= 33, `expected at least 33 manifest entries, found ${entries.length}`)
+  assert.ok(entries.length >= 37, `expected at least 37 manifest entries, found ${entries.length}`)
+
+  const fogCfg = JSON.parse(fs.readFileSync(path.join(STATIC_DIR, "fog-config.json"), "utf8"))
+  assert.equal(
+    Object.keys(fogCfg.families || {}).length,
+    7,
+    "fog-config must define all 7 Intro families",
+  )
+
+  // Every static SVG in a family must share the exact viewBox of its single master HTML (0px shift invariant)
+  const masterViewBoxes = new Map()
+  for (const [key, entry] of entries) {
+    assert.ok(
+      typeof entry.chapter === "number" && entry.chapter >= 2,
+      `${key} missing numeric chapter`,
+    )
+    const svgPath = path.join(ATT_DIR, entry.svg)
+    const svgRaw = fs.readFileSync(svgPath, "utf8")
+    const vbMatch = svgRaw.match(/viewBox="([^"]+)"/i)
+    assert.ok(vbMatch, `${entry.svg} missing viewBox`)
+    if (!masterViewBoxes.has(entry.html)) {
+      masterViewBoxes.set(entry.html, vbMatch[1])
+    } else {
+      assert.equal(
+        vbMatch[1],
+        masterViewBoxes.get(entry.html),
+        `${entry.svg} viewBox drifted from master ${entry.html}`,
+      )
+    }
+  }
 
   const runtimeJs = fs.readFileSync(path.join(STATIC_DIR, "runtime.js"), "utf8")
   assert.equal(

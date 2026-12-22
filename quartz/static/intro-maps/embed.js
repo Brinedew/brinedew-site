@@ -86,9 +86,12 @@
     toggle.className = "intro-map-btn"
     toggle.textContent = "Static SVG"
 
+    const chapterQuery = entry.chapter ? `?chapter=${encodeURIComponent(entry.chapter)}` : ""
+    const frameUrl = `${entry.html}${chapterQuery}`
+
     const openLink = document.createElement("a")
     openLink.className = "intro-map-link"
-    openLink.href = entry.html
+    openLink.href = frameUrl
     openLink.target = "_blank"
     openLink.rel = "noopener"
     openLink.textContent = "Full screen \u2197"
@@ -98,11 +101,11 @@
 
     const frame = document.createElement("iframe")
     frame.className = "intro-map-frame"
-    frame.src = entry.html
+    frame.src = frameUrl
     frame.title = chapterTitle || entry.title
     frame.loading = "lazy"
     frame.setAttribute("sandbox", "allow-scripts allow-same-origin")
-    framesByPath.set(entry.html, frame)
+    framesByPath.set(frameUrl, frame)
 
     const aspect = entry.width && entry.height ? entry.height / entry.width : 0.72
     const syncFallbackHeight = () => {
@@ -358,25 +361,55 @@
 
     document.body.classList.add("intro-has-stage")
 
-    // Pane cache keyed by asset.key (avoids reloading iframes when scrolling back and forth)
+    // Pane cache keyed by master HTML path so one single live iframe unmasks
+    // chapters in place via postMessage (0px shift, zero reload flicker).
     const panesByKey = new Map()
     let activeIdx = -1
     let staticMode = false
 
-    function ensurePane(asset) {
+    function paneKeyFor(asset) {
+      return asset.kind === "iframe" ? asset.html : asset.key
+    }
+
+    function sendChapterToFrame(record, chapterVal) {
+      if (!record || !record.iframe || !chapterVal) return
+      record.desiredChapter = chapterVal
+      try {
+        record.iframe.contentWindow?.postMessage(
+          { type: "intro-map-chapter", chapter: chapterVal },
+          window.location.origin,
+        )
+      } catch {}
+    }
+
+    function ensurePane(asset, initialChapter) {
       if (!asset) return null
-      if (panesByKey.has(asset.key)) return panesByKey.get(asset.key)
+      const pKey = paneKeyFor(asset)
+      if (panesByKey.has(pKey)) return panesByKey.get(pKey)
 
       const pane = document.createElement("div")
       pane.className = "intro-stage-pane"
       let iframe = null
       let img = null
+      const record = {
+        pane,
+        iframe: null,
+        img: null,
+        asset,
+        desiredChapter: initialChapter || asset.entry?.chapter || null,
+      }
 
       if (asset.kind === "iframe") {
+        const chParam = record.desiredChapter
+          ? `&chapter=${encodeURIComponent(record.desiredChapter)}`
+          : ""
         iframe = document.createElement("iframe")
-        iframe.src = `${asset.html}?stage=1`
+        iframe.src = `${asset.html}?stage=1${chParam}`
         iframe.title = asset.entry?.title || "Pathway map"
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin")
+        iframe.addEventListener("load", () => {
+          if (record.desiredChapter) sendChapterToFrame(record, record.desiredChapter)
+        })
         pane.appendChild(iframe)
 
         img = document.createElement("img")
@@ -393,23 +426,30 @@
         pane.appendChild(img)
       }
 
+      record.iframe = iframe
+      record.img = img
       viewport.appendChild(pane)
-      const record = { pane, iframe, img, asset }
-      panesByKey.set(asset.key, record)
+      panesByKey.set(pKey, record)
       return record
     }
 
-    function applyStaticMode(record) {
+    function applyStaticMode(record, ch) {
       if (!record) return
-      if (record.asset.kind !== "iframe") {
+      const asset = ch?.asset || record.asset
+      if (asset.kind !== "iframe") {
         staticBtn.style.display = "none"
         fullLink.style.display = "none"
         return
       }
+      const targetChapter = ch?.chapterNum ? Number(ch.chapterNum) : asset.entry?.chapter || null
+      const chQuery = targetChapter ? `?chapter=${encodeURIComponent(targetChapter)}` : ""
       staticBtn.style.display = ""
       fullLink.style.display = ""
-      fullLink.href = record.asset.html
+      fullLink.href = `${asset.html}${chQuery}`
       staticBtn.textContent = staticMode ? "Interactive" : "Static SVG"
+      if (record.img && asset.svgSrc && record.img.getAttribute("src") !== asset.svgSrc) {
+        record.img.src = asset.svgSrc
+      }
       if (record.iframe) record.iframe.style.display = staticMode ? "none" : "block"
       if (record.img) record.img.style.display = staticMode ? "block" : "none"
     }
@@ -429,22 +469,21 @@
         p.el.setAttribute("aria-current", p.idx === activePillIdx ? "true" : "false")
       }
 
-      const record = ensurePane(ch.asset)
+      const targetChapter = ch.chapterNum ? Number(ch.chapterNum) : ch.asset?.entry?.chapter || null
+      const record = ensurePane(ch.asset, targetChapter)
       for (const rec of panesByKey.values()) {
         rec.pane.classList.toggle("is-active", rec === record)
       }
-      applyStaticMode(record)
-
-      // Gently preload the next chapter's interactive map on desktop so transitions feel instant
-      if (window.innerWidth >= 1200 && idx + 1 < chapters.length && chapters[idx + 1].asset) {
-        ensurePane(chapters[idx + 1].asset)
+      if (record && ch.asset?.kind === "iframe" && targetChapter) {
+        sendChapterToFrame(record, targetChapter)
       }
+      applyStaticMode(record, ch)
     }
 
     staticBtn.addEventListener("click", () => {
       staticMode = !staticMode
       const ch = chapters[activeIdx]
-      if (ch && ch.asset) applyStaticMode(panesByKey.get(ch.asset.key))
+      if (ch && ch.asset) applyStaticMode(panesByKey.get(paneKeyFor(ch.asset)), ch)
     })
 
     // Deterministic scrollspy on a single viewport trigger line (35% from top) — zero flicker

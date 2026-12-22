@@ -183,3 +183,72 @@ html.is-stage svg.intro-main-svg {
   max-height: 100% !important;
   display: block !important;
 }
+
+/* ============================================================================
+   Progressive Chapter Masking (single master SVG per Intro family, 0px shift)
+   ============================================================================ */
+html.intro-mask-active .intro-mask-node,
+html.intro-mask-active .intro-mask-edge,
+html.intro-mask-active .intro-mask-region {
+  transition: opacity 260ms ease;
+}
+
+html.intro-mask-instant .intro-mask-node,
+html.intro-mask-instant .intro-mask-edge,
+html.intro-mask-instant .intro-mask-region {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-mask-active .intro-mask-node,
+  html.intro-mask-active .intro-mask-edge,
+  html.intro-mask-active .intro-mask-region {
+    transition: none !important;
+  }
+}
+
+html.intro-mask-active .intro-mask-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.intro-mask-active .intro-mask-pip-hidden {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.intro-mask-active .intro-mask-new .edge-visual {
+  opacity: 1 !important;
+}
+
+html.intro-mask-active .intro-mask-visible {
+  opacity: 1 !important;
+}
+
+html.intro-mask-active.intro-mask-focus .intro-mask-settled {
+  opacity: 0.42 !important;
+}
+
+html.intro-mask-active.intro-mask-focus .intro-mask-settled:hover {
+  opacity: 1 !important;
+}
+
+html.intro-mask-active.intro-mask-focus .intro-mask-new {
+  opacity: 1 !important;
+}
+
+/* Force clean vector HGNC mode during static SVG export */
+html.intro-force-hgnc image[data-gene],
+html.intro-force-hgnc .portrait-view,
+html.intro-force-hgnc .icon-fallback,
+html.intro-force-hgnc .intro-hgnc-sub {
+  display: none !important;
+}
+
+html.intro-force-hgnc .hgnc-box,
+html.intro-force-hgnc .hgnc-view,
+html.intro-force-hgnc .intro-hgnc-box {
+  display: inline !important;
+  opacity: 1 !important;
+}
