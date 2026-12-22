@@ -33,7 +33,9 @@
 }
 
 .intro-map-title {
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 0.78rem;
+  opacity: 0.88;
   min-width: 0;
 }
 
@@ -42,6 +44,7 @@
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .intro-map-btn,

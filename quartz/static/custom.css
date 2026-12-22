@@ -141,7 +141,7 @@
     font-synthesis: none;
     font-size: 19px;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.44;
   }
 
   /* Dark Academia OKLCH Color System - 2025 */
@@ -308,12 +308,13 @@
  */
   .markdown-preview-view.markdown-rendered {
     /*
-   * Editorial rhythm contract. Keep these values explicit: inline furniture
-   * must not be able to renegotiate the height or spacing of a prose block.
-  */
-    --essay-leading: 1.85rem;
-    --essay-block-gap: 0.7em;
-    --essay-caption-gap: 0.35em;
+   * Editorial rhythm contract (LessWrong-matched reading proportions:
+   * ~1.43 line-height with ~1.05em paragraph breaks so lines stay tightly
+   * grouped inside each paragraph while paragraph breaks read clearly).
+   */
+    --essay-leading: 1.44em;
+    --essay-block-gap: 1.05em;
+    --essay-caption-gap: 0.45em;
     display: flex;
     flex-direction: column;
     gap: var(--essay-block-gap);
@@ -322,19 +323,35 @@
     text-rendering: optimizeLegibility;
   }
 
-  .markdown-preview-view.markdown-rendered > * {
+  .markdown-preview-view.markdown-rendered > *,
+  .markdown-preview-view.markdown-rendered > .draft-locked > * {
     margin: 0;
   }
 
-  .markdown-preview-view.markdown-rendered > :is(h1, h2, h3, h4, h5, h6) {
-    padding-top: 0.55em;
+  .markdown-preview-view.markdown-rendered > :is(h1, h2),
+  .markdown-preview-view.markdown-rendered > .draft-locked > :is(h1, h2) {
+    padding-top: 0.85em;
+    line-height: 1.25;
+  }
+
+  .markdown-preview-view.markdown-rendered > h3,
+  .markdown-preview-view.markdown-rendered > .draft-locked > h3 {
+    padding-top: 0.6em;
+    line-height: 1.3;
+  }
+
+  .markdown-preview-view.markdown-rendered > :is(h4, h5, h6),
+  .markdown-preview-view.markdown-rendered > .draft-locked > :is(h4, h5, h6) {
+    padding-top: 0.4em;
+    line-height: 1.35;
   }
 
   .markdown-preview-view.markdown-rendered > :is(h1, h2):first-child {
     padding-top: 0;
   }
 
-  .markdown-preview-view.markdown-rendered > hr {
+  .markdown-preview-view.markdown-rendered > hr,
+  .markdown-preview-view.markdown-rendered > .draft-locked > hr {
     padding-top: 0.5em;
   }
 
@@ -445,7 +462,7 @@
   .markdown-preview-view.markdown-rendered :is(ul, ol) {
     display: block;
     list-style: revert;
-    padding-inline-start: 1.6em;
+    padding-inline-start: 1.9em;
   }
 
   .markdown-preview-view.markdown-rendered li {
@@ -455,16 +472,28 @@
 
   /* One owner of list-item separation: adjacent sibling top margin only. */
   .markdown-preview-view.markdown-rendered :is(ul, ol) > li + li {
-    margin-top: 0.4em;
+    margin-top: 0.36em;
   }
 
-  /* Title + nested list inside one li: one gap between consecutive children. */
+  /* Title + nested list or multi-paragraph items inside one li. */
   .markdown-preview-view.markdown-rendered li > * + * {
-    margin-top: 0.35em;
+    margin-top: 0.5em;
   }
 
   .markdown-preview-view.markdown-rendered :is(ul, ol) :is(ul, ol) > li + li {
     margin-top: 0.28em;
+  }
+
+  /* LessWrong-matched blockquote breathing room and internal paragraph rhythm */
+  .markdown-preview-view.markdown-rendered blockquote:not(.callout) {
+    padding: 0.7em 0 0.7em 1.05em;
+    border-left: 3px solid var(--lightgray);
+  }
+
+  .markdown-preview-view.markdown-rendered blockquote:not(.callout) > * + *,
+  .markdown-preview-view.markdown-rendered .callout-content > * + *,
+  .markdown-preview-view.markdown-rendered .callout-content-inner > * + * {
+    margin-top: 0.85em;
   }
 
   .draft-warning-wrap {
@@ -1911,7 +1940,9 @@
     display: none;
   }
   .draft-unlocked .draft-locked {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: var(--essay-block-gap, 1.05em);
   }
   /* draftGate.inline.ts adds .draft-unlocked for supporters and the admin. */
   body.draft-unlocked #draft-cta.icono-card.icono-guest-login-card {

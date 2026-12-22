@@ -23,6 +23,19 @@ test("intro-maps shared runtime, stylesheets, and manifest exist with zero local
     "icons/ directory must not duplicate Iconoplasm CDN portraits into git",
   )
   assert.ok(entries.length >= 33, `expected at least 33 manifest entries, found ${entries.length}`)
+
+  const runtimeJs = fs.readFileSync(path.join(STATIC_DIR, "runtime.js"), "utf8")
+  assert.equal(
+    runtimeJs.includes("intro-icono-link"),
+    false,
+    "runtime.js must not inject a hover-mutating top-left link that shifts map headers",
+  )
+  const embedJs = fs.readFileSync(path.join(STATIC_DIR, "embed.js"), "utf8")
+  assert.equal(
+    embedJs.includes("interactive viewer"),
+    false,
+    "embed.js should use the dynamic chapter heading rather than verbose boilerplate",
+  )
 })
 
 test("every manifest entry has valid interactive HTML, static SVG, small.webp CDN portraits, and zero syntax errors", () => {

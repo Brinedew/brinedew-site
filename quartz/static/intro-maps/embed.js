@@ -31,6 +31,24 @@
     }
   })
 
+  function findChapterHeading(el) {
+    const scope = el.closest("article") || document.body
+    const headings = Array.from(scope.querySelectorAll("h2, h3"))
+    let nearestH2 = null
+    let nearestH3 = null
+    for (const h of headings) {
+      if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        if (h.tagName === "H2") nearestH2 = h
+        else nearestH3 = h
+      }
+    }
+    const chosen = nearestH2 || nearestH3
+    if (!chosen) return ""
+    const clone = chosen.cloneNode(true)
+    clone.querySelectorAll('a[role="anchor"], .header-anchor').forEach((a) => a.remove())
+    return (clone.textContent || "").replace(/\s+/g, " ").trim()
+  }
+
   function enhanceTarget(el, manifest) {
     if (!el || el.dataset.introMapChecked === "1") return
     el.dataset.introMapChecked = "1"
@@ -41,15 +59,20 @@
     const entry = manifest[key]
     if (!entry || !entry.interactive || !entry.html) return
 
+    const chapterTitle = findChapterHeading(el)
+
     const wrap = document.createElement("div")
     wrap.className = "intro-map-wrap"
 
     const bar = document.createElement("div")
     bar.className = "intro-map-bar"
 
-    const title = document.createElement("span")
-    title.className = "intro-map-title"
-    title.textContent = `${entry.title} — interactive viewer`
+    if (chapterTitle) {
+      const title = document.createElement("span")
+      title.className = "intro-map-title"
+      title.textContent = chapterTitle
+      bar.append(title)
+    }
 
     const actions = document.createElement("div")
     actions.className = "intro-map-actions"
@@ -57,22 +80,22 @@
     const toggle = document.createElement("button")
     toggle.type = "button"
     toggle.className = "intro-map-btn"
-    toggle.textContent = "Show static SVG"
+    toggle.textContent = "Static SVG"
 
     const openLink = document.createElement("a")
     openLink.className = "intro-map-link"
     openLink.href = entry.html
     openLink.target = "_blank"
     openLink.rel = "noopener"
-    openLink.textContent = "Open full screen"
+    openLink.textContent = "Full screen \u2197"
 
     actions.append(toggle, openLink)
-    bar.append(title, actions)
+    bar.append(actions)
 
     const frame = document.createElement("iframe")
     frame.className = "intro-map-frame"
     frame.src = entry.html
-    frame.title = entry.title
+    frame.title = chapterTitle || entry.title
     frame.loading = "lazy"
     frame.setAttribute("sandbox", "allow-scripts allow-same-origin")
     framesByPath.set(entry.html, frame)
@@ -106,7 +129,7 @@
       interactive = !interactive
       frame.style.display = interactive ? "block" : "none"
       el.style.display = interactive ? "none" : "block"
-      toggle.textContent = interactive ? "Show static SVG" : "Show interactive map"
+      toggle.textContent = interactive ? "Static SVG" : "Interactive"
     })
   }
 
