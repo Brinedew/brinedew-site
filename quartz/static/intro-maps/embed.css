@@ -195,7 +195,7 @@ body.draft-unlocked .intro-stage.draft-locked {
       "grid-sidebar-left grid-header grid-sidebar-right"
       "grid-sidebar-left grid-center grid-sidebar-right"
       "grid-intro-stage grid-intro-stage grid-intro-stage"
-      "grid-footer grid-footer grid-footer";
+      ". grid-footer .";
   }
 
   body.intro-has-stage .intro-stage {
@@ -366,12 +366,10 @@ body.draft-unlocked .intro-stage.draft-locked {
   }
 
   body.intro-has-stage .intro-stage-after {
-    max-width: 660px;
-    margin: 2.5rem auto 0;
+    margin: 2rem 0 1.25rem;
   }
 
   body.intro-has-stage .page > #quartz-body > footer {
-    max-width: 660px;
-    margin: 1rem auto 2rem;
+    margin-top: 0.5rem;
   }
 }
