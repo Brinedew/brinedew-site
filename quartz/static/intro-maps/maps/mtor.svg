@@ -77,16 +77,16 @@
       <path class="im-edge-path" d="M 262.0 97.0 L 262.0 134.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="PIK3CA" data-to="pip2_pip3" data-kind="activate" data-tip="PIK3CA phosphorylates membrane PIP2 into active PIP3 to establish a local recruitment patch.">
-      <path class="im-edge-hit" d="M 317.5 206.0 L 335.8 206.0 Q 344.8 206.0 344.8 197.0 L 344.8 98.5 Q 344.8 89.5 353.8 89.5 L 372.0 89.5"/>
-      <path class="im-edge-path" d="M 317.5 206.0 L 335.8 206.0 Q 344.8 206.0 344.8 197.0 L 344.8 98.5 Q 344.8 89.5 353.8 89.5 L 372.0 89.5" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+      <path class="im-edge-hit" d="M 317.5 206.0 L 335.8 206.0 Q 344.8 206.0 344.8 197.0 L 344.8 85.0 Q 344.8 76.0 353.8 76.0 L 372.0 76.0"/>
+      <path class="im-edge-path" d="M 317.5 206.0 L 335.8 206.0 Q 344.8 206.0 344.8 197.0 L 344.8 85.0 Q 344.8 76.0 353.8 76.0 L 372.0 76.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="pip2_pip3" data-to="AKT1" data-kind="activate" data-tip="Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation.">
       <path class="im-edge-hit" d="M 430.0 97.0 L 430.0 134.0"/>
       <path class="im-edge-path" d="M 430.0 97.0 L 430.0 134.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="PTEN" data-to="pip2_pip3" data-kind="inhibit" data-tip="PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent.">
-      <path class="im-edge-hit" d="M 646.0 78.0 L 646.0 69.0 Q 646.0 62.5 639.5 62.5 L 488.0 62.5"/>
-      <path class="im-edge-path" d="M 646.0 78.0 L 646.0 69.0 Q 646.0 62.5 639.5 62.5 L 488.0 62.5" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+      <path class="im-edge-hit" d="M 590.5 150.0 L 548.3 150.0 Q 539.3 150.0 539.3 141.0 L 539.3 85.0 Q 539.3 76.0 530.3 76.0 L 488.0 76.0"/>
+      <path class="im-edge-path" d="M 590.5 150.0 L 548.3 150.0 Q 539.3 150.0 539.3 141.0 L 539.3 85.0 Q 539.3 76.0 530.3 76.0 L 488.0 76.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
     </g>
     <g class="im-edge" data-from="AKT1" data-to="TSC2" data-kind="inhibit" data-tip="Active AKT1 phosphorylates TSC2 and evicts it from the lysosome, freeing RHEB to load GTP.">
       <path class="im-edge-hit" d="M 485.5 206.0 L 510.8 206.0 Q 519.8 206.0 519.8 215.0 L 519.8 361.0 Q 519.8 370.0 528.8 370.0 L 590.5 370.0"/>
@@ -113,8 +113,8 @@
       <path class="im-edge-path" d="M 590.5 424.0 L 485.5 424.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
     </g>
     <g class="im-edge" data-from="RHEB" data-to="MTOR" data-kind="activate" data-tip="GTP-bound RHEB contacts lysosome-docked MTOR to twist its catalytic cleft open.">
-      <path class="im-edge-hit" d="M 374.5 424.0 L 317.5 424.0"/>
-      <path class="im-edge-path" d="M 374.5 424.0 L 317.5 424.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+      <path class="im-edge-hit" d="M 374.5 406.0 L 317.5 406.0"/>
+      <path class="im-edge-path" d="M 374.5 406.0 L 317.5 406.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="MTOR" data-to="RPS6KB1" data-kind="activate" data-tip="Active MTOR phosphorylates RPS6KB1 to drive ribosome production and upward negative feedback.">
       <path class="im-edge-hit" d="M 226.0 496.0 L 226.0 603.0 Q 226.0 612.0 217.0 612.0 L 155.5 612.0"/>
@@ -125,24 +125,24 @@
       <path class="im-edge-path" d="M 298.0 496.0 L 298.0 546.7 Q 298.0 555.7 307.0 555.7 L 359.0 555.7 Q 368.0 555.7 368.0 564.7 L 368.0 608.0 Q 368.0 612.0 372.0 612.0 L 382.5 612.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
     </g>
     <g class="im-edge" data-from="EIF4EBP1" data-to="EIF4E" data-kind="inhibit" data-tip="Unphosphorylated EIF4EBP1 binds and clamps EIF4E shut to restrain proliferative and SASP translation.">
-      <path class="im-edge-hit" d="M 382.5 666.0 L 353.5 666.0"/>
-      <path class="im-edge-path" d="M 382.5 666.0 L 353.5 666.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+      <path class="im-edge-hit" d="M 382.5 648.0 L 353.5 648.0"/>
+      <path class="im-edge-path" d="M 382.5 648.0 L 353.5 648.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
     </g>
     <g class="im-edge" data-from="MTOR" data-to="TFEB" data-kind="inhibit" data-tip="MTOR phosphorylates TFEB at the lysosome to strand it outside the nucleus and suppress lysosome biogenesis.">
-      <path class="im-edge-hit" d="M 317.5 478.0 L 331.5 478.0 Q 340.5 478.0 340.5 487.0 L 340.5 535.7 Q 340.5 544.7 349.5 544.7 L 538.0 544.7 Q 547.0 544.7 547.0 553.7 L 547.0 603.0 Q 547.0 612.0 556.0 612.0 L 600.5 612.0"/>
-      <path class="im-edge-path" d="M 317.5 478.0 L 331.5 478.0 Q 340.5 478.0 340.5 487.0 L 340.5 535.7 Q 340.5 544.7 349.5 544.7 L 538.0 544.7 Q 547.0 544.7 547.0 553.7 L 547.0 603.0 Q 547.0 612.0 556.0 612.0 L 600.5 612.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+      <path class="im-edge-hit" d="M 317.5 442.0 L 331.5 442.0 Q 340.5 442.0 340.5 451.0 L 340.5 535.7 Q 340.5 544.7 349.5 544.7 L 538.0 544.7 Q 547.0 544.7 547.0 553.7 L 547.0 603.0 Q 547.0 612.0 556.0 612.0 L 600.5 612.0"/>
+      <path class="im-edge-path" d="M 317.5 442.0 L 331.5 442.0 Q 340.5 442.0 340.5 451.0 L 340.5 535.7 Q 340.5 544.7 349.5 544.7 L 538.0 544.7 Q 547.0 544.7 547.0 553.7 L 547.0 603.0 Q 547.0 612.0 556.0 612.0 L 600.5 612.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
     </g>
     <g class="im-edge" data-from="MTOR" data-to="ULK1" data-kind="inhibit" data-tip="MTOR places an inhibitory phosphate on ULK1 so autophagy cannot run concurrently with biomass growth.">
-      <path class="im-edge-hit" d="M 317.5 460.0 L 342.5 460.0 Q 351.5 460.0 351.5 469.0 L 351.5 524.7 Q 351.5 533.7 360.5 533.7 L 881.0 533.7 Q 890.0 533.7 890.0 542.7 L 890.0 578.0"/>
-      <path class="im-edge-path" d="M 317.5 460.0 L 342.5 460.0 Q 351.5 460.0 351.5 469.0 L 351.5 524.7 Q 351.5 533.7 360.5 533.7 L 881.0 533.7 Q 890.0 533.7 890.0 542.7 L 890.0 578.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+      <path class="im-edge-hit" d="M 317.5 424.0 L 342.5 424.0 Q 351.5 424.0 351.5 433.0 L 351.5 524.7 Q 351.5 533.7 360.5 533.7 L 881.0 533.7 Q 890.0 533.7 890.0 542.7 L 890.0 578.0"/>
+      <path class="im-edge-path" d="M 317.5 424.0 L 342.5 424.0 Q 351.5 424.0 351.5 433.0 L 351.5 524.7 Q 351.5 533.7 360.5 533.7 L 881.0 533.7 Q 890.0 533.7 890.0 542.7 L 890.0 578.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
     </g>
     <g class="im-edge" data-from="RPS6KB1" data-to="receptor_coupling" data-kind="inhibit" data-tip="Damped negative feedback: RPS6KB1 phosphorylates receptor adaptors to cap runaway growth amplification.">
-      <path class="im-edge-hit" d="M 44.5 666.0 L 35.5 666.0 Q 30.5 666.0 30.5 661.0 L 30.5 50.0 Q 30.5 41.0 39.5 41.0 L 222.5 41.0 Q 226.0 41.0 226.0 44.5 L 226.0 55.0"/>
-      <path class="im-edge-path" d="M 44.5 666.0 L 35.5 666.0 Q 30.5 666.0 30.5 661.0 L 30.5 50.0 Q 30.5 41.0 39.5 41.0 L 222.5 41.0 Q 226.0 41.0 226.0 44.5 L 226.0 55.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-bar-ochre)"/>
+      <path class="im-edge-hit" d="M 44.5 666.0 L 35.5 666.0 Q 30.5 666.0 30.5 661.0 L 30.5 50.0 Q 30.5 41.0 39.5 41.0 L 240.5 41.0 Q 244.0 41.0 244.0 44.5 L 244.0 55.0"/>
+      <path class="im-edge-path" d="M 44.5 666.0 L 35.5 666.0 Q 30.5 666.0 30.5 661.0 L 30.5 50.0 Q 30.5 41.0 39.5 41.0 L 240.5 41.0 Q 244.0 41.0 244.0 44.5 L 244.0 55.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-bar-ochre)"/>
     </g>
     <g class="im-edge" data-from="RPS6KB1" data-to="g1_biomass" data-kind="activate" data-tip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold.">
-      <path class="im-edge-hit" d="M 140.0 738.0 L 140.0 793.8 Q 140.0 801.3 147.5 801.3 L 149.5 801.3 Q 157.0 801.3 157.0 808.7 L 157.0 933.0"/>
-      <path class="im-edge-path" d="M 140.0 738.0 L 140.0 793.8 Q 140.0 801.3 147.5 801.3 L 149.5 801.3 Q 157.0 801.3 157.0 808.7 L 157.0 933.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+      <path class="im-edge-hit" d="M 60.0 738.0 L 60.0 795.8 Q 60.0 804.8 69.0 804.8 L 148.0 804.8 Q 157.0 804.8 157.0 813.8 L 157.0 933.0"/>
+      <path class="im-edge-path" d="M 60.0 738.0 L 60.0 795.8 Q 60.0 804.8 69.0 804.8 L 148.0 804.8 Q 157.0 804.8 157.0 813.8 L 157.0 933.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="EIF4E" data-to="g1_biomass" data-kind="activate" data-tip="Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression.">
       <path class="im-edge-hit" d="M 242.5 666.0 L 184.0 666.0 Q 175.0 666.0 175.0 675.0 L 175.0 933.0"/>
@@ -157,16 +157,16 @@
       <path class="im-edge-path" d="M 711.5 666.0 L 743.0 666.0 Q 752.0 666.0 752.0 675.0 L 752.0 865.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
     </g>
     <g class="im-edge" data-from="EIF4E" data-to="senescent_sasp" data-kind="activate" data-tip="Sustained cap-dependent translation during cell-cycle arrest converts reversible pause into tissue-aging inflammatory SASP.">
-      <path class="im-edge-hit" d="M 334.0 738.0 L 334.0 855.0 Q 334.0 864.0 343.0 864.0 L 691.3 864.0 Q 700.3 864.0 700.3 873.0 L 700.3 933.5 Q 700.3 942.5 709.3 942.5 L 726.0 942.5"/>
-      <path class="im-edge-path" d="M 334.0 738.0 L 334.0 855.0 Q 334.0 864.0 343.0 864.0 L 691.3 864.0 Q 700.3 864.0 700.3 873.0 L 700.3 933.5 Q 700.3 942.5 709.3 942.5 L 726.0 942.5" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-ochre)"/>
+      <path class="im-edge-hit" d="M 353.5 666.0 L 362.5 666.0 Q 368.0 666.0 368.0 671.5 L 368.0 775.5 Q 368.0 784.5 377.0 784.5 L 691.3 784.5 Q 700.3 784.5 700.3 793.5 L 700.3 947.0 Q 700.3 956.0 709.3 956.0 L 726.0 956.0"/>
+      <path class="im-edge-path" d="M 353.5 666.0 L 362.5 666.0 Q 368.0 666.0 368.0 671.5 L 368.0 775.5 Q 368.0 784.5 377.0 784.5 L 691.3 784.5 Q 700.3 784.5 700.3 793.5 L 700.3 947.0 Q 700.3 956.0 709.3 956.0 L 726.0 956.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="g1_biomass" data-to="CDK4" data-kind="activate" data-tip="Accumulated D-type cyclins and G1 mass assemble and activate nuclear CDK4 complexes.">
       <path class="im-edge-hit" d="M 204.0 956.0 L 318.5 956.0"/>
       <path class="im-edge-path" d="M 204.0 956.0 L 318.5 956.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="CDK4" data-to="RB1" data-kind="inhibit" data-tip="Active CDK4 phosphorylates RB1, dismantling its pocket-domain clamp over E2F1.">
-      <path class="im-edge-hit" d="M 410.0 1028.0 L 410.0 1045.0 Q 410.0 1054.0 419.0 1054.0 L 577.0 1054.0 Q 586.0 1054.0 586.0 1063.0 L 586.0 1080.0"/>
-      <path class="im-edge-path" d="M 410.0 1028.0 L 410.0 1045.0 Q 410.0 1054.0 419.0 1054.0 L 577.0 1054.0 Q 586.0 1054.0 586.0 1063.0 L 586.0 1080.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+      <path class="im-edge-hit" d="M 429.5 956.0 L 489.0 956.0 Q 498.0 956.0 498.0 965.0 L 498.0 1089.0 Q 498.0 1098.0 507.0 1098.0 L 566.5 1098.0"/>
+      <path class="im-edge-path" d="M 429.5 956.0 L 489.0 956.0 Q 498.0 956.0 498.0 965.0 L 498.0 1089.0 Q 498.0 1098.0 507.0 1098.0 L 566.5 1098.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
     </g>
     <g class="im-edge" data-from="RB1" data-to="E2F1" data-kind="inhibit" data-tip="Hypophosphorylated RB1 sequesters E2F1 to lock quiescent cells out of S-phase replication.">
       <path class="im-edge-hit" d="M 566.5 1152.0 L 429.5 1152.0"/>
@@ -177,24 +177,24 @@
       <path class="im-edge-path" d="M 318.5 1152.0 L 204.0 1152.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="dna_replication" data-to="dna_lesions" data-kind="activate" data-tip="Each round of DNA copying fixes transient lesions into permanent somatic mutations and replication stress.">
-      <path class="im-edge-hit" d="M 130.0 1129.0 L 130.0 1120.0 Q 130.0 1115.0 125.0 1115.0 L 51.0 1115.0 Q 42.0 1115.0 42.0 1124.0 L 42.0 1236.0 Q 42.0 1245.0 51.0 1245.0 L 765.3 1245.0 Q 774.3 1245.0 774.3 1236.0 L 774.3 1124.0 Q 774.3 1115.0 783.3 1115.0 L 896.5 1115.0 Q 900.0 1115.0 900.0 1118.5 L 900.0 1129.0"/>
-      <path class="im-edge-path" d="M 130.0 1129.0 L 130.0 1120.0 Q 130.0 1115.0 125.0 1115.0 L 51.0 1115.0 Q 42.0 1115.0 42.0 1124.0 L 42.0 1236.0 Q 42.0 1245.0 51.0 1245.0 L 765.3 1245.0 Q 774.3 1245.0 774.3 1236.0 L 774.3 1124.0 Q 774.3 1115.0 783.3 1115.0 L 896.5 1115.0 Q 900.0 1115.0 900.0 1118.5 L 900.0 1129.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-ochre)"/>
+      <path class="im-edge-hit" d="M 130.0 1175.0 L 130.0 1236.0 Q 130.0 1245.0 139.0 1245.0 L 891.0 1245.0 Q 900.0 1245.0 900.0 1236.0 L 900.0 1175.0"/>
+      <path class="im-edge-path" d="M 130.0 1175.0 L 130.0 1236.0 Q 130.0 1245.0 139.0 1245.0 L 891.0 1245.0 Q 900.0 1245.0 900.0 1236.0 L 900.0 1175.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-ochre)"/>
     </g>
     <g class="im-edge" data-from="dna_lesions" data-to="TP53" data-kind="activate" data-tip="DNA double-strand breaks and replication stress stabilize and activate nuclear TP53.">
-      <path class="im-edge-hit" d="M 936.0 1129.0 L 936.0 1058.0 Q 936.0 1049.0 927.0 1049.0 L 909.0 1049.0 Q 900.0 1049.0 900.0 1040.0 L 900.0 1028.0"/>
-      <path class="im-edge-path" d="M 936.0 1129.0 L 936.0 1058.0 Q 936.0 1049.0 927.0 1049.0 L 909.0 1049.0 Q 900.0 1049.0 900.0 1040.0 L 900.0 1028.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+      <path class="im-edge-hit" d="M 972.0 1129.0 L 972.0 1028.0"/>
+      <path class="im-edge-path" d="M 972.0 1129.0 L 972.0 1028.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
     </g>
     <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages.">
-      <path class="im-edge-hit" d="M 880.5 956.0 L 871.5 956.0 Q 865.3 956.0 865.3 962.3 L 865.3 982.0 Q 865.3 991.0 856.3 991.0 L 705.2 991.0 Q 696.2 991.0 696.2 982.0 L 696.2 964.2 Q 696.2 956.0 688.0 956.0 L 677.5 956.0"/>
-      <path class="im-edge-path" d="M 880.5 956.0 L 871.5 956.0 Q 865.3 956.0 865.3 962.3 L 865.3 982.0 Q 865.3 991.0 856.3 991.0 L 705.2 991.0 Q 696.2 991.0 696.2 982.0 L 696.2 964.2 Q 696.2 956.0 688.0 956.0 L 677.5 956.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+      <path class="im-edge-hit" d="M 880.5 1010.0 L 677.5 1010.0"/>
+      <path class="im-edge-path" d="M 880.5 1010.0 L 677.5 1010.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
     </g>
     <g class="im-edge" data-from="CDKN1A" data-to="CDK4" data-kind="inhibit" data-tip="CDKN1A binds and inhibits CDK4, locking RB1 active and shutting the cell cycle down.">
-      <path class="im-edge-hit" d="M 566.5 956.0 L 429.5 956.0"/>
-      <path class="im-edge-path" d="M 566.5 956.0 L 429.5 956.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+      <path class="im-edge-hit" d="M 566.5 938.0 L 429.5 938.0"/>
+      <path class="im-edge-path" d="M 566.5 938.0 L 429.5 938.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
     </g>
     <g class="im-edge" data-from="CDKN1A" data-to="senescent_sasp" data-kind="activate" data-tip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP.">
-      <path class="im-edge-hit" d="M 677.5 992.0 L 698.2 992.0 Q 707.2 992.0 707.2 983.0 L 707.2 964.3 Q 707.2 956.0 715.5 956.0 L 726.0 956.0"/>
-      <path class="im-edge-path" d="M 677.5 992.0 L 698.2 992.0 Q 707.2 992.0 707.2 983.0 L 707.2 964.3 Q 707.2 956.0 715.5 956.0 L 726.0 956.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+      <path class="im-edge-hit" d="M 677.5 992.0 L 747.5 992.0 Q 752.0 992.0 752.0 987.5 L 752.0 977.0"/>
+      <path class="im-edge-path" d="M 677.5 992.0 L 747.5 992.0 Q 752.0 992.0 752.0 987.5 L 752.0 977.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
     </g>
   </g>
   <g class="im-node-layer">

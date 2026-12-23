@@ -164,7 +164,16 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
         const y = Number(attr(rectTag, "y"))
         const w = Number(attr(rectTag, "width"))
         const h = Number(attr(rectTag, "height"))
-        nodeRects.set(id, { x, y, w, h, totalH: h, isConcept: true })
+        nodeRects.set(id, {
+          x,
+          y,
+          w,
+          h,
+          totalH: h,
+          cx: x + w / 2,
+          cy: y + h / 2,
+          isConcept: true,
+        })
       } else {
         const imgTag = body.match(/<image\b[^>]*>/i)?.[0] || ""
         const x = Number(attr(imgTag, "x"))
@@ -213,6 +222,7 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
     const endpoints = []
     const straightSegs = []
     const arrowHeads = []
+    const unroundedEdges = []
     const colLabels = raw.match(/<text\b[^>]*class="im-col-label"[^>]*>/gi) || []
     assert.ok(
       colLabels.length >= 2,
@@ -276,7 +286,15 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
       if (lastSeg) corners.push([lastSeg[2], lastSeg[3]])
       assert.ok(startPt && firstSeg && lastSeg, `${file}: edge ${eid} missing start/end segment`)
 
-      // Departure stub MUST attach directly to the portrait/pill edge (<= 9px from art, NEVER to gene name or floating in mid-air!)
+      // True stadium/rounded-rect boundary distance for concept pills (rx = h/2) — prevents arrows floating off curved shoulders!
+      function distToStadium(pt, box) {
+        const rad = box.h / 2
+        const qx = Math.abs(pt[0] - box.cx) - (box.w / 2 - rad)
+        const qy = Math.abs(pt[1] - box.cy) - (box.h / 2 - rad)
+        return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad
+      }
+
+      // Departure stub MUST attach directly to the portrait/pill edge (<= 9px from art, NEVER to gene name or floating off a pill shoulder!)
       const srcBox = nodeRects.get(f)
       const dstBox = nodeRects.get(t)
       const outDir = outwardVec(startPt, srcBox)
@@ -286,11 +304,12 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
       )
       assert.ok(
         outDir[0] <= 9 &&
+          (!srcBox.isConcept || distToStadium(startPt, srcBox) <= 8.5) &&
           (srcBox.isConcept ||
             outDir[2] !== "bottom" ||
             (Math.abs(startPt[0] - srcBox.cx) >= srcBox.inkHalf + 5 &&
               Math.abs(startPt[0] - srcBox.cx) <= srcBox.w / 2 - 4)),
-        `${file}: edge ${eid} start (${startPt}) must attach directly to ${f} portrait outside name ink (side=${outDir[2]}, dist=${outDir[0].toFixed(1)}px)`,
+        `${file}: edge ${eid} start (${startPt}) must attach directly to ${f} art boundary outside name ink (side=${outDir[2]}, dist=${outDir[0].toFixed(1)}px)`,
       )
       const fdx = firstSeg[2] - firstSeg[0]
       const fdy = firstSeg[3] - firstSeg[1]
@@ -301,17 +320,18 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
         `${file}: edge ${eid} departure stub from ${f} (${outDir[2]}) must leave strictly outward >=9px (dx=${fdx.toFixed(1)}, dy=${fdy.toFixed(1)}, dotOut=${dotOut.toFixed(1)})`,
       )
 
-      // Arrival stub MUST attach directly to the portrait/pill edge (<= 9px from art, NEVER to gene name or floating in mid-air!)
+      // Arrival stub MUST attach directly to the portrait/pill edge (<= 9px from art, NEVER to gene name or floating off a pill shoulder!)
       const endPt = [lastSeg[2], lastSeg[3]]
       const inDir = outwardVec(endPt, dstBox)
       assert.ok(inDir, `${file}: edge ${eid} end point (${endPt}) lies inside target node ${t}`)
       assert.ok(
         inDir[0] <= 9 &&
+          (!dstBox.isConcept || distToStadium(endPt, dstBox) <= 8.5) &&
           (dstBox.isConcept ||
             inDir[2] !== "bottom" ||
             (Math.abs(endPt[0] - dstBox.cx) >= dstBox.inkHalf + 5 &&
               Math.abs(endPt[0] - dstBox.cx) <= dstBox.w / 2 - 4)),
-        `${file}: edge ${eid} end (${endPt}) must attach directly to ${t} portrait outside name ink (side=${inDir[2]}, dist=${inDir[0].toFixed(1)}px)`,
+        `${file}: edge ${eid} end (${endPt}) must attach directly to ${t} art boundary outside name ink (side=${inDir[2]}, dist=${inDir[0].toFixed(1)}px)`,
       )
       const ldx = lastSeg[2] - lastSeg[0]
       const ldy = lastSeg[3] - lastSeg[1]
@@ -336,7 +356,7 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
       }
       arrowHeads.push(headBox)
 
-      // Zero tiny S-jog kinks (< 10px unrounded corner-to-corner jog between two parallel same-direction runs)
+      // Zero avoidable short S-jogs (< 38px unrounded corner-to-corner jog between two parallel same-direction runs)
       for (let ci = 1; ci < corners.length - 2; ci++) {
         const p0 = corners[ci - 1]
         const p1 = corners[ci]
@@ -351,10 +371,12 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
           (Math.abs(pDx) < 0.5 && Math.abs(nDx) < 0.5 && pDy * nDy > 0) ||
           (Math.abs(pDy) < 0.5 && Math.abs(nDy) < 0.5 && pDx * nDx > 0)
         assert.ok(
-          !(sameDir && curLen < 10),
-          `${file}: edge ${eid} has tiny ${curLen.toFixed(1)}px S-jog kink`,
+          !(sameDir && curLen < 38),
+          `${file}: edge ${eid} has unnecessary ${curLen.toFixed(1)}px S-jog`,
         )
       }
+
+      unroundedEdges.push({ eid, from: f, to: t, pts: corners })
 
       // Zero edge segments may intersect ANY node portrait/pill box OR gene caption text box
       for (const [nid, box] of nodeRects.entries()) {
@@ -486,6 +508,90 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
             Math.min(Math.max(a.y1, a.y2), Math.max(b.y1, b.y2)) -
             Math.max(Math.min(a.y1, a.y2), Math.min(b.y1, b.y2))
           assert.ok(ov <= 6, `${file}: overlapping V segments ${a.eid} || ${b.eid}`)
+        }
+      }
+    }
+
+    // Zero unrounded collinear overlaps / kissing elbows (< 6px transverse) AND zero bend-on-crossing (< 9.5px from any interior corner)
+    for (let i = 0; i < unroundedEdges.length; i++) {
+      const A = unroundedEdges[i]
+      for (let j = i + 1; j < unroundedEdges.length; j++) {
+        const B = unroundedEdges[j]
+        for (let ia = 0; ia < A.pts.length - 1; ia++) {
+          const a1 = A.pts[ia]
+          const a2 = A.pts[ia + 1]
+          const aH = Math.abs(a1[1] - a2[1]) < 0.8
+          const aV = Math.abs(a1[0] - a2[0]) < 0.8
+          for (let ib = 0; ib < B.pts.length - 1; ib++) {
+            const b1 = B.pts[ib]
+            const b2 = B.pts[ib + 1]
+            const bH = Math.abs(b1[1] - b2[1]) < 0.8
+            const bV = Math.abs(b1[0] - b2[0]) < 0.8
+            if (aH && bH && Math.abs(a1[1] - b1[1]) < 6) {
+              const ov =
+                Math.min(Math.max(a1[0], a2[0]), Math.max(b1[0], b2[0])) -
+                Math.max(Math.min(a1[0], a2[0]), Math.min(b1[0], b2[0]))
+              assert.ok(
+                ov <= -2,
+                `${file}: unrounded collinear H overlap / kissing elbow ${A.eid} || ${B.eid} (ov=${ov.toFixed(1)}px)`,
+              )
+            }
+            if (aV && bV && Math.abs(a1[0] - b1[0]) < 6) {
+              const ov =
+                Math.min(Math.max(a1[1], a2[1]), Math.max(b1[1], b2[1])) -
+                Math.max(Math.min(a1[1], a2[1]), Math.min(b1[1], b2[1]))
+              assert.ok(
+                ov <= -2,
+                `${file}: unrounded collinear V overlap / kissing elbow ${A.eid} || ${B.eid} (ov=${ov.toFixed(1)}px)`,
+              )
+            }
+            if (aH && bV) {
+              const cx = b1[0]
+              const cy = a1[1]
+              if (
+                cx >= Math.min(a1[0], a2[0]) - 0.5 &&
+                cx <= Math.max(a1[0], a2[0]) + 0.5 &&
+                cy >= Math.min(b1[1], b2[1]) - 0.5 &&
+                cy <= Math.max(b1[1], b2[1]) + 0.5
+              ) {
+                const dA = Math.min(
+                  ia > 0 ? Math.abs(cx - a1[0]) : 999,
+                  ia < A.pts.length - 2 ? Math.abs(cx - a2[0]) : 999,
+                )
+                const dB = Math.min(
+                  ib > 0 ? Math.abs(cy - b1[1]) : 999,
+                  ib < B.pts.length - 2 ? Math.abs(cy - b2[1]) : 999,
+                )
+                assert.ok(
+                  Math.min(dA, dB) >= 9.5,
+                  `${file}: elbow-on-crossing ${A.eid} X ${B.eid} at (${cx.toFixed(0)},${cy.toFixed(0)}) dist=${Math.min(dA, dB).toFixed(1)}px`,
+                )
+              }
+            }
+            if (aV && bH) {
+              const cx = a1[0]
+              const cy = b1[1]
+              if (
+                cy >= Math.min(a1[1], a2[1]) - 0.5 &&
+                cy <= Math.max(a1[1], a2[1]) + 0.5 &&
+                cx >= Math.min(b1[0], b2[0]) - 0.5 &&
+                cx <= Math.max(b1[0], b2[0]) + 0.5
+              ) {
+                const dA = Math.min(
+                  ia > 0 ? Math.abs(cy - a1[1]) : 999,
+                  ia < A.pts.length - 2 ? Math.abs(cy - a2[1]) : 999,
+                )
+                const dB = Math.min(
+                  ib > 0 ? Math.abs(cx - b1[0]) : 999,
+                  ib < B.pts.length - 2 ? Math.abs(cx - b2[0]) : 999,
+                )
+                assert.ok(
+                  Math.min(dA, dB) >= 9.5,
+                  `${file}: elbow-on-crossing ${A.eid} X ${B.eid} at (${cx.toFixed(0)},${cy.toFixed(0)}) dist=${Math.min(dA, dB).toFixed(1)}px`,
+                )
+              }
+            }
+          }
         }
       }
     }
