@@ -1,8 +1,8 @@
 # `gene-chapters` Gemini Skill (Standardized for `brinedew.bio`)
 
 > Copy everything below the horizontal rule into Gemini Customize (`@gene-chapters`).
-> Downstream import command after downloading Canvas HTMLs:
-> `pnpm run import:intro-maps` (or `pnpm run sync:intro-map-portraits` to refresh Iconoplasm portrait hashes).
+> Downstream `brinedew.bio` pipeline (current single-master-SVG system — `import:intro-maps` was retired):
+> Build `quartz/static/intro-maps/maps/<fam>.svg` with `libavoid-js` + `.im-terr-layer` territory washes, register Chapter 2..N in `quartz/static/intro-maps/manifest.json`, run `node ./scripts/render-masked-svgs.mjs`, `node ./scripts/sync-intro-map-portraits.mjs --check`, and `node --test scripts/intro-maps.test.js`. See `C:\Users\Admin\.agents\skills\brinedew-wiki-writing\intro.md`.
 
 ---
 

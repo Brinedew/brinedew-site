@@ -326,7 +326,7 @@
     var mapId = (params.get("map") || "").replace(/[^a-z0-9-]/gi, "").toLowerCase()
     if (!mapId) return
     var wrap = document.getElementById("im-canvas-wrap")
-    window.__introMapReady = fetch("/static/intro-maps/maps/" + mapId + ".svg?v=2")
+    window.__introMapReady = fetch("/static/intro-maps/maps/" + mapId + ".svg?v=3")
       .then(function (r) {
         if (!r.ok) throw new Error("Failed to load SVG map: " + mapId)
         return r.text()

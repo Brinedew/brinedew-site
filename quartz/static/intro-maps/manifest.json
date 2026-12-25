@@ -368,5 +368,55 @@
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 9
+  },
+  "intro-notch-map-v2.svg": {
+    "title": "Notch Signaling",
+    "svg": "intro-notch-map-v2.svg",
+    "map": "notch",
+    "width": 1040,
+    "height": 1240,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=notch",
+    "chapter": 2
+  },
+  "intro-notch-map-v3.svg": {
+    "title": "Notch Signaling",
+    "svg": "intro-notch-map-v3.svg",
+    "map": "notch",
+    "width": 1040,
+    "height": 1240,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=notch",
+    "chapter": 3
+  },
+  "intro-notch-map-v4.svg": {
+    "title": "Notch Signaling",
+    "svg": "intro-notch-map-v4.svg",
+    "map": "notch",
+    "width": 1040,
+    "height": 1240,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=notch",
+    "chapter": 4
+  },
+  "intro-notch-map-v5.svg": {
+    "title": "Notch Signaling",
+    "svg": "intro-notch-map-v5.svg",
+    "map": "notch",
+    "width": 1040,
+    "height": 1240,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=notch",
+    "chapter": 5
+  },
+  "intro-notch-map-v6.svg": {
+    "title": "Notch Signaling",
+    "svg": "intro-notch-map-v6.svg",
+    "map": "notch",
+    "width": 1040,
+    "height": 1240,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=notch",
+    "chapter": 6
   }
 }

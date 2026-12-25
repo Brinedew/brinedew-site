@@ -44,6 +44,7 @@ for (const entry of Object.values(manifest)) {
 
 const STANDALONE_SVG_CSS = `
 svg { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
+.im-edge-halo { fill: none; }
 .im-edge-path { fill: none; opacity: 0.9; stroke-linecap: round; stroke-linejoin: round; }
 .im-col-label { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .im-comp-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: #64748b; }

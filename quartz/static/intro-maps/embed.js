@@ -1,5 +1,5 @@
 ;(() => {
-  const MANIFEST_URL = "/static/intro-maps/manifest.json?v=2"
+  const MANIFEST_URL = "/static/intro-maps/manifest.json?v=3"
   let manifestPromise = null
   const framesByPath = new Map()
 

@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1240" role="img" aria-label="Notch Signaling" data-title="Notch Signaling" data-max-chapter="6">
+  <defs>
+    <marker id="im-arr-rust" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c25934"/></marker>
+    <marker id="im-bar-rust" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c25934" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-ochre" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#b4651e"/></marker>
+    <marker id="im-bar-ochre" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b4651e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-teal" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#0f766e"/></marker>
+    <marker id="im-bar-teal" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#64748b"/></marker>
+    <marker id="im-bar-slate" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="30.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="178.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="356.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="512.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="64.0" y="316.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="278.0" y="316.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="492.0" y="316.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="696.0" y="316.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="888.0" y="316.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="492.0" y="544.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="888.0" y="544.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="64.0" y="792.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="278.0" y="792.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="696.0" y="792.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="888.0" y="792.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="278.0" y="1022.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="696.0" y="1022.0" width="102" height="136" rx="3"/></clipPath>
+  </defs>
+  <g class="im-bg-layer">
+    <rect x="14" y="14" width="618" height="1212" rx="12" fill="#f3faf8"/>
+    <text data-auto-slot="top-left" x="28" y="37" class="im-col-label" fill="#0f766e" text-anchor="start">SIGNALING</text>
+    <rect x="646" y="14" width="380" height="1212" rx="12" fill="#fdf5f3"/>
+    <text data-auto-slot="top-right" x="1012" y="37" class="im-col-label" fill="#b8432b" text-anchor="end">BRAKES &amp; RESET</text>
+  </g>
+  <g class="im-terr-layer">
+    <rect x="22" y="60" width="600" height="190" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="34" y="77" class="im-terr-label" fill="#0f5e59" text-anchor="start">Ligand pull</text>
+    <rect x="22" y="288" width="600" height="422" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="34" y="305" class="im-terr-label" fill="#0f5e59" text-anchor="start">Cleavage gate</text>
+    <rect x="662" y="288" width="348" height="422" rx="10" fill="#fae8e3"/>
+    <text data-auto-slot="top-left" x="674" y="305" class="im-terr-label" fill="#9a3412" text-anchor="start">Surface brake</text>
+    <rect x="22" y="762" width="600" height="446" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="34" y="779" class="im-terr-label" fill="#0f5e59" text-anchor="start">Gene switch</text>
+    <rect x="662" y="762" width="348" height="446" rx="10" fill="#fae8e3"/>
+    <text data-auto-slot="top-left" x="674" y="779" class="im-terr-label" fill="#9a3412" text-anchor="start">Signal reset</text>
+  </g>
+  <g class="im-divider-layer">
+    <line x1="14" y1="262" x2="1026" y2="262" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <line x1="14" y1="498" x2="1026" y2="498" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <line x1="14" y1="734" x2="1026" y2="734" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+  </g>
+  <g class="im-edge-layer">
+    <text data-auto-slot="left" x="28" y="54" class="im-comp-label" text-anchor="start">SENDING CELL</text>
+    <text data-auto-slot="left" x="28" y="255" class="im-comp-label" text-anchor="start">SENDING CELL</text>
+    <text data-auto-slot="left" x="28" y="278" class="im-comp-label" text-anchor="start">RECEIVING MEMBRANE &amp; GOLGI</text>
+    <text data-auto-slot="left" x="28" y="491" class="im-comp-label" text-anchor="start">RECEIVING MEMBRANE &amp; GOLGI</text>
+    <text data-auto-slot="left" x="28" y="514" class="im-comp-label" text-anchor="start">INTRAMEMBRANE &amp; ENDOSOMES</text>
+    <text data-auto-slot="left" x="28" y="727" class="im-comp-label" text-anchor="start">INTRAMEMBRANE &amp; ENDOSOMES</text>
+    <text data-auto-slot="left" x="28" y="750" class="im-comp-label" text-anchor="start">NUCLEUS</text>
+    <g class="im-edge" data-from="target-genes" data-to="HES1" data-kind="activate" data-tip="Notch target transcription produces the repressor protein HES1.">
+      <path class="im-edge-hit" d="M 192.0 1090.0 L 272.0 1090.0"/>
+      <path class="im-edge-path" d="M 192.0 1090.0 L 272.0 1090.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="sending-genes" data-to="DLL1" data-kind="activate" data-tip="Own sending genes sustain DLL1 synthesis in cells with low Notch activation.">
+      <path class="im-edge-hit" d="M 835.0 132.0 L 835.0 121.8 Q 835.0 97.8 811.2 94.9 L 430.8 49.2 Q 407.0 46.3 407.0 70.3 L 407.0 82.0"/>
+      <path class="im-edge-path" d="M 835.0 132.0 L 835.0 121.8 Q 835.0 97.8 811.2 94.9 L 430.8 49.2 Q 407.0 46.3 407.0 70.3 L 407.0 82.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="MIB1" data-to="DLL1" data-kind="activate" data-tip="MIB1 attaches ubiquitin chains to DLL1's intracellular tail to license endocytosis.">
+      <path class="im-edge-hit" d="M 286.0 156.0 L 350.0 156.0"/>
+      <path class="im-edge-path" d="M 286.0 156.0 L 350.0 156.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="EPN1" data-to="MIB1" data-kind="activate" data-tip="EPN1 reads ubiquitin tags on DLL1 and anchors the clathrin-actin pit generating pulling force.">
+      <path class="im-edge-hit" d="M 138.0 156.0 L 172.0 156.0"/>
+      <path class="im-edge-path" d="M 138.0 156.0 L 172.0 156.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="DLL1" data-to="NOTCH1" data-kind="activate" data-tip="Endocytic pulling on DLL1 transmits 4-12 pN of tension to unfold NOTCH1's extracellular lock.">
+      <path class="im-edge-hit" d="M 350.0 202.2 L 339.8 202.2 Q 315.8 202.2 314.1 226.1 L 312.3 250.4 Q 310.6 274.3 310.6 298.3 L 310.6 310.0"/>
+      <path class="im-edge-path" d="M 350.0 202.2 L 339.8 202.2 Q 315.8 202.2 314.1 226.1 L 312.3 250.4 Q 310.6 274.3 310.6 298.3 L 310.6 310.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="ADAM10" data-to="NOTCH1" data-kind="activate" data-tip="ADAM10 shears off the exposed outer stalk of NOTCH1 at site S2.">
+      <path class="im-edge-hit" d="M 172.0 384.0 L 272.0 384.0"/>
+      <path class="im-edge-path" d="M 172.0 384.0 L 272.0 384.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="NCSTN" data-to="PSEN1" data-kind="activate" data-tip="NCSTN blocks intact receptors and admits only trimmed NOTCH1 stubs into PSEN1.">
+      <path class="im-edge-hit" d="M 581.8 458.0 L 581.8 538.0"/>
+      <path class="im-edge-path" d="M 581.8 458.0 L 581.8 538.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="PSEN1" data-to="NOTCH1" data-kind="activate" data-tip="PSEN1 slices NOTCH1 inside the lipid bilayer (site S3) to release the intracellular tail.">
+      <path class="im-edge-hit" d="M 486.0 591.6 L 475.8 591.6 Q 451.8 591.6 448.1 567.9 L 425.4 421.3 Q 421.7 397.6 397.7 397.6 L 386.0 397.6"/>
+      <path class="im-edge-path" d="M 486.0 591.6 L 475.8 591.6 Q 451.8 591.6 448.1 567.9 L 425.4 421.3 Q 421.7 397.6 397.7 397.6 L 386.0 397.6" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="NOTCH1" data-to="MAML1" data-kind="activate" data-tip="Freed NOTCH1 tail enters the nucleus and nucleates the MAML1 coactivator complex.">
+      <path class="im-edge-hit" d="M 290.2 458.0 L 290.2 786.0"/>
+      <path class="im-edge-path" d="M 290.2 458.0 L 290.2 786.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="MAML1" data-to="RBPJ" data-kind="activate" data-tip="MAML1 binds the composite NOTCH1-RBPJ groove, locking the active complex onto DNA.">
+      <path class="im-edge-hit" d="M 272.0 860.0 L 172.0 860.0"/>
+      <path class="im-edge-path" d="M 272.0 860.0 L 172.0 860.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="RBPJ" data-to="target-genes" data-kind="activate" data-tip="Converted RBPJ-NOTCH1-MAML1 switches Target genes from repression to active transcription.">
+      <path class="im-edge-hit" d="M 76.2 934.0 L 76.2 1065.0"/>
+      <path class="im-edge-path" d="M 76.2 934.0 L 76.2 1065.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="HES1" data-to="sending-genes" data-kind="inhibit" data-tip="HES1 represses proneural activators driving Own sending genes, lowering DLL1 output.">
+      <path class="im-edge-hit" d="M 386.0 1128.1 L 396.2 1128.1 Q 420.2 1128.1 441.1 1139.8 L 499.6 1172.5 Q 538.0 1194.0 582.0 1194.0 L 870.0 1194.0 Q 914.0 1194.0 945.1 1162.9 L 978.9 1129.1 Q 1010.0 1098.0 1010.0 1054.0 L 1010.0 179.2 Q 1010.0 156.0 986.8 156.0 L 961.7 156.0 L 926.0 156.0"/>
+      <path class="im-edge-path" d="M 386.0 1128.1 L 396.2 1128.1 Q 420.2 1128.1 441.1 1139.8 L 499.6 1172.5 Q 538.0 1194.0 582.0 1194.0 L 870.0 1194.0 Q 914.0 1194.0 945.1 1162.9 L 978.9 1129.1 Q 1010.0 1098.0 1010.0 1054.0 L 1010.0 179.2 Q 1010.0 156.0 986.8 156.0 L 961.7 156.0 L 926.0 156.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-bar-teal)"/>
+    </g>
+  <g class="im-edge" data-from="MAML1" data-to="CDK8" data-kind="activate" data-tip="Active MAML1 recruits CDK8 directly into the chromatin-bound complex.">
+      <path class="im-edge-hit" d="M 386.0 835.5 L 690.0 835.5"/>
+      <path class="im-edge-path" d="M 386.0 835.5 L 690.0 835.5" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="CDK8" data-to="FBXW7" data-kind="activate" data-tip="CDK8 phosphorylates NOTCH1's destruction tail so FBXW7 recognizes and binds it.">
+      <path class="im-edge-hit" d="M 804.0 860.0 L 882.0 860.0"/>
+      <path class="im-edge-path" d="M 804.0 860.0 L 882.0 860.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-arr-rust)"/>
+    </g>
+  <g class="im-edge" data-from="FBXW7" data-to="NOTCH1" data-kind="inhibit" data-tip="FBXW7 ubiquitinates phosphorylated active NOTCH1 for proteasomal degradation.">
+      <path class="im-edge-hit" d="M 902.3 786.0 L 902.3 775.8 Q 902.3 751.8 878.3 751.4 L 569.5 746.2 Q 525.5 745.5 494.3 714.5 L 458.4 679.0 Q 427.2 648.0 426.1 604.0 L 422.3 457.0 Q 421.7 433.0 397.7 433.0 L 386.0 433.0"/>
+      <path class="im-edge-path" d="M 902.3 786.0 L 902.3 775.8 Q 902.3 751.8 878.3 751.4 L 569.5 746.2 Q 525.5 745.5 494.3 714.5 L 458.4 679.0 Q 427.2 648.0 426.1 604.0 L 422.3 457.0 Q 421.7 433.0 397.7 433.0 L 386.0 433.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="SPEN" data-to="RBPJ" data-kind="inhibit" data-tip="After NOTCH1 clears, SPEN re-binds RBPJ and recruits deacetylases to silence target loci.">
+      <path class="im-edge-hit" d="M 690.0 1110.4 L 679.8 1110.4 Q 655.5 1110.4 639.0 1092.5 L 567.8 1015.3 Q 538.0 983.0 494.0 983.0 L 286.1 983.0 Q 259.0 983.0 238.3 965.5 L 232.8 960.9 Q 215.8 946.5 212.1 924.6 L 211.7 922.7 Q 208.0 900.8 185.7 900.8 L 172.0 900.8"/>
+      <path class="im-edge-path" d="M 690.0 1110.4 L 679.8 1110.4 Q 655.5 1110.4 639.0 1092.5 L 567.8 1015.3 Q 538.0 983.0 494.0 983.0 L 286.1 983.0 Q 259.0 983.0 238.3 965.5 L 232.8 960.9 Q 215.8 946.5 212.1 924.6 L 211.7 922.7 Q 208.0 900.8 185.7 900.8 L 172.0 900.8" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="NUMB" data-to="ITCH" data-kind="activate" data-tip="NUMB diverts intact NOTCH1 into endosomes and recruits the E3 ligase ITCH.">
+      <path class="im-edge-hit" d="M 977.8 458.0 L 977.8 538.0"/>
+      <path class="im-edge-path" d="M 977.8 458.0 L 977.8 538.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-arr-rust)"/>
+    </g>
+  <g class="im-edge" data-from="ITCH" data-to="NOTCH1" data-kind="inhibit" data-tip="ITCH ubiquitinates intact NOTCH1, routing it to lysosomes before cleavage occurs.">
+      <path class="im-edge-hit" d="M 882.0 618.8 L 871.8 618.8 Q 847.8 618.8 825.9 609.0 L 678.6 542.8 Q 638.5 524.8 638.5 480.8 L 638.5 361.5 Q 638.5 335.0 619.8 316.3 L 618.2 314.7 Q 599.5 296.0 573.0 296.0 L 504.2 296.0 Q 466.0 296.0 444.7 327.8 L 435.0 342.3 Q 421.7 362.2 397.7 362.2 L 386.0 362.2"/>
+      <path class="im-edge-path" d="M 882.0 618.8 L 871.8 618.8 Q 847.8 618.8 825.9 609.0 L 678.6 542.8 Q 638.5 524.8 638.5 480.8 L 638.5 361.5 Q 638.5 335.0 619.8 316.3 L 618.2 314.7 Q 599.5 296.0 573.0 296.0 L 504.2 296.0 Q 466.0 296.0 444.7 327.8 L 435.0 342.3 Q 421.7 362.2 397.7 362.2 L 386.0 362.2" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="LFNG" data-to="NOTCH1" data-kind="activate" data-tip="LFNG adds sugars to NOTCH1 in the Golgi, boosting DLL1-driven cleavage.">
+      <path class="im-edge-hit" d="M 690.0 350.0 L 679.8 350.0 Q 655.8 350.0 645.0 328.6 L 638.0 314.6 Q 621.5 282.0 585.0 280.9 L 393.8 275.0 Q 369.8 274.3 369.8 298.3 L 369.8 310.0"/>
+      <path class="im-edge-path" d="M 690.0 350.0 L 679.8 350.0 Q 655.8 350.0 645.0 328.6 L 638.0 314.6 Q 621.5 282.0 585.0 280.9 L 393.8 275.0 Q 369.8 274.3 369.8 298.3 L 369.8 310.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="LFNG" data-to="JAG1" data-kind="inhibit" data-tip="LFNG glycosylation suppresses productive activation of NOTCH1 by JAG1.">
+      <path class="im-edge-hit" d="M 690.0 326.0 L 679.8 326.0 Q 655.0 326.0 655.0 301.2 L 655.0 165.3 Q 655.0 142.0 631.7 142.0 L 620.0 142.0"/>
+    <path class="im-edge-path" d="M 690.0 326.0 L 679.8 326.0 Q 655.0 326.0 655.0 301.2 L 655.0 165.3 Q 655.0 142.0 631.7 142.0 L 620.0 142.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="JAG1" data-to="NOTCH1" data-kind="activate" data-tip="JAG1 also engages and pulls NOTCH1 across the cell-cell gap.">
+      <path class="im-edge-hit" d="M 524.2 230.0 L 524.2 240.2 Q 524.2 264.2 500.2 265.5 L 363.2 273.0 Q 339.2 274.3 339.2 298.3 L 339.2 310.0"/>
+      <path class="im-edge-path" d="M 524.2 230.0 L 524.2 240.2 Q 524.2 264.2 500.2 265.5 L 363.2 273.0 Q 339.2 274.3 339.2 298.3 L 339.2 310.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  </g>
+  <g class="im-node-layer">
+    <g class="im-node" data-id="EPN1" data-kind="gene" data-label="EPN1" data-tone-color="#0f5e59" data-chapter="2" data-tip="EPN1: Endocytic adaptor that couples ubiquitinated DLL1 to clathrin- and actin-driven inward pulling.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f7/f7a6ed6379b04302cd08dc8a24e8ff40e4628b1b57b96d6984490977f0380dce/small.webp" x="30.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="EPN1"/>
+      </g>
+      <text x="81.0" y="239.5" class="im-gene-label">EPN1</text>
+    </g>
+    <g class="im-node" data-id="MIB1" data-kind="gene" data-label="MIB1" data-tone-color="#0f5e59" data-chapter="2" data-tip="MIB1: Sending-cell E3 ubiquitin ligase that tags DLL1's intracellular tail for active endocytosis.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f4/f4b022b8460f531c07ea49fc6ca7c4f1655ee575baf02f8c36f41f5dc2fc7c2c/small.webp" x="178.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="MIB1"/>
+      </g>
+      <text x="229.0" y="239.5" class="im-gene-label">MIB1</text>
+    </g>
+    <g class="im-node" data-id="DLL1" data-kind="gene" data-label="DLL1" data-tone-color="#0f5e59" data-chapter="2" data-tip="DLL1: Transmembrane Delta-like ligand pulled inward to unfold NOTCH1's mechanical lock across the gap.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/9a/9aaa4df42517d0267db5cffe0329ba1d5475f472edab5321f6b6932064befe96/small.webp" x="356.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="DLL1"/>
+      </g>
+      <text x="407.0" y="239.5" class="im-gene-label">DLL1</text>
+    </g>
+    <g class="im-node" data-id="JAG1" data-kind="gene" data-label="JAG1" data-tone-color="#0f5e59" data-chapter="6" data-tip="JAG1: Alternate Jagged-class ligand whose activation of NOTCH1 is attenuated by Golgi LFNG sugar tags.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/fa/fae2eef97f16bedbaa600575b3ee79a77b1299a9f2b110a2390e8f186d1bf713/small.webp" x="512.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="JAG1"/>
+      </g>
+      <text x="563.0" y="239.5" class="im-gene-label">JAG1</text>
+    </g>
+    <g class="im-node" data-id="sending-genes" data-kind="concept" data-label="Own sending genes" data-chapter="4" data-tip="Own sending genes: Proneural genes that drive DLL1 synthesis; repressed by HES1 to split neighboring cell fates.">
+      <rect x="750.0" y="138.0" width="170" height="36" rx="18.0" fill="#e3e9f0"/>
+      <text x="835.0" y="160.5" class="im-concept-label" fill="#334155">Own sending genes</text>
+    </g>
+    <g class="im-node" data-id="ADAM10" data-kind="gene" data-label="ADAM10" data-tone-color="#0f5e59" data-chapter="3" data-tip="ADAM10: Surface metalloprotease that makes the first (S2) cut after pulling force opens NOTCH1's lock.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/c0/c061f83e699b7aef123762502faea52ff643e32ef7b85bd5e9e4953f5def879b/small.webp" x="64.0" y="316.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="ADAM10"/>
+      </g>
+      <text x="115.0" y="467.5" class="im-gene-label">ADAM10</text>
+    </g>
+    <g class="im-node" data-id="NOTCH1" data-kind="gene" data-label="NOTCH1" data-tone-color="#0f5e59" data-chapter="2" data-tip="NOTCH1: Transmembrane receptor whose intracellular tail is cut free to act directly in the nucleus.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/6d/6d5697ca5edc52ee8574934b44810a603de159f9bb36b414d543abd9fa88d19e/small.webp" x="278.0" y="316.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="NOTCH1"/>
+      </g>
+      <text x="329.0" y="467.5" class="im-gene-label">NOTCH1</text>
+    </g>
+    <g class="im-node" data-id="NCSTN" data-kind="gene" data-label="NCSTN" data-tone-color="#0f5e59" data-chapter="3" data-tip="NCSTN: Extracellular gamma-secretase lid that excludes intact receptors and admits trimmed NOTCH1 stubs.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/a3/a3a04406f525c3427e3dbabdebcab8be5e6e831d12be2a7fb6891d74b8ee4efc/small.webp" x="492.0" y="316.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="NCSTN"/>
+      </g>
+      <text x="543.0" y="467.5" class="im-gene-label">NCSTN</text>
+    </g>
+    <g class="im-node" data-id="LFNG" data-kind="gene" data-label="LFNG" data-tone-color="#9a3412" data-chapter="6" data-tip="LFNG: Golgi glycosyltransferase that extends O-fucose sugars on NOTCH1, favoring DLL1 over JAG1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/cf/cff9629564b5a5352c192b40b1e2aca615c73ccd92f8111e2aa603ce230e1bd8/small.webp" x="696.0" y="316.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="LFNG"/>
+      </g>
+      <text x="747.0" y="467.5" class="im-gene-label">LFNG</text>
+    </g>
+    <g class="im-node" data-id="NUMB" data-kind="gene" data-label="NUMB" data-tone-color="#9a3412" data-chapter="6" data-tip="NUMB: Asymmetrically inherited adaptor that diverts intact NOTCH1 off the recycling route into endosomes.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/48/4819490b45b4c66c5b09cf88519b21b111be1386ad48a167914a20ca619e5486/small.webp" x="888.0" y="316.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="NUMB"/>
+      </g>
+      <text x="939.0" y="467.5" class="im-gene-label">NUMB</text>
+    </g>
+    <g class="im-node" data-id="PSEN1" data-kind="gene" data-label="PSEN1" data-tone-color="#0f5e59" data-chapter="3" data-tip="PSEN1: Catalytic gamma-secretase subunit whose intramembrane (S3) cut frees the NOTCH1 intracellular tail.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/e3/e3c0d2e154b2efa0c37a312fe3615e6008f79a8fd7d7cd183c15b0ca703dee2c/small.webp" x="492.0" y="544.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="PSEN1"/>
+      </g>
+      <text x="543.0" y="695.5" class="im-gene-label">PSEN1</text>
+    </g>
+    <g class="im-node" data-id="ITCH" data-kind="gene" data-label="ITCH" data-tone-color="#9a3412" data-chapter="6" data-tip="ITCH: E3 ubiquitin ligase recruited by NUMB to mark intact NOTCH1 for lysosomal degradation.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/3c/3c879203662e85fbdae8bd7871a7d4c19badda7c827d7f7bfb66f43c70d34d07/small.webp" x="888.0" y="544.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="ITCH"/>
+      </g>
+      <text x="939.0" y="695.5" class="im-gene-label">ITCH</text>
+    </g>
+    <g class="im-node" data-id="RBPJ" data-kind="gene" data-label="RBPJ" data-tone-color="#0f5e59" data-chapter="4" data-tip="RBPJ: Permanent DNA-binding scaffold holding target enhancers repressed at rest and active with NOTCH1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/1a/1a12508cdc3a8103ed4e4f72696ee08638dea6c6562987a0ec3ed3cfceab323e/small.webp" x="64.0" y="792.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="RBPJ"/>
+      </g>
+      <text x="115.0" y="943.5" class="im-gene-label">RBPJ</text>
+    </g>
+    <g class="im-node" data-id="MAML1" data-kind="gene" data-label="MAML1" data-tone-color="#0f5e59" data-chapter="4" data-tip="MAML1: Coactivator scaffold binding the composite NOTCH1-RBPJ groove to open chromatin and recruit CDK8.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/7c/7c053bf1453686f4ae7c155bd461e852e98c76c0b9476a4a8f441b7007bc8f5f/small.webp" x="278.0" y="792.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="MAML1"/>
+      </g>
+      <text x="329.0" y="943.5" class="im-gene-label">MAML1</text>
+    </g>
+    <g class="im-node" data-id="CDK8" data-kind="gene" data-label="CDK8" data-tone-color="#9a3412" data-chapter="5" data-tip="CDK8: Nuclear kinase recruited by MAML1 that phosphorylates active NOTCH1's destruction tail.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/70/7084e0309b52428c0a0b1dbce883862dc6b1c1dc81f02508b7d11058e2ecdbf8/small.webp" x="696.0" y="792.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="CDK8"/>
+      </g>
+      <text x="747.0" y="943.5" class="im-gene-label">CDK8</text>
+    </g>
+    <g class="im-node" data-id="FBXW7" data-kind="gene" data-label="FBXW7" data-tone-color="#9a3412" data-chapter="5" data-tip="FBXW7: Ubiquitin-ligase receptor that binds CDK8-phosphorylated NOTCH1 and sends it to the proteasome.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/92/9211360065fd26c9b6834b84eb07d4ca4a68b6ad431a558504c3e47d76d99c38/small.webp" x="888.0" y="792.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="FBXW7"/>
+      </g>
+      <text x="939.0" y="943.5" class="im-gene-label">FBXW7</text>
+    </g>
+    <g class="im-node" data-id="target-genes" data-kind="concept" data-label="Target genes" data-chapter="4" data-tip="Target genes: Nuclear Notch loci switched from SPEN-mediated silence to activation by NOTCH1-RBPJ-MAML1.">
+      <rect x="44.0" y="1071.0" width="142" height="38" rx="19.0" fill="#e3e9f0"/>
+      <text x="115.0" y="1094.5" class="im-concept-label" fill="#334155">Target genes</text>
+    </g>
+    <g class="im-node" data-id="HES1" data-kind="gene" data-label="HES1" data-tone-color="#0f5e59" data-chapter="4" data-tip="HES1: Transcriptional repressor induced by Notch that shuts off Own sending genes to drive lateral inhibition.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b6/b6910aa83b30137a87c7b14fcf03e9bf24fad6cc79f729ad334331d07b2b259d/small.webp" x="278.0" y="1022.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="HES1"/>
+      </g>
+      <text x="329.0" y="1173.5" class="im-gene-label">HES1</text>
+    </g>
+    <g class="im-node" data-id="SPEN" data-kind="gene" data-label="SPEN" data-tone-color="#9a3412" data-chapter="5" data-tip="SPEN: Corepressor scaffold that re-occupies RBPJ after NOTCH1 clears, recruiting deacetylases to silence genes.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/4a/4a41494ed3720681d2badb72d67c57d886a5eb242c9433b243b4967ca196c9d2/small.webp" x="696.0" y="1022.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="SPEN"/>
+      </g>
+      <text x="747.0" y="1173.5" class="im-gene-label">SPEN</text>
+    </g>
+  </g>
+</svg>

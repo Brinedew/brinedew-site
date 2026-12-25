@@ -187,6 +187,11 @@ svg.im-hovering .im-edge.im-hl {
   pointer-events: stroke;
 }
 
+.im-edge-halo {
+  fill: none;
+  pointer-events: none;
+}
+
 .im-edge-path {
   fill: none;
   opacity: 0.9;

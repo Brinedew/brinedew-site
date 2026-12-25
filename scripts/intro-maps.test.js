@@ -89,12 +89,12 @@ test("thin intro-maps viewer, renderer, and embed assets exist with zero legacy 
   )
 })
 
-test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertical aspect, zero outlines, tooltips, and clean copy", () => {
+test("all 8 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertical aspect, zero outlines, tooltips, and clean copy", () => {
   const svgFiles = fs
     .readdirSync(MAPS_DIR)
     .filter((f) => f.endsWith(".svg"))
     .sort()
-  assert.equal(svgFiles.length, 7, `expected 7 bespoke pathway SVGs, found ${svgFiles.length}`)
+  assert.equal(svgFiles.length, 8, `expected 8 bespoke pathway SVGs, found ${svgFiles.length}`)
 
   for (const file of svgFiles) {
     const raw = fs.readFileSync(path.join(MAPS_DIR, file), "utf8")
@@ -378,18 +378,48 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
 
       unroundedEdges.push({ eid, from: f, to: t, pts: corners })
 
+      // Exact segment-vs-AABB hit test (Liang-Barsky) so 45-degree diagonals gliding through
+      // open whitespace are not falsely rejected by an axis-aligned bounding box.
+      function segHitsRect(x1, y1, x2, y2, rx1, ry1, rx2, ry2) {
+        let t0 = 0
+        let t1 = 1
+        const dx = x2 - x1
+        const dy = y2 - y1
+        for (const [p, q] of [
+          [-dx, x1 - rx1],
+          [dx, rx2 - x1],
+          [-dy, y1 - ry1],
+          [dy, ry2 - y1],
+        ]) {
+          if (Math.abs(p) < 1e-9) {
+            if (q < 0) return false
+          } else {
+            const t = q / p
+            if (p < 0) {
+              if (t > t1) return false
+              if (t > t0) t0 = t
+            } else {
+              if (t < t0) return false
+              if (t < t1) t1 = t
+            }
+          }
+        }
+        return t0 <= t1
+      }
+
       // Zero edge segments may intersect ANY node portrait/pill box OR gene caption text box
       for (const [nid, box] of nodeRects.entries()) {
         for (const [x1, y1, x2, y2] of edgeSegs) {
-          const minX = Math.min(x1, x2)
-          const maxX = Math.max(x1, x2)
-          const minY = Math.min(y1, y2)
-          const maxY = Math.max(y1, y2)
-          const hits =
-            maxX > box.x + 1 &&
-            minX < box.x + box.w - 1 &&
-            maxY > box.y + 1 &&
-            minY < box.y + box.totalH - 1
+          const hits = segHitsRect(
+            x1,
+            y1,
+            x2,
+            y2,
+            box.x + 1,
+            box.y + 1,
+            box.x + box.w - 1,
+            box.y + box.totalH - 1,
+          )
           assert.ok(
             !hits,
             `${file}: edge ${eid} segment (${x1},${y1})->(${x2},${y2}) intersects node ${nid}`,
@@ -398,12 +428,7 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
       }
       for (const lbl of geneLabelRects) {
         for (const [x1, y1, x2, y2] of edgeSegs) {
-          const minX = Math.min(x1, x2)
-          const maxX = Math.max(x1, x2)
-          const minY = Math.min(y1, y2)
-          const maxY = Math.max(y1, y2)
-          const hitsLbl =
-            maxX > lbl.x && minX < lbl.x + lbl.w && maxY > lbl.y && minY < lbl.y + lbl.h
+          const hitsLbl = segHitsRect(x1, y1, x2, y2, lbl.x, lbl.y, lbl.x + lbl.w, lbl.y + lbl.h)
           assert.ok(
             !hitsLbl,
             `${file}: edge ${eid} segment (${x1},${y1})->(${x2},${y2}) crosses gene label ${lbl.id}`,
@@ -429,15 +454,40 @@ test("all 7 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
       }
     }
 
+    // Exact segment-vs-AABB hit test (Liang-Barsky) for arrowhead checks too, so diagonal wires
+    // sweeping clear of an arrowhead are not falsely rejected by an axis-aligned bounding box.
+    function segHitsBox(x1, y1, x2, y2, box) {
+      let t0 = 0
+      let t1 = 1
+      const dx = x2 - x1
+      const dy = y2 - y1
+      for (const [p, q] of [
+        [-dx, x1 - box.x1],
+        [dx, box.x2 - x1],
+        [-dy, y1 - box.y1],
+        [dy, box.y2 - y1],
+      ]) {
+        if (Math.abs(p) < 1e-9) {
+          if (q < 0) return false
+        } else {
+          const t = q / p
+          if (p < 0) {
+            if (t > t1) return false
+            if (t > t0) t0 = t
+          } else {
+            if (t < t0) return false
+            if (t < t1) t1 = t
+          }
+        }
+      }
+      return t0 <= t1
+    }
+
     // Zero passing wires slicing through any arrowhead zone
     for (const head of arrowHeads) {
       for (const seg of straightSegs) {
         if (seg.eid === head.eid) continue
-        const minX = Math.min(seg.x1, seg.x2)
-        const maxX = Math.max(seg.x1, seg.x2)
-        const minY = Math.min(seg.y1, seg.y2)
-        const maxY = Math.max(seg.y1, seg.y2)
-        const slicesHead = maxX >= head.x1 && minX <= head.x2 && maxY >= head.y1 && minY <= head.y2
+        const slicesHead = segHitsBox(seg.x1, seg.y1, seg.x2, seg.y2, head)
         assert.ok(!slicesHead, `${file}: wire ${seg.eid} slices through arrowhead of ${head.eid}`)
       }
     }
