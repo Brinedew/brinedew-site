@@ -27,6 +27,7 @@ runs:
       run: pnpm install --frozen-lockfile --config.block-exotic-subdeps=false
 
     - name: Cache installed Quartz plugins
+      id: quartz_plugins_cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
@@ -35,6 +36,10 @@ runs:
           !.quartz/plugins/brinedew-image-captions
         key: ${{ runner.os }}-quartz-plugins-v1-${{ hashFiles('quartz.lock.json', 'quartz.config.yaml', 'pnpm-lock.yaml') }}
 
+    # Upstream plugins gitignore dist/, so Quartz's needsBuild() always returns
+    # true and rebuilds every plugin (~160 s) even when dist/ and node_modules/
+    # were just restored from cache. Skip reinstall on an exact cache hit.
     - name: Install Quartz plugins
+      if: steps.quartz_plugins_cache.outputs.cache-hit != 'true'
       shell: bash
       run: node ./quartz/bootstrap-cli.mjs plugin install
