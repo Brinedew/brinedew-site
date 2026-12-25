@@ -9,6 +9,12 @@ on:
       - "docs/**"
       - "plans/**"
   workflow_dispatch:
+    inputs:
+      force_full:
+        description: "Force a full Worker/WAF/Bunny/D1 release even if this commit is already installed"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +29,7 @@ concurrency:
 jobs:
   deploy-production:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     # B-857: actions: write lets a superseded push cancel its own run (grey)
     # instead of failing red at the head check. Nothing else here uses it.
     permissions:
@@ -49,6 +56,7 @@ jobs:
         run: node scripts/assert-production-head.mjs
 
       - name: Checkout private content
+        timeout-minutes: 5
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Brinedew/brinedew-content
@@ -76,46 +84,57 @@ jobs:
       - name: Verify the code release against the installed revision
         run: node scripts/verify-code-release.mjs
 
-      - name: Setup Node.js (22.x)
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-
-      - name: Setup pnpm
+      # Obsidian note saves in Brinedew/brinedew-content dispatch this workflow
+      # without changing brinedew-site. When the exact code SHA is already live
+      # on production Workers, rebuild Quartz and deploy Pages only instead of
+      # redeploying both Workers, checking D1, and reconciling WAF/Bunny.
+      - name: Determine release mode
+        id: release_mode
         run: |
-          corepack enable
-          corepack prepare pnpm@11.0.9 --activate
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && \
+             [ "${{ inputs.force_full }}" != "true" ] && \
+             [ "${ICONOPLASM_INSTALLED_SHA:-}" = "$GITHUB_SHA" ]; then
+            echo "content_only=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Code revision $GITHUB_SHA is already installed; running content-only Pages deploy."
+          else
+            echo "content_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up the site toolchain
+        uses: ./.github/actions/setup
 
       - name: Verify Node/pnpm and dependency release delay
         run: |
           node -v
           pnpm -v
-          pnpm config set minimumReleaseAge 1440
           pnpm config get minimumReleaseAge
 
       - name: Validate Cloudflare secrets
         env:
           ICONOPLASM_ADMIN_TOKEN: ${{ secrets.ICONOPLASM_ADMIN_TOKEN }}
+          CONTENT_ONLY: ${{ steps.release_mode.outputs.content_only }}
         run: |
-          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ] || [ -z "${ICONOPLASM_ADMIN_TOKEN:-}" ]; then
-            echo "Missing Cloudflare deployment credentials or the cost-operation admin secret." >&2
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "Missing Cloudflare deployment credentials." >&2
             exit 1
           fi
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --config.block-exotic-subdeps=false
-
-      - name: Install Quartz plugins
-        run: node ./quartz/bootstrap-cli.mjs plugin install
+          if [ "${CONTENT_ONLY:-false}" != "true" ] && [ -z "${ICONOPLASM_ADMIN_TOKEN:-}" ]; then
+            echo "Missing the cost-operation admin secret." >&2
+            exit 1
+          fi
 
       - name: Sync shared Iconoplasm assets before release guards
         run: pnpm run sync:iconoplasm-shared
 
       - name: Bake Iconoplasm observability snapshot (production)
+        if: steps.release_mode.outputs.content_only != 'true'
         run: node scripts/generate-iconoplasm-observability-snapshot.mjs --env production
 
       - name: Build Quartz site
         run: pnpm run build
+
+      - name: Check Intro maps split-repo sync
+        run: node scripts/check-intro-maps-sync.mjs
 
       - name: Prove exact built static route ownership
         run: node --test workers/iconoplasm-static-assets.workerd.test.js
@@ -166,6 +185,7 @@ jobs:
       # GPTBot/ClaudeBot from spending the daily request allowance while
       # OAI/Claude/Perplexity search and user-directed agents stay reachable.
       - name: Reconcile Iconoplasm training-crawler budget guard
+        if: steps.release_mode.outputs.content_only != 'true'
         run: node scripts/reconcile-iconoplasm-crawler-policy.mjs brinedew.bio
 
       # B-847: reviewed online migrations (plan entries marked "online": true)
@@ -174,6 +194,7 @@ jobs:
       # serving. A migration that is not online-safe is refused: ship it as
       # online steps instead (add the new shape, move readers, drop the old).
       - name: Apply reviewed online D1 migrations
+        if: steps.release_mode.outputs.content_only != 'true'
         timeout-minutes: 10
         env:
           CLOUDFLARE_BUDGET_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_BUDGET_ANALYTICS_TOKEN }}
@@ -193,6 +214,7 @@ jobs:
       # B-1069: sign-in seals its cookies with SESSION_SECRET. A stateful Worker
       # without it can't sign anyone in, so no release installs one.
       - name: Require the sign-in secret before deploying the stateful Worker
+        if: steps.release_mode.outputs.content_only != 'true'
         timeout-minutes: 2
         run: |
           pnpm exec wrangler secret list --config wrangler.the-only-allowed-internal-stateful-worker-do-not-duplicate.toml > /tmp/stateful-secret-names.json
@@ -200,10 +222,12 @@ jobs:
 
       - name: Detect a pending Durable Object migration or cron trigger drift
         id: deploy_mode
+        if: steps.release_mode.outputs.content_only != 'true'
         timeout-minutes: 2
         run: node scripts/stateful-worker-deploy-mode.mjs wrangler.the-only-allowed-internal-stateful-worker-do-not-duplicate.toml
 
       - name: Deploy the compatible stateful Worker
+        if: steps.release_mode.outputs.content_only != 'true'
         run: |
           set -euo pipefail
           if [ "${{ steps.deploy_mode.outputs.needs_wrangler_deploy }}" = "true" ]; then
@@ -214,6 +238,7 @@ jobs:
           fi
 
       - name: Deploy the compatible public edge Worker
+        if: steps.release_mode.outputs.content_only != 'true'
         run: |
           set -euo pipefail
           pnpm exec wrangler versions upload --env="" --var "ICONOPLASM_HTML_SHELL_CACHE_VERSION:$CACHE_BUST" --tag "edge-$CACHE_BUST-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -223,6 +248,7 @@ jobs:
       # each pattern logs "Route already points at..." when it is right, and is
       # moved back to its owner when someone changed it.
       - name: Reassign production routes to the public edge worker
+        if: steps.release_mode.outputs.content_only != 'true'
         run: |
           node scripts/reassign-cloudflare-worker-routes.mjs \
             brinedew.bio \
@@ -235,6 +261,7 @@ jobs:
       # The mutable /blot/* alias and other dynamic routes go directly to the one
       # stateful runtime, without the old second public-proxy invocation.
       - name: Reassign Iconoplasm route to the stateful worker
+        if: steps.release_mode.outputs.content_only != 'true'
         run: |
           node scripts/reassign-cloudflare-worker-routes.mjs \
             brinedew.bio \
@@ -245,6 +272,7 @@ jobs:
       # bunny/the-only-iconoplasm-pull-zone-policy.json and applied through the
       # live Worker, which holds the account key. Never edit the zone by hand.
       - name: Reconcile the Iconoplasm Bunny pull zone policy
+        if: steps.release_mode.outputs.content_only != 'true'
         env:
           ICONOPLASM_ADMIN_TOKEN: ${{ secrets.ICONOPLASM_ADMIN_TOKEN }}
         run: node scripts/reconcile-iconoplasm-pull-zone.mjs
@@ -261,6 +289,7 @@ jobs:
       # that key with the previous deployment's asset URLs. Switch to the final key
       # only after Pages confirms the new static deployment.
       - name: Activate compatible Worker with current HTML shell cache version
+        if: steps.release_mode.outputs.content_only != 'true'
         run: |
           set -euo pipefail
           pnpm exec wrangler versions upload --env="" --config wrangler.the-only-allowed-internal-stateful-worker-do-not-duplicate.toml --var "ICONOPLASM_HTML_SHELL_CACHE_VERSION:$CACHE_BUST" --tag "code-$CACHE_BUST-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -270,6 +299,7 @@ jobs:
       # once every stateful deploy above has run, or the recurring jobs are
       # silently stopped.
       - name: Verify the installed cron triggers are the checked-in ones
+        if: steps.release_mode.outputs.content_only != 'true'
         timeout-minutes: 2
         run: node scripts/stateful-worker-deploy-mode.mjs --verify wrangler.the-only-allowed-internal-stateful-worker-do-not-duplicate.toml
 
@@ -278,6 +308,7 @@ jobs:
       # consent-gated one stand down). Enforce it on every release instead of
       # trusting a one-off manual run.
       - name: Enforce the Web Analytics consent setting from the static edge policy
+        if: steps.release_mode.outputs.content_only != 'true'
         timeout-minutes: 2
         run: node scripts/reconcile-brinedew-static-edge-policy.mjs --apply rules
 
@@ -329,6 +360,7 @@ jobs:
           grep -Fiq "'unsafe-eval'" "$smoke_dir/geneguessr.headers"
 
       - name: Smoke test Discord OAuth entry and anonymous session contract
+        if: steps.release_mode.outputs.content_only != 'true'
         run: |
           set -euo pipefail
           headers_file="$(mktemp)"

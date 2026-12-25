@@ -26,6 +26,15 @@ runs:
       shell: bash
       run: pnpm install --frozen-lockfile --config.block-exotic-subdeps=false
 
+    - name: Cache installed Quartz plugins
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          .quartz/plugins
+          !.quartz/plugins/brinedew-components
+          !.quartz/plugins/brinedew-image-captions
+        key: ${{ runner.os }}-quartz-plugins-v1-${{ hashFiles('quartz.lock.json', 'quartz.config.yaml', 'pnpm-lock.yaml') }}
+
     - name: Install Quartz plugins
       shell: bash
       run: node ./quartz/bootstrap-cli.mjs plugin install

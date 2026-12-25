@@ -10,7 +10,8 @@
 // Host-specific behaviour Pages cannot express (www -> apex, GeneGuessr "/"
 // document) lives in cloudflare/the-only-brinedew-static-edge-policy.json.
 import { createHash } from "node:crypto"
-import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { existsSync } from "node:fs"
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
@@ -200,11 +201,67 @@ async function vendorMolstar(publicRoot) {
   }
 }
 
+// Stamps a deterministic content hash onto internal /static/intro-maps/* URLs
+// inside the built public/ copies so Cloudflare Pages' 4-hour Browser Cache TTL
+// on .svg/.js/.css never serves stale maps, styles, or manifest entries after a
+// deploy — without relying on manual ?v=N edits in source control.
+export async function stampIntroMapsAssetVersions({ publicRoot = path.join(root, "public") } = {}) {
+  const mapsRoot = path.join(publicRoot, "static", "intro-maps")
+  if (!existsSync(mapsRoot)) return null
+
+  const normalizeStampedUrls = (text) =>
+    text
+      .replace(
+        /(\/static\/intro-maps\/(?:manifest\.json|renderer\.css|renderer\.js))\?v=[^"'&\s)]+/g,
+        "$1?v=__STAMP__",
+      )
+      .replace(/(\.svg)\?v=[^"'&\s)]+/g, "$1?v=__STAMP__")
+
+  const hash = createHash("sha256")
+  const topFiles = ["manifest.json", "renderer.css", "renderer.js", "embed.css", "embed.js"]
+  for (const name of topFiles) {
+    const filePath = path.join(mapsRoot, name)
+    if (!existsSync(filePath)) continue
+    hash.update(name).update("\0")
+    if (name === "embed.js" || name === "renderer.js") {
+      hash.update(normalizeStampedUrls(await readFile(filePath, "utf8")))
+    } else {
+      hash.update(await readFile(filePath))
+    }
+    hash.update("\0")
+  }
+  const mapsDir = path.join(mapsRoot, "maps")
+  if (existsSync(mapsDir)) {
+    const svgFiles = (await readdir(mapsDir)).filter((f) => f.endsWith(".svg")).sort()
+    for (const name of svgFiles) {
+      hash.update(`maps/${name}`).update("\0")
+      hash.update(await readFile(path.join(mapsDir, name)))
+      hash.update("\0")
+    }
+  }
+  const version = hash.digest("hex").slice(0, 12)
+
+  for (const name of ["viewer.html", "embed.js", "renderer.js"]) {
+    const target = path.join(mapsRoot, name)
+    if (!existsSync(target)) continue
+    const before = await readFile(target, "utf8")
+    const after = before
+      .replace(
+        /(\/static\/intro-maps\/(?:manifest\.json|renderer\.css|renderer\.js))\?v=[^"'&\s)]+/g,
+        `$1?v=${version}`,
+      )
+      .replace(/(\.svg)\?v=[^"'&\s)]+/g, `$1?v=${version}`)
+    if (after !== before) await writeFile(target, after, "utf8")
+  }
+  return version
+}
+
 export async function writePagesEdgeFiles({ publicRoot = path.join(root, "public") } = {}) {
   await writeFile(path.join(publicRoot, "_headers"), pagesHeadersFile(), "utf8")
   await writeFile(path.join(publicRoot, "_redirects"), pagesRedirectsFile(), "utf8")
   await writeFile(path.join(publicRoot, "robots.txt"), pagesRobotsFile(), "utf8")
   await writeFile(path.join(publicRoot, INDEXNOW_KEY_FILENAME), pagesIndexNowKeyFile(), "utf8")
+  await stampIntroMapsAssetVersions({ publicRoot })
   await vendorMolstar(publicRoot)
 }
 

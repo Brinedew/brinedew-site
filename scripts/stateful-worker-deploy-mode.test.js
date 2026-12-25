@@ -368,7 +368,7 @@ test("the installed triggers are verified after the last stateful Worker activat
   )
   assert.ok(verify >= 0, "a verification step exists")
   assert.ok(STEPS[verify].run.includes(`--verify ${STATEFUL_CONFIG}`))
-  assert.equal(STEPS[verify].if, undefined)
+  assert.equal(STEPS[verify].if, "steps.release_mode.outputs.content_only != 'true'")
   assert.ok(STEPS[verify]["timeout-minutes"] <= 5)
   const activations = STEPS.flatMap((step, index) =>
     step.run?.includes(STATEFUL_CONFIG) && /wrangler (deploy|versions deploy)\b/.test(step.run)

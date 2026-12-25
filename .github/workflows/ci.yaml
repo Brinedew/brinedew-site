@@ -59,19 +59,18 @@ jobs:
           echo "reuse=$reuse" >> "$GITHUB_OUTPUT"
           echo "Reusing a pull request run's verdict for tree ${tree:-unknown}: $reuse"
 
-  # Decides once for the whole run whether the change touches only notes, and
-  # names the tree it tests. A blobless clone has every commit and tree, which
-  # is all git diff needs, in a few seconds instead of the 45 s a full clone took.
+  # Emits the tree hash that build-and-test records for PR verdict reuse.
+  # Obsidian notes live in the separate private repo (Brinedew/brinedew-content),
+  # so a push-diff notes fast path here never matched real note saves.
   scope:
     needs: tested-tree
     if: ${{ !cancelled() && needs.tested-tree.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     permissions:
       contents: read
       actions: read
     outputs:
-      notes_only: ${{ steps.scope.outputs.notes_only }}
       tree: ${{ steps.scope.outputs.tree }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,48 +78,10 @@ jobs:
           fetch-depth: 0
           filter: blob:none
 
-      # Notes fast path: a change that only edits notes (content/, except the
-      # Iconoplasm app pages in content/apps/) on top of a commit whose own run
-      # passed changes no code, so the code has already passed the full suite.
-      # It still type-checks and builds the whole site, which is what a note
-      # can break, and skips the repository and browser tests.
-      # Since 2026-10-03 those tests had doubled the owner's save-to-live time
-      # (Obsidian Git push to deploy) from about 10 to about 20 minutes.
-      # Requiring the base run's success keeps the release gate whole: a notes
-      # commit on top of a failing code commit runs everything. If the base run
-      # is still going, the step waits for its verdict instead (2026-10-12: an
-      # Obsidian save two minutes after a code merge re-ran all 17 minutes).
-      - name: Decide whether this change touches only notes
+      - name: Record the tree hash
         id: scope
         shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          EVENT_NAME: ${{ github.event_name }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
-          notes_only=false
-          if [ "$EVENT_NAME" != "workflow_dispatch" ] && [ -n "$BASE_SHA" ] && ! printf '%s' "$BASE_SHA" | grep -qE '^0+$'; then
-            changed="$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA" || true)"
-            outside_notes="$(printf '%s\n' "$changed" | grep -vE '^content/' | grep -vE '^$' || true)"
-            app_pages="$(printf '%s\n' "$changed" | grep -E '^content/apps/' || true)"
-            if [ -n "$changed" ] && [ -z "$outside_notes" ] && [ -z "$app_pages" ]; then
-              # An Obsidian save often lands while the base commit's own run is
-              # still testing. Waiting for that verdict (at most 25 minutes) is
-              # never slower than running the same suites again from scratch.
-              runs="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yaml/runs?head_sha=$BASE_SHA&per_page=20"
-              for attempt in $(seq 1 50); do
-                passed="$(gh api "$runs" --jq '[.workflow_runs[] | select(.conclusion == "success")] | length' || echo 0)"
-                running="$(gh api "$runs" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)"
-                if [ "${passed:-0}" -gt 0 ]; then notes_only=true; break; fi
-                if [ "${running:-0}" -eq 0 ]; then break; fi
-                echo "Waiting for the base commit's run to finish ($attempt)"
-                sleep 30
-              done
-            fi
-          fi
-          echo "notes_only=$notes_only" >> "$GITHUB_OUTPUT"
-          echo "Notes-only change on a passing base: $notes_only (base $BASE_SHA)"
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
 
   # The checks every change needs, notes included: published downloads stay
   # untouched, types and formatting pass, and the whole site builds.
@@ -140,6 +101,7 @@ jobs:
           filter: blob:none
 
       - name: Checkout private content
+        timeout-minutes: 5
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Brinedew/brinedew-content
@@ -175,7 +137,7 @@ jobs:
   # divides it again.
   tests:
     needs: scope
-    if: ${{ !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.notes_only != 'true' }}
+    if: ${{ !cancelled() && needs.scope.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -188,6 +150,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkout private content
+        timeout-minutes: 5
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Brinedew/brinedew-content
@@ -244,7 +207,7 @@ jobs:
   # to each whole file too.
   e2e:
     needs: scope
-    if: ${{ !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.notes_only != 'true' }}
+    if: ${{ !cancelled() && needs.scope.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -260,6 +223,7 @@ jobs:
           filter: blob:none
 
       - name: Checkout private content
+        timeout-minutes: 5
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Brinedew/brinedew-content
@@ -307,16 +271,13 @@ jobs:
         env:
           REUSE: ${{ needs.tested-tree.outputs.reuse }}
           SCOPE: ${{ needs.scope.result }}
-          NOTES_ONLY: ${{ needs.scope.outputs.notes_only }}
           CHECKS: ${{ needs.checks.result }}
           TESTS: ${{ needs.tests.result }}
           E2E: ${{ needs.e2e.result }}
         run: |
-          echo "reuse=$REUSE scope=$SCOPE notes_only=$NOTES_ONLY checks=$CHECKS tests=$TESTS e2e=$E2E"
+          echo "reuse=$REUSE scope=$SCOPE checks=$CHECKS tests=$TESTS e2e=$E2E"
           if [ "$REUSE" = true ]; then exit 0; fi
-          [ "$SCOPE" = success ] && [ "$CHECKS" = success ] || exit 1
-          if [ "$NOTES_ONLY" = true ]; then exit 0; fi
-          [ "$TESTS" = success ] && [ "$E2E" = success ]
+          [ "$SCOPE" = success ] && [ "$CHECKS" = success ] && [ "$TESTS" = success ] && [ "$E2E" = success ]
 
       - name: Record the tree this pull request run tested
         if: ${{ github.event_name == 'pull_request' }}

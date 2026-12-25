@@ -303,4 +303,14 @@ test("the production release builds and ships both Worker owners and Pages", () 
       (step) => step.name === "Smoke test production host ownership and browser bootstraps",
     ),
   )
+  // Content-only dispatches (already-installed code SHA) skip backend mutations
+  // while still building Quartz, checking Intro map sync, and deploying Pages.
+  const modeStep = steps.find((step) => step.id === "release_mode")
+  assert.ok(modeStep, "release_mode step exists")
+  assert.match(modeStep.run, /ICONOPLASM_INSTALLED_SHA/)
+  assert.match(modeStep.run, /content_only=true/)
+  for (const index of [worker, edge, activate]) {
+    assert.equal(steps[index].if, "steps.release_mode.outputs.content_only != 'true'")
+  }
+  assert.equal(steps[pages].if, undefined)
 })
