@@ -222,9 +222,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const stroke = () =>
       page.evaluate(() =>
         document
-          .querySelector(
-            '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
-          )
+          .querySelector('[data-cell-id="edge-5"] path[stroke-linejoin="round"]:not(.im-edge-halo)')
           ?.getAttribute("stroke-width"),
       )
     assert.equal(await stroke(), "4")
@@ -232,9 +230,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     assert.equal(
       await page.evaluate(() =>
         document
-          .querySelector(
-            '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
-          )
+          .querySelector('[data-cell-id="edge-5"] path[stroke-linejoin="round"]:not(.im-edge-halo)')
           ?.getAttribute("stroke"),
       ),
       "#a24834",
@@ -243,9 +239,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     // its own; curved/angled edges bend via cubic curves.
     const tbarPath = () =>
       document
-        .querySelector(
-          '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
-        )
+        .querySelector('[data-cell-id="edge-5"] path[stroke-linejoin="round"]:not(.im-edge-halo)')
         ?.getAttribute("d") || ""
     const tbar = await page.evaluate(tbarPath)
     report.tbarPath = tbar
@@ -293,9 +287,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     await page.waitForFunction(
       () =>
         document
-          .querySelector(
-            '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
-          )
+          .querySelector('[data-cell-id="edge-5"] path[stroke-linejoin="round"]:not(.im-edge-halo)')
           ?.getAttribute("stroke-width") === "1.5",
     )
 
@@ -413,7 +405,8 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
         const path =
           paths.find(
             (p) =>
-              !p.classList.contains("im-edge-halo") && p.getAttribute("stroke") !== "transparent",
+              !p.classList.contains("im-edge-halo") &&
+              p.getAttribute("stroke-linejoin") === "round",
           ) || paths[paths.length - 1]
         const pt = path.getPointAtLength(path.getTotalLength() / 2)
         const svgPt = path.ownerSVGElement.createSVGPoint()
@@ -567,7 +560,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const darkInk = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          '[data-shape="edge"] path:not(.im-edge-halo):not([stroke="transparent"])',
+          '[data-shape="edge"] path[stroke-linejoin="round"]:not(.im-edge-halo)',
         ),
       ]
         .map((line) => line.getAttribute("stroke"))

@@ -1476,7 +1476,7 @@ export async function createDiagramEditor({
     return (
       view?.findOne?.("line") ||
       view?.container?.querySelector(
-        '[selector="line"], path.connection, path:not([stroke="transparent"])',
+        '[selector="line"], path.connection, path[stroke-linejoin="round"]:not(.im-edge-halo), path:not([stroke="transparent"]):not(.im-edge-halo)',
       ) ||
       null
     )
