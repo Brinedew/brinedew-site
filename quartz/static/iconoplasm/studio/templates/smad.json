@@ -26,7 +26,8 @@
       "height": 1332,
       "color": "#0f766e",
       "fill": "#f3faf8",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-col-2",
@@ -39,7 +40,8 @@
       "height": 1332,
       "color": "#9a3412",
       "fill": "#fdf5f3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-col-3",
@@ -52,7 +54,8 @@
       "height": 1332,
       "color": "#1e4976",
       "fill": "#f3f7fd",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-4",
@@ -65,7 +68,8 @@
       "height": 186,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-5",
@@ -78,7 +82,8 @@
       "height": 186,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-6",
@@ -91,7 +96,8 @@
       "height": 400,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-7",
@@ -104,7 +110,8 @@
       "height": 400,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-8",
@@ -117,7 +124,8 @@
       "height": 190,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-9",
@@ -130,7 +138,8 @@
       "height": 200,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-10",
@@ -143,7 +152,8 @@
       "height": 200,
       "color": "#334155",
       "fill": "#eef2f7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-11",
@@ -156,7 +166,8 @@
       "height": 200,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-12",
@@ -169,7 +180,8 @@
       "height": 394,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-13",
@@ -182,7 +194,8 @@
       "height": 194,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-14",
@@ -195,7 +208,8 @@
       "height": 188,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-15",
@@ -208,7 +222,8 @@
       "height": 394,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-div-16",
@@ -221,7 +236,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "comp-div-17",
@@ -234,7 +250,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "comp-div-18",
@@ -247,7 +264,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "text-comp-1",
@@ -262,7 +280,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-2",
@@ -277,7 +296,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-3",
@@ -292,7 +312,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-4",
@@ -307,7 +328,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-5",
@@ -322,7 +344,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-6",
@@ -337,7 +360,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-7",
@@ -352,7 +376,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "gene-tgfb1",
@@ -947,8 +972,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -956,7 +981,45 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 150,
+        "dy": 8.4
+      },
+      "target_anchor": {
+        "dx": 5.1,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 260,
+          "y": 1026.4
+        },
+        {
+          "x": 260,
+          "y": 943
+        },
+        {
+          "x": 200,
+          "y": 943
+        },
+        {
+          "x": 200,
+          "y": 282
+        },
+        {
+          "x": 378,
+          "y": 282
+        },
+        {
+          "x": 378,
+          "y": 476
+        },
+        {
+          "x": 407.1,
+          "y": 476
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Arrest gene transcription induces the shared inhibitory adaptor SMAD7."
@@ -973,8 +1036,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -982,7 +1045,37 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 8.4
+      },
+      "target_anchor": {
+        "dx": 96.9,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 820,
+          "y": 1026.4
+        },
+        {
+          "x": 820,
+          "y": 983.3
+        },
+        {
+          "x": 900,
+          "y": 983.3
+        },
+        {
+          "x": 900,
+          "y": 503
+        },
+        {
+          "x": 498.9,
+          "y": 503
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Pattern gene transcription also induces SMAD7, coupling both arms via feedback."
@@ -999,8 +1092,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1008,6 +1101,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 72,
+        "dy": 44
+      },
+      "target_anchor": {
+        "dx": 51,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1025,8 +1127,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1034,6 +1136,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 72,
+        "dy": 44
+      },
+      "target_anchor": {
+        "dx": 51,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1051,8 +1162,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1060,7 +1171,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 150,
+        "dy": 8.4
+      },
+      "target_anchor": {
+        "dx": 5.1,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 1000,
+          "y": 1026.4
+        },
+        {
+          "x": 1000,
+          "y": 952
+        },
+        {
+          "x": 945.1,
+          "y": 952
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Pattern genes selectively transcribe SMAD6 to dampen BMP signaling independently."
@@ -1077,8 +1210,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1086,6 +1219,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1103,8 +1245,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1112,6 +1254,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1129,8 +1280,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1138,7 +1289,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 125.1
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 210,
+          "y": 447.1
+        },
+        {
+          "x": 210,
+          "y": 744.9
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active TGFBR1 phosphorylates SMAD3's C-terminal tail, releasing and unfolding it."
@@ -1155,8 +1324,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1164,6 +1333,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 6.1,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 6.1,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1181,8 +1359,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1190,6 +1368,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1207,8 +1394,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1216,6 +1403,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1233,8 +1429,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1242,7 +1438,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.1,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 132.5,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 233.1,
+          "y": 953
+        },
+        {
+          "x": 230.5,
+          "y": 953
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Nuclear SMAD3-SMAD4 binds Arrest gene enhancers to activate transcription."
@@ -1259,8 +1473,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1268,7 +1482,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 96.9,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 11.5,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 876.9,
+          "y": 909
+        },
+        {
+          "x": 883.2,
+          "y": 909
+        },
+        {
+          "x": 883.2,
+          "y": 993.3
+        },
+        {
+          "x": 849.5,
+          "y": 993.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Nuclear SMAD1-SMAD4 binds GC-rich Pattern gene enhancers to activate transcription."
@@ -1285,8 +1525,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1294,7 +1534,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "target_anchor": {
+        "dx": 96.9,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 357.8,
+          "y": 978.9
+        },
+        {
+          "x": 324.9,
+          "y": 911.7
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PPM1A strips tail phosphates off SMAD3, dissociating SMAD4 for rapid nuclear export."
@@ -1311,8 +1569,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1320,7 +1578,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 93.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 125.1
+      },
+      "vertices": [
+        {
+          "x": 491.8,
+          "y": 917.4
+        },
+        {
+          "x": 685.5,
+          "y": 917.4
+        },
+        {
+          "x": 685.5,
+          "y": 859.1
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PPM1A strips tail phosphates off SMAD1, resetting the patterning arm within minutes."
@@ -1337,8 +1617,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1346,7 +1626,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.2,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 125.1
+      },
+      "vertices": [
+        {
+          "x": 588.2,
+          "y": 911.4
+        },
+        {
+          "x": 409.5,
+          "y": 911.4
+        },
+        {
+          "x": 409.5,
+          "y": 859.1
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDK8 phosphorylates DNA-bound SMAD3's linker for coactivator burst then degradation."
@@ -1363,8 +1665,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1372,7 +1674,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 93.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.1,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 673.8,
+          "y": 927.8
+        },
+        {
+          "x": 785.1,
+          "y": 911.7
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDK8 phosphorylates DNA-bound SMAD1's linker to limit active complex lifetime."
@@ -1389,8 +1709,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1398,6 +1718,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1415,8 +1744,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1424,7 +1753,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 93.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 49
+      },
+      "vertices": [
+        {
+          "x": 495.8,
+          "y": 282
+        },
+        {
+          "x": 729,
+          "y": 282
+        },
+        {
+          "x": 729,
+          "y": 371
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "SMAD7 also blocks active BMPR1A so high arrest signaling dampens patterning."
@@ -1441,8 +1792,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1450,6 +1801,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1467,8 +1827,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1476,6 +1836,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1493,8 +1862,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1502,7 +1871,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.1,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 49
+      },
+      "vertices": [
+        {
+          "x": 581.1,
+          "y": 492
+        },
+        {
+          "x": 368,
+          "y": 492
+        },
+        {
+          "x": 368,
+          "y": 371
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "SMURF1 ubiquitinates active TGFBR1 for degradation during prolonged signaling."
@@ -1519,8 +1910,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1528,7 +1919,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 125.1
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 10,
+          "y": 213.1
+        },
+        {
+          "x": 10,
+          "y": 332.9
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Released mature TGFB1 binds TGFBR2 to assemble the active TGFBR2-TGFBR1 pair."
@@ -1545,8 +1954,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1554,7 +1963,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 125.1
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 762,
+          "y": 213.1
+        },
+        {
+          "x": 762,
+          "y": 332.9
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Diffusing mature BMP2 binds BMPR1A directly to assemble the BMPR1A-BMPR2 pair."
@@ -1571,8 +1998,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1580,7 +2007,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 106.1
+      },
+      "vertices": [
+        {
+          "x": 358,
+          "y": 542.9
+        },
+        {
+          "x": 358,
+          "y": 428.1
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "FKBP1A clamps unliganded TGFBR1 shut against random collisions with TGFBR2."
@@ -1597,8 +2042,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1606,7 +2051,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 10.9
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 125.1
+      },
+      "vertices": [
+        {
+          "x": 631.2,
+          "y": 542.9
+        },
+        {
+          "x": 738.3,
+          "y": 447.1
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "FKBP1A clamps unliganded BMPR1A shut against random collisions with BMPR2."
@@ -1623,8 +2086,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1632,7 +2095,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 10.9
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 125.1
+      },
+      "vertices": [
+        {
+          "x": 348,
+          "y": 542.9
+        },
+        {
+          "x": 348,
+          "y": 447.1
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Early-endosome ZFYVE9 docks active TGFBR1 to concentrate SMAD3 beside the kinase."
@@ -1649,8 +2130,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1658,7 +2139,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 125.1
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 348,
+          "y": 657.1
+        },
+        {
+          "x": 348,
+          "y": 744.9
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "ZFYVE9 presents unphosphorylated SMAD3 to TGFBR1 and releases it once phosphorylated."
@@ -1675,8 +2174,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1684,7 +2183,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 125.1
+      },
+      "vertices": [
+        {
+          "x": 905,
+          "y": 744.9
+        },
+        {
+          "x": 905,
+          "y": 447.1
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "SMAD6 binds active BMPR1A to suppress SMAD1 phosphorylation."
@@ -1701,8 +2218,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1710,6 +2227,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1727,8 +2253,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1736,6 +2262,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1753,8 +2288,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1762,6 +2297,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 68
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1779,8 +2323,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1788,7 +2332,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 81.6,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 309.6,
+          "y": 910.2
+        },
+        {
+          "x": 356.3,
+          "y": 1188.9
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "DNA-bound SMAD3 recruits EP300 to acetylate histones and open chromatin."
@@ -1805,8 +2367,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1814,7 +2376,37 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 20.4,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 800.4,
+          "y": 929.4
+        },
+        {
+          "x": 728,
+          "y": 929.4
+        },
+        {
+          "x": 728,
+          "y": 1146.3
+        },
+        {
+          "x": 540.6,
+          "y": 1146.3
+        },
+        {
+          "x": 540.6,
+          "y": 1188.9
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "DNA-bound SMAD1 also recruits EP300 as a shared chromatin-opening cofactor."
@@ -1831,8 +2423,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1840,7 +2432,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 29.9
+      },
+      "target_anchor": {
+        "dx": 150,
+        "dy": 29.6
+      },
+      "vertices": [
+        {
+          "x": 357.8,
+          "y": 1207.9
+        },
+        {
+          "x": 283.7,
+          "y": 1047.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "EP300 acetylates histone tails to increase transcription at Arrest genes."
@@ -1857,8 +2467,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1866,7 +2476,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 29.9
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 29.6
+      },
+      "vertices": [
+        {
+          "x": 550.6,
+          "y": 1207.9
+        },
+        {
+          "x": 550.6,
+          "y": 1156.3
+        },
+        {
+          "x": 760,
+          "y": 1156.3
+        },
+        {
+          "x": 760,
+          "y": 1047.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "EP300 acetylates histone tails to increase transcription at Pattern genes."
@@ -1883,8 +2519,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1892,7 +2528,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.2,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 96.9,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 588.2,
+          "y": 1136.3
+        },
+        {
+          "x": 562,
+          "y": 1136.3
+        },
+        {
+          "x": 562,
+          "y": 905.4
+        },
+        {
+          "x": 585.9,
+          "y": 905.4
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "SKI binds SMAD4 to block EP300 recruitment and strip histone acetyl marks."

@@ -26,7 +26,8 @@
       "height": 350,
       "color": "#a24834",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-2",
@@ -39,7 +40,8 @@
       "height": 350,
       "color": "#1b7269",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-3",
@@ -52,7 +54,8 @@
       "height": 350,
       "color": "#a24834",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-4",
@@ -65,7 +68,8 @@
       "height": 350,
       "color": "#1b7269",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "gauge-variable",
@@ -305,7 +309,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 121.6,
+        "dy": 177
+      },
+      "target_anchor": {
+        "dx": 24,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 291.6,
+          "y": 382
+        },
+        {
+          "x": 574,
+          "y": 382
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -331,7 +353,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 121.6,
+        "dy": 177
+      },
+      "target_anchor": {
+        "dx": 66,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 541.6,
+          "y": 372
+        },
+        {
+          "x": 616,
+          "y": 372
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -357,7 +397,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 6.4,
+        "dy": 177
+      },
+      "target_anchor": {
+        "dx": 234,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 856.4,
+          "y": 372
+        },
+        {
+          "x": 784,
+          "y": 372
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -383,7 +441,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 6.4,
+        "dy": 177
+      },
+      "target_anchor": {
+        "dx": 276,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1106.4,
+          "y": 382
+        },
+        {
+          "x": 826,
+          "y": 382
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -409,7 +485,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 24,
+        "dy": 196
+      },
+      "target_anchor": {
+        "dx": 117.8,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 574,
+          "y": 635.2
+        },
+        {
+          "x": 287.8,
+          "y": 688.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -435,7 +529,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 66,
+        "dy": 196
+      },
+      "target_anchor": {
+        "dx": 117.8,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 616,
+          "y": 635.2
+        },
+        {
+          "x": 537.8,
+          "y": 688.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -461,7 +573,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 234,
+        "dy": 196
+      },
+      "target_anchor": {
+        "dx": 10.2,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 784,
+          "y": 683.3
+        },
+        {
+          "x": 860.2,
+          "y": 683.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -487,7 +617,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 276,
+        "dy": 196
+      },
+      "target_anchor": {
+        "dx": 10.2,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 826,
+          "y": 673.3
+        },
+        {
+          "x": 1110.2,
+          "y": 673.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""

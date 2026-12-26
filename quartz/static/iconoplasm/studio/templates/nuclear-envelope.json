@@ -26,7 +26,8 @@
       "height": 1052,
       "color": "#0f766e",
       "fill": "#f3faf8",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-col-2",
@@ -39,7 +40,8 @@
       "height": 1052,
       "color": "#b8432b",
       "fill": "#fdf5f3",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-3",
@@ -52,7 +54,8 @@
       "height": 416,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-4",
@@ -65,7 +68,8 @@
       "height": 208,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-5",
@@ -78,7 +82,8 @@
       "height": 212,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-6",
@@ -91,7 +96,8 @@
       "height": 238,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-7",
@@ -104,7 +110,8 @@
       "height": 416,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-8",
@@ -117,7 +124,8 @@
       "height": 238,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-div-9",
@@ -130,7 +138,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "comp-div-10",
@@ -143,7 +152,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "text-comp-1",
@@ -158,7 +168,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-2",
@@ -173,7 +184,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-3",
@@ -188,7 +200,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-4",
@@ -203,7 +216,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-5",
@@ -218,7 +232,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "gene-fntb",
@@ -648,8 +663,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -657,7 +672,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 35.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 359.5,
+          "y": 209.4
+        },
+        {
+          "x": 432.6,
+          "y": 273
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "FNTB attaches a temporary 15-carbon farnesyl anchor to newly made LMNA."
@@ -674,8 +707,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -683,7 +716,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 103
+      },
+      "target_anchor": {
+        "dx": 7.9,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 359.5,
+          "y": 191
+        },
+        {
+          "x": 359.5,
+          "y": 70
+        },
+        {
+          "x": 578.9,
+          "y": 70
+        },
+        {
+          "x": 578.9,
+          "y": 268.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "FNTB permanently farnesylates LMNB1 to anchor it in the inner nuclear membrane."
@@ -700,8 +759,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -709,6 +768,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -726,8 +794,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -735,7 +803,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 21.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 91.1,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 418.8,
+          "y": 300
+        },
+        {
+          "x": 140.1,
+          "y": 300
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Mature LMNA docks SREBF1 on its folded tail surface to regulate adipogenic transcription."
@@ -752,8 +838,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -761,7 +847,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 402,
+          "y": 507
+        },
+        {
+          "x": 364.5,
+          "y": 507
+        },
+        {
+          "x": 364.5,
+          "y": 584.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Mobile mature LMNA is recruited by BANF1 to reinforce nuclear envelope ruptures."
@@ -778,8 +886,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -787,7 +895,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 29
+      },
+      "vertices": [
+        {
+          "x": 528.5,
+          "y": 431.4
+        },
+        {
+          "x": 528.5,
+          "y": 517
+        },
+        {
+          "x": 374.5,
+          "y": 517
+        },
+        {
+          "x": 374.5,
+          "y": 603
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "LMNB1 independently supports BANF1 and heterochromatin tethering along the inner rim."
@@ -804,8 +938,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -813,7 +947,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 103
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 538.5,
+          "y": 413
+        },
+        {
+          "x": 538.5,
+          "y": 584.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "LMNA anchors EMD inside the inner nuclear membrane."
@@ -830,8 +982,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -839,6 +991,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -856,8 +1017,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -865,7 +1026,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 91.1,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 7.9,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 314.1,
+          "y": 564
+        },
+        {
+          "x": 578.9,
+          "y": 564
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "BANF1 physically binds EMD alongside LEMD2 at the inner nuclear rim."
@@ -882,8 +1061,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -891,7 +1070,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 9.8,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 533.5,
+          "y": 695.4
+        },
+        {
+          "x": 568.8,
+          "y": 851.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "LEMD2 reseals nuclear membrane tears to keep cytoplasmic nucleases from causing DNA breaks."
@@ -908,8 +1105,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -917,7 +1114,37 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 103
+      },
+      "target_anchor": {
+        "dx": 91.1,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 344.5,
+          "y": 413
+        },
+        {
+          "x": 344.5,
+          "y": 505
+        },
+        {
+          "x": 160.9,
+          "y": 505
+        },
+        {
+          "x": 160.9,
+          "y": 678
+        },
+        {
+          "x": 140.1,
+          "y": 678
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Mature LMNA leaves PCNA free to load onto replicating DNA forks."
@@ -934,8 +1161,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -943,7 +1170,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 356.8,
+          "y": 431.4
+        },
+        {
+          "x": 354.5,
+          "y": 515
+        },
+        {
+          "x": 180,
+          "y": 515
+        },
+        {
+          "x": 181.3,
+          "y": 856.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Soluble mature LMNA binds and stabilizes TP53BP1 in the nucleoplasm."
@@ -960,8 +1213,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -969,7 +1222,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 9.8,
+        "dy": 44
+      },
+      "vertices": [
+        {
+          "x": 185.5,
+          "y": 912
+        },
+        {
+          "x": 185.5,
+          "y": 1012
+        },
+        {
+          "x": 568.8,
+          "y": 1012
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PCNA stabilizes replication forks so they do not collapse into DNA breaks."
@@ -986,8 +1261,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -995,7 +1270,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 26.8,
+        "dy": 44
+      },
+      "vertices": [
+        {
+          "x": 359.5,
+          "y": 912
+        },
+        {
+          "x": 359.5,
+          "y": 1022
+        },
+        {
+          "x": 585.8,
+          "y": 1022
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "TP53BP1 shields broken DNA ends and drives double-strand break repair."
@@ -1012,8 +1309,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1021,6 +1318,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 128,
+        "dy": 19
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1038,8 +1344,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1047,6 +1353,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1064,8 +1379,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1073,6 +1388,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.9,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 5.9,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1090,8 +1414,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1099,7 +1423,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 91.1,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 748,
+          "y": 376
+        },
+        {
+          "x": 748,
+          "y": 292
+        },
+        {
+          "x": 488.1,
+          "y": 292
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "SUN1 binds LMNA directly, feeding cytoplasmic tension onto the load-bearing shell."
@@ -1116,8 +1462,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1125,7 +1471,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 785.8,
+          "y": 431.4
+        },
+        {
+          "x": 711.7,
+          "y": 584.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "SUN1 couples directly onto EMD to transmit contractile tension into the inner-membrane brace."
@@ -1142,8 +1506,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1151,6 +1515,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.9,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 5.9,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1168,8 +1541,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1177,7 +1550,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 514,
+          "y": 431.4
+        },
+        {
+          "x": 514,
+          "y": 856.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Wild-type mature LMNA binds and catalytically activates SIRT6; progerin binds tightly without activating it."
@@ -1194,8 +1585,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1203,6 +1594,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 19
+      },
       "vertices": [],
       "evidence": {
         "reference": "",

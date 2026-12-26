@@ -26,7 +26,8 @@
       "height": 1282,
       "color": "#a85a14",
       "fill": "#fdf8f0",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-col-2",
@@ -39,7 +40,8 @@
       "height": 1282,
       "color": "#235387",
       "fill": "#f3f7fd",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-3",
@@ -52,7 +54,8 @@
       "height": 248,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-4",
@@ -65,7 +68,8 @@
       "height": 248,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-5",
@@ -78,7 +82,8 @@
       "height": 248,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-6",
@@ -91,7 +96,8 @@
       "height": 198,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-7",
@@ -104,7 +110,8 @@
       "height": 198,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-8",
@@ -117,7 +124,8 @@
       "height": 254,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-9",
@@ -130,7 +138,8 @@
       "height": 254,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-10",
@@ -143,7 +152,8 @@
       "height": 408,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-11",
@@ -156,7 +166,8 @@
       "height": 408,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-div-12",
@@ -169,7 +180,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "text-comp-1",
@@ -184,7 +196,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-2",
@@ -199,7 +212,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "gene-rraga",
@@ -839,8 +853,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -848,7 +862,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 23.4
+      },
+      "vertices": [
+        {
+          "x": 191.8,
+          "y": 610.6
+        },
+        {
+          "x": 191.8,
+          "y": 84.4
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Damped negative feedback: RPS6KB1 phosphorylates receptor adaptors to cap runaway growth amplification."
@@ -865,8 +897,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -874,7 +906,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 6.6
+      },
+      "vertices": [
+        {
+          "x": 368.5,
+          "y": 721.4
+        },
+        {
+          "x": 368.5,
+          "y": 807
+        },
+        {
+          "x": 700.5,
+          "y": 807
+        },
+        {
+          "x": 700.5,
+          "y": 947.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Sustained cap-dependent translation during cell-cycle arrest converts reversible pause into tissue-aging inflammatory SASP."
@@ -891,8 +949,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -900,7 +958,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 125.1,
+        "dy": 40
+      },
+      "target_anchor": {
+        "dx": 9.4,
+        "dy": 40
+      },
+      "vertices": [
+        {
+          "x": 187.1,
+          "y": 1252
+        },
+        {
+          "x": 886.4,
+          "y": 1252
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Each round of DNA copying fixes transient lesions into permanent somatic mutations and replication stress."
@@ -917,8 +993,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -926,6 +1002,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 49.5,
+        "dy": 36
+      },
+      "target_anchor": {
+        "dx": 49.5,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -943,8 +1028,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -952,7 +1037,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 171.9,
+          "y": 261.4
+        },
+        {
+          "x": 171.9,
+          "y": 368.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface."
@@ -969,8 +1072,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -978,6 +1081,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -995,8 +1107,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1004,6 +1116,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 49.5,
+        "dy": 36
+      },
+      "target_anchor": {
+        "dx": 49.5,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1021,8 +1142,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1030,7 +1151,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 23.4
+      },
+      "vertices": [
+        {
+          "x": 345,
+          "y": 150.6
+        },
+        {
+          "x": 345,
+          "y": 84.4
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PIK3CA phosphorylates membrane PIP2 into active PIP3 to establish a local recruitment patch."
@@ -1047,8 +1186,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1056,7 +1195,21 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 52,
+        "dy": 36
+      },
+      "target_anchor": {
+        "dx": 49.5,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 430,
+          "y": 115.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation."
@@ -1073,8 +1226,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1082,7 +1235,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 10.6
+      },
+      "target_anchor": {
+        "dx": 110,
+        "dy": 23.4
+      },
+      "vertices": [
+        {
+          "x": 539.5,
+          "y": 94.6
+        },
+        {
+          "x": 539.5,
+          "y": 84.4
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent."
@@ -1099,8 +1270,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1108,7 +1279,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 515,
+          "y": 261.4
+        },
+        {
+          "x": 515,
+          "y": 368.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active AKT1 phosphorylates TSC2 and evicts it from the lysosome, freeing RHEB to load GTP."
@@ -1125,8 +1314,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1134,7 +1323,21 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 51,
+        "dy": 36
+      },
+      "target_anchor": {
+        "dx": 49.5,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 926,
+          "y": 115.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Elevated AMP-to-ATP ratios allosterically activate PRKAA1 to enforce metabolic restraint."
@@ -1151,8 +1354,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1160,7 +1363,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 85.1,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 962.1,
+          "y": 312.2
+        },
+        {
+          "x": 737.7,
+          "y": 368.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PRKAA1 phosphorylates TSC2 at activating sites to tighten its lysosomal GAP clamp on RHEB."
@@ -1177,8 +1398,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1186,7 +1407,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 29
+      },
+      "vertices": [
+        {
+          "x": 525,
+          "y": 261.4
+        },
+        {
+          "x": 525,
+          "y": 323
+        },
+        {
+          "x": 181.8,
+          "y": 323
+        },
+        {
+          "x": 181.8,
+          "y": 387
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "PRKAA1 directly phosphorylates RPTOR to shut down MTOR under energy stress even if TSC2 is lost."
@@ -1203,8 +1450,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1212,6 +1459,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.9,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 5.9,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1229,8 +1485,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1238,6 +1494,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1255,8 +1520,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1264,6 +1529,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1281,8 +1555,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1290,7 +1564,21 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 29
+      },
+      "vertices": [
+        {
+          "x": 218,
+          "y": 629
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active MTOR phosphorylates RPS6KB1 to drive ribosome production and upward negative feedback."
@@ -1307,8 +1595,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1316,7 +1604,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 94.1,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 7.9,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 307.1,
+          "y": 558
+        },
+        {
+          "x": 396.9,
+          "y": 558
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "MTOR hyperphosphorylates EIF4EBP1, forcing it to release EIF4E for cap-dependent translation."
@@ -1333,8 +1639,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1342,6 +1648,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1359,8 +1674,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1368,7 +1683,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 341.5,
+          "y": 479.4
+        },
+        {
+          "x": 341.5,
+          "y": 548
+        },
+        {
+          "x": 524,
+          "y": 548
+        },
+        {
+          "x": 524,
+          "y": 610.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "MTOR phosphorylates TFEB at the lysosome to strand it outside the nucleus and suppress lysosome biogenesis."
@@ -1385,8 +1726,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1394,7 +1735,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 103
+      },
+      "target_anchor": {
+        "dx": 21.8,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 351.5,
+          "y": 461
+        },
+        {
+          "x": 351.5,
+          "y": 536
+        },
+        {
+          "x": 898.8,
+          "y": 542.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "MTOR places an inhibitory phosphate on ULK1 so autophagy cannot run concurrently with biomass growth."
@@ -1411,8 +1774,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1420,7 +1783,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 85.1,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 26,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 136.1,
+          "y": 907.8
+        },
+        {
+          "x": 106,
+          "y": 907.8
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold."
@@ -1437,8 +1818,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1446,7 +1827,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 108.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 208.8,
+          "y": 721.4
+        },
+        {
+          "x": 188.6,
+          "y": 897.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression."
@@ -1463,8 +1862,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1472,7 +1871,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.9,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 6.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 882.9,
+          "y": 747
+        },
+        {
+          "x": 876.7,
+          "y": 747
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates."
@@ -1489,8 +1906,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1498,7 +1915,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": 9.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 738.4,
+          "y": 721.4
+        },
+        {
+          "x": 738.4,
+          "y": 829.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery."
@@ -1515,8 +1950,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1524,6 +1959,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 124,
+        "dy": 17
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1541,8 +1985,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1550,7 +1994,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 121.4
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.6
+      },
+      "vertices": [
+        {
+          "x": 464.2,
+          "y": 1011.4
+        },
+        {
+          "x": 531.3,
+          "y": 1096.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active CDK4 phosphorylates RB1, dismantling its pocket-domain clamp over E2F1."
@@ -1567,8 +2029,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1576,6 +2038,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1593,8 +2064,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1602,6 +2073,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 142,
+        "dy": 17
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1619,8 +2099,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1628,7 +2108,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 7.1,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.9,
+        "dy": 138
+      },
+      "vertices": [
+        {
+          "x": 884.1,
+          "y": 1078.5
+        },
+        {
+          "x": 892.9,
+          "y": 1078.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "DNA double-strand breaks and replication stress stabilize and activate nuclear TP53."
@@ -1645,8 +2143,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1654,7 +2152,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 19.8,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 94.1,
+        "dy": 138
+      },
+      "vertices": [
+        {
+          "x": 906.8,
+          "y": 1056
+        },
+        {
+          "x": 667.1,
+          "y": 1056
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages."
@@ -1671,8 +2187,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1680,6 +2196,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1697,8 +2222,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1706,7 +2231,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 105,
+        "dy": 66
+      },
+      "target_anchor": {
+        "dx": 9,
+        "dy": 36
+      },
+      "vertices": [
+        {
+          "x": 702,
+          "y": 956
+        },
+        {
+          "x": 702,
+          "y": 989
+        },
+        {
+          "x": 741,
+          "y": 989
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP."

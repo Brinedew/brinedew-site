@@ -26,7 +26,8 @@
       "height": 1162,
       "color": "#235387",
       "fill": "#f3f7fd",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-col-2",
@@ -39,7 +40,8 @@
       "height": 1162,
       "color": "#a85a14",
       "fill": "#fdf8f0",
-      "label_align": "right"
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-3",
@@ -52,7 +54,8 @@
       "height": 178,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-4",
@@ -65,7 +68,8 @@
       "height": 178,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-5",
@@ -78,7 +82,8 @@
       "height": 184,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-6",
@@ -91,7 +96,8 @@
       "height": 434,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-7",
@@ -104,7 +110,8 @@
       "height": 192,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-8",
@@ -117,7 +124,8 @@
       "height": 182,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-9",
@@ -130,7 +138,8 @@
       "height": 180,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-10",
@@ -143,7 +152,8 @@
       "height": 180,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left"
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-div-11",
@@ -156,7 +166,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "text-comp-1",
@@ -171,7 +182,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-comp-2",
@@ -186,7 +198,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "gene-rb1",
@@ -706,8 +719,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -715,6 +728,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 78,
+        "dy": 42
+      },
+      "target_anchor": {
+        "dx": 48,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -732,8 +754,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -741,7 +763,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 7.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 744.2,
+          "y": 483.8
+        },
+        {
+          "x": 901.7,
+          "y": 568.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Unchained E2F1 transcribes CCNE1."
@@ -758,8 +798,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -767,7 +807,33 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 19.2,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 74.9,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 627.2,
+          "y": 575
+        },
+        {
+          "x": 670,
+          "y": 575
+        },
+        {
+          "x": 670,
+          "y": 784
+        },
+        {
+          "x": 652.9,
+          "y": 784
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Unchained E2F1 transcribes FBXO5."
@@ -784,8 +850,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -793,6 +859,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -810,8 +885,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -819,6 +894,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -836,8 +920,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -845,6 +929,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -862,8 +955,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -871,7 +964,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.2
+      },
+      "vertices": [
+        {
+          "x": 488.2,
+          "y": 275.8
+        },
+        {
+          "x": 495,
+          "y": 376.2
+        },
+        {
+          "x": 566.3,
+          "y": 376.2
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "RB1 binds E2F1 and masks its transactivation domain."
@@ -888,8 +1003,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -897,6 +1012,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -914,8 +1038,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -923,6 +1047,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -940,8 +1073,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -949,7 +1082,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 34.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 528,
+          "y": 483.8
+        },
+        {
+          "x": 528,
+          "y": 545
+        },
+        {
+          "x": 776.6,
+          "y": 545
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDKN1B titrates CCNE1–CDK2 one-for-one during G1 HOLD."
@@ -966,8 +1121,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -975,7 +1130,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 697,
+          "y": 727.8
+        },
+        {
+          "x": 697,
+          "y": 774
+        },
+        {
+          "x": 440.3,
+          "y": 774
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDK2 phosphorylates FZR1, knocking the Sweeper off its ligase core."
@@ -992,8 +1169,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1001,7 +1178,37 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 99.8
+      },
+      "target_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 708,
+          "y": 709.8
+        },
+        {
+          "x": 708,
+          "y": 986
+        },
+        {
+          "x": 495,
+          "y": 986
+        },
+        {
+          "x": 495,
+          "y": 1204
+        },
+        {
+          "x": 293.2,
+          "y": 1204
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active CDK2 phosphorylates CDT1 for proteolysis at S-phase entry."
@@ -1018,8 +1225,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1027,7 +1234,29 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 7.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 325,
+          "y": 483.8
+        },
+        {
+          "x": 325,
+          "y": 565
+        },
+        {
+          "x": 749.7,
+          "y": 565
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDKN1A clamps CDK2 stoichiometrically for hours without being shredded."
@@ -1044,8 +1273,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1053,7 +1282,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 61.4,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 803.4,
+          "y": 555
+        },
+        {
+          "x": 443.2,
+          "y": 555
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Free CDK2 phosphorylates CDKN1B, tagging it for proteolysis."
@@ -1070,8 +1317,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1079,7 +1326,37 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 99.8
+      },
+      "vertices": [
+        {
+          "x": 830.3,
+          "y": 569.8
+        },
+        {
+          "x": 830.3,
+          "y": 417
+        },
+        {
+          "x": 734.3,
+          "y": 321
+        },
+        {
+          "x": 528,
+          "y": 321
+        },
+        {
+          "x": 489.7,
+          "y": 257.8
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDK2 hyper-phosphorylates RB1, snapping the Restriction Point shut."
@@ -1096,8 +1373,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1105,7 +1382,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.5,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.8,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 35.5,
+          "y": 797.5
+        },
+        {
+          "x": 55.8,
+          "y": 797.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Double-strand breaks recruit and activate ATM kinase on chromatin."
@@ -1122,8 +1417,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1131,6 +1426,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1148,8 +1452,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1157,6 +1461,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.8,
+        "dy": 134
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1174,8 +1487,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1183,7 +1496,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 7.7,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 209.7,
+          "y": 569.8
+        },
+        {
+          "x": 141.2,
+          "y": 535.7
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CHEK2 reinforces TP53 stabilization after DNA breaks."
@@ -1200,8 +1531,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1209,6 +1540,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1226,8 +1566,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1235,6 +1575,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1252,8 +1601,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1261,6 +1610,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 46.1
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 46.1
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1278,8 +1636,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1287,6 +1645,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 5.8,
+        "dy": -6
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1304,8 +1671,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1313,6 +1680,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1330,8 +1706,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1339,6 +1715,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1356,8 +1741,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1365,7 +1750,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 10.2
+      },
+      "vertices": [
+        {
+          "x": 746.8,
+          "y": 778.2
+        },
+        {
+          "x": 739.7,
+          "y": 1052.2
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDK2 phosphorylates TICRR to trigger origin firing."
@@ -1382,8 +1785,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1391,6 +1794,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -1408,8 +1820,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1417,7 +1829,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 141.2,
+          "y": 1214
+        },
+        {
+          "x": 840.8,
+          "y": 1214
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Licensed MCM2 rings combine with CDC45 to form active unwinding helicases."

@@ -26,7 +26,8 @@
       "height": 60,
       "color": "",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-nucleus",
@@ -39,7 +40,8 @@
       "height": 270,
       "color": "",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "gene-egfr",
@@ -313,7 +315,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 98.8,
+        "dy": 145
+      },
+      "target_anchor": {
+        "dx": 8.3,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 198.8,
+          "y": 314.5
+        },
+        {
+          "x": 188.3,
+          "y": 314.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -339,6 +359,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 110,
+        "dy": 69.5
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 69.5
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -365,7 +394,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 81.1,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.2,
+        "dy": 145
+      },
+      "vertices": [
+        {
+          "x": 431.1,
+          "y": 319.8
+        },
+        {
+          "x": 525.2,
+          "y": 310.7
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -391,7 +438,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 98.8,
+        "dy": 145
+      },
+      "target_anchor": {
+        "dx": 8.3,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 618.8,
+          "y": 309.2
+        },
+        {
+          "x": 688.3,
+          "y": 318.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -417,6 +482,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 110,
+        "dy": 69.5
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 69.5
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -443,6 +517,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 110,
+        "dy": 69.5
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 69.5
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -469,7 +552,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.2,
+        "dy": 145
+      },
+      "target_anchor": {
+        "dx": 95.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1045.2,
+          "y": 539.2
+        },
+        {
+          "x": 915.7,
+          "y": 648.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -495,6 +596,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 110,
+        "dy": 69.5
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 69.5
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -521,6 +631,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 69.5
+      },
+      "target_anchor": {
+        "dx": 110,
+        "dy": 69.5
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -547,14 +666,23 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.3,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 95.7,
+        "dy": -6
+      },
       "vertices": [
         {
-          "x": 1092,
-          "y": 560
+          "x": 1048.3,
+          "y": 342
         },
         {
-          "x": 402,
-          "y": 560
+          "x": 445.7,
+          "y": 342
         }
       ],
       "evidence": {

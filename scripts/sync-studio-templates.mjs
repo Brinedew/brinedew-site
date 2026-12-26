@@ -131,6 +131,7 @@ function parseRectsAndLabels(groupXml) {
       label: "",
       color: "",
       label_align: "left",
+      label_override: false,
     }
   })
   const texts = [...groupXml.matchAll(/<text\s+([^>]*?)>([\s\S]*?)<\/text>/g)].map((m) => {
@@ -141,6 +142,7 @@ function parseRectsAndLabels(groupXml) {
       text: decodeXml(m[2].replace(/<[^>]+>/g, "")).trim(),
       fill: /^#[0-9a-f]{6}$/i.test(a.fill || "") ? a.fill.toLowerCase() : "",
       align: textAlignFromAnchor(a["text-anchor"]),
+      override: a["data-label-override"] === "true",
     }
   })
   for (const t of texts) {
@@ -165,6 +167,7 @@ function parseRectsAndLabels(groupXml) {
       best.label = t.text
       best.color = t.fill
       best.label_align = t.align
+      best.label_override = t.override
     }
   }
   return rects
@@ -309,6 +312,7 @@ function parseIntroSvgToDocument(id, svg, geneEnvelopes) {
       color: r.color || darkenHex(r.fill, 0.55),
       fill: r.fill,
       label_align: r.label_align,
+      label_override: Boolean(r.label_override || r.label_align !== "left"),
     })
   }
   for (const r of terrs) {
@@ -325,6 +329,7 @@ function parseIntroSvgToDocument(id, svg, geneEnvelopes) {
       color: r.color || darkenHex(r.fill, 0.55),
       fill: r.fill,
       label_align: r.label_align,
+      label_override: Boolean(r.label_override || r.label_align !== "left"),
     })
   }
   for (const d of dividers) {
@@ -427,6 +432,39 @@ function parseIntroSvgToDocument(id, svg, geneEnvelopes) {
     }
   }
 
+  const nodeById = new Map(nodes.map((n) => [n.id, n]))
+  const detectSide = (pt, box) => {
+    if (!pt || !box) return ""
+    const w = Number(box.width) || 102
+    const h = Number(box.height) || (box.type === "gene" ? Math.round((w * 4) / 3) : 38)
+    const dL = Math.abs(pt[0] - box.x)
+    const dR = Math.abs(pt[0] - (box.x + w))
+    const dT = Math.abs(pt[1] - box.y)
+    const dB = Math.abs(pt[1] - (box.y + h))
+    const best = Math.min(dL, dR, dT, dB)
+    if (best === dL) return "left"
+    if (best === dR) return "right"
+    if (best === dT) return "top"
+    return "bottom"
+  }
+  const pathEndpoints = (d) => {
+    const nums = [...String(d || "").matchAll(/([MLQ])\s*([-\d.,\s]+)/g)]
+    if (!nums.length) return [null, null]
+    const first = nums[0][2]
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number)
+    const lastCmd = nums[nums.length - 1]
+    const lastNums = lastCmd[2]
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number)
+    const last =
+      lastCmd[1] === "Q"
+        ? [lastNums[2], lastNums[3]]
+        : [lastNums[lastNums.length - 2], lastNums[lastNums.length - 1]]
+    return [first.slice(0, 2), last]
+  }
   const edges = []
   const edgeBlocks = edgeXml
     .split(/(?=<g\s+class="im-edge"\s)/g)
@@ -441,6 +479,9 @@ function parseIntroSvgToDocument(id, svg, geneEnvelopes) {
     const pa = parseAttrs(pathTag)
     const dashed = Boolean(pa["stroke-dasharray"])
     const color = /^#[0-9a-f]{6}$/i.test(pa.stroke || "") ? pa.stroke.toLowerCase() : ""
+    const [pStart, pEnd] = pathEndpoints(pa.d)
+    const source_side = detectSide(pStart, nodeById.get(fromId))
+    const target_side = detectSide(pEnd, nodeById.get(toId))
     edges.push({
       id: `edge-${idx + 1}`,
       type: "relationship",
@@ -448,6 +489,8 @@ function parseIntroSvgToDocument(id, svg, geneEnvelopes) {
       to: toId,
       kind: a["data-kind"] === "inhibit" ? "inhibition" : "activation",
       pattern: dashed ? "dashed" : "",
+      source_side,
+      target_side,
       color,
       width: 1.8,
       jumps: "none",
@@ -681,12 +724,33 @@ async function main() {
   const browser = await chromium.launch({ channel: "chrome" })
   const page = await browser.newPage({ deviceScaleFactor: 1 })
   try {
-    // 2. Sync all 9 Brinedew Intro pathway maps.
+    // 2. Sync all 9 Brinedew Intro pathway maps (saving routed vertices + anchors too).
     for (const id of INTRO_TEMPLATE_IDS) {
       const svg = introSvgs.get(id)
       const doc = parseIntroSvgToDocument(id, svg, envelopes)
+      const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
+      const nodeById = new Map(doc.nodes.map((n) => [n.id, n]))
+      const enrichedEdges = doc.edges.map((e) => {
+        const info = routeRes.byEdgeId.get(e.id)
+        const fn = nodeById.get(e.from)
+        const tn = nodeById.get(e.to)
+        if (!info || !fn || !tn) return e
+        return {
+          ...e,
+          source_anchor: {
+            dx: Math.round((info.p1.x - fn.x) * 10) / 10,
+            dy: Math.round((info.p1.y - fn.y) * 10) / 10,
+          },
+          target_anchor: {
+            dx: Math.round((info.p2.x - tn.x) * 10) / 10,
+            dy: Math.round((info.p2.y - tn.y) * 10) / 10,
+          },
+          vertices: info.vertices,
+        }
+      })
+      const savedDoc = createDiagramDocument({ ...doc, edges: enrichedEdges })
       const jsonPath = path.join(OUT_DIR, `${id}.json`)
-      fs.writeFileSync(jsonPath, JSON.stringify(doc, null, 2) + "\n", "utf8")
+      fs.writeFileSync(jsonPath, JSON.stringify(savedDoc, null, 2) + "\n", "utf8")
       const vb = (svg.match(/viewBox="([^"]+)"/)?.[1] || "0 0 1080 1360").split(/\s+/).map(Number)
       const webpPath = path.join(OUT_DIR, `${id}.webp`)
       await renderSvgToWebp(page, svg, vb[2], vb[3], webpPath)
@@ -716,10 +780,30 @@ async function main() {
           tbar: "square",
         },
       })
-      const jsonPath = path.join(OUT_DIR, `${id}.json`)
-      fs.writeFileSync(jsonPath, JSON.stringify(doc, null, 2) + "\n", "utf8")
       const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
-      const previewSvg = renderClassicPreviewSvg(doc, routeRes)
+      const nodeById = new Map(doc.nodes.map((n) => [n.id, n]))
+      const enrichedEdges = doc.edges.map((e) => {
+        const info = routeRes.byEdgeId.get(e.id)
+        const fn = nodeById.get(e.from)
+        const tn = nodeById.get(e.to)
+        if (!info || !fn || !tn) return e
+        return {
+          ...e,
+          source_anchor: {
+            dx: Math.round((info.p1.x - fn.x) * 10) / 10,
+            dy: Math.round((info.p1.y - fn.y) * 10) / 10,
+          },
+          target_anchor: {
+            dx: Math.round((info.p2.x - tn.x) * 10) / 10,
+            dy: Math.round((info.p2.y - tn.y) * 10) / 10,
+          },
+          vertices: info.vertices,
+        }
+      })
+      const savedDoc = createDiagramDocument({ ...doc, edges: enrichedEdges })
+      const jsonPath = path.join(OUT_DIR, `${id}.json`)
+      fs.writeFileSync(jsonPath, JSON.stringify(savedDoc, null, 2) + "\n", "utf8")
+      const previewSvg = renderClassicPreviewSvg(savedDoc, routeRes)
       const webpPath = path.join(OUT_DIR, `${id}.webp`)
       await renderSvgToWebp(page, previewSvg, doc.width, doc.height, webpPath)
       console.log(

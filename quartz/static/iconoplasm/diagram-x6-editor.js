@@ -15,7 +15,8 @@ import {
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=bd369af87ce8b841"
+} from "./pathway-router.js?v=50b188fa95f23871"
+import { matchesFactionColour } from "./pathway-core.js?v=3eb027db14498ff4"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -958,10 +959,31 @@ function compartmentAttrs(node) {
     const align = node.label_align || "left"
     const labelPos =
       align === "right"
-        ? { textAnchor: "end", refX: "100%", refX2: -14, refY: 13 }
+        ? {
+            textAnchor: "end",
+            textVerticalAnchor: "top",
+            refX: "100%",
+            refX2: -14,
+            refY: isTallColumn ? 8 : 5,
+            fontSize: isTallColumn ? 13 : 12,
+          }
         : align === "center"
-          ? { textAnchor: "middle", refX: "50%", refX2: 0, refY: 13 }
-          : { textAnchor: "start", refX: 14, refX2: 0, refY: 13 }
+          ? {
+              textAnchor: "middle",
+              textVerticalAnchor: "top",
+              refX: "50%",
+              refX2: 0,
+              refY: isTallColumn ? 8 : 5,
+              fontSize: isTallColumn ? 13 : 12,
+            }
+          : {
+              textAnchor: "start",
+              textVerticalAnchor: "top",
+              refX: 14,
+              refX2: 0,
+              refY: isTallColumn ? 8 : 5,
+              fontSize: isTallColumn ? 13 : 12,
+            }
     attrs.body = { stroke: "none", fill: node.fill || tint(colour, 0.08) }
     Object.assign(attrs.label, labelPos, textFill(colour))
     return attrs
@@ -2188,8 +2210,9 @@ export async function createDiagramEditor({
       for (const e of current.edges) {
         const src = nodeById.get(e.from)
         if (!src) continue
-        const target =
-          src.type === "gene" ? enclosingFactionColour(src, factions) || "#64748b" : "#64748b"
+        const originColor = src.type === "gene" ? enclosingFactionColour(src, factions) : ""
+        const target = src.type === "gene" ? originColor || "#64748b" : "#64748b"
+        if (e.color && src.type === "gene" && matchesFactionColour(e.color, originColor)) continue
         if (!target || String(e.color || "").toLowerCase() === target.toLowerCase()) continue
         const cell = graph.getCellById(e.id)
         if (!cell?.isEdge()) continue

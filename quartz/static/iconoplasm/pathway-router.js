@@ -3,11 +3,11 @@
 // Zero Node builtins: runs identically in browser ESM (with libavoid.wasm) and Node.
 
 export const ROUTING_PARAMS = Object.freeze({
-  shapeBufferDistance: 13,
+  shapeBufferDistance: 14,
   idealNudgingDistance: 10,
-  segmentPenalty: 260,
+  segmentPenalty: 120,
   anglePenalty: 25,
-  crossingPenalty: 160,
+  crossingPenalty: 400,
   enableStringPull: true,
   enableOuterChamfer45: true,
   chamferMinLeg: 72,
@@ -287,8 +287,8 @@ function buildFactionLabelBox(n, align, docHeight) {
       : align === "center"
         ? Number(n.x) + Number(n.width) / 2 - w / 2
         : Number(n.x) + 14
-  const y = Number(n.y) + 6
-  return { x1: x - 4, y1: y - 2, x2: x + w + 4, y2: y + fontSize + 8, w }
+  const y = Number(n.y) + 5
+  return { x1: x - 4, y1: y - 1, x2: x + w + 4, y2: y + fontSize + 1, w }
 }
 
 function buildTextLabelBox(n, x, align) {
@@ -546,8 +546,32 @@ export function resolvePorts(nodes, rawEdges) {
       Math.abs(fn.x + fn.w / 2 - (tn.x + tn.w / 2)) < 4
     if (horizOpposite) {
       if (hasBlockerBetween(fn, tn, true)) {
-        if (e.fromSide !== "bottom" && e.fromSide !== "top") e.fromSide = "bottom"
-        if (e.toSide !== "bottom" && e.toSide !== "top") e.toSide = "bottom"
+        const minX = Math.min(fn.x + fn.w / 2, tn.x + tn.w / 2)
+        const maxX = Math.max(fn.x + fn.w / 2, tn.x + tn.w / 2)
+        const minY = Math.min(fn.y, tn.y)
+        const maxY = Math.max(fn.y + fn.h, tn.y + tn.h)
+        // Prefer top corridor when the bottom corridor is tighter/blocked (e.g. captions/dividers).
+        const topHits = nodes.filter(
+          (o) =>
+            o.id !== fn.id &&
+            o.id !== tn.id &&
+            o.x + o.w > minX &&
+            o.x < maxX &&
+            o.y < minY - 4 &&
+            o.y + o.h > minY - 40,
+        ).length
+        const botHits = nodes.filter(
+          (o) =>
+            o.id !== fn.id &&
+            o.id !== tn.id &&
+            o.x + o.w > minX &&
+            o.x < maxX &&
+            o.y < maxY + 48 &&
+            o.y + o.h > maxY + 4,
+        ).length
+        const side = topHits < botHits || (topHits === botHits && minY > 90) ? "top" : "bottom"
+        if (e.fromSide !== "bottom" && e.fromSide !== "top") e.fromSide = side
+        if (e.toSide !== "bottom" && e.toSide !== "top") e.toSide = side
       } else {
         const k1 = `${e.from}:${e.fromSide}:0.5`
         const k2 = `${e.to}:${e.toSide}:0.5`
@@ -583,6 +607,59 @@ export function resolvePorts(nodes, rawEdges) {
             lockedPins.add(k2)
           }
         }
+      }
+    }
+  }
+
+  // Overflow any face that physically cannot fit all endpoints >= 13.5px apart
+  // (e.g., 3 edges hitting the 38px left/right edge of a concept pill) onto the
+  // nearest perpendicular face so pins never crowd or collide.
+  const maxPinsForSide = (node, side) => {
+    const span = side === "top" || side === "bottom" ? node.w : node.h
+    return Math.max(1, Math.floor((span - 8) / 14) + 1)
+  }
+  const initialGroups = new Map()
+  for (const e of resolved) {
+    for (const role of ["from", "to"]) {
+      const nid = role === "from" ? e.from : e.to
+      const side = role === "from" ? e.fromSide : e.toSide
+      const key = `${nid}:${side}`
+      if (!initialGroups.has(key)) initialGroups.set(key, [])
+      initialGroups.get(key).push({ edge: e, role, node: byId.get(nid), side })
+    }
+  }
+  for (const items of initialGroups.values()) {
+    const node = items[0].node
+    const side = items[0].side
+    const cap = maxPinsForSide(node, side)
+    if (items.length <= cap) continue
+    const horizontal = side === "top" || side === "bottom"
+    const sorted = [...items].sort((a, b) => {
+      const oa = byId.get(a.role === "from" ? a.edge.to : a.edge.from)
+      const ob = byId.get(b.role === "from" ? b.edge.to : b.edge.from)
+      const da = horizontal
+        ? Math.abs(oa.x + oa.w / 2 - (node.x + node.w / 2))
+        : Math.abs(oa.y + oa.h / 2 - (node.y + node.h / 2))
+      const db = horizontal
+        ? Math.abs(ob.x + ob.w / 2 - (node.x + node.w / 2))
+        : Math.abs(ob.y + ob.h / 2 - (node.y + node.h / 2))
+      return db - da
+    })
+    for (const it of sorted.slice(0, items.length - cap)) {
+      const other = byId.get(it.role === "from" ? it.edge.to : it.edge.from)
+      const alt = horizontal
+        ? other.x + other.w / 2 >= node.x + node.w / 2
+          ? "right"
+          : "left"
+        : other.y + other.h / 2 >= node.y + node.h / 2
+          ? "bottom"
+          : "top"
+      if (it.role === "from") {
+        it.edge.fromSide = alt
+        it.edge.fromFrac = null
+      } else {
+        it.edge.toSide = alt
+        it.edge.toFrac = null
       }
     }
   }
@@ -642,14 +719,24 @@ export function resolvePorts(nodes, rawEdges) {
     const side = items[0].side
     const horizontal = side === "top" || side === "bottom"
     const isPillSide = node.kind === "concept" && !horizontal
-    const avoidCaption = node.kind === "gene" && side === "bottom"
-    const candidates = avoidCaption
-      ? [0.06, 0.94, 0.2, 0.8]
-      : isPillSide
-        ? [0.22, 0.78, 0.36, 0.64, 0.5]
-        : [0.22, 0.78, 0.08, 0.92, 0.36, 0.64, 0.5]
     const span = horizontal ? node.w : node.h
     const base = horizontal ? node.x : node.y
+    const avoidCaption = node.kind === "gene" && side === "bottom"
+    let candidates
+    if (avoidCaption) {
+      const lbl = String(node.label || node.id)
+      const capHalf = Math.min(span / 2, Math.max(12, lbl.length * 3.8 + 4))
+      const safeL = (span / 2 - capHalf - 5) / span
+      const safeR = (span / 2 + capHalf + 5) / span
+      const outer = [0.05, 0.95, 0.08, 0.92, 0.14, 0.86, 0.2, 0.8].filter(
+        (c) => c <= safeL || c >= safeR,
+      )
+      candidates = outer.length ? outer : [0.05, 0.95]
+    } else if (isPillSide) {
+      candidates = [0.22, 0.78, 0.36, 0.64, 0.5]
+    } else {
+      candidates = [0.22, 0.78, 0.08, 0.92, 0.36, 0.64, 0.5]
+    }
     const validSlots = candidates
       .filter((c) => usedPos.every((u) => Math.abs(c * span - u) >= 13.5))
       .sort((a, b) => a - b)
@@ -691,9 +778,23 @@ export function resolvePorts(nodes, rawEdges) {
     }
     for (const it of missing) {
       if (it.role === "from" ? it.edge.fromFrac !== null : it.edge.toFrac !== null) continue
-      const frac = Number(((items.indexOf(it) + 1) / (items.length + 1)).toFixed(3))
-      if (it.role === "from") it.edge.fromFrac = frac
-      else it.edge.toFrac = frac
+      const grid = avoidCaption
+        ? [0.05, 0.95, 0.22, 0.78, 0.36, 0.64, 0.5]
+        : [0.08, 0.24, 0.4, 0.56, 0.72, 0.88]
+      const spaced = grid.filter((c) => usedPos.every((u) => Math.abs(c * span - u) >= 13.5))
+      const pool = spaced.length ? spaced : [0.04, 0.96, 0.22, 0.78, 0.5]
+      const best = pool.reduce(
+        (acc, c) => {
+          const minD = usedPos.length
+            ? Math.min(...usedPos.map((u) => Math.abs(c * span - u)))
+            : Infinity
+          return minD > acc.minD ? { c, minD } : acc
+        },
+        { c: pool[0], minD: -1 },
+      )
+      if (it.role === "from") it.edge.fromFrac = best.c
+      else it.edge.toFrac = best.c
+      usedPos.push(best.c * span)
     }
   }
   return resolved
@@ -1089,14 +1190,30 @@ export function routeStudioDocument(
       y2: box.y2 + 2,
     })
   }
-  const nodeObstacles = actors.map((n) => ({
-    owner: n.id,
-    x1: n.x - 8,
-    y1: n.y - 8,
-    x2: n.x + n.w + 8,
-    y2: n.y + n.h + (n.kind === "gene" ? 22 : 8),
-  }))
-  const allObstacles = [...nodeObstacles, ...labelObstacles]
+  const nodeObstacles = []
+  const captionObstacles = []
+  for (const n of actors) {
+    nodeObstacles.push({
+      owner: n.id,
+      x1: n.x - 8,
+      y1: n.y - 8,
+      x2: n.x + n.w + 8,
+      y2: n.y + n.h + 8,
+    })
+    if (n.kind === "gene") {
+      const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 8
+      const cx = n.x + n.w / 2
+      // Dedicated owner so skipOwners([fromId]) never disables collision checks on a gene's own caption.
+      captionObstacles.push({
+        owner: `__cap:${n.id}`,
+        x1: cx - lw / 2 - 2,
+        y1: n.y + n.h + 2,
+        x2: cx + lw / 2 + 2,
+        y2: n.y + n.h + 20,
+      })
+    }
+  }
+  const allObstacles = [...nodeObstacles, ...captionObstacles, ...labelObstacles]
 
   const resolved = resolvePorts(
     actors,
@@ -1187,6 +1304,53 @@ export function routeStudioDocument(
   }
   router.processTransaction()
   router.delete()
+
+  // Guard against libavoid silently abandoning a connector (returning a straight
+  // center-to-center line) when a label shape or 14px buffer pinches a pin exit.
+  // Retry only affected connectors with tighter actor+caption-only routing.
+  const isFailedRoute = (rec) => {
+    if (rec.pts.length < 2) return true
+    const dStart = Math.hypot(rec.pts[0][0] - rec.p1.sx, rec.pts[0][1] - rec.p1.sy)
+    const dEnd = Math.hypot(
+      rec.pts[rec.pts.length - 1][0] - rec.p2.sx,
+      rec.pts[rec.pts.length - 1][1] - rec.p2.sy,
+    )
+    return dStart > 12 || dEnd > 12
+  }
+  const failed = routes.filter(isFailedRoute)
+  if (failed.length) {
+    const r2 = new Avoid.Router(Avoid.RouterFlag.OrthogonalRouting)
+    r2.setRoutingParameter(Avoid.RoutingParameter.shapeBufferDistance, 6)
+    r2.setRoutingParameter(Avoid.RoutingParameter.idealNudgingDistance, 6)
+    r2.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
+    r2.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
+    const s2 = new Map()
+    for (const n of actors) {
+      s2.set(n.id, r2.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
+      if (n.kind === "gene") {
+        const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 8
+        r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
+      }
+    }
+    const pc2 = new Map()
+    for (const rec of failed) {
+      const fsh = s2.get(rec.e.from)
+      const tsh = s2.get(rec.e.to)
+      const id1 = (pc2.get(rec.e.from) || 0) + 1
+      pc2.set(rec.e.from, id1)
+      const id2 = (pc2.get(rec.e.to) || 0) + 1
+      pc2.set(rec.e.to, id2)
+      fsh.addPin({ classId: id1, x: rec.p1.fx, y: rec.p1.fy, directions: rec.p1.dir })
+      tsh.addPin({ classId: id2, x: rec.p2.fx, y: rec.p2.fy, directions: rec.p2.dir })
+      const conn = r2.addConnector({ shape: fsh, pin: id1 }, { shape: tsh, pin: id2 })
+      rec.pts = []
+      conn.setCallback((c) => {
+        rec.pts = c.displayRoute().map((p) => [round1(p.x), round1(p.y)])
+      })
+    }
+    r2.processTransaction()
+    r2.delete()
+  }
 
   const headZones = []
   const origFlat = new Map()

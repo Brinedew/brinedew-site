@@ -6,7 +6,7 @@ import {
   enclosingFaction,
   hasSWobble,
   segHitsRect,
-} from "./pathway-router.js?v=bd369af87ce8b841"
+} from "./pathway-router.js?v=50b188fa95f23871"
 
 // Maps tone-color hexes (node) -> accepted matching faction edge stroke hexes.
 export const TONE_TO_STROKES = new Map([
@@ -77,7 +77,7 @@ function colourDist(a, b) {
   return Math.hypot(ra[0] - rb[0], ra[1] - rb[1], ra[2] - rb[2])
 }
 
-function matchesFactionColour(edgeColor, factionColor) {
+export function matchesFactionColour(edgeColor, factionColor) {
   const ec = String(edgeColor || "")
     .trim()
     .toLowerCase()

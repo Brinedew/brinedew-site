@@ -26,7 +26,8 @@
       "height": 1232,
       "color": "#a24834",
       "fill": "#fdf5f3",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-2",
@@ -39,7 +40,8 @@
       "height": 1232,
       "color": "#1b7269",
       "fill": "#f3faf8",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-3",
@@ -52,7 +54,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-4",
@@ -65,7 +68,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-5",
@@ -78,7 +82,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "compartment-6",
@@ -91,7 +96,8 @@
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
-      "label_align": ""
+      "label_align": "",
+      "label_override": false
     },
     {
       "id": "text-7",
@@ -106,7 +112,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-8",
@@ -121,7 +128,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-9",
@@ -136,7 +144,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-10",
@@ -151,7 +160,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "text-11",
@@ -166,7 +176,8 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none"
+      "fill": "none",
+      "label_override": false
     },
     {
       "id": "gene-hras",
@@ -365,7 +376,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 157.3
+      },
+      "target_anchor": {
+        "dx": 134,
+        "dy": 13.7
+      },
+      "vertices": [
+        {
+          "x": 519.8,
+          "y": 229.3
+        },
+        {
+          "x": 369.7,
+          "y": 493.7
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -391,7 +420,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 134,
+        "dy": 157.3
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 13.7
+      },
+      "vertices": [
+        {
+          "x": 368.2,
+          "y": 637.3
+        },
+        {
+          "x": 958.3,
+          "y": 553.7
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -417,7 +464,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 134,
+        "dy": 13.7
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 133.4
+      },
+      "vertices": [
+        {
+          "x": 688.2,
+          "y": 663.7
+        },
+        {
+          "x": 958.3,
+          "y": 673.4
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -443,14 +508,23 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 157.3
+      },
+      "target_anchor": {
+        "dx": 134,
+        "dy": 37.6
+      },
       "vertices": [
         {
-          "x": 1064,
-          "y": 830
+          "x": 959.8,
+          "y": 697.3
         },
         {
-          "x": 616,
-          "y": 830
+          "x": 689.7,
+          "y": 687.6
         }
       ],
       "evidence": {
@@ -478,7 +552,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 6.4,
+        "dy": 177
+      },
+      "target_anchor": {
+        "dx": 117.8,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1006.4,
+          "y": 751.2
+        },
+        {
+          "x": 1057.8,
+          "y": 878.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -504,7 +596,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "vertices": [],
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 121.6,
+        "dy": 177
+      },
+      "target_anchor": {
+        "dx": 28.2,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1121.6,
+          "y": 751.2
+        },
+        {
+          "x": 1268.2,
+          "y": 878.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": ""
@@ -530,6 +640,15 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 85.5
+      },
+      "target_anchor": {
+        "dx": 134,
+        "dy": 85.5
+      },
       "vertices": [],
       "evidence": {
         "reference": "",
@@ -556,14 +675,23 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 117.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 10.2,
+        "dy": -6
+      },
       "vertices": [
         {
-          "x": 584,
-          "y": 1112
+          "x": 637.8,
+          "y": 902
         },
         {
-          "x": 1304,
-          "y": 1112
+          "x": 1250.2,
+          "y": 902
         }
       ],
       "evidence": {
