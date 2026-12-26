@@ -249,18 +249,17 @@ const COMPARTMENT_MARKUP = {
       body: {
         refWidth: "100%",
         refHeight: "100%",
-        rx: 16,
-        ry: 16,
-        fill: tint(TEAL, 0.07),
-        stroke: tint(TEAL, 0.85),
-        strokeWidth: 2.5,
+        rx: 12,
+        ry: 12,
+        fill: tint(TEAL, 0.08),
+        stroke: "none",
       },
       label: {
-        textAnchor: "middle",
-        refX: "50%",
-        refY: 16,
+        textAnchor: "start",
+        refX: 16,
+        refY: 14,
         textVerticalAnchor: "top",
-        fontSize: 15,
+        fontSize: 13,
         fill: TEAL,
       },
     },
@@ -708,12 +707,10 @@ function moleculeAttrs(node, ink = INK) {
   const colour = node.color || ink
   return {
     body: {
-      stroke: colour,
-      fill: node.color
-        ? tint(node.color, 0.12)
-        : ink === INK
-          ? "#fbf7f1"
-          : "rgba(241,233,222,0.08)",
+      stroke: node.fill ? "none" : colour,
+      fill:
+        node.fill ||
+        (node.color ? tint(node.color, 0.12) : ink === INK ? "#fbf7f1" : "rgba(241,233,222,0.08)"),
     },
     label: { text: node.label, fontSize: node.font_size || 16, ...textFill(colour) },
   }
@@ -817,8 +814,37 @@ function compartmentAttrs(node) {
   const attrs = { label: { text: String(node.label || "").toUpperCase() } }
   if (node.shape === "faction") {
     const colour = node.color || TEAL
-    attrs.body = { stroke: tint(colour, 0.85), fill: tint(colour, 0.07) }
+    attrs.body = { stroke: "none", fill: node.fill || tint(colour, 0.08) }
     Object.assign(attrs.label, textFill(colour))
+    return attrs
+  }
+  if (node.shape === "membrane" && node.height <= 26) {
+    const line = node.color || "#cbd5e1"
+    const isDouble = /nuclear/i.test(node.label || "")
+    attrs.body = { fill: "transparent", stroke: "none" }
+    attrs.top = {
+      height: 1.5,
+      refY: "50%",
+      y: isDouble ? -2.5 : -0.75,
+      fill: "none",
+      stroke: line,
+      strokeWidth: 1.4,
+      strokeDasharray: "6 5",
+      refWidth: "100%",
+    }
+    attrs.bottom = isDouble
+      ? {
+          height: 1.5,
+          refY: "50%",
+          y: 2.5,
+          fill: "none",
+          stroke: line,
+          strokeWidth: 1.4,
+          strokeDasharray: "6 5",
+          refWidth: "100%",
+        }
+      : { height: 0, fill: "none", stroke: "none" }
+    attrs.label = { text: "" }
     return attrs
   }
   if (node.color) {

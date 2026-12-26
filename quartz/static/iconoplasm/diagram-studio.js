@@ -30,14 +30,14 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=660203c08375075e"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=fc2e244c83a2d6fe"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=514e951cff384d78"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
   diagramTemplate,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=60bdb21f171dd882"
+} from "./diagram-templates.js?v=367987b24d4fb90d"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
