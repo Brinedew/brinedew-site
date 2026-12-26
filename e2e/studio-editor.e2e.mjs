@@ -352,7 +352,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const krasBox = await kras.boundingBox()
     await page.mouse.move(krasBox.x + krasBox.width / 2, krasBox.y + krasBox.height / 2)
     await page.mouse.down()
-    await page.mouse.move(krasBox.x + krasBox.width / 2 + 23, krasBox.y + krasBox.height / 2 + 17, {
+    await page.mouse.move(krasBox.x + krasBox.width / 2 + 23, krasBox.y + krasBox.height / 2 - 17, {
       steps: 8,
     })
     await page.mouse.up()
