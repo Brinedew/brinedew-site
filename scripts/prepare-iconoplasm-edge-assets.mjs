@@ -49,7 +49,7 @@ const iconoplasmCsp = [
   "img-src 'self' data: blob: https://brinedew.bio https://cdn.discordapp.com https://img.brinedew.bio https://iconoplasmportraits.b-cdn.net",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://challenges.cloudflare.com https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://challenges.cloudflare.com https://static.cloudflareinsights.com",
   // B-1095: the gene page reads the Discord invite's live member counts
   // straight from Discord (CORS allows this origin), so readers cost us nothing.
   "connect-src 'self' data: https://brinedew.bio https://geneguessr.brinedew.bio https://iconoplasm.brinedew.bio https://img.brinedew.bio https://iconoplasmportraits.b-cdn.net https://challenges.cloudflare.com https://cloudflareinsights.com https://discord.com",

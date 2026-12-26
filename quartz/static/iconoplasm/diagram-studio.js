@@ -3753,7 +3753,7 @@ function templateTilesMarkup() {
   return templates
     .map((template) => {
       const selected = template.id === templateLibrary.selected
-      return `<div class="ics-template-tile" role="option" tabindex="${selected ? 0 : -1}" aria-selected="${selected}" data-studio-template="${template.id}" title="${escapeHtml(`${template.name}: ${template.subject}`)}"><img src="${escapeHtml(templateThumbnail(template.id))}" alt="" loading="lazy" decoding="async" draggable="false"><span class="ics-template-title"><span>${escapeHtml(template.name)}</span><small>${escapeHtml(template.subject)}</small></span><button type="button" class="ics-template-zoom" data-studio-action="preview-template:${template.id}" aria-label="Preview ${escapeHtml(template.name)}" title="Preview">${icon("search")}</button></div>`
+      return `<div class="ics-template-tile" role="option" tabindex="${selected ? 0 : -1}" aria-selected="${selected}" data-studio-template="${template.id}" title="${escapeHtml(`${template.name}: ${template.subject}`)}"><img src="${escapeHtml(templateThumbnail(template.id))}" alt="" loading="eager" decoding="async" draggable="false"><span class="ics-template-title"><span>${escapeHtml(template.name)}</span><small>${escapeHtml(template.subject)}</small></span><button type="button" class="ics-template-zoom" data-studio-action="preview-template:${template.id}" aria-label="Preview ${escapeHtml(template.name)}" title="Preview">${icon("search")}</button></div>`
     })
     .join("")
 }

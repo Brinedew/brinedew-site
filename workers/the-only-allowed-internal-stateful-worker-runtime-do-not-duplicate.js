@@ -517,7 +517,7 @@ function buildContentSecurityPolicy(request) {
   }
 
   const scriptTokens = ["script-src", "'self'"]
-  if (allowInlineScripts) scriptTokens.push("'unsafe-inline'")
+  if (allowInlineScripts) scriptTokens.push("'unsafe-inline'", "'wasm-unsafe-eval'")
   if (allowUnsafeEval) scriptTokens.push("'unsafe-eval'")
   scriptTokens.push(
     "https://cdn.jsdelivr.net",
