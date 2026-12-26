@@ -661,6 +661,7 @@ function edgeAttrs(edge, selected = false, ink = INK) {
       strokeLinecap: "round",
     },
     line: {
+      "data-edge-line": "true",
       stroke: edgeColour(edge, ink),
       strokeWidth: width,
       strokeOpacity: edge.opacity ?? 1,
@@ -1476,7 +1477,7 @@ export async function createDiagramEditor({
     return (
       view?.findOne?.("line") ||
       view?.container?.querySelector(
-        '[selector="line"], path.connection, path[stroke-linejoin="round"]:not(.im-edge-halo), path:not([stroke="transparent"]):not(.im-edge-halo)',
+        'path[data-edge-line="true"], [selector="line"], path.connection, path:not([stroke="transparent"]):not(.im-edge-halo)',
       ) ||
       null
     )

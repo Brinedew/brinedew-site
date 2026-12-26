@@ -31,7 +31,7 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=7a76a164ea2bc85c"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=fbc0168aeebc24b2"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
