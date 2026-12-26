@@ -862,12 +862,6 @@ function buildHaloPaths(edgeMetas, bgRects) {
       // Because solid edges are ordered after dashed edges below, ej is never dashed over solid.
       const hits = findCrossings(flatByIdx[j], flatByIdx[i])
       for (const h of hits) {
-        // Skip crossings that land inside a blank gap of a dashed upper edge
-        if (ej.dashPattern && ej.dashPattern.length >= 2) {
-          const period = ej.dashPattern.reduce((a, b) => a + b, 0)
-          const phase = ((h.sA % period) + period) % period
-          if (phase > ej.dashPattern[0]) continue
-        }
         const bg = sampleBgColor(h.x, h.y, bgRects)
         const span = HALO_PARAMS.halfSpan
         const x1 = round1(h.x - h.tx * span)

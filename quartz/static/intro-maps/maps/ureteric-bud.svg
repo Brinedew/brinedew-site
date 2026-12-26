@@ -66,11 +66,13 @@
     </g>
   <g class="im-edge" data-from="node-bud-genes" data-to="RET" data-kind="activate" data-tip="Active Bud genes boost RET transcription inside tip cells to drive bifurcation.">
       <path class="im-edge-hit" d="M 410.0 1108.0 L 410.0 1070.5 Q 410.0 1061.5 419.0 1061.5 L 456.0 1061.5 Q 465.0 1061.5 465.0 1052.5 L 465.0 805.0 Q 465.0 796.0 456.0 796.0 L 413.5 796.0 Q 410.0 796.0 410.0 799.5 L 410.0 810.0"/>
-      <path class="im-edge-path" d="M 410.0 1108.0 L 410.0 1070.5 Q 410.0 1061.5 419.0 1061.5 L 456.0 1061.5 Q 465.0 1061.5 465.0 1052.5 L 465.0 805.0 Q 465.0 796.0 456.0 796.0 L 413.5 796.0 Q 410.0 796.0 410.0 799.5 L 410.0 810.0" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-teal)"/>
+      <path class="im-edge-halo" d="M 410 1079.5 L 410 1065.5" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 410.0 1108.0 L 410.0 1070.5 Q 410.0 1061.5 419.0 1061.5 L 456.0 1061.5 Q 465.0 1061.5 465.0 1052.5 L 465.0 805.0 Q 465.0 796.0 456.0 796.0 L 413.5 796.0 Q 410.0 796.0 410.0 799.5 L 410.0 810.0" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-teal)"/>
     </g>
   <g class="im-edge" data-from="node-bud-genes" data-to="WNT11" data-kind="activate" data-tip="Bud genes turn on WNT11 in the advancing tip to sustain the mesenchyme cap.">
       <path class="im-edge-hit" d="M 436.0 1130.0 L 446.2 1130.0 Q 476.0 1130.0 476.0 1100.2 L 476.0 793.5 Q 476.0 763.5 446.0 763.5 L 387.0 763.5 Q 357.0 763.5 357.0 733.5 L 357.0 710.0"/>
-      <path class="im-edge-path" d="M 436.0 1130.0 L 446.2 1130.0 Q 476.0 1130.0 476.0 1100.2 L 476.0 793.5 Q 476.0 763.5 446.0 763.5 L 387.0 763.5 Q 357.0 763.5 357.0 733.5 L 357.0 710.0" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-teal)"/>
+      <path class="im-edge-halo" d="M 476 1077.2 L 476 1063.2" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 436.0 1130.0 L 446.2 1130.0 Q 476.0 1130.0 476.0 1100.2 L 476.0 793.5 Q 476.0 763.5 446.0 763.5 L 387.0 763.5 Q 357.0 763.5 357.0 733.5 L 357.0 710.0" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-teal)"/>
     </g>
   <g class="im-edge" data-from="HOXA11" data-to="node-gdnf-enhancer" data-kind="activate" data-tip="HOXA11 marks the posterior axial band and docks on the GDNF enhancer.">
       <path class="im-edge-hit" d="M 116.0 188.0 L 116.0 222.2 L 116.0 246.7 Q 116.0 266.0 135.3 266.0 L 147.0 266.0"/>

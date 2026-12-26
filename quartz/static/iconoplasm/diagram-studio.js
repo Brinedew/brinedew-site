@@ -47,6 +47,13 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
+import {
+  introMapSpecSymbols,
+  introSpecToStudioDocument,
+  isIntroMapSpec,
+  lintStudioDocument,
+  studioDocumentToIntroSpec,
+} from "./pathway-core.js?v=cdbb56a70c02ad0c"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.
@@ -119,6 +126,7 @@ let castKey = ""
 let pagesKey = ""
 let renamingPageId = ""
 const geneNames = new Map()
+const introMetaByPage = new Map()
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -1914,6 +1922,7 @@ function menuItems(name) {
         { action: "templates", label: "New from template…" },
         { action: "open-json", label: "Import from device…" },
         { action: "save-json", label: "Save as JSON", shortcut: "Ctrl+S" },
+        { action: "export-intro-spec", label: "Export Intro spec JSON" },
         "-",
         { action: "export-png", label: "Export as PNG" },
         { action: "export-svg", label: "Export as SVG" },
@@ -1925,6 +1934,7 @@ function menuItems(name) {
         { action: "export-png", label: "PNG image (2×)" },
         { action: "export-svg", label: "SVG vector" },
         { action: "save-json", label: "JSON diagram file" },
+        { action: "export-intro-spec", label: "Intro map spec (JSON)" },
       ]
     case "edit":
       return [
@@ -2057,6 +2067,8 @@ function menuItems(name) {
         { action: "layout:horizontal", label: "Horizontal flow" },
         { action: "layout:vertical", label: "Vertical flow" },
         { action: "layout:grid", label: "Grid" },
+        "-",
+        { action: "lint-pathway", label: "Check pathway rules" },
       ]
     case "align":
       return alignItems(nodes.length < 2)
@@ -2258,6 +2270,31 @@ function showShortcuts() {
   closePopover({ restoreFocus: false })
   layer.innerHTML = `<div class="ics-dialog" role="dialog" aria-modal="false" aria-labelledby="ics-shortcuts-title"><div class="ics-dialog-head"><h2 id="ics-shortcuts-title">Keyboard shortcuts</h2><button type="button" class="ics-tb" data-studio-action="close-dialog" aria-label="Close">${icon("x")}</button></div><dl class="ics-shortcuts">${rows.map(([keys, label]) => `<dt><kbd class="ics-kbd">${escapeHtml(keys)}</kbd></dt><dd>${escapeHtml(label)}</dd>`).join("")}</dl></div>`
   layer.querySelector('[data-studio-action="close-dialog"]')?.focus()
+}
+
+function showPathwayLint() {
+  const report = lintStudioDocument(
+    currentDocument,
+    introMetaByPage.get(currentDocument.id) || null,
+  )
+  const layer = mountedRoot?.querySelector("[data-studio-popover]")
+  if (!layer) return
+  closePopover({ restoreFocus: false })
+  const section = (title, items) =>
+    items.length
+      ? `<h3>${escapeHtml(title)} (${items.length})</h3><ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      : ""
+  const summary = `${report.stats.nodes} nodes · ${report.stats.edges} edges · ${report.stats.crossings} crossing${report.stats.crossings === 1 ? "" : "s"} · ${report.errors.length} error${report.errors.length === 1 ? "" : "s"} · ${report.warnings.length} warning${report.warnings.length === 1 ? "" : "s"}`
+  const body =
+    report.errors.length || report.warnings.length
+      ? `${section("Errors", report.errors)}${section("Warnings", report.warnings)}`
+      : "<p>All checked pathway rules passed.</p>"
+  layer.innerHTML = `<div class="ics-dialog" role="dialog" aria-modal="false" aria-labelledby="ics-lint-title"><div class="ics-dialog-head"><h2 id="ics-lint-title">Pathway check</h2><button type="button" class="ics-tb" data-studio-action="close-dialog" aria-label="Close">${icon("x")}</button></div><p>${escapeHtml(summary)}</p>${body}</div>`
+  layer.querySelector('[data-studio-action="close-dialog"]')?.focus()
+  setStatus(
+    `Pathway check: ${report.errors.length} error${report.errors.length === 1 ? "" : "s"}, ${report.warnings.length} warning${report.warnings.length === 1 ? "" : "s"}.`,
+    report.errors.length ? "error" : "success",
+  )
 }
 
 /* ───────── actions ───────── */
@@ -2607,6 +2644,19 @@ async function runAction(action) {
         "application/json",
       )
       return setStatus("Saved the diagram as JSON.", "success")
+    case "export-intro-spec": {
+      const spec = studioDocumentToIntroSpec(
+        currentDocument,
+        introMetaByPage.get(currentDocument.id) || null,
+      )
+      download(JSON.stringify(spec, null, 2), `${spec.id}.json`, "application/json")
+      return setStatus(
+        `Exported Intro map spec ${spec.id}.json (${spec.nodes.length} nodes, ${spec.edges.length} edges). Run pnpm run build:intro-map to route & add halos.`,
+        "success",
+      )
+    }
+    case "lint-pathway":
+      return showPathwayLint()
     case "export-svg":
       if (!currentDocument.nodes.length)
         return setStatus("Add at least one gene before exporting.", "error")
@@ -3450,6 +3500,17 @@ async function handleStudioChange(event) {
     if (!file) return
     try {
       const raw = JSON.parse(await file.text())
+      if (isIntroMapSpec(raw)) {
+        const imported = await importIntroSpecIntoWorkspace(raw)
+        const note = imported.missingSymbols.length
+          ? ` (${imported.missingSymbols.length} missing: ${imported.missingSymbols.slice(0, 4).join(", ")})`
+          : ""
+        setStatus(
+          `Imported Intro map spec ${imported.meta.id} (${imported.document.nodes.length} items, ${imported.document.edges.length} edges)${note}.`,
+          imported.missingSymbols.length ? "" : "success",
+        )
+        return
+      }
       const imported = createDiagramWorkspace(raw)
       syncWorkspacePage()
       let next = workspace
@@ -3902,6 +3963,25 @@ function ensureStudioOpen() {
   if (typeof openStudioRoute === "function") openStudioRoute()
 }
 
+async function importIntroSpecIntoWorkspace(rawSpec) {
+  ensureState()
+  if (!isIntroMapSpec(rawSpec)) {
+    throw new TypeError("Input is not a valid declarative Intro map spec.")
+  }
+  const symbols = introMapSpecSymbols(rawSpec)
+  const assets = symbols.length ? resolvedAssetMap(await resolveGeneAssets(symbols)) : new Map()
+  const { document: pageDoc, meta, missingSymbols } = introSpecToStudioDocument(rawSpec, assets)
+  ensureStudioOpen()
+  syncWorkspacePage()
+  const { workspace: next, page } = addWorkspacePage(workspace, pageDoc)
+  introMetaByPage.set(page.id, meta)
+  await replaceWorkspace(
+    next,
+    `Imported Intro map spec ${meta.id} (${page.nodes.length} items, ${page.edges.length} edges).`,
+  )
+  return { document: cloneDiagramDocument(currentDocument), meta, missingSymbols }
+}
+
 async function composeFromTool(input) {
   ensureState()
   const genes = Array.isArray(input.genes)
@@ -4282,6 +4362,59 @@ function toolSchemas() {
         return toolResult(
           { svg, document, assets: diagramAssetManifest(document), media_type: "image/svg+xml" },
           `Exported the current Iconoplasm diagram as SVG.`,
+        )
+      },
+    },
+    {
+      name: "import_intro_spec",
+      description:
+        "Import a declarative Brinedew Intro Grand Map spec (scripts/intro-map-specs/<id>.json) into a new Studio page, resolving canonical Iconoplasm blot assets.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          spec: { type: "object", description: "Declarative Intro map JSON spec." },
+        },
+        required: ["spec"],
+      },
+      async execute({ spec }) {
+        const result = await importIntroSpecIntoWorkspace(spec)
+        const lint = lintStudioDocument(result.document, result.meta)
+        return toolResult(
+          { ...result, lint },
+          `Imported Intro map spec ${result.meta.id} (${result.document.nodes.length} items, ${result.document.edges.length} edges, ${lint.errors.length} lint errors).`,
+        )
+      },
+    },
+    {
+      name: "lint_gene_diagram",
+      description:
+        "Run the shared Brinedew pathway lint checks on the active Studio page (overlapping nodes, duplicate compartment headers, edge-through-node hits, missing notes, faction color mismatches, bend counts, and crossings).",
+      inputSchema: { type: "object", properties: {} },
+      execute() {
+        ensureState()
+        const report = lintStudioDocument(
+          currentDocument,
+          introMetaByPage.get(currentDocument.id) || null,
+        )
+        return toolResult(
+          report,
+          `Pathway check: ${report.errors.length} error${report.errors.length === 1 ? "" : "s"}, ${report.warnings.length} warning${report.warnings.length === 1 ? "" : "s"}, ${report.stats.crossings} crossing${report.stats.crossings === 1 ? "" : "s"}.`,
+        )
+      },
+    },
+    {
+      name: "export_intro_spec",
+      description:
+        "Export the active Studio page as a declarative Brinedew Intro map spec JSON ready for pnpm run build:intro-map (libavoid-js routing, label alignment, 45° smoothing, and crossing halos).",
+      inputSchema: { type: "object", properties: {} },
+      execute() {
+        ensureState()
+        const meta = introMetaByPage.get(currentDocument.id) || null
+        const spec = studioDocumentToIntroSpec(currentDocument, meta)
+        const lint = lintStudioDocument(currentDocument, meta)
+        return toolResult(
+          { spec, lint },
+          `Exported Intro map spec ${spec.id}.json (${spec.nodes.length} nodes, ${spec.edges.length} edges).`,
         )
       },
     },
