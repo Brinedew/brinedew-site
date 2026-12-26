@@ -1280,6 +1280,8 @@ export async function createDiagramEditor({
   let currentFocusStep = 0
   let smartRouteTimer = 0
   let haloRefreshTimer = 0
+  let routeGeneration = 0
+  let disposed = false
   let paintingRoute = false
 
   const isPage = (cell) => cell?.getData?.()?.itemType === "page"
@@ -1515,6 +1517,7 @@ export async function createDiagramEditor({
   function scheduleHaloRefresh() {
     window.clearTimeout(haloRefreshTimer)
     haloRefreshTimer = window.setTimeout(() => {
+      if (disposed || !baseDocument.smart_route) return
       refreshHalos()
       applyFocusStep(currentFocusStep)
     }, 80)
@@ -1682,8 +1685,13 @@ export async function createDiagramEditor({
   }
 
   async function runSmartRoute({ save = false, resetManual = false } = {}) {
+    if (disposed || (!save && !baseDocument.smart_route)) return null
+    const generation = ++routeGeneration
+    const docId = baseDocument.id
     try {
       const Avoid = await loadLibavoid()
+      if (disposed || generation !== routeGeneration || baseDocument.id !== docId) return null
+      if (!save && !baseDocument.smart_route) return null
       if (resetManual) {
         paintingRoute = true
         try {
@@ -1714,6 +1722,7 @@ export async function createDiagramEditor({
 
   function scheduleSmartRoute() {
     window.clearTimeout(smartRouteTimer)
+    if (disposed || !baseDocument.smart_route) return
     smartRouteTimer = window.setTimeout(() => {
       void runSmartRoute()
     }, 120)
@@ -1979,6 +1988,9 @@ export async function createDiagramEditor({
   // Reloading the graph keeps (or sets) the selection quietly and reports it
   // once, so the studio's panels render a single time per document.
   async function setDocument(nextDocument, { fit = false, select } = {}) {
+    window.clearTimeout(smartRouteTimer)
+    window.clearTimeout(haloRefreshTimer)
+    routeGeneration += 1
     applyingDocument = true
     const sameSize =
       baseDocument.width === nextDocument.width && baseDocument.height === nextDocument.height
@@ -2503,6 +2515,8 @@ export async function createDiagramEditor({
       }
     },
     dispose() {
+      disposed = true
+      routeGeneration += 1
       window.clearTimeout(smartRouteTimer)
       window.clearTimeout(haloRefreshTimer)
       resizeObserver.disconnect()

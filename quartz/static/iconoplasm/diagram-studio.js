@@ -31,7 +31,7 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=d4665d09b29a1b48"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=89d11a6be8abd5af"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -3701,9 +3701,23 @@ async function applyPageField(field, value) {
   } else if (field === "lines.preset") {
     if (!LINE_PRESETS[value]) return
     next.lines = { ...LINE_PRESETS[value] }
+    if (next.smart_route) {
+      next.edges = next.edges.map((edge) =>
+        edge.manual_route
+          ? edge
+          : { ...edge, source_anchor: null, target_anchor: null, vertices: [] },
+      )
+    }
     next.smart_route = false
   } else if (field.startsWith("lines.")) {
     next.lines = { ...next.lines, [field.slice(6)]: value }
+    if (next.smart_route) {
+      next.edges = next.edges.map((edge) =>
+        edge.manual_route
+          ? edge
+          : { ...edge, source_anchor: null, target_anchor: null, vertices: [] },
+      )
+    }
     next.smart_route = false
   }
   await commitDocument(next, { fit: field !== "background" && !field.startsWith("lines.") })
