@@ -36,7 +36,6 @@ export async function syncStudioImportVersions(staticRoot) {
   ])
   await syncStaticImportVersions(staticRoot, "iconoplasm/diagram-document.js", [
     "iconoplasm/diagram-x6-editor.js",
-    "iconoplasm/diagram-templates.js",
     "iconoplasm/diagram-studio.js",
   ])
   await syncStaticImportVersions(staticRoot, "iconoplasm/diagram-templates.js", [
