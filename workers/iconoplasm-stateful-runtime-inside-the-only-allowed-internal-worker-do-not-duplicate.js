@@ -217,6 +217,7 @@ import { ICONOPLASM_FACTORY_CATALOG } from "./generated/iconoplasm-factory-catal
 import { renderIconoplasmArtistStylesHtml } from "./iconoplasm-artist-styles-html.js"
 import {
   addFavoriteEmulsion,
+  favoriteAssetRowFamilyId,
   isEditedPortraitRef,
   listFavoriteEmulsionRows,
   normalizeFavoriteEmulsionFamilyId,
@@ -8659,13 +8660,6 @@ async function emulsionFamilyExistsForFavorite(env, emulsionFamilyId) {
     if (row) return true
   }
   return false
-}
-
-function favoriteAssetRowFamilyId(assetRow) {
-  const fromEmulsion = normalizeFavoriteEmulsionFamilyId(assetRow?.emulsion_id || "")
-  if (fromEmulsion) return fromEmulsion
-  const visionSlot = /-([1-9][0-9]*)$/.exec(String(assetRow?.vision_id || "").trim())
-  return visionSlot ? `0-${visionSlot[1]}` : ""
 }
 
 function favoriteEmulsionPayload(rows) {

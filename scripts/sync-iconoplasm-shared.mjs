@@ -62,6 +62,20 @@ const targets = [
     ],
   },
   {
+    // B-1396: shared favorite family normalization, edited-portrait guard, and cover resolution.
+    source: path.join(repoRoot, "shared", "iconoplasm-emulsion-favorites.js"),
+    outputs: [
+      path.join(
+        repoRoot,
+        "quartz",
+        "static",
+        "iconoplasm",
+        "generated",
+        "emulsion-favorites-contract.js",
+      ),
+    ],
+  },
+  {
     source: path.join(repoRoot, "shared", "iconoplasm-card", "shared-card-vote.css"),
     outputs: [
       path.join(repoRoot, "quartz", "static", "iconoplasm", "generated", "shared-card-vote.css"),
@@ -447,6 +461,11 @@ if (!extensionOnly) {
   await syncStaticImportVersions(staticRoot, "iconoplasm/guest-discovery-contract.js", [
     "iconoplasm/guest-discovery-store.js",
   ])
+  await syncStaticImportVersions(
+    staticRoot,
+    "iconoplasm/generated/emulsion-favorites-contract.js",
+    ["iconoplasm/emulsion-favorites.js"],
+  )
   for (const asset of [
     "discovery-collection.js",
     "home-orders.js",

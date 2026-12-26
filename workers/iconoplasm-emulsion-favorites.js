@@ -1,51 +1,21 @@
+import {
+  favoriteAssetRowFamilyId,
+  isEditedPortraitRef,
+  normalizeEmulsionFamilyId as normalizeFavoriteEmulsionFamilyId,
+  normalizeFavoritePortraitRef,
+} from "../shared/iconoplasm-emulsion-favorites.js"
+
+export {
+  favoriteAssetRowFamilyId,
+  isEditedPortraitRef,
+  normalizeFavoriteEmulsionFamilyId,
+  normalizeFavoritePortraitRef,
+}
+
 function cleanUserId(raw) {
   return String(raw || "")
     .trim()
     .slice(0, 255)
-}
-
-export function normalizeFavoriteEmulsionFamilyId(raw) {
-  var value = String(raw || "")
-    .trim()
-    .toUpperCase()
-    .slice(0, 64)
-  while (value.endsWith("-E")) value = value.slice(0, -2)
-  var factoryEmulsion = /^[A-Z][1-9][0-9]*-([1-9][0-9]*)$/.exec(value)
-  if (factoryEmulsion) value = "0-" + factoryEmulsion[1]
-  return /^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(value) ? value : ""
-}
-
-// B-1278 / B-1395: edited portraits (-e suffix or image-edit: vision ID) are
-// never representative of the underlying style and must never be stored or
-// returned as a style picker cover.
-export function isEditedPortraitRef(emulsionId, visionId) {
-  var emulsion = String(emulsionId || "").trim()
-  var vision = String(visionId || "").trim()
-  return /-e$/i.test(emulsion) || /^image-edit:/i.test(vision)
-}
-
-// B-1347 / B-1395: the exact unedited portrait a reader starred, kept beside
-// the family ID so the Favorites view can show that portrait instead of the
-// style's top preview. Edited (-e / image-edit:) and malformed refs return
-// null so the favorite still saves without showing an edited cover.
-export function normalizeFavoritePortraitRef(raw) {
-  if (!raw || typeof raw !== "object") return null
-  var symbol = String(raw.symbol || "")
-    .trim()
-    .toUpperCase()
-    .slice(0, 64)
-  var assetSha256 = String(raw.asset_sha256 || "")
-    .trim()
-    .toLowerCase()
-    .slice(0, 64)
-  var emulsionId = String(raw.emulsion_id || "")
-    .trim()
-    .slice(0, 64)
-  if (!/^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(symbol)) return null
-  if (!/^[a-f0-9]{64}$/.test(assetSha256)) return null
-  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(emulsionId)) return null
-  if (isEditedPortraitRef(emulsionId, raw.vision_id)) return null
-  return { symbol, asset_sha256: assetSha256, emulsion_id: emulsionId }
 }
 
 export function parseFavoritePortraitRefJson(raw) {

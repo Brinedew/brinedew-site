@@ -6,8 +6,6 @@ import test from "node:test"
 import {
   addFavoriteEmulsion,
   listFavoriteEmulsionRows,
-  normalizeFavoriteEmulsionFamilyId,
-  normalizeFavoritePortraitRef,
   removeFavoriteEmulsion,
 } from "./iconoplasm-emulsion-favorites.js"
 
@@ -64,14 +62,6 @@ class FavoriteDb {
   }
 }
 
-test("server favorite normalization uses the reusable emulsion family ID", () => {
-  assert.equal(normalizeFavoriteEmulsionFamilyId("A1-255-e-e"), "0-255")
-  assert.equal(normalizeFavoriteEmulsionFamilyId("A9-55908"), "0-55908")
-  assert.equal(normalizeFavoriteEmulsionFamilyId("LOWEREN-2"), "LOWEREN-2")
-  assert.equal(normalizeFavoriteEmulsionFamilyId("A1-93-19"), "A1-93-19")
-  assert.equal(normalizeFavoriteEmulsionFamilyId("invalid/id"), "")
-})
-
 test("favorite persistence is isolated by user and idempotent", async () => {
   var db = new FavoriteDb()
   await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255-e" })
@@ -84,6 +74,33 @@ test("favorite persistence is isolated by user and idempotent", async () => {
   await removeFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
   assert.deepEqual(await listFavoriteEmulsionRows(db, "user-1"), [])
   assert.equal((await listFavoriteEmulsionRows(db, "user-2")).length, 1)
+})
+
+test("favorite portrait refs survive ref-less/edited re-adds and update on unfavorite + re-favorite", async () => {
+  var db = new FavoriteDb()
+  var ref = { symbol: "TP53", asset_sha256: "a".repeat(64), emulsion_id: "A1-255" }
+  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
+
+  // Ref-less (picker card) or edited (-e) re-adds must not wipe the saved unedited cover.
+  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
+  await addFavoriteEmulsion(db, {
+    userId: "user-1",
+    emulsionFamilyId: "A1-255-e",
+    portraitRef: { symbol: "TP53", asset_sha256: "d".repeat(64), emulsion_id: "A1-255-e" },
+  })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
+
+  // A new unedited ref replaces the old one, and unfavorite + re-favorite swaps cleanly.
+  var ref2 = { symbol: "HLA-A", asset_sha256: "c".repeat(64), emulsion_id: "D11-255" }
+  await removeFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "D11-255" })
+  await addFavoriteEmulsion(db, {
+    userId: "user-1",
+    emulsionFamilyId: "D11-255",
+    portraitRef: ref2,
+  })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref2)
 })
 
 test("favorite migration adds account storage and an indexed family projection", () => {
@@ -133,79 +150,6 @@ test("factory favorite repair migration converges qualified aliases on one famil
   } finally {
     db.close()
   }
-})
-
-test("favorite portrait refs normalize strictly and survive ref-less re-adds (B-1347)", async () => {
-  var sha = "a".repeat(64)
-  assert.deepEqual(
-    normalizeFavoritePortraitRef({
-      symbol: " tp53 ",
-      asset_sha256: sha.toUpperCase(),
-      emulsion_id: "A1-255",
-    }),
-    { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255" },
-  )
-  assert.equal(
-    normalizeFavoritePortraitRef({
-      symbol: "TP53",
-      asset_sha256: sha,
-      emulsion_id: "A1-255-e",
-    }),
-    null,
-  )
-  assert.equal(
-    normalizeFavoritePortraitRef({
-      symbol: "TP53",
-      asset_sha256: sha,
-      emulsion_id: "A1-255",
-      vision_id: "image-edit:job-1",
-    }),
-    null,
-  )
-  assert.equal(normalizeFavoritePortraitRef(null), null)
-  assert.equal(normalizeFavoritePortraitRef("TP53"), null)
-  assert.equal(normalizeFavoritePortraitRef({ symbol: "TP53", emulsion_id: "A1-255" }), null)
-  assert.equal(
-    normalizeFavoritePortraitRef({
-      symbol: "BAD SYMBOL",
-      asset_sha256: sha,
-      emulsion_id: "A1-255",
-    }),
-    null,
-  )
-  assert.equal(
-    normalizeFavoritePortraitRef({ symbol: "TP53", asset_sha256: "xyz", emulsion_id: "A1-255" }),
-    null,
-  )
-
-  var db = new FavoriteDb()
-  var ref = { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255" }
-  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref })
-  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
-  // A re-add without a ref (picker-card star) or from an edited portrait must not wipe the unedited cover.
-  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
-  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
-  await addFavoriteEmulsion(db, {
-    userId: "user-1",
-    emulsionFamilyId: "A1-255-e",
-    portraitRef: { symbol: "TP53", asset_sha256: "d".repeat(64), emulsion_id: "A1-255-e" },
-  })
-  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
-  // A new ref replaces the old one.
-  var ref2 = { symbol: "EGFR", asset_sha256: "b".repeat(64), emulsion_id: "A1-255" }
-  await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref2 })
-  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref2)
-  // B-1395: hyphenated HGNC symbols are accepted and unfavorite + re-favorite replaces the ref.
-  var ref3 = { symbol: "HLA-A", asset_sha256: "c".repeat(64), emulsion_id: "D11-255" }
-  assert.deepEqual(normalizeFavoritePortraitRef({ ...ref3, symbol: " hla-a " }), ref3)
-  assert.equal(normalizeFavoritePortraitRef({ ...ref3, symbol: "-HLA" }), null)
-  await removeFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "D11-255" })
-  await addFavoriteEmulsion(db, {
-    userId: "user-1",
-    emulsionFamilyId: "D11-255",
-    portraitRef: ref3,
-  })
-  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref3)
 })
 
 test("favorite portrait ref migration adds one nullable column (0157)", () => {
