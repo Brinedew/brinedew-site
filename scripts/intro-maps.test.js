@@ -89,12 +89,12 @@ test("thin intro-maps viewer, renderer, and embed assets exist with zero legacy 
   )
 })
 
-test("all 8 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertical aspect, zero outlines, tooltips, and clean copy", () => {
+test("all 9 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertical aspect, zero outlines, tooltips, and clean copy", () => {
   const svgFiles = fs
     .readdirSync(MAPS_DIR)
     .filter((f) => f.endsWith(".svg"))
     .sort()
-  assert.equal(svgFiles.length, 8, `expected 8 bespoke pathway SVGs, found ${svgFiles.length}`)
+  assert.equal(svgFiles.length, 9, `expected 9 bespoke pathway SVGs, found ${svgFiles.length}`)
 
   for (const file of svgFiles) {
     const raw = fs.readFileSync(path.join(MAPS_DIR, file), "utf8")

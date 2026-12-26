@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1360" role="img" aria-label="SMAD Signaling" data-title="SMAD Signaling" data-max-chapter="8">
+  <defs>
+    <marker id="im-arr-teal" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#0f766e"/></marker>
+    <marker id="im-bar-teal" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-rust" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c25934"/></marker>
+    <marker id="im-bar-rust" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c25934" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-navy" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#26507d"/></marker>
+    <marker id="im-bar-navy" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#26507d" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-ochre" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#b4651e"/></marker>
+    <marker id="im-bar-ochre" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b4651e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-gold" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#b3741b"/></marker>
+    <marker id="im-bar-gold" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b3741b" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-coral" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c44d5b"/></marker>
+    <marker id="im-bar-coral" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c44d5b" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#64748b"/></marker>
+    <marker id="im-bar-slate" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="38.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="228.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="780.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="940.0" y="88.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="38.0" y="322.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="228.0" y="322.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="402.0" y="322.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="576.0" y="322.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="780.0" y="322.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="940.0" y="322.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="228.0" y="532.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="489.0" y="532.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="228.0" y="734.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="489.0" y="734.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="780.0" y="734.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="940.0" y="734.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="398.0" y="968.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-17"><rect x="580.0" y="968.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-18"><rect x="119.0" y="1178.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-19"><rect x="398.0" y="1178.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-20"><rect x="580.0" y="1178.0" width="102" height="136" rx="3"/></clipPath>
+    <clipPath id="im-clip-21"><rect x="859.0" y="1178.0" width="102" height="136" rx="3"/></clipPath>
+  </defs>
+  <g class="im-bg-layer">
+    <rect x="14" y="14" width="342" height="1332" rx="12" fill="#f3faf8"/>
+    <text data-auto-slot="top-left" x="28" y="37" class="im-col-label" fill="#0f766e" text-anchor="start">GROWTH-ARREST ARM</text>
+    <rect x="372" y="14" width="336" height="1332" rx="12" fill="#fdf5f3"/>
+    <text data-auto-slot="top-left" x="386" y="37" class="im-col-label" fill="#9a3412" text-anchor="start">SHARED SUPPLY &amp; BRAKES</text>
+    <rect x="752" y="14" width="314" height="1332" rx="12" fill="#f3f7fd"/>
+    <text data-auto-slot="top-right" x="1052" y="37" class="im-col-label" fill="#1e4976" text-anchor="end">PATTERNING ARM</text>
+  </g>
+  <g class="im-terr-layer">
+    <rect x="24" y="62" width="322" height="186" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="36" y="79" class="im-terr-label" fill="#0f5e59" text-anchor="start">Arrest signal</text>
+    <rect x="762" y="62" width="294" height="186" rx="10" fill="#e4eefb"/>
+    <text data-auto-slot="top-left" x="774" y="79" class="im-terr-label" fill="#1e4976" text-anchor="start">Pattern signal</text>
+    <rect x="24" y="294" width="322" height="400" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="36" y="311" class="im-terr-label" fill="#0f5e59" text-anchor="start">Arrest receptor</text>
+    <rect x="384" y="294" width="312" height="400" rx="10" fill="#fae8e3"/>
+    <text data-auto-slot="top-left" x="396" y="311" class="im-terr-label" fill="#9a3412" text-anchor="start">Receptor brake</text>
+    <rect x="762" y="294" width="294" height="190" rx="10" fill="#e4eefb"/>
+    <text data-auto-slot="top-left" x="774" y="311" class="im-terr-label" fill="#1e4976" text-anchor="start">Pattern receptor</text>
+    <rect x="24" y="706" width="322" height="200" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="36" y="723" class="im-terr-label" fill="#0f5e59" text-anchor="start">Arrest messenger</text>
+    <rect x="384" y="706" width="312" height="200" rx="10" fill="#eef2f7"/>
+    <text data-auto-slot="top-left" x="396" y="723" class="im-terr-label" fill="#334155" text-anchor="start">Shared partner</text>
+    <rect x="762" y="706" width="294" height="200" rx="10" fill="#e4eefb"/>
+    <text data-auto-slot="override" data-label-override="true" x="1044" y="723" class="im-terr-label" fill="#1e4976" text-anchor="end">Pattern messenger</text>
+    <rect x="24" y="942" width="322" height="394" rx="10" fill="#e3f3ef"/>
+    <text data-auto-slot="top-left" x="36" y="959" class="im-terr-label" fill="#0f5e59" text-anchor="start">Arrest genes</text>
+    <rect x="384" y="942" width="312" height="194" rx="10" fill="#fae8e3"/>
+    <text data-auto-slot="top-left" x="396" y="959" class="im-terr-label" fill="#9a3412" text-anchor="start">Nuclear reset</text>
+    <rect x="384" y="1148" width="312" height="188" rx="10" fill="#fae8e3"/>
+    <text data-auto-slot="top-left" x="396" y="1165" class="im-terr-label" fill="#9a3412" text-anchor="start">Nuclear cofactors</text>
+    <rect x="762" y="942" width="294" height="394" rx="10" fill="#e4eefb"/>
+    <text data-auto-slot="top-left" x="774" y="959" class="im-terr-label" fill="#1e4976" text-anchor="start">Pattern genes</text>
+  </g>
+  <g class="im-divider-layer">
+    <line x1="14" y1="264" x2="1066" y2="264" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <line x1="14" y1="496" x2="1066" y2="496" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <line x1="14" y1="916" x2="1066" y2="916" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="920" x2="1066" y2="920" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+  </g>
+  <g class="im-edge-layer">
+    <text data-auto-slot="left" x="28" y="54" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>
+    <text data-auto-slot="left" x="28" y="257" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>
+    <text data-auto-slot="left" x="28" y="282" class="im-comp-label" text-anchor="start">PLASMA MEMBRANE</text>
+    <text data-auto-slot="left" x="28" y="489" class="im-comp-label" text-anchor="start">PLASMA MEMBRANE</text>
+    <text data-auto-slot="left" x="28" y="512" class="im-comp-label" text-anchor="start">ENDOSOMES &amp; CYTOSOL</text>
+    <text data-auto-slot="left" x="28" y="909" class="im-comp-label" text-anchor="start">ENDOSOMES &amp; CYTOSOL</text>
+    <text data-auto-slot="left" x="28" y="934" class="im-comp-label" text-anchor="start">NUCLEUS</text>
+    <g class="im-edge" data-from="arrest-genes" data-to="SMAD7" data-kind="activate" data-tip="Arrest gene transcription induces the shared inhibitory adaptor SMAD7.">
+      <path class="im-edge-hit" d="M 248.0 1026.4 L 379.0 1026.4 L 379.0 586.0 L 408.1 586.0 L 408.1 464.0"/>
+      <path class="im-edge-path" d="M 248.0 1026.4 L 379.0 1026.4 L 379.0 586.0 L 408.1 586.0 L 408.1 464.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="pattern-genes" data-to="SMAD7" data-kind="activate" data-tip="Pattern gene transcription also induces SMAD7, coupling both arms via feedback.">
+      <path class="im-edge-hit" d="M 832.0 1026.4 L 701.8 1026.4 L 701.8 503.0 L 497.9 503.0 L 497.9 464.0"/>
+      <path class="im-edge-path" d="M 832.0 1026.4 L 701.8 1026.4 L 701.8 503.0 L 497.9 503.0 L 497.9 464.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="arrest-genes" data-to="CDKN1A" data-kind="activate" data-tip="SMAD3-SMAD4-driven transcription produces the G1 arrest effector CDKN1A.">
+      <path class="im-edge-hit" d="M 170.0 1062.0 L 170.0 1172.0"/>
+      <path class="im-edge-path" d="M 170.0 1062.0 L 170.0 1172.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="pattern-genes" data-to="ID1" data-kind="activate" data-tip="SMAD1-SMAD4-driven transcription produces the differentiation inhibitor ID1.">
+      <path class="im-edge-hit" d="M 910.0 1062.0 L 910.0 1172.0"/>
+      <path class="im-edge-path" d="M 910.0 1062.0 L 910.0 1172.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="pattern-genes" data-to="SMAD6" data-kind="activate" data-tip="Pattern genes selectively transcribe SMAD6 to dampen BMP signaling independently.">
+      <path class="im-edge-hit" d="M 988.0 1026.4 L 1001.8 1026.4 Q 1031.8 1026.4 1031.8 996.4 L 1031.8 876.0"/>
+      <path class="im-edge-path" d="M 988.0 1026.4 L 1001.8 1026.4 Q 1031.8 1026.4 1031.8 996.4 L 1031.8 876.0" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="TGFBR2" data-to="TGFBR1" data-kind="activate" data-tip="TGFBR2 phosphorylates TGFBR1's regulatory segment to open its catalytic pocket.">
+      <path class="im-edge-hit" d="M 146.0 390.0 L 222.0 390.0"/>
+      <path class="im-edge-path" d="M 146.0 390.0 L 222.0 390.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="BMPR2" data-to="BMPR1A" data-kind="activate" data-tip="BMPR2 phosphorylates BMPR1A's regulatory segment once BMP2 holds the pair together.">
+      <path class="im-edge-hit" d="M 934.0 390.0 L 888.0 390.0"/>
+      <path class="im-edge-path" d="M 934.0 390.0 L 888.0 390.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    </g>
+  <g class="im-edge" data-from="TGFBR1" data-to="SMAD3" data-kind="activate" data-tip="Active TGFBR1 phosphorylates SMAD3's C-terminal tail, releasing and unfolding it.">
+      <path class="im-edge-hit" d="M 222.0 419.9 L 211.0 419.9 L 211.0 783.0 L 222.0 783.0"/>
+      <path class="im-edge-path" d="M 222.0 419.9 L 211.0 419.9 L 211.0 783.0 L 222.0 783.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="BMPR1A" data-to="SMAD1" data-kind="activate" data-tip="Active BMPR1A phosphorylates SMAD1's C-terminal tail, releasing and unfolding it.">
+      <path class="im-edge-hit" d="M 786.1 464.0 L 786.1 728.0"/>
+      <path class="im-edge-path" d="M 786.1 464.0 L 786.1 728.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD3" data-to="SMAD4" data-kind="activate" data-tip="Phosphorylated SMAD3 binds SMAD4's basic pocket, burying SMAD4's nuclear export signal.">
+      <path class="im-edge-hit" d="M 336.0 802.0 L 483.0 802.0"/>
+      <path class="im-edge-halo" d="M 372 802 L 386 802" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 336.0 802.0 L 483.0 802.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD1" data-to="SMAD4" data-kind="activate" data-tip="Phosphorylated SMAD1 competes for the same SMAD4 pocket to accumulate in the nucleus.">
+      <path class="im-edge-hit" d="M 774.0 802.0 L 597.0 802.0"/>
+      <path class="im-edge-halo" d="M 708.8 802 L 694.8 802" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 774.0 802.0 L 597.0 802.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD3" data-to="arrest-genes" data-kind="activate" data-tip="Nuclear SMAD3-SMAD4 binds Arrest gene enhancers to activate transcription.">
+      <path class="im-edge-hit" d="M 234.1 876.0 L 234.1 944.0 L 233.4 944.0 L 233.4 1012.0"/>
+      <path class="im-edge-path" d="M 234.1 876.0 L 234.1 944.0 L 233.4 944.0 L 233.4 1012.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD1" data-to="pattern-genes" data-kind="activate" data-tip="Nuclear SMAD1-SMAD4 binds GC-rich Pattern gene enhancers to activate transcription.">
+      <path class="im-edge-hit" d="M 875.9 876.0 L 875.9 910.0 L 875.4 990.0 L 875.4 1012.0"/>
+      <path class="im-edge-path" d="M 875.9 876.0 L 875.9 910.0 L 875.4 990.0 L 875.4 1012.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    </g>
+  <g class="im-edge" data-from="PPM1A" data-to="SMAD3" data-kind="inhibit" data-tip="PPM1A strips tail phosphates off SMAD3, dissociating SMAD4 for rapid nuclear export.">
+      <path class="im-edge-hit" d="M 392.0 978.9 L 339.6 978.9 Q 309.6 978.9 309.6 948.9 L 309.6 876.0"/>
+      <path class="im-edge-halo" d="M 386 978.9 L 372 978.9" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 392.0 978.9 L 339.6 978.9 Q 309.6 978.9 309.6 948.9 L 309.6 876.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="PPM1A" data-to="SMAD1" data-kind="inhibit" data-tip="PPM1A strips tail phosphates off SMAD1, resetting the patterning arm within minutes.">
+      <path class="im-edge-hit" d="M 489.8 962.0 L 489.8 919.0 L 711.8 919.0 L 711.8 859.1 L 774.0 859.1"/>
+      <path class="im-edge-halo" d="M 694.8 919 L 708.8 919" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 489.8 962.0 L 489.8 919.0 L 711.8 919.0 L 711.8 859.1 L 774.0 859.1" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="CDK8" data-to="SMAD3" data-kind="inhibit" data-tip="CDK8 phosphorylates DNA-bound SMAD3's linker for coactivator burst then degradation.">
+      <path class="im-edge-hit" d="M 588.2 962.0 L 588.2 912.0 L 369.0 912.0 L 369.0 859.1 L 336.0 859.1"/>
+      <path class="im-edge-halo" d="M 386 912 L 372 912" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 588.2 926 L 588.2 912" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 588.2 962.0 L 588.2 912.0 L 369.0 912.0 L 369.0 859.1 L 336.0 859.1" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="CDK8" data-to="SMAD1" data-kind="inhibit" data-tip="CDK8 phosphorylates DNA-bound SMAD1's linker to limit active complex lifetime.">
+      <path class="im-edge-hit" d="M 673.8 962.0 L 673.8 951.8 Q 673.8 933.0 692.6 933.0 L 770.4 933.0 Q 800.4 933.0 800.4 903.0 L 800.4 876.0"/>
+      <path class="im-edge-halo" d="M 694.8 933 L 708.8 933" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 673.8 962.0 L 673.8 951.8 Q 673.8 933.0 692.6 933.0 L 770.4 933.0 Q 800.4 933.0 800.4 903.0 L 800.4 876.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD7" data-to="TGFBR1" data-kind="inhibit" data-tip="SMAD7 stays wedged on TGFBR1's substrate face, blocking fresh SMAD3 docking.">
+      <path class="im-edge-hit" d="M 396.0 390.0 L 336.0 390.0"/>
+      <path class="im-edge-path" d="M 396.0 390.0 L 336.0 390.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD7" data-to="BMPR1A" data-kind="inhibit" data-tip="SMAD7 also blocks active BMPR1A so high arrest signaling dampens patterning.">
+      <path class="im-edge-hit" d="M 498.9 316.0 L 498.9 305.8 Q 498.9 285.0 519.7 285.0 L 696.0 285.0 Q 726.0 285.0 726.0 315.0 L 726.0 324.6 Q 726.0 354.6 756.0 354.6 L 774.0 354.6"/>
+      <path class="im-edge-path" d="M 498.9 316.0 L 498.9 305.8 Q 498.9 285.0 519.7 285.0 L 696.0 285.0 Q 726.0 285.0 726.0 315.0 L 726.0 324.6 Q 726.0 354.6 756.0 354.6 L 774.0 354.6" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD7" data-to="SMURF1" data-kind="activate" data-tip="SMAD7 binds nuclear SMURF1 and exports it to active receptors at the membrane.">
+      <path class="im-edge-hit" d="M 510.0 390.0 L 570.0 390.0"/>
+      <path class="im-edge-path" d="M 510.0 390.0 L 570.0 390.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-arr-rust)"/>
+    </g>
+  <g class="im-edge" data-from="SMURF1" data-to="BMPR1A" data-kind="inhibit" data-tip="SMURF1 ubiquitinates active BMPR1A for degradation during prolonged signaling.">
+      <path class="im-edge-hit" d="M 684.0 390.0 L 774.0 390.0"/>
+      <path class="im-edge-path" d="M 684.0 390.0 L 774.0 390.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="SMURF1" data-to="TGFBR1" data-kind="inhibit" data-tip="SMURF1 ubiquitinates active TGFBR1 for degradation during prolonged signaling.">
+      <path class="im-edge-hit" d="M 582.1 464.0 L 582.1 474.2 Q 582.1 491.0 565.3 491.0 L 401.0 491.0 Q 371.0 491.0 371.0 461.0 L 371.0 429.6 Q 371.0 406.3 347.7 406.3 L 336.0 406.3"/>
+      <path class="im-edge-halo" d="M 415.1 491 L 401.1 491" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 504.9 491 L 490.9 491" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 582.1 464.0 L 582.1 474.2 Q 582.1 491.0 565.3 491.0 L 401.0 491.0 Q 371.0 491.0 371.0 461.0 L 371.0 429.6 Q 371.0 406.3 347.7 406.3 L 336.0 406.3" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="TGFB1" data-to="TGFBR2" data-kind="activate" data-tip="Released mature TGFB1 binds TGFBR2 to assemble the active TGFBR2-TGFBR1 pair.">
+      <path class="im-edge-hit" d="M 32.0 213.1 L 21.8 213.1 Q 11.0 213.1 11.0 223.9 L 11.0 323.6 Q 11.0 332.9 20.3 332.9 L 32.0 332.9"/>
+      <path class="im-edge-path" d="M 32.0 213.1 L 21.8 213.1 Q 11.0 213.1 11.0 223.9 L 11.0 323.6 Q 11.0 332.9 20.3 332.9 L 32.0 332.9" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="BMP2" data-to="BMPR1A" data-kind="activate" data-tip="Diffusing mature BMP2 binds BMPR1A directly to assemble the BMPR1A-BMPR2 pair.">
+      <path class="im-edge-hit" d="M 774.0 213.1 L 757.0 213.1 L 757.0 327.4 L 774.0 327.4"/>
+      <path class="im-edge-path" d="M 774.0 213.1 L 757.0 213.1 L 757.0 327.4 L 774.0 327.4" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    </g>
+  <g class="im-edge" data-from="FKBP1A" data-to="TGFBR1" data-kind="inhibit" data-tip="FKBP1A clamps unliganded TGFBR1 shut against random collisions with TGFBR2.">
+      <path class="im-edge-hit" d="M 483.0 542.9 L 391.0 542.9 Q 361.0 542.9 361.0 512.9 L 361.0 438.7 Q 361.0 425.4 347.7 425.4 L 336.0 425.4"/>
+      <path class="im-edge-halo" d="M 415.1 542.9 L 401.1 542.9" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 483.0 542.9 L 391.0 542.9 Q 361.0 542.9 361.0 512.9 L 361.0 438.7 Q 361.0 425.4 347.7 425.4 L 336.0 425.4" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="FKBP1A" data-to="BMPR1A" data-kind="inhibit" data-tip="FKBP1A clamps unliganded BMPR1A shut against random collisions with BMPR2.">
+      <path class="im-edge-hit" d="M 597.0 542.9 L 699.0 542.9 Q 729.0 542.9 729.0 512.9 L 729.0 477.1 Q 729.0 447.1 759.0 447.1 L 774.0 447.1"/>
+      <path class="im-edge-halo" d="M 694.8 543 L 708.8 542.6" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 597.0 542.9 L 699.0 542.9 Q 729.0 542.9 729.0 512.9 L 729.0 477.1 Q 729.0 447.1 759.0 447.1 L 774.0 447.1" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  <g class="im-edge" data-from="ZFYVE9" data-to="TGFBR1" data-kind="activate" data-tip="Early-endosome ZFYVE9 docks active TGFBR1 to concentrate SMAD3 beside the kinase.">
+      <path class="im-edge-hit" d="M 336.0 542.9 L 347.0 542.9 L 347.0 444.4 L 336.0 444.4"/>
+      <path class="im-edge-path" d="M 336.0 542.9 L 347.0 542.9 L 347.0 444.4 L 336.0 444.4" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="ZFYVE9" data-to="SMAD3" data-kind="activate" data-tip="ZFYVE9 presents unphosphorylated SMAD3 to TGFBR1 and releases it once phosphorylated.">
+      <path class="im-edge-hit" d="M 336.0 657.1 L 347.0 657.1 L 347.0 744.9 L 336.0 744.9"/>
+      <path class="im-edge-path" d="M 336.0 657.1 L 347.0 657.1 L 347.0 744.9 L 336.0 744.9" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD6" data-to="BMPR1A" data-kind="inhibit" data-tip="SMAD6 binds active BMPR1A to suppress SMAD1 phosphorylation.">
+      <path class="im-edge-hit" d="M 934.0 747.6 L 905.5 747.6 L 905.5 409.0 L 888.0 409.0"/>
+      <path class="im-edge-path" d="M 934.0 747.6 L 905.5 747.6 L 905.5 409.0 L 888.0 409.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD6" data-to="SMAD1" data-kind="inhibit" data-tip="SMAD6 sequesters phosphorylated SMAD1 directly away from SMAD4.">
+      <path class="im-edge-hit" d="M 934.0 802.0 L 888.0 802.0"/>
+      <path class="im-edge-path" d="M 934.0 802.0 L 888.0 802.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    </g>
+  <g class="im-edge" data-from="DCN" data-to="TGFB1" data-kind="inhibit" data-tip="DCN traps excess released TGFB1 in the matrix before it reaches TGFBR2.">
+      <path class="im-edge-hit" d="M 222.0 156.0 L 146.0 156.0"/>
+      <path class="im-edge-path" d="M 222.0 156.0 L 146.0 156.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-bar-teal)"/>
+    </g>
+  <g class="im-edge" data-from="NOG" data-to="BMP2" data-kind="inhibit" data-tip="NOG wraps secreted BMP2 dimers to block receptor access across boundaries.">
+      <path class="im-edge-hit" d="M 934.0 156.0 L 888.0 156.0"/>
+      <path class="im-edge-path" d="M 934.0 156.0 L 888.0 156.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD3" data-to="EP300" data-kind="activate" data-tip="DNA-bound SMAD3 recruits EP300 to acetylate histones and open chromatin.">
+      <path class="im-edge-hit" d="M 323.9 876.0 L 323.9 1158.9 Q 323.9 1188.9 353.9 1188.9 L 392.0 1188.9"/>
+      <path class="im-edge-halo" d="M 323.9 1019.4 L 323.9 1033.4" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 323.9 969 L 323.9 983" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 323.9 876.0 L 323.9 1158.9 Q 323.9 1188.9 353.9 1188.9 L 392.0 1188.9" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    </g>
+  <g class="im-edge" data-from="SMAD1" data-to="EP300" data-kind="activate" data-tip="DNA-bound SMAD1 also recruits EP300 as a shared chromatin-opening cofactor.">
+      <path class="im-edge-hit" d="M 786.1 876.0 L 786.1 896.0 Q 786.1 926.0 756.1 926.0 L 567.8 926.0 Q 537.8 926.0 537.8 956.0 L 537.8 1168.8 Q 537.8 1188.9 517.7 1188.9 L 506.0 1188.9"/>
+      <path class="im-edge-halo" d="M 708.8 926 L 694.8 926" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 595.2 926 L 581.2 926" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 786.1 876.0 L 786.1 896.0 Q 786.1 926.0 756.1 926.0 L 567.8 926.0 Q 537.8 926.0 537.8 956.0 L 537.8 1168.8 Q 537.8 1188.9 517.7 1188.9 L 506.0 1188.9" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    </g>
+  <g class="im-edge" data-from="EP300" data-to="arrest-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Arrest genes.">
+      <path class="im-edge-hit" d="M 392.0 1207.9 L 343.9 1207.9 Q 313.9 1207.9 313.9 1177.9 L 313.9 1077.6 Q 313.9 1047.6 283.9 1047.6 L 248.0 1047.6"/>
+      <path class="im-edge-path" d="M 392.0 1207.9 L 343.9 1207.9 Q 313.9 1207.9 313.9 1177.9 L 313.9 1077.6 Q 313.9 1047.6 283.9 1047.6 L 248.0 1047.6" stroke="#64748b" stroke-width="2" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="EP300" data-to="pattern-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Pattern genes.">
+      <path class="im-edge-hit" d="M 506.0 1207.9 L 547.8 1207.9 L 547.8 1150.0 L 760.0 1150.0 L 760.0 1047.6 L 832.0 1047.6"/>
+      <path class="im-edge-path" d="M 506.0 1207.9 L 547.8 1207.9 L 547.8 1150.0 L 760.0 1150.0 L 760.0 1047.6 L 832.0 1047.6" stroke="#64748b" stroke-width="2" marker-end="url(#im-arr-slate)"/>
+    </g>
+  <g class="im-edge" data-from="SKI" data-to="SMAD4" data-kind="inhibit" data-tip="SKI binds SMAD4 to block EP300 recruitment and strip histone acetyl marks.">
+      <path class="im-edge-hit" d="M 588.2 1172.0 L 588.2 1140.0 L 563.0 1140.0 L 563.0 905.0 L 584.9 905.0 L 584.9 876.0"/>
+      <path class="im-edge-halo" d="M 563 926 L 563 912" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 563 919 L 563 905" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 563 933.2 L 563 919.2" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-halo" d="M 588.2 1157 L 588.2 1143" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+    <path class="im-edge-path" d="M 588.2 1172.0 L 588.2 1140.0 L 563.0 1140.0 L 563.0 905.0 L 584.9 905.0 L 584.9 876.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    </g>
+  </g>
+  <g class="im-node-layer">
+    <g class="im-node" data-id="TGFB1" data-kind="gene" data-label="TGFB1" data-tone-color="#0f5e59" data-chapter="6" data-tip="TGFB1: Latent homodimer freed locally by tension or proteases to bind TGFBR2 and halt division.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/cc/cc848d06c47f9369680ff3e323ebe873df2a2279008ec367da1050ffe156c876/small.webp" x="38.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="TGFB1"/>
+      </g>
+      <text x="89.0" y="239.5" class="im-gene-label">TGFB1</text>
+    </g>
+    <g class="im-node" data-id="DCN" data-kind="gene" data-label="DCN" data-tone-color="#0f5e59" data-chapter="8" data-tip="DCN: Matrix proteoglycan that traps excess mature TGFB1 so growth arrest stays localized.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/ac/ace58d3517a8f0c2e5305434cbb75c7b9e5b50840c67d0d9720deb0bffdb419a/small.webp" x="228.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="DCN"/>
+      </g>
+      <text x="279.0" y="239.5" class="im-gene-label">DCN</text>
+    </g>
+    <g class="im-node" data-id="BMP2" data-kind="gene" data-label="BMP2" data-tone-color="#1e4976" data-chapter="6" data-tip="BMP2: Active secreted homodimer that diffuses freely to form embryonic patterning gradients.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/60/602bea7f0a1f90b9593903c41e198a8b8dc83508f722d9171d8629f57e4dc288/small.webp" x="780.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="BMP2"/>
+      </g>
+      <text x="831.0" y="239.5" class="im-gene-label">BMP2</text>
+    </g>
+    <g class="im-node" data-id="NOG" data-kind="gene" data-label="NOG" data-tone-color="#1e4976" data-chapter="8" data-tip="NOG: Secreted antagonist that caps BMP2 receptor-binding faces to carve sharp spatial borders.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/3d/3d2ea364c289daa7a3c2650e5e6c4591a0873b3d7add7e0e3e85acd9cb2be528/small.webp" x="940.0" y="88.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="NOG"/>
+      </g>
+      <text x="991.0" y="239.5" class="im-gene-label">NOG</text>
+    </g>
+    <g class="im-node" data-id="TGFBR2" data-kind="gene" data-label="TGFBR2" data-tone-color="#0f5e59" data-chapter="2" data-tip="TGFBR2: Always-active receptor kinase that captures TGFB1 first and activates TGFBR1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/86/865a3a55c42cf1b837f6093bf7205865790ab48313b958eb1f6850702d1b6196/small.webp" x="38.0" y="322.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="TGFBR2"/>
+      </g>
+      <text x="89.0" y="473.5" class="im-gene-label">TGFBR2</text>
+    </g>
+    <g class="im-node" data-id="TGFBR1" data-kind="gene" data-label="TGFBR1" data-tone-color="#0f5e59" data-chapter="2" data-tip="TGFBR1: Inducible receptor kinase unlocked by TGFBR2 to phosphorylate SMAD3's C-terminal tail.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/24/24a33bec3e29982a431e5a8f04a36adb4d1d9f641f5b0c9b5dad806c770c2086/small.webp" x="228.0" y="322.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="TGFBR1"/>
+      </g>
+      <text x="279.0" y="473.5" class="im-gene-label">TGFBR1</text>
+    </g>
+    <g class="im-node" data-id="SMAD7" data-kind="gene" data-label="SMAD7" data-tone-color="#9a3412" data-chapter="5" data-tip="SMAD7: Shared inhibitory SMAD induced by both arms; plugs TGFBR1 and BMPR1A and recruits SMURF1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f3/f3497816fb79e084fe13bc97bcd59f1c75dce8dbfc850afa6e9de8ad154ec859/small.webp" x="402.0" y="322.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="SMAD7"/>
+      </g>
+      <text x="453.0" y="473.5" class="im-gene-label">SMAD7</text>
+    </g>
+    <g class="im-node" data-id="SMURF1" data-kind="gene" data-label="SMURF1" data-tone-color="#9a3412" data-chapter="5" data-tip="SMURF1: E3 ubiquitin ligase exported by SMAD7 to ubiquitinate and degrade TGFBR1 and BMPR1A.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/5c/5c42c81181b06284a4bdff37364c03624eab8053ac4ee5606bda17f01a08cf2f/small.webp" x="576.0" y="322.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="SMURF1"/>
+      </g>
+      <text x="627.0" y="473.5" class="im-gene-label">SMURF1</text>
+    </g>
+    <g class="im-node" data-id="BMPR1A" data-kind="gene" data-label="BMPR1A" data-tone-color="#1e4976" data-chapter="2" data-tip="BMPR1A: Inducible receptor kinase that captures BMP2 first and phosphorylates SMAD1's tail.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/4b/4b9b76ed2964621e8973576d03194357930d6eb088321b318d6f9381050c8c08/small.webp" x="780.0" y="322.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="BMPR1A"/>
+      </g>
+      <text x="831.0" y="473.5" class="im-gene-label">BMPR1A</text>
+    </g>
+    <g class="im-node" data-id="BMPR2" data-kind="gene" data-label="BMPR2" data-tone-color="#1e4976" data-chapter="2" data-tip="BMPR2: Always-active receptor kinase recruited by BMP2-BMPR1A to unlock BMPR1A.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/ba/ba2226e7e9935aac51307bd93e0aa575f962e61ae80418db589d6af2302554f2/small.webp" x="940.0" y="322.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="BMPR2"/>
+      </g>
+      <text x="991.0" y="473.5" class="im-gene-label">BMPR2</text>
+    </g>
+    <g class="im-node" data-id="ZFYVE9" data-kind="gene" data-label="ZFYVE9" data-tone-color="#0f5e59" data-chapter="7" data-tip="ZFYVE9: Early-endosome adaptor that presents unphosphorylated SMAD3 directly to active TGFBR1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/c2/c2a768f8ae02628497d86123391799a4eae0f1eff9caaeb359fa06104d6c1d5b/small.webp" x="228.0" y="532.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="ZFYVE9"/>
+      </g>
+      <text x="279.0" y="683.5" class="im-gene-label">ZFYVE9</text>
+    </g>
+    <g class="im-node" data-id="FKBP1A" data-kind="gene" data-label="FKBP1A" data-tone-color="#9a3412" data-chapter="7" data-tip="FKBP1A: Basal clamp stabilizing closed TGFBR1 and BMPR1A pockets against ligand-free collisions.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/df/df8c7285b63bd08d6b0057c14f53b3526a9a148986af51c6b66704b5a9f3f705/small.webp" x="489.0" y="532.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="FKBP1A"/>
+      </g>
+      <text x="540.0" y="683.5" class="im-gene-label">FKBP1A</text>
+    </g>
+    <g class="im-node" data-id="SMAD3" data-kind="gene" data-label="SMAD3" data-tone-color="#0f5e59" data-chapter="3" data-tip="SMAD3: Growth-arrest messenger that unfolds upon tail phosphorylation to bind SMAD4.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/fc/fc0f3d031225c32beeb456f1d08b9443c18e77528e9fcda7c45b1ff30738bb40/small.webp" x="228.0" y="734.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="SMAD3"/>
+      </g>
+      <text x="279.0" y="885.5" class="im-gene-label">SMAD3</text>
+    </g>
+    <g class="im-node" data-id="SMAD4" data-kind="gene" data-label="SMAD4" data-tone-color="#334155" data-chapter="3" data-tip="SMAD4: Shared cytosolic partner whose basic pocket binds phosphorylated SMAD3 or SMAD1 for nuclear retention.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f3/f3e172d4a99cf4730d3ecad7c6ad964fa7e144f1221968bebb10fba03ab3cb9b/small.webp" x="489.0" y="734.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="SMAD4"/>
+      </g>
+      <text x="540.0" y="885.5" class="im-gene-label">SMAD4</text>
+    </g>
+    <g class="im-node" data-id="SMAD1" data-kind="gene" data-label="SMAD1" data-tone-color="#1e4976" data-chapter="3" data-tip="SMAD1: Patterning messenger that unfolds upon tail phosphorylation to compete for SMAD4.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/4b/4b9174e004ead97306e37cf8c03430cf05a856f6f769d7044c126dafb8bc448b/small.webp" x="780.0" y="734.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="SMAD1"/>
+      </g>
+      <text x="831.0" y="885.5" class="im-gene-label">SMAD1</text>
+    </g>
+    <g class="im-node" data-id="SMAD6" data-kind="gene" data-label="SMAD6" data-tone-color="#1e4976" data-chapter="7" data-tip="SMAD6: Pattern-selective brake blocking BMPR1A and sequestering phosphorylated SMAD1 from SMAD4.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/9d/9d6bca89273b94b8f3d6ac50f6b457cd22f8affe3f61ae428aba2ac486a13601/small.webp" x="940.0" y="734.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="SMAD6"/>
+      </g>
+      <text x="991.0" y="885.5" class="im-gene-label">SMAD6</text>
+    </g>
+    <g class="im-node" data-id="arrest-genes" data-kind="concept" data-label="Arrest genes" data-chapter="3" data-tip="Arrest genes: Enhancers bound by SMAD3-SMAD4 to induce CDKN1A and shared feedback SMAD7.">
+      <rect x="98.0" y="1018.0" width="144" height="38" rx="19.0" fill="#d5ebe6"/>
+      <text x="170.0" y="1041.5" class="im-concept-label" fill="#0f5e59">Arrest genes</text>
+    </g>
+    <g class="im-node" data-id="PPM1A" data-kind="gene" data-label="PPM1A" data-tone-color="#9a3412" data-chapter="4" data-tip="PPM1A: Nuclear phosphatase that strips tail phosphates off SMAD3 and SMAD1 for rapid export.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f4/f421d8af516fc8d90aa6e9ef3ed8be3fba49591f54f05bd62b5de6c8ddb1f2d6/small.webp" x="398.0" y="968.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="PPM1A"/>
+      </g>
+      <text x="449.0" y="1119.5" class="im-gene-label">PPM1A</text>
+    </g>
+    <g class="im-node" data-id="CDK8" data-kind="gene" data-label="CDK8" data-tone-color="#9a3412" data-chapter="4" data-tip="CDK8: Mediator kinase that phosphorylates DNA-bound SMAD linkers for activation then degradation.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/70/7084e0309b52428c0a0b1dbce883862dc6b1c1dc81f02508b7d11058e2ecdbf8/small.webp" x="580.0" y="968.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="CDK8"/>
+      </g>
+      <text x="631.0" y="1119.5" class="im-gene-label">CDK8</text>
+    </g>
+    <g class="im-node" data-id="pattern-genes" data-kind="concept" data-label="Pattern genes" data-chapter="3" data-tip="Pattern genes: GC-rich enhancers bound by SMAD1-SMAD4 to induce ID1, SMAD6, and SMAD7.">
+      <rect x="838.0" y="1018.0" width="144" height="38" rx="19.0" fill="#d8e4f7"/>
+      <text x="910.0" y="1041.5" class="im-concept-label" fill="#1e4976">Pattern genes</text>
+    </g>
+    <g class="im-node" data-id="CDKN1A" data-kind="gene" data-label="CDKN1A" data-tone-color="#0f5e59" data-chapter="6" data-tip="CDKN1A: Cyclin-dependent kinase inhibitor induced by SMAD3-SMAD4 to halt cells in G1 phase.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp" x="119.0" y="1178.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="CDKN1A"/>
+      </g>
+      <text x="170.0" y="1329.5" class="im-gene-label">CDKN1A</text>
+    </g>
+    <g class="im-node" data-id="EP300" data-kind="gene" data-label="EP300" data-tone-color="#334155" data-chapter="8" data-tip="EP300: Shared nuclear acetyltransferase recruited by SMAD3 and SMAD1 to open target chromatin.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/4d/4de9db872d01715689a0d3df0c2849c4cef1474c84fd4e9338c6628dc9010307/small.webp" x="398.0" y="1178.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-19)" data-gene="EP300"/>
+      </g>
+      <text x="449.0" y="1329.5" class="im-gene-label">EP300</text>
+    </g>
+    <g class="im-node" data-id="SKI" data-kind="gene" data-label="SKI" data-tone-color="#9a3412" data-chapter="8" data-tip="SKI: Nuclear repressor that binds SMAD4 to crowd off EP300 and recruit histone deacetylases.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/a4/a418687f2d0edf9d86521fd52a99a2caca0e3d36fd11ea573445ab5346cce69b/small.webp" x="580.0" y="1178.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-20)" data-gene="SKI"/>
+      </g>
+      <text x="631.0" y="1329.5" class="im-gene-label">SKI</text>
+    </g>
+    <g class="im-node" data-id="ID1" data-kind="gene" data-label="ID1" data-tone-color="#1e4976" data-chapter="6" data-tip="ID1: Helix-loop-helix trap induced by SMAD1-SMAD4 that delays premature differentiation.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/71/71bc5de4a8e3d0ce525cbf8df080e5325b10399c219ed60ab1e73c792b034f6f/small.webp" x="859.0" y="1178.0" width="102" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-21)" data-gene="ID1"/>
+      </g>
+      <text x="910.0" y="1329.5" class="im-gene-label">ID1</text>
+    </g>
+  </g>
+</svg>

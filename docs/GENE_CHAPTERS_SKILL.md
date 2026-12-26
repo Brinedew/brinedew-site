@@ -1,8 +1,8 @@
 # `gene-chapters` Gemini Skill (Standardized for `brinedew.bio`)
 
 > Copy everything below the horizontal rule into Gemini Customize (`@gene-chapters`).
-> Downstream `brinedew.bio` pipeline (current single-master-SVG system — `import:intro-maps` was retired):
-> Build `quartz/static/intro-maps/maps/<fam>.svg` with `libavoid-js` + `.im-terr-layer` territory washes, register Chapter 2..N in `quartz/static/intro-maps/manifest.json`, run `node ./scripts/render-masked-svgs.mjs`, `node ./scripts/sync-intro-map-portraits.mjs --check`, and `node --test scripts/intro-maps.test.js`. See `C:\Users\Admin\.agents\skills\brinedew-wiki-writing\intro.md`.
+> Downstream `brinedew.bio` pipeline (current declarative single-master-SVG system — `import:intro-maps` was retired; never write bespoke per-page build scripts):
+> Author `scripts/intro-map-specs/<fam>.json`, run `pnpm run build:intro-map -- scripts/intro-map-specs/<fam>.json` (runs `libavoid-js`, label alignment, edge smoothing/halos, and `scripts/lint-intro-map.mjs`), register Chapter 2..N in `quartz/static/intro-maps/manifest.json`, then run `node ./scripts/render-masked-svgs.mjs`, `node ./scripts/sync-intro-map-portraits.mjs --check`, `node ./scripts/check-intro-maps-sync.mjs`, and `node --test scripts/intro-maps.test.js`. See `C:\Users\Admin\.agents\skills\brinedew-wiki-writing\intro.md`.
 
 ---
 

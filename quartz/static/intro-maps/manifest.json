@@ -418,5 +418,75 @@
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 6
+  },
+  "intro-smad-map-v2.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v2.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 2
+  },
+  "intro-smad-map-v3.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v3.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 3
+  },
+  "intro-smad-map-v4.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v4.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 4
+  },
+  "intro-smad-map-v5.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v5.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 5
+  },
+  "intro-smad-map-v6.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v6.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 6
+  },
+  "intro-smad-map-v7.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v7.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 7
+  },
+  "intro-smad-map-v8.svg": {
+    "title": "SMAD Signaling",
+    "svg": "intro-smad-map-v8.svg",
+    "map": "smad",
+    "width": 1080,
+    "height": 1360,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=smad",
+    "chapter": 8
   }
 }

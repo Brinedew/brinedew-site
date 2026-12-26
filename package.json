@@ -17,6 +17,8 @@
     "sync:iconoplasm-shared": "node ./scripts/sync-iconoplasm-shared.mjs",
     "sync:iconoplasm-extension": "node ./scripts/sync-iconoplasm-shared.mjs --extension-only",
     "sync:intro-map-portraits": "node ./scripts/sync-intro-map-portraits.mjs",
+    "build:intro-map": "node ./scripts/build-intro-map.mjs",
+    "lint:intro-map": "node ./scripts/lint-intro-map.mjs",
     "render:intro-map-svgs": "node ./scripts/render-masked-svgs.mjs",
     "build:iconoplasm-pdfjs": "node ./scripts/sync-iconoplasm-pdfjs.mjs",
     "package:iconoplasm-extension": "node ./scripts/package-iconoplasm-extension.mjs",
