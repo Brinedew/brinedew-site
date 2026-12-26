@@ -364,8 +364,21 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
 
     // 12. Reverse: binding has no direction, an activation flips visibly.
     const selectEdge = async (id) => {
-      const edgeBox = await page.locator(`[data-cell-id="${id}"] path`).first().boundingBox()
-      await page.mouse.click(edgeBox.x + edgeBox.width / 2, edgeBox.y + edgeBox.height / 2)
+      const point = await page.evaluate((edgeId) => {
+        const paths = [...document.querySelectorAll(`[data-cell-id="${edgeId}"] path`)]
+        const path =
+          paths.find(
+            (p) =>
+              !p.classList.contains("im-edge-halo") && p.getAttribute("stroke") !== "transparent",
+          ) || paths[paths.length - 1]
+        const pt = path.getPointAtLength(path.getTotalLength() / 2)
+        const svgPt = path.ownerSVGElement.createSVGPoint()
+        svgPt.x = pt.x
+        svgPt.y = pt.y
+        const screen = svgPt.matrixTransform(path.getScreenCTM())
+        return { x: screen.x, y: screen.y }
+      }, id)
+      await page.mouse.click(point.x, point.y)
       await page.locator('[data-studio-format-body] select[data-field="kind"]').waitFor()
     }
     await selectEdge("edge-1")
