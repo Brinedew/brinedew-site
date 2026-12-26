@@ -183,11 +183,11 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     assert.ok(toolbarOrder.relX < 0.15, `Templates sits top-left, got ${toolbarOrder.relX}`)
     assert.equal(toolbarOrder.dupTextarea, 0, "duplicate Add genes textarea removed")
 
-    // 2. The template's ten characters all paint; none is a blank box.
+    // 2. The template's sixteen characters all paint; none is a blank box.
     // The template library opens from the toolbar; a double-click inserts.
     await page.click('.ics-toolbar [data-studio-action="templates"]')
     await page.click('[data-studio-template="mechanism"]', { clickCount: 2 })
-    await portraitsReady(page, 10)
+    await portraitsReady(page, 16)
     const nodes = await page.evaluate(() =>
       [...document.querySelectorAll('[data-shape="iconoplasm-gene"]')].map((node) => ({
         id: node.getAttribute("data-cell-id"),
@@ -196,7 +196,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
       })),
     )
     report.nodes = nodes
-    assert.equal(nodes.length, 10)
+    assert.equal(nodes.length, 16)
     for (const node of nodes) {
       assert.match(node.href, /^https:\/\/.+\.webp$/, node.id)
       assert.ok(node.fallback.length > 1, `${node.id} has no symbol under its portrait`)
@@ -204,7 +204,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     await page.screenshot({ path: path.join(OUT, "studio-desktop-light.png") })
 
     // 4. Clicking the BRAF → MAP2K1 line opens its relationship controls.
-    const line = page.locator('[data-cell-id="edge-5"] path').first()
+    const line = page.locator('[data-cell-id="edge-9"] path').first()
     const box = await line.boundingBox()
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     const kind = page.locator('[data-studio-format-body] select[data-field="kind"]')
@@ -222,7 +222,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const stroke = () =>
       page.evaluate(() =>
         document
-          .querySelector('[data-cell-id="edge-5"] path[data-edge-line="true"]')
+          .querySelector('[data-cell-id="edge-9"] path[data-edge-line="true"]')
           ?.getAttribute("stroke-width"),
       )
     assert.equal(await stroke(), "4")
@@ -230,7 +230,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     assert.equal(
       await page.evaluate(() =>
         document
-          .querySelector('[data-cell-id="edge-5"] path[data-edge-line="true"]')
+          .querySelector('[data-cell-id="edge-9"] path[data-edge-line="true"]')
           ?.getAttribute("stroke"),
       ),
       "#a24834",
@@ -239,7 +239,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     // its own; curved/angled edges bend via cubic curves.
     const tbarPath = () =>
       document
-        .querySelector('[data-cell-id="edge-5"] path[data-edge-line="true"]')
+        .querySelector('[data-cell-id="edge-9"] path[data-edge-line="true"]')
         ?.getAttribute("d") || ""
     const tbar = await page.evaluate(tbarPath)
     report.tbarPath = tbar
@@ -287,7 +287,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     await page.waitForFunction(
       () =>
         document
-          .querySelector('[data-cell-id="edge-5"] path[data-edge-line="true"]')
+          .querySelector('[data-cell-id="edge-9"] path[data-edge-line="true"]')
           ?.getAttribute("stroke-width") === "1.5",
     )
 
@@ -414,16 +414,16 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
       await page.mouse.click(point.x, point.y)
       await page.locator('[data-studio-format-body] select[data-field="kind"]').waitFor()
     }
-    await selectEdge("edge-1")
+    await selectEdge("edge-3")
     assert.equal(
       await page.locator('[data-studio-format-body] [data-studio-action="reverse"]').isDisabled(),
       true,
       "binding cannot be reversed",
     )
-    await selectEdge("edge-4")
+    await selectEdge("edge-7")
     await page.locator('[data-studio-format-body] [data-studio-action="reverse"]').click()
     await page.waitForFunction(() =>
-      /BRAF → KRAS/.test(document.querySelector("[data-studio-selection-status]").textContent),
+      /RAF1 → KRAS/.test(document.querySelector("[data-studio-selection-status]").textContent),
     )
     await page.mouse.click(4, 4)
 
@@ -490,8 +490,8 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     // 14. The faction chart and the control variable chart open on the real
     // resolver with every portrait and arrow.
     for (const [id, genes, gauges, relationships] of [
-      ["faction", 7, 0, 8],
-      ["control-variable", 8, 1, 8],
+      ["faction", 18, 0, 23],
+      ["control-variable", 15, 1, 17],
     ]) {
       // The template library: draw.io's dialog, opened from the toolbar.
       await page.click('.ics-toolbar [data-studio-action="templates"]')
@@ -552,13 +552,23 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
         "#2b211b",
     )
     // Explicit faction/inhibition colours (#a24834, #1b7269) stay pinned;
-    // default-ink relationships flip to cream (#f1e9de) on a dark page.
-    const darkInk = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-shape="edge"] path[data-edge-line="true"]')]
-        .map((line) => line.getAttribute("stroke"))
-        .filter((stroke) => stroke !== "#a24834" && stroke !== "#1b7269"),
+    // the gauge's default-ink label flips to cream (#f1e9de) on a dark page.
+    const darkCheck = await page.evaluate(() => ({
+      edges: [...document.querySelectorAll('[data-shape="edge"] path[data-edge-line="true"]')].map(
+        (line) => line.getAttribute("stroke"),
+      ),
+      gaugeLabel: document
+        .querySelector('[data-cell-id="gauge-variable"] text:last-of-type')
+        ?.getAttribute("fill"),
+    }))
+    assert.ok(
+      darkCheck.edges.length >= 17 &&
+        darkCheck.edges.every(
+          (stroke) => stroke === "#a24834" || stroke === "#1b7269" || stroke === "#f1e9de",
+        ),
+      darkCheck.edges.join(),
     )
-    assert.ok(darkInk.length && darkInk.every((stroke) => stroke === "#f1e9de"), darkInk.join())
+    assert.equal(darkCheck.gaugeLabel, "#f1e9de")
     await page.screenshot({ path: path.join(OUT, "studio-dark-page.png") })
 
     assert.deepEqual(errors, [])
@@ -592,7 +602,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const dark = await openStudio(browser, origin, { width: 1440, height: 900, theme: "dark" })
     await dark.page.click('.ics-toolbar [data-studio-action="templates"]')
     await dark.page.click('[data-studio-template="mechanism"]', { clickCount: 2 })
-    await portraitsReady(dark.page, 10)
+    await portraitsReady(dark.page, 16)
     const sheet = await dark.page.evaluate(() => ({
       chrome: getComputedStyle(document.querySelector(".ics-titlebar")).backgroundColor,
       sheet: document.querySelector('[data-cell-id="iconoplasm-page"] rect')?.getAttribute("fill"),

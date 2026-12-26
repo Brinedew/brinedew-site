@@ -2,8 +2,8 @@
   "schema_version": 5,
   "id": "mechanism",
   "title": "EGFR–MAPK signaling",
-  "width": 1400,
-  "height": 900,
+  "width": 1340,
+  "height": 1000,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -16,44 +16,101 @@
   },
   "nodes": [
     {
-      "id": "compartment-1",
+      "id": "comp-pm",
       "type": "compartment",
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 0,
-      "y": 170,
-      "width": 1400,
-      "height": 60,
-      "color": "",
+      "y": 200,
+      "width": 1340,
+      "height": 24,
+      "color": "#cbd5e1",
       "fill": "",
       "label_align": "",
       "label_override": false
     },
     {
-      "id": "compartment-nucleus",
+      "id": "comp-nuc",
       "type": "compartment",
       "shape": "nucleus",
       "label": "Nucleus",
       "x": 640,
-      "y": 600,
-      "width": 700,
-      "height": 270,
-      "color": "",
+      "y": 720,
+      "width": 652,
+      "height": 256,
+      "color": "#1b7269",
       "fill": "",
       "label_align": "",
       "label_override": false
+    },
+    {
+      "id": "text-ext",
+      "type": "text",
+      "text": "EXTRACELLULAR",
+      "x": 200,
+      "y": 174,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": true
+    },
+    {
+      "id": "text-cyt",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 200,
+      "y": 220,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": true
+    },
+    {
+      "id": "gene-egf",
+      "type": "gene",
+      "symbol": "EGF",
+      "label": "EGF",
+      "x": 80,
+      "y": 40,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Extracellular growth factor ligand that triggers EGFR dimerization.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "EGF",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/EGF.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/E/EGF-314b40e3c7d5d41992a90cd4ad48ac86.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/E/EGF-314b40e3c7d5d41992a90cd4ad48ac86.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/0a/0addb13454857b80ded247c01f01258168e8bdd664813a0a5a7c156382eff132/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "314b40e3c7d5d41992a90cd4ad48ac86",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
     },
     {
       "id": "gene-egfr",
       "type": "gene",
       "symbol": "EGFR",
       "label": "EGFR",
-      "x": 100,
-      "y": 130,
-      "width": 104,
-      "height": 139,
+      "x": 80,
+      "y": 240,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Receptor tyrosine kinase trans-autophosphorylating its tail upon EGF binding.",
       "asset": {
         "type": "gene_blot",
         "symbol": "EGFR",
@@ -69,16 +126,41 @@
       }
     },
     {
+      "id": "gene-nf1",
+      "type": "gene",
+      "symbol": "NF1",
+      "label": "NF1",
+      "x": 400,
+      "y": 240,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Neurofibromin GTPase-activating protein (GAP) that switches KRAS off.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "NF1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/NF1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/N/NF1-8c33fe6a715cefc072f1406e455f29a7.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/N/NF1-8c33fe6a715cefc072f1406e455f29a7.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/dd/ddb320ef09b7de0c1b722fdda16f044a4575fe43ba5f2e3b898d19dedb0ec0dc/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "8c33fe6a715cefc072f1406e455f29a7",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-kras",
       "type": "gene",
       "symbol": "KRAS",
       "label": "KRAS",
-      "x": 520,
-      "y": 130,
-      "width": 104,
-      "height": 139,
+      "x": 560,
+      "y": 240,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Membrane-anchored GTPase acting as the binary switch upstream of RAF.",
       "asset": {
         "type": "gene_blot",
         "symbol": "KRAS",
@@ -94,16 +176,66 @@
       }
     },
     {
+      "id": "gene-spry2",
+      "type": "gene",
+      "symbol": "SPRY2",
+      "label": "SPRY2",
+      "x": 960,
+      "y": 240,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Sprouty negative feedback inhibitor induced by sustained ERK signaling.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SPRY2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SPRY2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SPRY2-f7b568d09b838c336a7343c9c66ab896.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SPRY2-f7b568d09b838c336a7343c9c66ab896.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/16/169541070f6169efa41d3ced041987de688a9d2760ee6db93f9ce5421a32faac/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "f7b568d09b838c336a7343c9c66ab896",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-shc1",
+      "type": "gene",
+      "symbol": "SHC1",
+      "label": "SHC1",
+      "x": 80,
+      "y": 480,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Adapter binding phosphorylated EGFR tails to scaffold GRB2.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SHC1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SHC1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SHC1-85811c642819e1672d574cd39e85753a.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SHC1-85811c642819e1672d574cd39e85753a.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/68/683885ee8c778bcfa3da47f3f7f7d2c75c09ac4d4eba575289cda15d778df151/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "85811c642819e1672d574cd39e85753a",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-grb2",
       "type": "gene",
       "symbol": "GRB2",
       "label": "GRB2",
-      "x": 180,
-      "y": 360,
-      "width": 104,
-      "height": 139,
+      "x": 240,
+      "y": 480,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "SH2/SH3 adaptor linking receptor phosphorylation to the SOS1 exchange factor.",
       "asset": {
         "type": "gene_blot",
         "symbol": "GRB2",
@@ -123,12 +255,12 @@
       "type": "gene",
       "symbol": "SOS1",
       "label": "SOS1",
-      "x": 350,
-      "y": 360,
-      "width": 104,
-      "height": 139,
+      "x": 400,
+      "y": 480,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Guanine nucleotide exchange factor (GEF) that loads GTP onto KRAS.",
       "asset": {
         "type": "gene_blot",
         "symbol": "SOS1",
@@ -144,16 +276,41 @@
       }
     },
     {
+      "id": "gene-raf1",
+      "type": "gene",
+      "symbol": "RAF1",
+      "label": "RAF1",
+      "x": 560,
+      "y": 480,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "CRAF serine/threonine kinase heterodimerizing with BRAF downstream of RAS.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RAF1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RAF1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RAF1-314aed935a57dd84e80ab57cf9c0e2b9.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RAF1-314aed935a57dd84e80ab57cf9c0e2b9.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/11/1174c19422fc751bc4b75b48c8836751bd94d632a74a198f976084f0b97ff416/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "314aed935a57dd84e80ab57cf9c0e2b9",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-braf",
       "type": "gene",
       "symbol": "BRAF",
       "label": "BRAF",
-      "x": 680,
-      "y": 360,
-      "width": 104,
-      "height": 139,
+      "x": 720,
+      "y": 480,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Core MAP3K phosphorylating and activating MEK1 (MAP2K1).",
       "asset": {
         "type": "gene_blot",
         "symbol": "BRAF",
@@ -173,12 +330,12 @@
       "type": "gene",
       "symbol": "MAP2K1",
       "label": "MAP2K1",
-      "x": 860,
-      "y": 360,
-      "width": 104,
-      "height": 139,
+      "x": 880,
+      "y": 480,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "MEK1 dual-specificity kinase phosphorylating ERK on TEY motifs.",
       "asset": {
         "type": "gene_blot",
         "symbol": "MAP2K1",
@@ -199,11 +356,11 @@
       "symbol": "MAPK1",
       "label": "MAPK1",
       "x": 1040,
-      "y": 360,
-      "width": 104,
-      "height": 139,
+      "y": 480,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "ERK2 master kinase driving transcriptional outputs and negative feedback.",
       "asset": {
         "type": "gene_blot",
         "symbol": "MAPK1",
@@ -223,12 +380,12 @@
       "type": "gene",
       "symbol": "DUSP6",
       "label": "DUSP6",
-      "x": 1220,
-      "y": 360,
-      "width": 104,
-      "height": 139,
+      "x": 1200,
+      "y": 480,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Cytosolic MKP-3 phosphatase dephosphorylating and silencing active ERK2.",
       "asset": {
         "type": "gene_blot",
         "symbol": "DUSP6",
@@ -248,12 +405,12 @@
       "type": "gene",
       "symbol": "ELK1",
       "label": "ELK1",
-      "x": 820,
-      "y": 690,
-      "width": 104,
-      "height": 139,
+      "x": 720,
+      "y": 780,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "ETS-domain transcription factor phosphorylated by nuclear ERK2.",
       "asset": {
         "type": "gene_blot",
         "symbol": "ELK1",
@@ -273,12 +430,12 @@
       "type": "gene",
       "symbol": "FOS",
       "label": "FOS",
-      "x": 1040,
-      "y": 690,
-      "width": 104,
-      "height": 139,
+      "x": 920,
+      "y": 780,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Immediate-early gene forming AP-1 complexes to promote cell-cycle entry.",
       "asset": {
         "type": "gene_blot",
         "symbol": "FOS",
@@ -292,13 +449,108 @@
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
+    },
+    {
+      "id": "gene-jun",
+      "type": "gene",
+      "symbol": "JUN",
+      "label": "JUN",
+      "x": 1120,
+      "y": 780,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "AP-1 partner induced alongside FOS to execute the mitogenic program.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "JUN",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/JUN.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/J/JUN-8b196d4858f9af14f9d8e52f9c35ecd7.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/J/JUN-8b196d4858f9af14f9d8e52f9c35ecd7.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b1/b1c04e6a1de9ce2471dc10af359e73eb246d81b1a38d407c189601d1830df56d/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "8b196d4858f9af14f9d8e52f9c35ecd7",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
     }
   ],
   "edges": [
     {
       "id": "edge-1",
       "type": "relationship",
+      "from": "gene-egf",
+      "to": "gene-egfr",
+      "kind": "activation",
+      "label": "",
+      "color": "",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 27.6,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 27.6,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "EGF binds the extracellular domain of EGFR to induce receptor dimerization."
+      }
+    },
+    {
+      "id": "edge-2",
+      "type": "relationship",
       "from": "gene-egfr",
+      "to": "gene-shc1",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 23.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 23.8,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Active EGFR phosphorylates SHC1 docking sites at the plasma membrane."
+      }
+    },
+    {
+      "id": "edge-3",
+      "type": "relationship",
+      "from": "gene-shc1",
       "to": "gene-grb2",
       "kind": "association",
       "label": "",
@@ -317,21 +569,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 93.6,
-        "dy": 145
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
-        "dx": 13.6,
-        "dy": -6
+        "dx": -6,
+        "dy": 64
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "Phosphorylated SHC1 recruits the GRB2 adaptor."
       }
     },
     {
-      "id": "edge-2",
+      "id": "edge-4",
       "type": "relationship",
       "from": "gene-grb2",
       "to": "gene-sos1",
@@ -352,21 +604,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 110,
-        "dy": 69.5
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 69.5
+        "dy": 64
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "GRB2 positions SOS1 right beside membrane-bound KRAS."
       }
     },
     {
-      "id": "edge-3",
+      "id": "edge-5",
       "type": "relationship",
       "from": "gene-sos1",
       "to": "gene-kras",
@@ -387,33 +639,68 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 81.1,
+        "dx": 88.3,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.2,
-        "dy": 145
+        "dx": 4.8,
+        "dy": 134
       },
       "vertices": [
         {
-          "x": 431.1,
-          "y": 319.8
+          "x": 488.3,
+          "y": 439.8
         },
         {
-          "x": 525.2,
-          "y": 310.7
+          "x": 564.8,
+          "y": 409.7
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "SOS1 exchanges GDP for GTP on KRAS to turn the switch on."
       }
     },
     {
-      "id": "edge-4",
+      "id": "edge-6",
+      "type": "relationship",
+      "from": "gene-nf1",
+      "to": "gene-kras",
+      "kind": "inhibition",
+      "label": "GAP",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "NF1 stimulates KRAS GTP hydrolysis to switch signaling back off."
+      }
+    },
+    {
+      "id": "edge-7",
       "type": "relationship",
       "from": "gene-kras",
-      "to": "gene-braf",
+      "to": "gene-raf1",
       "kind": "activation",
       "label": "",
       "color": "",
@@ -431,30 +718,56 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 98.8,
-        "dy": 145
+        "dx": 90.2,
+        "dy": 134
       },
       "target_anchor": {
-        "dx": 8.3,
+        "dx": 90.2,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 618.8,
-          "y": 309.2
-        },
-        {
-          "x": 688.3,
-          "y": 318.3
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "GTP-bound KRAS recruits RAF1 to the plasma membrane."
       }
     },
     {
-      "id": "edge-5",
+      "id": "edge-8",
+      "type": "relationship",
+      "from": "gene-raf1",
+      "to": "gene-braf",
+      "kind": "association",
+      "label": "dimer",
+      "color": "",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "RAF1–BRAF dimerization relieves autoinhibition to propagate signaling."
+      }
+    },
+    {
+      "id": "edge-9",
       "type": "relationship",
       "from": "gene-braf",
       "to": "gene-map2k1",
@@ -475,21 +788,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 110,
-        "dy": 69.5
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 69.5
+        "dy": 64
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "Active BRAF phosphorylates MEK1 (MAP2K1) in its activation loop."
       }
     },
     {
-      "id": "edge-6",
+      "id": "edge-10",
       "type": "relationship",
       "from": "gene-map2k1",
       "to": "gene-mapk1",
@@ -510,106 +823,27 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 110,
-        "dy": 69.5
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 69.5
+        "dy": 64
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "MEK1 dual-phosphorylates ERK2 (MAPK1) on Thr and Tyr residues."
       }
     },
     {
-      "id": "edge-7",
-      "type": "relationship",
-      "from": "gene-mapk1",
-      "to": "gene-elk1",
-      "kind": "phosphorylation",
-      "label": "",
-      "color": "",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 5.2,
-        "dy": 145
-      },
-      "target_anchor": {
-        "dx": 95.7,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 1045.2,
-          "y": 539.2
-        },
-        {
-          "x": 915.7,
-          "y": 648.3
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": ""
-      }
-    },
-    {
-      "id": "edge-8",
-      "type": "relationship",
-      "from": "gene-elk1",
-      "to": "gene-fos",
-      "kind": "expression",
-      "label": "",
-      "color": "",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 110,
-        "dy": 69.5
-      },
-      "target_anchor": {
-        "dx": -6,
-        "dy": 69.5
-      },
-      "vertices": [],
-      "evidence": {
-        "reference": "",
-        "note": ""
-      }
-    },
-    {
-      "id": "edge-9",
+      "id": "edge-11",
       "type": "relationship",
       "from": "gene-dusp6",
       "to": "gene-mapk1",
       "kind": "dephosphorylation",
       "label": "",
-      "color": "",
+      "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -625,26 +859,70 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 69.5
+        "dy": 64
       },
       "target_anchor": {
-        "dx": 110,
-        "dy": 69.5
+        "dx": 102,
+        "dy": 64
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "DUSP6 strips activating phosphates from ERK2 to restore baseline state."
       }
     },
     {
-      "id": "edge-10",
+      "id": "edge-12",
       "type": "relationship",
       "from": "gene-mapk1",
       "to": "gene-sos1",
       "kind": "inhibition",
       "label": "negative feedback",
-      "color": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "below",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 1044.8,
+          "y": 642
+        },
+        {
+          "x": 491.2,
+          "y": 642
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active ERK2 phosphorylates SOS1 to dampen prolonged upstream stimulation."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-mapk1",
+      "to": "gene-spry2",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -659,26 +937,192 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 8.3,
+        "dx": 9.4,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 95.7,
-        "dy": -6
+        "dx": 89.4,
+        "dy": 134
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Sustained ERK2 activity recruits and induces the feedback brake SPRY2."
+      }
+    },
+    {
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-spry2",
+      "to": "gene-grb2",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 10.2
       },
       "vertices": [
         {
-          "x": 1048.3,
-          "y": 337
+          "x": 919.8,
+          "y": 357.8
         },
         {
-          "x": 445.7,
-          "y": 337
+          "x": 808,
+          "y": 222
+        },
+        {
+          "x": 368,
+          "y": 222
+        },
+        {
+          "x": 368,
+          "y": 490.2
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "SPRY2 binds GRB2 complexes to blunt continued RAS activation."
+      }
+    },
+    {
+      "id": "edge-15",
+      "type": "relationship",
+      "from": "gene-mapk1",
+      "to": "gene-elk1",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 10.2
+      },
+      "vertices": [
+        {
+          "x": 1008,
+          "y": 597.8
+        },
+        {
+          "x": 857.7,
+          "y": 790.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Nuclear ERK2 phosphorylates ELK1 to ignite immediate-early gene expression."
+      }
+    },
+    {
+      "id": "edge-16",
+      "type": "relationship",
+      "from": "gene-elk1",
+      "to": "gene-fos",
+      "kind": "expression",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Phosphorylated ELK1 turns on transcription of the immediate-early gene FOS."
+      }
+    },
+    {
+      "id": "edge-17",
+      "type": "relationship",
+      "from": "gene-elk1",
+      "to": "gene-jun",
+      "kind": "expression",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 811.2,
+          "y": 942
+        },
+        {
+          "x": 1124.8,
+          "y": 942
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active ELK1 drives JUN expression to assemble the AP-1 complex."
       }
     }
   ]

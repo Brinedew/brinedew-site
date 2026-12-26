@@ -751,7 +751,11 @@ function edgeLabels(edge, background, ink = INK) {
           strokeWidth: edge.label_background ? 6 : 0,
           fillOpacity: edge.opacity,
         },
-        { distance: 0.5, offset: labelOffset(edge, Boolean(kind.tag)) },
+        {
+          distance: 0.5,
+          offset: { x: 0, y: labelOffset(edge, Boolean(kind.tag)) },
+          options: { absoluteOffset: true },
+        },
       ),
     )
   }

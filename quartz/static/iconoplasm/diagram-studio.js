@@ -31,15 +31,13 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=fbc0168aeebc24b2"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=e56b711a161e751e"
 import {
   DIAGRAM_TEMPLATES,
-  buildTemplateDocument,
   diagramTemplate,
   templateDocumentUrl,
-  templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=90758e51935f9cf5"
+} from "./diagram-templates.js?v=1ae393b3fdb58a4d"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -59,7 +57,7 @@ import { lintStudioDocument } from "./pathway-core.js?v=c1c4fb3510c8face"
 // bar), skinned as Iconoplasm's printed lab. Menu and panel words are
 // draw.io's and BioRender's; relationship names are KEGG's.
 
-const STYLESHEET_URL = new URL("./diagram-studio.css?v=3e7bd1654e5c45f5", import.meta.url).href
+const STYLESHEET_URL = new URL("./diagram-studio.css?v=ffa0fdfed4363a83", import.meta.url).href
 const LOGO_URL = new URL("./studio/iconoplasm-48.png", import.meta.url).href
 const WORKSPACE_KEY = "iconoplasm.diagramStudio.workspace.v3"
 const LEGACY_KEYS = ["iconoplasm.diagramStudio.document.v2", "iconoplasm.diagramStudio.document.v1"]
@@ -2566,42 +2564,29 @@ async function refreshTemplateGeneAssets(pageId, symbols) {
 async function openTemplate(id = "mechanism") {
   const template = diagramTemplate(id)
   if (!template) return
-  setStatus(`Loading the ${template.name.toLowerCase()}…`)
-  let page = null
-  const jsonUrl = template.json ? templateDocumentUrl(id) : ""
-  if (jsonUrl) {
-    const response = await fetch(jsonUrl, { cache: "no-cache" })
-    if (!response.ok) throw new Error(`Could not load template JSON (${response.status}).`)
-    const raw = await response.json()
-    page = createDiagramDocument({ ...raw, id: currentDocument.id })
-  } else {
-    const payload = await resolveGeneAssets(templateSymbols(id))
-    page = buildTemplateDocument(id, resolvedAssetMap(payload), {
-      documentId: currentDocument.id,
-    })
-  }
-  const message = `Opened the ${template.name.toLowerCase()}: ${template.subject}.`
+  setStatus(`Loading ${template.name}…`)
+  const response = await fetch(templateDocumentUrl(id), { cache: "no-cache" })
+  if (!response.ok) throw new Error(`Could not load template JSON (${response.status}).`)
+  const raw = await response.json()
+  const page = createDiagramDocument({ ...raw, id: currentDocument.id })
+  const message = `Opened ${template.name}.`
   if (currentDocument.nodes.length) {
     syncWorkspacePage()
     const { workspace: next, page: added } = addWorkspacePage(workspace, page)
     await replaceWorkspace(next, `${message} It is on a new page.`)
-    if (jsonUrl) {
-      void refreshTemplateGeneAssets(
-        added.id,
-        added.nodes.filter((n) => n.type === "gene").map((n) => n.symbol || n.id),
-      )
-    }
+    void refreshTemplateGeneAssets(
+      added.id,
+      added.nodes.filter((n) => n.type === "gene").map((n) => n.symbol || n.id),
+    )
     return
   }
   selectedIds = []
   activeFocusStep = 0
   await commitDocument(page, { fit: true, message })
-  if (jsonUrl) {
-    void refreshTemplateGeneAssets(
-      page.id,
-      page.nodes.filter((n) => n.type === "gene").map((n) => n.symbol || n.id),
-    )
-  }
+  void refreshTemplateGeneAssets(
+    page.id,
+    page.nodes.filter((n) => n.type === "gene").map((n) => n.symbol || n.id),
+  )
 }
 
 function copySelection() {
@@ -3930,7 +3915,7 @@ function visibleTemplates() {
   return DIAGRAM_TEMPLATES.filter(
     (template) =>
       (templateLibrary.category === "All" || template.category === templateLibrary.category) &&
-      (!query || `${template.name} ${template.subject}`.toLowerCase().includes(query)),
+      (!query || `${template.name} ${template.category}`.toLowerCase().includes(query)),
   )
 }
 
@@ -3941,7 +3926,7 @@ function templateTilesMarkup() {
   return templates
     .map((template) => {
       const selected = template.id === templateLibrary.selected
-      return `<div class="ics-template-tile" role="option" tabindex="${selected ? 0 : -1}" aria-selected="${selected}" data-studio-template="${template.id}" title="${escapeHtml(`${template.name}: ${template.subject}`)}"><img src="${escapeHtml(templateThumbnail(template.id))}" alt="" loading="eager" decoding="async" draggable="false"><span class="ics-template-title"><span>${escapeHtml(template.name)}</span><small>${escapeHtml(template.subject)}</small></span><button type="button" class="ics-template-zoom" data-studio-action="preview-template:${template.id}" aria-label="Preview ${escapeHtml(template.name)}" title="Preview">${icon("search")}</button></div>`
+      return `<div class="ics-template-tile" role="option" tabindex="${selected ? 0 : -1}" aria-selected="${selected}" data-studio-template="${template.id}" title="${escapeHtml(template.name)}"><img src="${escapeHtml(templateThumbnail(template.id))}" alt="" loading="eager" decoding="async" draggable="false"><span class="ics-template-title"><span>${escapeHtml(template.name)}</span></span><button type="button" class="ics-template-zoom" data-studio-action="preview-template:${template.id}" aria-label="Preview ${escapeHtml(template.name)}" title="Preview">${icon("search")}</button></div>`
     })
     .join("")
 }
@@ -3963,7 +3948,7 @@ function renderTemplateLibrary({ focus = "" } = {}) {
       "",
     )}</div></nav><div class="ics-library-dialog-grid" role="listbox" aria-label="Templates" data-studio-template-grid>${templateTilesMarkup()}</div></div><div class="ics-library-dialog-actions"><button type="button" class="ics-btn" data-studio-action="close-templates">Cancel</button><button type="button" class="ics-btn ics-btn-pri" data-studio-action="insert-template"${templateLibrary.selected ? "" : " disabled"}>Insert</button></div>${
     preview
-      ? `<div class="ics-template-preview" role="dialog" aria-label="${escapeHtml(preview.name)} preview"><img src="${escapeHtml(templateThumbnail(preview.id))}" alt="${escapeHtml(`${preview.name}: ${preview.subject}`)}"><div class="ics-template-preview-bar"><span><strong>${escapeHtml(preview.name)}</strong> ${escapeHtml(preview.subject)}</span><button type="button" class="ics-btn" data-studio-action="close-template-preview">Close</button><button type="button" class="ics-btn ics-btn-pri" data-studio-action="insert-template">Insert</button></div></div>`
+      ? `<div class="ics-template-preview" role="dialog" aria-label="${escapeHtml(preview.name)} preview"><img src="${escapeHtml(templateThumbnail(preview.id))}" alt="${escapeHtml(preview.name)}"><div class="ics-template-preview-bar"><span><strong>${escapeHtml(preview.name)}</strong></span><button type="button" class="ics-btn" data-studio-action="close-template-preview">Close</button><button type="button" class="ics-btn ics-btn-pri" data-studio-action="insert-template">Insert</button></div></div>`
       : ""
   }</div>`
   if (focus === "search") {

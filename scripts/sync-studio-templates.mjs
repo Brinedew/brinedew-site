@@ -15,10 +15,6 @@ import {
   createDiagramDocument,
   normalizeGeneSymbol,
 } from "../quartz/static/iconoplasm/diagram-document.js"
-import {
-  buildTemplateDocument,
-  templateSymbols,
-} from "../quartz/static/iconoplasm/diagram-templates.js"
 import { routeStudioDocument } from "../quartz/static/iconoplasm/pathway-router.js"
 import { buildIntroMapFromStudioDocument } from "./build-intro-map.mjs"
 import {
@@ -553,12 +549,16 @@ function renderClassicPreviewSvg(doc, routeRes) {
     if (n.shape === "faction") {
       const col = n.color || "#1b7269"
       const fill = n.fill || (col === "#a24834" ? "#fdf5f3" : "#f3faf8")
+      const align = n.label_align || "left"
+      const lx =
+        align === "right" ? n.x + n.width - 16 : align === "center" ? n.x + n.width / 2 : n.x + 16
+      const anchor = align === "right" ? "end" : align === "center" ? "middle" : "start"
       out.push(
         `<rect x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" rx="12" fill="${fill}"/>`,
       )
       if (n.label) {
         out.push(
-          `<text x="${n.x + 16}" y="${n.y + 24}" fill="${col}" font-size="13" font-weight="700" letter-spacing="0.06em">${esc(n.label.toUpperCase())}</text>`,
+          `<text x="${lx}" y="${n.y + 24}" fill="${col}" font-size="13" font-weight="700" letter-spacing="0.06em" text-anchor="${anchor}">${esc(n.label.toUpperCase())}</text>`,
         )
       }
     } else if (n.shape === "membrane") {
@@ -616,6 +616,17 @@ function renderClassicPreviewSvg(doc, routeRes) {
         `<text x="${lx}" y="${ly}" fill="${stroke}" font-size="11.5" font-weight="600" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">${esc(e.label)}</text>`,
       )
     }
+  }
+
+  // Molecule pills
+  for (const n of doc.nodes) {
+    if (n.type !== "molecule") continue
+    const fill = n.fill || "#eef2f7"
+    const col = n.color || "#334155"
+    out.push(
+      `<rect x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" rx="${Math.min(18, n.height / 2)}" fill="${fill}"/>`,
+      `<text x="${n.x + n.width / 2}" y="${n.y + n.height / 2 + 4.5}" fill="${col}" font-size="${n.font_size || 13}" font-weight="700" text-anchor="middle">${esc(n.label)}</text>`,
+    )
   }
 
   // Gauge preview for control-variable chart
@@ -720,8 +731,12 @@ async function main() {
       }
     }
   }
+  const existingClassicDocs = new Map()
   for (const id of CLASSIC_TEMPLATE_IDS) {
-    allSymbols.push(...templateSymbols(id))
+    const jsonPath = path.join(OUT_DIR, `${id}.json`)
+    const doc = createDiagramDocument(JSON.parse(fs.readFileSync(jsonPath, "utf8")))
+    existingClassicDocs.set(id, doc)
+    for (const n of doc.nodes) if (n.type === "gene") allSymbols.push(n.symbol || n.id)
   }
   console.log(`Fetching Iconoplasm envelopes for ${new Set(allSymbols).size} unique genes…`)
   const envelopes = await fetchGeneEnvelopes(allSymbols)
@@ -834,47 +849,39 @@ async function main() {
       fs.rmSync(tmpSvgDir, { recursive: true, force: true })
     }
 
-    // 3. Modernize the 3 classic templates onto clean portraits + libavoid-js.
+    // 3. Forward-only refresh of the 3 classic templates directly from studio/templates/<id>.json.
     for (const id of CLASSIC_TEMPLATE_IDS) {
-      const assetMap = new Map()
-      for (const sym of templateSymbols(id)) {
-        const env = envelopes.get(normalizeGeneSymbol(sym))
-        if (env) assetMap.set(sym, env)
-      }
-      const rawDoc = buildTemplateDocument(id, assetMap, { documentId: id })
-      const doc = createDiagramDocument({
-        ...rawDoc,
-        background: "white",
-        node_style: "portrait",
-        smart_route: true,
-        lines: {
-          routing: "orthogonal",
-          source_side: "any",
-          target_side: "any",
-          spread: true,
-          tbar: "square",
-        },
+      const base = existingClassicDocs.get(id)
+      const updatedNodes = base.nodes.map((n) => {
+        if (n.type !== "gene") return n
+        const env = envelopes.get(normalizeGeneSymbol(n.symbol || n.id))
+        return env ? { ...n, asset: { ...n.asset, ...env } } : n
       })
+      const doc = createDiagramDocument({ ...base, nodes: updatedNodes })
       const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
       const nodeById = new Map(doc.nodes.map((n) => [n.id, n]))
-      const enrichedEdges = doc.edges.map((e) => {
-        const info = routeRes.byEdgeId.get(e.id)
-        const fn = nodeById.get(e.from)
-        const tn = nodeById.get(e.to)
-        if (!info || !fn || !tn) return e
-        return {
-          ...e,
-          source_anchor: {
-            dx: Math.round((info.p1.x - fn.x) * 10) / 10,
-            dy: Math.round((info.p1.y - fn.y) * 10) / 10,
-          },
-          target_anchor: {
-            dx: Math.round((info.p2.x - tn.x) * 10) / 10,
-            dy: Math.round((info.p2.y - tn.y) * 10) / 10,
-          },
-          vertices: info.vertices,
-        }
-      })
+      const needsRoute =
+        reroute || doc.edges.some((e) => !e.manual_route && (!e.source_anchor || !e.target_anchor))
+      const enrichedEdges = needsRoute
+        ? doc.edges.map((e) => {
+            const info = routeRes.byEdgeId.get(e.id)
+            const fn = nodeById.get(e.from)
+            const tn = nodeById.get(e.to)
+            if (!info || !fn || !tn) return e
+            return {
+              ...e,
+              source_anchor: {
+                dx: Math.round((info.p1.x - fn.x) * 10) / 10,
+                dy: Math.round((info.p1.y - fn.y) * 10) / 10,
+              },
+              target_anchor: {
+                dx: Math.round((info.p2.x - tn.x) * 10) / 10,
+                dy: Math.round((info.p2.y - tn.y) * 10) / 10,
+              },
+              vertices: info.vertices,
+            }
+          })
+        : doc.edges
       const savedDoc = createDiagramDocument({ ...doc, edges: enrichedEdges })
       const jsonPath = path.join(OUT_DIR, `${id}.json`)
       fs.writeFileSync(jsonPath, JSON.stringify(savedDoc, null, 2) + "\n", "utf8")

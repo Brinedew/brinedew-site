@@ -2294,19 +2294,10 @@ input.ics-colour-well {
 
 .ics-template-title {
   display: grid;
-  gap: 1px;
   padding: 0 2px 2px;
   color: var(--ics-text);
   line-height: 1.3;
-}
-
-.ics-template-title span {
   font-weight: 600;
-}
-
-.ics-template-title small {
-  color: var(--ics-muted);
-  font-size: 11px;
 }
 
 .ics-template-zoom {

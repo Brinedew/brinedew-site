@@ -1,9 +1,9 @@
 {
   "schema_version": 5,
   "id": "control-variable",
-  "title": "PIP₃ : PIP₂",
-  "width": 1400,
-  "height": 1000,
+  "title": "PI3K–AKT (PIP₃ : PIP₂)",
+  "width": 1380,
+  "height": 1060,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -16,58 +16,58 @@
   },
   "nodes": [
     {
-      "id": "compartment-1",
+      "id": "comp-tl",
       "type": "compartment",
       "shape": "faction",
       "label": "Upstream: lowers PIP₃",
-      "x": 40,
-      "y": 40,
-      "width": 640,
-      "height": 350,
+      "x": 28,
+      "y": 28,
+      "width": 638,
+      "height": 376,
       "color": "#a24834",
-      "fill": "",
+      "fill": "#fdf5f3",
       "label_align": "left",
       "label_override": false
     },
     {
-      "id": "compartment-2",
+      "id": "comp-tr",
       "type": "compartment",
       "shape": "faction",
       "label": "Upstream: raises PIP₃",
-      "x": 720,
-      "y": 40,
-      "width": 640,
-      "height": 350,
+      "x": 714,
+      "y": 28,
+      "width": 638,
+      "height": 376,
       "color": "#1b7269",
-      "fill": "",
+      "fill": "#f3faf8",
       "label_align": "right",
       "label_override": false
     },
     {
-      "id": "compartment-3",
+      "id": "comp-bl",
       "type": "compartment",
       "shape": "faction",
-      "label": "Downstream: runs when PIP₃ is low",
-      "x": 40,
-      "y": 610,
-      "width": 640,
-      "height": 350,
+      "label": "Downstream: active when PIP₃ is low",
+      "x": 28,
+      "y": 656,
+      "width": 638,
+      "height": 376,
       "color": "#a24834",
-      "fill": "",
+      "fill": "#fdf5f3",
       "label_align": "left",
       "label_override": false
     },
     {
-      "id": "compartment-4",
+      "id": "comp-br",
       "type": "compartment",
       "shape": "faction",
-      "label": "Downstream: runs when PIP₃ is high",
-      "x": 720,
-      "y": 610,
-      "width": 640,
-      "height": 350,
+      "label": "Downstream: active when PIP₃ is high",
+      "x": 714,
+      "y": 656,
+      "width": 638,
+      "height": 376,
       "color": "#1b7269",
-      "fill": "",
+      "fill": "#f3faf8",
       "label_align": "right",
       "label_override": false
     },
@@ -78,26 +78,26 @@
       "low_label": "LOW",
       "high_label": "HIGH",
       "needle": "middle",
-      "x": 550,
-      "y": 405,
+      "x": 540,
+      "y": 435,
       "width": 300,
       "height": 190,
       "font_size": 18,
       "color": "",
       "step": 0,
-      "note": ""
+      "note": "Membrane lipid ratio acting as the central analog dial balancing growth against stress arrest."
     },
     {
       "id": "gene-pten",
       "type": "gene",
       "symbol": "PTEN",
       "label": "PTEN",
-      "x": 170,
-      "y": 170,
-      "width": 128,
-      "height": 171,
+      "x": 112,
+      "y": 146,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Primary 3-phosphatase converting PIP₃ back to PIP₂ to terminate PI3K signaling.",
       "asset": {
         "type": "gene_blot",
         "symbol": "PTEN",
@@ -117,12 +117,12 @@
       "type": "gene",
       "symbol": "INPP5D",
       "label": "INPP5D",
-      "x": 420,
-      "y": 170,
-      "width": 128,
-      "height": 171,
+      "x": 300,
+      "y": 146,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "SHIP1 5-phosphatase dephosphorylating PIP₃ to PI(3,4)P₂ in immune and blood lineages.",
       "asset": {
         "type": "gene_blot",
         "symbol": "INPP5D",
@@ -138,16 +138,91 @@
       }
     },
     {
+      "id": "gene-inppl1",
+      "type": "gene",
+      "symbol": "INPPL1",
+      "label": "INPPL1",
+      "x": 488,
+      "y": 146,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "SHIP2 5-phosphatase hydrolyzing PIP₃ to curb metabolic and growth-factor tone.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "INPPL1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/INPPL1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/I/INPPL1-29160666ca7c077c422b4eb2c4f0e6cd.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/I/INPPL1-29160666ca7c077c422b4eb2c4f0e6cd.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/2c/2cf065f0986c7d6c860482d1ea46a9d4780693233991c63e526838fb15b48274/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "29160666ca7c077c422b4eb2c4f0e6cd",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-igf1r",
+      "type": "gene",
+      "symbol": "IGF1R",
+      "label": "IGF1R",
+      "x": 764,
+      "y": 146,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Growth-factor receptor tyrosine kinase sensing insulin and IGF-1 cues.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "IGF1R",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/IGF1R.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/I/IGF1R-fe3fbec05ffc6f04077e58f36191922f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/I/IGF1R-fe3fbec05ffc6f04077e58f36191922f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/63/63c93574a169f2a0d25986a721ca40dae53c34e3e8c3dddd90fc6caab651946e/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "fe3fbec05ffc6f04077e58f36191922f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-irs1",
+      "type": "gene",
+      "symbol": "IRS1",
+      "label": "IRS1",
+      "x": 914,
+      "y": 146,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Adaptors phosphorylated by IGF1R to dock the p85 regulatory subunit of PI3K.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "IRS1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/IRS1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/I/IRS1-d8a5f5756a03beb070e6311d2e86141f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/I/IRS1-d8a5f5756a03beb070e6311d2e86141f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/90/900eda1801a2ca4f21aec21c1a8fd388a5adc71b929b4baad4d0dfda2104ab3b/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "d8a5f5756a03beb070e6311d2e86141f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-pik3ca",
       "type": "gene",
       "symbol": "PIK3CA",
       "label": "PIK3CA",
-      "x": 850,
-      "y": 170,
-      "width": 128,
-      "height": 171,
+      "x": 1064,
+      "y": 146,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "p110α catalytic subunit phosphorylating PIP₂ into the second messenger PIP₃.",
       "asset": {
         "type": "gene_blot",
         "symbol": "PIK3CA",
@@ -167,12 +242,12 @@
       "type": "gene",
       "symbol": "PIK3R1",
       "label": "PIK3R1",
-      "x": 1100,
-      "y": 170,
-      "width": 128,
-      "height": 171,
+      "x": 1214,
+      "y": 146,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "p85α regulatory subunit stabilizing and recruiting p110α to activated receptors.",
       "asset": {
         "type": "gene_blot",
         "symbol": "PIK3R1",
@@ -192,12 +267,12 @@
       "type": "gene",
       "symbol": "FOXO3",
       "label": "FOXO3",
-      "x": 170,
-      "y": 730,
-      "width": 128,
-      "height": 171,
+      "x": 74,
+      "y": 780,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Stress-resistance transcription factor kept active in the nucleus when PIP₃ and AKT are low.",
       "asset": {
         "type": "gene_blot",
         "symbol": "FOXO3",
@@ -217,12 +292,12 @@
       "type": "gene",
       "symbol": "GSK3B",
       "label": "GSK3B",
-      "x": 420,
-      "y": 730,
-      "width": 128,
-      "height": 171,
+      "x": 224,
+      "y": 780,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Constitutively active kinase promoting glycogen synthesis arrest and protein turnover at low PIP₃.",
       "asset": {
         "type": "gene_blot",
         "symbol": "GSK3B",
@@ -238,16 +313,66 @@
       }
     },
     {
+      "id": "gene-tsc2",
+      "type": "gene",
+      "symbol": "TSC2",
+      "label": "TSC2",
+      "x": 374,
+      "y": 780,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "GAP brake suppressing mTORC1 growth when PIP₃/AKT signaling drops.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "TSC2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/TSC2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/T/TSC2-736012194c0d63b02233b4ae216663d9.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/T/TSC2-736012194c0d63b02233b4ae216663d9.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/47/47742477c7e740d8cd796dd5421586faf0932d9c8dd9b45f5b5332a4ef70ea2f/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "736012194c0d63b02233b4ae216663d9",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-bad",
+      "type": "gene",
+      "symbol": "BAD",
+      "label": "BAD",
+      "x": 524,
+      "y": 780,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Pro-apoptotic BH3-only protein left free to promote apoptosis when PIP₃ is low.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BAD",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/BAD.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BAD-4d0eaae6b8654eeb8c51743eeff60118.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BAD-4d0eaae6b8654eeb8c51743eeff60118.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/52/52659a8907e29975b27d430da5d2dc4f33a4c639a302147fafd0d03a219a0180/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "4d0eaae6b8654eeb8c51743eeff60118",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-pdpk1",
       "type": "gene",
       "symbol": "PDPK1",
       "label": "PDPK1",
-      "x": 850,
-      "y": 730,
-      "width": 128,
-      "height": 171,
+      "x": 764,
+      "y": 780,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "PDK1 docks on PIP₃ via its PH domain to phosphorylate AKT1 Thr308.",
       "asset": {
         "type": "gene_blot",
         "symbol": "PDPK1",
@@ -267,12 +392,12 @@
       "type": "gene",
       "symbol": "AKT1",
       "label": "AKT1",
-      "x": 1100,
-      "y": 730,
-      "width": 128,
-      "height": 171,
+      "x": 914,
+      "y": 780,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Master survival and growth kinase activated on PIP₃-rich membranes.",
       "asset": {
         "type": "gene_blot",
         "symbol": "AKT1",
@@ -283,6 +408,56 @@
         "width": 768,
         "height": 1024,
         "blot_fingerprint": "9ca651df19292d9f3a781229480a5556",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-mtor",
+      "type": "gene",
+      "symbol": "MTOR",
+      "label": "MTOR",
+      "x": 1064,
+      "y": 780,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Growth-control kinase complex turned on downstream of AKT1 to boost biosynthesis.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "MTOR",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/MTOR.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/M/MTOR-f5f720f59cd62d604295556c6878709f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/M/MTOR-f5f720f59cd62d604295556c6878709f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/45/458041dc8f3ec39a5ecf867965b71833cf9937793fd648351330f6c5361a815f/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "f5f720f59cd62d604295556c6878709f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-rps6kb1",
+      "type": "gene",
+      "symbol": "RPS6KB1",
+      "label": "RPS6KB1",
+      "x": 1214,
+      "y": 780,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "S6K1 effector driving ribosome biogenesis and protein translation under high PIP₃.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RPS6KB1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RPS6KB1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RPS6KB1-054eca409c0a4352a09b6427af33bf2f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RPS6KB1-054eca409c0a4352a09b6427af33bf2f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/df/dfecd720b484d4df030ad44c1b9c5fd8a6626443fe4dda0ec1d72a80ce201d4e/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "054eca409c0a4352a09b6427af33bf2f",
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
@@ -311,8 +486,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 121.6,
-        "dy": 177
+        "dx": 91.2,
+        "dy": 134
       },
       "target_anchor": {
         "dx": 24,
@@ -320,17 +495,17 @@
       },
       "vertices": [
         {
-          "x": 291.6,
-          "y": 382
+          "x": 203.2,
+          "y": 369.8
         },
         {
-          "x": 574,
-          "y": 382
+          "x": 564,
+          "y": 369.8
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "PTEN dephosphorylates PIP₃ at the 3-position, directly lowering the ratio."
       }
     },
     {
@@ -355,8 +530,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 121.6,
-        "dy": 177
+        "dx": 91.2,
+        "dy": 134
       },
       "target_anchor": {
         "dx": 66,
@@ -364,21 +539,170 @@
       },
       "vertices": [
         {
-          "x": 541.6,
-          "y": 372
+          "x": 391.2,
+          "y": 359.8
         },
         {
-          "x": 616,
-          "y": 372
+          "x": 606,
+          "y": 359.8
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "SHIP1 removes the 5-phosphate from PIP₃ to reduce AKT activation."
       }
     },
     {
       "id": "edge-3",
+      "type": "relationship",
+      "from": "gene-inppl1",
+      "to": "gauge-variable",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 579.2,
+          "y": 314.2
+        },
+        {
+          "x": 648,
+          "y": 393.3
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "SHIP2 trims excess membrane PIP₃ across epithelial and metabolic tissues."
+      }
+    },
+    {
+      "id": "edge-4",
+      "type": "relationship",
+      "from": "gene-igf1r",
+      "to": "gene-irs1",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Activated IGF1R phosphorylates IRS1 docking motifs."
+      }
+    },
+    {
+      "id": "edge-5",
+      "type": "relationship",
+      "from": "gene-irs1",
+      "to": "gene-pik3ca",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Phosphorylated IRS1 recruits PI3K to its lipid substrate at the plasma membrane."
+      }
+    },
+    {
+      "id": "edge-6",
+      "type": "relationship",
+      "from": "gene-pik3r1",
+      "to": "gene-pik3ca",
+      "kind": "association",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "p85α binds and stabilizes p110α while releasing autoinhibition at RTKs."
+      }
+    },
+    {
+      "id": "edge-7",
       "type": "relationship",
       "from": "gene-pik3ca",
       "to": "gauge-variable",
@@ -399,8 +723,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.4,
-        "dy": 177
+        "dx": 4.8,
+        "dy": 134
       },
       "target_anchor": {
         "dx": 234,
@@ -408,21 +732,21 @@
       },
       "vertices": [
         {
-          "x": 856.4,
-          "y": 372
+          "x": 1068.8,
+          "y": 357.5
         },
         {
-          "x": 784,
-          "y": 372
+          "x": 774,
+          "y": 357.5
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "PIK3CA converts PIP₂ into PIP₃, driving the control dial high."
       }
     },
     {
-      "id": "edge-4",
+      "id": "edge-8",
       "type": "relationship",
       "from": "gene-pik3r1",
       "to": "gauge-variable",
@@ -443,8 +767,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.4,
-        "dy": 177
+        "dx": 4.8,
+        "dy": 134
       },
       "target_anchor": {
         "dx": 276,
@@ -452,27 +776,27 @@
       },
       "vertices": [
         {
-          "x": 1106.4,
-          "y": 382
+          "x": 1218.8,
+          "y": 367.5
         },
         {
-          "x": 826,
-          "y": 382
+          "x": 816,
+          "y": 367.5
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "Receptor-engaged p85α brings catalytic PI3K directly to PIP₂ pools."
       }
     },
     {
-      "id": "edge-5",
+      "id": "edge-9",
       "type": "relationship",
       "from": "gauge-variable",
       "to": "gene-foxo3",
       "kind": "inhibition",
       "label": "",
-      "color": "",
+      "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -491,32 +815,32 @@
         "dy": 196
       },
       "target_anchor": {
-        "dx": 117.8,
+        "dx": 88.3,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 574,
-          "y": 635.2
+          "x": 564,
+          "y": 693.4
         },
         {
-          "x": 287.8,
-          "y": 688.3
+          "x": 162.3,
+          "y": 693.4
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "High PIP₃ triggers AKT-mediated nuclear export and silencing of FOXO3."
       }
     },
     {
-      "id": "edge-6",
+      "id": "edge-10",
       "type": "relationship",
       "from": "gauge-variable",
       "to": "gene-gsk3b",
       "kind": "inhibition",
       "label": "",
-      "color": "",
+      "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -535,32 +859,32 @@
         "dy": 196
       },
       "target_anchor": {
-        "dx": 117.8,
+        "dx": 88.3,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 616,
-          "y": 635.2
+          "x": 606,
+          "y": 703.4
         },
         {
-          "x": 537.8,
-          "y": 688.3
+          "x": 312.3,
+          "y": 703.4
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "High PIP₃ drives inhibitory phosphorylation of GSK3B via AKT."
       }
     },
     {
-      "id": "edge-7",
+      "id": "edge-11",
       "type": "relationship",
       "from": "gauge-variable",
-      "to": "gene-pdpk1",
-      "kind": "activation",
+      "to": "gene-tsc2",
+      "kind": "inhibition",
       "label": "",
-      "color": "",
+      "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -575,36 +899,115 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 234,
+        "dx": 108,
         "dy": 196
       },
       "target_anchor": {
-        "dx": 10.2,
+        "dx": 88.3,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 784,
-          "y": 675.4
+          "x": 648,
+          "y": 713.4
         },
         {
-          "x": 860.2,
-          "y": 675.4
+          "x": 462.3,
+          "y": 713.4
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "High PIP₃ relieves the TSC2 brake via AKT phosphorylation."
       }
     },
     {
-      "id": "edge-8",
+      "id": "edge-12",
+      "type": "relationship",
+      "from": "gauge-variable",
+      "to": "gene-bad",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 150,
+        "dy": 196
+      },
+      "target_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 690,
+          "y": 723.4
+        },
+        {
+          "x": 612.3,
+          "y": 723.4
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "High PIP₃ sequesters BAD away from mitochondria via AKT."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gauge-variable",
+      "to": "gene-pdpk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 232.8,
+        "dy": 196
+      },
+      "target_anchor": {
+        "dx": 8.8,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Membrane PIP₃ recruits PDPK1 through its PH domain."
+      }
+    },
+    {
+      "id": "edge-14",
       "type": "relationship",
       "from": "gauge-variable",
       "to": "gene-akt1",
       "kind": "activation",
       "label": "",
-      "color": "",
+      "color": "#1b7269",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -623,22 +1026,127 @@
         "dy": 196
       },
       "target_anchor": {
-        "dx": 10.2,
+        "dx": 7.7,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 826,
-          "y": 635.2
+          "x": 816,
+          "y": 665.2
         },
         {
-          "x": 1110.2,
-          "y": 688.3
+          "x": 921.7,
+          "y": 738.3
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "Membrane PIP₃ docks AKT1 right beside PDPK1 for rapid activation."
+      }
+    },
+    {
+      "id": "edge-15",
+      "type": "relationship",
+      "from": "gene-pdpk1",
+      "to": "gene-akt1",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "PDPK1 phosphorylates AKT1 on Thr308 inside its activation loop."
+      }
+    },
+    {
+      "id": "edge-16",
+      "type": "relationship",
+      "from": "gene-akt1",
+      "to": "gene-mtor",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Active AKT1 turns on mTORC1 signaling to favor anabolism and growth."
+      }
+    },
+    {
+      "id": "edge-17",
+      "type": "relationship",
+      "from": "gene-mtor",
+      "to": "gene-rps6kb1",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "mTORC1 phosphorylates S6K1 to drive protein synthesis."
       }
     }
   ]

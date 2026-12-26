@@ -2,8 +2,8 @@
   "schema_version": 5,
   "id": "faction",
   "title": "Oncogene-induced apoptosis",
-  "width": 1600,
-  "height": 1280,
+  "width": 1120,
+  "height": 1180,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -16,41 +16,41 @@
   },
   "nodes": [
     {
-      "id": "compartment-1",
+      "id": "comp-left",
       "type": "compartment",
       "shape": "faction",
       "label": "Restart the cycle",
-      "x": 50,
+      "x": 24,
       "y": 24,
-      "width": 740,
-      "height": 1232,
+      "width": 524,
+      "height": 1132,
       "color": "#a24834",
       "fill": "#fdf5f3",
-      "label_align": "",
+      "label_align": "left",
       "label_override": false
     },
     {
-      "id": "compartment-2",
+      "id": "comp-right",
       "type": "compartment",
       "shape": "faction",
       "label": "Collapse the world",
-      "x": 810,
+      "x": 572,
       "y": 24,
-      "width": 740,
-      "height": 1232,
+      "width": 524,
+      "height": 1132,
       "color": "#1b7269",
       "fill": "#f3faf8",
-      "label_align": "",
+      "label_align": "right",
       "label_override": false
     },
     {
-      "id": "compartment-3",
+      "id": "comp-pm",
       "type": "compartment",
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 0,
-      "y": 104,
-      "width": 1600,
+      "y": 214,
+      "width": 1120,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -58,13 +58,13 @@
       "label_override": false
     },
     {
-      "id": "compartment-4",
+      "id": "comp-ne",
       "type": "compartment",
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 0,
-      "y": 392,
-      "width": 1600,
+      "y": 710,
+      "width": 1120,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -72,40 +72,12 @@
       "label_override": false
     },
     {
-      "id": "compartment-5",
-      "type": "compartment",
-      "shape": "membrane",
-      "label": "Nuclear envelope",
-      "x": 0,
-      "y": 848,
-      "width": 1600,
-      "height": 24,
-      "color": "#cbd5e1",
-      "fill": "",
-      "label_align": "",
-      "label_override": false
-    },
-    {
-      "id": "compartment-6",
-      "type": "compartment",
-      "shape": "membrane",
-      "label": "Plasma membrane",
-      "x": 0,
-      "y": 1148,
-      "width": 1600,
-      "height": 24,
-      "color": "#cbd5e1",
-      "fill": "",
-      "label_align": "",
-      "label_override": false
-    },
-    {
-      "id": "text-7",
+      "id": "text-reg-1",
       "type": "text",
-      "text": "EXTRACELLULAR",
-      "x": 66,
-      "y": 80,
-      "width": 180,
+      "text": "EXTRACELLULAR / MEMBRANE",
+      "x": 880,
+      "y": 190,
+      "width": 220,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -113,47 +85,15 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
-      "id": "text-8",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 120,
-      "width": 180,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-9",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 368,
-      "width": 180,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-10",
+      "id": "text-reg-2",
       "type": "text",
       "text": "NUCLEUS",
-      "x": 66,
-      "y": 408,
-      "width": 180,
+      "x": 44,
+      "y": 232,
+      "width": 220,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -161,15 +101,15 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
-      "id": "text-11",
+      "id": "text-reg-3",
       "type": "text",
       "text": "NUCLEUS",
-      "x": 66,
-      "y": 824,
-      "width": 180,
+      "x": 44,
+      "y": 688,
+      "width": 220,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -177,15 +117,15 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
-      "id": "text-12",
+      "id": "text-reg-4",
       "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 864,
-      "width": 180,
+      "text": "MITOCHONDRIA & CYTOPLASM",
+      "x": 196,
+      "y": 732,
+      "width": 220,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -193,51 +133,44 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
-      "id": "text-13",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 1124,
-      "width": 180,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-14",
-      "type": "text",
-      "text": "EXTRACELLULAR",
-      "x": 66,
-      "y": 1164,
-      "width": 180,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
+      "id": "gene-egfr",
+      "type": "gene",
+      "symbol": "EGFR",
+      "label": "EGFR",
+      "x": 104,
+      "y": 56,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Growth-factor receptor tyrosine kinase initiating mitogenic signaling at the plasma membrane.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "EGFR",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/EGFR.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/E/EGFR-cb99744da718f2d799c6ebc80afbc6bc.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/E/EGFR-cb99744da718f2d799c6ebc80afbc6bc.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/ae/ae7649ba0e3ae12eee29db9eae29e04b9f982c239fe9144cbb2123ce393ab3aa/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "cb99744da718f2d799c6ebc80afbc6bc",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
     },
     {
       "id": "gene-hras",
       "type": "gene",
       "symbol": "HRAS",
       "label": "HRAS",
-      "x": 560,
-      "y": 72,
-      "width": 128,
-      "height": 171,
+      "x": 322,
+      "y": 56,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Membrane-bound small GTPase relaying receptor signals into MYC and cell-cycle drivers.",
       "asset": {
         "type": "gene_blot",
         "symbol": "HRAS",
@@ -257,12 +190,12 @@
       "type": "gene",
       "symbol": "MYC",
       "label": "MYC",
-      "x": 200,
-      "y": 480,
-      "width": 128,
-      "height": 171,
+      "x": 68,
+      "y": 274,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Oncogenic transcription factor that pushes rapid cell division while triggering DNA-stress alarms.",
       "asset": {
         "type": "gene_blot",
         "symbol": "MYC",
@@ -278,16 +211,66 @@
       }
     },
     {
+      "id": "gene-ccnd1",
+      "type": "gene",
+      "symbol": "CCND1",
+      "label": "CCND1",
+      "x": 238,
+      "y": 274,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "G1 cyclin induced by MYC to partner with CDK4 and accelerate S-phase entry.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CCND1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CCND1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CCND1-dc1089971d807f66e8926bf21d81ee71.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CCND1-dc1089971d807f66e8926bf21d81ee71.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/aa/aa383ffcc2c3691e373bdf4fceb4c0f2db04514ee528698129c167240564a8e5/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "dc1089971d807f66e8926bf21d81ee71",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdk4",
+      "type": "gene",
+      "symbol": "CDK4",
+      "label": "CDK4",
+      "x": 408,
+      "y": 274,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Cyclin-dependent kinase committing cells past the G1 restriction point.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDK4",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDK4.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDK4-50477a2864aeb61a0656c2fb251818fb.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDK4-50477a2864aeb61a0656c2fb251818fb.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "50477a2864aeb61a0656c2fb251818fb",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-mdm2",
       "type": "gene",
       "symbol": "MDM2",
       "label": "MDM2",
-      "x": 520,
-      "y": 650,
-      "width": 128,
-      "height": 171,
+      "x": 408,
+      "y": 498,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "E3 ubiquitin ligase that degrades TP53 and shuts off the apoptotic alarm.",
       "asset": {
         "type": "gene_blot",
         "symbol": "MDM2",
@@ -307,12 +290,12 @@
       "type": "gene",
       "symbol": "BCL2",
       "label": "BCL2",
-      "x": 520,
-      "y": 920,
-      "width": 128,
-      "height": 171,
+      "x": 122,
+      "y": 766,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Mitochondrial survival guardian that sequesters BAX and keeps outer membranes intact.",
       "asset": {
         "type": "gene_blot",
         "symbol": "BCL2",
@@ -328,16 +311,116 @@
       }
     },
     {
+      "id": "gene-bcl2l1",
+      "type": "gene",
+      "symbol": "BCL2L1",
+      "label": "BCL2L1",
+      "x": 342,
+      "y": 766,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "BCL-xL survival guardian blocking MOMP and cytochrome c release alongside BCL2.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BCL2L1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/BCL2L1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BCL2L1-109ee01de7e17a923932b19d42e371e7.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BCL2L1-109ee01de7e17a923932b19d42e371e7.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/e0/e05e7ea5bb87f75193b2312b0a77587683cdc20d529dbb54aec7d5f9370680fe/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "109ee01de7e17a923932b19d42e371e7",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-atm",
+      "type": "gene",
+      "symbol": "ATM",
+      "label": "ATM",
+      "x": 608,
+      "y": 274,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "DNA double-strand break sensor activated by oncogene-driven replication stress.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ATM",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ATM.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/ATM-7fade43fe1bc6122d913bb5b1ae64291.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/ATM-7fade43fe1bc6122d913bb5b1ae64291.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "7fade43fe1bc6122d913bb5b1ae64291",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-chek2",
+      "type": "gene",
+      "symbol": "CHEK2",
+      "label": "CHEK2",
+      "x": 780,
+      "y": 274,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Checkpoint kinase stabilizing TP53 after replication stress from excessive MYC.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CHEK2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CHEK2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CHEK2-874d172357f030eb1e09b75edfcfbfc8.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CHEK2-874d172357f030eb1e09b75edfcfbfc8.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/33/33c4203cf9fa8a117892cefa100f6a35e32f01b4f6968218c5bbbce86db1599e/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "874d172357f030eb1e09b75edfcfbfc8",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdkn2a",
+      "type": "gene",
+      "symbol": "CDKN2A",
+      "label": "CDKN2A",
+      "x": 952,
+      "y": 274,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "p14ARF tumor suppressor induced by oncogenic MYC to bind and neutralize MDM2.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDKN2A",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDKN2A.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDKN2A-7e1ac8a2cef3fa13d6688c6d99bf5b1c.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDKN2A-7e1ac8a2cef3fa13d6688c6d99bf5b1c.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/36/36dfb5c5eae052d71649ef7e6fa283628583696a53e15d6fa37968bb803a71ce/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "7e1ac8a2cef3fa13d6688c6d99bf5b1c",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-tp53",
       "type": "gene",
       "symbol": "TP53",
       "label": "TP53",
-      "x": 1000,
-      "y": 540,
-      "width": 128,
-      "height": 171,
+      "x": 608,
+      "y": 498,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Central tumor-suppressor switch converting oncogenic stress into apoptotic transcription.",
       "asset": {
         "type": "gene_blot",
         "symbol": "TP53",
@@ -357,12 +440,12 @@
       "type": "gene",
       "symbol": "BBC3",
       "label": "BBC3",
-      "x": 940,
-      "y": 920,
-      "width": 128,
-      "height": 171,
+      "x": 608,
+      "y": 766,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "PUMA BH3-only protein induced by TP53 to strip BCL2 away from death effectors.",
       "asset": {
         "type": "gene_blot",
         "symbol": "BBC3",
@@ -378,16 +461,41 @@
       }
     },
     {
+      "id": "gene-pmaip1",
+      "type": "gene",
+      "symbol": "PMAIP1",
+      "label": "PMAIP1",
+      "x": 780,
+      "y": 766,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "NOXA BH3-only protein induced by TP53 to neutralize pro-survival guardians.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PMAIP1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PMAIP1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PMAIP1-2490a7d1910ce09e886ee81d38ed8ceb.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PMAIP1-2490a7d1910ce09e886ee81d38ed8ceb.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/82/82a8d1fae0272f2dbdf63535f17208c31f5f7927bee51dbf7f57e09aad71d284/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "2490a7d1910ce09e886ee81d38ed8ceb",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-bax",
       "type": "gene",
       "symbol": "BAX",
       "label": "BAX",
-      "x": 1240,
-      "y": 920,
-      "width": 128,
-      "height": 171,
+      "x": 952,
+      "y": 766,
+      "width": 96,
+      "height": 128,
       "step": 0,
-      "note": "",
+      "note": "Pore-forming effector that breaches the outer mitochondrial membrane.",
       "asset": {
         "type": "gene_blot",
         "symbol": "BAX",
@@ -401,11 +509,136 @@
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
+    },
+    {
+      "id": "gene-cycs",
+      "type": "gene",
+      "symbol": "CYCS",
+      "label": "CYCS",
+      "x": 608,
+      "y": 982,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Cytochrome c released from mitochondria to assemble the apoptosome.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CYCS",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CYCS.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CYCS-a7c64b8c1a15fa91288e8e987a00c2c0.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CYCS-a7c64b8c1a15fa91288e8e987a00c2c0.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/c0/c01e02b94438a7e7571ac7e72bcfe43b253b2e0ba5716ef93af49f6a47478741/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a7c64b8c1a15fa91288e8e987a00c2c0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-casp9",
+      "type": "gene",
+      "symbol": "CASP9",
+      "label": "CASP9",
+      "x": 780,
+      "y": 982,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Initiator caspase activated by apoptosome assembly in the cytosol.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CASP9",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CASP9.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CASP9-23875d16f4df4be7c91a6cbaeab9bf84.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CASP9-23875d16f4df4be7c91a6cbaeab9bf84.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/47/47dca971dcd410d0e952a2ff7296e76e1e198656138f5cb699eff79d2e0d59c1/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "23875d16f4df4be7c91a6cbaeab9bf84",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-casp3",
+      "type": "gene",
+      "symbol": "CASP3",
+      "label": "CASP3",
+      "x": 952,
+      "y": 982,
+      "width": 96,
+      "height": 128,
+      "step": 0,
+      "note": "Executioner caspase that dismantles the cell once committed to apoptosis.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CASP3",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CASP3.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CASP3-98e979055905d98f9c34cad912ccb3ac.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CASP3-98e979055905d98f9c34cad912ccb3ac.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/03/032f6238f7cff9a2166389948b5e900a21d333eac1296291515fcdcd7d0087c7/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "98e979055905d98f9c34cad912ccb3ac",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "molecule-survival",
+      "type": "molecule",
+      "label": "Cell survival",
+      "x": 204,
+      "y": 1026,
+      "width": 148,
+      "height": 38,
+      "font_size": 13,
+      "color": "#a24834",
+      "fill": "#fbe8e4",
+      "label_align": "",
+      "step": 0,
+      "note": "Intact mitochondrial membranes sustain growth when BCL2/BCL2L1 outweigh BH3-only signals."
     }
   ],
   "edges": [
     {
       "id": "edge-1",
+      "type": "relationship",
+      "from": "gene-egfr",
+      "to": "gene-hras",
+      "kind": "activation",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Receptor activation loads HRAS with GTP to trigger downstream growth."
+      }
+    },
+    {
+      "id": "edge-2",
       "type": "relationship",
       "from": "gene-hras",
       "to": "gene-myc",
@@ -417,7 +650,7 @@
       "routing": "",
       "source_side": "",
       "target_side": "",
-      "jumps": "gap",
+      "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
@@ -427,41 +660,41 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 157.3
+        "dy": 117.8
       },
       "target_anchor": {
-        "dx": 134,
-        "dy": 13.7
+        "dx": 102,
+        "dy": 10.2
       },
       "vertices": [
         {
-          "x": 519.8,
-          "y": 229.3
+          "x": 281.8,
+          "y": 173.8
         },
         {
-          "x": 369.7,
-          "y": 493.7
+          "x": 205.7,
+          "y": 284.2
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "Active HRAS stabilizes MYC protein via MAPK signaling."
       }
     },
     {
-      "id": "edge-2",
+      "id": "edge-3",
       "type": "relationship",
       "from": "gene-myc",
-      "to": "gene-tp53",
+      "to": "gene-ccnd1",
       "kind": "activation",
-      "label": "oncogenic stress",
+      "label": "",
       "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
       "source_side": "",
       "target_side": "",
-      "jumps": "gap",
+      "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
@@ -470,30 +703,56 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 134,
-        "dy": 157.3
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 13.7
+        "dy": 64
       },
-      "vertices": [
-        {
-          "x": 368.2,
-          "y": 637.3
-        },
-        {
-          "x": 958.3,
-          "y": 553.7
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "MYC transcriptionally drives CCND1 to push G1 progression."
       }
     },
     {
-      "id": "edge-3",
+      "id": "edge-4",
+      "type": "relationship",
+      "from": "gene-ccnd1",
+      "to": "gene-cdk4",
+      "kind": "activation",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CCND1 binds and activates CDK4 to relieve RB1 arrest."
+      }
+    },
+    {
+      "id": "edge-5",
       "type": "relationship",
       "from": "gene-mdm2",
       "to": "gene-tp53",
@@ -505,7 +764,7 @@
       "routing": "",
       "source_side": "",
       "target_side": "",
-      "jumps": "gap",
+      "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
@@ -514,179 +773,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 134,
-        "dy": 18.5
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 128.5
+        "dy": 64
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": ""
-      }
-    },
-    {
-      "id": "edge-4",
-      "type": "relationship",
-      "from": "gene-tp53",
-      "to": "gene-mdm2",
-      "kind": "activation",
-      "label": "",
-      "color": "#1b7269",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "gap",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": -6,
-        "dy": 152.5
-      },
-      "target_anchor": {
-        "dx": 134,
-        "dy": 42.5
-      },
-      "vertices": [],
-      "evidence": {
-        "reference": "",
-        "note": ""
-      }
-    },
-    {
-      "id": "edge-5",
-      "type": "relationship",
-      "from": "gene-tp53",
-      "to": "gene-bbc3",
-      "kind": "activation",
-      "label": "",
-      "color": "#1b7269",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "gap",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 6.4,
-        "dy": 177
-      },
-      "target_anchor": {
-        "dx": 117.8,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 1006.4,
-          "y": 751.2
-        },
-        {
-          "x": 1057.8,
-          "y": 878.3
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": ""
+        "note": "MDM2 ubiquitinates TP53 for proteasomal degradation, keeping apoptosis off."
       }
     },
     {
       "id": "edge-6",
-      "type": "relationship",
-      "from": "gene-tp53",
-      "to": "gene-bax",
-      "kind": "activation",
-      "label": "",
-      "color": "#1b7269",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "gap",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 121.6,
-        "dy": 177
-      },
-      "target_anchor": {
-        "dx": 10.2,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 1121.6,
-          "y": 751.2
-        },
-        {
-          "x": 1250.2,
-          "y": 878.3
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": ""
-      }
-    },
-    {
-      "id": "edge-7",
-      "type": "relationship",
-      "from": "gene-bbc3",
-      "to": "gene-bcl2",
-      "kind": "inhibition",
-      "label": "",
-      "color": "#1b7269",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "gap",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": -6,
-        "dy": 85.5
-      },
-      "target_anchor": {
-        "dx": 134,
-        "dy": 85.5
-      },
-      "vertices": [],
-      "evidence": {
-        "reference": "",
-        "note": ""
-      }
-    },
-    {
-      "id": "edge-8",
       "type": "relationship",
       "from": "gene-bcl2",
       "to": "gene-bax",
@@ -698,7 +799,7 @@
       "routing": "",
       "source_side": "",
       "target_side": "",
-      "jumps": "gap",
+      "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
@@ -707,26 +808,737 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 121.6,
-        "dy": 177
+        "dx": 88.3,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": 6.4,
-        "dy": 177
+        "dx": 7.7,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 641.6,
-          "y": 1125
+          "x": 210.3,
+          "y": 715.7
         },
         {
-          "x": 1246.4,
-          "y": 1125
+          "x": 959.7,
+          "y": 715.7
         }
       ],
       "evidence": {
         "reference": "",
-        "note": ""
+        "note": "BCL2 binds BAX to prevent mitochondrial outer-membrane pore formation."
+      }
+    },
+    {
+      "id": "edge-7",
+      "type": "relationship",
+      "from": "gene-bcl2l1",
+      "to": "gene-bax",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 34.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 430.3,
+          "y": 743
+        },
+        {
+          "x": 986.6,
+          "y": 743
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "BCL-xL neutralizes BAX and blocks commitment to apoptosis."
+      }
+    },
+    {
+      "id": "edge-8",
+      "type": "relationship",
+      "from": "gene-bcl2",
+      "to": "molecule-survival",
+      "kind": "activation",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 76.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 32.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 198.8,
+          "y": 968
+        },
+        {
+          "x": 236.6,
+          "y": 968
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "BCL2 preserves mitochondrial integrity and cellular survival."
+      }
+    },
+    {
+      "id": "edge-9",
+      "type": "relationship",
+      "from": "gene-bcl2l1",
+      "to": "molecule-survival",
+      "kind": "activation",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 115.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 346.8,
+          "y": 960
+        },
+        {
+          "x": 319.4,
+          "y": 960
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "BCL2L1 prevents cytochrome c leak to maintain survival."
+      }
+    },
+    {
+      "id": "edge-10",
+      "type": "relationship",
+      "from": "gene-myc",
+      "to": "gene-atm",
+      "kind": "activation",
+      "label": "stress",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 159.2,
+          "y": 436
+        },
+        {
+          "x": 612.8,
+          "y": 436
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Hyperactive MYC causes replication stress that activates ATM DNA-damage signaling."
+      }
+    },
+    {
+      "id": "edge-11",
+      "type": "relationship",
+      "from": "gene-atm",
+      "to": "gene-chek2",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "ATM phosphorylates and activates checkpoint kinase CHEK2."
+      }
+    },
+    {
+      "id": "edge-12",
+      "type": "relationship",
+      "from": "gene-chek2",
+      "to": "gene-tp53",
+      "kind": "phosphorylation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 784.8,
+          "y": 459
+        },
+        {
+          "x": 696.3,
+          "y": 459
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CHEK2 phosphorylates TP53 to shield it from MDM2 degradation."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-myc",
+      "to": "gene-cdkn2a",
+      "kind": "activation",
+      "label": "ARF",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 7.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 156.3,
+          "y": 256
+        },
+        {
+          "x": 959.7,
+          "y": 256
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Excessive MYC induces p14ARF (CDKN2A) as an intrinsic safeguard against malignancy."
+      }
+    },
+    {
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-cdkn2a",
+      "to": "gene-mdm2",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 10.2
+      },
+      "vertices": [
+        {
+          "x": 914,
+          "y": 391.8
+        },
+        {
+          "x": 914,
+          "y": 449
+        },
+        {
+          "x": 556,
+          "y": 449
+        },
+        {
+          "x": 556,
+          "y": 508.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "p14ARF sequesters MDM2 in the nucleolus, freeing TP53."
+      }
+    },
+    {
+      "id": "edge-15",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "gene-mdm2",
+      "kind": "activation",
+      "label": "feedback",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 46.1
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 46.1
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "TP53 induces MDM2 transcription, forming a classic negative feedback loop."
+      }
+    },
+    {
+      "id": "edge-16",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "gene-bbc3",
+      "kind": "expression",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 5.8,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "TP53 drives transcription of PUMA (BBC3) to antagonize BCL2."
+      }
+    },
+    {
+      "id": "edge-17",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "gene-pmaip1",
+      "kind": "expression",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 7.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 699.2,
+          "y": 666.2
+        },
+        {
+          "x": 787.7,
+          "y": 725.7
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "TP53 drives transcription of NOXA (PMAIP1) to antagonize survival factors."
+      }
+    },
+    {
+      "id": "edge-18",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "gene-bax",
+      "kind": "expression",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.2
+      },
+      "vertices": [
+        {
+          "x": 744.2,
+          "y": 615.8
+        },
+        {
+          "x": 914,
+          "y": 776.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "TP53 increases BAX levels to tip mitochondria toward death."
+      }
+    },
+    {
+      "id": "edge-19",
+      "type": "relationship",
+      "from": "gene-bbc3",
+      "to": "gene-bcl2",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 612.8,
+          "y": 938
+        },
+        {
+          "x": 213.2,
+          "y": 938
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PUMA displaces BCL2 and releases BAX to trigger MOMP."
+      }
+    },
+    {
+      "id": "edge-20",
+      "type": "relationship",
+      "from": "gene-pmaip1",
+      "to": "gene-bcl2l1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 4.8,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 91.2,
+        "dy": 134
+      },
+      "vertices": [
+        {
+          "x": 784.8,
+          "y": 928
+        },
+        {
+          "x": 433.2,
+          "y": 928
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "NOXA neutralizes pro-survival BCL2-family proteins."
+      }
+    },
+    {
+      "id": "edge-21",
+      "type": "relationship",
+      "from": "gene-bax",
+      "to": "gene-cycs",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 117.8
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 10.2
+      },
+      "vertices": [
+        {
+          "x": 914,
+          "y": 883.8
+        },
+        {
+          "x": 742,
+          "y": 992.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "BAX pores release cytochrome c into the cytosol."
+      }
+    },
+    {
+      "id": "edge-22",
+      "type": "relationship",
+      "from": "gene-cycs",
+      "to": "gene-casp9",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Cytosolic cytochrome c drives apoptosome assembly and CASP9 activation."
+      }
+    },
+    {
+      "id": "edge-23",
+      "type": "relationship",
+      "from": "gene-casp9",
+      "to": "gene-casp3",
+      "kind": "activation",
+      "label": "",
+      "color": "#1b7269",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "",
+      "target_side": "",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 64
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 64
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CASP9 cleaves and activates executioner caspase CASP3."
       }
     }
   ]
