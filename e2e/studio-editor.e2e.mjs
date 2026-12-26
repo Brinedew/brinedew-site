@@ -518,10 +518,12 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
         document.querySelector('[data-cell-id="iconoplasm-page"] rect')?.getAttribute("fill") ===
         "#2b211b",
     )
+    // Explicit faction/inhibition colours (#a24834, #1b7269) stay pinned;
+    // default-ink relationships flip to cream (#f1e9de) on a dark page.
     const darkInk = await page.evaluate(() =>
       [...document.querySelectorAll('[data-shape="edge"] path:nth-of-type(2)')]
         .map((line) => line.getAttribute("stroke"))
-        .filter((stroke) => stroke !== "#a24834"),
+        .filter((stroke) => stroke !== "#a24834" && stroke !== "#1b7269"),
     )
     assert.ok(darkInk.length && darkInk.every((stroke) => stroke === "#f1e9de"), darkInk.join())
     await page.screenshot({ path: path.join(OUT, "studio-dark-page.png") })
