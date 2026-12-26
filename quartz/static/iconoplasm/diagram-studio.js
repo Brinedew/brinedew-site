@@ -28,16 +28,16 @@ import {
   relationshipKind,
   removeDiagramItem,
   updateDiagramItem,
-} from "./diagram-document.js?v=128a1dcb637288b1"
+} from "./diagram-document.js?v=660203c08375075e"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=735474bad806fb00"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=fc2e244c83a2d6fe"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
   diagramTemplate,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=220602dd298fbe51"
+} from "./diagram-templates.js?v=60bdb21f171dd882"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -47,13 +47,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import {
-  introMapSpecSymbols,
-  introSpecToStudioDocument,
-  isIntroMapSpec,
-  lintStudioDocument,
-  studioDocumentToIntroSpec,
-} from "./pathway-core.js?v=cdbb56a70c02ad0c"
+import { lintStudioDocument } from "./pathway-core.js?v=b6b02a2f0602df32"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.
@@ -126,7 +120,6 @@ let castKey = ""
 let pagesKey = ""
 let renamingPageId = ""
 const geneNames = new Map()
-const introMetaByPage = new Map()
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -1922,7 +1915,6 @@ function menuItems(name) {
         { action: "templates", label: "New from template…" },
         { action: "open-json", label: "Import from device…" },
         { action: "save-json", label: "Save as JSON", shortcut: "Ctrl+S" },
-        { action: "export-intro-spec", label: "Export Intro spec JSON" },
         "-",
         { action: "export-png", label: "Export as PNG" },
         { action: "export-svg", label: "Export as SVG" },
@@ -1934,7 +1926,6 @@ function menuItems(name) {
         { action: "export-png", label: "PNG image (2×)" },
         { action: "export-svg", label: "SVG vector" },
         { action: "save-json", label: "JSON diagram file" },
-        { action: "export-intro-spec", label: "Intro map spec (JSON)" },
       ]
     case "edit":
       return [
@@ -2273,10 +2264,7 @@ function showShortcuts() {
 }
 
 function showPathwayLint() {
-  const report = lintStudioDocument(
-    currentDocument,
-    introMetaByPage.get(currentDocument.id) || null,
-  )
+  const report = lintStudioDocument(currentDocument)
   const layer = mountedRoot?.querySelector("[data-studio-popover]")
   if (!layer) return
   closePopover({ restoreFocus: false })
@@ -2644,17 +2632,6 @@ async function runAction(action) {
         "application/json",
       )
       return setStatus("Saved the diagram as JSON.", "success")
-    case "export-intro-spec": {
-      const spec = studioDocumentToIntroSpec(
-        currentDocument,
-        introMetaByPage.get(currentDocument.id) || null,
-      )
-      download(JSON.stringify(spec, null, 2), `${spec.id}.json`, "application/json")
-      return setStatus(
-        `Exported Intro map spec ${spec.id}.json (${spec.nodes.length} nodes, ${spec.edges.length} edges). Run pnpm run build:intro-map to route & add halos.`,
-        "success",
-      )
-    }
     case "lint-pathway":
       return showPathwayLint()
     case "export-svg":
@@ -3500,17 +3477,6 @@ async function handleStudioChange(event) {
     if (!file) return
     try {
       const raw = JSON.parse(await file.text())
-      if (isIntroMapSpec(raw)) {
-        const imported = await importIntroSpecIntoWorkspace(raw)
-        const note = imported.missingSymbols.length
-          ? ` (${imported.missingSymbols.length} missing: ${imported.missingSymbols.slice(0, 4).join(", ")})`
-          : ""
-        setStatus(
-          `Imported Intro map spec ${imported.meta.id} (${imported.document.nodes.length} items, ${imported.document.edges.length} edges)${note}.`,
-          imported.missingSymbols.length ? "" : "success",
-        )
-        return
-      }
       const imported = createDiagramWorkspace(raw)
       syncWorkspacePage()
       let next = workspace
@@ -3963,25 +3929,6 @@ function ensureStudioOpen() {
   if (typeof openStudioRoute === "function") openStudioRoute()
 }
 
-async function importIntroSpecIntoWorkspace(rawSpec) {
-  ensureState()
-  if (!isIntroMapSpec(rawSpec)) {
-    throw new TypeError("Input is not a valid declarative Intro map spec.")
-  }
-  const symbols = introMapSpecSymbols(rawSpec)
-  const assets = symbols.length ? resolvedAssetMap(await resolveGeneAssets(symbols)) : new Map()
-  const { document: pageDoc, meta, missingSymbols } = introSpecToStudioDocument(rawSpec, assets)
-  ensureStudioOpen()
-  syncWorkspacePage()
-  const { workspace: next, page } = addWorkspacePage(workspace, pageDoc)
-  introMetaByPage.set(page.id, meta)
-  await replaceWorkspace(
-    next,
-    `Imported Intro map spec ${meta.id} (${page.nodes.length} items, ${page.edges.length} edges).`,
-  )
-  return { document: cloneDiagramDocument(currentDocument), meta, missingSymbols }
-}
-
 async function composeFromTool(input) {
   ensureState()
   const genes = Array.isArray(input.genes)
@@ -4007,6 +3954,8 @@ async function composeFromTool(input) {
       label: gene.label || symbol,
       x: gene.x,
       y: gene.y,
+      step: gene.step,
+      note: gene.note,
       asset,
     }).document
   }
@@ -4142,6 +4091,13 @@ function toolSchemas() {
         description: "Optional manual x-coordinate on the page (1200 by 800 by default).",
       },
       y: { type: "number", description: "Optional manual y-coordinate on the page." },
+      step: {
+        type: "integer",
+        minimum: 1,
+        maximum: 99,
+        description: "Optional step number for progressive reveal in walkthroughs.",
+      },
+      note: { type: "string", description: "Optional concise tooltip note for the node." },
     },
     required: ["symbol"],
   }
@@ -4366,55 +4322,16 @@ function toolSchemas() {
       },
     },
     {
-      name: "import_intro_spec",
-      description:
-        "Import a declarative Brinedew Intro Grand Map spec (scripts/intro-map-specs/<id>.json) into a new Studio page, resolving canonical Iconoplasm blot assets.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          spec: { type: "object", description: "Declarative Intro map JSON spec." },
-        },
-        required: ["spec"],
-      },
-      async execute({ spec }) {
-        const result = await importIntroSpecIntoWorkspace(spec)
-        const lint = lintStudioDocument(result.document, result.meta)
-        return toolResult(
-          { ...result, lint },
-          `Imported Intro map spec ${result.meta.id} (${result.document.nodes.length} items, ${result.document.edges.length} edges, ${lint.errors.length} lint errors).`,
-        )
-      },
-    },
-    {
       name: "lint_gene_diagram",
       description:
-        "Run the shared Brinedew pathway lint checks on the active Studio page (overlapping nodes, duplicate compartment headers, edge-through-node hits, missing notes, faction color mismatches, bend counts, and crossings).",
+        "Check the active diagram page for overlapping nodes, duplicate compartment headers, edge-through-node hits, missing notes, originating-faction color mismatches, excess bends, and unhaloed crossings.",
       inputSchema: { type: "object", properties: {} },
       execute() {
         ensureState()
-        const report = lintStudioDocument(
-          currentDocument,
-          introMetaByPage.get(currentDocument.id) || null,
-        )
+        const report = lintStudioDocument(currentDocument)
         return toolResult(
           report,
           `Pathway check: ${report.errors.length} error${report.errors.length === 1 ? "" : "s"}, ${report.warnings.length} warning${report.warnings.length === 1 ? "" : "s"}, ${report.stats.crossings} crossing${report.stats.crossings === 1 ? "" : "s"}.`,
-        )
-      },
-    },
-    {
-      name: "export_intro_spec",
-      description:
-        "Export the active Studio page as a declarative Brinedew Intro map spec JSON ready for pnpm run build:intro-map (libavoid-js routing, label alignment, 45° smoothing, and crossing halos).",
-      inputSchema: { type: "object", properties: {} },
-      execute() {
-        ensureState()
-        const meta = introMetaByPage.get(currentDocument.id) || null
-        const spec = studioDocumentToIntroSpec(currentDocument, meta)
-        const lint = lintStudioDocument(currentDocument, meta)
-        return toolResult(
-          { spec, lint },
-          `Exported Intro map spec ${spec.id}.json (${spec.nodes.length} nodes, ${spec.edges.length} edges).`,
         )
       },
     },

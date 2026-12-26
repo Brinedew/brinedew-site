@@ -195,6 +195,11 @@ function cloneAsset(rawAsset, symbol) {
   }
 }
 
+function normalizeStep(value) {
+  const n = Math.floor(finiteNumber(value, 0))
+  return n >= 1 && n <= 99 ? n : 0
+}
+
 function placed(node, raw, width, height, fallbackX, fallbackY) {
   node.x = clamp(finiteNumber(raw.x, fallbackX), 0, Math.max(0, width - node.width))
   node.y = clamp(finiteNumber(raw.y, fallbackY), 0, Math.max(0, height - node.height))
@@ -217,6 +222,8 @@ function normalizeGeneNode(rawNode, index, width, height) {
       y: 0,
       width: nodeWidth,
       height: Math.round(nodeWidth * GENE_ASPECT),
+      step: normalizeStep(node.step),
+      note: boundedText(node.note, ICONOPLASM_DIAGRAM_LIMITS.noteLength),
       asset: cloneAsset(node.asset, symbol),
     },
     node,
@@ -268,6 +275,7 @@ function normalizeCompartmentNode(rawNode, index, width, height) {
       width: clamp(finiteNumber(node.width, shape.width), 40, 4000),
       height: clamp(finiteNumber(node.height, shape.height), 24, 4000),
       color: hexColour(node.color),
+      fill: hexColour(node.fill),
     },
     node,
     width,
@@ -292,6 +300,9 @@ function normalizeMoleculeNode(rawNode, index, width, height) {
       height: clamp(finiteNumber(node.height, MOLECULE_DEFAULT.height), 28, 400),
       font_size: clamp(finiteNumber(node.font_size, 16), 8, 40),
       color: hexColour(node.color),
+      fill: hexColour(node.fill),
+      step: normalizeStep(node.step),
+      note: boundedText(node.note, ICONOPLASM_DIAGRAM_LIMITS.noteLength),
     },
     node,
     width,
@@ -318,6 +329,8 @@ function normalizeGaugeNode(rawNode, index, width, height) {
       height: clamp(finiteNumber(node.height, GAUGE_DEFAULT.height), 110, 600),
       font_size: clamp(finiteNumber(node.font_size, 18), 8, 40),
       color: hexColour(node.color),
+      step: normalizeStep(node.step),
+      note: boundedText(node.note, ICONOPLASM_DIAGRAM_LIMITS.noteLength),
     },
     node,
     width,
@@ -684,7 +697,7 @@ export function connectGeneNodes(document, rawEdge) {
 }
 
 const NODE_PATCH_FIELDS = {
-  gene: ["label", "x", "y", "width"],
+  gene: ["label", "x", "y", "width", "step", "note"],
   text: [
     "text",
     "label",
@@ -699,8 +712,8 @@ const NODE_PATCH_FIELDS = {
     "italic",
     "fill",
   ],
-  compartment: ["label", "x", "y", "width", "height", "color", "shape"],
-  molecule: ["label", "x", "y", "width", "height", "color", "font_size"],
+  compartment: ["label", "x", "y", "width", "height", "color", "fill", "shape"],
+  molecule: ["label", "x", "y", "width", "height", "color", "fill", "font_size", "step", "note"],
   gauge: [
     "label",
     "low_label",
@@ -712,6 +725,8 @@ const NODE_PATCH_FIELDS = {
     "height",
     "color",
     "font_size",
+    "step",
+    "note",
   ],
 }
 const EDGE_PATCH_FIELDS = [

@@ -1,6 +1,6 @@
-// Reusable declarative Intro Grand Map builder.
-// Converts a pure JSON spec (`quartz/static/intro-maps/specs/<id>.json`) into
-// an optimized, label-aligned, smoothed, haloed master SVG under
+// Reusable pathway SVG renderer for Iconoplasm Studio Faction charts.
+// Accepts a standard Studio v5 diagram/workspace JSON (`diagram-document.js`)
+// and compiles it to an optimized, label-aligned, smoothed, haloed SVG under
 // `quartz/static/intro-maps/maps/<id>.svg` using:
 //   1. Live Iconoplasm CDN portraits (`fetchPublishedSmallPortraits`)
 //   2. Automatic non-colliding port assignment (avoiding gene captions)
@@ -10,7 +10,7 @@
 //   6. `scripts/lint-intro-map.mjs` (full geometry, color, and prose-sync audit)
 //
 // Usage:
-//   node ./scripts/build-intro-map.mjs <spec.json> [--no-lint] [--portraits <cache.json>]
+//   node ./scripts/build-intro-map.mjs <studio-diagram.json> [--page <id>] [--no-lint] [--portraits <cache.json>]
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
@@ -129,16 +129,29 @@ function resolvePorts(nodes, rawEdges) {
     const vertOpposite =
       ((e.fromSide === "bottom" && e.toSide === "top") ||
         (e.fromSide === "top" && e.toSide === "bottom")) &&
-      Math.abs(fn.x + fn.w / 2 - (tn.x + tn.w / 2)) < 4 &&
-      !(e.fromSide === "bottom" && fn.kind === "gene") &&
-      !(e.toSide === "bottom" && tn.kind === "gene")
-    if (horizOpposite || vertOpposite) {
+      Math.abs(fn.x + fn.w / 2 - (tn.x + tn.w / 2)) < 4
+    if (horizOpposite) {
       if (e.fromFrac === null) {
         e.fromFrac = 0.5
         fixedEdges.add(`${e._idx}:from`)
       }
       if (e.toFrac === null) {
         e.toFrac = 0.5
+        fixedEdges.add(`${e._idx}:to`)
+      }
+    } else if (vertOpposite) {
+      // For aligned gene->gene pairs, pin both ends to the same outer corner (0.06)
+      // so the edge drops straight down with 0 bends while clearing the centered caption.
+      const hasGeneBottom =
+        (e.fromSide === "bottom" && fn.kind === "gene") ||
+        (e.toSide === "bottom" && tn.kind === "gene")
+      const f = hasGeneBottom ? 0.06 : 0.5
+      if (e.fromFrac === null) {
+        e.fromFrac = f
+        fixedEdges.add(`${e._idx}:from`)
+      }
+      if (e.toFrac === null) {
+        e.toFrac = f
         fixedEdges.add(`${e._idx}:to`)
       }
     }
@@ -158,14 +171,37 @@ function resolvePorts(nodes, rawEdges) {
   }
 
   for (const items of groups.values()) {
-    // Sort by opposite endpoint center along the face tangent to minimize crossings.
+    // Sort by opposite endpoint along the face tangent to minimize crossings.
+    // When two edges on a horizontal face head to the same side (both left or
+    // both right of the node), nest L-bends by vertical distance so the closer
+    // wire hugs the outer corner above/below the deeper wire instead of crossing.
     items.sort((a, b) => {
+      const node = a.node
+      const horizontal = a.side === "top" || a.side === "bottom"
       const otherA = byId.get(a.role === "from" ? a.edge.to : a.edge.from)
       const otherB = byId.get(b.role === "from" ? b.edge.to : b.edge.from)
-      const horizontal = a.side === "top" || a.side === "bottom"
-      const coordA = horizontal ? otherA.x + otherA.w / 2 : otherA.y + otherA.h / 2
-      const coordB = horizontal ? otherB.x + otherB.w / 2 : otherB.y + otherB.h / 2
-      return coordA - coordB || a.edge._idx - b.edge._idx
+      const ncx = node.x + node.w / 2
+      const ncy = node.y + node.h / 2
+      const ax = otherA.x + otherA.w / 2
+      const ay = otherA.y + otherA.h / 2
+      const bx = otherB.x + otherB.w / 2
+      const by = otherB.y + otherB.h / 2
+      if (horizontal) {
+        if (ax < ncx && bx < ncx && Math.abs(ay - by) > 60) {
+          return Math.abs(ay - ncy) - Math.abs(by - ncy)
+        }
+        if (ax > ncx && bx > ncx && Math.abs(ay - by) > 60) {
+          return Math.abs(by - ncy) - Math.abs(ay - ncy)
+        }
+        return ax - bx || a.edge._idx - b.edge._idx
+      }
+      if (ay < ncy && by < ncy && Math.abs(ax - bx) > 60) {
+        return Math.abs(ax - ncx) - Math.abs(bx - ncx)
+      }
+      if (ay > ncy && by > ncy && Math.abs(ax - bx) > 60) {
+        return Math.abs(bx - ncx) - Math.abs(ax - ncx)
+      }
+      return ay - by || a.edge._idx - b.edge._idx
     })
 
     // Assign any still-missing fractions to free slots well clear of already-fixed pins.
@@ -647,22 +683,250 @@ ${nodeEls}
   return { outPath, nodes: nodes.length, edges: edges.length, lintResult }
 }
 
+function hexToRgb(hex) {
+  const s = String(hex || "").trim()
+  if (!/^#[0-9a-f]{6}$/i.test(s)) return null
+  return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)]
+}
+
+function mixWithWhite(hex, alpha = 0.08) {
+  const rgb = hexToRgb(hex)
+  if (!rgb) return "#f8fafc"
+  const ch = (v) =>
+    Math.round(v * alpha + 255 * (1 - alpha))
+      .toString(16)
+      .padStart(2, "0")
+  return `#${ch(rgb[0])}${ch(rgb[1])}${ch(rgb[2])}`
+}
+
+function nearestPaletteKey(hex, palette = DEFAULT_PALETTE) {
+  const target = hexToRgb(hex)
+  if (!target) return "slate"
+  let bestKey = "slate"
+  let bestDist = Infinity
+  for (const [k, v] of Object.entries(palette)) {
+    for (const candidate of [v.stroke, v.tone]) {
+      const rgb = hexToRgb(candidate)
+      if (!rgb) continue
+      const d = Math.hypot(target[0] - rgb[0], target[1] - rgb[1], target[2] - rgb[2])
+      if (d < bestDist) {
+        bestDist = d
+        bestKey = k
+      }
+    }
+  }
+  return bestKey
+}
+
+function enclosingFaction(node, factions) {
+  const cx = node.x + node.width / 2
+  const cy = node.y + node.height / 2
+  let best = null
+  let bestArea = Infinity
+  for (const f of factions) {
+    if (cx >= f.x && cx <= f.x + f.width && cy >= f.y && cy <= f.y + f.height) {
+      const area = f.width * f.height
+      if (area < bestArea) {
+        best = f
+        bestArea = area
+      }
+    }
+  }
+  return best
+}
+
+// Normalizes a native Iconoplasm Studio v5 diagram/workspace JSON into the
+// internal render geometry consumed by `buildIntroMapFromSpec`.
+export function studioDiagramToRenderSpec(raw, { pageId = "", outId = "" } = {}) {
+  const doc = Array.isArray(raw.pages)
+    ? raw.pages.find((p) => p.id === (pageId || raw.active)) || raw.pages[0]
+    : raw
+  if (!doc || !Array.isArray(doc.nodes) || !Array.isArray(doc.edges)) {
+    throw new TypeError("Input JSON is not a valid Studio diagram document.")
+  }
+  const width = Number(doc.width) || 1080
+  const height = Number(doc.height) || 1360
+  const palette = { ...DEFAULT_PALETTE }
+
+  const rawNodes = doc.nodes
+  const factionNodes = rawNodes.filter((n) => n.type === "compartment" && n.shape === "faction")
+  const columns = []
+  const territories = []
+  const dividers = []
+  const compartments = []
+
+  for (const n of rawNodes) {
+    if (n.type === "compartment") {
+      if (n.shape === "membrane") {
+        dividers.push({
+          y: Math.round(n.y + n.height / 2),
+          x1: Math.round(n.x),
+          x2: Math.round(n.x + n.width),
+          double: n.height >= 18 || /nuclear/i.test(n.label || ""),
+        })
+      } else if (n.shape === "faction" && n.height >= height * 0.65) {
+        const stroke = n.color || "#64748b"
+        columns.push({
+          x: Math.round(n.x),
+          y: Math.round(n.y),
+          w: Math.round(n.width),
+          h: Math.round(n.height),
+          fill: n.fill || mixWithWhite(stroke, 0.06),
+          label: n.label || "",
+          labelFill: stroke,
+        })
+      } else {
+        const stroke = n.color || "#64748b"
+        territories.push({
+          x: Math.round(n.x),
+          y: Math.round(n.y),
+          w: Math.round(n.width),
+          h: Math.round(n.height),
+          fill: n.fill || mixWithWhite(stroke, 0.12),
+          label: n.label || "",
+          labelFill: stroke,
+        })
+      }
+    } else if (n.type === "text" && n.text && n.text === n.text.toUpperCase()) {
+      compartments.push({
+        x: Math.round(n.x),
+        y: Math.round(n.y + 12),
+        label: n.text.trim(),
+      })
+    }
+  }
+
+  const nodes = []
+  const specIdByStudioId = new Map()
+  let maxChapter = 1
+  for (const n of rawNodes) {
+    if (n.type === "gene") {
+      const sid = n.symbol || n.id
+      specIdByStudioId.set(n.id, sid)
+      const ch = Number(n.step) || 1
+      if (ch > maxChapter) maxChapter = ch
+      const fac = enclosingFaction(n, factionNodes)
+      nodes.push({
+        id: sid,
+        kind: "gene",
+        x: Math.round(n.x),
+        y: Math.round(n.y),
+        w: Math.round(n.width),
+        h: Math.round(n.height),
+        chapter: ch,
+        color: nearestPaletteKey(fac?.color, palette),
+        tip: n.note || n.label || sid,
+      })
+    } else if (n.type === "molecule" || n.type === "gauge") {
+      specIdByStudioId.set(n.id, n.id)
+      const ch = Number(n.step) || 1
+      if (ch > maxChapter) maxChapter = ch
+      nodes.push({
+        id: n.id,
+        kind: "concept",
+        label: n.label || n.id,
+        x: Math.round(n.x),
+        y: Math.round(n.y),
+        w: Math.round(n.width),
+        h: Math.round(n.height),
+        chapter: ch,
+        fill: n.fill || mixWithWhite(n.color || "#64748b", 0.14),
+        textFill: n.color || "#334155",
+        tip: n.note || n.label || n.id,
+      })
+    }
+  }
+
+  const edges = []
+  for (const e of doc.edges) {
+    const from = specIdByStudioId.get(e.from)
+    const to = specIdByStudioId.get(e.to)
+    if (!from || !to) continue
+    const isInhibit = e.kind === "inhibition" || e.kind === "repression"
+    const isDashed = e.pattern === "dashed" || e.kind === "indirect_effect"
+    edges.push({
+      from,
+      to,
+      kind: isInhibit ? "inhibit" : "activate",
+      ...(isDashed ? { dashed: true } : {}),
+      ...(e.source_side && e.source_side !== "any" ? { fromSide: e.source_side } : {}),
+      ...(e.target_side && e.target_side !== "any" ? { toSide: e.target_side } : {}),
+      ...(e.color ? { color: nearestPaletteKey(e.color, palette) } : {}),
+      tip: (e.evidence && e.evidence.note) || `${from} -> ${to}`,
+    })
+  }
+
+  // For any territory whose top-left label sits directly under an incoming
+  // vertical gene->gene edge from above, align that territory label to top-right
+  // when the right corner is free so neither label nor edge needs to dodge.
+  for (const t of territories) {
+    if (!t.label || t.labelAlign) continue
+    const lw = approxLabelWidth(t.label, 12.5, 0)
+    const blockedLeft = nodes.some((n) => {
+      if (n.kind !== "gene") return false
+      if (!(n.x >= t.x && n.x <= t.x + t.w && n.y >= t.y && n.y <= t.y + t.h)) return false
+      const hasVerticalIn = edges.some((e) => {
+        if (e.to !== n.id) return false
+        const src = nodes.find((s) => s.id === e.from)
+        return src && Math.abs(src.x - n.x) < 4 && src.y < n.y
+      })
+      return hasVerticalIn && n.x + 6 <= t.x + 12 + lw
+    })
+    if (blockedLeft) {
+      t.labelAlign = "end"
+      t.labelOverride = true
+    }
+  }
+
+  return {
+    id: outId || doc.id || "pathway",
+    title: doc.title || doc.id || "Pathway",
+    width,
+    height,
+    maxChapter,
+    portraitSize: { w: 102, h: 136 },
+    palette,
+    columns,
+    territories,
+    dividers,
+    compartments,
+    nodes,
+    edges,
+  }
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2)
   const noLint = argv.includes("--no-lint")
   const pIdx = argv.indexOf("--portraits")
+  const pgIdx = argv.indexOf("--page")
+  const idIdx = argv.indexOf("--id")
   let portraitsMap = null
   if (pIdx >= 0 && argv[pIdx + 1]) {
     portraitsMap = new Map(Object.entries(JSON.parse(fs.readFileSync(argv[pIdx + 1], "utf8"))))
   }
-  const specArg = argv.find((a, i) => !a.startsWith("--") && (pIdx < 0 || i !== pIdx + 1))
+  const skip = new Set()
+  for (const idx of [pIdx, pgIdx, idIdx]) {
+    if (idx >= 0) {
+      skip.add(idx)
+      skip.add(idx + 1)
+    }
+  }
+  const specArg = argv.find((a, i) => !a.startsWith("--") && !skip.has(i))
   if (!specArg) {
     console.error(
-      "Usage: node ./scripts/build-intro-map.mjs <spec.json> [--no-lint] [--portraits cache.json]",
+      "Usage: node ./scripts/build-intro-map.mjs <studio-diagram.json> [--page <id>] [--id <out>] [--no-lint] [--portraits cache.json]",
     )
     process.exit(1)
   }
-  const spec = JSON.parse(fs.readFileSync(path.resolve(specArg), "utf8"))
+  const raw = JSON.parse(fs.readFileSync(path.resolve(specArg), "utf8"))
+  const isStudioDoc = raw.schema_version !== undefined || Array.isArray(raw.pages)
+  const spec = isStudioDoc
+    ? studioDiagramToRenderSpec(raw, {
+        pageId: pgIdx >= 0 ? argv[pgIdx + 1] : "",
+        outId: idIdx >= 0 ? argv[idIdx + 1] : "",
+      })
+    : raw
   const result = await buildIntroMapFromSpec(spec, { portraitsMap, runLint: !noLint })
   console.log(
     `build-intro-map: wrote ${result.outPath} (${result.nodes} nodes, ${result.edges} edges)`,
