@@ -361,10 +361,18 @@ function normalizeVertices(rawVertices) {
   return rawVertices
     .slice(0, ICONOPLASM_DIAGRAM_LIMITS.vertices)
     .map((point) => ({
-      x: Math.round(finiteNumber(point && point.x, NaN)),
-      y: Math.round(finiteNumber(point && point.y, NaN)),
+      x: Math.round(finiteNumber(point && point.x, NaN) * 10) / 10,
+      y: Math.round(finiteNumber(point && point.y, NaN) * 10) / 10,
     }))
     .filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y))
+}
+
+function normalizeAnchor(rawAnchor) {
+  if (!rawAnchor || typeof rawAnchor !== "object") return null
+  const dx = Math.round(finiteNumber(rawAnchor.dx, NaN) * 10) / 10
+  const dy = Math.round(finiteNumber(rawAnchor.dy, NaN) * 10) / 10
+  if (!Number.isFinite(dx) || !Number.isFinite(dy)) return null
+  return { dx: clamp(dx, -4000, 4000), dy: clamp(dy, -4000, 4000) }
 }
 
 function normalizeEvidence(rawEvidence) {
@@ -406,6 +414,8 @@ function normalizeEdge(rawEdge, index, nodeIds, legacy = false) {
     label_background: edge.label_background !== false,
     end: oneOf(edge.end, LINE_END_MODES, ""),
     manual_route: edge.manual_route === true,
+    source_anchor: normalizeAnchor(edge.source_anchor),
+    target_anchor: normalizeAnchor(edge.target_anchor),
     vertices: normalizeVertices(edge.vertices),
     evidence: normalizeEvidence(edge.evidence),
   }
@@ -755,6 +765,8 @@ const EDGE_PATCH_FIELDS = [
   "label_background",
   "end",
   "manual_route",
+  "source_anchor",
+  "target_anchor",
   "vertices",
   "evidence",
   "from",

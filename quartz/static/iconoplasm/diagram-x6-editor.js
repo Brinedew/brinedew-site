@@ -6,7 +6,7 @@ import {
   lineEnds,
   pageBackgroundColour,
   relationshipKind,
-} from "./diagram-document.js?v=7daf4922a06424a5"
+} from "./diagram-document.js?v=91f2e5786288929b"
 import {
   buildCrossingHalos,
   factionBgRects,
@@ -1074,14 +1074,41 @@ function terminal(cellId, end) {
   }
 }
 
+function savedTerminal(cellId, anchor, fallbackEnd) {
+  if (anchor && Number.isFinite(anchor.dx) && Number.isFinite(anchor.dy)) {
+    return {
+      cell: cellId,
+      anchor: { name: "topLeft", args: { dx: anchor.dx, dy: anchor.dy } },
+      connectionPoint: { name: "anchor" },
+    }
+  }
+  return terminal(cellId, fallbackEnd)
+}
+
+function readPinnedAnchor(term) {
+  if (term?.anchor?.name !== "topLeft") return null
+  const dx = Math.round(Number(term.anchor.args?.dx) * 10) / 10
+  const dy = Math.round(Number(term.anchor.args?.dy) * 10) / 10
+  if (!Number.isFinite(dx) || !Number.isFinite(dy)) return null
+  return { dx, dy }
+}
+
 function graphEdge(edge, background, ink = INK, lines = null, ends = null, smartRoute = false) {
   const drawn = drawnLine(edge, lines)
   const useLiveSmooth = smartRoute || edge.manual_route === true
   return {
     id: edge.id,
     shape: "edge",
-    source: terminal(edge.from, useLiveSmooth ? null : ends?.source),
-    target: terminal(edge.to, useLiveSmooth ? null : ends?.target),
+    source: savedTerminal(
+      edge.from,
+      useLiveSmooth ? edge.source_anchor : null,
+      useLiveSmooth ? null : ends?.source,
+    ),
+    target: savedTerminal(
+      edge.to,
+      useLiveSmooth ? edge.target_anchor : null,
+      useLiveSmooth ? null : ends?.target,
+    ),
     vertices: edge.vertices || [],
     router: useLiveSmooth ? { name: "normal" } : routerFor(drawn),
     connector: useLiveSmooth ? { name: PATHWAY_CONNECTOR } : connectorFor(drawn, ends),
@@ -1125,6 +1152,8 @@ function documentFromGraph(graph, baseDocument) {
         type: "relationship",
         from: source,
         to: target,
+        source_anchor: readPinnedAnchor(cell.getSource()),
+        target_anchor: readPinnedAnchor(cell.getTarget()),
         vertices: cell.getVertices().map((point) => ({ x: point.x, y: point.y })),
       }
     })
@@ -1722,7 +1751,10 @@ export async function createDiagramEditor({
     // and hands its route back to the router so it connects cleanly.
     if (!isNew) {
       const prev = edge.getData() || {}
-      edge.setData({ ...prev, manual_route: false }, { overwrite: true })
+      edge.setData(
+        { ...prev, manual_route: false, source_anchor: null, target_anchor: null },
+        { overwrite: true },
+      )
       emitChange({ reroute: true })
       return
     }
@@ -1743,6 +1775,8 @@ export async function createDiagramEditor({
       label_size: 14,
       label_background: true,
       manual_route: false,
+      source_anchor: null,
+      target_anchor: null,
       vertices: [],
       evidence: { reference: "", note: "" },
     }
@@ -2100,8 +2134,15 @@ export async function createDiagramEditor({
       const data = edge.getData() || {}
       paintingRoute = true
       try {
-        edge.setData({ ...data, manual_route: false }, { overwrite: true })
+        edge.setData(
+          { ...data, manual_route: false, source_anchor: null, target_anchor: null },
+          { overwrite: true },
+        )
         edge.setVertices([])
+        if (!baseDocument.smart_route) {
+          edge.setSource({ cell: edge.getSourceCellId() })
+          edge.setTarget({ cell: edge.getTargetCellId() })
+        }
       } finally {
         paintingRoute = false
       }

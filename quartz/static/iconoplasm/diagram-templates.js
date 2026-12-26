@@ -6,7 +6,7 @@ import {
   addTextNode,
   connectGeneNodes,
   createDiagramDocument,
-} from "./diagram-document.js?v=7daf4922a06424a5"
+} from "./diagram-document.js?v=91f2e5786288929b"
 
 // B-1050: the canvas templates. Each one is a kind of chart from the owner's
 // own writing, so the names are the owner's:

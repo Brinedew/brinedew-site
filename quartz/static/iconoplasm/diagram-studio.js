@@ -28,9 +28,9 @@ import {
   relationshipKind,
   removeDiagramItem,
   updateDiagramItem,
-} from "./diagram-document.js?v=7daf4922a06424a5"
+} from "./diagram-document.js?v=91f2e5786288929b"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=af6dfede0bf12e93"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=1544d96f2a3be1c1"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -38,7 +38,7 @@ import {
   templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=6051703b5c3ca9e4"
+} from "./diagram-templates.js?v=6f209682a772744c"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,

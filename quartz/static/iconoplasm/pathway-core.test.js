@@ -7,6 +7,7 @@ import {
   addTextNode,
   connectGeneNodes,
   createDiagramDocument,
+  updateDiagramItem,
 } from "./diagram-document.js"
 
 function fakeAsset(symbol) {
@@ -91,4 +92,50 @@ test("lintStudioDocument catches overlaps, missing notes, duplicate headers, and
     report.warnings.some((w) => /horizontal|intro/i.test(w)),
     false,
   )
+})
+
+test("diagram-document preserves manual_route, pinned anchors, and fractional vertices", () => {
+  let doc = createDiagramDocument({ title: "Route test", width: 1200, height: 800 })
+  doc = addGeneNode(doc, {
+    id: "g1",
+    symbol: "TP53",
+    x: 100,
+    y: 100,
+    asset: fakeAsset("TP53"),
+  }).document
+  doc = addGeneNode(doc, {
+    id: "g2",
+    symbol: "MDM2",
+    x: 400,
+    y: 100,
+    asset: fakeAsset("MDM2"),
+  }).document
+  doc = connectGeneNodes(doc, { id: "e1", from: "g1", to: "g2", kind: "activation" }).document
+  doc = updateDiagramItem(doc, "e1", {
+    manual_route: true,
+    source_anchor: { dx: 102.44, dy: 45.16 },
+    target_anchor: { dx: 0, dy: 72.81 },
+    vertices: [
+      { x: 245.34, y: 145.16 },
+      { x: 245.34, y: 172.81 },
+    ],
+  })
+  const reloaded = createDiagramDocument(JSON.parse(JSON.stringify(doc)))
+  assert.equal(reloaded.edges[0].manual_route, true)
+  assert.deepEqual(reloaded.edges[0].source_anchor, { dx: 102.4, dy: 45.2 })
+  assert.deepEqual(reloaded.edges[0].target_anchor, { dx: 0, dy: 72.8 })
+  assert.deepEqual(reloaded.edges[0].vertices, [
+    { x: 245.3, y: 145.2 },
+    { x: 245.3, y: 172.8 },
+  ])
+  const cleared = updateDiagramItem(reloaded, "e1", {
+    manual_route: false,
+    source_anchor: null,
+    target_anchor: null,
+    vertices: [],
+  })
+  assert.equal(cleared.edges[0].manual_route, false)
+  assert.equal(cleared.edges[0].source_anchor, null)
+  assert.equal(cleared.edges[0].target_anchor, null)
+  assert.deepEqual(cleared.edges[0].vertices, [])
 })
