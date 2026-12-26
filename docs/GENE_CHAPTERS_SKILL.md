@@ -1,8 +1,8 @@
 # `gene-chapters` Gemini Skill (Standardized for `brinedew.bio`)
 
 > Copy everything below the horizontal rule into Gemini Customize (`@gene-chapters`).
-> Downstream `brinedew.bio` pipeline (standard Iconoplasm Studio Faction chart `schema_version: 5` — no separate Intro format, no bespoke per-page build scripts):
-> Save or author `scripts/pathway-diagrams/<fam>.json` (with optional `step`/`note` fields on nodes), run `pnpm run build:intro-map -- scripts/pathway-diagrams/<fam>.json` (runs `libavoid-js`, label alignment, edge smoothing/halos, and `scripts/lint-intro-map.mjs`), register Chapter 2..N in `quartz/static/intro-maps/manifest.json`, then run `node ./scripts/render-masked-svgs.mjs`, `node ./scripts/sync-intro-map-portraits.mjs --check`, `node ./scripts/check-intro-maps-sync.mjs`, and `node --test scripts/intro-maps.test.js`. See `C:\Users\Admin\.agents\skills\brinedew-wiki-writing\intro.md`.
+> Downstream `brinedew.bio` pipeline (Iconoplasm Studio is the sole pathway editor — standard Faction chart `schema_version: 5`, no parallel scripts or formats):
+> Edit and lint directly inside `https://iconoplasm.brinedew.bio/studio` (**Arrange → Align labels / Match faction arrow colors / Auto-route pathways / Check pathway rules**, or WebMCP `layout_gene_labels` / `lint_gene_diagram`). Templates live under `quartz/static/iconoplasm/studio/templates/<fam>.json`. To export an interactive Intro SVG from the Studio document, run `pnpm run build:intro-map -- quartz/static/iconoplasm/studio/templates/<fam>.json` (thin wrapper over `pathway-router.js` + `lint-intro-map.mjs`), register Chapter 2..N in `quartz/static/intro-maps/manifest.json`, then run `node ./scripts/render-masked-svgs.mjs`, `node ./scripts/sync-intro-map-portraits.mjs --check`, `node ./scripts/check-intro-maps-sync.mjs`, and `node --test scripts/intro-maps.test.js`. See `C:\Users\Admin\.agents\skills\brinedew-wiki-writing\intro.md`.
 
 ---
 

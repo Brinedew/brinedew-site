@@ -14,6 +14,12 @@ import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
 import { fileURLToPath } from "node:url"
+import { TONE_TO_STROKES } from "../quartz/static/iconoplasm/pathway-core.js"
+import {
+  flattenSvgPath,
+  hasSWobble,
+  segHitsRect as routerSegHitsRect,
+} from "../quartz/static/iconoplasm/pathway-router.js"
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url))
 const MAPS_DIR = path.join(ROOT, "quartz", "static", "intro-maps", "maps")
@@ -22,17 +28,6 @@ const WIKI_DIR = path.join(ROOT, "content", "wiki")
 
 const PORTRAIT_URL_RE =
   /^https:\/\/img\.brinedew\.bio\/portraits\/v1\/[a-f0-9]{2}\/[a-f0-9]{64}\/small\.webp$/
-
-// Maps tone-color hexes (node) -> accepted matching faction edge stroke hexes
-const TONE_TO_STROKES = new Map([
-  ["#0f5e59", new Set(["#0f766e", "#0f5e59"])], // teal
-  ["#9a3412", new Set(["#c25934", "#9a3412", "#a63d40", "#b92b3a", "#c44d5b"])], // rust/crimson/coral brake family
-  ["#9f1239", new Set(["#c44d5b", "#9f1239", "#b92b3a", "#a63d40", "#c25934"])], // coral/crimson family
-  ["#1e4976", new Set(["#26507d", "#1e4976", "#2858a8"])], // navy/blue family
-  ["#8a4b0f", new Set(["#b4651e", "#b3741b", "#8a4b0f", "#854d0e"])], // ochre/gold family
-  ["#854d0e", new Set(["#b3741b", "#b4651e", "#854d0e", "#8a4b0f"])], // gold/ochre family
-  ["#334155", new Set(["#64748b", "#334155", "#475569"])], // slate / neutral hub
-])
 
 function attr(tag, name) {
   const m = tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))
@@ -49,52 +44,43 @@ function unesc(s) {
 }
 
 function flattenPath(d) {
-  const tokens = d.match(/[MLQ]|-?\d+(?:\.\d+)?/gi) || []
+  const rawSegs = flattenSvgPath(d)
   const pts = []
-  let i = 0
-  let cx = 0
-  let cy = 0
-  let cmd = ""
-  while (i < tokens.length) {
-    if (/^[MLQ]$/i.test(tokens[i])) {
-      cmd = tokens[i++].toUpperCase()
-    }
-    if (cmd === "M") {
-      cx = Number(tokens[i++])
-      cy = Number(tokens[i++])
-      pts.push([cx, cy])
-      cmd = "L"
-    } else if (cmd === "L") {
-      cx = Number(tokens[i++])
-      cy = Number(tokens[i++])
-      pts.push([cx, cy])
-    } else if (cmd === "Q") {
-      const qx = Number(tokens[i++])
-      const qy = Number(tokens[i++])
-      const ex = Number(tokens[i++])
-      const ey = Number(tokens[i++])
-      const steps = 10
-      for (let s = 1; s <= steps; s++) {
-        const t = s / steps
-        const u = 1 - t
-        pts.push([
-          u * u * cx + 2 * u * t * qx + t * t * ex,
-          u * u * cy + 2 * u * t * qy + t * t * ey,
-        ])
-      }
-      cx = ex
-      cy = ey
-    } else {
-      i++
-    }
-  }
   const segs = []
-  for (let k = 0; k < pts.length - 1; k++) {
-    if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) > 0.25) {
-      segs.push([pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1]])
+  for (const s of rawSegs) {
+    if (!pts.length) pts.push([s.x1, s.y1])
+    pts.push([s.x2, s.y2])
+    if (Math.hypot(s.x2 - s.x1, s.y2 - s.y1) > 0.25) {
+      segs.push([s.x1, s.y1, s.x2, s.y2])
     }
   }
   return { pts, segs }
+}
+
+function segHitsRect(x1, y1, x2, y2, r) {
+  return routerSegHitsRect(x1, y1, x2, y2, {
+    x1: r.x,
+    y1: r.y,
+    x2: r.x + r.w,
+    y2: r.y + r.h,
+  })
+}
+
+function parseCorners(d) {
+  const pts = []
+  for (const cm of String(d || "").matchAll(/([MLQ])\s*([-\d.,\s]+)/g)) {
+    const n = cm[2]
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number)
+    if (cm[1] === "M") pts.push([n[0], n[1]])
+    else if (cm[1] === "Q") pts.push([n[0], n[1]])
+    else if (cm[1] === "L") {
+      const p = pts[pts.length - 1]
+      if (!p || Math.hypot(n[0] - p[0], n[1] - p[1]) > 8) pts.push([n[0], n[1]])
+    }
+  }
+  return pts
 }
 
 function countBends(d) {
@@ -115,33 +101,6 @@ function countBends(d) {
     lastAng = ang
   }
   return bends
-}
-
-function segHitsRect(x1, y1, x2, y2, r) {
-  let t0 = 0
-  let t1 = 1
-  const dx = x2 - x1
-  const dy = y2 - y1
-  for (const [p, q] of [
-    [-dx, x1 - r.x],
-    [dx, r.x + r.w - x1],
-    [-dy, y1 - r.y],
-    [dy, r.y + r.h - y1],
-  ]) {
-    if (Math.abs(p) < 1e-9) {
-      if (q < 0) return false
-    } else {
-      const t = q / p
-      if (p < 0) {
-        if (t > t1) return false
-        if (t > t0) t0 = t
-      } else {
-        if (t < t0) return false
-        if (t < t1) t1 = t
-      }
-    }
-  }
-  return t0 <= t1
 }
 
 function segIntersect(a, b) {
@@ -399,6 +358,9 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
     if (e.bends >= 4) {
       warnings.push(`Edge ${e.id} has ${e.bends} bends (review topology/pins)`)
+    }
+    if (hasSWobble(parseCorners(e.d))) {
+      warnings.push(`Edge ${e.id} contains a short S-wobble (<68px opposite turns)`)
     }
   }
 

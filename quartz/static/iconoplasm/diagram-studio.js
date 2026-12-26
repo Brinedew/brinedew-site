@@ -28,9 +28,9 @@ import {
   relationshipKind,
   removeDiagramItem,
   updateDiagramItem,
-} from "./diagram-document.js?v=91f2e5786288929b"
+} from "./diagram-document.js?v=540aa1af895b6408"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=1544d96f2a3be1c1"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=c455235e9251ec19"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -38,7 +38,7 @@ import {
   templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=6f209682a772744c"
+} from "./diagram-templates.js?v=2fc21ac58a3b816d"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -48,7 +48,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import { lintStudioDocument } from "./pathway-core.js?v=b6b02a2f0602df32"
+import { lintStudioDocument } from "./pathway-core.js?v=d6d68f596b4ea544"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.
@@ -58,7 +58,7 @@ import { lintStudioDocument } from "./pathway-core.js?v=b6b02a2f0602df32"
 // bar), skinned as Iconoplasm's printed lab. Menu and panel words are
 // draw.io's and BioRender's; relationship names are KEGG's.
 
-const STYLESHEET_URL = new URL("./diagram-studio.css?v=cd4cbf979150f7fc", import.meta.url).href
+const STYLESHEET_URL = new URL("./diagram-studio.css?v=3e816742c91f8eff", import.meta.url).href
 const LOGO_URL = new URL("./studio/iconoplasm-48.png", import.meta.url).href
 const WORKSPACE_KEY = "iconoplasm.diagramStudio.workspace.v3"
 const LEGACY_KEYS = ["iconoplasm.diagramStudio.document.v2", "iconoplasm.diagramStudio.document.v1"]
@@ -813,7 +813,6 @@ function studioMarkup() {
             <button type="button" class="ics-btn" data-studio-action="insert-gene">${icon("user-round-plus")}<span>Add genes</span></button>
             <button type="button" class="ics-btn" data-studio-action="templates">${icon("layout-template")}<span>Open template</span></button>
           </div>
-          <div class="ics-step-bar" role="group" aria-label="Focus step" data-studio-step-bar hidden></div>
           <div class="ics-minibar" role="toolbar" aria-label="Relationship" data-studio-minibar hidden>${minibarMarkup()}</div>
           <div class="ics-tooltip" role="tooltip" data-studio-tooltip hidden></div>
         </section>
@@ -825,6 +824,7 @@ function studioMarkup() {
       <div class="ics-pagetabs" data-studio-pagetabs>
         <button type="button" class="ics-tb" data-studio-action="new-page" aria-label="New page" title="New page">${icon("plus")}</button>
         <div class="ics-pagetab-list" role="tablist" aria-label="Pages" data-studio-pagetab-list></div>
+        <div class="ics-step-bar" role="group" aria-label="Focus step" data-studio-step-bar hidden></div>
       </div>
       <footer class="ics-status">
         <span data-studio-selection-status>No selection</span>
@@ -1720,6 +1720,12 @@ function formatBody(kind, tab) {
           }),
           checkbox({ field: "bold", target: item.id, checked: item.bold, label: "Bold" }),
           checkbox({ field: "italic", target: item.id, checked: item.italic, label: "Italic" }),
+          checkbox({
+            field: "label_override",
+            target: item.id,
+            checked: Boolean(item.label_override),
+            label: "Lock label slot",
+          }),
         ].join(""),
       )
     }
@@ -1850,6 +1856,12 @@ function formatBody(kind, tab) {
                   ["center", "Center"],
                   ["right", "Right"],
                 ],
+              }) +
+              checkbox({
+                field: "label_override",
+                target: item.id,
+                checked: Boolean(item.label_override),
+                label: "Lock label slot",
               })
             : ""),
       )
@@ -2113,6 +2125,8 @@ function menuItems(name) {
         { action: "layout:vertical", label: "Vertical flow" },
         { action: "layout:grid", label: "Grid" },
         "-",
+        { action: "layout-labels", label: "Align labels (label priority)" },
+        { action: "apply-faction-colors", label: "Match faction arrow colors" },
         { action: "route-pathways", label: "Auto-route pathways" },
         { action: "lint-pathway", label: "Check pathway rules" },
       ]
@@ -2717,6 +2731,23 @@ async function runAction(action) {
       instance?.setFocusStep(activeFocusStep)
       renderChrome()
       return
+    }
+    case "layout-labels": {
+      const res = instance?.layoutLabels()
+      if (!res) return
+      return setStatus(
+        `Aligned labels (${res.moved} moved, ${res.fallbacks} fallback${res.fallbacks === 1 ? "" : "s"}, ${res.locked} locked).`,
+        "success",
+      )
+    }
+    case "apply-faction-colors": {
+      const changed = instance?.applyFactionColors() ?? 0
+      return setStatus(
+        changed
+          ? `Matched ${changed} relationship${changed === 1 ? "" : "s"} to originating faction color.`
+          : "All relationships already match their originating faction.",
+        "success",
+      )
     }
     case "route-pathways": {
       setStatus("Auto-routing pathways…")
@@ -4481,9 +4512,24 @@ function toolSchemas() {
       },
     },
     {
+      name: "layout_gene_labels",
+      description:
+        "Deterministically align column, territory, and divider-paired compartment labels with strict label-over-arrow priority while preserving items with label_override=true.",
+      inputSchema: { type: "object", properties: {} },
+      async execute() {
+        ensureState()
+        const instance = await editorReady
+        const res = instance?.layoutLabels() || { moved: 0, fallbacks: 0, locked: 0 }
+        return toolResult(
+          res,
+          `Aligned labels (${res.moved} moved, ${res.fallbacks} fallback(s), ${res.locked} locked).`,
+        )
+      },
+    },
+    {
       name: "lint_gene_diagram",
       description:
-        "Check the active diagram page for overlapping nodes, duplicate compartment headers, edge-through-node hits, missing notes, originating-faction color mismatches, excess bends, and unhaloed crossings.",
+        "Check the active diagram page for overlapping nodes, portrait aspect/coverage, suspicious membrane boxes, duplicate/unpaired compartment headers, edge-through-node/caption/label hits, colliding port pins, S-wobbles, shallow crossings, missing notes, originating-faction color mismatches, and excess bends.",
       inputSchema: { type: "object", properties: {} },
       execute() {
         ensureState()

@@ -34,6 +34,8 @@ export const FILLET_PARAMS = Object.freeze({
   ]),
 })
 
+export const DEFAULT_FILLET_RADII = FILLET_PARAMS.softProfiles[0]
+
 export const HALO_PARAMS = Object.freeze({
   strokeWidth: 6.0,
   halfSpan: 7.0,
@@ -156,6 +158,322 @@ export function flattenSvgPath(dStr) {
     }
   }
   return segs
+}
+
+function pointToSegDist(px, py, s) {
+  const dx = s.x2 - s.x1
+  const dy = s.y2 - s.y1
+  const len2 = dx * dx + dy * dy
+  if (len2 < 1e-9) return Math.hypot(px - s.x1, py - s.y1)
+  const t = Math.max(0, Math.min(1, ((px - s.x1) * dx + (py - s.y1) * dy) / len2))
+  return Math.hypot(px - (s.x1 + t * dx), py - (s.y1 + t * dy))
+}
+
+function segDist(a, b) {
+  if (segIntersect(a, b)) return 0
+  return Math.min(
+    pointToSegDist(a.x1, a.y1, b),
+    pointToSegDist(a.x2, a.y2, b),
+    pointToSegDist(b.x1, b.y1, a),
+    pointToSegDist(b.x2, b.y2, a),
+  )
+}
+
+export function hasSWobble(pts) {
+  if (!Array.isArray(pts) || pts.length < 4) return false
+  for (let i = 1; i < pts.length - 2; i++) {
+    const p0 = pts[i - 1]
+    const p1 = pts[i]
+    const p2 = pts[i + 1]
+    const p3 = pts[i + 2]
+    const cross1 = (p1[0] - p0[0]) * (p2[1] - p1[1]) - (p1[1] - p0[1]) * (p2[0] - p1[0])
+    const cross2 = (p2[0] - p1[0]) * (p3[1] - p2[1]) - (p2[1] - p1[1]) * (p3[0] - p2[0])
+    if (cross1 * cross2 < 0) {
+      const midLen = Math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+      if (midLen < ROUTING_PARAMS.wobbleMaxSegLen) return true
+    }
+  }
+  return false
+}
+
+export function minCornerRadius(dStr) {
+  let gMin = Infinity
+  let x = 0
+  let y = 0
+  for (const c of String(dStr || "").matchAll(/([MLQ])\s*([-\d.,\s]+)/g)) {
+    const n = c[2]
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number)
+    if (c[1] === "M" || c[1] === "L") {
+      x = n[0]
+      y = n[1]
+    } else {
+      const r = Math.hypot(n[0] - x, n[1] - y)
+      if (r < gMin) gMin = r
+      x = n[2]
+      y = n[3]
+    }
+  }
+  return gMin
+}
+
+export function extractStraightSegs(dStr) {
+  const segs = []
+  let cx = 0
+  let cy = 0
+  for (const cm of String(dStr || "").matchAll(/([MLQ])\s*([-\d.,\s]+)/g)) {
+    const nums = cm[2]
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number)
+    if (cm[1] === "M") {
+      cx = nums[0]
+      cy = nums[1]
+    } else if (cm[1] === "L") {
+      if (Math.hypot(nums[0] - cx, nums[1] - cy) > 6) segs.push([cx, cy, nums[0], nums[1]])
+      cx = nums[0]
+      cy = nums[1]
+    } else if (cm[1] === "Q") {
+      cx = nums[2]
+      cy = nums[3]
+    }
+  }
+  return segs
+}
+
+export function enclosingFaction(node, factions) {
+  const cx = Number(node.x) + Number(node.width || node.w || 0) / 2
+  const cy = Number(node.y) + Number(node.height || node.h || 0) / 2
+  let best = null
+  let bestArea = Infinity
+  for (const f of factions || []) {
+    if (!f.color) continue
+    if (cx >= f.x && cx <= f.x + f.width && cy >= f.y && cy <= f.y + f.height) {
+      const area = f.width * f.height
+      if (area < bestArea) {
+        best = f
+        bestArea = area
+      }
+    }
+  }
+  return best
+}
+
+function rectsOverlap(a, b) {
+  return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1
+}
+
+function labelSlotBlockers(box, nodeBoxes, placedBoxes, docWidth) {
+  if (box.x1 < 6 || box.x2 > docWidth - 6) return ["oob"]
+  const blockers = []
+  for (const nb of nodeBoxes) {
+    if (rectsOverlap(box, nb)) blockers.push(nb)
+  }
+  for (const lb of placedBoxes) {
+    if (rectsOverlap(box, lb)) blockers.push(lb)
+  }
+  return blockers
+}
+
+function buildFactionLabelBox(n, align, docHeight) {
+  const isColumn = Number(n.height) >= docHeight * 0.65
+  const fontSize = isColumn ? 13 : 12.5
+  const letterSpacing = isColumn ? 0.9 : 0.1
+  const w = approxLabelWidth(n.label, fontSize, letterSpacing)
+  const x =
+    align === "right"
+      ? Number(n.x) + Number(n.width) - 14 - w
+      : align === "center"
+        ? Number(n.x) + Number(n.width) / 2 - w / 2
+        : Number(n.x) + 14
+  const y = Number(n.y) + 6
+  return { x1: x - 4, y1: y - 2, x2: x + w + 4, y2: y + fontSize + 8, w }
+}
+
+function buildTextLabelBox(n, x, align) {
+  const fs = Number(n.font_size) || 11
+  const w = approxLabelWidth(n.text, fs, 0.8)
+  const boxW = Math.max(Number(n.width) || 220, w + 12)
+  const x1 = align === "right" ? x + boxW - w : align === "center" ? x + (boxW - w) / 2 : x
+  return { x1: x1 - 4, y1: Number(n.y) - 2, x2: x1 + w + 4, y2: Number(n.y) + fs + 6, w, boxW }
+}
+
+// Deterministic label placement for native Studio v5 documents.
+// Labels take strict priority over arrows (never dodges arrows; arrows reroute
+// around placed label boxes). Honours `label_override === true` verbatim.
+export function layoutStudioLabels(doc) {
+  const docWidth = Number(doc?.width) || 1080
+  const docHeight = Number(doc?.height) || 1360
+  const nodes = (doc?.nodes || []).map((n) => ({ ...n }))
+  const nodeBoxes = []
+  for (const n of nodes) {
+    if (n.type !== "gene" && n.type !== "molecule" && n.type !== "gauge") continue
+    const x = Number(n.x)
+    const y = Number(n.y)
+    const w = Number(n.width)
+    const h = Number(n.height)
+    nodeBoxes.push({ x1: x - 2, y1: y - 2, x2: x + w + 2, y2: y + h + 2 })
+    if (n.type === "gene") {
+      const sym = n.symbol || n.label || n.id
+      const lw = Math.min(w, Math.max(24, sym.length * 7.6)) + 4
+      const cx = x + w / 2
+      nodeBoxes.push({ x1: cx - lw / 2, y1: y + h + 2, x2: cx + lw / 2, y2: y + h + 18 })
+    }
+  }
+
+  const placedBoxes = []
+  let moved = 0
+  let fallbacks = 0
+  let locked = 0
+
+  const factions = nodes.filter((n) => n.type === "compartment" && n.shape === "faction" && n.label)
+  const headers = nodes.filter(
+    (n) =>
+      n.type === "text" && n.text && String(n.text).trim() === String(n.text).trim().toUpperCase(),
+  )
+
+  for (const n of factions) {
+    if (!n.label_override) continue
+    locked += 1
+    placedBoxes.push(buildFactionLabelBox(n, n.label_align || "left", docHeight))
+  }
+  for (const n of headers) {
+    if (!n.label_override) continue
+    locked += 1
+    placedBoxes.push(buildTextLabelBox(n, Number(n.x), n.align || "left"))
+  }
+
+  // 1. Tall faction columns & full-width bands: outer-symmetric default.
+  const columns = factions.filter((n) => !n.label_override && Number(n.height) >= docHeight * 0.65)
+  for (const n of columns) {
+    const isBand = Number(n.width) >= docWidth * 0.7
+    const isRightmost =
+      !isBand && Number(n.x) + Number(n.width) >= docWidth - 40 && Number(n.x) > docWidth * 0.35
+    const order = isRightmost ? ["right", "left"] : ["left", "right"]
+    let chosen = order[0]
+    for (let i = 0; i < order.length; i++) {
+      const box = buildFactionLabelBox(n, order[i], docHeight)
+      if (labelSlotBlockers(box, nodeBoxes, placedBoxes, docWidth).length === 0) {
+        chosen = order[i]
+        if (i > 0) fallbacks += 1
+        break
+      }
+    }
+    if ((n.label_align || "left") !== chosen) {
+      n.label_align = chosen
+      moved += 1
+    }
+    placedBoxes.push(buildFactionLabelBox(n, chosen, docHeight))
+  }
+
+  // 2. Compartment headers grouped around horizontal membrane dividers.
+  const dividers = nodes
+    .filter((n) => n.type === "compartment" && n.shape === "membrane" && Number(n.width) > 200)
+    .map((n) => Number(n.y) + Number(n.height) / 2)
+    .sort((a, b) => a - b)
+  const mergedDivs = []
+  for (const dy of dividers) {
+    if (mergedDivs.length && dy - mergedDivs[mergedDivs.length - 1].y2 <= 10) {
+      mergedDivs[mergedDivs.length - 1].y2 = dy
+    } else {
+      mergedDivs.push({ y1: dy, y2: dy })
+    }
+  }
+  const openHeaders = headers
+    .filter((n) => !n.label_override)
+    .sort((a, b) => Number(a.y) - Number(b.y))
+  const used = new Set()
+  const groups = []
+  for (const d of mergedDivs) {
+    const members = openHeaders.filter(
+      (h) => !used.has(h.id) && Number(h.y) + 12 >= d.y1 - 24 && Number(h.y) + 12 <= d.y2 + 32,
+    )
+    if (members.length) {
+      members.forEach((m) => used.add(m.id))
+      groups.push(members)
+    }
+  }
+  for (const h of openHeaders) {
+    if (!used.has(h.id)) groups.push([h])
+  }
+
+  const headerCands = (group) => {
+    const maxW = Math.max(...group.map((h) => buildTextLabelBox(h, Number(h.x), "left").w))
+    const boxW = Math.max(...group.map((h) => Number(h.width) || 220))
+    const blockers = []
+    for (const h of group) {
+      const band = { x1: 0, y1: Number(h.y) - 2, x2: docWidth, y2: Number(h.y) + 17 }
+      for (const b of labelSlotBlockers(band, nodeBoxes, placedBoxes, docWidth)) {
+        if (typeof b === "object") blockers.push(b)
+      }
+    }
+    const cands = [{ x: 28, align: "left" }]
+    const leftJumps = [...new Set(blockers.map((b) => Math.ceil(b.x2 + 10)))]
+      .filter((x) => x > 28 && x + maxW <= docWidth * 0.52)
+      .sort((a, b) => a - b)
+    for (const x of leftJumps) cands.push({ x, align: "left" })
+    cands.push({ x: 22, align: "left" })
+    cands.push({ x: Math.max(0, docWidth - 28 - boxW), align: "right" })
+    return cands
+  }
+
+  for (const group of groups) {
+    const cands = headerCands(group)
+    let chosen = null
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i]
+      if (
+        group.every(
+          (h) =>
+            labelSlotBlockers(buildTextLabelBox(h, c.x, c.align), nodeBoxes, placedBoxes, docWidth)
+              .length === 0,
+        )
+      ) {
+        chosen = { ...c, fallback: i > 0 }
+        break
+      }
+    }
+    if (chosen) {
+      if (chosen.fallback) fallbacks += group.length
+      for (const h of group) {
+        if (Math.abs(Number(h.x) - chosen.x) > 0.5 || (h.align || "left") !== chosen.align) {
+          h.x = chosen.x
+          h.align = chosen.align
+          moved += 1
+        }
+        placedBoxes.push(buildTextLabelBox(h, h.x, h.align))
+      }
+    } else {
+      for (const h of group) {
+        placedBoxes.push(buildTextLabelBox(h, Number(h.x), h.align || "left"))
+      }
+    }
+  }
+
+  // 3. Sub-region washes / territories: top-left default, fallback right -> center.
+  const territories = factions.filter(
+    (n) => !n.label_override && Number(n.height) < docHeight * 0.65,
+  )
+  for (const n of territories) {
+    const order = ["left", "right", "center"]
+    let chosen = order[0]
+    for (let i = 0; i < order.length; i++) {
+      const box = buildFactionLabelBox(n, order[i], docHeight)
+      if (labelSlotBlockers(box, nodeBoxes, placedBoxes, docWidth).length === 0) {
+        chosen = order[i]
+        if (i > 0) fallbacks += 1
+        break
+      }
+    }
+    if ((n.label_align || "left") !== chosen) {
+      n.label_align = chosen
+      moved += 1
+    }
+    placedBoxes.push(buildFactionLabelBox(n, chosen, docHeight))
+  }
+
+  return { document: { ...doc, nodes }, moved, fallbacks, locked }
 }
 
 function findCrossings(segsA, segsB) {
@@ -422,8 +740,22 @@ function stringPullOpenAir(pts, obstacles, fromId, toId) {
     pts[pts.length - 1][1] - pts[pts.length - 2][1],
   )
   const mk = (p, d, sgn, len) => [round1(p[0] + d[0] * sgn * len), round1(p[1] + d[1] * sgn * len)]
-  const sAnchor = mk(pStart, outDir, 1, Math.min(firstLeg, FILLET_PARAMS.minStartStub + 4))
-  const eAnchor = mk(pEnd, inDir, -1, Math.min(lastLeg, FILLET_PARAMS.minEndStub + 4))
+  const pickAnchor = (origin, dir, sgn, leg, minStub, skipId, reverse) => {
+    const cands = [minStub + 24, minStub + 14, minStub + 4]
+      .map((v) => Math.min(leg, v))
+      .filter((v, idx, arr) => v >= minStub && arr.indexOf(v) === idx)
+    const fallback = mk(origin, dir, sgn, Math.min(leg, minStub + 2))
+    for (const len of cands) {
+      const c = mk(origin, dir, sgn, len)
+      const ok = reverse
+        ? lineClear(c, origin, obstacles, new Set([skipId]))
+        : lineClear(origin, c, obstacles, new Set([skipId]))
+      if (ok) return c
+    }
+    return fallback
+  }
+  const sAnchor = pickAnchor(pStart, outDir, 1, firstLeg, FILLET_PARAMS.minStartStub, fromId, false)
+  const eAnchor = pickAnchor(pEnd, inDir, -1, lastLeg, FILLET_PARAMS.minEndStub, toId, true)
   const interior = [sAnchor, ...pts.slice(1, -1), eAnchor]
   const pulled = [interior[0]]
   let i = 0
@@ -581,19 +913,152 @@ export function factionBgRects(doc, fallbackBg = "#ffffff") {
     }))
 }
 
+function minNonIncidentWireDist(segsA, segsB, shareNode, portPtsA, portPtsB) {
+  let minD = Infinity
+  for (const a of segsA) {
+    const ax = (a.x1 + a.x2) / 2
+    const ay = (a.y1 + a.y2) / 2
+    for (const b of segsB) {
+      if (shareNode) {
+        const bx = (b.x1 + b.x2) / 2
+        const by = (b.y1 + b.y2) / 2
+        let nearPort = false
+        for (const pa of portPtsA) {
+          for (const pb of portPtsB) {
+            if (
+              Math.hypot(pa[0] - pb[0], pa[1] - pb[1]) < 48 &&
+              (Math.hypot(ax - pa[0], ay - pa[1]) < 24 || Math.hypot(bx - pb[0], by - pb[1]) < 24)
+            ) {
+              nearPort = true
+            }
+          }
+        }
+        if (nearPort) continue
+      }
+      const d = segDist(a, b)
+      if (d < minD) minD = d
+    }
+  }
+  return minD
+}
+
+function buildHeadZone(id, pts) {
+  const pEnd = pts[pts.length - 1]
+  const inDir = snapOrtho(unitVec(pts[pts.length - 2], pEnd))
+  const bx = pEnd[0] - inDir[0] * 14
+  const by = pEnd[1] - inDir[1] * 14
+  return {
+    id,
+    x1: Math.min(pEnd[0], bx) - (Math.abs(inDir[1]) > 0.5 ? ROUTING_PARAMS.headPad : 2),
+    x2: Math.max(pEnd[0], bx) + (Math.abs(inDir[1]) > 0.5 ? ROUTING_PARAMS.headPad : 2),
+    y1: Math.min(pEnd[1], by) - (Math.abs(inDir[0]) > 0.5 ? ROUTING_PARAMS.headPad : 2),
+    y2: Math.max(pEnd[1], by) + (Math.abs(inDir[0]) > 0.5 ? ROUTING_PARAMS.headPad : 2),
+  }
+}
+
+function validateRouteCandidate(
+  candD,
+  candPts,
+  rec,
+  actors,
+  labelObstacles,
+  headZones,
+  currentFlat,
+  currentPts,
+  currentStraight,
+  origFlat,
+  aggressive,
+) {
+  const candFlat = flattenSvgPath(candD)
+  if (!candFlat.length) return false
+  for (const n of actors) {
+    const r = { x1: n.x + 1, y1: n.y + 1, x2: n.x + n.w - 1, y2: n.y + n.h - 1 }
+    if (candFlat.some((s) => segHitsRect(s.x1, s.y1, s.x2, s.y2, r))) return false
+  }
+  if (aggressive) {
+    for (const lbl of labelObstacles) {
+      if (candFlat.some((s) => segHitsRect(s.x1, s.y1, s.x2, s.y2, lbl))) return false
+    }
+  }
+  for (const hz of headZones) {
+    if (hz.id === rec.e.id) continue
+    if (candFlat.some((s) => segHitsRect(s.x1, s.y1, s.x2, s.y2, hz))) return false
+  }
+  const candStraight = extractStraightSegs(candD)
+  const candPorts = [candPts[0], candPts[candPts.length - 1]]
+  const candCorners = candPts.slice(1, -1)
+  const origSelf = origFlat.get(rec.e.id) || []
+  for (const [oeid, oFlat] of currentFlat.entries()) {
+    if (oeid === rec.e.id) continue
+    const oMeta = currentPts.get(oeid)
+    if (!oMeta) continue
+    const shareNode =
+      rec.e.from === oMeta.from ||
+      rec.e.to === oMeta.to ||
+      rec.e.from === oMeta.to ||
+      rec.e.to === oMeta.from
+    const origOther = origFlat.get(oeid) || []
+    const origCross = findCrossings(origSelf, origOther)
+    const candCross = findCrossings(candFlat, oFlat)
+    if (candCross.length > origCross.length) return false
+    for (const hit of candCross) {
+      if (aggressive && hit.angleDeg < ROUTING_PARAMS.minCrossingAngleDeg) return false
+      const minDist = aggressive ? ROUTING_PARAMS.minCornerCrossDist : 10.5
+      if (candCorners.some((c) => Math.hypot(hit.x - c[0], hit.y - c[1]) < minDist)) return false
+      const oCorners = oMeta.pts.slice(1, -1)
+      if (oCorners.some((oc) => Math.hypot(hit.x - oc[0], hit.y - oc[1]) < minDist)) return false
+    }
+    const oStraight = currentStraight.get(oeid) || []
+    for (const cs of candStraight) {
+      for (const os of oStraight) {
+        const cH = Math.abs(cs[1] - cs[3]) < 0.8
+        const oH = Math.abs(os[1] - os[3]) < 0.8
+        const cV = Math.abs(cs[0] - cs[2]) < 0.8
+        const oV = Math.abs(os[0] - os[2]) < 0.8
+        if (cH && oH && Math.abs(cs[1] - os[1]) < 6) {
+          const ov =
+            Math.min(Math.max(cs[0], cs[2]), Math.max(os[0], os[2])) -
+            Math.max(Math.min(cs[0], cs[2]), Math.min(os[0], os[2]))
+          if (ov > 6) return false
+        }
+        if (cV && oV && Math.abs(cs[0] - os[0]) < 6) {
+          const ov =
+            Math.min(Math.max(cs[1], cs[3]), Math.max(os[1], os[3])) -
+            Math.max(Math.min(cs[1], cs[3]), Math.min(os[1], os[3]))
+          if (ov > 6) return false
+        }
+      }
+    }
+    if (aggressive && candCross.length === 0 && oFlat.length) {
+      const oPorts = [
+        [oFlat[0].x1, oFlat[0].y1],
+        [oFlat[oFlat.length - 1].x2, oFlat[oFlat.length - 1].y2],
+      ]
+      const origMin = minNonIncidentWireDist(origSelf, origOther, shareNode, candPorts, oPorts)
+      const candMin = minNonIncidentWireDist(candFlat, oFlat, shareNode, candPorts, oPorts)
+      if (candMin < ROUTING_PARAMS.minWireClearance && candMin < origMin - 0.5) return false
+    }
+  }
+  return true
+}
+
 // Routes a native Studio v5 document using `libavoid-js`, applies open-air
-// string-pulling + 45° outer chamfers + soft quadratic fillets, orders solid
-// edges over dashed edges, and computes exact wash-colored crossing halos.
+// string-pulling + 45° outer chamfers + decoupled soft quadratic fillets
+// gated against node/label/arrowhead hits, wobble, double/shallow crossings,
+// collinear overlaps, and wire bunching, orders solid edges over dashed edges,
+// and computes exact wash-colored crossing halos.
 // Edges listed in `skipEdgeIds` (user-edited `manual_route` edges) are skipped
 // so hand-tuned waypoints are never overwritten.
 export function routeStudioDocument(
   doc,
   Avoid,
   fallbackBg = "#ffffff",
-  { skipEdgeIds = null } = {},
+  { skipEdgeIds = null, applyLabels = false } = {},
 ) {
+  const labelsResult = applyLabels ? layoutStudioLabels(doc) : null
+  const workDoc = labelsResult ? labelsResult.document : doc
   const skipped = skipEdgeIds instanceof Set ? skipEdgeIds : new Set()
-  const actors = (doc.nodes || [])
+  const actors = (workDoc.nodes || [])
     .filter((n) => n.type === "gene" || n.type === "molecule" || n.type === "gauge")
     .map((n) => ({
       id: n.id,
@@ -605,39 +1070,23 @@ export function routeStudioDocument(
       h: Number(n.height),
     }))
   const byId = new Map(actors.map((n) => [n.id, n]))
-  const bgRects = factionBgRects(doc, fallbackBg)
-  const labelObstacles = (doc.nodes || [])
+  const bgRects = factionBgRects(workDoc, fallbackBg)
+  const labelObstacles = (workDoc.nodes || [])
     .filter((n) => n.type === "text" && n.text)
     .map((n) => {
-      const w = approxLabelWidth(n.text, n.font_size || 11, 0.8)
-      return {
-        owner: n.id,
-        x1: n.x - 4,
-        y1: n.y - 2,
-        x2: n.x + w + 4,
-        y2: n.y + (n.font_size || 11) + 6,
-      }
+      const box = buildTextLabelBox(n, Number(n.x), n.align || "left")
+      return { owner: n.id, x1: box.x1, y1: box.y1, x2: box.x2, y2: box.y2 }
     })
-  const hasRightEdge = (n) => n.x + n.width >= (doc.width || 1000) - 40
-  for (const n of doc.nodes || []) {
+  const docHeight = Number(workDoc.height) || 1000
+  for (const n of workDoc.nodes || []) {
     if (n.type !== "compartment" || n.shape !== "faction" || !n.label) continue
-    const isColumn = n.height >= (doc.height || 1000) * 0.65
-    const w = approxLabelWidth(n.label, isColumn ? 13 : 12.5, isColumn ? 1.0 : 0)
-    const align = n.label_align || "left"
-    const lx =
-      align === "right"
-        ? n.x + n.width - 14 - w
-        : align === "center"
-          ? n.x + n.width / 2 - w / 2
-          : n.x + 14
+    const box = buildFactionLabelBox(n, n.label_align || "left", docHeight)
     labelObstacles.push({
       owner: n.id,
-      x1: lx - 6,
-      y1: n.y + 2,
-      x2: lx + w + 6,
-      y2: n.y + 32,
-      align,
-      rightEdge: hasRightEdge(n),
+      x1: box.x1 - 2,
+      y1: box.y1 - 2,
+      x2: box.x2 + 2,
+      y2: box.y2 + 2,
     })
   }
   const nodeObstacles = actors.map((n) => ({
@@ -651,7 +1100,7 @@ export function routeStudioDocument(
 
   const resolved = resolvePorts(
     actors,
-    (doc.edges || []).map((e) => ({
+    (workDoc.edges || []).map((e) => ({
       ...e,
       fromSide: e.source_side || "",
       toSide: e.target_side || "",
@@ -730,7 +1179,7 @@ export function routeStudioDocument(
     fsh.addPin({ classId: id1, x: p1.fx, y: p1.fy, directions: p1.dir })
     tsh.addPin({ classId: id2, x: p2.fx, y: p2.fy, directions: p2.dir })
     const conn = router.addConnector({ shape: fsh, pin: id1 }, { shape: tsh, pin: id2 })
-    const rec = { e, p1, p2, pts: [] }
+    const rec = { e, p1, p2, pts: [], rawPts: [] }
     conn.setCallback((c) => {
       rec.pts = c.displayRoute().map((p) => [round1(p.x), round1(p.y)])
     })
@@ -739,7 +1188,12 @@ export function routeStudioDocument(
   router.processTransaction()
   router.delete()
 
-  const built = routes.map((rec) => {
+  const headZones = []
+  const origFlat = new Map()
+  const currentFlat = new Map()
+  const currentPts = new Map()
+  const currentStraight = new Map()
+  for (const rec of routes) {
     const rawPts =
       rec.pts.length >= 2
         ? simplifyOrth([[rec.p1.sx, rec.p1.sy], ...rec.pts.slice(1, -1), [rec.p2.sx, rec.p2.sy]])
@@ -747,22 +1201,104 @@ export function routeStudioDocument(
             [rec.p1.sx, rec.p1.sy],
             [rec.p2.sx, rec.p2.sy],
           ]
-    const pulled = stringPullOpenAir(rawPts, allObstacles, rec.e.from, rec.e.to)
-    const chamfered = chamferOuter90(pulled, allObstacles)
-    const dChamfer = toRoundedPath(chamfered, 26, 38)
-    const dOrig = toRoundedPath(rawPts, 20, 30)
-    const hitsNode = (d) => {
-      const segs = flattenSvgPath(d)
-      for (const s of segs) {
-        for (const o of nodeObstacles) {
-          if (o.owner === rec.e.from || o.owner === rec.e.to) continue
-          if (segHitsRect(s.x1, s.y1, s.x2, s.y2, o)) return true
+    rec.rawPts = rawPts
+    const origD = toRoundedPath(rawPts, 20, 30)
+    const flat = flattenSvgPath(origD)
+    origFlat.set(rec.e.id, flat)
+    currentFlat.set(rec.e.id, flat)
+    currentPts.set(rec.e.id, { from: rec.e.from, to: rec.e.to, pts: rawPts })
+    currentStraight.set(rec.e.id, extractStraightSegs(origD))
+    if (rawPts.length >= 2) headZones.push(buildHeadZone(rec.e.id, rawPts))
+  }
+
+  const built = routes.map((rec) => {
+    const rawPts = rec.rawPts
+    let usePts = rawPts
+    let useR90 = DEFAULT_FILLET_RADII.radius90
+    let useRObt = DEFAULT_FILLET_RADII.radiusObtuse
+    let useD = toRoundedPath(rawPts, useR90, useRObt)
+
+    if (rawPts.length >= 3) {
+      const otherHeads = headZones.filter((h) => h.id !== rec.e.id)
+      const obsWithHeads = [...allObstacles, ...otherHeads]
+      const origQ = (toRoundedPath(rawPts, 20, 30).match(/\bQ\b/g) || []).length
+      const origMinR = minCornerRadius(toRoundedPath(rawPts, 20, 30))
+      const pulled = stringPullOpenAir(rawPts, obsWithHeads, rec.e.from, rec.e.to)
+      const chamfered = chamferOuter90(pulled, obsWithHeads)
+
+      const attempts = []
+      if (!hasSWobble(chamfered)) {
+        const dC = toRoundedPath(
+          chamfered,
+          DEFAULT_FILLET_RADII.radius90,
+          DEFAULT_FILLET_RADII.radiusObtuse,
+        )
+        if ((dC.match(/\bQ\b/g) || []).length <= origQ + 1) {
+          attempts.push({
+            pts: chamfered,
+            d: dC,
+            radius90: DEFAULT_FILLET_RADII.radius90,
+            radiusObtuse: DEFAULT_FILLET_RADII.radiusObtuse,
+            aggressive: true,
+          })
         }
       }
-      return false
+      if (!hasSWobble(pulled)) {
+        const dP = toRoundedPath(
+          pulled,
+          DEFAULT_FILLET_RADII.radius90,
+          DEFAULT_FILLET_RADII.radiusObtuse,
+        )
+        if ((dP.match(/\bQ\b/g) || []).length <= origQ) {
+          attempts.push({
+            pts: pulled,
+            d: dP,
+            radius90: DEFAULT_FILLET_RADII.radius90,
+            radiusObtuse: DEFAULT_FILLET_RADII.radiusObtuse,
+            aggressive: true,
+          })
+        }
+      }
+      for (const prof of FILLET_PARAMS.softProfiles) {
+        attempts.push({
+          pts: rawPts,
+          d: toRoundedPath(rawPts, prof.radius90, prof.radiusObtuse),
+          radius90: prof.radius90,
+          radiusObtuse: prof.radiusObtuse,
+          aggressive: false,
+        })
+      }
+
+      for (const a of attempts) {
+        const minAllowR = a.aggressive ? Math.max(12, Math.min(origMinR, 8)) : Math.min(origMinR, 8)
+        if (
+          minCornerRadius(a.d) >= minAllowR &&
+          validateRouteCandidate(
+            a.d,
+            a.pts,
+            rec,
+            actors,
+            labelObstacles,
+            headZones,
+            currentFlat,
+            currentPts,
+            currentStraight,
+            origFlat,
+            a.aggressive,
+          )
+        ) {
+          usePts = a.pts
+          useD = a.d
+          useR90 = a.radius90
+          useRObt = a.radiusObtuse
+          break
+        }
+      }
+      currentFlat.set(rec.e.id, flattenSvgPath(useD))
+      currentPts.set(rec.e.id, { from: rec.e.from, to: rec.e.to, pts: usePts })
+      currentStraight.set(rec.e.id, extractStraightSegs(useD))
     }
-    const useD = !hitsNode(dChamfer) ? dChamfer : dOrig
-    const usePts = useD === dChamfer ? chamfered : rawPts
+
     const dashed = rec.e.pattern === "dashed" || rec.e.kind === "indirect_effect"
     return {
       id: rec.e.id,
@@ -770,9 +1306,11 @@ export function routeStudioDocument(
       to: rec.e.to,
       d: useD,
       pts: usePts,
+      radius90: useR90,
+      radiusObtuse: useRObt,
       p1: { x: round1(rec.p1.sx), y: round1(rec.p1.sy), side: rec.e.fromSide },
       p2: { x: round1(rec.p2.sx), y: round1(rec.p2.sy), side: rec.e.toSide },
-      vertices: usePts.slice(1, -1).map(([x, y]) => ({ x: Math.round(x), y: Math.round(y) })),
+      vertices: usePts.slice(1, -1).map(([x, y]) => ({ x: round1(x), y: round1(y) })),
       fromSide: rec.e.fromSide,
       toSide: rec.e.toSide,
       dashed,
@@ -786,5 +1324,5 @@ export function routeStudioDocument(
   for (const b of ordered) {
     byEdgeId.set(b.id, { ...b, halos: halosById.get(b.id) || [] })
   }
-  return { byEdgeId, orderedEdgeIds: ordered.map((b) => b.id) }
+  return { byEdgeId, orderedEdgeIds: ordered.map((b) => b.id), labelsResult }
 }

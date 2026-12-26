@@ -6,13 +6,16 @@ import {
   lineEnds,
   pageBackgroundColour,
   relationshipKind,
-} from "./diagram-document.js?v=91f2e5786288929b"
+} from "./diagram-document.js?v=540aa1af895b6408"
 import {
+  DEFAULT_FILLET_RADII,
   buildCrossingHalos,
+  enclosingFaction,
   factionBgRects,
+  layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=9815bd1fcf4479dd"
+} from "./pathway-router.js?v=bd369af87ce8b841"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -554,13 +557,16 @@ function registerShapes(Graph) {
   Graph.registerConnector(
     PATHWAY_CONNECTOR,
     function pathwaySmoothConnector(sourcePoint, targetPoint, routePoints = [], args = {}) {
-      if (args && typeof args.d === "string" && args.d.length) return args.d
       const pts = [
         [sourcePoint.x, sourcePoint.y],
         ...routePoints.map((p) => [p.x, p.y]),
         [targetPoint.x, targetPoint.y],
       ]
-      return toRoundedPath(pts, args?.radius90 ?? 26, args?.radiusObtuse ?? 38)
+      return toRoundedPath(
+        pts,
+        args?.radius90 ?? DEFAULT_FILLET_RADII.radius90,
+        args?.radiusObtuse ?? DEFAULT_FILLET_RADII.radiusObtuse,
+      )
     },
     true,
   )
@@ -1002,21 +1008,7 @@ function compartmentAttrs(node) {
 }
 
 function enclosingFactionColour(node, factions) {
-  const cx = node.x + node.width / 2
-  const cy = node.y + node.height / 2
-  let best = ""
-  let bestArea = Infinity
-  for (const f of factions) {
-    if (!f.color) continue
-    if (cx >= f.x && cx <= f.x + f.width && cy >= f.y && cy <= f.y + f.height) {
-      const area = f.width * f.height
-      if (area < bestArea) {
-        bestArea = area
-        best = f.color
-      }
-    }
-  }
-  return best
+  return enclosingFaction(node, factions)?.color || ""
 }
 
 function graphNodes(document, gridVisible, defsIds, nodeStyle = "portrait") {
@@ -1545,7 +1537,13 @@ export async function createDiagramEditor({
         edge.setTarget(pinnedAnchor(info.to, info.p2))
         edge.setRouter({ name: "normal" })
         edge.setVertices(info.pts.slice(1, -1).map(([x, y]) => ({ x, y })))
-        edge.setConnector({ name: PATHWAY_CONNECTOR })
+        edge.setConnector({
+          name: PATHWAY_CONNECTOR,
+          args: {
+            radius90: info.radius90 ?? DEFAULT_FILLET_RADII.radius90,
+            radiusObtuse: info.radiusObtuse ?? DEFAULT_FILLET_RADII.radiusObtuse,
+          },
+        })
       }
       // Solid edges stay layered over dashed edges (preserving relative order).
       const ordered = [
@@ -1758,11 +1756,36 @@ export async function createDiagramEditor({
       emitChange({ reroute: true })
       return
     }
+    const srcCell = edge.getSourceCell()
+    let defaultColor = ""
+    if (srcCell?.isNode()) {
+      const factions = graph
+        .getNodes()
+        .filter((n) => itemType(n) === "compartment" && n.getData()?.shape === "faction")
+        .map((n) => {
+          const pos = n.getPosition()
+          const sz = n.getSize()
+          return { ...(n.getData() || {}), x: pos.x, y: pos.y, width: sz.width, height: sz.height }
+        })
+      if (factions.length) {
+        const sType = itemType(srcCell)
+        if (sType === "gene") {
+          const pos = srcCell.getPosition()
+          const sz = srcCell.getSize()
+          defaultColor = enclosingFactionColour(
+            { x: pos.x, y: pos.y, width: sz.width, height: sz.height },
+            factions,
+          )
+        } else {
+          defaultColor = "#64748b"
+        }
+      }
+    }
     const data = {
       itemType: "relationship",
       kind: activeRelationshipKind,
       label: "",
-      color: "",
+      color: defaultColor,
       width: 1.5,
       pattern: "",
       routing: "",
@@ -2128,6 +2151,56 @@ export async function createDiagramEditor({
     setFocusStep: applyFocusStep,
     routePathways: (options = {}) =>
       runSmartRoute({ save: true, resetManual: options.resetManual }),
+    layoutLabels() {
+      const current = documentFromGraph(graph, baseDocument)
+      const res = layoutStudioLabels(current)
+      if (res.moved > 0) {
+        for (const nextNode of res.document.nodes) {
+          const cell = graph.getCellById(nextNode.id)
+          if (!cell?.isNode()) continue
+          const prev = cell.getData() || {}
+          if (nextNode.type === "compartment" && nextNode.shape === "faction") {
+            if ((prev.label_align || "left") !== (nextNode.label_align || "left")) {
+              cell.setData({ ...prev, label_align: nextNode.label_align }, { overwrite: true })
+              cell.setAttrs(compartmentAttrs(nextNode))
+            }
+          } else if (nextNode.type === "text") {
+            const pos = cell.getPosition()
+            if (Math.abs(pos.x - nextNode.x) > 0.5 || prev.align !== nextNode.align) {
+              cell.setPosition(nextNode.x, pos.y)
+              cell.setData({ ...prev, align: nextNode.align }, { overwrite: true })
+              cell.setAttrs(textAttrs(nextNode, inkFor(baseDocument)))
+            }
+          }
+        }
+      }
+      emitChange({ reroute: Boolean(baseDocument.smart_route) })
+      return { moved: res.moved, fallbacks: res.fallbacks, locked: res.locked }
+    },
+    applyFactionColors() {
+      const current = documentFromGraph(graph, baseDocument)
+      const factions = current.nodes.filter(
+        (n) => n.type === "compartment" && n.shape === "faction",
+      )
+      if (!factions.length) return 0
+      const nodeById = new Map(current.nodes.map((n) => [n.id, n]))
+      let changed = 0
+      for (const e of current.edges) {
+        const src = nodeById.get(e.from)
+        if (!src) continue
+        const target =
+          src.type === "gene" ? enclosingFactionColour(src, factions) || "#64748b" : "#64748b"
+        if (!target || String(e.color || "").toLowerCase() === target.toLowerCase()) continue
+        const cell = graph.getCellById(e.id)
+        if (!cell?.isEdge()) continue
+        const next = { ...(cell.getData() || {}), color: target }
+        cell.setData(next, { overwrite: true })
+        applyEdge(cell, next)
+        changed += 1
+      }
+      if (changed > 0) emitChange({ reroute: false })
+      return changed
+    },
     resetEdgeRoute(id) {
       const edge = graph.getCellById(id)
       if (!edge?.isEdge()) return
