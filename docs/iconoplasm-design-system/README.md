@@ -66,6 +66,8 @@ The extension's hover card has three styles that mirror the site: **Simple** (co
 
 Colour and material stay Iconoplasm's: cream paper chrome with the ambientCG grain, a greyboard desk, the teal pen as the only accent, the rust stamp for inhibition, and a dark-roast twin in dark mode. The exported figure is always the cream (or white) sheet. Relationship glyphs and names are KEGG's pathway notation.
 
+For the unified Studio v5 architecture, `@antv/x6` + `libavoid-js` rationale, docked bottom `Step` bar (zero floating overlays), label-beats-arrows priority, forward-only `studio/templates/*.json` source of truth, and open Studio work, see [`docs/ICONOPLASM_STUDIO_ARCHITECTURE.md`](../ICONOPLASM_STUDIO_ARCHITECTURE.md).
+
 ---
 
 ## Sources used to build this system
