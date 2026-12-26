@@ -1392,8 +1392,8 @@ export async function createDiagramEditor({
   // a layout or an edited relationship before the document is read back.
   const emitChange = () => {
     if (applyingDocument) return
+    refreshLineEnds()
     if (baseDocument.smart_route) scheduleSmartRoute()
-    else refreshLineEnds()
     const next = documentFromGraph(graph, baseDocument)
     baseDocument = next
     onChange?.(next)

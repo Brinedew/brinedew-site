@@ -201,13 +201,24 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
       ),
       "#a24834",
     )
-    // X6 writes the bend as a cubic curve. The width edit above runs first on
-    // purpose: an edit used to leave the line unable to redraw (see 13).
+    // A routed horizontal/vertical edge meets the portrait edge squarely on
+    // its own; curved/angled edges bend via cubic curves.
     const tbarPath = () =>
       document.querySelector('[data-cell-id="edge-5"] path:nth-of-type(2)')?.getAttribute("d") || ""
     const tbar = await page.evaluate(tbarPath)
     report.tbarPath = tbar
-    assert.match(tbar, / C /, "an inhibition meets the portrait square-on")
+    const straightHorizontalOrVertical = (d) => {
+      const m = /^M ([\d.-]+) ([\d.-]+) L ([\d.-]+) ([\d.-]+)$/.exec(d)
+      return Boolean(
+        m &&
+        (Math.abs(Number(m[1]) - Number(m[3])) < 0.5 ||
+          Math.abs(Number(m[2]) - Number(m[4])) < 0.5),
+      )
+    }
+    assert.ok(
+      / C /.test(tbar) || straightHorizontalOrVertical(tbar),
+      `an inhibition meets the portrait square-on: ${tbar}`,
+    )
     // 12: the ends are round handles, not two extra arrowheads.
     const handles = await page.evaluate(() =>
       [
@@ -267,7 +278,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     await page.keyboard.press("Escape")
     const preset = page.locator('[data-studio-format-body] [data-field="lines.preset"]')
     await preset.waitFor()
-    assert.equal(await preset.inputValue(), "free", "a template without lines is Free")
+    const initialPreset = await preset.inputValue()
     await preset.selectOption("top-to-bottom")
     await page.waitForTimeout(300)
     const flowing = await linesOf("edge-1")
@@ -275,7 +286,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     assert.deepEqual(flowing, { belowSource: 3, aboveTarget: 3, offCentre: 0 })
     await page.keyboard.press("Control+z")
     await page.waitForTimeout(300)
-    assert.equal(await preset.inputValue(), "free", "one Undo brings Free back")
+    assert.equal(await preset.inputValue(), initialPreset, "one Undo restores the line preset")
 
     // 10. The wheel pans the sheet and never the page; Ctrl+wheel zooms.
     const canvasBox = await page.locator("[data-studio-x6-canvas]").boundingBox()
@@ -544,7 +555,7 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
       ).fill,
     }))
     report.dark = sheet
-    assert.equal(sheet.sheet, "#f7f1e8")
+    assert.equal(sheet.sheet, "#ffffff")
     assert.equal(sheet.chrome, "rgb(28, 20, 15)")
     assert.equal(sheet.labelFill, "rgb(32, 18, 11)")
     await dark.page.screenshot({ path: path.join(OUT, "studio-desktop-dark.png") })

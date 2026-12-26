@@ -30,7 +30,7 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=dc58de5e30915b97"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=72099d6463fbe515"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=4cdf37710a54be7c"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -3596,8 +3596,10 @@ async function applyPageField(field, value) {
   } else if (field === "lines.preset") {
     if (!LINE_PRESETS[value]) return
     next.lines = { ...LINE_PRESETS[value] }
+    next.smart_route = false
   } else if (field.startsWith("lines.")) {
     next.lines = { ...next.lines, [field.slice(6)]: value }
+    next.smart_route = false
   }
   await commitDocument(next, { fit: field !== "background" && !field.startsWith("lines.") })
 }
