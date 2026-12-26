@@ -572,8 +572,10 @@
   // in chrome.storage under REMOVED_DEFAULTS_KEY. Extra user-added
   // entries live under USER_BLOCKLIST_KEY. The effective blocklist at
   // runtime = (defaults - removed) + user-added.
+  // CODE and PRE are filtered dynamically by content-scanner.js so gene names
+  // and gene lists are highlighted while actual code snippets stay skipped.
   // prettier-ignore
-  const SKIP_TAGS = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","SELECT","CODE","PRE","NOSCRIPT","IFRAME","SVG","MATH","HEAD","TITLE","META","LINK"])
+  const SKIP_TAGS = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","SELECT","NOSCRIPT","IFRAME","SVG","MATH","HEAD","TITLE","META","LINK"])
 
   // -- State ---------------------------------------------------------
   let geneMap = null // { SYMBOL: { c?, n?, u?, a?, p? } }
@@ -1300,6 +1302,13 @@
     discoveryTimerBySymbol.set(normalizedSymbol, timerId)
   }
 
+  function hasSkippedTag(el) {
+    for (let current = el; current && current.tagName; current = current.parentElement) {
+      if (SKIP_TAGS.has(String(current.tagName).toUpperCase())) return true
+    }
+    return false
+  }
+
   function shouldIgnoreMutationNode(node) {
     if (!node) return true
     const el =
@@ -1312,7 +1321,7 @@
     if (isEditableTextSurface(el)) return true
     if (el.classList && el.classList.contains("iconoplasm-tooltip")) return true
     if (el.closest && el.closest(".iconoplasm-tooltip")) return true
-    if (SKIP_TAGS.has(el.tagName)) return true
+    if (hasSkippedTag(el)) return true
     return false
   }
 
@@ -1715,7 +1724,8 @@
       highlightRuntime,
       getGeneMap: () => geneMap,
       getVisibility: () => highlightVisibility,
-      isEligibleNode: (node) => !shouldIgnoreMutationNode(node),
+      isEligibleNode: (node) =>
+        !shouldIgnoreMutationNode(node) && (!pageScanner || pageScanner.isNodeEligible(node)),
       placeholderColor: PLACEHOLDER_COLOR,
       registerGeneAnchor,
       unregisterGeneAnchor: (anchor) => {

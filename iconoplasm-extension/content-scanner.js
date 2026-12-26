@@ -4,6 +4,70 @@
   // ARCHITECTURE FENCE [IPD-008]: bounded recognition leaves host Text objects
   // intact. Range decorations paint without replacing framework content.
 
+  const CODE_CONTAINER_TAGS = new Set(["CODE", "PRE"])
+  const CODE_SYNTAX_RE = /[={}[\]<>\\"'`$|&*~!^?@#%_]|\(\)|->|=>|::|\/\/|\/\*|\*\/|--|\.\p{L}/u
+  const LIST_LINE_MARKER_RE = /^(?:\s*(?:[-*\u2022+]|\d+[.)])\s+)/
+  const WORD_TOKEN_RE = /[\p{L}\p{N}]+/gu
+  const LIST_CONNECTORS = new Set(["and", "or", "vs", "via", "etc", "with", "plus", "not", "only"])
+
+  function findOutermostCodeContainer(element) {
+    let outermost = null
+    for (let current = element; current && current.tagName; current = current.parentElement) {
+      if (CODE_CONTAINER_TAGS.has(String(current.tagName).toUpperCase())) {
+        outermost = current
+      }
+    }
+    return outermost
+  }
+
+  function isLikelyGeneListText(rawText, matcher) {
+    if (!matcher || typeof matcher.findMatches !== "function") return false
+    const source = String(rawText || "").trim()
+    if (!source) return false
+
+    // Strip leading bullet/numbering markers per line so plain lists inside
+    // <pre> (e.g. "- ADAM10\n- ADAM17" or "1. PSEN1\n2. PSEN2") are judged by
+    // their actual content rather than list punctuation.
+    const lines = source.split(/\r?\n/)
+    const cleanedText = lines
+      .map((line) => line.replace(LIST_LINE_MARKER_RE, ""))
+      .join("\n")
+      .trim()
+    if (!cleanedText) return false
+
+    if (CODE_SYNTAX_RE.test(cleanedText)) return false
+
+    const matches = matcher.findMatches(cleanedText)
+    if (!Array.isArray(matches) || !matches.length) return false
+    if (matches.length === 1 && cleanedText.endsWith(";")) return false
+
+    let matchedTokenCount = 0
+    let matchIdx = 0
+    WORD_TOKEN_RE.lastIndex = 0
+    let token
+    while ((token = WORD_TOKEN_RE.exec(cleanedText)) !== null) {
+      const start = token.index
+      const end = start + token[0].length
+      while (
+        matchIdx < matches.length &&
+        matches[matchIdx].index + matches[matchIdx].length <= start
+      ) {
+        matchIdx += 1
+      }
+      const overlapsMatch =
+        matchIdx < matches.length &&
+        matches[matchIdx].index < end &&
+        matches[matchIdx].index + matches[matchIdx].length > start
+      if (overlapsMatch) {
+        matchedTokenCount += 1
+        continue
+      }
+      if (LIST_CONNECTORS.has(token[0].toLowerCase())) continue
+      return false
+    }
+    return matchedTokenCount > 0
+  }
+
   function createPageScanner(options = {}) {
     const documentRef = options.documentRef || root.document
     const windowRef = options.windowRef || documentRef?.defaultView || root
@@ -19,12 +83,45 @@
       )
     }
 
+    const codeDecisionCache = new WeakMap()
+
+    function isAllowedCodeContainer(container, matcher) {
+      const text = String(container?.textContent || "")
+      const cached = codeDecisionCache.get(container)
+      if (cached && cached.text === text && cached.matcher === matcher) {
+        return cached.allowed
+      }
+      const allowed = isLikelyGeneListText(text, matcher)
+      codeDecisionCache.set(container, { text, matcher, allowed })
+      return allowed
+    }
+
+    function hasSkippedTag(element) {
+      for (let current = element; current && current.tagName; current = current.parentElement) {
+        if (skipTags.has(String(current.tagName).toUpperCase())) return true
+      }
+      return false
+    }
+
+    function isElementEligible(element) {
+      if (!element) return false
+      if (isEditableTextSurface(element)) return false
+      if (element.closest && element.closest(".iconoplasm-tooltip")) return false
+      if (hasSkippedTag(element)) return false
+      const codeContainer = findOutermostCodeContainer(element)
+      if (codeContainer && !isAllowedCodeContainer(codeContainer, getMatcher())) return false
+      return true
+    }
+
+    function isNodeEligible(node) {
+      const parent = node?.nodeType === 3 ? node.parentElement : node
+      return isElementEligible(parent)
+    }
+
     function acceptScanNode(node) {
       const parent = node && node.parentElement
       if (!parent) return nodeFilter.FILTER_REJECT
-      if (isEditableTextSurface(parent)) return nodeFilter.FILTER_REJECT
-      if (parent.closest && parent.closest(".iconoplasm-tooltip")) return nodeFilter.FILTER_REJECT
-      if (skipTags.has(parent.tagName)) return nodeFilter.FILTER_REJECT
+      if (!isElementEligible(parent)) return nodeFilter.FILTER_REJECT
       if (String(node.textContent || "").trim().length < 2) return nodeFilter.FILTER_REJECT
       return nodeFilter.FILTER_ACCEPT
     }
@@ -213,10 +310,12 @@
       scanPageCooperatively,
       scanDocumentCooperatively,
       processTextNode,
+      isNodeEligible,
     }
   }
 
   root.IconoplasmContentScanner = {
     createPageScanner,
+    isLikelyGeneListText,
   }
 })(typeof globalThis !== "undefined" ? globalThis : this)
