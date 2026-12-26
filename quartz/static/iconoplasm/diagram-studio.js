@@ -48,7 +48,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import { lintStudioDocument } from "./pathway-core.js?v=d6d68f596b4ea544"
+import { lintStudioDocument } from "./pathway-core.js?v=808b0e61541e22b4"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.

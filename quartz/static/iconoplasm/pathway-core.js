@@ -1,7 +1,12 @@
 // Universal pathway lint checks shared by Iconoplasm Diagram Studio (browser
 // UI + WebMCP agents) and Node tooling. Operates directly on standard Studio v5
 // diagram documents (`diagram-document.js`) — no parallel file format.
-import { approxLabelWidth, enclosingFaction, hasSWobble, segHitsRect } from "./pathway-router.js?v=bd369af87ce8b841"
+import {
+  approxLabelWidth,
+  enclosingFaction,
+  hasSWobble,
+  segHitsRect,
+} from "./pathway-router.js?v=bd369af87ce8b841"
 
 // Maps tone-color hexes (node) -> accepted matching faction edge stroke hexes.
 export const TONE_TO_STROKES = new Map([
