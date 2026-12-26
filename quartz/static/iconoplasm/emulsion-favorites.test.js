@@ -3,6 +3,7 @@ import test from "node:test"
 
 import {
   createEmulsionFavoriteStore,
+  isEditedPortraitRef,
   normalizeEmulsionFamilyId,
   normalizeFavoritePortraitRef,
   resolveFavoritePreviewAsset,
@@ -53,7 +54,7 @@ test("favorite store rolls back a failed optimistic write", async () => {
 
 test("favorite store keeps the starred portrait ref beside the family ID (B-1347)", async () => {
   var sha = "a".repeat(64)
-  var ref = { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255-e" }
+  var ref = { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255" }
   assert.deepEqual(normalizeFavoritePortraitRef({ ...ref, symbol: "tp53" }), ref)
   assert.equal(normalizeFavoritePortraitRef({ symbol: "TP53" }), null)
 
@@ -199,6 +200,29 @@ test("resolveFavoritePreviewAsset renders starred portraits outside top-4 previe
       },
       fallback: null,
     },
+  )
+
+  // 5. Edited portraits (-e / -E / image-edit:) are never allowed in the style picker,
+  // falling back to the top unedited preview instead of rendering the edited image.
+  assert.equal(isEditedPortraitRef("D11-27939-e", ""), true)
+  assert.equal(isEditedPortraitRef("D11-27939-E", ""), true)
+  assert.equal(isEditedPortraitRef("D11-27939", "image-edit:job-9"), true)
+  assert.equal(isEditedPortraitRef("D11-27939", "anima-v1-27939"), false)
+  assert.equal(
+    normalizeFavoritePortraitRef({
+      symbol: "LILRB3",
+      asset_sha256: starredSha,
+      emulsion_id: "D11-27939-e",
+    }),
+    null,
+  )
+  assert.deepEqual(
+    resolveFavoritePreviewAsset(
+      previewAssets,
+      { symbol: "LILRB3", asset_sha256: starredSha, emulsion_id: "D11-27939-e" },
+      "https://img.brinedew.bio",
+    ),
+    { asset: previewAssets[0], fallback: null },
   )
 })
 

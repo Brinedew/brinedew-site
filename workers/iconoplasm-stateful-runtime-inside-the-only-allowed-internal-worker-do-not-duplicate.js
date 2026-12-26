@@ -217,6 +217,7 @@ import { ICONOPLASM_FACTORY_CATALOG } from "./generated/iconoplasm-factory-catal
 import { renderIconoplasmArtistStylesHtml } from "./iconoplasm-artist-styles-html.js"
 import {
   addFavoriteEmulsion,
+  isEditedPortraitRef,
   listFavoriteEmulsionRows,
   normalizeFavoriteEmulsionFamilyId,
   normalizeFavoritePortraitRef,
@@ -18052,15 +18053,33 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
             }),
           )
         }
-        // B-1347: an optional portrait_ref records the exact portrait
-        // starred (gene toolbar / candidate footer). Absent or invalid
-        // refs simply keep the previous behavior: family ID only.
+        // B-1347 / B-1278 / B-1395: an optional portrait_ref records the exact
+        // unedited portrait starred (gene toolbar / candidate footer). Edited
+        // portraits (-e or image-edit: in DB) and invalid refs drop portraitRef
+        // to null so edited images never appear in any style picker.
         let portraitRef = null
         try {
           const body = await request.json()
           portraitRef = normalizeFavoritePortraitRef(body?.portrait_ref)
         } catch {
           portraitRef = null
+        }
+        if (portraitRef) {
+          try {
+            const assetRow = await env.ICONOPLASM_DB.prepare(
+              `SELECT emulsion_id, vision_id
+                 FROM icono_portrait_assets
+                WHERE gene_symbol = ? AND asset_sha256 = ?
+                LIMIT 1`,
+            )
+              .bind(portraitRef.symbol, portraitRef.asset_sha256)
+              .first()
+            if (assetRow && isEditedPortraitRef(assetRow.emulsion_id, assetRow.vision_id)) {
+              portraitRef = null
+            }
+          } catch {
+            // Leave client-validated unedited ref intact if a stripped test DB lacks the table.
+          }
         }
         savedPortraitRef = portraitRef
         await addFavoriteEmulsion(env.ICONOPLASM_DB, {

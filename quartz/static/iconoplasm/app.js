@@ -15,9 +15,10 @@ import { IMAGE_ORIGIN, portraitDelivery } from "./portrait-delivery.js?v=df8daed
 import { thumbHashToDataURL } from "./vendor/thumbhash.js?v=228a125e608e4955"
 import {
   createEmulsionFavoriteStore,
+  isEditedPortraitRef,
   normalizeEmulsionFamilyId,
   resolveFavoritePreviewAsset,
-} from "./emulsion-favorites.js?v=61a3c9a79cf375cd"
+} from "./emulsion-favorites.js?v=160333e4a3e85691"
 import { createCollectionFeedController } from "./collection-feed.js?v=1d50b8633919419d"
 import { buildIconoplasmCollectionVisibleUrl } from "./iconoplasm-collection-route-state.js?v=35d012ba1da0d6a4"
 import {
@@ -1468,16 +1469,22 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       return '<div class="icono-candidate-toolbar-meta icono-canonical-toolbar-meta"></div>'
     // No "Emulsion: A1-20439" here: the card directly above prints its emulsion
     // number, and the star and printer read as a pair without a divider.
+    var canonicalFavoriteRef = isEditedPortraitRef(
+      emulsionInfo.emulsionId,
+      portrait && portrait.vision_id,
+    )
+      ? null
+      : {
+          symbol: String((genePayload && genePayload.symbol) || ""),
+          asset_sha256: String((portrait && portrait.asset_sha256) || ""),
+          emulsion_id: emulsionInfo.emulsionId,
+        }
     return (
       '<div class="icono-candidate-toolbar-meta icono-canonical-toolbar-meta">' +
       renderEmulsionFavoriteButtonMarkup(
         emulsionInfo.emulsionId,
         "icono-emulsion-favorite-button--toolbar",
-        {
-          symbol: String((genePayload && genePayload.symbol) || ""),
-          asset_sha256: String((portrait && portrait.asset_sha256) || ""),
-          emulsion_id: emulsionInfo.emulsionId,
-        },
+        canonicalFavoriteRef,
       ) +
       renderPrintCopyButtonMarkup(genePayload) +
       renderEditImageActionMarkup("canonical", genePayload, portrait || {}) +
@@ -11335,15 +11342,18 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
             esc(emulsionInfo.primary) +
             "</strong></div>"
           : "")
+      var candidateFavoriteRef = isEditedPortraitRef(emulsionInfo.emulsionId, visionId)
+        ? null
+        : {
+            symbol: String((genePayload && genePayload.symbol) || ""),
+            asset_sha256: String(assetSha || ""),
+            emulsion_id: emulsionInfo.emulsionId,
+          }
       var favoriteMarkup = emulsionInfo.primary
         ? renderEmulsionFavoriteButtonMarkup(
             emulsionInfo.emulsionId,
             "icono-emulsion-favorite-button--toolbar",
-            {
-              symbol: String((genePayload && genePayload.symbol) || ""),
-              asset_sha256: String(assetSha || ""),
-              emulsion_id: emulsionInfo.emulsionId,
-            },
+            candidateFavoriteRef,
           )
         : ""
       var menuKey = (assetSha || "tile-" + i).replace(/[^a-z0-9-]/g, "")

@@ -141,9 +141,26 @@ test("favorite portrait refs normalize strictly and survive ref-less re-adds (B-
     normalizeFavoritePortraitRef({
       symbol: " tp53 ",
       asset_sha256: sha.toUpperCase(),
+      emulsion_id: "A1-255",
+    }),
+    { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255" },
+  )
+  assert.equal(
+    normalizeFavoritePortraitRef({
+      symbol: "TP53",
+      asset_sha256: sha,
       emulsion_id: "A1-255-e",
     }),
-    { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255-e" },
+    null,
+  )
+  assert.equal(
+    normalizeFavoritePortraitRef({
+      symbol: "TP53",
+      asset_sha256: sha,
+      emulsion_id: "A1-255",
+      vision_id: "image-edit:job-1",
+    }),
+    null,
   )
   assert.equal(normalizeFavoritePortraitRef(null), null)
   assert.equal(normalizeFavoritePortraitRef("TP53"), null)
@@ -162,11 +179,17 @@ test("favorite portrait refs normalize strictly and survive ref-less re-adds (B-
   )
 
   var db = new FavoriteDb()
-  var ref = { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255-e" }
+  var ref = { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255" }
   await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref })
   assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
-  // A re-add without a ref (picker-card star) must not wipe the starred portrait.
+  // A re-add without a ref (picker-card star) or from an edited portrait must not wipe the unedited cover.
   await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255" })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
+  await addFavoriteEmulsion(db, {
+    userId: "user-1",
+    emulsionFamilyId: "A1-255-e",
+    portraitRef: { symbol: "TP53", asset_sha256: "d".repeat(64), emulsion_id: "A1-255-e" },
+  })
   assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref)
   // A new ref replaces the old one.
   var ref2 = { symbol: "EGFR", asset_sha256: "b".repeat(64), emulsion_id: "A1-255" }

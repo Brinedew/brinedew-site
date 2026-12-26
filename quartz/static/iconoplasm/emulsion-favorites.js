@@ -9,9 +9,19 @@ export function normalizeEmulsionFamilyId(raw) {
   return /^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(value) ? value : ""
 }
 
-// B-1347: the exact portrait behind a star. Mirrors the server mirror in
-// workers/iconoplasm-emulsion-favorites.js; anything malformed is dropped
-// and the favorite simply keeps the top-preview fallback.
+// B-1278 / B-1395: edited portraits (-e suffix or image-edit: vision ID) are
+// never representative of the underlying style and must never appear in any
+// style picker, including Favorites.
+export function isEditedPortraitRef(emulsionId, visionId) {
+  var emulsion = String(emulsionId || "").trim()
+  var vision = String(visionId || "").trim()
+  return /-e$/i.test(emulsion) || /^image-edit:/i.test(vision)
+}
+
+// B-1347 / B-1395: the exact unedited portrait behind a star. Mirrors the
+// server helper in workers/iconoplasm-emulsion-favorites.js; edited or
+// malformed refs are dropped so the style still favorites cleanly while
+// keeping an unedited cover.
 export function normalizeFavoritePortraitRef(raw) {
   if (!raw || typeof raw !== "object") return null
   var symbol = String(raw.symbol || "")
@@ -28,6 +38,7 @@ export function normalizeFavoritePortraitRef(raw) {
   if (!/^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(symbol)) return null
   if (!/^[a-f0-9]{64}$/.test(assetSha256)) return null
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(emulsionId)) return null
+  if (isEditedPortraitRef(emulsionId, raw.vision_id)) return null
   return { symbol, asset_sha256: assetSha256, emulsion_id: emulsionId }
 }
 

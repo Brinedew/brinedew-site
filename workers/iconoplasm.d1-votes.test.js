@@ -2281,6 +2281,27 @@ test("31: emulsion favorites are per account, idempotent, refused to guests, and
   assert.deepEqual((await routeRequest(db, "GET", favoritesPath)).payload.favorite_portrait_refs, {
     "0-19": starredRef,
   })
+  // B-1278 / B-1395: edited portraits (-e or image-edit: in D1) can never become
+  // the Favorites style picker cover, even if starred directly.
+  seedAsset(db, "A1BG", sha("e"))
+  db.exec(
+    `UPDATE icono_portrait_assets
+        SET emulsion_id = 'A1-19', vision_id = 'image-edit:job-19'
+      WHERE gene_symbol = 'A1BG' AND asset_sha256 = '${sha("e")}'`,
+  )
+  const putEditedSuffix = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: { symbol: "A1BG", asset_sha256: sha("e"), emulsion_id: "A1-19-e" } },
+  })
+  assert.equal(putEditedSuffix.status, 200, JSON.stringify(putEditedSuffix.payload))
+  assert.equal(putEditedSuffix.payload.portrait_ref, null)
+  const putEditedVision = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: { symbol: "A1BG", asset_sha256: sha("e"), emulsion_id: "A1-19" } },
+  })
+  assert.equal(putEditedVision.status, 200, JSON.stringify(putEditedVision.payload))
+  assert.equal(putEditedVision.payload.portrait_ref, null)
+  assert.deepEqual((await routeRequest(db, "GET", favoritesPath)).payload.favorite_portrait_refs, {
+    "0-19": starredRef,
+  })
   // B-1279: a starred style whose portrait exists in icono_portrait_assets but
   // has not reached the deferred vision/factory option rollups must still show
   // up in GET /api/iconoplasm/requests/options?scope=favorites (and pick up any
