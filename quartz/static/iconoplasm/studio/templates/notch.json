@@ -781,7 +781,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 13.6,
+        "dx": 37.4,
         "dy": -6
       },
       "target_anchor": {
@@ -790,11 +790,11 @@
       },
       "vertices": [
         {
-          "x": 763.6,
+          "x": 787.4,
           "y": 97.8
         },
         {
-          "x": 763.6,
+          "x": 787.4,
           "y": 70
         },
         {
@@ -903,21 +903,13 @@
         "dy": 125.1
       },
       "target_anchor": {
-        "dx": 65.3,
+        "dx": 60,
         "dy": -6
       },
       "vertices": [
         {
           "x": 338,
           "y": 213.1
-        },
-        {
-          "x": 338,
-          "y": 270
-        },
-        {
-          "x": 343.3,
-          "y": 270
         }
       ],
       "evidence": {
@@ -982,11 +974,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.1,
+        "dx": 23,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 6.1,
+        "dx": 23,
         "dy": -6
       },
       "vertices": [],
@@ -1061,11 +1053,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.1,
+        "dx": 19.2,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 6.1,
+        "dx": 19.2,
         "dy": -6
       },
       "vertices": [],
@@ -1131,23 +1123,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.1,
+        "dx": 26.8,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 8.5,
+        "dx": 46.8,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 70.1,
-          "y": 999.5
-        },
-        {
-          "x": 52.5,
-          "y": 999.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Converted RBPJ-NOTCH1-MAML1 switches Target genes from repression to active transcription."
@@ -1184,19 +1167,27 @@
       },
       "vertices": [
         {
-          "x": 538,
+          "x": 420.2,
           "y": 1032.9
         },
         {
-          "x": 538,
+          "x": 533,
+          "y": 1192
+        },
+        {
+          "x": 912,
           "y": 1192
         },
         {
           "x": 1008,
-          "y": 1192
+          "y": 1096
         },
         {
           "x": 1008,
+          "y": 166.1
+        },
+        {
+          "x": 961.7,
           "y": 166.1
         }
       ],
@@ -1354,11 +1345,11 @@
       },
       "vertices": [
         {
-          "x": 538,
+          "x": 543,
           "y": 1032.9
         },
         {
-          "x": 538,
+          "x": 543,
           "y": 983
         },
         {
@@ -1397,11 +1388,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.1,
+        "dx": 26.8,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 6.1,
+        "dx": 26.8,
         "dy": -6
       },
       "vertices": [],

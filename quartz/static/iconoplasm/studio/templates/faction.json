@@ -100,6 +100,134 @@
       "label_override": false
     },
     {
+      "id": "text-7",
+      "type": "text",
+      "text": "EXTRACELLULAR",
+      "x": 66,
+      "y": 80,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-8",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 66,
+      "y": 120,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-9",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 66,
+      "y": 368,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-10",
+      "type": "text",
+      "text": "NUCLEUS",
+      "x": 66,
+      "y": 408,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-11",
+      "type": "text",
+      "text": "NUCLEUS",
+      "x": 66,
+      "y": 824,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-12",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 66,
+      "y": 864,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-13",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 66,
+      "y": 1124,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-14",
+      "type": "text",
+      "text": "EXTRACELLULAR",
+      "x": 66,
+      "y": 1164,
+      "width": 180,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
       "id": "gene-hras",
       "type": "gene",
       "symbol": "HRAS",
@@ -273,134 +401,6 @@
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
-    },
-    {
-      "id": "text-7",
-      "type": "text",
-      "text": "EXTRACELLULAR",
-      "x": 66,
-      "y": 80,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-8",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 120,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-8b",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 368,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-9",
-      "type": "text",
-      "text": "NUCLEUS",
-      "x": 66,
-      "y": 408,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-9b",
-      "type": "text",
-      "text": "NUCLEUS",
-      "x": 66,
-      "y": 824,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-10",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 864,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-10b",
-      "type": "text",
-      "text": "CYTOPLASM",
-      "x": 66,
-      "y": 1124,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-11",
-      "type": "text",
-      "text": "EXTRACELLULAR",
-      "x": 66,
-      "y": 1164,
-      "width": 180,
-      "height": 22,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
     }
   ],
   "edges": [
@@ -515,22 +515,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 134,
-        "dy": 13.7
+        "dy": 18.5
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 133.4
+        "dy": 128.5
       },
-      "vertices": [
-        {
-          "x": 688.2,
-          "y": 663.7
-        },
-        {
-          "x": 958.3,
-          "y": 673.4
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": ""
@@ -559,22 +550,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 157.3
+        "dy": 152.5
       },
       "target_anchor": {
         "dx": 134,
-        "dy": 37.6
+        "dy": 42.5
       },
-      "vertices": [
-        {
-          "x": 959.8,
-          "y": 697.3
-        },
-        {
-          "x": 689.7,
-          "y": 687.6
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": ""
@@ -650,7 +632,7 @@
         "dy": 177
       },
       "target_anchor": {
-        "dx": 28.2,
+        "dx": 10.2,
         "dy": -6
       },
       "vertices": [
@@ -659,7 +641,7 @@
           "y": 751.2
         },
         {
-          "x": 1268.2,
+          "x": 1250.2,
           "y": 878.3
         }
       ],
@@ -725,21 +707,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 117.8,
-        "dy": -6
+        "dx": 121.6,
+        "dy": 177
       },
       "target_anchor": {
-        "dx": 10.2,
-        "dy": -6
+        "dx": 6.4,
+        "dy": 177
       },
       "vertices": [
         {
-          "x": 637.8,
-          "y": 902
+          "x": 641.6,
+          "y": 1125
         },
         {
-          "x": 1250.2,
-          "y": 902
+          "x": 1246.4,
+          "y": 1125
         }
       ],
       "evidence": {

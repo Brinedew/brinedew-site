@@ -15,8 +15,8 @@ import {
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=c115f0174752deb7"
-import { matchesFactionColour } from "./pathway-core.js?v=a781a25d00f14740"
+} from "./pathway-router.js?v=bc3a8aa9079853ad"
+import { matchesFactionColour } from "./pathway-core.js?v=bb38b8ad1bf2afa7"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href

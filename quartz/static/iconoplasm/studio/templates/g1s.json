@@ -766,7 +766,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 102,
-        "dy": 117.8
+        "dy": 99.8
       },
       "target_anchor": {
         "dx": 7.7,
@@ -774,12 +774,8 @@
       },
       "vertices": [
         {
-          "x": 744.2,
-          "y": 483.8
-        },
-        {
           "x": 901.7,
-          "y": 568.3
+          "y": 465.8
         }
       ],
       "evidence": {
@@ -798,8 +794,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -809,29 +805,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 19.2,
-        "dy": 134
+        "dx": 102,
+        "dy": 117.8
       },
       "target_anchor": {
-        "dx": 74.9,
-        "dy": -6
+        "dx": 102,
+        "dy": 10.2
       },
       "vertices": [
         {
-          "x": 627.2,
-          "y": 575
+          "x": 861,
+          "y": 483.8
         },
         {
-          "x": 670,
-          "y": 575
-        },
-        {
-          "x": 670,
-          "y": 784
-        },
-        {
-          "x": 652.9,
-          "y": 784
+          "x": 861,
+          "y": 822.2
         }
       ],
       "evidence": {
@@ -975,15 +963,11 @@
       },
       "vertices": [
         {
-          "x": 488.2,
+          "x": 500,
           "y": 275.8
         },
         {
-          "x": 495,
-          "y": 376.2
-        },
-        {
-          "x": 566.3,
+          "x": 500,
           "y": 376.2
         }
       ],
@@ -1093,16 +1077,16 @@
       },
       "vertices": [
         {
-          "x": 528,
+          "x": 523,
           "y": 483.8
         },
         {
-          "x": 528,
-          "y": 545
+          "x": 523,
+          "y": 555
         },
         {
           "x": 776.6,
-          "y": 545
+          "y": 555
         }
       ],
       "evidence": {
@@ -1146,11 +1130,11 @@
         },
         {
           "x": 697,
-          "y": 774
+          "y": 783
         },
         {
           "x": 440.3,
-          "y": 774
+          "y": 783
         }
       ],
       "evidence": {
@@ -1250,11 +1234,11 @@
         },
         {
           "x": 325,
-          "y": 565
+          "y": 575
         },
         {
           "x": 749.7,
-          "y": 565
+          "y": 575
         }
       ],
       "evidence": {
@@ -1294,11 +1278,11 @@
       "vertices": [
         {
           "x": 803.4,
-          "y": 555
+          "y": 565
         },
         {
           "x": 443.2,
-          "y": 555
+          "y": 565
         }
       ],
       "evidence": {
@@ -1338,22 +1322,22 @@
       "vertices": [
         {
           "x": 830.3,
-          "y": 569.8
+          "y": 545
         },
         {
-          "x": 830.3,
-          "y": 417
+          "x": 533,
+          "y": 545
         },
         {
-          "x": 734.3,
-          "y": 321
+          "x": 533,
+          "y": 448.3
         },
         {
-          "x": 528,
-          "y": 321
+          "x": 490,
+          "y": 448.3
         },
         {
-          "x": 489.7,
+          "x": 490,
           "y": 257.8
         }
       ],
@@ -1384,23 +1368,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 8.5,
+        "dx": 50.6,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 27.6,
         "dy": 134
       },
-      "vertices": [
-        {
-          "x": 35.5,
-          "y": 797.5
-        },
-        {
-          "x": 55.8,
-          "y": 797.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Double-strand breaks recruit and activate ATM kinase on chromatin."
@@ -1647,11 +1622,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.8,
+        "dx": 23.8,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 23.8,
         "dy": -6
       },
       "vertices": [],

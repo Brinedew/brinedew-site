@@ -1,354 +1,362 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1310" role="img" aria-label="mTOR Signaling" data-title="mTOR Signaling" data-max-chapter="5">
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .im-col-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:12px;font-weight:700}
+    .im-gene-label{font-size:13.5px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
+  </style>
   <defs>
-    <marker id="im-arr-ochre" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#b4651e"/></marker>
-    <marker id="im-bar-ochre" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b4651e" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-navy" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#26507d"/></marker>
-    <marker id="im-bar-navy" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#26507d" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <clipPath id="im-clip-0"><rect x="50.5" y="140.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-1"><rect x="212.5" y="140.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-2"><rect x="380.5" y="140.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-3"><rect x="596.5" y="84.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-4"><rect x="876.5" y="140.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-5"><rect x="50.5" y="358.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-6"><rect x="212.5" y="358.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-7"><rect x="380.5" y="358.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-8"><rect x="596.5" y="358.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-9"><rect x="50.5" y="600.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-10"><rect x="248.5" y="600.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-11"><rect x="388.5" y="600.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-12"><rect x="606.5" y="600.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-13"><rect x="876.5" y="584.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-14"><rect x="324.5" y="890.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-15"><rect x="324.5" y="1086.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-16"><rect x="572.5" y="890.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-17"><rect x="572.5" y="1086.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-18"><rect x="886.5" y="890.0" width="99" height="132" rx="3"/></clipPath>
+    <marker id="im-arr-26507d" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#26507d"/></marker>
+    <marker id="im-bar-26507d" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#26507d" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-b4651e" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#b4651e"/></marker>
+    <marker id="im-bar-b4651e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b4651e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="51.0" y="140.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="213.0" y="140.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="381.0" y="140.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="597.0" y="84.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="877.0" y="140.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="51.0" y="358.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="213.0" y="358.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="381.0" y="358.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="597.0" y="358.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="51.0" y="600.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="249.0" y="600.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="389.0" y="600.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="607.0" y="600.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="877.0" y="584.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="325.0" y="890.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="325.0" y="1086.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="573.0" y="890.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-17"><rect x="573.0" y="1086.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-18"><rect x="887.0" y="890.0" width="99" height="132" rx="3"/></clipPath>
   </defs>
   <g class="im-bg-layer">
     <rect x="14" y="14" width="506" height="1282" rx="12" fill="#fdf8f0"/>
-    <text data-auto-slot="top-left" x="28" y="37" class="im-col-label" fill="#a85a14" text-anchor="start">PROLIFERATION DRIVE</text>
+    <text x="28" y="37" class="im-col-label" fill="#a85a14" text-anchor="start">PROLIFERATION DRIVE</text>
     <rect x="534" y="14" width="492" height="1282" rx="12" fill="#f3f7fd"/>
-    <text data-auto-slot="top-right" x="1012" y="37" class="im-col-label" fill="#235387" text-anchor="end">TUMOR SUPPRESSION</text>
+    <text data-label-override="true" x="1012" y="37" class="im-col-label" fill="#235387" text-anchor="end">TUMOR SUPPRESSION</text>
   </g>
   <g class="im-terr-layer">
     <rect x="28" y="40" width="144" height="248" rx="10" fill="#f8ecd7"/>
-    <text data-auto-slot="top-left" x="40" y="57" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Nutrient input</text>
+    <text x="40" y="57" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Nutrient input</text>
     <rect x="184" y="40" width="322" height="248" rx="10" fill="#f8ecd7"/>
-    <text data-auto-slot="top-left" x="196" y="57" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Growth input</text>
+    <text x="196" y="57" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Growth input</text>
     <rect x="548" y="40" width="464" height="248" rx="10" fill="#e4eefb"/>
-    <text data-auto-slot="top-left" x="560" y="57" class="im-terr-label" fill="#1e4976" text-anchor="start">Stress input</text>
+    <text x="560" y="57" class="im-terr-label" fill="#1e4976" text-anchor="start">Stress input</text>
     <rect x="28" y="324" width="478" height="198" rx="10" fill="#f8ecd7"/>
-    <text data-auto-slot="top-left" x="40" y="341" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Growth integrator</text>
+    <text x="40" y="341" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Growth integrator</text>
     <rect x="548" y="324" width="464" height="198" rx="10" fill="#e4eefb"/>
-    <text data-auto-slot="top-left" x="560" y="341" class="im-terr-label" fill="#1e4976" text-anchor="start">Clamp</text>
+    <text x="560" y="341" class="im-terr-label" fill="#1e4976" text-anchor="start">Clamp</text>
     <rect x="28" y="560" width="478" height="254" rx="10" fill="#f8ecd7"/>
-    <text data-auto-slot="top-left" x="40" y="577" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Biomass arm</text>
+    <text x="40" y="577" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Biomass arm</text>
     <rect x="548" y="560" width="464" height="254" rx="10" fill="#e4eefb"/>
-    <text data-auto-slot="top-left" x="560" y="577" class="im-terr-label" fill="#1e4976" text-anchor="start">Recycling arm</text>
+    <text x="560" y="577" class="im-terr-label" fill="#1e4976" text-anchor="start">Recycling arm</text>
     <rect x="28" y="860" width="478" height="408" rx="10" fill="#f8ecd7"/>
-    <text data-auto-slot="top-left" x="40" y="877" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Cycle entry</text>
+    <text x="40" y="877" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Cycle entry</text>
     <rect x="548" y="860" width="464" height="408" rx="10" fill="#e4eefb"/>
-    <text data-auto-slot="top-left" x="560" y="877" class="im-terr-label" fill="#1e4976" text-anchor="start">Arrest lock</text>
+    <text x="560" y="877" class="im-terr-label" fill="#1e4976" text-anchor="start">Arrest lock</text>
   </g>
   <g class="im-divider-layer">
-    <line x1="14" y1="840" x2="1026" y2="840" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="844" x2="1026" y2="844" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="843" x2="1026" y2="843" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="847" x2="1026" y2="847" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
   </g>
   <g class="im-edge-layer">
-    <text data-auto-slot="left" x="28" y="833" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
-    <text data-auto-slot="left" x="28" y="856" class="im-comp-label" text-anchor="start">NUCLEUS</text>
-    <g class="im-edge" data-from="RPS6KB1" data-to="receptor_coupling" data-kind="inhibit" data-tip="Damped negative feedback: RPS6KB1 phosphorylates receptor adaptors to cap runaway growth amplification.">
-      <path class="im-edge-hit" d="M 155.5 612.0 L 165.7 612.0 Q 180.5 612.0 180.5 597.2 L 180.5 90.3 Q 180.5 76.0 194.8 76.0 L 206.5 76.0"/>
-      <path class="im-edge-path" d="M 155.5 612.0 L 165.7 612.0 Q 180.5 612.0 180.5 597.2 L 180.5 90.3 Q 180.5 76.0 194.8 76.0 L 206.5 76.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-bar-ochre)"/>
+    <text x="28" y="834" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
+    <text x="28" y="857" class="im-comp-label" text-anchor="start">NUCLEUS</text>
+    <g class="im-edge" data-from="RPS6KB1" data-to="molecule-receptor_coupling" data-kind="inhibit" data-tip="Damped negative feedback: RPS6KB1 phosphorylates receptor adaptors to cap runaway growth amplification.">
+      <path class="im-edge-hit" d="M 156 610.6 L 166.2 610.6 Q 187 610.6 187 589.8 L 187 92.7 Q 187 84.4 195.3 84.4 L 207 84.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 156 610.6 L 166.2 610.6 Q 187 610.6 187 589.8 L 187 92.7 Q 187 84.4 195.3 84.4 L 207 84.4" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="EIF4E" data-to="senescent_sasp" data-kind="activate" data-tip="Sustained cap-dependent translation during cell-cycle arrest converts reversible pause into tissue-aging inflammatory SASP.">
-      <path class="im-edge-hit" d="M 353.5 666.0 L 362.5 666.0 Q 368.0 666.0 368.0 671.5 L 368.0 775.5 Q 368.0 784.5 377.0 784.5 L 691.3 784.5 Q 700.3 784.5 700.3 793.5 L 700.3 947.0 Q 700.3 956.0 709.3 956.0 L 726.0 956.0"/>
-      <path class="im-edge-path" d="M 353.5 666.0 L 362.5 666.0 Q 368.0 666.0 368.0 671.5 L 368.0 775.5 Q 368.0 784.5 377.0 784.5 L 691.3 784.5 Q 700.3 784.5 700.3 793.5 L 700.3 947.0 Q 700.3 956.0 709.3 956.0 L 726.0 956.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="EIF4E" data-to="molecule-senescent_sasp" data-kind="activate" data-tip="Sustained cap-dependent translation during cell-cycle arrest converts reversible pause into tissue-aging inflammatory SASP.">
+      <path class="im-edge-hit" d="M 354 721.4 L 364.2 721.4 Q 368.5 721.4 368.5 725.7 L 368.5 789 Q 368.5 819 398.5 819 L 670.5 819 Q 700.5 819 700.5 849 L 700.5 933.8 Q 700.5 947.6 714.3 947.6 L 726 947.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 354 721.4 L 364.2 721.4 Q 368.5 721.4 368.5 725.7 L 368.5 789 Q 368.5 819 398.5 819 L 670.5 819 Q 700.5 819 700.5 849 L 700.5 933.8 Q 700.5 947.6 714.3 947.6 L 726 947.6" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="dna_replication" data-to="dna_lesions" data-kind="activate" data-tip="Each round of DNA copying fixes transient lesions into permanent somatic mutations and replication stress.">
-      <path class="im-edge-hit" d="M 130.0 1175.0 L 130.0 1209.2 L 130.0 1227.8 Q 130.0 1245.0 147.2 1245.0 L 883.5 1245.0 Q 900.0 1245.0 900.0 1228.5 L 900.0 1210.7 L 900.0 1175.0"/>
-      <path class="im-edge-path" d="M 130.0 1175.0 L 130.0 1209.2 L 130.0 1227.8 Q 130.0 1245.0 147.2 1245.0 L 883.5 1245.0 Q 900.0 1245.0 900.0 1228.5 L 900.0 1210.7 L 900.0 1175.0" stroke="#b4651e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="molecule-dna_replication" data-to="molecule-dna_lesions" data-kind="activate" data-tip="Each round of DNA copying fixes transient lesions into permanent somatic mutations and replication stress.">
+      <path class="im-edge-hit" d="M 168.1 1175 L 168.1 1209.2 L 168.1 1230.9 Q 168.1 1251 188.2 1251 L 883.7 1251 Q 903 1251 903 1231.7 L 903 1210.7 L 903 1175" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 168.1 1175 L 168.1 1209.2 L 168.1 1230.9 Q 168.1 1251 188.2 1251 L 883.7 1251 Q 903 1251 903 1231.7 L 903 1210.7 L 903 1175" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="amino_acids" data-to="RRAGA" data-kind="activate" data-tip="Abundant local amino acids load RRAGA with GTP on the outer lysosomal membrane.">
-      <path class="im-edge-hit" d="M 100.0 97.0 L 100.0 134.0"/>
-      <path class="im-edge-path" d="M 100.0 97.0 L 100.0 134.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="molecule-amino_acids" data-to="RRAGA" data-kind="activate" data-tip="Abundant local amino acids load RRAGA with GTP on the outer lysosomal membrane.">
+      <path class="im-edge-hit" d="M 100.5 97 L 100.5 134" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 100.5 97 L 100.5 134" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="RRAGA" data-to="RPTOR" data-kind="activate" data-tip="GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface.">
-      <path class="im-edge-hit" d="M 155.5 248.0 L 166.5 248.0 L 166.5 370.0 L 155.5 370.0"/>
-      <path class="im-edge-path" d="M 155.5 248.0 L 166.5 248.0 L 166.5 370.0 L 155.5 370.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="RRAGA" data-to="RPTOR" data-kind="activate" data-tip="GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface.">
+      <path class="im-edge-hit" d="M 156 261.4 L 166.2 261.4 Q 167 261.4 167 262.2 L 167 368.6 L 156 368.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 156 261.4 L 166.2 261.4 Q 167 261.4 167 262.2 L 167 368.6 L 156 368.6" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="RPTOR" data-to="MTOR" data-kind="activate" data-tip="RPTOR assembles the mTORC1 complex and presents downstream substrates to MTOR's catalytic cleft.">
-      <path class="im-edge-hit" d="M 155.5 424.0 L 206.5 424.0"/>
-    <path class="im-edge-halo" d="M 173.5 424 L 187.5 424" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-    <path class="im-edge-path" d="M 155.5 424.0 L 206.5 424.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="RPTOR" data-to="MTOR" data-kind="activate" data-tip="RPTOR assembles the mTORC1 complex and presents downstream substrates to MTOR's catalytic cleft.">
+      <path class="im-edge-hit" d="M 156 424 L 207 424" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 180 424 L 194 424" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 156 424 L 207 424" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="receptor_coupling" data-to="PIK3CA" data-kind="activate" data-tip="Phosphorylated receptor adaptors recruit and relieve autoinhibition on PIK3CA at the plasma membrane.">
-      <path class="im-edge-hit" d="M 262.0 97.0 L 262.0 134.0"/>
-      <path class="im-edge-path" d="M 262.0 97.0 L 262.0 134.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="molecule-receptor_coupling" data-to="PIK3CA" data-kind="activate" data-tip="Phosphorylated receptor adaptors recruit and relieve autoinhibition on PIK3CA at the plasma membrane.">
+      <path class="im-edge-hit" d="M 262.5 97 L 262.5 134" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 262.5 97 L 262.5 134" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="PIK3CA" data-to="pip2_pip3" data-kind="activate" data-tip="PIK3CA phosphorylates membrane PIP2 into active PIP3 to establish a local recruitment patch.">
-      <path class="im-edge-hit" d="M 317.5 206.0 L 327.7 206.0 Q 344.8 206.0 344.8 188.9 L 344.8 91.5 Q 344.8 76.0 360.3 76.0 L 372.0 76.0"/>
-      <path class="im-edge-path" d="M 317.5 206.0 L 327.7 206.0 Q 344.8 206.0 344.8 188.9 L 344.8 91.5 Q 344.8 76.0 360.3 76.0 L 372.0 76.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="PIK3CA" data-to="molecule-pip2_pip3" data-kind="activate" data-tip="PIK3CA phosphorylates membrane PIP2 into active PIP3 to establish a local recruitment patch.">
+      <path class="im-edge-hit" d="M 318 150.6 L 328.2 150.6 Q 345 150.6 345 133.8 L 345 99.7 Q 345 84.4 360.3 84.4 L 372 84.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 318 150.6 L 328.2 150.6 Q 345 150.6 345 133.8 L 345 99.7 Q 345 84.4 360.3 84.4 L 372 84.4" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="pip2_pip3" data-to="AKT1" data-kind="activate" data-tip="Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation.">
-      <path class="im-edge-hit" d="M 430.0 97.0 L 430.0 134.0"/>
-      <path class="im-edge-path" d="M 430.0 97.0 L 430.0 134.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="molecule-pip2_pip3" data-to="AKT1" data-kind="activate" data-tip="Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation.">
+      <path class="im-edge-hit" d="M 430.3 97 L 430.3 134" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 430.3 97 L 430.3 134" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="PTEN" data-to="pip2_pip3" data-kind="inhibit" data-tip="PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent.">
-      <path class="im-edge-hit" d="M 590.5 150.0 L 580.3 150.0 Q 556.3 150.0 546.6 128.0 L 533.4 98.0 Q 523.7 76.0 499.7 76.0 L 488.0 76.0"/>
-      <path class="im-edge-path" d="M 590.5 150.0 L 580.3 150.0 Q 556.3 150.0 546.6 128.0 L 533.4 98.0 Q 523.7 76.0 499.7 76.0 L 488.0 76.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    <g class="im-edge" data-from="PTEN" data-to="molecule-pip2_pip3" data-kind="inhibit" data-tip="PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent.">
+      <path class="im-edge-hit" d="M 604.9 78 L 604.9 67.8 Q 604.9 67 604.1 67 L 488 67" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 604.9 78 L 604.9 67.8 Q 604.9 67 604.1 67 L 488 67" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-  <g class="im-edge" data-from="AKT1" data-to="TSC2" data-kind="inhibit" data-tip="Active AKT1 phosphorylates TSC2 and evicts it from the lysosome, freeing RHEB to load GTP.">
-      <path class="im-edge-hit" d="M 485.5 206.0 L 495.7 206.0 Q 519.7 206.0 524.7 229.5 L 549.8 346.5 Q 554.8 370.0 578.8 370.0 L 590.5 370.0"/>
-      <path class="im-edge-path" d="M 485.5 206.0 L 495.7 206.0 Q 519.7 206.0 524.7 229.5 L 549.8 346.5 Q 554.8 370.0 578.8 370.0 L 590.5 370.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+    <g class="im-edge" data-from="AKT1" data-to="TSC2" data-kind="inhibit" data-tip="Active AKT1 phosphorylates TSC2 and evicts it from the lysosome, freeing RHEB to load GTP.">
+      <path class="im-edge-hit" d="M 486 261.4 L 496.2 261.4 Q 520.2 261.4 527.7 284.2 L 547.8 345.8 Q 555.3 368.6 579.3 368.6 L 591 368.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 486 261.4 L 496.2 261.4 Q 520.2 261.4 527.7 284.2 L 547.8 345.8 Q 555.3 368.6 579.3 368.6 L 591 368.6" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="amp_atp" data-to="PRKAA1" data-kind="activate" data-tip="Elevated AMP-to-ATP ratios allosterically activate PRKAA1 to enforce metabolic restraint.">
-      <path class="im-edge-hit" d="M 926.0 97.0 L 926.0 134.0"/>
-      <path class="im-edge-path" d="M 926.0 97.0 L 926.0 134.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="molecule-amp_atp" data-to="PRKAA1" data-kind="activate" data-tip="Elevated AMP-to-ATP ratios allosterically activate PRKAA1 to enforce metabolic restraint.">
+      <path class="im-edge-hit" d="M 926.3 97 L 926.3 134" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 926.3 97 L 926.3 134" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="PRKAA1" data-to="TSC2" data-kind="activate" data-tip="PRKAA1 phosphorylates TSC2 at activating sites to tighten its lysosomal GAP clamp on RHEB.">
-      <path class="im-edge-hit" d="M 890.0 278.0 L 890.0 288.2 Q 890.0 312.2 867.6 320.7 L 759.6 361.5 Q 737.2 370.0 713.2 370.0 L 701.5 370.0"/>
-      <path class="im-edge-path" d="M 890.0 278.0 L 890.0 288.2 Q 890.0 312.2 867.6 320.7 L 759.6 361.5 Q 737.2 370.0 713.2 370.0 L 701.5 370.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="PRKAA1" data-to="TSC2" data-kind="activate" data-tip="PRKAA1 phosphorylates TSC2 at activating sites to tighten its lysosomal GAP clamp on RHEB.">
+      <path class="im-edge-hit" d="M 882 278 L 882 288.2 Q 882 312.2 859.6 320.9 L 760.1 359.9 Q 737.7 368.6 713.7 368.6 L 702 368.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 882 278 L 882 288.2 Q 882 312.2 859.6 320.9 L 760.1 359.9 Q 737.7 368.6 713.7 368.6 L 702 368.6" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="PRKAA1" data-to="RPTOR" data-kind="inhibit" data-tip="PRKAA1 directly phosphorylates RPTOR to shut down MTOR under energy stress even if TSC2 is lost.">
-      <path class="im-edge-hit" d="M 870.5 206.0 L 758.6 206.0 Q 728.6 206.0 728.6 236.0 L 728.6 288.0 Q 728.6 318.0 698.6 318.0 L 225.5 318.0 Q 195.5 318.0 195.5 348.0 L 195.5 359.7 Q 195.5 388.0 167.2 388.0 L 155.5 388.0"/>
-    <path class="im-edge-halo" d="M 187 383.3 L 174 388.4" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-    <path class="im-edge-halo" d="M 550.7 318 L 536.7 318" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-    <path class="im-edge-path" d="M 870.5 206.0 L 758.6 206.0 Q 728.6 206.0 728.6 236.0 L 728.6 288.0 Q 728.6 318.0 698.6 318.0 L 225.5 318.0 Q 195.5 318.0 195.5 348.0 L 195.5 359.7 Q 195.5 388.0 167.2 388.0 L 155.5 388.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    <g class="im-edge" data-from="PRKAA1" data-to="RPTOR" data-kind="inhibit" data-tip="PRKAA1 directly phosphorylates RPTOR to shut down MTOR under energy stress even if TSC2 is lost.">
+      <path class="im-edge-hit" d="M 871 261.4 L 708.1 261.4 Q 678.5 261.4 678.5 291 L 678.5 293.4 Q 678.5 323 648.9 323 L 207 323 Q 177 323 177 353 L 177 377.7 Q 177 387 167.7 387 L 156 387" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 192.9 324.6 L 181.1 332.2" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 547.4 323 L 533.4 323" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 871 261.4 L 708.1 261.4 Q 678.5 261.4 678.5 291 L 678.5 293.4 Q 678.5 323 648.9 323 L 207 323 Q 177 323 177 353 L 177 377.7 Q 177 387 167.7 387 L 156 387" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-  <g class="im-edge" data-from="PRKAA1" data-to="ULK1" data-kind="activate" data-tip="PRKAA1 directly phosphorylates ULK1 on activating serines to launch autophagosome nucleation.">
-      <path class="im-edge-hit" d="M 962.0 278.0 L 962.0 578.0"/>
-      <path class="im-edge-path" d="M 962.0 278.0 L 962.0 578.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="PRKAA1" data-to="ULK1" data-kind="activate" data-tip="PRKAA1 directly phosphorylates ULK1 on activating serines to launch autophagosome nucleation.">
+      <path class="im-edge-hit" d="M 970.1 278 L 970.1 578" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 970.1 278 L 970.1 578" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="TSC2" data-to="RHEB" data-kind="inhibit" data-tip="TSC2 accelerates GTP hydrolysis on RHEB, keeping the lysosomal growth switch clamped OFF.">
-      <path class="im-edge-hit" d="M 590.5 424.0 L 485.5 424.0"/>
-      <path class="im-edge-path" d="M 590.5 424.0 L 485.5 424.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    <g class="im-edge" data-from="TSC2" data-to="RHEB" data-kind="inhibit" data-tip="TSC2 accelerates GTP hydrolysis on RHEB, keeping the lysosomal growth switch clamped OFF.">
+      <path class="im-edge-hit" d="M 591 424 L 486 424" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 591 424 L 486 424" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-  <g class="im-edge" data-from="RHEB" data-to="MTOR" data-kind="activate" data-tip="GTP-bound RHEB contacts lysosome-docked MTOR to twist its catalytic cleft open.">
-      <path class="im-edge-hit" d="M 374.5 406.0 L 317.5 406.0"/>
-      <path class="im-edge-path" d="M 374.5 406.0 L 317.5 406.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="RHEB" data-to="MTOR" data-kind="activate" data-tip="GTP-bound RHEB contacts lysosome-docked MTOR to twist its catalytic cleft open.">
+      <path class="im-edge-hit" d="M 375 424 L 318 424" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 375 424 L 318 424" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="MTOR" data-to="RPS6KB1" data-kind="activate" data-tip="Active MTOR phosphorylates RPS6KB1 to drive ribosome production and upward negative feedback.">
-      <path class="im-edge-hit" d="M 226.0 496.0 L 226.0 606.0 Q 226.0 636.0 196.0 636.0 L 155.5 636.0"/>
-    <path class="im-edge-path" d="M 226.0 496.0 L 226.0 606.0 Q 226.0 636.0 196.0 636.0 L 155.5 636.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="MTOR" data-to="RPS6KB1" data-kind="activate" data-tip="Active MTOR phosphorylates RPS6KB1 to drive ribosome production and upward negative feedback.">
+      <path class="im-edge-hit" d="M 218 496 L 218 506.2 Q 218 530.2 211.8 553.4 L 197.9 605.8 Q 191.7 629 167.7 629 L 156 629" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 218 496 L 218 506.2 Q 218 530.2 211.8 553.4 L 197.9 605.8 Q 191.7 629 167.7 629 L 156 629" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="MTOR" data-to="EIF4EBP1" data-kind="inhibit" data-tip="MTOR hyperphosphorylates EIF4EBP1, forcing it to release EIF4E for cap-dependent translation.">
-      <path class="im-edge-hit" d="M 298.0 496.0 L 298.0 526.0 Q 298.0 556.0 328.0 556.0 L 393.7 556.0 Q 420.0 556.0 420.0 582.3 L 420.0 594.0"/>
-      <path class="im-edge-path" d="M 298.0 496.0 L 298.0 526.0 Q 298.0 556.0 328.0 556.0 L 393.7 556.0 Q 420.0 556.0 420.0 582.3 L 420.0 594.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+    <g class="im-edge" data-from="MTOR" data-to="EIF4EBP1" data-kind="inhibit" data-tip="MTOR hyperphosphorylates EIF4EBP1, forcing it to release EIF4E for cap-dependent translation.">
+      <path class="im-edge-hit" d="M 307.1 496 L 307.1 527.7 Q 307.1 557.7 337.1 557.7 L 372.3 557.7 Q 396.9 557.7 396.9 582.3 L 396.9 594" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 307.1 496 L 307.1 527.7 Q 307.1 557.7 337.1 557.7 L 372.3 557.7 Q 396.9 557.7 396.9 582.3 L 396.9 594" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="EIF4EBP1" data-to="EIF4E" data-kind="inhibit" data-tip="Unphosphorylated EIF4EBP1 binds and clamps EIF4E shut to restrain proliferative and SASP translation.">
-      <path class="im-edge-hit" d="M 382.5 648.0 L 353.5 648.0"/>
-      <path class="im-edge-path" d="M 382.5 648.0 L 353.5 648.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+    <g class="im-edge" data-from="EIF4EBP1" data-to="EIF4E" data-kind="inhibit" data-tip="Unphosphorylated EIF4EBP1 binds and clamps EIF4E shut to restrain proliferative and SASP translation.">
+      <path class="im-edge-hit" d="M 383 666 L 354 666" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 383 666 L 354 666" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="MTOR" data-to="TFEB" data-kind="inhibit" data-tip="MTOR phosphorylates TFEB at the lysosome to strand it outside the nucleus and suppress lysosome biogenesis.">
-      <path class="im-edge-hit" d="M 317.5 442.0 L 327.7 442.0 Q 340.5 442.0 340.5 454.8 L 340.5 514.7 Q 340.5 544.7 370.5 544.7 L 513.6 544.7 Q 547.0 544.7 555.5 577.0 L 558.7 588.8 Q 564.8 612.0 588.8 612.0 L 600.5 612.0"/>
-      <path class="im-edge-path" d="M 317.5 442.0 L 327.7 442.0 Q 340.5 442.0 340.5 454.8 L 340.5 514.7 Q 340.5 544.7 370.5 544.7 L 513.6 544.7 Q 547.0 544.7 555.5 577.0 L 558.7 588.8 Q 564.8 612.0 588.8 612.0 L 600.5 612.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+    <g class="im-edge" data-from="MTOR" data-to="TFEB" data-kind="inhibit" data-tip="MTOR phosphorylates TFEB at the lysosome to strand it outside the nucleus and suppress lysosome biogenesis.">
+      <path class="im-edge-hit" d="M 318 479.4 L 328.2 479.4 Q 341.5 479.4 341.5 492.7 L 341.5 517.7 Q 341.5 547.7 371.5 547.7 L 517.5 547.7 Q 547.5 547.7 547.5 577.7 L 547.5 580.6 Q 547.5 610.6 577.5 610.6 L 601 610.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 318 479.4 L 328.2 479.4 Q 341.5 479.4 341.5 492.7 L 341.5 517.7 Q 341.5 547.7 371.5 547.7 L 517.5 547.7 Q 547.5 547.7 547.5 577.7 L 547.5 580.6 Q 547.5 610.6 577.5 610.6 L 601 610.6" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="MTOR" data-to="ULK1" data-kind="inhibit" data-tip="MTOR places an inhibitory phosphate on ULK1 so autophagy cannot run concurrently with biomass growth.">
-      <path class="im-edge-hit" d="M 317.5 424.0 L 327.7 424.0 Q 351.5 424.0 351.5 447.8 L 351.5 503.7 Q 351.5 533.7 381.5 533.7 L 860.0 533.7 Q 890.0 533.7 890.0 563.7 L 890.0 578.0"/>
-      <path class="im-edge-path" d="M 317.5 424.0 L 327.7 424.0 Q 351.5 424.0 351.5 447.8 L 351.5 503.7 Q 351.5 533.7 381.5 533.7 L 860.0 533.7 Q 890.0 533.7 890.0 563.7 L 890.0 578.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+    <g class="im-edge" data-from="MTOR" data-to="ULK1" data-kind="inhibit" data-tip="MTOR places an inhibitory phosphate on ULK1 so autophagy cannot run concurrently with biomass growth.">
+      <path class="im-edge-hit" d="M 318 461 L 328.2 461 Q 351.5 461 351.5 484.3 L 351.5 507.7 Q 351.5 537.7 381.5 537.7 L 856.3 537.7 Q 884.9 537.7 884.9 566.3 L 884.9 578" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 318 461 L 328.2 461 Q 351.5 461 351.5 484.3 L 351.5 507.7 Q 351.5 537.7 381.5 537.7 L 856.3 537.7 Q 884.9 537.7 884.9 566.3 L 884.9 578" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="RPS6KB1" data-to="g1_biomass" data-kind="activate" data-tip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold.">
-      <path class="im-edge-hit" d="M 136.0 738.0 L 136.0 748.2 Q 136.0 772.2 140.0 795.9 L 153.0 873.6 Q 157.0 897.3 157.0 921.3 L 157.0 933.0"/>
-      <path class="im-edge-path" d="M 136.0 738.0 L 136.0 748.2 Q 136.0 772.2 140.0 795.9 L 153.0 873.6 Q 157.0 897.3 157.0 921.3 L 157.0 933.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="RPS6KB1" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold.">
+      <path class="im-edge-hit" d="M 136.1 738 L 136.1 933" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 136.1 738 L 136.1 933" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="EIF4E" data-to="g1_biomass" data-kind="activate" data-tip="Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression.">
-      <path class="im-edge-hit" d="M 242.5 666.0 L 232.3 666.0 Q 208.3 666.0 204.9 689.8 L 178.4 873.5 Q 175.0 897.3 175.0 921.3 L 175.0 933.0"/>
-      <path class="im-edge-path" d="M 242.5 666.0 L 232.3 666.0 Q 208.3 666.0 204.9 689.8 L 178.4 873.5 Q 175.0 897.3 175.0 921.3 L 175.0 933.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="EIF4E" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression.">
+      <path class="im-edge-hit" d="M 243 721.4 L 232.8 721.4 Q 208.8 721.4 203.9 744.9 L 176.9 873.8 Q 172 897.3 172 921.3 L 172 933" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 243 721.4 L 232.8 721.4 Q 208.8 721.4 203.9 744.9 L 176.9 873.8 Q 172 897.3 172 921.3 L 172 933" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="ULK1" data-to="autophagy" data-kind="activate" data-tip="Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates.">
-      <path class="im-edge-hit" d="M 890.0 722.0 L 890.0 772.0"/>
-      <path class="im-edge-path" d="M 890.0 722.0 L 890.0 772.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="ULK1" data-to="molecule-autophagy" data-kind="activate" data-tip="Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates.">
+      <path class="im-edge-hit" d="M 902.3 722 L 902.3 772" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 902.3 722 L 902.3 772" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="TFEB" data-to="lysosome_genes" data-kind="activate" data-tip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery.">
-      <path class="im-edge-hit" d="M 711.5 666.0 L 721.7 666.0 Q 745.7 666.0 746.6 690.0 L 752.0 829.3 L 752.0 865.0"/>
-      <path class="im-edge-path" d="M 711.5 666.0 L 721.7 666.0 Q 745.7 666.0 746.6 690.0 L 752.0 829.3 L 752.0 865.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="TFEB" data-to="molecule-lysosome_genes" data-kind="activate" data-tip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery.">
+      <path class="im-edge-hit" d="M 712 721.4 L 722.2 721.4 Q 746.2 721.4 748.2 745.3 L 753 805.4 Q 755 829.3 755 853.3 L 755 865" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 712 721.4 L 722.2 721.4 Q 746.2 721.4 748.2 745.3 L 753 805.4 Q 755 829.3 755 853.3 L 755 865" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="g1_biomass" data-to="CDK4" data-kind="activate" data-tip="Accumulated D-type cyclins and G1 mass assemble and activate nuclear CDK4 complexes.">
-      <path class="im-edge-hit" d="M 204.0 956.0 L 318.5 956.0"/>
-      <path class="im-edge-path" d="M 204.0 956.0 L 318.5 956.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="molecule-g1_biomass" data-to="CDK4" data-kind="activate" data-tip="Accumulated D-type cyclins and G1 mass assemble and activate nuclear CDK4 complexes.">
+      <path class="im-edge-hit" d="M 204 956 L 319 956" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 204 956 L 319 956" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="CDK4" data-to="RB1" data-kind="inhibit" data-tip="Active CDK4 phosphorylates RB1, dismantling its pocket-domain clamp over E2F1.">
-      <path class="im-edge-hit" d="M 429.5 956.0 L 439.7 956.0 Q 463.7 956.0 474.0 977.7 L 520.5 1076.3 Q 530.8 1098.0 554.8 1098.0 L 566.5 1098.0"/>
-      <path class="im-edge-path" d="M 429.5 956.0 L 439.7 956.0 Q 463.7 956.0 474.0 977.7 L 520.5 1076.3 Q 530.8 1098.0 554.8 1098.0 L 566.5 1098.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-bar-ochre)"/>
+    <g class="im-edge" data-from="CDK4" data-to="RB1" data-kind="inhibit" data-tip="Active CDK4 phosphorylates RB1, dismantling its pocket-domain clamp over E2F1.">
+      <path class="im-edge-hit" d="M 430 1011.4 L 440.2 1011.4 Q 464.2 1011.4 479 1030.3 L 516.5 1077.7 Q 531.3 1096.6 555.3 1096.6 L 567 1096.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 430 1011.4 L 440.2 1011.4 Q 464.2 1011.4 479 1030.3 L 516.5 1077.7 Q 531.3 1096.6 555.3 1096.6 L 567 1096.6" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="RB1" data-to="E2F1" data-kind="inhibit" data-tip="Hypophosphorylated RB1 sequesters E2F1 to lock quiescent cells out of S-phase replication.">
-      <path class="im-edge-hit" d="M 566.5 1152.0 L 429.5 1152.0"/>
-      <path class="im-edge-path" d="M 566.5 1152.0 L 429.5 1152.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    <g class="im-edge" data-from="RB1" data-to="E2F1" data-kind="inhibit" data-tip="Hypophosphorylated RB1 sequesters E2F1 to lock quiescent cells out of S-phase replication.">
+      <path class="im-edge-hit" d="M 567 1152 L 430 1152" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 567 1152 L 430 1152" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-  <g class="im-edge" data-from="E2F1" data-to="dna_replication" data-kind="activate" data-tip="Free E2F1 transcribes S-phase polymerases and nucleotide enzymes, committing the cell to genome copying.">
-      <path class="im-edge-hit" d="M 318.5 1152.0 L 204.0 1152.0"/>
-      <path class="im-edge-path" d="M 318.5 1152.0 L 204.0 1152.0" stroke="#b4651e" stroke-width="2" marker-end="url(#im-arr-ochre)"/>
+    <g class="im-edge" data-from="E2F1" data-to="molecule-dna_replication" data-kind="activate" data-tip="Free E2F1 transcribes S-phase polymerases and nucleotide enzymes, committing the cell to genome copying.">
+      <path class="im-edge-hit" d="M 319 1152 L 204 1152" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 319 1152 L 204 1152" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-  <g class="im-edge" data-from="dna_lesions" data-to="TP53" data-kind="activate" data-tip="DNA double-strand breaks and replication stress stabilize and activate nuclear TP53.">
-      <path class="im-edge-hit" d="M 972.0 1129.0 L 972.0 1028.0"/>
-      <path class="im-edge-path" d="M 972.0 1129.0 L 972.0 1028.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="molecule-dna_lesions" data-to="TP53" data-kind="activate" data-tip="DNA double-strand breaks and replication stress stabilize and activate nuclear TP53.">
+      <path class="im-edge-hit" d="M 912.3 1129 L 912.3 1028" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 912.3 1129 L 912.3 1028" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages.">
-      <path class="im-edge-hit" d="M 880.5 1010.0 L 677.5 1010.0"/>
-      <path class="im-edge-path" d="M 880.5 1010.0 L 677.5 1010.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages.">
+      <path class="im-edge-hit" d="M 892 1028 L 892 1038.2 Q 892 1039 891.2 1039 L 667.1 1039 L 667.1 1028" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 892 1028 L 892 1038.2 Q 892 1039 891.2 1039 L 667.1 1039 L 667.1 1028" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-  <g class="im-edge" data-from="CDKN1A" data-to="CDK4" data-kind="inhibit" data-tip="CDKN1A binds and inhibits CDK4, locking RB1 active and shutting the cell cycle down.">
-      <path class="im-edge-hit" d="M 566.5 938.0 L 429.5 938.0"/>
-      <path class="im-edge-path" d="M 566.5 938.0 L 429.5 938.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-bar-navy)"/>
+    <g class="im-edge" data-from="CDKN1A" data-to="CDK4" data-kind="inhibit" data-tip="CDKN1A binds and inhibits CDK4, locking RB1 active and shutting the cell cycle down.">
+      <path class="im-edge-hit" d="M 567 956 L 430 956" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 567 956 L 430 956" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-  <g class="im-edge" data-from="CDKN1A" data-to="senescent_sasp" data-kind="activate" data-tip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP.">
-      <path class="im-edge-hit" d="M 677.5 992.0 L 747.5 992.0 Q 752.0 992.0 752.0 987.5 L 752.0 977.0"/>
-      <path class="im-edge-path" d="M 677.5 992.0 L 747.5 992.0 Q 752.0 992.0 752.0 987.5 L 752.0 977.0" stroke="#26507d" stroke-width="2" marker-end="url(#im-arr-navy)"/>
+    <g class="im-edge" data-from="CDKN1A" data-to="molecule-senescent_sasp" data-kind="activate" data-tip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP.">
+      <path class="im-edge-hit" d="M 678 988 L 712.2 988 L 756.6 988 L 756.6 977" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 678 988 L 712.2 988 L 756.6 988 L 756.6 977" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
   </g>
   <g class="im-node-layer">
     <g class="im-node" data-id="RRAGA" data-kind="gene" data-label="RRAGA" data-tone-color="#8a4b0f" data-chapter="2" data-tip="Lysosomal Rag GTPase that loads GTP upon amino acid sufficiency to capture RPTOR at the organelle surface.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/35/359202291bda6e5131083cc843da216ea39c60c0af4f9306369448a6cb16c2ea/small.webp" x="50.5" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="RRAGA"/>
+        <image href="https://img.brinedew.bio/portraits/v1/35/359202291bda6e5131083cc843da216ea39c60c0af4f9306369448a6cb16c2ea/small.webp" x="51.0" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="RRAGA"/>
       </g>
-      <text x="100.0" y="287.5" class="im-gene-label">RRAGA</text>
+      <text x="100.5" y="287.5" class="im-gene-label">RRAGA</text>
     </g>
     <g class="im-node" data-id="PIK3CA" data-kind="gene" data-label="PIK3CA" data-tone-color="#8a4b0f" data-chapter="3" data-tip="Catalytic lipid kinase that phosphorylates PIP2 into PIP3 at the plasma membrane when systemic growth cues arrive.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/14/1412ac9a03035d26e58b97d2ddfb4c12fc46810d974de62ee65e61ef72db4dac/small.webp" x="212.5" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="PIK3CA"/>
+        <image href="https://img.brinedew.bio/portraits/v1/14/1412ac9a03035d26e58b97d2ddfb4c12fc46810d974de62ee65e61ef72db4dac/small.webp" x="213.0" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="PIK3CA"/>
       </g>
-      <text x="262.0" y="287.5" class="im-gene-label">PIK3CA</text>
+      <text x="262.5" y="287.5" class="im-gene-label">PIK3CA</text>
     </g>
     <g class="im-node" data-id="AKT1" data-kind="gene" data-label="AKT1" data-tone-color="#8a4b0f" data-chapter="3" data-tip="PIP3-recruited growth and survival kinase that phosphorylates and evicts TSC2 from the lysosomal membrane.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/e8/e84e089c390d8d91b4264f4728eeba2422c3d888733022af178df7a504bc4cce/small.webp" x="380.5" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="AKT1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/e8/e84e089c390d8d91b4264f4728eeba2422c3d888733022af178df7a504bc4cce/small.webp" x="381.0" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="AKT1"/>
       </g>
-      <text x="430.0" y="287.5" class="im-gene-label">AKT1</text>
+      <text x="430.5" y="287.5" class="im-gene-label">AKT1</text>
     </g>
     <g class="im-node" data-id="PTEN" data-kind="gene" data-label="PTEN" data-tone-color="#1e4976" data-chapter="3" data-tip="Constitutive tumor-suppressive lipid phosphatase that strips PIP3 back to PIP2 to filter receptor noise and prevent malignancy.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/c8/c8146643b478d449ef45e4810be19c0b2c35fbc2d990d06b9d2e211bcb5e5e7e/small.webp" x="596.5" y="84.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="PTEN"/>
+        <image href="https://img.brinedew.bio/portraits/v1/c8/c8146643b478d449ef45e4810be19c0b2c35fbc2d990d06b9d2e211bcb5e5e7e/small.webp" x="597.0" y="84.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="PTEN"/>
       </g>
-      <text x="646.0" y="231.5" class="im-gene-label">PTEN</text>
+      <text x="646.5" y="231.5" class="im-gene-label">PTEN</text>
     </g>
     <g class="im-node" data-id="PRKAA1" data-kind="gene" data-label="PRKAA1" data-tone-color="#1e4976" data-chapter="3" data-tip="AMPK catalytic energy sensor that activates TSC2, directly silences RPTOR, and phosphorylates ULK1 to initiate autophagy.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/e5/e556f456c020564ef4254ea3a8389eb0d34578e7d32d13f966d0afe0d35dac90/small.webp" x="876.5" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="PRKAA1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/e5/e556f456c020564ef4254ea3a8389eb0d34578e7d32d13f966d0afe0d35dac90/small.webp" x="877.0" y="140.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="PRKAA1"/>
       </g>
-      <text x="926.0" y="287.5" class="im-gene-label">PRKAA1</text>
+      <text x="926.5" y="287.5" class="im-gene-label">PRKAA1</text>
     </g>
     <g class="im-node" data-id="RPTOR" data-kind="gene" data-label="RPTOR" data-tone-color="#8a4b0f" data-chapter="2" data-tip="Scaffold subunit docking MTOR onto lysosomal RRAGA while serving as PRKAA1's direct energy-stress bypass brake.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/a4/a4788c154df394a494016329bbf28768e09c5f68fad0764196dab5559814405e/small.webp" x="50.5" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="RPTOR"/>
+        <image href="https://img.brinedew.bio/portraits/v1/a4/a4788c154df394a494016329bbf28768e09c5f68fad0764196dab5559814405e/small.webp" x="51.0" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="RPTOR"/>
       </g>
-      <text x="100.0" y="505.5" class="im-gene-label">RPTOR</text>
+      <text x="100.5" y="505.5" class="im-gene-label">RPTOR</text>
     </g>
     <g class="im-node" data-id="MTOR" data-kind="gene" data-label="MTOR" data-tone-color="#8a4b0f" data-chapter="2" data-tip="Central coincidence-gated kinase setting the pace of biomass synthesis and somatic replication while suppressing recycling.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/45/458041dc8f3ec39a5ecf867965b71833cf9937793fd648351330f6c5361a815f/small.webp" x="212.5" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="MTOR"/>
+        <image href="https://img.brinedew.bio/portraits/v1/45/458041dc8f3ec39a5ecf867965b71833cf9937793fd648351330f6c5361a815f/small.webp" x="213.0" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="MTOR"/>
       </g>
-      <text x="262.0" y="505.5" class="im-gene-label">MTOR</text>
+      <text x="262.5" y="505.5" class="im-gene-label">MTOR</text>
     </g>
     <g class="im-node" data-id="RHEB" data-kind="gene" data-label="RHEB" data-tone-color="#8a4b0f" data-chapter="2" data-tip="Lysosome-tethered small GTPase that allosterically opens MTOR's kinase domain when bound to GTP.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/64/642a350794e6a4311f386c141d62b603f955470ff6529747611667994dcac3de/small.webp" x="380.5" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="RHEB"/>
+        <image href="https://img.brinedew.bio/portraits/v1/64/642a350794e6a4311f386c141d62b603f955470ff6529747611667994dcac3de/small.webp" x="381.0" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="RHEB"/>
       </g>
-      <text x="430.0" y="505.5" class="im-gene-label">RHEB</text>
+      <text x="430.5" y="505.5" class="im-gene-label">RHEB</text>
     </g>
     <g class="im-node" data-id="TSC2" data-kind="gene" data-label="TSC2" data-tone-color="#1e4976" data-chapter="2" data-tip="Catalytic GAP clamp hydrolyzing RHEB-GTP into inactive RHEB-GDP to hold the growth switch off by default.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/47/47742477c7e740d8cd796dd5421586faf0932d9c8dd9b45f5b5332a4ef70ea2f/small.webp" x="596.5" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="TSC2"/>
+        <image href="https://img.brinedew.bio/portraits/v1/47/47742477c7e740d8cd796dd5421586faf0932d9c8dd9b45f5b5332a4ef70ea2f/small.webp" x="597.0" y="358.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="TSC2"/>
       </g>
-      <text x="646.0" y="505.5" class="im-gene-label">TSC2</text>
+      <text x="646.5" y="505.5" class="im-gene-label">TSC2</text>
     </g>
     <g class="im-node" data-id="RPS6KB1" data-kind="gene" data-label="RPS6KB1" data-tone-color="#8a4b0f" data-chapter="4" data-tip="MTOR effector kinase accelerating ribosome biogenesis for G1 biomass while feeding back to damp receptor coupling.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/df/dfecd720b484d4df030ad44c1b9c5fd8a6626443fe4dda0ec1d72a80ce201d4e/small.webp" x="50.5" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="RPS6KB1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/df/dfecd720b484d4df030ad44c1b9c5fd8a6626443fe4dda0ec1d72a80ce201d4e/small.webp" x="51.0" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="RPS6KB1"/>
       </g>
-      <text x="100.0" y="747.5" class="im-gene-label">RPS6KB1</text>
+      <text x="100.5" y="747.5" class="im-gene-label">RPS6KB1</text>
     </g>
     <g class="im-node" data-id="EIF4E" data-kind="gene" data-label="EIF4E" data-tone-color="#8a4b0f" data-chapter="4" data-tip="Cap-binding translation initiator driving proliferative cyclins and converting arrested cells into inflammatory SASP.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/9a/9a0bf2477afce0370e28809236c400e1671616bf7e129be80e13508204229841/small.webp" x="248.5" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="EIF4E"/>
+        <image href="https://img.brinedew.bio/portraits/v1/9a/9a0bf2477afce0370e28809236c400e1671616bf7e129be80e13508204229841/small.webp" x="249.0" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="EIF4E"/>
       </g>
-      <text x="298.0" y="747.5" class="im-gene-label">EIF4E</text>
+      <text x="298.5" y="747.5" class="im-gene-label">EIF4E</text>
     </g>
     <g class="im-node" data-id="EIF4EBP1" data-kind="gene" data-label="EIF4EBP1" data-tone-color="#8a4b0f" data-chapter="4" data-tip="Midline translational brake sequestering EIF4E until MTOR phosphorylates and releases its grip.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/a8/a88ee9e994e5ee6de7d41697f261628aad993515c523afe9f7a3bfbd044e685c/small.webp" x="388.5" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="EIF4EBP1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/a8/a88ee9e994e5ee6de7d41697f261628aad993515c523afe9f7a3bfbd044e685c/small.webp" x="389.0" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="EIF4EBP1"/>
       </g>
-      <text x="438.0" y="747.5" class="im-gene-label">EIF4EBP1</text>
+      <text x="438.5" y="747.5" class="im-gene-label">EIF4EBP1</text>
     </g>
     <g class="im-node" data-id="TFEB" data-kind="gene" data-label="TFEB" data-tone-color="#1e4976" data-chapter="4" data-tip="Master lysosomal transcription factor trapped in the cytosol by MTOR until metabolic restraint frees nuclear entry.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/bb/bbb74ebed145e0124c8306007d2f6c38df1a16ec1c6219a84961d241809be74b/small.webp" x="606.5" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="TFEB"/>
+        <image href="https://img.brinedew.bio/portraits/v1/bb/bbb74ebed145e0124c8306007d2f6c38df1a16ec1c6219a84961d241809be74b/small.webp" x="607.0" y="600.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="TFEB"/>
       </g>
-      <text x="656.0" y="747.5" class="im-gene-label">TFEB</text>
+      <text x="656.5" y="747.5" class="im-gene-label">TFEB</text>
     </g>
     <g class="im-node" data-id="ULK1" data-kind="gene" data-label="ULK1" data-tone-color="#1e4976" data-chapter="4" data-tip="Autophagy-initiating kinase held silent by MTOR and switched on by PRKAA1 to clear damaged mitochondria.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/a4/a46511b313c18b3b860d7b2bcaf54932b728533d484bb188ccb6e9cf17f47b2f/small.webp" x="876.5" y="584.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="ULK1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/a4/a46511b313c18b3b860d7b2bcaf54932b728533d484bb188ccb6e9cf17f47b2f/small.webp" x="877.0" y="584.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="ULK1"/>
       </g>
-      <text x="926.0" y="731.5" class="im-gene-label">ULK1</text>
+      <text x="926.5" y="731.5" class="im-gene-label">ULK1</text>
     </g>
     <g class="im-node" data-id="CDK4" data-kind="gene" data-label="CDK4" data-tone-color="#8a4b0f" data-chapter="5" data-tip="G1 cyclin-dependent kinase converting biomass momentum into RB1 phosphorylation to unlock S-phase commitment.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp" x="324.5" y="890.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="CDK4"/>
+        <image href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp" x="325.0" y="890.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="CDK4"/>
       </g>
-      <text x="374.0" y="1037.5" class="im-gene-label">CDK4</text>
+      <text x="374.5" y="1037.5" class="im-gene-label">CDK4</text>
     </g>
     <g class="im-node" data-id="E2F1" data-kind="gene" data-label="E2F1" data-tone-color="#8a4b0f" data-chapter="5" data-tip="Proliferative transcription factor freed from RB1 to trigger S-phase DNA replication and fix somatic mutations.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/3a/3a4dc5d71e0606ca46022aac7e836b8b9bc2cab942701f219329180d6c065746/small.webp" x="324.5" y="1086.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="E2F1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/3a/3a4dc5d71e0606ca46022aac7e836b8b9bc2cab942701f219329180d6c065746/small.webp" x="325.0" y="1086.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="E2F1"/>
       </g>
-      <text x="374.0" y="1233.5" class="im-gene-label">E2F1</text>
+      <text x="374.5" y="1233.5" class="im-gene-label">E2F1</text>
     </g>
     <g class="im-node" data-id="CDKN1A" data-kind="gene" data-label="CDKN1A" data-tone-color="#1e4976" data-chapter="5" data-tip="TP53-induced CDK inhibitor (p21) clamping CDK4 shut to stop mutant clones while exposing arrested cells to geroconversion.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp" x="572.5" y="890.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="CDKN1A"/>
+        <image href="https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp" x="573.0" y="890.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="CDKN1A"/>
       </g>
-      <text x="622.0" y="1037.5" class="im-gene-label">CDKN1A</text>
+      <text x="622.5" y="1037.5" class="im-gene-label">CDKN1A</text>
     </g>
     <g class="im-node" data-id="RB1" data-kind="gene" data-label="RB1" data-tone-color="#1e4976" data-chapter="5" data-tip="Pocket tumor suppressor binding and silencing E2F1 across the midline until CDK4 phosphorylates it.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/17/178acfff24131306ee7b5df7c1a99b63e9c629e9f11cb496b87fe5df53c18fe5/small.webp" x="572.5" y="1086.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="RB1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/17/178acfff24131306ee7b5df7c1a99b63e9c629e9f11cb496b87fe5df53c18fe5/small.webp" x="573.0" y="1086.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="RB1"/>
       </g>
-      <text x="622.0" y="1233.5" class="im-gene-label">RB1</text>
+      <text x="622.5" y="1233.5" class="im-gene-label">RB1</text>
     </g>
     <g class="im-node" data-id="TP53" data-kind="gene" data-label="TP53" data-tone-color="#1e4976" data-chapter="5" data-tip="Guardian tumor suppressor sensing replication stress and DNA lesions to transcribe CDKN1A and retire compromised clones.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp" x="886.5" y="890.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="TP53"/>
+        <image href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp" x="887.0" y="890.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="TP53"/>
       </g>
-      <text x="936.0" y="1037.5" class="im-gene-label">TP53</text>
+      <text x="936.5" y="1037.5" class="im-gene-label">TP53</text>
     </g>
-    <g class="im-node" data-id="amino_acids" data-kind="concept" data-label="Amino acids" data-chapter="2" data-tip="Local lysosomal and cytosolic amino acid reserves required to load RRAGA with GTP before growth can launch.">
-      <rect x="50.5" y="61.0" width="99" height="30" rx="15.0" fill="#f3e2c3"/>
-      <text x="100.0" y="80.5" class="im-concept-label" fill="#8a4b0f">Amino acids</text>
+    <g class="im-node" data-id="molecule-amino_acids" data-kind="concept" data-label="Amino acids" data-chapter="2" data-tip="Local lysosomal and cytosolic amino acid reserves required to load RRAGA with GTP before growth can launch.">
+      <rect x="51.0" y="61.0" width="99" height="30" rx="15.0" fill="#f3e2c3"/>
+      <text x="100.5" y="80.5" class="im-concept-label" fill="#8a4b0f">Amino acids</text>
     </g>
-    <g class="im-node" data-id="receptor_coupling" data-kind="concept" data-label="Receptor" data-chapter="3" data-tip="Insulin and growth-factor receptor adaptors translating systemic permission to PIK3CA while receiving RPS6KB1 damped feedback.">
-      <rect x="212.5" y="61.0" width="99" height="30" rx="15.0" fill="#f3e2c3"/>
-      <text x="262.0" y="80.5" class="im-concept-label" fill="#8a4b0f">Receptor</text>
+    <g class="im-node" data-id="molecule-receptor_coupling" data-kind="concept" data-label="Receptor" data-chapter="3" data-tip="Insulin and growth-factor receptor adaptors translating systemic permission to PIK3CA while receiving RPS6KB1 damped feedback.">
+      <rect x="213.0" y="61.0" width="99" height="30" rx="15.0" fill="#f3e2c3"/>
+      <text x="262.5" y="80.5" class="im-concept-label" fill="#8a4b0f">Receptor</text>
     </g>
-    <g class="im-node" data-id="pip2_pip3" data-kind="concept" data-label="PIP2 / PIP3" data-chapter="3" data-tip="Plasma-membrane lipid tug-of-war written into PIP3 by PIK3CA and erased back to PIP2 by PTEN to gate AKT1 recruitment.">
+    <g class="im-node" data-id="molecule-pip2_pip3" data-kind="concept" data-label="PIP2 / PIP3" data-chapter="3" data-tip="Plasma-membrane lipid tug-of-war written into PIP3 by PIK3CA and erased back to PIP2 by PTEN to gate AKT1 recruitment.">
       <rect x="378.0" y="61.0" width="104" height="30" rx="15.0" fill="#f3e2c3"/>
       <text x="430.0" y="80.5" class="im-concept-label" fill="#8a4b0f">PIP2 / PIP3</text>
     </g>
-    <g class="im-node" data-id="amp_atp" data-kind="concept" data-label="AMP / ATP" data-chapter="3" data-tip="Rising cellular energy deficit ratio that switches PRKAA1 on to clamp growth and trigger organelle clearance.">
+    <g class="im-node" data-id="molecule-amp_atp" data-kind="concept" data-label="AMP / ATP" data-chapter="3" data-tip="Rising cellular energy deficit ratio that switches PRKAA1 on to clamp growth and trigger organelle clearance.">
       <rect x="875.0" y="61.0" width="102" height="30" rx="15.0" fill="#d9e7f8"/>
       <text x="926.0" y="80.5" class="im-concept-label" fill="#1e4976">AMP / ATP</text>
     </g>
-    <g class="im-node" data-id="autophagy" data-kind="concept" data-label="Autophagy" data-chapter="4" data-tip="Immediate engulfment of leaking mitochondria and damaged cargo that prevents ROS-driven nuclear DNA lesions.">
+    <g class="im-node" data-id="molecule-autophagy" data-kind="concept" data-label="Autophagy" data-chapter="4" data-tip="Immediate engulfment of leaking mitochondria and damaged cargo that prevents ROS-driven nuclear DNA lesions.">
       <rect x="870.0" y="778.0" width="112" height="32" rx="16.0" fill="#d9e7f8"/>
       <text x="926.0" y="798.5" class="im-concept-label" fill="#1e4976">Autophagy</text>
     </g>
-    <g class="im-node" data-id="lysosome_genes" data-kind="concept" data-label="Lysosomes" data-chapter="4" data-tip="Nuclear transcriptional suite driven by dephosphorylated TFEB to expand lysosomal and hydrolytic recycling capacity.">
+    <g class="im-node" data-id="molecule-lysosome_genes" data-kind="concept" data-label="Lysosomes" data-chapter="4" data-tip="Nuclear transcriptional suite driven by dephosphorylated TFEB to expand lysosomal and hydrolytic recycling capacity.">
       <rect x="729.0" y="871.0" width="118" height="30" rx="15.0" fill="#d9e7f8"/>
       <text x="788.0" y="890.5" class="im-concept-label" fill="#1e4976">Lysosomes</text>
     </g>
-    <g class="im-node" data-id="g1_biomass" data-kind="concept" data-label="G1 biomass" data-chapter="5" data-tip="Accumulated ribosomes, proteins, and D-type cyclins supplying the biosynthetic threshold required to activate CDK4.">
+    <g class="im-node" data-id="molecule-g1_biomass" data-kind="concept" data-label="G1 biomass" data-chapter="5" data-tip="Accumulated ribosomes, proteins, and D-type cyclins supplying the biosynthetic threshold required to activate CDK4.">
       <rect x="80.0" y="939.0" width="118" height="34" rx="17.0" fill="#f3e2c3"/>
       <text x="139.0" y="960.5" class="im-concept-label" fill="#8a4b0f">G1 biomass</text>
     </g>
-    <g class="im-node" data-id="dna_replication" data-kind="concept" data-label="DNA replication" data-chapter="5" data-tip="S-phase genome copying that permanently fixes transient DNA lesions into irreversible somatic mutations.">
+    <g class="im-node" data-id="molecule-dna_replication" data-kind="concept" data-label="DNA replication" data-chapter="5" data-tip="S-phase genome copying that permanently fixes transient DNA lesions into irreversible somatic mutations.">
       <rect x="62.0" y="1135.0" width="136" height="34" rx="17.0" fill="#f3e2c3"/>
       <text x="130.0" y="1156.5" class="im-concept-label" fill="#8a4b0f">DNA replication</text>
     </g>
-    <g class="im-node" data-id="senescent_sasp" data-kind="concept" data-label="SASP" data-chapter="5" data-tip="Irreversible inflammatory secretory state forged when sustained EIF4E translation collides with a locked CDKN1A arrest.">
+    <g class="im-node" data-id="molecule-senescent_sasp" data-kind="concept" data-label="SASP" data-chapter="5" data-tip="Irreversible inflammatory secretory state forged when sustained EIF4E translation collides with a locked CDKN1A arrest.">
       <rect x="732.0" y="941.0" width="112" height="30" rx="15.0" fill="#d9e7f8"/>
       <text x="788.0" y="960.5" class="im-concept-label" fill="#1e4976">SASP</text>
     </g>
-    <g class="im-node" data-id="dna_lesions" data-kind="concept" data-label="DNA lesions" data-chapter="5" data-tip="Replication stress, telomere erosion, and somatic mutation burden that trip nuclear tumor suppression via TP53.">
+    <g class="im-node" data-id="molecule-dna_lesions" data-kind="concept" data-label="DNA lesions" data-chapter="5" data-tip="Replication stress, telomere erosion, and somatic mutation burden that trip nuclear tumor suppression via TP53.">
       <rect x="877.0" y="1135.0" width="118" height="34" rx="17.0" fill="#d9e7f8"/>
       <text x="936.0" y="1156.5" class="im-concept-label" fill="#1e4976">DNA lesions</text>
     </g>

@@ -1,245 +1,261 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1080" role="img" aria-label="Nuclear Envelope &amp; Progeria" data-title="Nuclear Envelope &amp; Progeria" data-max-chapter="6">
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .im-col-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:12px;font-weight:700}
+    .im-gene-label{font-size:13.5px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
+  </style>
   <defs>
-    <marker id="im-arr-teal" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#0f766e"/></marker>
-    <marker id="im-bar-teal" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-rust" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c25934"/></marker>
-    <marker id="im-bar-rust" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c25934" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <clipPath id="im-clip-0"><rect x="222.5" y="88.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-1"><rect x="396.5" y="88.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-2"><rect x="825.5" y="88.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-3"><rect x="48.5" y="310.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-4"><rect x="222.5" y="310.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-5"><rect x="396.5" y="310.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-6"><rect x="570.5" y="310.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-7"><rect x="825.5" y="310.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-8"><rect x="222.5" y="574.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-9"><rect x="396.5" y="574.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-10"><rect x="570.5" y="574.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-11"><rect x="48.5" y="846.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-12"><rect x="222.5" y="846.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-13"><rect x="396.5" y="846.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-14"><rect x="746.5" y="846.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-15"><rect x="900.5" y="846.0" width="99" height="132" rx="3"/></clipPath>
+    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#0f766e"/></marker>
+    <marker id="im-bar-0f766e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-c25934" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c25934"/></marker>
+    <marker id="im-bar-c25934" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c25934" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="223.0" y="88.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="397.0" y="88.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="826.0" y="88.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="49.0" y="310.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="223.0" y="310.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="397.0" y="310.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="571.0" y="310.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="826.0" y="310.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="223.0" y="574.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="397.0" y="574.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="571.0" y="574.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="49.0" y="846.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="223.0" y="846.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="397.0" y="846.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="747.0" y="846.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="901.0" y="846.0" width="99" height="132" rx="3"/></clipPath>
   </defs>
   <g class="im-bg-layer">
     <rect x="14" y="14" width="696" height="1052" rx="12" fill="#f3faf8"/>
-    <text data-auto-slot="top-left" x="28" y="37" class="im-col-label" fill="#0f766e" text-anchor="start">RENEWAL &amp; INTEGRITY</text>
+    <text x="28" y="37" class="im-col-label" fill="#0f766e" text-anchor="start">RENEWAL &amp; INTEGRITY</text>
     <rect x="724" y="14" width="302" height="1052" rx="12" fill="#fdf5f3"/>
-    <text data-auto-slot="top-right" x="1012" y="37" class="im-col-label" fill="#b8432b" text-anchor="end">STRAIN &amp; ARREST</text>
+    <text data-label-override="true" x="1012" y="37" class="im-col-label" fill="#b8432b" text-anchor="end">STRAIN &amp; ARREST</text>
   </g>
   <g class="im-terr-layer">
     <rect x="186" y="66" width="508" height="416" rx="10" fill="#e3f3ef"/>
-    <text data-auto-slot="top-left" x="198" y="83" class="im-terr-label" fill="#0f5e59" text-anchor="start">Shell assembly</text>
+    <text x="198" y="83" class="im-terr-label" fill="#0f5e59" text-anchor="start">Shell assembly</text>
     <rect x="26" y="274" width="146" height="208" rx="10" fill="#e3f3ef"/>
-    <text data-auto-slot="top-left" x="38" y="291" class="im-terr-label" fill="#0f5e59" text-anchor="start">Lineage dock</text>
+    <text x="38" y="291" class="im-terr-label" fill="#0f5e59" text-anchor="start">Lineage dock</text>
     <rect x="186" y="532" width="508" height="212" rx="10" fill="#e3f3ef"/>
-    <text data-auto-slot="top-left" x="198" y="549" class="im-terr-label" fill="#0f5e59" text-anchor="start">Chromatin tether</text>
+    <text x="198" y="549" class="im-terr-label" fill="#0f5e59" text-anchor="start">Chromatin tether</text>
     <rect x="26" y="792" width="504" height="238" rx="10" fill="#e3f3ef"/>
-    <text data-auto-slot="top-left" x="38" y="809" class="im-terr-label" fill="#0f5e59" text-anchor="start">DNA repair</text>
+    <text x="38" y="809" class="im-terr-label" fill="#0f5e59" text-anchor="start">DNA repair</text>
     <rect x="740" y="66" width="270" height="416" rx="10" fill="#fae8e3"/>
-    <text data-auto-slot="top-left" x="752" y="83" class="im-terr-label" fill="#9a3412" text-anchor="start">Force bridge</text>
+    <text x="752" y="83" class="im-terr-label" fill="#9a3412" text-anchor="start">Force bridge</text>
     <rect x="740" y="792" width="270" height="238" rx="10" fill="#fae8e3"/>
-    <text data-auto-slot="top-left" x="752" y="809" class="im-terr-label" fill="#9a3412" text-anchor="start">Damage brake</text>
+    <text x="752" y="809" class="im-terr-label" fill="#9a3412" text-anchor="start">Damage brake</text>
   </g>
   <g class="im-divider-layer">
-    <line x1="14" y1="248" x2="1026" y2="248" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
-    <line x1="14" y1="492" x2="1026" y2="492" stroke="#cbd5e1" stroke-width="1.6"/>
+    <line x1="14" y1="249" x2="1026" y2="249" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="253" x2="1026" y2="253" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="493" x2="1026" y2="493" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="497" x2="1026" y2="497" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
   </g>
   <g class="im-edge-layer">
-    <text data-auto-slot="left" x="28" y="54" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
-    <text data-auto-slot="left" x="28" y="241" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
-    <text data-auto-slot="left" x="28" y="264" class="im-comp-label" text-anchor="start">NUCLEAR ENVELOPE</text>
-    <text data-auto-slot="left" x="28" y="485" class="im-comp-label" text-anchor="start">NUCLEAR ENVELOPE</text>
-    <text data-auto-slot="left" x="28" y="508" class="im-comp-label" text-anchor="start">NUCLEOPLASM</text>
+    <text x="28" y="55" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
+    <text x="28" y="242" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
+    <text x="28" y="265" class="im-comp-label" text-anchor="start">NUCLEAR ENVELOPE</text>
+    <text x="28" y="486" class="im-comp-label" text-anchor="start">NUCLEAR ENVELOPE</text>
+    <text x="28" y="509" class="im-comp-label" text-anchor="start">NUCLEOPLASM</text>
     <g class="im-edge" data-from="FNTB" data-to="LMNA" data-kind="activate" data-tip="FNTB attaches a temporary 15-carbon farnesyl anchor to newly made LMNA.">
-      <path class="im-edge-hit" d="M 327.5 154.0 L 337.7 154.0 Q 365.5 154.0 365.5 181.8 L 365.5 250.9 Q 365.5 272.3 386.9 272.3 L 390.0 272.3 Q 410.0 272.3 410.0 292.3 L 410.0 304.0"/>
-      <path class="im-edge-path" d="M 327.5 154.0 L 337.7 154.0 Q 365.5 154.0 365.5 181.8 L 365.5 250.9 Q 365.5 272.3 386.9 272.3 L 390.0 272.3 Q 410.0 272.3 410.0 292.3 L 410.0 304.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+      <path class="im-edge-hit" d="M 328 209.4 L 338.2 209.4 Q 359.5 209.4 374 225 L 405.6 258.9 Q 418.8 273 418.8 292.3 L 418.8 304" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 328 209.4 L 338.2 209.4 Q 359.5 209.4 374 225 L 405.6 258.9 Q 418.8 273 418.8 292.3 L 418.8 304" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="FNTB" data-to="LMNB1" data-kind="activate" data-tip="FNTB permanently farnesylates LMNB1 to anchor it in the inner nuclear membrane.">
-      <path class="im-edge-hit" d="M 327.5 118.0 L 337.7 118.0 Q 352.0 118.0 352.0 103.7 L 352.0 84.0 Q 352.0 54.0 382.0 54.0 L 554.0 54.0 Q 584.0 54.0 584.0 84.0 L 584.0 304.0"/>
-      <path class="im-edge-path" d="M 327.5 118.0 L 337.7 118.0 Q 352.0 118.0 352.0 103.7 L 352.0 84.0 Q 352.0 54.0 382.0 54.0 L 554.0 54.0 Q 584.0 54.0 584.0 84.0 L 584.0 304.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="FNTB" data-to="LMNB1" data-kind="activate" data-tip="FNTB permanently farnesylates LMNB1 to anchor it in the inner nuclear membrane.">
+      <path class="im-edge-hit" d="M 328 191 L 338.2 191 Q 359.5 191 359.5 169.7 L 359.5 101 Q 359.5 71 389.5 71 L 548.9 71 Q 578.9 71 578.9 101 L 578.9 268.3 L 578.9 304" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 328 191 L 338.2 191 Q 359.5 191 359.5 169.7 L 359.5 101 Q 359.5 71 389.5 71 L 548.9 71 Q 578.9 71 578.9 101 L 578.9 268.3 L 578.9 304" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="ZMPSTE24" data-to="LMNA" data-kind="activate" data-tip="ZMPSTE24 clips the farnesyl tail off prelamin A to release mature, flexible LMNA.">
-      <path class="im-edge-hit" d="M 327.5 358.0 L 390.5 358.0"/>
-      <path class="im-edge-path" d="M 327.5 358.0 L 390.5 358.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="ZMPSTE24" data-to="LMNA" data-kind="activate" data-tip="ZMPSTE24 clips the farnesyl tail off prelamin A to release mature, flexible LMNA.">
+      <path class="im-edge-hit" d="M 328 376 L 391 376" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 328 376 L 391 376" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNA" data-to="SREBF1" data-kind="activate" data-tip="Mature LMNA docks SREBF1 on its folded tail surface to regulate adipogenic transcription.">
-      <path class="im-edge-hit" d="M 390.5 322.0 L 363.5 322.0 Q 354.5 322.0 354.5 313.0 L 354.5 288.0 Q 354.5 279.0 345.5 279.0 L 178.5 279.0 Q 169.5 279.0 169.5 288.0 L 169.5 316.5 Q 169.5 322.0 164.0 322.0 L 153.5 322.0"/>
-      <path class="im-edge-path" d="M 390.5 322.0 L 363.5 322.0 Q 354.5 322.0 354.5 313.0 L 354.5 288.0 Q 354.5 279.0 345.5 279.0 L 178.5 279.0 Q 169.5 279.0 169.5 288.0 L 169.5 316.5 Q 169.5 322.0 164.0 322.0 L 153.5 322.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNA" data-to="SREBF1" data-kind="activate" data-tip="Mature LMNA docks SREBF1 on its folded tail surface to regulate adipogenic transcription.">
+      <path class="im-edge-hit" d="M 404.9 304 L 404.9 293.8 Q 404.9 293 404.1 293 L 140.1 293 L 140.1 304" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 404.9 304 L 404.9 293.8 Q 404.9 293 404.1 293 L 140.1 293 L 140.1 304" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNA" data-to="BANF1" data-kind="activate" data-tip="Mobile mature LMNA is recruited by BANF1 to reinforce nuclear envelope ruptures.">
-      <path class="im-edge-hit" d="M 482.0 448.0 L 482.0 487.0 Q 482.0 517.0 452.0 517.0 L 383.5 517.0 Q 353.5 517.0 353.5 547.0 L 353.5 571.7 Q 353.5 586.0 339.2 586.0 L 327.5 586.0"/>
-      <path class="im-edge-path" d="M 482.0 448.0 L 482.0 487.0 Q 482.0 517.0 452.0 517.0 L 383.5 517.0 Q 353.5 517.0 353.5 547.0 L 353.5 571.7 Q 353.5 586.0 339.2 586.0 L 327.5 586.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNA" data-to="BANF1" data-kind="activate" data-tip="Mobile mature LMNA is recruited by BANF1 to reinforce nuclear envelope ruptures.">
+      <path class="im-edge-hit" d="M 402 448 L 402 491 Q 402 521 372 521 L 344.1 521 Q 314.1 521 314.1 551 L 314.1 568" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 402 448 L 402 491 Q 402 521 372 521 L 344.1 521 Q 314.1 521 314.1 551 L 314.1 568" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNB1" data-to="BANF1" data-kind="activate" data-tip="LMNB1 independently supports BANF1 and heterochromatin tethering along the inner rim.">
-      <path class="im-edge-hit" d="M 564.5 376.0 L 555.5 376.0 Q 549.5 376.0 549.5 382.0 L 549.5 519.0 Q 549.5 528.0 540.5 528.0 L 373.5 528.0 Q 364.5 528.0 364.5 537.0 L 364.5 595.0 Q 364.5 604.0 355.5 604.0 L 327.5 604.0"/>
-      <path class="im-edge-path" d="M 564.5 376.0 L 555.5 376.0 Q 549.5 376.0 549.5 382.0 L 549.5 519.0 Q 549.5 528.0 540.5 528.0 L 373.5 528.0 Q 364.5 528.0 364.5 537.0 L 364.5 595.0 Q 364.5 604.0 355.5 604.0 L 327.5 604.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNB1" data-to="BANF1" data-kind="activate" data-tip="LMNB1 independently supports BANF1 and heterochromatin tethering along the inner rim.">
+      <path class="im-edge-hit" d="M 565 431.4 L 553.5 431.4 Q 523.5 431.4 523.5 461.4 L 523.5 501 Q 523.5 531 493.5 531 L 395.2 531 Q 369.5 531 369.5 556.7 L 369.5 558.9 Q 369.5 584.6 343.8 584.6 L 328 584.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 565 431.4 L 553.5 431.4 Q 523.5 431.4 523.5 461.4 L 523.5 501 Q 523.5 531 493.5 531 L 395.2 531 Q 369.5 531 369.5 556.7 L 369.5 558.9 Q 369.5 584.6 343.8 584.6 L 328 584.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNA" data-to="EMD" data-kind="activate" data-tip="LMNA anchors EMD inside the inner nuclear membrane.">
-      <path class="im-edge-hit" d="M 501.5 376.0 L 511.7 376.0 Q 538.5 376.0 538.5 402.8 L 538.5 571.7 Q 538.5 586.0 552.8 586.0 L 564.5 586.0"/>
-    <path class="im-edge-halo" d="M 538.5 521 L 538.5 535" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-    <path class="im-edge-path" d="M 501.5 376.0 L 511.7 376.0 Q 538.5 376.0 538.5 402.8 L 538.5 571.7 Q 538.5 586.0 552.8 586.0 L 564.5 586.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNA" data-to="EMD" data-kind="activate" data-tip="LMNA anchors EMD inside the inner nuclear membrane.">
+      <path class="im-edge-hit" d="M 502 413 L 512.2 413 Q 533.5 413 533.5 434.3 L 533.5 564.8 Q 533.5 584.6 553.3 584.6 L 565 584.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 533.5 429.8 L 533.5 443.8" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 502 413 L 512.2 413 Q 533.5 413 533.5 434.3 L 533.5 564.8 Q 533.5 584.6 553.3 584.6 L 565 584.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="BANF1" data-to="LEMD2" data-kind="activate" data-tip="BANF1 recruits LEMD2 to exposed chromatin at nuclear tear edges.">
-      <path class="im-edge-hit" d="M 327.5 640.0 L 390.5 640.0"/>
-      <path class="im-edge-path" d="M 327.5 640.0 L 390.5 640.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="BANF1" data-to="LEMD2" data-kind="activate" data-tip="BANF1 recruits LEMD2 to exposed chromatin at nuclear tear edges.">
+      <path class="im-edge-hit" d="M 328 640 L 391 640" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 328 640 L 391 640" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="BANF1" data-to="EMD" data-kind="activate" data-tip="BANF1 physically binds EMD alongside LEMD2 at the inner nuclear rim.">
-      <path class="im-edge-hit" d="M 327.5 622.0 L 345.5 622.0 Q 375.5 622.0 375.5 592.0 L 375.5 584.0 Q 375.5 554.0 405.5 554.0 L 497.5 554.0 Q 527.5 554.0 527.5 584.0 L 527.5 668.7 Q 527.5 694.0 552.8 694.0 L 564.5 694.0"/>
-      <path class="im-edge-path" d="M 327.5 622.0 L 345.5 622.0 Q 375.5 622.0 375.5 592.0 L 375.5 584.0 Q 375.5 554.0 405.5 554.0 L 497.5 554.0 Q 527.5 554.0 527.5 584.0 L 527.5 668.7 Q 527.5 694.0 552.8 694.0 L 564.5 694.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="BANF1" data-to="EMD" data-kind="activate" data-tip="BANF1 physically binds EMD alongside LEMD2 at the inner nuclear rim.">
+      <path class="im-edge-hit" d="M 317.1 712 L 317.1 722.2 Q 317.1 739 333.9 739 L 560.7 739 Q 576 739 576 723.7 L 576 712" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 317.1 712 L 317.1 722.2 Q 317.1 739 333.9 739 L 560.7 739 Q 576 739 576 723.7 L 576 712" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LEMD2" data-to="dna-breaks" data-kind="inhibit" data-tip="LEMD2 reseals nuclear membrane tears to keep cytoplasmic nucleases from causing DNA breaks.">
-      <path class="im-edge-hit" d="M 501.5 640.0 L 510.5 640.0 Q 516.5 640.0 516.5 646.0 L 516.5 790.5 Q 516.5 799.5 525.5 799.5 L 575.0 799.5 Q 584.0 799.5 584.0 808.5 L 584.0 887.0"/>
-      <path class="im-edge-path" d="M 501.5 640.0 L 510.5 640.0 Q 516.5 640.0 516.5 646.0 L 516.5 790.5 Q 516.5 799.5 525.5 799.5 L 575.0 799.5 Q 584.0 799.5 584.0 808.5 L 584.0 887.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-bar-teal)"/>
+    <g class="im-edge" data-from="LEMD2" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="LEMD2 reseals nuclear membrane tears to keep cytoplasmic nucleases from causing DNA breaks.">
+      <path class="im-edge-hit" d="M 502 695.4 L 512.2 695.4 Q 533.5 695.4 540.3 715.6 L 578.2 828.5 Q 585.8 851.3 585.8 875.3 L 585.8 887" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 545.9 732.4 L 550.4 745.6" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 502 695.4 L 512.2 695.4 Q 533.5 695.4 540.3 715.6 L 578.2 828.5 Q 585.8 851.3 585.8 875.3 L 585.8 887" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNA" data-to="PCNA" data-kind="activate" data-tip="Mature LMNA leaves PCNA free to load onto replicating DNA forks.">
-      <path class="im-edge-hit" d="M 390.5 340.0 L 367.5 340.0 Q 343.5 340.0 343.5 316.0 L 343.5 314.0 Q 343.5 290.0 319.5 290.0 L 206.5 290.0 Q 176.5 290.0 176.5 320.0 L 176.5 623.6 Q 176.5 644.0 156.1 644.0 L 154.4 644.0 Q 134.0 644.0 134.0 664.4 L 134.0 840.0"/>
-    <path class="im-edge-path" d="M 390.5 340.0 L 367.5 340.0 Q 343.5 340.0 343.5 316.0 L 343.5 314.0 Q 343.5 290.0 319.5 290.0 L 206.5 290.0 Q 176.5 290.0 176.5 320.0 L 176.5 623.6 Q 176.5 644.0 156.1 644.0 L 154.4 644.0 Q 134.0 644.0 134.0 664.4 L 134.0 840.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNA" data-to="PCNA" data-kind="activate" data-tip="Mature LMNA leaves PCNA free to load onto replicating DNA forks.">
+      <path class="im-edge-hit" d="M 391 413 L 379.5 413 Q 349.5 413 349.5 443 L 349.5 471 Q 349.5 501 319.5 501 L 170.1 501 Q 140.1 501 140.1 531 L 140.1 840" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 391 413 L 379.5 413 Q 349.5 413 349.5 443 L 349.5 471 Q 349.5 501 319.5 501 L 170.1 501 Q 140.1 501 140.1 531 L 140.1 840" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNA" data-to="TP53BP1" data-kind="activate" data-tip="Soluble mature LMNA binds and stabilizes TP53BP1 in the nucleoplasm.">
-      <path class="im-edge-hit" d="M 390.5 376.0 L 380.3 376.0 Q 356.3 376.0 353.5 399.8 L 346.0 465.2 Q 342.5 495.0 312.5 495.0 L 214.5 495.0 Q 184.5 495.0 184.5 525.0 L 184.5 837.7 Q 184.5 858.0 204.8 858.0 L 216.5 858.0"/>
-      <path class="im-edge-path" d="M 390.5 376.0 L 380.3 376.0 Q 356.3 376.0 353.5 399.8 L 346.0 465.2 Q 342.5 495.0 312.5 495.0 L 214.5 495.0 Q 184.5 495.0 184.5 525.0 L 184.5 837.7 Q 184.5 858.0 204.8 858.0 L 216.5 858.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNA" data-to="TP53BP1" data-kind="activate" data-tip="Soluble mature LMNA binds and stabilizes TP53BP1 in the nucleoplasm.">
+      <path class="im-edge-hit" d="M 391 431.4 L 380.8 431.4 Q 359.5 431.4 359.5 452.7 L 359.5 481 Q 359.5 511 329.5 511 L 218 511 Q 188 511 188 541 L 188 839.3 Q 188 856.6 205.3 856.6 L 217 856.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 391 431.4 L 380.8 431.4 Q 359.5 431.4 359.5 452.7 L 359.5 481 Q 359.5 511 329.5 511 L 218 511 Q 188 511 188 541 L 188 839.3 Q 188 856.6 205.3 856.6 L 217 856.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="PCNA" data-to="dna-breaks" data-kind="inhibit" data-tip="PCNA stabilizes replication forks so they do not collapse into DNA breaks.">
-      <path class="im-edge-hit" d="M 153.5 912.0 L 163.7 912.0 Q 185.0 912.0 185.0 933.3 L 185.0 986.0 Q 185.0 1016.0 215.0 1016.0 L 581.2 1016.0 Q 602.0 1016.0 602.0 995.2 L 602.0 972.7 L 602.0 937.0"/>
-      <path class="im-edge-path" d="M 153.5 912.0 L 163.7 912.0 Q 185.0 912.0 185.0 933.3 L 185.0 986.0 Q 185.0 1016.0 215.0 1016.0 L 581.2 1016.0 Q 602.0 1016.0 602.0 995.2 L 602.0 972.7 L 602.0 937.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-bar-teal)"/>
+    <g class="im-edge" data-from="PCNA" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="PCNA stabilizes replication forks so they do not collapse into DNA breaks.">
+      <path class="im-edge-hit" d="M 154 912 L 164.2 912 Q 185.5 912 185.5 933.3 L 185.5 981 Q 185.5 1011 215.5 1011 L 555.8 1011 Q 585.8 1011 585.8 981 L 585.8 937" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 154 912 L 164.2 912 Q 185.5 912 185.5 933.3 L 185.5 981 Q 185.5 1011 215.5 1011 L 555.8 1011 Q 585.8 1011 585.8 981 L 585.8 937" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="TP53BP1" data-to="dna-breaks" data-kind="inhibit" data-tip="TP53BP1 shields broken DNA ends and drives double-strand break repair.">
-      <path class="im-edge-hit" d="M 327.5 912.0 L 337.7 912.0 Q 359.0 912.0 359.0 933.3 L 359.0 975.0 Q 359.0 1005.0 389.0 1005.0 L 568.5 1005.0 Q 584.0 1005.0 584.0 989.5 L 584.0 972.7 L 584.0 937.0"/>
-      <path class="im-edge-path" d="M 327.5 912.0 L 337.7 912.0 Q 359.0 912.0 359.0 933.3 L 359.0 975.0 Q 359.0 1005.0 389.0 1005.0 L 568.5 1005.0 Q 584.0 1005.0 584.0 989.5 L 584.0 972.7 L 584.0 937.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-bar-teal)"/>
+    <g class="im-edge" data-from="TP53BP1" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="TP53BP1 shields broken DNA ends and drives double-strand break repair.">
+      <path class="im-edge-hit" d="M 328 912 L 338.2 912 Q 359.5 912 359.5 933.3 L 359.5 991 Q 359.5 1021 389.5 1021 L 572.9 1021 Q 602.9 1021 602.9 991 L 602.9 937" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 361.1 1005.1 L 368.7 1016.9" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 328 912 L 338.2 912 Q 359.5 912 359.5 933.3 L 359.5 991 Q 359.5 1021 389.5 1021 L 572.9 1021 Q 602.9 1021 602.9 991 L 602.9 937" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="dna-breaks" data-to="ATM" data-kind="activate" data-tip="Persistent double-strand DNA breaks recruit and activate the sensor kinase ATM.">
-      <path class="im-edge-hit" d="M 687.0 912.0 L 740.5 912.0"/>
-      <path class="im-edge-path" d="M 687.0 912.0 L 740.5 912.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-arr-rust)"/>
+    <g class="im-edge" data-from="molecule-dna-breaks" data-to="ATM" data-kind="activate" data-tip="Persistent double-strand DNA breaks recruit and activate the sensor kinase ATM.">
+      <path class="im-edge-hit" d="M 687 912 L 741 912" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 687 912 L 741 912" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
-  <g class="im-edge" data-from="ATM" data-to="TP53" data-kind="activate" data-tip="Active ATM phosphorylates and stabilizes TP53 to lock progenitors in growth arrest.">
-      <path class="im-edge-hit" d="M 851.5 912.0 L 894.5 912.0"/>
-      <path class="im-edge-path" d="M 851.5 912.0 L 894.5 912.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-arr-rust)"/>
+    <g class="im-edge" data-from="ATM" data-to="TP53" data-kind="activate" data-tip="Active ATM phosphorylates and stabilizes TP53 to lock progenitors in growth arrest.">
+      <path class="im-edge-hit" d="M 852 912 L 895 912" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 852 912 L 895 912" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
-  <g class="im-edge" data-from="SYNE1" data-to="SUN1" data-kind="activate" data-tip="SYNE1 locks onto SUN1 across the perinuclear gap to transmit cytoskeletal pull.">
-      <path class="im-edge-hit" d="M 839.0 226.0 L 839.0 304.0"/>
-      <path class="im-edge-path" d="M 839.0 226.0 L 839.0 304.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-arr-rust)"/>
+    <g class="im-edge" data-from="SYNE1" data-to="SUN1" data-kind="activate" data-tip="SYNE1 locks onto SUN1 across the perinuclear gap to transmit cytoskeletal pull.">
+      <path class="im-edge-hit" d="M 847.5 226 L 847.5 304" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 847.5 226 L 847.5 304" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
-  <g class="im-edge" data-from="SUN1" data-to="LMNA" data-kind="inhibit" data-tip="SUN1 binds LMNA directly, feeding cytoplasmic tension onto the load-bearing shell.">
-      <path class="im-edge-hit" d="M 819.5 358.0 L 756.5 358.0 Q 747.5 358.0 747.5 349.0 L 747.5 299.0 Q 747.5 290.0 738.5 290.0 L 485.5 290.0 Q 482.0 290.0 482.0 293.5 L 482.0 304.0"/>
-    <path class="im-edge-halo" d="M 591 290 L 577 290" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-    <path class="im-edge-path" d="M 819.5 358.0 L 756.5 358.0 Q 747.5 358.0 747.5 349.0 L 747.5 299.0 Q 747.5 290.0 738.5 290.0 L 485.5 290.0 Q 482.0 290.0 482.0 293.5 L 482.0 304.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    <g class="im-edge" data-from="SUN1" data-to="LMNA" data-kind="inhibit" data-tip="SUN1 binds LMNA directly, feeding cytoplasmic tension onto the load-bearing shell.">
+      <path class="im-edge-hit" d="M 831 448 L 831 458.2 Q 831 475 814.2 475 L 573.5 475 Q 543.5 475 543.5 445 L 543.5 405.8 Q 543.5 376 513.7 376 L 502 376" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 543.5 439.5 L 543.5 425.5" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 831 448 L 831 458.2 Q 831 475 814.2 475 L 573.5 475 Q 543.5 475 543.5 445 L 543.5 405.8 Q 543.5 376 513.7 376 L 502 376" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
-  <g class="im-edge" data-from="SUN1" data-to="EMD" data-kind="inhibit" data-tip="SUN1 couples directly onto EMD to transmit contractile tension into the inner-membrane brace.">
-      <path class="im-edge-hit" d="M 819.5 376.0 L 809.3 376.0 Q 785.3 376.0 777.3 398.6 L 719.2 563.4 Q 711.2 586.0 687.2 586.0 L 675.5 586.0"/>
-      <path class="im-edge-path" d="M 819.5 376.0 L 809.3 376.0 Q 785.3 376.0 777.3 398.6 L 719.2 563.4 Q 711.2 586.0 687.2 586.0 L 675.5 586.0" stroke="#c25934" stroke-width="2" marker-end="url(#im-bar-rust)"/>
+    <g class="im-edge" data-from="SUN1" data-to="EMD" data-kind="inhibit" data-tip="SUN1 couples directly onto EMD to transmit contractile tension into the inner-membrane brace.">
+      <path class="im-edge-hit" d="M 820 431.4 L 809.8 431.4 Q 785.8 431.4 775.3 453 L 722.2 563 Q 711.7 584.6 687.7 584.6 L 676 584.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 767.7 468.7 L 761.6 481.3" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 820 431.4 L 809.8 431.4 Q 785.8 431.4 775.3 453 L 722.2 563 Q 711.7 584.6 687.7 584.6 L 676 584.6" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
-  <g class="im-edge" data-from="PGGT1B" data-to="LMNA" data-kind="activate" data-tip="PGGT1B attaches a backup 20-carbon geranylgeranyl anchor to unclipped LMNA when FNTB is blocked.">
-      <path class="im-edge-hit" d="M 486.0 226.0 L 486.0 240.8 Q 486.0 260.0 466.8 260.0 L 465.2 260.0 Q 446.0 260.0 446.0 279.2 L 446.0 304.0"/>
-      <path class="im-edge-path" d="M 486.0 226.0 L 486.0 240.8 Q 486.0 260.0 466.8 260.0 L 465.2 260.0 Q 446.0 260.0 446.0 279.2 L 446.0 304.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="PGGT1B" data-to="LMNA" data-kind="activate" data-tip="PGGT1B attaches a backup 20-carbon geranylgeranyl anchor to unclipped LMNA when FNTB is blocked.">
+      <path class="im-edge-hit" d="M 490.1 226 L 490.1 304" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 490.1 226 L 490.1 304" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="LMNA" data-to="SIRT6" data-kind="activate" data-tip="Wild-type mature LMNA binds and catalytically activates SIRT6; progerin binds tightly without activating it.">
-      <path class="im-edge-hit" d="M 410.0 448.0 L 410.0 476.0 Q 410.0 506.0 380.0 506.0 L 222.5 506.0 Q 192.5 506.0 192.5 536.0 L 192.5 749.5 Q 192.5 779.5 222.5 779.5 L 380.0 779.5 Q 410.0 779.5 410.0 809.5 L 410.0 840.0"/>
-      <path class="im-edge-path" d="M 410.0 448.0 L 410.0 476.0 Q 410.0 506.0 380.0 506.0 L 222.5 506.0 Q 192.5 506.0 192.5 536.0 L 192.5 749.5 Q 192.5 779.5 222.5 779.5 L 380.0 779.5 Q 410.0 779.5 410.0 809.5 L 410.0 840.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-arr-teal)"/>
+    <g class="im-edge" data-from="LMNA" data-to="SIRT6" data-kind="activate" data-tip="Wild-type mature LMNA binds and catalytically activates SIRT6; progerin binds tightly without activating it.">
+      <path class="im-edge-hit" d="M 502 431.4 L 512.2 431.4 Q 513 431.4 513 432.2 L 513 856.6 L 502 856.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 513 518.9 L 513 532.9" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 513 732 L 513 746" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 513 688.4 L 513 702.4" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 502 431.4 L 512.2 431.4 Q 513 431.4 513 432.2 L 513 856.6 L 502 856.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-  <g class="im-edge" data-from="SIRT6" data-to="dna-breaks" data-kind="inhibit" data-tip="Activated SIRT6 loads directly onto DNA breaks, opening local chromatin to clear double-strand lesions.">
-      <path class="im-edge-hit" d="M 501.5 912.0 L 553.0 912.0"/>
-      <path class="im-edge-path" d="M 501.5 912.0 L 553.0 912.0" stroke="#0f766e" stroke-width="2" marker-end="url(#im-bar-teal)"/>
+    <g class="im-edge" data-from="SIRT6" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="Activated SIRT6 loads directly onto DNA breaks, opening local chromatin to clear double-strand lesions.">
+      <path class="im-edge-hit" d="M 502 912 L 553 912" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 502 912 L 553 912" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
   </g>
   <g class="im-node-layer">
     <g class="im-node" data-id="FNTB" data-kind="gene" data-label="FNTB" data-tone-color="#0f5e59" data-chapter="2" data-tip="FNTB attaches a temporary 15-carbon farnesyl lipid anchor to newly made LMNA and LMNB1.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/91/917e7f087fa42ca9c8524b7556ac5f206e96e85dbddbdc40bf153e1b11d27ee7/small.webp" x="222.5" y="88.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="FNTB"/>
+        <image href="https://img.brinedew.bio/portraits/v1/91/917e7f087fa42ca9c8524b7556ac5f206e96e85dbddbdc40bf153e1b11d27ee7/small.webp" x="223.0" y="88.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="FNTB"/>
       </g>
-      <text x="272.0" y="235.5" class="im-gene-label">FNTB</text>
+      <text x="272.5" y="235.5" class="im-gene-label">FNTB</text>
     </g>
     <g class="im-node" data-id="PGGT1B" data-kind="gene" data-label="PGGT1B" data-tone-color="#0f5e59" data-chapter="6" data-tip="PGGT1B provides an alternative geranylgeranyl lipid anchor to prelamin A and progerin when FNTB is inhibited.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/0f/0f692ef0336b9137231bf8e47403933edb61216860863f584908d0c6a2872341/small.webp" x="396.5" y="88.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="PGGT1B"/>
+        <image href="https://img.brinedew.bio/portraits/v1/0f/0f692ef0336b9137231bf8e47403933edb61216860863f584908d0c6a2872341/small.webp" x="397.0" y="88.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="PGGT1B"/>
       </g>
-      <text x="446.0" y="235.5" class="im-gene-label">PGGT1B</text>
+      <text x="446.5" y="235.5" class="im-gene-label">PGGT1B</text>
     </g>
     <g class="im-node" data-id="SYNE1" data-kind="gene" data-label="SYNE1" data-tone-color="#9a3412" data-chapter="5" data-tip="SYNE1 spans the outer nuclear membrane, hooking cytoplasmic force cables into SUN1.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/25/25f23acc05229d2b288f842b55b45d3dd033c4275321bd281329bf0b7626db83/small.webp" x="825.5" y="88.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="SYNE1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/25/25f23acc05229d2b288f842b55b45d3dd033c4275321bd281329bf0b7626db83/small.webp" x="826.0" y="88.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="SYNE1"/>
       </g>
-      <text x="875.0" y="235.5" class="im-gene-label">SYNE1</text>
+      <text x="875.5" y="235.5" class="im-gene-label">SYNE1</text>
     </g>
     <g class="im-node" data-id="SREBF1" data-kind="gene" data-label="SREBF1" data-tone-color="#0f5e59" data-chapter="5" data-tip="SREBF1 docks on mature LMNA to regulate adipocyte lipid-storage transcription.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/ab/ab9b9c31f96c71b216d8c4af2808dc33090e4f534321581a21eba3933bb12dad/small.webp" x="48.5" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="SREBF1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/ab/ab9b9c31f96c71b216d8c4af2808dc33090e4f534321581a21eba3933bb12dad/small.webp" x="49.0" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="SREBF1"/>
       </g>
-      <text x="98.0" y="457.5" class="im-gene-label">SREBF1</text>
+      <text x="98.5" y="457.5" class="im-gene-label">SREBF1</text>
     </g>
     <g class="im-node" data-id="ZMPSTE24" data-kind="gene" data-label="ZMPSTE24" data-tone-color="#0f5e59" data-chapter="2" data-tip="ZMPSTE24 clips the farnesylated tail off prelamin A so mature LMNA detaches into a flexible mesh.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/c3/c33dac5b1c2c790e126849ea6d5ebe315f11546409a6317fe08bd54d3c657e99/small.webp" x="222.5" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="ZMPSTE24"/>
+        <image href="https://img.brinedew.bio/portraits/v1/c3/c33dac5b1c2c790e126849ea6d5ebe315f11546409a6317fe08bd54d3c657e99/small.webp" x="223.0" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="ZMPSTE24"/>
       </g>
-      <text x="272.0" y="457.5" class="im-gene-label">ZMPSTE24</text>
+      <text x="272.5" y="457.5" class="im-gene-label">ZMPSTE24</text>
     </g>
     <g class="im-node" data-id="LMNA" data-kind="gene" data-label="LMNA" data-tone-color="#0f5e59" data-chapter="2" data-tip="Mature LMNA builds the flexible load-bearing lamina and catalytically activates SIRT6 for DNA repair.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/bf/bfb0c8cd854abe8d0b57ab1675de09ef1520025c126bbdb77f8d517fd06977dd/small.webp" x="396.5" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="LMNA"/>
+        <image href="https://img.brinedew.bio/portraits/v1/bf/bfb0c8cd854abe8d0b57ab1675de09ef1520025c126bbdb77f8d517fd06977dd/small.webp" x="397.0" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="LMNA"/>
       </g>
-      <text x="446.0" y="457.5" class="im-gene-label">LMNA</text>
+      <text x="446.5" y="457.5" class="im-gene-label">LMNA</text>
     </g>
     <g class="im-node" data-id="LMNB1" data-kind="gene" data-label="LMNB1" data-tone-color="#0f5e59" data-chapter="2" data-tip="LMNB1 stays permanently farnesylated as a thin, compliant inner-membrane liner.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/8b/8b5be6403ed157604bbadb15db98cc63bd23c66b44929cac6f2806e8473e725e/small.webp" x="570.5" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="LMNB1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/8b/8b5be6403ed157604bbadb15db98cc63bd23c66b44929cac6f2806e8473e725e/small.webp" x="571.0" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="LMNB1"/>
       </g>
-      <text x="620.0" y="457.5" class="im-gene-label">LMNB1</text>
+      <text x="620.5" y="457.5" class="im-gene-label">LMNB1</text>
     </g>
     <g class="im-node" data-id="SUN1" data-kind="gene" data-label="SUN1" data-tone-color="#9a3412" data-chapter="5" data-tip="SUN1 bridges SYNE1 across the inner membrane to transmit pull onto LMNA and EMD.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/97/9779f447af12a2a582758cefeec4a251eabadac313603f4614834a65ac19ae93/small.webp" x="825.5" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="SUN1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/97/9779f447af12a2a582758cefeec4a251eabadac313603f4614834a65ac19ae93/small.webp" x="826.0" y="310.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="SUN1"/>
       </g>
-      <text x="875.0" y="457.5" class="im-gene-label">SUN1</text>
+      <text x="875.5" y="457.5" class="im-gene-label">SUN1</text>
     </g>
     <g class="im-node" data-id="BANF1" data-kind="gene" data-label="BANF1" data-tone-color="#0f5e59" data-chapter="3" data-tip="BANF1 floods onto exposed DNA at nuclear tears, recruiting mobile LMNA and LEMD2 to seal the breach.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/f6/f68b72c731cd132115531630aded0d096c371bb24e56a69c5d93940ab1f2a6ff/small.webp" x="222.5" y="574.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="BANF1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/f6/f68b72c731cd132115531630aded0d096c371bb24e56a69c5d93940ab1f2a6ff/small.webp" x="223.0" y="574.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="BANF1"/>
       </g>
-      <text x="272.0" y="721.5" class="im-gene-label">BANF1</text>
+      <text x="272.5" y="721.5" class="im-gene-label">BANF1</text>
     </g>
     <g class="im-node" data-id="LEMD2" data-kind="gene" data-label="LEMD2" data-tone-color="#0f5e59" data-chapter="3" data-tip="LEMD2 is recruited by BANF1 to pull fresh inner-membrane lipid across nuclear tears and reseal breaches.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/15/153bd0068de9c776080c2013dc84cd1d0af37df09b1e61bcbbc6b10801918b46/small.webp" x="396.5" y="574.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="LEMD2"/>
+        <image href="https://img.brinedew.bio/portraits/v1/15/153bd0068de9c776080c2013dc84cd1d0af37df09b1e61bcbbc6b10801918b46/small.webp" x="397.0" y="574.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="LEMD2"/>
       </g>
-      <text x="446.0" y="721.5" class="im-gene-label">LEMD2</text>
+      <text x="446.5" y="721.5" class="im-gene-label">LEMD2</text>
     </g>
     <g class="im-node" data-id="EMD" data-kind="gene" data-label="EMD" data-tone-color="#0f5e59" data-chapter="3" data-tip="EMD braces the inner nuclear membrane against SUN1 force pull; losing it causes muscle disease without progeria.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/2f/2fd548c0c78c4f5c82637eb749de50e4c0d750f55d124c1c1560c9c869e2d537/small.webp" x="570.5" y="574.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="EMD"/>
+        <image href="https://img.brinedew.bio/portraits/v1/2f/2fd548c0c78c4f5c82637eb749de50e4c0d750f55d124c1c1560c9c869e2d537/small.webp" x="571.0" y="574.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="EMD"/>
       </g>
-      <text x="620.0" y="721.5" class="im-gene-label">EMD</text>
+      <text x="620.5" y="721.5" class="im-gene-label">EMD</text>
     </g>
     <g class="im-node" data-id="PCNA" data-kind="gene" data-label="PCNA" data-tone-color="#0f5e59" data-chapter="4" data-tip="PCNA forms the sliding DNA replication clamp that keeps forks from collapsing; unclipped LMNA traps it at the rim.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp" x="48.5" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="PCNA"/>
+        <image href="https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp" x="49.0" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="PCNA"/>
       </g>
-      <text x="98.0" y="993.5" class="im-gene-label">PCNA</text>
+      <text x="98.5" y="993.5" class="im-gene-label">PCNA</text>
     </g>
     <g class="im-node" data-id="TP53BP1" data-kind="gene" data-label="TP53BP1" data-tone-color="#0f5e59" data-chapter="4" data-tip="TP53BP1 depends on mature soluble LMNA for stability and shields DNA breaks to drive double-strand repair.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/b6/b6bdaf17ac28b77f2d8e30d7d6114d82ae949a5547c552a64f521ec9e2564d5d/small.webp" x="222.5" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="TP53BP1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/b6/b6bdaf17ac28b77f2d8e30d7d6114d82ae949a5547c552a64f521ec9e2564d5d/small.webp" x="223.0" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="TP53BP1"/>
       </g>
-      <text x="272.0" y="993.5" class="im-gene-label">TP53BP1</text>
+      <text x="272.5" y="993.5" class="im-gene-label">TP53BP1</text>
     </g>
     <g class="im-node" data-id="SIRT6" data-kind="gene" data-label="SIRT6" data-tone-color="#0f5e59" data-chapter="6" data-tip="SIRT6 is a chromatin-remodeling deacetylase activated by wild-type LMNA to clear double-strand DNA breaks.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/45/455f77b14117c76964f21a63c91146cc4a9454e08187c393f1aa2990aa966f3f/small.webp" x="396.5" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="SIRT6"/>
+        <image href="https://img.brinedew.bio/portraits/v1/45/455f77b14117c76964f21a63c91146cc4a9454e08187c393f1aa2990aa966f3f/small.webp" x="397.0" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="SIRT6"/>
       </g>
-      <text x="446.0" y="993.5" class="im-gene-label">SIRT6</text>
+      <text x="446.5" y="993.5" class="im-gene-label">SIRT6</text>
     </g>
     <g class="im-node" data-id="ATM" data-kind="gene" data-label="ATM" data-tone-color="#9a3412" data-chapter="4" data-tip="ATM loads onto persistent double-strand DNA breaks and switches on the arrest kinase cascade.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp" x="746.5" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="ATM"/>
+        <image href="https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp" x="747.0" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="ATM"/>
       </g>
-      <text x="796.0" y="993.5" class="im-gene-label">ATM</text>
+      <text x="796.5" y="993.5" class="im-gene-label">ATM</text>
     </g>
     <g class="im-node" data-id="TP53" data-kind="gene" data-label="TP53" data-tone-color="#9a3412" data-chapter="4" data-tip="Stabilized by ATM, TP53 locks dividing progenitor cells into permanent growth arrest, driving systemic progeria.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp" x="900.5" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="TP53"/>
+        <image href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp" x="901.0" y="846.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="TP53"/>
       </g>
-      <text x="950.0" y="993.5" class="im-gene-label">TP53</text>
+      <text x="950.5" y="993.5" class="im-gene-label">TP53</text>
     </g>
-    <g class="im-node" data-id="dna-breaks" data-kind="concept" data-label="DNA breaks" data-chapter="1.4" data-tip="Unrepaired double-strand DNA breaks accumulate when chromatin remodeling, rupture sealing, or fork repair fails.">
+    <g class="im-node" data-id="molecule-dna-breaks" data-kind="concept" data-label="DNA breaks" data-chapter="1" data-tip="Unrepaired double-strand DNA breaks accumulate when chromatin remodeling, rupture sealing, or fork repair fails.">
       <rect x="559.0" y="893.0" width="122" height="38" rx="19.0" fill="#f7dfd8"/>
       <text x="620.0" y="916.5" class="im-concept-label" fill="#9a3412">DNA breaks</text>
     </g>

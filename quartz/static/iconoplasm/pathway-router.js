@@ -569,7 +569,38 @@ export function resolvePorts(nodes, rawEdges) {
             o.y < maxY + 48 &&
             o.y + o.h > maxY + 4,
         ).length
-        const side = topHits < botHits || (topHits === botHits && minY > 90) ? "top" : "bottom"
+        const topEdgeCrowd = resolved.filter(
+          (o) =>
+            o !== e &&
+            ((o.from === fn.id && o.fromSide === "top") ||
+              (o.to === fn.id && o.toSide === "top") ||
+              (o.from === tn.id && o.fromSide === "top") ||
+              (o.to === tn.id && o.toSide === "top") ||
+              ((o.from === fn.id || o.to === fn.id || o.from === tn.id || o.to === tn.id) &&
+                byId.get(o.from === fn.id || o.from === tn.id ? o.to : o.from).y < minY - 20)),
+        ).length
+        const botEdgeCrowd = resolved.filter(
+          (o) =>
+            o !== e &&
+            ((o.from === fn.id && o.fromSide === "bottom") ||
+              (o.to === fn.id && o.toSide === "bottom") ||
+              (o.from === tn.id && o.fromSide === "bottom") ||
+              (o.to === tn.id && o.toSide === "bottom") ||
+              ((o.from === fn.id || o.to === fn.id || o.from === tn.id || o.to === tn.id) &&
+                byId.get(o.from === fn.id || o.from === tn.id ? o.to : o.from).y > maxY + 20)),
+        ).length
+        const side =
+          topHits < botHits
+            ? "top"
+            : botHits < topHits
+              ? "bottom"
+              : topEdgeCrowd < botEdgeCrowd
+                ? "top"
+                : botEdgeCrowd < topEdgeCrowd
+                  ? "bottom"
+                  : minY > 90
+                    ? "top"
+                    : "bottom"
         if (e.fromSide !== "bottom" && e.fromSide !== "top") e.fromSide = side
         if (e.toSide !== "bottom" && e.toSide !== "top") e.toSide = side
       } else {
@@ -594,17 +625,48 @@ export function resolvePorts(nodes, rawEdges) {
         const hasGeneBottom =
           (e.fromSide === "bottom" && fn.kind === "gene") ||
           (e.toSide === "bottom" && tn.kind === "gene")
-        const f = hasGeneBottom ? 0.06 : 0.5
-        const k1 = `${e.from}:${e.fromSide}:${f}`
-        const k2 = `${e.to}:${e.toSide}:${f}`
-        if (!lockedPins.has(k1) && !lockedPins.has(k2)) {
-          if (e.fromFrac === null) {
-            e.fromFrac = f
-            lockedPins.add(k1)
+        let f = 0.5
+        if (hasGeneBottom) {
+          const checkNode = e.fromSide === "bottom" && fn.kind === "gene" ? fn : tn
+          const ncx = checkNode.x + checkNode.w / 2
+          const checkNodes = [
+            [fn, e.fromSide],
+            [tn, e.toSide],
+          ]
+          let leftSib = false
+          let rightSib = false
+          for (const [cn, cs] of checkNodes) {
+            const cncx = cn.x + cn.w / 2
+            for (const o of resolved) {
+              if (o === e) continue
+              if (o.from === cn.id && o.fromSide === cs) {
+                const other = byId.get(o.to)
+                if (other && other.x + other.w / 2 < cncx - 10) leftSib = true
+                if (other && other.x + other.w / 2 > cncx + 10) rightSib = true
+              }
+              if (o.to === cn.id && o.toSide === cs) {
+                const other = byId.get(o.from)
+                if (other && other.x + other.w / 2 < cncx - 10) leftSib = true
+                if (other && other.x + other.w / 2 > cncx + 10) rightSib = true
+              }
+            }
           }
-          if (e.toFrac === null) {
-            e.toFrac = f
-            lockedPins.add(k2)
+          // Only pre-lock when one side is uncontested; when both sides pull,
+          // leave it unlocked for the exact slot permutation search below.
+          f = leftSib && !rightSib ? 0.94 : !leftSib && rightSib ? 0.06 : null
+        }
+        if (f !== null) {
+          const k1 = `${e.from}:${e.fromSide}:${f}`
+          const k2 = `${e.to}:${e.toSide}:${f}`
+          if (!lockedPins.has(k1) && !lockedPins.has(k2)) {
+            if (e.fromFrac === null) {
+              e.fromFrac = f
+              lockedPins.add(k1)
+            }
+            if (e.toFrac === null) {
+              e.toFrac = f
+              lockedPins.add(k2)
+            }
           }
         }
       }
@@ -719,6 +781,7 @@ export function resolvePorts(nodes, rawEdges) {
     const side = items[0].side
     const horizontal = side === "top" || side === "bottom"
     const isPillSide = node.kind === "concept" && !horizontal
+    const isPillHoriz = node.kind === "concept" && horizontal
     const span = horizontal ? node.w : node.h
     const base = horizontal ? node.x : node.y
     const avoidCaption = node.kind === "gene" && side === "bottom"
@@ -734,6 +797,15 @@ export function resolvePorts(nodes, rawEdges) {
       candidates = outer.length ? outer : [0.05, 0.95]
     } else if (isPillSide) {
       candidates = [0.22, 0.78, 0.36, 0.64, 0.5]
+    } else if (isPillHoriz) {
+      // Keep top/bottom pins on the flat roof of stadium pills (outside rounded endcaps).
+      const rad = Math.min(node.h / 2, node.w / 2)
+      const minFlat = Math.min(0.48, (rad + 2) / node.w)
+      const maxFlat = Math.max(0.52, 1 - minFlat)
+      const flat = [0.22, 0.78, 0.08, 0.92, 0.36, 0.64, 0.5].filter(
+        (c) => c >= minFlat && c <= maxFlat,
+      )
+      candidates = flat.length ? flat : [0.5]
     } else {
       candidates = [0.22, 0.78, 0.08, 0.92, 0.36, 0.64, 0.5]
     }
@@ -795,6 +867,128 @@ export function resolvePorts(nodes, rawEdges) {
       if (it.role === "from") it.edge.fromFrac = best.c
       else it.edge.toFrac = best.c
       usedPos.push(best.c * span)
+    }
+  }
+  // Snap opposite-facing unobstructed pairs whose pins fall within <= 42px
+  // onto one shared exact coordinate so libavoid draws dead-straight lines
+  // instead of < 38px S-jogs (including 0.5px center mismatches).
+  const safeRanges = (node, side) => {
+    const horizontal = side === "top" || side === "bottom"
+    const span = horizontal ? node.w : node.h
+    const base = horizontal ? node.x : node.y
+    if (node.kind === "gene" && side === "bottom") {
+      const lbl = String(node.label || node.id)
+      const capHalf = Math.min(span / 2, Math.max(12, lbl.length * 3.8 + 4))
+      return [
+        [base + 4, base + span / 2 - capHalf - 5],
+        [base + span / 2 + capHalf + 5, base + span - 4],
+      ].filter(([lo, hi]) => hi >= lo)
+    }
+    if (node.kind === "concept" && horizontal) {
+      const rad = Math.min(node.h / 2, node.w / 2)
+      const pad = Math.min(span / 2 - 1, rad + 1)
+      return [[base + pad, base + span - pad]]
+    }
+    return [[base + 6, base + span - 6]]
+  }
+  const pinCoord = (edge, role) => {
+    const node = byId.get(role === "from" ? edge.from : edge.to)
+    const side = role === "from" ? edge.fromSide : edge.toSide
+    const frac = role === "from" ? edge.fromFrac : edge.toFrac
+    const horizontal = side === "top" || side === "bottom"
+    return (horizontal ? node.x : node.y) + frac * (horizontal ? node.w : node.h)
+  }
+  const pinClearOnFace = (edge, role, coord) => {
+    const nid = role === "from" ? edge.from : edge.to
+    const side = role === "from" ? edge.fromSide : edge.toSide
+    for (const o of resolved) {
+      if (o === edge) continue
+      if (o.from === nid && o.fromSide === side && Math.abs(pinCoord(o, "from") - coord) < 13.5) {
+        return false
+      }
+      if (o.to === nid && o.toSide === side && Math.abs(pinCoord(o, "to") - coord) < 13.5) {
+        return false
+      }
+    }
+    return true
+  }
+  const straightLineClear = (fn, tn, horizontal, coord) => {
+    if (horizontal) {
+      const minX = Math.min(fn.x + fn.w, tn.x + tn.w)
+      const maxX = Math.max(fn.x, tn.x)
+      if (maxX <= minX) return true
+      for (const o of nodes) {
+        if (o.id === fn.id || o.id === tn.id) continue
+        if (o.x + o.w > minX - 2 && o.x < maxX + 2 && coord >= o.y - 6 && coord <= o.y + o.h + 6) {
+          return false
+        }
+      }
+      return true
+    }
+    const minY = Math.min(fn.y + fn.h, tn.y + tn.h)
+    const maxY = Math.max(fn.y, tn.y)
+    if (maxY <= minY) return true
+    for (const o of nodes) {
+      if (o.id === fn.id || o.id === tn.id) continue
+      const bottomPad = o.kind === "gene" ? 20 : 6
+      if (
+        o.y + o.h + bottomPad > minY - 2 &&
+        o.y < maxY + 2 &&
+        coord >= o.x - 6 &&
+        coord <= o.x + o.w + 6
+      ) {
+        return false
+      }
+    }
+    return true
+  }
+  for (const e of resolved) {
+    const fn = byId.get(e.from)
+    const tn = byId.get(e.to)
+    const isH =
+      (e.fromSide === "right" && e.toSide === "left") ||
+      (e.fromSide === "left" && e.toSide === "right")
+    const isV =
+      (e.fromSide === "bottom" && e.toSide === "top") ||
+      (e.fromSide === "top" && e.toSide === "bottom")
+    if (!isH && !isV) continue
+    const c1 = pinCoord(e, "from")
+    const c2 = pinCoord(e, "to")
+    const diff = Math.abs(c1 - c2)
+    if (diff < 0.05 || diff > 42) continue
+    const r1 = safeRanges(fn, e.fromSide)
+    const r2 = safeRanges(tn, e.toSide)
+    const overlaps = []
+    for (const [a1, a2] of r1) {
+      for (const [b1, b2] of r2) {
+        const lo = Math.max(a1, b1)
+        const hi = Math.min(a2, b2)
+        if (hi >= lo) overlaps.push([lo, hi])
+      }
+    }
+    if (!overlaps.length) continue
+    const target = (c1 + c2) / 2
+    const cands = []
+    for (const [lo, hi] of overlaps) {
+      cands.push(Math.max(lo, Math.min(hi, target)))
+      cands.push(Math.max(lo, Math.min(hi, c1)))
+      cands.push(Math.max(lo, Math.min(hi, c2)))
+    }
+    cands.sort((a, b) => Math.abs(a - target) - Math.abs(b - target))
+    for (const coord of cands) {
+      if (
+        straightLineClear(fn, tn, isH, coord) &&
+        pinClearOnFace(e, "from", coord) &&
+        pinClearOnFace(e, "to", coord)
+      ) {
+        const base1 = isH ? fn.y : fn.x
+        const span1 = isH ? fn.h : fn.w
+        const base2 = isH ? tn.y : tn.x
+        const span2 = isH ? tn.h : tn.w
+        e.fromFrac = (coord - base1) / span1
+        e.toFrac = (coord - base2) / span2
+        break
+      }
     }
   }
   return resolved
@@ -1237,10 +1431,12 @@ export function routeStudioDocument(
   router.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
   router.setRoutingParameter(Avoid.RoutingParameter.anglePenalty, ROUTING_PARAMS.anglePenalty)
   router.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
+  router.setRoutingParameter(Avoid.RoutingParameter.fixedSharedPathPenalty, 300)
   router.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalSegmentsConnectedToShapes, false)
   router.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalTouchingColinearSegments, true)
   router.setRoutingOption(Avoid.RoutingOption.nudgeSharedPathsWithCommonEndPoint, true)
   router.setRoutingOption(Avoid.RoutingOption.penaliseOrthogonalSharedPathsAtConnEnds, true)
+  router.setRoutingOption(Avoid.RoutingOption.performUnifyingNudgingPreprocessingStep, true)
 
   const shapes = new Map()
   for (const n of actors) {
@@ -1289,8 +1485,8 @@ export function routeStudioDocument(
     return {
       fx: (px - bx) / bw,
       fy: (py - by) / bh,
-      sx: px + (side === "left" ? -2 : side === "right" ? 2 : 0),
-      sy: py + (side === "top" ? -2 : side === "bottom" ? 2 : 0),
+      sx: round1(px + (side === "left" ? -2 : side === "right" ? 2 : 0)),
+      sy: round1(py + (side === "top" ? -2 : side === "bottom" ? 2 : 0)),
       dir,
     }
   }
@@ -1336,17 +1532,19 @@ export function routeStudioDocument(
   }
   const failed = routes.filter(isFailedRoute)
   if (failed.length) {
-    const runRetry = (pending, bufDist, nudgeDist) => {
+    const runRetry = (pending, bufDist, nudgeDist, includeLabels = false) => {
       const r2 = new Avoid.Router(Avoid.RouterFlag.OrthogonalRouting)
       r2.setRoutingParameter(Avoid.RoutingParameter.shapeBufferDistance, bufDist)
       r2.setRoutingParameter(Avoid.RoutingParameter.idealNudgingDistance, nudgeDist)
       r2.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
       r2.setRoutingParameter(Avoid.RoutingParameter.anglePenalty, ROUTING_PARAMS.anglePenalty)
       r2.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
+      r2.setRoutingParameter(Avoid.RoutingParameter.fixedSharedPathPenalty, 300)
       r2.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalSegmentsConnectedToShapes, false)
       r2.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalTouchingColinearSegments, true)
       r2.setRoutingOption(Avoid.RoutingOption.nudgeSharedPathsWithCommonEndPoint, true)
       r2.setRoutingOption(Avoid.RoutingOption.penaliseOrthogonalSharedPathsAtConnEnds, true)
+      r2.setRoutingOption(Avoid.RoutingOption.performUnifyingNudgingPreprocessingStep, true)
       r2.addShape({ x: -wallPad, y: -wallPad, width: docWidth + wallPad * 2, height: wallPad + 2 })
       r2.addShape({
         x: -wallPad,
@@ -1369,6 +1567,11 @@ export function routeStudioDocument(
           r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
         }
       }
+      if (includeLabels) {
+        for (const r of labelObstacles) {
+          r2.addShape({ x: r.x1, y: r.y1, width: r.x2 - r.x1, height: r.y2 - r.y1 })
+        }
+      }
       const pc2 = new Map()
       for (const rec of pending) {
         const fsh = s2.get(rec.e.from)
@@ -1388,10 +1591,13 @@ export function routeStudioDocument(
       r2.processTransaction()
       r2.delete()
     }
-    // Retry at 13px first (keeps >=11px stubs); drop to 6px only for severely pinched exits.
-    runRetry(failed, 13, 10)
-    const stillFailed = failed.filter(isFailedRoute)
-    if (stillFailed.length) runRetry(stillFailed, 6, 6)
+    // Retry ALL connectors together — keep label obstacles while stepping down
+    // buffer (13 -> 12.5) so wires don't drift across territory/header labels.
+    runRetry(routes, 13, 10, true)
+    if (routes.some(isFailedRoute)) runRetry(routes, 12.5, 9, true)
+    if (routes.some(isFailedRoute)) runRetry(routes, 13, 10, false)
+    if (routes.some(isFailedRoute)) runRetry(routes, 12.5, 9, false)
+    if (routes.some(isFailedRoute)) runRetry(routes, 6, 6, false)
   }
 
   const headZones = []
@@ -1408,13 +1614,426 @@ export function routeStudioDocument(
             [rec.p2.sx, rec.p2.sy],
           ]
     rec.rawPts = rawPts
+    if (rawPts.length >= 2) headZones.push(buildHeadZone(rec.e.id, rawPts))
+  }
+
+  // Nudge interior orthogonal segments that graze another wire's arrowhead zone
+  // out of the 12px arrowhead box when an obstacle- and overlap-free parallel track exists.
+  const segClearAll = (a, b, skipId, includeHeads) => {
+    for (const o of nodeObstacles) {
+      if (o.owner !== skipId && segHitsRect(a[0], a[1], b[0], b[1], o)) return false
+    }
+    for (const o of captionObstacles) {
+      if (segHitsRect(a[0], a[1], b[0], b[1], o)) return false
+    }
+    if (includeHeads) {
+      for (const hz of headZones) {
+        if (hz.id === skipId) continue
+        if (segHitsRect(a[0], a[1], b[0], b[1], hz)) return false
+      }
+    }
+    return true
+  }
+  const hasSegOverlap = (pts, ownId) => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a1 = pts[i]
+      const a2 = pts[i + 1]
+      const aH = Math.abs(a1[1] - a2[1]) < 0.8
+      const aV = Math.abs(a1[0] - a2[0]) < 0.8
+      if (!aH && !aV) continue
+      for (const other of routes) {
+        if (other.e.id === ownId) continue
+        const op = other.rawPts
+        for (let j = 0; j < op.length - 1; j++) {
+          const b1 = op[j]
+          const b2 = op[j + 1]
+          const bH = Math.abs(b1[1] - b2[1]) < 0.8
+          const bV = Math.abs(b1[0] - b2[0]) < 0.8
+          if (aH && bH && Math.abs(a1[1] - b1[1]) < 6) {
+            const ov =
+              Math.min(Math.max(a1[0], a2[0]), Math.max(b1[0], b2[0])) -
+              Math.max(Math.min(a1[0], a2[0]), Math.min(b1[0], b2[0]))
+            if (ov > -2) return true
+          }
+          if (aV && bV && Math.abs(a1[0] - b1[0]) < 6) {
+            const ov =
+              Math.min(Math.max(a1[1], a2[1]), Math.max(b1[1], b2[1])) -
+              Math.max(Math.min(a1[1], a2[1]), Math.min(b1[1], b2[1]))
+            if (ov > -2) return true
+          }
+          if (aH && bV) {
+            const cx = b1[0]
+            const cy = a1[1]
+            if (
+              cx >= Math.min(a1[0], a2[0]) - 0.5 &&
+              cx <= Math.max(a1[0], a2[0]) + 0.5 &&
+              cy >= Math.min(b1[1], b2[1]) - 0.5 &&
+              cy <= Math.max(b1[1], b2[1]) + 0.5
+            ) {
+              const dA = Math.min(
+                i > 0 ? Math.abs(cx - a1[0]) : 999,
+                i < pts.length - 2 ? Math.abs(cx - a2[0]) : 999,
+              )
+              const dB = Math.min(
+                j > 0 ? Math.abs(cy - b1[1]) : 999,
+                j < op.length - 2 ? Math.abs(cy - b2[1]) : 999,
+              )
+              if (Math.min(dA, dB) < 9.5) return true
+            }
+          }
+          if (aV && bH) {
+            const cx = a1[0]
+            const cy = b1[1]
+            if (
+              cy >= Math.min(a1[1], a2[1]) - 0.5 &&
+              cy <= Math.max(a1[1], a2[1]) + 0.5 &&
+              cx >= Math.min(b1[0], b2[0]) - 0.5 &&
+              cx <= Math.max(b1[0], b2[0]) + 0.5
+            ) {
+              const dA = Math.min(
+                i > 0 ? Math.abs(cy - a1[1]) : 999,
+                i < pts.length - 2 ? Math.abs(cy - a2[1]) : 999,
+              )
+              const dB = Math.min(
+                j > 0 ? Math.abs(cx - b1[0]) : 999,
+                j < op.length - 2 ? Math.abs(cx - b2[0]) : 999,
+              )
+              if (Math.min(dA, dB) < 9.5) return true
+            }
+          }
+        }
+      }
+    }
+    return false
+  }
+  const hasSegHeadHit = (pts, ownId) =>
+    pts
+      .slice(0, -1)
+      .some((a, i) =>
+        headZones.some(
+          (hz) => hz.id !== ownId && segHitsRect(a[0], a[1], pts[i + 1][0], pts[i + 1][1], hz),
+        ),
+      )
+  const hasSegNodePortCross = (pts, rec) => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a1 = pts[i]
+      const a2 = pts[i + 1]
+      const aH = Math.abs(a1[1] - a2[1]) < 0.8
+      const aV = Math.abs(a1[0] - a2[0]) < 0.8
+      if (!aH && !aV) continue
+      for (const other of routes) {
+        if (other.e.id === rec.e.id) continue
+        const share =
+          rec.e.from === other.e.from ||
+          rec.e.to === other.e.to ||
+          rec.e.from === other.e.to ||
+          rec.e.to === other.e.from
+        if (!share) continue
+        const op = other.rawPts
+        for (let j = 0; j < op.length - 1; j++) {
+          const b1 = op[j]
+          const b2 = op[j + 1]
+          const bH = Math.abs(b1[1] - b2[1]) < 0.8
+          const bV = Math.abs(b1[0] - b2[0]) < 0.8
+          if (aH && bV) {
+            if (
+              b1[0] > Math.min(a1[0], a2[0]) + 1 &&
+              b1[0] < Math.max(a1[0], a2[0]) - 1 &&
+              a1[1] > Math.min(b1[1], b2[1]) + 1 &&
+              a1[1] < Math.max(b1[1], b2[1]) - 1
+            )
+              return true
+          }
+          if (aV && bH) {
+            if (
+              a1[0] > Math.min(b1[0], b2[0]) + 1 &&
+              a1[0] < Math.max(b1[0], b2[0]) - 1 &&
+              b1[1] > Math.min(a1[1], a2[1]) + 1 &&
+              b1[1] < Math.max(a1[1], a2[1]) - 1
+            )
+              return true
+          }
+        }
+      }
+    }
+    return false
+  }
+  const tryShiftInteriorSeg = (rec, i, offs) => {
+    const pts = rec.rawPts
+    const a = pts[i]
+    const b = pts[i + 1]
+    const isH = Math.abs(a[1] - b[1]) < 0.8
+    const isV = Math.abs(a[0] - b[0]) < 0.8
+    if (!isH && !isV) return false
+    for (const off of offs) {
+      const cand = pts.map((p) => [p[0], p[1]])
+      if (isH) {
+        cand[i][1] = round1(cand[i][1] + off)
+        cand[i + 1][1] = round1(cand[i + 1][1] + off)
+      } else {
+        cand[i][0] = round1(cand[i][0] + off)
+        cand[i + 1][0] = round1(cand[i + 1][0] + off)
+      }
+      const dPrev = Math.hypot(cand[i][0] - cand[i - 1][0], cand[i][1] - cand[i - 1][1])
+      const dNext = Math.hypot(cand[i + 2][0] - cand[i + 1][0], cand[i + 2][1] - cand[i + 1][1])
+      if (i === 1 && dPrev < 10.5) continue
+      if (i === cand.length - 3 && dNext < 11.5) continue
+      if (dPrev < 2 || dNext < 2) continue
+      if (
+        cand[i][0] < 4 ||
+        cand[i][0] > docWidth - 4 ||
+        cand[i][1] < 4 ||
+        cand[i][1] > docHeight - 4 ||
+        cand[i + 1][0] < 4 ||
+        cand[i + 1][0] > docWidth - 4 ||
+        cand[i + 1][1] < 4 ||
+        cand[i + 1][1] > docHeight - 4
+      ) {
+        continue
+      }
+      const ok =
+        segClearAll(cand[i - 1], cand[i], rec.e.from, false) &&
+        segClearAll(cand[i], cand[i + 1], rec.e.id, true) &&
+        segClearAll(cand[i + 1], cand[i + 2], rec.e.to, false) &&
+        !hasSegHeadHit(cand, rec.e.id) &&
+        !hasSegOverlap(cand, rec.e.id) &&
+        !hasSegNodePortCross(cand, rec)
+      if (ok) {
+        rec.rawPts = simplifyOrth(cand)
+        return true
+      }
+    }
+    return false
+  }
+  const offs = [5, -5, 9, -9, 13, -13, 18, -18, 24, -24, 30, -30]
+  for (const rec of routes) {
+    if (rec.rawPts.length < 4) continue
+    for (let i = 1; i <= rec.rawPts.length - 3; i++) {
+      const a = rec.rawPts[i]
+      const b = rec.rawPts[i + 1]
+      const hitsHead = headZones.some(
+        (hz) => hz.id !== rec.e.id && segHitsRect(a[0], a[1], b[0], b[1], hz),
+      )
+      if (!hitsHead) continue
+      if (tryShiftInteriorSeg(rec, i, offs)) continue
+      // Fallback: shift even if a pre-existing elbow/port-cross stays, as long as head hit clears.
+      for (const off of offs) {
+        const cand = rec.rawPts.map((p) => [p[0], p[1]])
+        const isH = Math.abs(a[1] - b[1]) < 0.8
+        if (isH) {
+          cand[i][1] = round1(cand[i][1] + off)
+          cand[i + 1][1] = round1(cand[i + 1][1] + off)
+        } else {
+          cand[i][0] = round1(cand[i][0] + off)
+          cand[i + 1][0] = round1(cand[i + 1][0] + off)
+        }
+        const dPrev = Math.hypot(cand[i][0] - cand[i - 1][0], cand[i][1] - cand[i - 1][1])
+        const dNext = Math.hypot(cand[i + 2][0] - cand[i + 1][0], cand[i + 2][1] - cand[i + 1][1])
+        if (i === 1 && dPrev < 10.5) continue
+        if (i === cand.length - 3 && dNext < 11.5) continue
+        if (
+          cand[i][0] < 4 ||
+          cand[i][0] > docWidth - 4 ||
+          cand[i][1] < 4 ||
+          cand[i][1] > docHeight - 4 ||
+          cand[i + 1][0] < 4 ||
+          cand[i + 1][0] > docWidth - 4 ||
+          cand[i + 1][1] < 4 ||
+          cand[i + 1][1] > docHeight - 4
+        )
+          continue
+        if (
+          segClearAll(cand[i - 1], cand[i], rec.e.from, false) &&
+          segClearAll(cand[i], cand[i + 1], rec.e.id, true) &&
+          segClearAll(cand[i + 1], cand[i + 2], rec.e.to, false) &&
+          !hasSegHeadHit(cand, rec.e.id) &&
+          !hasSegOverlap(cand, rec.e.id)
+        ) {
+          rec.rawPts = simplifyOrth(cand)
+          break
+        }
+      }
+    }
+  }
+  // Nudge residual corner-on-crossing (< 9.5px) and kissing parallel segments.
+  for (const rec of routes) {
+    if (rec.rawPts.length < 4) continue
+    if (!hasSegOverlap(rec.rawPts, rec.e.id)) continue
+    for (let i = 1; i <= rec.rawPts.length - 3; i++) {
+      if (tryShiftInteriorSeg(rec, i, [4, -4, 7, -7, 11, -11, 15, -15, 20, -20])) break
+    }
+  }
+  // Nudge interior segments that cross over faction/territory/header labels
+  // (when libavoid's label-free retry pushed a corridor onto a label strip).
+  for (const rec of routes) {
+    if (rec.rawPts.length < 4) continue
+    for (let i = 1; i <= rec.rawPts.length - 3; i++) {
+      const a = rec.rawPts[i]
+      const b = rec.rawPts[i + 1]
+      const hitsLabel = labelObstacles.some((lbl) => segHitsRect(a[0], a[1], b[0], b[1], lbl))
+      if (!hitsLabel) continue
+      const isH = Math.abs(a[1] - b[1]) < 0.8
+      const isV = Math.abs(a[0] - b[0]) < 0.8
+      if (!isH && !isV) continue
+      for (const off of [-18, 18, -22, 22, -14, 14, -26, 26, -30, 30]) {
+        const cand = rec.rawPts.map((p) => [p[0], p[1]])
+        if (isH) {
+          cand[i][1] = round1(cand[i][1] + off)
+          cand[i + 1][1] = round1(cand[i + 1][1] + off)
+        } else {
+          cand[i][0] = round1(cand[i][0] + off)
+          cand[i + 1][0] = round1(cand[i + 1][0] + off)
+        }
+        const dPrev = Math.hypot(cand[i][0] - cand[i - 1][0], cand[i][1] - cand[i - 1][1])
+        const dNext = Math.hypot(cand[i + 2][0] - cand[i + 1][0], cand[i + 2][1] - cand[i + 1][1])
+        if (i === 1 && dPrev < 10.5) continue
+        if (i === cand.length - 3 && dNext < 11.5) continue
+        if (dPrev < 2 || dNext < 2) continue
+        if (
+          cand[i][0] < 4 ||
+          cand[i][0] > docWidth - 4 ||
+          cand[i][1] < 4 ||
+          cand[i][1] > docHeight - 4 ||
+          cand[i + 1][0] < 4 ||
+          cand[i + 1][0] > docWidth - 4 ||
+          cand[i + 1][1] < 4 ||
+          cand[i + 1][1] > docHeight - 4
+        ) {
+          continue
+        }
+        if (
+          labelObstacles.some((lbl) =>
+            segHitsRect(cand[i][0], cand[i][1], cand[i + 1][0], cand[i + 1][1], lbl),
+          )
+        ) {
+          continue
+        }
+        if (
+          segClearAll(cand[i - 1], cand[i], rec.e.from, false) &&
+          segClearAll(cand[i], cand[i + 1], rec.e.id, true) &&
+          segClearAll(cand[i + 1], cand[i + 2], rec.e.to, false) &&
+          !hasSegHeadHit(cand, rec.e.id) &&
+          !hasSegOverlap(cand, rec.e.id) &&
+          !hasSegNodePortCross(cand, rec)
+        ) {
+          rec.rawPts = simplifyOrth(cand)
+          break
+        }
+      }
+    }
+  }
+
+  // Collapse avoidable short S-jogs (< 38px) by sliding the start/end pin along
+  // its safe face interval when unobstructed and >= 13.5px from sibling pins.
+  const safeRangeFor = (node, side) => {
+    const horiz = side === "top" || side === "bottom"
+    const span = horiz ? node.w : node.h
+    const base = horiz ? node.x : node.y
+    if (node.kind === "gene" && side === "bottom") {
+      const lbl = String(node.label || node.id)
+      const capHalf = Math.min(span / 2, Math.max(12, lbl.length * 3.8 + 4))
+      return [
+        [base + 4, base + span / 2 - capHalf - 5],
+        [base + span / 2 + capHalf + 5, base + span - 4],
+      ].filter(([lo, hi]) => hi >= lo)
+    }
+    if (node.kind === "concept" && horiz) {
+      const rad = Math.min(node.h / 2, node.w / 2)
+      const pad = Math.min(span / 2 - 1, rad + 1)
+      return [[base + pad, base + span - pad]]
+    }
+    return [[base + 6, base + span - 6]]
+  }
+  const pinFreeAt = (rec, role, x, y) => {
+    const nid = role === "from" ? rec.e.from : rec.e.to
+    for (const o of routes) {
+      if (o.e.from === nid && !(o === rec && role === "from")) {
+        if (Math.hypot(o.p1.sx - x, o.p1.sy - y) < 13.5) return false
+      }
+      if (o.e.to === nid && !(o === rec && role === "to")) {
+        if (Math.hypot(o.p2.sx - x, o.p2.sy - y) < 13.5) return false
+      }
+    }
+    return true
+  }
+  for (const rec of routes) {
+    const pts = rec.rawPts
+    if (pts.length < 4) continue
+    const fn = byId.get(rec.e.from)
+    const tn = byId.get(rec.e.to)
+    for (let i = 1; i < pts.length - 2; i++) {
+      const p0 = pts[i - 1]
+      const p1 = pts[i]
+      const p2 = pts[i + 1]
+      const p3 = pts[i + 2]
+      const len = Math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+      const sameDir =
+        (Math.abs(p1[0] - p0[0]) < 0.5 &&
+          Math.abs(p3[0] - p2[0]) < 0.5 &&
+          (p1[1] - p0[1]) * (p3[1] - p2[1]) > 0) ||
+        (Math.abs(p1[1] - p0[1]) < 0.5 &&
+          Math.abs(p3[1] - p2[1]) < 0.5 &&
+          (p1[0] - p0[0]) * (p3[0] - p2[0]) > 0)
+      if (!sameDir || len >= 38) continue
+      // Try sliding target pin onto p1 axis.
+      if (i === pts.length - 3) {
+        const horiz = rec.e.toSide === "top" || rec.e.toSide === "bottom"
+        const targetCoord = horiz ? p1[0] : p1[1]
+        const nx = horiz ? round1(targetCoord) : rec.p2.sx
+        const ny = horiz ? rec.p2.sy : round1(targetCoord)
+        const inSafe = safeRangeFor(tn, rec.e.toSide).some(
+          ([lo, hi]) => targetCoord >= lo && targetCoord <= hi,
+        )
+        const stubLen = Math.hypot(nx - p1[0], ny - p1[1])
+        if (
+          inSafe &&
+          stubLen >= 11.5 &&
+          pinFreeAt(rec, "to", nx, ny) &&
+          segClearAll(p1, [nx, ny], rec.e.to, false)
+        ) {
+          const cand = simplifyOrth([...pts.slice(0, i + 1), [nx, ny]])
+          if (!hasSegOverlap(cand, rec.e.id) && !hasSegHeadHit(cand, rec.e.id)) {
+            rec.p2 = { ...rec.p2, x: nx, y: ny, sx: nx, sy: ny }
+            rec.rawPts = cand
+            break
+          }
+        }
+      }
+      // Try sliding source pin onto p2 axis.
+      if (i === 1) {
+        const horiz = rec.e.fromSide === "top" || rec.e.fromSide === "bottom"
+        const targetCoord = horiz ? p2[0] : p2[1]
+        const nx = horiz ? round1(targetCoord) : rec.p1.sx
+        const ny = horiz ? rec.p1.sy : round1(targetCoord)
+        const inSafe = safeRangeFor(fn, rec.e.fromSide).some(
+          ([lo, hi]) => targetCoord >= lo && targetCoord <= hi,
+        )
+        const stubLen = Math.hypot(p2[0] - nx, p2[1] - ny)
+        if (
+          inSafe &&
+          stubLen >= 10.5 &&
+          pinFreeAt(rec, "from", nx, ny) &&
+          segClearAll([nx, ny], p2, rec.e.from, false)
+        ) {
+          const cand = simplifyOrth([[nx, ny], ...pts.slice(i + 1)])
+          if (!hasSegOverlap(cand, rec.e.id) && !hasSegHeadHit(cand, rec.e.id)) {
+            rec.p1 = { ...rec.p1, x: nx, y: ny, sx: nx, sy: ny }
+            rec.rawPts = cand
+            break
+          }
+        }
+      }
+    }
+  }
+
+  for (const rec of routes) {
+    const rawPts = rec.rawPts
     const origD = toRoundedPath(rawPts, 20, 30)
     const flat = flattenSvgPath(origD)
     origFlat.set(rec.e.id, flat)
     currentFlat.set(rec.e.id, flat)
     currentPts.set(rec.e.id, { from: rec.e.from, to: rec.e.to, pts: rawPts })
     currentStraight.set(rec.e.id, extractStraightSegs(origD))
-    if (rawPts.length >= 2) headZones.push(buildHeadZone(rec.e.id, rawPts))
   }
 
   const built = routes.map((rec) => {

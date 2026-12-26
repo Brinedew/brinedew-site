@@ -317,23 +317,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 98.8,
+        "dx": 93.6,
         "dy": 145
       },
       "target_anchor": {
-        "dx": 8.3,
+        "dx": 13.6,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 198.8,
-          "y": 314.5
-        },
-        {
-          "x": 188.3,
-          "y": 314.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": ""
@@ -678,11 +669,11 @@
       "vertices": [
         {
           "x": 1048.3,
-          "y": 342
+          "y": 337
         },
         {
           "x": 445.7,
-          "y": 342
+          "y": 337
         }
       ],
       "evidence": {

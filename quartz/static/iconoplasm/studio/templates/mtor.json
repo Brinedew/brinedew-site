@@ -873,11 +873,11 @@
       },
       "vertices": [
         {
-          "x": 191.8,
+          "x": 187,
           "y": 610.6
         },
         {
-          "x": 191.8,
+          "x": 187,
           "y": 84.4
         }
       ],
@@ -922,11 +922,11 @@
         },
         {
           "x": 368.5,
-          "y": 807
+          "y": 819
         },
         {
           "x": 700.5,
-          "y": 807
+          "y": 819
         },
         {
           "x": 700.5,
@@ -960,21 +960,29 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 125.1,
+        "dx": 106.1,
         "dy": 40
       },
       "target_anchor": {
-        "dx": 9.4,
+        "dx": 26,
         "dy": 40
       },
       "vertices": [
         {
-          "x": 187.1,
-          "y": 1252
+          "x": 168.1,
+          "y": 1209.2
         },
         {
-          "x": 886.4,
-          "y": 1252
+          "x": 168.1,
+          "y": 1251
+        },
+        {
+          "x": 903,
+          "y": 1251
+        },
+        {
+          "x": 903,
+          "y": 1210.7
         }
       ],
       "evidence": {
@@ -1048,11 +1056,11 @@
       },
       "vertices": [
         {
-          "x": 171.9,
+          "x": 167,
           "y": 261.4
         },
         {
-          "x": 171.9,
+          "x": 167,
           "y": 368.6
         }
       ],
@@ -1197,19 +1205,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 52,
+        "dx": 52.3,
         "dy": 36
       },
       "target_anchor": {
-        "dx": 49.5,
+        "dx": 49.3,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 430,
-          "y": 115.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation."
@@ -1226,7 +1229,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "top",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -1237,21 +1240,17 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
-        "dy": 10.6
+        "dx": 7.9,
+        "dy": -6
       },
       "target_anchor": {
         "dx": 110,
-        "dy": 23.4
+        "dy": 6
       },
       "vertices": [
         {
-          "x": 539.5,
-          "y": 94.6
-        },
-        {
-          "x": 539.5,
-          "y": 84.4
+          "x": 604.9,
+          "y": 67
         }
       ],
       "evidence": {
@@ -1290,11 +1289,11 @@
       },
       "vertices": [
         {
-          "x": 515,
+          "x": 520.2,
           "y": 261.4
         },
         {
-          "x": 515,
+          "x": 555.3,
           "y": 368.6
         }
       ],
@@ -1325,19 +1324,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 51,
+        "dx": 51.3,
         "dy": 36
       },
       "target_anchor": {
-        "dx": 49.5,
+        "dx": 49.3,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 926,
-          "y": 115.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Elevated AMP-to-ATP ratios allosterically activate PRKAA1 to enforce metabolic restraint."
@@ -1365,7 +1359,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 85.1,
+        "dx": 5,
         "dy": 138
       },
       "target_anchor": {
@@ -1374,7 +1368,7 @@
       },
       "vertices": [
         {
-          "x": 962.1,
+          "x": 882,
           "y": 312.2
         },
         {
@@ -1418,19 +1412,19 @@
       },
       "vertices": [
         {
-          "x": 525,
+          "x": 678.5,
           "y": 261.4
         },
         {
-          "x": 525,
+          "x": 678.5,
           "y": 323
         },
         {
-          "x": 181.8,
+          "x": 177,
           "y": 323
         },
         {
-          "x": 181.8,
+          "x": 177,
           "y": 387
         }
       ],
@@ -1461,11 +1455,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.9,
+        "dx": 93.1,
         "dy": 138
       },
       "target_anchor": {
-        "dx": 5.9,
+        "dx": 93.1,
         "dy": -6
       },
       "vertices": [],
@@ -1576,6 +1570,10 @@
       "vertices": [
         {
           "x": 218,
+          "y": 530.2
+        },
+        {
+          "x": 191.7,
           "y": 629
         }
       ],
@@ -1616,11 +1614,11 @@
       "vertices": [
         {
           "x": 307.1,
-          "y": 558
+          "y": 557.7
         },
         {
           "x": 396.9,
-          "y": 558
+          "y": 557.7
         }
       ],
       "evidence": {
@@ -1699,14 +1697,14 @@
         },
         {
           "x": 341.5,
-          "y": 548
+          "y": 547.7
         },
         {
-          "x": 524,
-          "y": 548
+          "x": 547.5,
+          "y": 547.7
         },
         {
-          "x": 524,
+          "x": 547.5,
           "y": 610.6
         }
       ],
@@ -1741,7 +1739,7 @@
         "dy": 103
       },
       "target_anchor": {
-        "dx": 21.8,
+        "dx": 7.9,
         "dy": -6
       },
       "vertices": [
@@ -1751,11 +1749,11 @@
         },
         {
           "x": 351.5,
-          "y": 536
+          "y": 537.7
         },
         {
-          "x": 898.8,
-          "y": 542.3
+          "x": 884.9,
+          "y": 537.7
         }
       ],
       "evidence": {
@@ -1789,19 +1787,10 @@
         "dy": 138
       },
       "target_anchor": {
-        "dx": 26,
+        "dx": 56.1,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 136.1,
-          "y": 907.8
-        },
-        {
-          "x": 106,
-          "y": 907.8
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold."
@@ -1833,7 +1822,7 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 108.6,
+        "dx": 92,
         "dy": -6
       },
       "vertices": [
@@ -1842,7 +1831,7 @@
           "y": 721.4
         },
         {
-          "x": 188.6,
+          "x": 172,
           "y": 897.3
         }
       ],
@@ -1873,23 +1862,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.9,
+        "dx": 25.3,
         "dy": 138
       },
       "target_anchor": {
-        "dx": 6.7,
+        "dx": 32.3,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 882.9,
-          "y": 747
-        },
-        {
-          "x": 876.7,
-          "y": 747
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates."
@@ -1921,16 +1901,16 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 9.4,
+        "dx": 26,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 738.4,
+          "x": 746.2,
           "y": 721.4
         },
         {
-          "x": 738.4,
+          "x": 755,
           "y": 829.3
         }
       ],
@@ -2110,23 +2090,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 7.1,
+        "dx": 35.3,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.9,
+        "dx": 25.3,
         "dy": 138
       },
-      "vertices": [
-        {
-          "x": 884.1,
-          "y": 1078.5
-        },
-        {
-          "x": 892.9,
-          "y": 1078.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "DNA double-strand breaks and replication stress stabilize and activate nuclear TP53."
@@ -2154,7 +2125,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 19.8,
+        "dx": 5,
         "dy": 138
       },
       "target_anchor": {
@@ -2163,12 +2134,12 @@
       },
       "vertices": [
         {
-          "x": 906.8,
-          "y": 1056
+          "x": 892,
+          "y": 1039
         },
         {
           "x": 667.1,
-          "y": 1056
+          "y": 1039
         }
       ],
       "evidence": {
@@ -2234,24 +2205,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 105,
-        "dy": 66
+        "dy": 98
       },
       "target_anchor": {
-        "dx": 9,
+        "dx": 24.6,
         "dy": 36
       },
       "vertices": [
         {
-          "x": 702,
-          "y": 956
+          "x": 712.2,
+          "y": 988
         },
         {
-          "x": 702,
-          "y": 989
-        },
-        {
-          "x": 741,
-          "y": 989
+          "x": 756.6,
+          "y": 988
         }
       ],
       "evidence": {

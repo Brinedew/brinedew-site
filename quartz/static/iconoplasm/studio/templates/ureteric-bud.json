@@ -1137,11 +1137,19 @@
       },
       "vertices": [
         {
-          "x": 494.8,
+          "x": 251.2,
           "y": 1079.6
         },
         {
-          "x": 494.8,
+          "x": 428.5,
+          "y": 1079.6
+        },
+        {
+          "x": 506.9,
+          "y": 1009
+        },
+        {
+          "x": 517.3,
           "y": 909.6
         }
       ],
@@ -1182,19 +1190,19 @@
       "vertices": [
         {
           "x": 376,
-          "y": 1067
+          "y": 1089.6
         },
         {
-          "x": 452,
-          "y": 1067
+          "x": 475,
+          "y": 1089.6
         },
         {
-          "x": 452,
-          "y": 798
+          "x": 475,
+          "y": 799
         },
         {
           "x": 376,
-          "y": 798
+          "y": 799
         }
       ],
       "evidence": {
@@ -1233,11 +1241,11 @@
       },
       "vertices": [
         {
-          "x": 462,
+          "x": 461,
           "y": 1121
         },
         {
-          "x": 462,
+          "x": 461,
           "y": 768
         },
         {
@@ -1316,23 +1324,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 20.8,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 8,
+        "dx": 42.8,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 180.4,
-          "y": 216
-        },
-        {
-          "x": 161,
-          "y": 216
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "PAX2 marks the kidney-lineage strip and binds the GDNF enhancer."
@@ -1428,8 +1427,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "right",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1439,36 +1438,20 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 96,
+        "dx": -6,
         "dy": 110.4
       },
       "target_anchor": {
-        "dx": 96,
+        "dx": -6,
         "dy": 9.6
       },
       "vertices": [
         {
-          "x": 145,
+          "x": 20,
           "y": 470.4
         },
         {
-          "x": 145,
-          "y": 540
-        },
-        {
-          "x": 10,
-          "y": 540
-        },
-        {
-          "x": 10,
-          "y": 970
-        },
-        {
-          "x": 145,
-          "y": 970
-        },
-        {
-          "x": 145,
+          "x": 20,
           "y": 825.6
         }
       ],
@@ -1499,31 +1482,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 20.8,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 5.4,
+        "dx": 20.8,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 180.4,
-          "y": 532
-        },
-        {
-          "x": 183,
-          "y": 532
-        },
-        {
-          "x": 183,
-          "y": 760
-        },
-        {
-          "x": 180.4,
-          "y": 760
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "GDNF diffuses across the gap to bind membrane-tethered GFRA1."
@@ -1586,23 +1552,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 24.6,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 7,
+        "dx": 37.6,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 336.4,
-          "y": 962
-        },
-        {
-          "x": 325,
-          "y": 962
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Active RET fires the intracellular Kinase relay."
@@ -1639,11 +1596,11 @@
       },
       "vertices": [
         {
-          "x": 155,
+          "x": 151,
           "y": 926.4
         },
         {
-          "x": 155,
+          "x": 151,
           "y": 995
         }
       ],
@@ -1674,7 +1631,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 9.3,
+        "dx": 25.5,
         "dy": 38
       },
       "target_anchor": {
@@ -1683,7 +1640,7 @@
       },
       "vertices": [
         {
-          "x": 327.3,
+          "x": 343.5,
           "y": 1045
         },
         {
@@ -1719,20 +1676,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 96,
-        "dy": 60
+        "dy": 27
       },
       "target_anchor": {
-        "dx": 8.6,
+        "dx": 23.8,
         "dy": -6
       },
       "vertices": [
         {
           "x": 251.2,
-          "y": 1130
+          "y": 1097
         },
         {
-          "x": 330.6,
-          "y": 1096
+          "x": 345.8,
+          "y": 1097
         }
       ],
       "evidence": {
@@ -1752,7 +1709,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "left",
-      "target_side": "top",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1766,21 +1723,17 @@
         "dy": 110.4
       },
       "target_anchor": {
-        "dx": 106.7,
-        "dy": -6
+        "dx": 122,
+        "dy": 7
       },
       "vertices": [
         {
-          "x": 484.8,
+          "x": 489.5,
           "y": 926.4
         },
         {
-          "x": 484.8,
-          "y": 962
-        },
-        {
-          "x": 424.7,
-          "y": 962
+          "x": 489.5,
+          "y": 995
         }
       ],
       "evidence": {
@@ -1823,11 +1776,11 @@
           "y": 564
         },
         {
-          "x": 446,
+          "x": 445,
           "y": 564
         },
         {
-          "x": 446,
+          "x": 445,
           "y": 344.4
         }
       ],
@@ -1868,6 +1821,10 @@
       "vertices": [
         {
           "x": 165.8,
+          "y": 543.8
+        },
+        {
+          "x": 289.3,
           "y": 518.4
         }
       ],
@@ -1934,7 +1891,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 23.4
+        "dy": 22
       },
       "target_anchor": {
         "dx": 82.8,
@@ -1942,16 +1899,12 @@
       },
       "vertices": [
         {
-          "x": 294.5,
-          "y": 344.4
-        },
-        {
-          "x": 294.5,
-          "y": 342
+          "x": 283.8,
+          "y": 343
         },
         {
           "x": 257.8,
-          "y": 342
+          "y": 343
         }
       ],
       "evidence": {
@@ -2078,14 +2031,22 @@
         },
         {
           "x": 674,
-          "y": 983
+          "y": 1001
         },
         {
-          "x": 504.8,
-          "y": 983
+          "x": 509.5,
+          "y": 1001
         },
         {
-          "x": 504.8,
+          "x": 509.5,
+          "y": 1163.5
+        },
+        {
+          "x": 298.5,
+          "y": 1163.5
+        },
+        {
+          "x": 298.5,
           "y": 1296.4
         }
       ],
@@ -2125,11 +2086,11 @@
       },
       "vertices": [
         {
-          "x": 293.5,
+          "x": 288.5,
           "y": 1279.6
         },
         {
-          "x": 293.5,
+          "x": 288.5,
           "y": 1139
         }
       ],
@@ -2160,7 +2121,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 7.2,
+        "dx": 13,
         "dy": -6
       },
       "target_anchor": {
@@ -2169,11 +2130,11 @@
       },
       "vertices": [
         {
-          "x": 682.2,
+          "x": 688,
           "y": 543.8
         },
         {
-          "x": 689,
+          "x": 688,
           "y": 466.4
         }
       ],
@@ -2239,23 +2200,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 17,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 7.9,
+        "dx": 38,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 586.4,
-          "y": 216
-        },
-        {
-          "x": 567.9,
-          "y": 216
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Anterior-high FOXC1 activates the Anterior border program in trunk mesenchyme."
@@ -2284,24 +2236,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 96,
-        "dy": 60
+        "dy": 27
       },
       "target_anchor": {
-        "dx": 10.4,
+        "dx": 28.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 864,
-          "y": 122
+          "x": 875.2,
+          "y": 89
         },
         {
-          "x": 864,
-          "y": 88
-        },
-        {
-          "x": 903.4,
-          "y": 88
+          "x": 921.6,
+          "y": 89
         }
       ],
       "evidence": {
@@ -2335,21 +2283,13 @@
         "dy": 25
       },
       "target_anchor": {
-        "dx": 82.8,
+        "dx": 69,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 875,
+          "x": 876,
           "y": 131
-        },
-        {
-          "x": 875,
-          "y": 289
-        },
-        {
-          "x": 889.8,
-          "y": 289
         }
       ],
       "evidence": {
@@ -2379,23 +2319,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 20.8,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 7.3,
+        "dx": 36.8,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 812.4,
-          "y": 596
-        },
-        {
-          "x": 798.3,
-          "y": 596
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Secreted WNT4 triggers local condensation and folding into a hollow epithelial vesicle."
@@ -2423,23 +2354,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 17,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 6.2,
+        "dx": 24,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 944.4,
-          "y": 516.2
-        },
-        {
-          "x": 938.2,
-          "y": 631.3
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Stalk-secreted WNT9B binds the Wnt sensor on adjacent mesenchyme behind the fork."
@@ -2519,11 +2441,11 @@
           "y": 1001
         },
         {
-          "x": 733,
+          "x": 734,
           "y": 1001
         },
         {
-          "x": 733,
+          "x": 734,
           "y": 1279.6
         },
         {
@@ -2558,7 +2480,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 7.2,
+        "dx": 39,
         "dy": -6
       },
       "target_anchor": {
@@ -2567,11 +2489,11 @@
       },
       "vertices": [
         {
-          "x": 826.2,
+          "x": 858,
           "y": 1229.8
         },
         {
-          "x": 859,
+          "x": 858,
           "y": 1160.4
         }
       ],
@@ -2681,23 +2603,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.4,
+        "dx": 20.8,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 7.2,
+        "dx": 35.8,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 582.4,
-          "y": 1241.5
-        },
-        {
-          "x": 569.2,
-          "y": 1241.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "CDH1 forms an epithelial adhesion zipper that opens a continuous lumen into the collecting stalk."
@@ -2729,7 +2642,7 @@
         "dy": 7.5
       },
       "target_anchor": {
-        "dx": 99.4,
+        "dx": 84.2,
         "dy": 36
       },
       "vertices": [
@@ -2738,7 +2651,7 @@
           "y": 1320.5
         },
         {
-          "x": 421.4,
+          "x": 406.2,
           "y": 1252.7
         }
       ],
