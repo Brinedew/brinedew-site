@@ -25,7 +25,7 @@ export function normalizeFavoritePortraitRef(raw) {
   var symbol = String(raw.symbol || "")
     .trim()
     .toUpperCase()
-    .slice(0, 32)
+    .slice(0, 64)
   var assetSha256 = String(raw.asset_sha256 || "")
     .trim()
     .toLowerCase()
@@ -33,7 +33,7 @@ export function normalizeFavoritePortraitRef(raw) {
   var emulsionId = String(raw.emulsion_id || "")
     .trim()
     .slice(0, 64)
-  if (!/^[A-Z0-9]{1,32}$/.test(symbol)) return null
+  if (!/^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(symbol)) return null
   if (!/^[a-f0-9]{64}$/.test(assetSha256)) return null
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(emulsionId)) return null
   return { symbol, asset_sha256: assetSha256, emulsion_id: emulsionId }

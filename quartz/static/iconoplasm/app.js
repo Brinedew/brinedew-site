@@ -16,7 +16,8 @@ import { thumbHashToDataURL } from "./vendor/thumbhash.js?v=228a125e608e4955"
 import {
   createEmulsionFavoriteStore,
   normalizeEmulsionFamilyId,
-} from "./emulsion-favorites.js?v=13822074534dcba2"
+  resolveFavoritePreviewAsset,
+} from "./emulsion-favorites.js?v=61a3c9a79cf375cd"
 import { createCollectionFeedController } from "./collection-feed.js?v=1d50b8633919419d"
 import { buildIconoplasmCollectionVisibleUrl } from "./iconoplasm-collection-route-state.js?v=35d012ba1da0d6a4"
 import {
@@ -6343,10 +6344,15 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   // rest of the list is for browsers without it). A mosaic cell is half the
   // card. A style list published before small_url existed gets the medium
   // alone.
-  function renderRequestPreviewCellMarkup(asset, inMosaic, firstRow, favoritesView) {
+  function renderRequestPreviewCellMarkup(asset, inMosaic, firstRow, favoritesView, fallbackAsset) {
     var medium = requestOptionPreviewUrl(asset)
     if (!medium) return ""
     var small = portraitDelivery.resolve(String((asset && asset.small_url) || "").trim())
+    var fallbackMedium = fallbackAsset ? requestOptionPreviewUrl(fallbackAsset) : ""
+    var fallbackAttr =
+      fallbackMedium && fallbackMedium !== medium
+        ? ' data-icono-fallback-src="' + esc(fallbackMedium) + '"'
+        : ""
     var loaded = loadedPreviewUrls.has(medium) || (small && loadedPreviewUrls.has(small))
     var placeholder = String((asset && asset.placeholder) || "")
     return (
@@ -6355,6 +6361,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       '><img src="' +
       esc(medium) +
       '"' +
+      fallbackAttr +
       (small
         ? ' srcset="' +
           esc(small) +
@@ -6397,14 +6404,22 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   }
 
   // A browser that fails the file it picked from srcset does not try src, so
-  // a missing small file falls back to the medium here. If that fails too,
-  // the cell keeps its blurred placeholder.
+  // a missing small file falls back to the medium here. If the medium itself
+  // fails (for example, a starred portrait that was later removed), fall back
+  // once to the style's top published preview if one was attached.
   function retryRequestPreviewWithoutSrcset(event) {
     var img = event.target
     if (!img || img.tagName !== "IMG" || !img.closest(".icono-request-card-cell")) return
-    if (!img.hasAttribute("srcset")) return
-    img.removeAttribute("srcset")
-    img.removeAttribute("sizes")
+    if (img.hasAttribute("srcset")) {
+      img.removeAttribute("srcset")
+      img.removeAttribute("sizes")
+      return
+    }
+    var fallbackSrc = img.getAttribute("data-icono-fallback-src")
+    if (fallbackSrc) {
+      img.removeAttribute("data-icono-fallback-src")
+      img.setAttribute("src", fallbackSrc)
+    }
   }
 
   function renderRequestOptionPreviewStripMarkup(option) {
@@ -6593,29 +6608,19 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       requestOptionPreviewUrl,
     )
     var shown = shownAll.slice(0, 4)
-    // B-1347: in Favorites, one large portrait per emulsion — the exact
-    // portrait the reader starred when the star carried one, else the
-    // top published preview. All styles keeps the mosaic.
+    var fallbackAsset = null
+    // B-1347 / B-1395: in Favorites, one large portrait per emulsion — the exact
+    // portrait the reader starred when the star carried one (even if it is a
+    // candidate, edited, or outside the top-4 previews), else the top published
+    // preview. All styles keeps the mosaic.
     if (favoritesCtx && favoritesCtx.favoritesView) {
-      var starredRef = favoritesCtx.starredRef || null
-      var starredMatch = null
-      if (starredRef && starredRef.asset_sha256) {
-        starredMatch =
-          shownAll.find(function (asset) {
-            return (
-              asset &&
-              String(asset.asset_sha256 || "").toLowerCase() ===
-                String(starredRef.asset_sha256).toLowerCase()
-            )
-          }) || null
-      }
-      if (!starredMatch && starredRef && starredRef.symbol) {
-        starredMatch =
-          shownAll.find(function (asset) {
-            return asset && asset.gene_symbol === starredRef.symbol
-          }) || null
-      }
-      shown = starredMatch ? [starredMatch] : shownAll.slice(0, 1)
+      var resolved = resolveFavoritePreviewAsset(
+        shownAll,
+        favoritesCtx.starredRef || null,
+        IMAGE_ORIGIN,
+      )
+      shown = resolved.asset ? [resolved.asset] : []
+      fallbackAsset = resolved.fallback || null
     }
     var imageCount = Number(item.canonical_count || 0) || 0
     var art = shown.length
@@ -6626,6 +6631,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
               shown.length > 1,
               firstRow,
               Boolean(favoritesCtx && favoritesCtx.favoritesView),
+              fallbackAsset,
             )
           })
           .join("")

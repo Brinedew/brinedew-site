@@ -5,6 +5,7 @@ import {
   createEmulsionFavoriteStore,
   normalizeEmulsionFamilyId,
   normalizeFavoritePortraitRef,
+  resolveFavoritePreviewAsset,
 } from "./emulsion-favorites.js"
 
 test("favorite IDs normalize edited and qualified IDs to their reusable family", () => {
@@ -101,4 +102,133 @@ test("favorite store rollback restores the starred portrait ref (B-1347)", async
   await assert.rejects(store.toggle("A1-255"), /network down/)
   assert.equal(store.has("A1-255"), true)
   assert.deepEqual(store.portraitRef("A1-255"), ref)
+})
+
+test("favorite portrait refs allow hyphenated HGNC gene symbols (B-1395)", () => {
+  var sha = "c".repeat(64)
+  assert.deepEqual(
+    normalizeFavoritePortraitRef({
+      symbol: " hla-drb1 ",
+      asset_sha256: sha,
+      emulsion_id: "D11-27939",
+    }),
+    { symbol: "HLA-DRB1", asset_sha256: sha, emulsion_id: "D11-27939" },
+  )
+  assert.equal(
+    normalizeFavoritePortraitRef({
+      symbol: "-HLA",
+      asset_sha256: sha,
+      emulsion_id: "D11-27939",
+    }),
+    null,
+  )
+})
+
+test("resolveFavoritePreviewAsset renders starred portraits outside top-4 preview_assets (B-1395)", () => {
+  var topSha = "1".repeat(64)
+  var secondSha = "2".repeat(64)
+  var starredSha = "f1832dd517f47ec651a38d23f8bccb4f81efb651609dfe0ff2afcf5a71e9d26e"
+  var previewAssets = [
+    {
+      gene_symbol: "TP53",
+      asset_sha256: topSha,
+      medium_url: "https://img.brinedew.bio/portraits/v1/11/" + topSha + "/medium.webp",
+      small_url: "https://img.brinedew.bio/portraits/v1/11/" + topSha + "/small.webp",
+      placeholder: "top-hash",
+    },
+    {
+      gene_symbol: "LILRB3",
+      asset_sha256: secondSha,
+      medium_url: "https://img.brinedew.bio/portraits/v1/22/" + secondSha + "/medium.webp",
+      small_url: "https://img.brinedew.bio/portraits/v1/22/" + secondSha + "/small.webp",
+      placeholder: "second-hash",
+    },
+  ]
+
+  // 1. No starred ref -> falls back to top preview with no extra fallback.
+  assert.deepEqual(resolveFavoritePreviewAsset(previewAssets, null, "https://img.brinedew.bio"), {
+    asset: previewAssets[0],
+    fallback: null,
+  })
+
+  // 2. Starred portrait already in top-4 preview_assets -> reuses it (keeping its ThumbHash).
+  assert.deepEqual(
+    resolveFavoritePreviewAsset(
+      previewAssets,
+      { symbol: "LILRB3", asset_sha256: secondSha, emulsion_id: "D11-27939" },
+      "https://img.brinedew.bio",
+    ),
+    { asset: previewAssets[1], fallback: null },
+  )
+
+  // 3. Starred portrait NOT in top-4 preview_assets (candidate, edited, or 5th+ gene,
+  // even when another portrait of the same symbol is in preview_assets) -> resolves
+  // directly to the exact starred asset_sha256 and keeps top preview as error fallback.
+  assert.deepEqual(
+    resolveFavoritePreviewAsset(
+      previewAssets,
+      { symbol: "LILRB3", asset_sha256: starredSha, emulsion_id: "D11-27939" },
+      "https://img.brinedew.bio",
+    ),
+    {
+      asset: {
+        asset_sha256: starredSha,
+        gene_symbol: "LILRB3",
+        emulsion_id: "D11-27939",
+        medium_url: "https://img.brinedew.bio/portraits/v1/f1/" + starredSha + "/medium.webp",
+        small_url: "https://img.brinedew.bio/portraits/v1/f1/" + starredSha + "/small.webp",
+      },
+      fallback: previewAssets[0],
+    },
+  )
+
+  // 4. Candidate-only style with empty preview_assets still renders the starred portrait.
+  assert.deepEqual(
+    resolveFavoritePreviewAsset(
+      [],
+      { symbol: "LILRB3", asset_sha256: starredSha, emulsion_id: "D11-27939" },
+      "https://img.brinedew.bio",
+    ),
+    {
+      asset: {
+        asset_sha256: starredSha,
+        gene_symbol: "LILRB3",
+        emulsion_id: "D11-27939",
+        medium_url: "https://img.brinedew.bio/portraits/v1/f1/" + starredSha + "/medium.webp",
+        small_url: "https://img.brinedew.bio/portraits/v1/f1/" + starredSha + "/small.webp",
+      },
+      fallback: null,
+    },
+  )
+})
+
+test("unfavoriting and re-favoriting on a different portrait updates the stored ref (B-1395)", async () => {
+  var ref1 = { symbol: "TP53", asset_sha256: "a".repeat(64), emulsion_id: "D11-27939" }
+  var ref2 = { symbol: "LILRB3", asset_sha256: "b".repeat(64), emulsion_id: "D11-27939" }
+  var writes = []
+  var store = createEmulsionFavoriteStore({
+    readFavorites: async function () {
+      return {
+        favorite_emulsion_ids: ["0-27939"],
+        favorite_portrait_refs: { "0-27939": ref1 },
+      }
+    },
+    writeFavorite: async function (id, favorite, portraitRef) {
+      writes.push([id, favorite, portraitRef])
+    },
+  })
+  await store.load()
+  assert.deepEqual(store.portraitRef("D11-27939"), ref1)
+
+  await store.toggle("D11-27939", ref2)
+  assert.equal(store.has("0-27939"), false)
+  assert.equal(store.portraitRef("0-27939"), null)
+
+  await store.toggle("D11-27939", ref2)
+  assert.equal(store.has("0-27939"), true)
+  assert.deepEqual(store.portraitRef("0-27939"), ref2)
+  assert.deepEqual(writes, [
+    ["0-27939", false, null],
+    ["0-27939", true, ref2],
+  ])
 })

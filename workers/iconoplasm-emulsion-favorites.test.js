@@ -172,6 +172,17 @@ test("favorite portrait refs normalize strictly and survive ref-less re-adds (B-
   var ref2 = { symbol: "EGFR", asset_sha256: "b".repeat(64), emulsion_id: "A1-255" }
   await addFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "A1-255", portraitRef: ref2 })
   assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref2)
+  // B-1395: hyphenated HGNC symbols are accepted and unfavorite + re-favorite replaces the ref.
+  var ref3 = { symbol: "HLA-A", asset_sha256: "c".repeat(64), emulsion_id: "D11-255" }
+  assert.deepEqual(normalizeFavoritePortraitRef({ ...ref3, symbol: " hla-a " }), ref3)
+  assert.equal(normalizeFavoritePortraitRef({ ...ref3, symbol: "-HLA" }), null)
+  await removeFavoriteEmulsion(db, { userId: "user-1", emulsionFamilyId: "D11-255" })
+  await addFavoriteEmulsion(db, {
+    userId: "user-1",
+    emulsionFamilyId: "D11-255",
+    portraitRef: ref3,
+  })
+  assert.deepEqual((await listFavoriteEmulsionRows(db, "user-1"))[0].portrait_ref, ref3)
 })
 
 test("favorite portrait ref migration adds one nullable column (0157)", () => {
