@@ -6,7 +6,7 @@ import {
   addTextNode,
   connectGeneNodes,
   createDiagramDocument,
-} from "./diagram-document.js?v=540aa1af895b6408"
+} from "./diagram-document.js?v=6bebf5bfb03a67ae"
 
 // B-1050: the canvas templates. Each one is a kind of chart from the owner's
 // own writing, so the names are the owner's:
@@ -41,12 +41,16 @@ const MIRRORED_BANDS = [
 ]
 
 const REGION_LABELS = [
-  // [text, y, x?]
-  ["EXTRACELLULAR", 52, 66],
-  ["CYTOPLASM", 132, 66],
-  ["NUCLEUS", 424, 66],
-  ["CYTOPLASM", 880, 66],
-  ["EXTRACELLULAR", 1180, 66],
+  // [text, y, x?] — paired tightly above & below each divider (mid-y: 116, 404, 860, 1160)
+  // with >=12px box clearance between stacked labels.
+  ["EXTRACELLULAR", 80, 66],
+  ["CYTOPLASM", 120, 66],
+  ["CYTOPLASM", 368, 66],
+  ["NUCLEUS", 408, 66],
+  ["NUCLEUS", 824, 66],
+  ["CYTOPLASM", 864, 66],
+  ["CYTOPLASM", 1124, 66],
+  ["EXTRACELLULAR", 1164, 66],
 ]
 
 export const DIAGRAM_TEMPLATES = Object.freeze([
@@ -188,10 +192,10 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
     // ones leave from its bottom, each at its own point (the owner's example).
     lines: "top-to-bottom",
     bins: [
-      ["Upstream: lowers PIP₃", 40, 40, 640, 350, OFF],
-      ["Upstream: raises PIP₃", 720, 40, 640, 350, ON],
-      ["Downstream: runs when PIP₃ is low", 40, 610, 640, 350, OFF],
-      ["Downstream: runs when PIP₃ is high", 720, 610, 640, 350, ON],
+      ["Upstream: lowers PIP₃", 40, 40, 640, 350, OFF, "", "left"],
+      ["Upstream: raises PIP₃", 720, 40, 640, 350, ON, "", "right"],
+      ["Downstream: runs when PIP₃ is low", 40, 610, 640, 350, OFF, "", "left"],
+      ["Downstream: runs when PIP₃ is high", 720, 610, 640, 350, ON, "", "right"],
     ],
     bands: [],
     regions: [],
@@ -211,10 +215,10 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
     // high leaves from the matching half of its bottom.
     gauges: [["variable", "PIP₃ : PIP₂", 550, 405, 300, 190]],
     edges: [
-      ["PTEN", "variable", "inhibition", ""],
-      ["INPP5D", "variable", "inhibition", ""],
-      ["PIK3CA", "variable", "activation", ""],
-      ["PIK3R1", "variable", "activation", ""],
+      ["PTEN", "variable", "inhibition", "", [], OFF],
+      ["INPP5D", "variable", "inhibition", "", [], OFF],
+      ["PIK3CA", "variable", "activation", "", [], ON],
+      ["PIK3R1", "variable", "activation", "", [], ON],
       ["variable", "FOXO3", "inhibition", ""],
       ["variable", "GSK3B", "inhibition", ""],
       ["variable", "PDPK1", "activation", ""],
@@ -308,7 +312,16 @@ export function buildTemplateDocument(id, assets, { documentId } = {}) {
   })
   // Background to foreground: faction bins and sub-region washes first, then
   // membrane dividers, region names, molecules and portraits; arrows draw last.
-  for (const [label, x, y, binWidth, binHeight, color, fill = ""] of template.bins) {
+  for (const [
+    label,
+    x,
+    y,
+    binWidth,
+    binHeight,
+    color,
+    fill = "",
+    label_align = "",
+  ] of template.bins) {
     document = addCompartmentNode(document, {
       shape: "faction",
       label,
@@ -318,6 +331,7 @@ export function buildTemplateDocument(id, assets, { documentId } = {}) {
       height: binHeight,
       color,
       fill,
+      label_align,
     }).document
   }
   for (const [shape, label, y, height, color] of template.bands) {

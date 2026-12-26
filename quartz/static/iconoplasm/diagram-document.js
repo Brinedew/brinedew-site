@@ -926,3 +926,39 @@ export function addWorkspacePage(workspace, rawPage = {}) {
   next.active = page.id
   return { workspace: next, page }
 }
+
+const ASSET_URL_KEYS = [
+  "canonical_url",
+  "immutable_url",
+  "cdn_url",
+  "portrait_url",
+  "blot_fingerprint",
+]
+
+// Refresh live Iconoplasm portrait URLs on a template-loaded document without
+// disturbing node geometry, pinned anchors, vertices, notes, or step tags.
+export function mergeRefreshedGeneAssets(document, assetMap) {
+  if (!document || !Array.isArray(document.nodes) || !assetMap || !assetMap.size) {
+    return { document, changed: false }
+  }
+  let changed = false
+  const nodes = document.nodes.map((node) => {
+    if (node.type !== "gene") return node
+    const live = assetMap.get(normalizeGeneSymbol(node.symbol || node.id))
+    if (!live || typeof live !== "object") return node
+    const current = node.asset && typeof node.asset === "object" ? node.asset : {}
+    let differs = false
+    for (const key of ASSET_URL_KEYS) {
+      if (live[key] && live[key] !== current[key]) {
+        differs = true
+        break
+      }
+    }
+    if (!differs) return node
+    changed = true
+    return { ...node, asset: { ...current, ...live } }
+  })
+  return changed
+    ? { document: { ...document, nodes }, changed: true }
+    : { document, changed: false }
+}

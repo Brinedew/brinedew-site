@@ -22,15 +22,16 @@ import {
   diagramReferences,
   effectiveLine,
   linesPreset,
+  mergeRefreshedGeneAssets,
   normalizeGeneSymbol,
   pageBackgroundColour,
   referenceUrl,
   relationshipKind,
   removeDiagramItem,
   updateDiagramItem,
-} from "./diagram-document.js?v=540aa1af895b6408"
+} from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=fef0e52b30495118"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=d4665d09b29a1b48"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -38,7 +39,7 @@ import {
   templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=2fc21ac58a3b816d"
+} from "./diagram-templates.js?v=3078fb49e152c1c9"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -48,7 +49,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import { lintStudioDocument } from "./pathway-core.js?v=1fe75662089b6912"
+import { lintStudioDocument } from "./pathway-core.js?v=a781a25d00f14740"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.
@@ -58,7 +59,7 @@ import { lintStudioDocument } from "./pathway-core.js?v=1fe75662089b6912"
 // bar), skinned as Iconoplasm's printed lab. Menu and panel words are
 // draw.io's and BioRender's; relationship names are KEGG's.
 
-const STYLESHEET_URL = new URL("./diagram-studio.css?v=43c379f6b3daba70", import.meta.url).href
+const STYLESHEET_URL = new URL("./diagram-studio.css?v=3e7bd1654e5c45f5", import.meta.url).href
 const LOGO_URL = new URL("./studio/iconoplasm-48.png", import.meta.url).href
 const WORKSPACE_KEY = "iconoplasm.diagramStudio.workspace.v3"
 const LEGACY_KEYS = ["iconoplasm.diagramStudio.document.v2", "iconoplasm.diagramStudio.document.v1"]
@@ -925,7 +926,7 @@ function renderChrome() {
     const tabs = root.querySelector("[data-studio-pagetab-list]")
     if (tabs) {
       tabs.innerHTML = pageTabsMarkup()
-      tabs.querySelector(".is-active")?.scrollIntoView({ inline: "nearest", block: "nearest" })
+      scrollActivePageTabIntoView(root)
     }
     const rename = root.querySelector("[data-studio-page-rename]")
     if (rename) {
@@ -1021,6 +1022,7 @@ function renderChrome() {
         bar.hidden = true
         bar.innerHTML = ""
       }
+      scrollActivePageTabIntoView(root)
     }
   }
   const fullscreen = root.querySelector('[data-studio-action="fullscreen"]')
@@ -2487,6 +2489,42 @@ function focusFormatField(tab, field) {
   }, 0)
 }
 
+function scrollActivePageTabIntoView(root = mountedRoot) {
+  if (!root) return
+  requestAnimationFrame(() => {
+    root
+      .querySelector("[data-studio-pagetab-list] .is-active")
+      ?.scrollIntoView({ inline: "nearest", block: "nearest" })
+  })
+}
+
+async function refreshTemplateGeneAssets(pageId, symbols) {
+  const unique = Array.from(new Set(symbols.map(normalizeGeneSymbol).filter(Boolean)))
+  if (!unique.length) return
+  try {
+    const payload = await resolveGeneAssets(unique)
+    const assetMap = resolvedAssetMap(payload)
+    if (!assetMap.size) return
+    const targetPage =
+      currentDocument.id === pageId ? currentDocument : workspace.pages.find((p) => p.id === pageId)
+    if (!targetPage) return
+    const { document: nextDoc, changed } = mergeRefreshedGeneAssets(targetPage, assetMap)
+    if (!changed) return
+    workspace = {
+      ...workspace,
+      pages: workspace.pages.map((p) => (p.id === pageId ? nextDoc : p)),
+    }
+    if (currentDocument.id === pageId) {
+      currentDocument = nextDoc
+      const updatedGenes = nextDoc.nodes.filter((n) => n.type === "gene")
+      editor?.updateNodeAssets?.(updatedGenes)
+    }
+    scheduleSave()
+  } catch {
+    // Frozen template snapshot remains valid offline or when resolver is unavailable.
+  }
+}
+
 async function openTemplate(id = "mechanism") {
   const template = diagramTemplate(id)
   if (!template) return
@@ -2507,13 +2545,25 @@ async function openTemplate(id = "mechanism") {
   const message = `Opened the ${template.name.toLowerCase()}: ${template.subject}.`
   if (currentDocument.nodes.length) {
     syncWorkspacePage()
-    const { workspace: next } = addWorkspacePage(workspace, page)
+    const { workspace: next, page: added } = addWorkspacePage(workspace, page)
     await replaceWorkspace(next, `${message} It is on a new page.`)
+    if (jsonUrl) {
+      void refreshTemplateGeneAssets(
+        added.id,
+        added.nodes.filter((n) => n.type === "gene").map((n) => n.symbol || n.id),
+      )
+    }
     return
   }
   selectedIds = []
   activeFocusStep = 0
   await commitDocument(page, { fit: true, message })
+  if (jsonUrl) {
+    void refreshTemplateGeneAssets(
+      page.id,
+      page.nodes.filter((n) => n.type === "gene").map((n) => n.symbol || n.id),
+    )
+  }
 }
 
 function copySelection() {

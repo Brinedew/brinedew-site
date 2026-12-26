@@ -737,6 +737,11 @@ async function main() {
   const page = await browser.newPage({ deviceScaleFactor: 1 })
   try {
     // 2. Forward-only refresh of the 9 Intro templates (legacy SVG import only with --import-legacy-svgs).
+    const portraitsMap = new Map()
+    for (const [sym, env] of envelopes.entries()) {
+      const url = env.portrait_url || env.cdn_url || env.canonical_url
+      if (url) portraitsMap.set(sym, url)
+    }
     const tmpSvgDir = path.join(OUT_DIR, ".tmp-render")
     fs.mkdirSync(tmpSvgDir, { recursive: true })
     try {
@@ -784,6 +789,7 @@ async function main() {
           const rendered = await buildIntroMapFromStudioDocument(savedDoc, {
             outId: id,
             mapsDir: tmpSvgDir,
+            portraitsMap,
             runLint: false,
           })
           svg = fs.readFileSync(rendered.outPath, "utf8")

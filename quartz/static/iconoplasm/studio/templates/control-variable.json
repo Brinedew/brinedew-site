@@ -26,7 +26,7 @@
       "height": 350,
       "color": "#a24834",
       "fill": "",
-      "label_align": "",
+      "label_align": "left",
       "label_override": false
     },
     {
@@ -40,7 +40,7 @@
       "height": 350,
       "color": "#1b7269",
       "fill": "",
-      "label_align": "",
+      "label_align": "right",
       "label_override": false
     },
     {
@@ -54,7 +54,7 @@
       "height": 350,
       "color": "#a24834",
       "fill": "",
-      "label_align": "",
+      "label_align": "left",
       "label_override": false
     },
     {
@@ -68,7 +68,7 @@
       "height": 350,
       "color": "#1b7269",
       "fill": "",
-      "label_align": "",
+      "label_align": "right",
       "label_override": false
     },
     {
@@ -296,7 +296,7 @@
       "to": "gauge-variable",
       "kind": "inhibition",
       "label": "",
-      "color": "",
+      "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -340,7 +340,7 @@
       "to": "gauge-variable",
       "kind": "inhibition",
       "label": "",
-      "color": "",
+      "color": "#a24834",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -384,7 +384,7 @@
       "to": "gauge-variable",
       "kind": "activation",
       "label": "",
-      "color": "",
+      "color": "#1b7269",
       "width": 1.5,
       "pattern": "",
       "routing": "",
@@ -428,7 +428,7 @@
       "to": "gauge-variable",
       "kind": "activation",
       "label": "",
-      "color": "",
+      "color": "#1b7269",
       "width": 1.5,
       "pattern": "",
       "routing": "",

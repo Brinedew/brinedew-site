@@ -8,6 +8,7 @@ import {
   addGeneNode,
   addMoleculeNode,
   addTextNode,
+  mergeRefreshedGeneAssets,
   connectGeneNodes,
   createDiagramDocument,
   createDiagramWorkspace,
@@ -475,4 +476,77 @@ test("the simple notation is the main four arrows", () => {
     [...RELATIONSHIP_NOTATIONS.simple],
     ["activation", "inhibition", "association", "indirect_effect"],
   )
+})
+
+test("mergeRefreshedGeneAssets replaces stale portrait URLs without changing geometry or routes", () => {
+  let doc = createDiagramDocument({ title: "Refresh test", width: 1200, height: 800 })
+  doc = addGeneNode(doc, {
+    id: "g1",
+    symbol: "TP53",
+    x: 120,
+    y: 160,
+    width: 102,
+    asset: {
+      symbol: "TP53",
+      canonical_url: "https://iconoplasm.brinedew.bio/blot/TP53.webp",
+      portrait_url: "https://img.brinedew.bio/portraits/v1/old/small.webp",
+      blot_fingerprint: "oldhash",
+      width: 768,
+      height: 1024,
+    },
+  }).document
+  doc = addGeneNode(doc, {
+    id: "g2",
+    symbol: "MDM2",
+    x: 420,
+    y: 160,
+    width: 102,
+    asset: {
+      symbol: "MDM2",
+      canonical_url: "https://iconoplasm.brinedew.bio/blot/MDM2.webp",
+      portrait_url: "https://img.brinedew.bio/portraits/v1/same/small.webp",
+      blot_fingerprint: "samehash",
+      width: 768,
+      height: 1024,
+    },
+  }).document
+  doc = connectGeneNodes(doc, { id: "e1", from: "g1", to: "g2" }).document
+  doc = updateDiagramItem(doc, "e1", {
+    manual_route: true,
+    source_anchor: { dx: 102, dy: 60 },
+    target_anchor: { dx: 0, dy: 60 },
+    vertices: [{ x: 260, y: 220 }],
+  })
+
+  const live = new Map([
+    [
+      "TP53",
+      {
+        symbol: "TP53",
+        portrait_url: "https://img.brinedew.bio/portraits/v1/new/small.webp",
+        blot_fingerprint: "newhash",
+      },
+    ],
+    [
+      "MDM2",
+      {
+        symbol: "MDM2",
+        portrait_url: "https://img.brinedew.bio/portraits/v1/same/small.webp",
+        blot_fingerprint: "samehash",
+      },
+    ],
+  ])
+  const res = mergeRefreshedGeneAssets(doc, live)
+  assert.equal(res.changed, true)
+  const g1 = res.document.nodes.find((n) => n.id === "g1")
+  assert.equal(g1.x, 120)
+  assert.equal(g1.y, 160)
+  assert.equal(g1.asset.portrait_url, "https://img.brinedew.bio/portraits/v1/new/small.webp")
+  assert.equal(g1.asset.blot_fingerprint, "newhash")
+  assert.equal(g1.asset.canonical_url, "https://iconoplasm.brinedew.bio/blot/TP53.webp")
+  assert.deepEqual(res.document.edges[0].vertices, [{ x: 260, y: 220 }])
+  assert.equal(res.document.edges[0].manual_route, true)
+
+  const noop = mergeRefreshedGeneAssets(res.document, live)
+  assert.equal(noop.changed, false)
 })

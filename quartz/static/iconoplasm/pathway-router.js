@@ -1178,6 +1178,7 @@ export function routeStudioDocument(
       const box = buildTextLabelBox(n, Number(n.x), n.align || "left")
       return { owner: n.id, x1: box.x1, y1: box.y1, x2: box.x2, y2: box.y2 }
     })
+  const docWidth = Number(workDoc.width) || 1000
   const docHeight = Number(workDoc.height) || 1000
   for (const n of workDoc.nodes || []) {
     if (n.type !== "compartment" || n.shape !== "faction" || !n.label) continue
@@ -1252,6 +1253,22 @@ export function routeStudioDocument(
   for (const r of labelObstacles) {
     router.addShape({ x: r.x1, y: r.y1, width: r.x2 - r.x1, height: r.y2 - r.y1 })
   }
+  // Keep auto-routed corridors inside the visible canvas margins (prevents negative OOB elbows).
+  const wallPad = 40
+  router.addShape({ x: -wallPad, y: -wallPad, width: docWidth + wallPad * 2, height: wallPad + 2 })
+  router.addShape({
+    x: -wallPad,
+    y: docHeight - 2,
+    width: docWidth + wallPad * 2,
+    height: wallPad + 2,
+  })
+  router.addShape({ x: -wallPad, y: -wallPad, width: wallPad + 2, height: docHeight + wallPad * 2 })
+  router.addShape({
+    x: docWidth - 2,
+    y: -wallPad,
+    width: wallPad + 2,
+    height: docHeight + wallPad * 2,
+  })
 
   const pinOn = (n, side, frac) => {
     const pad = 4
@@ -1319,37 +1336,62 @@ export function routeStudioDocument(
   }
   const failed = routes.filter(isFailedRoute)
   if (failed.length) {
-    const r2 = new Avoid.Router(Avoid.RouterFlag.OrthogonalRouting)
-    r2.setRoutingParameter(Avoid.RoutingParameter.shapeBufferDistance, 6)
-    r2.setRoutingParameter(Avoid.RoutingParameter.idealNudgingDistance, 6)
-    r2.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
-    r2.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
-    const s2 = new Map()
-    for (const n of actors) {
-      s2.set(n.id, r2.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
-      if (n.kind === "gene") {
-        const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 8
-        r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
-      }
-    }
-    const pc2 = new Map()
-    for (const rec of failed) {
-      const fsh = s2.get(rec.e.from)
-      const tsh = s2.get(rec.e.to)
-      const id1 = (pc2.get(rec.e.from) || 0) + 1
-      pc2.set(rec.e.from, id1)
-      const id2 = (pc2.get(rec.e.to) || 0) + 1
-      pc2.set(rec.e.to, id2)
-      fsh.addPin({ classId: id1, x: rec.p1.fx, y: rec.p1.fy, directions: rec.p1.dir })
-      tsh.addPin({ classId: id2, x: rec.p2.fx, y: rec.p2.fy, directions: rec.p2.dir })
-      const conn = r2.addConnector({ shape: fsh, pin: id1 }, { shape: tsh, pin: id2 })
-      rec.pts = []
-      conn.setCallback((c) => {
-        rec.pts = c.displayRoute().map((p) => [round1(p.x), round1(p.y)])
+    const runRetry = (pending, bufDist, nudgeDist) => {
+      const r2 = new Avoid.Router(Avoid.RouterFlag.OrthogonalRouting)
+      r2.setRoutingParameter(Avoid.RoutingParameter.shapeBufferDistance, bufDist)
+      r2.setRoutingParameter(Avoid.RoutingParameter.idealNudgingDistance, nudgeDist)
+      r2.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
+      r2.setRoutingParameter(Avoid.RoutingParameter.anglePenalty, ROUTING_PARAMS.anglePenalty)
+      r2.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
+      r2.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalSegmentsConnectedToShapes, false)
+      r2.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalTouchingColinearSegments, true)
+      r2.setRoutingOption(Avoid.RoutingOption.nudgeSharedPathsWithCommonEndPoint, true)
+      r2.setRoutingOption(Avoid.RoutingOption.penaliseOrthogonalSharedPathsAtConnEnds, true)
+      r2.addShape({ x: -wallPad, y: -wallPad, width: docWidth + wallPad * 2, height: wallPad + 2 })
+      r2.addShape({
+        x: -wallPad,
+        y: docHeight - 2,
+        width: docWidth + wallPad * 2,
+        height: wallPad + 2,
       })
+      r2.addShape({ x: -wallPad, y: -wallPad, width: wallPad + 2, height: docHeight + wallPad * 2 })
+      r2.addShape({
+        x: docWidth - 2,
+        y: -wallPad,
+        width: wallPad + 2,
+        height: docHeight + wallPad * 2,
+      })
+      const s2 = new Map()
+      for (const n of actors) {
+        s2.set(n.id, r2.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
+        if (n.kind === "gene") {
+          const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 8
+          r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
+        }
+      }
+      const pc2 = new Map()
+      for (const rec of pending) {
+        const fsh = s2.get(rec.e.from)
+        const tsh = s2.get(rec.e.to)
+        const id1 = (pc2.get(rec.e.from) || 0) + 1
+        pc2.set(rec.e.from, id1)
+        const id2 = (pc2.get(rec.e.to) || 0) + 1
+        pc2.set(rec.e.to, id2)
+        fsh.addPin({ classId: id1, x: rec.p1.fx, y: rec.p1.fy, directions: rec.p1.dir })
+        tsh.addPin({ classId: id2, x: rec.p2.fx, y: rec.p2.fy, directions: rec.p2.dir })
+        const conn = r2.addConnector({ shape: fsh, pin: id1 }, { shape: tsh, pin: id2 })
+        rec.pts = []
+        conn.setCallback((c) => {
+          rec.pts = c.displayRoute().map((p) => [round1(p.x), round1(p.y)])
+        })
+      }
+      r2.processTransaction()
+      r2.delete()
     }
-    r2.processTransaction()
-    r2.delete()
+    // Retry at 13px first (keeps >=11px stubs); drop to 6px only for severely pinched exits.
+    runRetry(failed, 13, 10)
+    const stillFailed = failed.filter(isFailedRoute)
+    if (stillFailed.length) runRetry(stillFailed, 6, 6)
   }
 
   const headZones = []

@@ -95,8 +95,11 @@ export async function buildIntroMapFromStudioDocument(
   const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
 
   const factions = doc.nodes.filter((n) => n.type === "compartment" && n.shape === "faction")
-  const columns = factions.filter((n) => Number(n.height) >= height * 0.65)
-  const territories = factions.filter((n) => Number(n.height) < height * 0.65)
+  const columns = factions.filter(
+    (n) => String(n.id || "").startsWith("comp-col-") || Number(n.height) >= height * 0.65,
+  )
+  const colIds = new Set(columns.map((n) => n.id))
+  const territories = factions.filter((n) => !colIds.has(n.id))
   const dividers = doc.nodes.filter((n) => n.type === "compartment" && n.shape === "membrane")
   const compHeaders = doc.nodes.filter(
     (n) =>
@@ -133,8 +136,8 @@ export async function buildIntroMapFromStudioDocument(
       )
       .join("\n      ")
     return `    <g class="im-edge" data-from="${esc(fromLabel)}" data-to="${esc(toLabel)}" data-kind="${kind}" data-tip="${esc(tip)}">
-      <path class="im-edge-hit" d="${info.d}"/>
-      ${halos ? `${halos}\n      ` : ""}<path class="im-edge-path" d="${info.d}" stroke="${stroke}" stroke-width="2"${dashAttr} marker-end="${marker}"/>
+      <path class="im-edge-hit" d="${info.d}" fill="none" stroke="transparent" stroke-width="18"/>
+      ${halos ? `${halos}\n      ` : ""}<path class="im-edge-path" d="${info.d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"${dashAttr} marker-end="${marker}"/>
     </g>`
   })
 
@@ -230,6 +233,14 @@ export async function buildIntroMapFromStudioDocument(
     .join("\n")
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}" data-title="${esc(title)}" data-max-chapter="${maxChapter}">
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .im-col-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:12px;font-weight:700}
+    .im-gene-label{font-size:13.5px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
+  </style>
   <defs>
 ${markerDefs}
 ${clips}

@@ -6,7 +6,7 @@ import {
   lineEnds,
   pageBackgroundColour,
   relationshipKind,
-} from "./diagram-document.js?v=540aa1af895b6408"
+} from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import {
   DEFAULT_FILLET_RADII,
   buildCrossingHalos,
@@ -15,8 +15,8 @@ import {
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=50b188fa95f23871"
-import { matchesFactionColour } from "./pathway-core.js?v=1fe75662089b6912"
+} from "./pathway-router.js?v=c115f0174752deb7"
+import { matchesFactionColour } from "./pathway-core.js?v=a781a25d00f14740"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -2477,6 +2477,30 @@ export async function createDiagramEditor({
     },
     async downloadPng(fileName, scale = 2) {
       downloadUrl(await this.exportPng(scale), fileName)
+    },
+    updateNodeAssets(updatedNodes = []) {
+      const byId = new Map(updatedNodes.map((n) => [n.id, n]))
+      const nodes = baseDocument.nodes.map((n) => {
+        const next = byId.get(n.id)
+        return next && next.type === "gene" ? { ...n, asset: next.asset } : n
+      })
+      baseDocument = { ...baseDocument, nodes }
+      for (const next of updatedNodes) {
+        if (next.type !== "gene") continue
+        const cell = graph.getCellById(next.id)
+        if (!cell) continue
+        const portraitUrl = next.asset?.portrait_url || ""
+        const blotUrl =
+          next.asset?.cdn_url || next.asset?.immutable_url || next.asset?.canonical_url || ""
+        const imgUrl = currentNodeStyle === "blot" ? blotUrl || portraitUrl : portraitUrl || blotUrl
+        cell.setData({ ...(cell.getData() || {}), asset: next.asset }, { silent: true })
+        cell.attr("portrait/xlinkHref", imgUrl)
+        cell.attr("portrait/href", imgUrl)
+        cell.attr(
+          "fallback/visibility",
+          currentNodeStyle === "hgnc" || imgUrl ? "hidden" : "visible",
+        )
+      }
     },
     dispose() {
       window.clearTimeout(smartRouteTimer)

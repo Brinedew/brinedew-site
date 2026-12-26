@@ -89,6 +89,11 @@ workers/DISCORD_SETUP.md
 # Claude Code session state. Not project source.
 .claude/settings.local.json
 
+# Wiki Court archived rulings and exemplar cache (written by Court Clerk /
+# tooling as serialized JSON and archival transcripts).
+.agents/wiki-court-rulings/
+.agents/wiki-court-exemplars/
+
 # Playwright MCP loads this file as a function expression; Prettier prepends
 # a semicolon that the MCP snippet parser rejects.
 scripts/the-only-iconoplasm-live-journey-do-not-duplicate.js
