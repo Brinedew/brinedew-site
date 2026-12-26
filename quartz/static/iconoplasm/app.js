@@ -1469,23 +1469,21 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       return '<div class="icono-candidate-toolbar-meta icono-canonical-toolbar-meta"></div>'
     // No "Emulsion: A1-20439" here: the card directly above prints its emulsion
     // number, and the star and printer read as a pair without a divider.
-    var canonicalFavoriteRef = isEditedPortraitRef(
-      emulsionInfo.emulsionId,
-      portrait && portrait.vision_id,
-    )
-      ? null
-      : {
-          symbol: String((genePayload && genePayload.symbol) || ""),
-          asset_sha256: String((portrait && portrait.asset_sha256) || ""),
-          emulsion_id: emulsionInfo.emulsionId,
-        }
+    var isEdited = isEditedPortraitRef(emulsionInfo.emulsionId, portrait && portrait.vision_id)
+    var favoriteButtonMarkup = isEdited
+      ? ""
+      : renderEmulsionFavoriteButtonMarkup(
+          emulsionInfo.emulsionId,
+          "icono-emulsion-favorite-button--toolbar",
+          {
+            symbol: String((genePayload && genePayload.symbol) || ""),
+            asset_sha256: String((portrait && portrait.asset_sha256) || ""),
+            emulsion_id: emulsionInfo.emulsionId,
+          },
+        )
     return (
       '<div class="icono-candidate-toolbar-meta icono-canonical-toolbar-meta">' +
-      renderEmulsionFavoriteButtonMarkup(
-        emulsionInfo.emulsionId,
-        "icono-emulsion-favorite-button--toolbar",
-        canonicalFavoriteRef,
-      ) +
+      favoriteButtonMarkup +
       renderPrintCopyButtonMarkup(genePayload) +
       renderEditImageActionMarkup("canonical", genePayload, portrait || {}) +
       "</div>"
@@ -6617,9 +6615,9 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     var shown = shownAll.slice(0, 4)
     var fallbackAsset = null
     // B-1347 / B-1395: in Favorites, one large portrait per emulsion — the exact
-    // portrait the reader starred when the star carried one (even if it is a
-    // candidate, edited, or outside the top-4 previews), else the top published
-    // preview. All styles keeps the mosaic.
+    // unedited portrait the reader starred when the star carried one (even if it
+    // is a candidate or outside the top-4 previews, never an edited portrait),
+    // else the top published preview. All styles keeps the mosaic.
     if (favoritesCtx && favoritesCtx.favoritesView) {
       var resolved = resolveFavoritePreviewAsset(
         shownAll,
@@ -11342,20 +11340,19 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
             esc(emulsionInfo.primary) +
             "</strong></div>"
           : "")
-      var candidateFavoriteRef = isEditedPortraitRef(emulsionInfo.emulsionId, visionId)
-        ? null
-        : {
-            symbol: String((genePayload && genePayload.symbol) || ""),
-            asset_sha256: String(assetSha || ""),
-            emulsion_id: emulsionInfo.emulsionId,
-          }
-      var favoriteMarkup = emulsionInfo.primary
-        ? renderEmulsionFavoriteButtonMarkup(
-            emulsionInfo.emulsionId,
-            "icono-emulsion-favorite-button--toolbar",
-            candidateFavoriteRef,
-          )
-        : ""
+      var isEditedCandidate = isEditedPortraitRef(emulsionInfo.emulsionId, visionId)
+      var favoriteMarkup =
+        emulsionInfo.primary && !isEditedCandidate
+          ? renderEmulsionFavoriteButtonMarkup(
+              emulsionInfo.emulsionId,
+              "icono-emulsion-favorite-button--toolbar",
+              {
+                symbol: String((genePayload && genePayload.symbol) || ""),
+                asset_sha256: String(assetSha || ""),
+                emulsion_id: emulsionInfo.emulsionId,
+              },
+            )
+          : ""
       var menuKey = (assetSha || "tile-" + i).replace(/[^a-z0-9-]/g, "")
       var menuId = "icono-candidate-menu-" + menuKey
       var menuAnchor = "--icono-candidate-more-" + menuKey.slice(0, 24)

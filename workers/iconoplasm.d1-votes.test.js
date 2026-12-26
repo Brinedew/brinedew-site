@@ -2299,6 +2299,34 @@ test("31: emulsion favorites are per account, idempotent, refused to guests, and
   })
   assert.equal(putEditedVision.status, 200, JSON.stringify(putEditedVision.payload))
   assert.equal(putEditedVision.payload.portrait_ref, null)
+  // Nonexistent, rejected, and wrong-style portrait refs are also refused.
+  const putMissingAsset = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: { symbol: "A1BG", asset_sha256: sha("9"), emulsion_id: "A1-19" } },
+  })
+  assert.equal(putMissingAsset.status, 200, JSON.stringify(putMissingAsset.payload))
+  assert.equal(putMissingAsset.payload.portrait_ref, null)
+  seedAsset(db, "A1BG", sha("r"))
+  db.exec(
+    `UPDATE icono_portrait_assets
+        SET emulsion_id = 'A1-19', vision_id = 'anima-v1-19', status = 'rejected'
+      WHERE gene_symbol = 'A1BG' AND asset_sha256 = '${sha("r")}'`,
+  )
+  const putRejected = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: { symbol: "A1BG", asset_sha256: sha("r"), emulsion_id: "A1-19" } },
+  })
+  assert.equal(putRejected.status, 200, JSON.stringify(putRejected.payload))
+  assert.equal(putRejected.payload.portrait_ref, null)
+  seedAsset(db, "A1BG", sha("w"))
+  db.exec(
+    `UPDATE icono_portrait_assets
+        SET emulsion_id = 'A1-99', vision_id = 'anima-v1-99'
+      WHERE gene_symbol = 'A1BG' AND asset_sha256 = '${sha("w")}'`,
+  )
+  const putWrongStyle = await routeRequest(db, "PUT", `${favoritesPath}/0-19`, {
+    body: { portrait_ref: { symbol: "A1BG", asset_sha256: sha("w"), emulsion_id: "A1-19" } },
+  })
+  assert.equal(putWrongStyle.status, 200, JSON.stringify(putWrongStyle.payload))
+  assert.equal(putWrongStyle.payload.portrait_ref, null)
   assert.deepEqual((await routeRequest(db, "GET", favoritesPath)).payload.favorite_portrait_refs, {
     "0-19": starredRef,
   })

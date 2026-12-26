@@ -8661,6 +8661,13 @@ async function emulsionFamilyExistsForFavorite(env, emulsionFamilyId) {
   return false
 }
 
+function favoriteAssetRowFamilyId(assetRow) {
+  const fromEmulsion = normalizeFavoriteEmulsionFamilyId(assetRow?.emulsion_id || "")
+  if (fromEmulsion) return fromEmulsion
+  const visionSlot = /-([1-9][0-9]*)$/.exec(String(assetRow?.vision_id || "").trim())
+  return visionSlot ? `0-${visionSlot[1]}` : ""
+}
+
 function favoriteEmulsionPayload(rows) {
   const favorites = (Array.isArray(rows) ? rows : []).map((row) => ({
     emulsion_id: normalizeFavoriteEmulsionFamilyId(row?.emulsion_family_id || ""),
@@ -18067,18 +18074,27 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
         if (portraitRef) {
           try {
             const assetRow = await env.ICONOPLASM_DB.prepare(
-              `SELECT emulsion_id, vision_id
+              `SELECT emulsion_id, vision_id, status
                  FROM icono_portrait_assets
                 WHERE gene_symbol = ? AND asset_sha256 = ?
                 LIMIT 1`,
             )
               .bind(portraitRef.symbol, portraitRef.asset_sha256)
               .first()
-            if (assetRow && isEditedPortraitRef(assetRow.emulsion_id, assetRow.vision_id)) {
+            const rowFamilyId = favoriteAssetRowFamilyId(assetRow)
+            const rowStatus = String(assetRow?.status || "")
+              .trim()
+              .toLowerCase()
+            if (
+              !assetRow ||
+              isEditedPortraitRef(assetRow.emulsion_id, assetRow.vision_id) ||
+              rowStatus === "rejected" ||
+              rowFamilyId !== emulsionFamilyId
+            ) {
               portraitRef = null
             }
           } catch {
-            // Leave client-validated unedited ref intact if a stripped test DB lacks the table.
+            // Leave client-validated unedited ref intact only if a stripped test DB lacks the table.
           }
         }
         savedPortraitRef = portraitRef
