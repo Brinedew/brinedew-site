@@ -13731,7 +13731,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     bar.innerHTML =
       '<a href="/" class="icono-page-tab" data-icono-nav data-icono-switch="archive">Archive</a>' +
       '<a href="/genes" class="icono-page-tab" data-icono-nav data-icono-switch="genes">Genes</a>' +
-      '<a href="/studio" class="icono-page-tab" data-icono-nav data-icono-switch="studio">Studio</a>' +
+      '<a href="/studio" class="icono-page-tab" data-icono-switch="studio">Studio</a>' +
       '<a href="/docs" class="icono-page-tab" data-icono-switch="docs">Docs</a>'
     root.parentNode.insertBefore(bar, root)
   }

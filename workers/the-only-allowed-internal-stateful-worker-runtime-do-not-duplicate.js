@@ -457,6 +457,9 @@ function shouldAllowUnsafeEval(url) {
   if (host === GENEGUESSR_HOST && path === "/") {
     return true
   }
+  if (host === ICONOPLASM_HOST && (path === "/studio" || path.startsWith("/studio/"))) {
+    return true
+  }
   if (path.startsWith("/static/geneguessr/") || path.startsWith("/static/vendor/pdbe-molstar@")) {
     return true
   }

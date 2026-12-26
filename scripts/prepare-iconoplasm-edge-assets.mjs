@@ -59,6 +59,15 @@ const iconoplasmCsp = [
   "upgrade-insecure-requests",
 ].join("; ")
 
+// libavoid-js 0.5.0 uses Emscripten embind/emval `new Function(...)` wrappers
+// for orthogonal pathway routing in Studio. Scope `'unsafe-eval'` strictly to
+// `/studio` (matching GeneGuessr's Mol* precedent) so the rest of Iconoplasm
+// keeps strict CSP.
+const iconoplasmStudioCsp = iconoplasmCsp.replace(
+  "'wasm-unsafe-eval'",
+  "'unsafe-eval' 'wasm-unsafe-eval'",
+)
+
 const serviceDiscoveryHeaders = ICONOPLASM_SERVICE_DISCOVERY_LINKS.map(
   (link) => `  Link: ${link}`,
 ).join("\n")
@@ -84,6 +93,14 @@ ${serviceDiscoveryHeaders}
 
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/studio
+  ! Content-Security-Policy
+  Content-Security-Policy: ${iconoplasmStudioCsp}
+
+/studio/*
+  ! Content-Security-Policy
+  Content-Security-Policy: ${iconoplasmStudioCsp}
 
 /privacy
   Cache-Control: public, max-age=0, must-revalidate, no-transform
