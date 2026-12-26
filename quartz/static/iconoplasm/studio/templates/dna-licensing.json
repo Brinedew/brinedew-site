@@ -124,8 +124,8 @@
       "height": 214,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-9",
@@ -152,8 +152,8 @@
       "height": 212,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-11",
@@ -181,7 +181,7 @@
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "left",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "gene-mad1l1",
@@ -1809,7 +1809,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "top",
+      "source_side": "right",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -1820,8 +1820,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 48,
-        "dy": -6
+        "dx": 102,
+        "dy": 10.2
       },
       "target_anchor": {
         "dx": 102,
@@ -1829,15 +1829,11 @@
       },
       "vertices": [
         {
-          "x": 676,
-          "y": 591
+          "x": 777,
+          "y": 656.2
         },
         {
-          "x": 751,
-          "y": 591
-        },
-        {
-          "x": 751,
+          "x": 777,
           "y": 211.8
         }
       ],

@@ -68,7 +68,7 @@
     <rect x="352" y="1040" width="436" height="224" rx="10" fill="#f8ecd7"/>
     <text x="364" y="1057" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Nuclear switch</text>
     <rect x="818" y="264" width="120" height="464" rx="10" fill="#ebeff4"/>
-    <text x="830" y="281" class="im-terr-label" fill="#334155" text-anchor="start">Shared hub</text>
+    <text data-label-override="true" x="878" y="281" class="im-terr-label" fill="#334155" text-anchor="middle">Shared hub</text>
     <rect x="966" y="514" width="286" height="214" rx="10" fill="#e4eefb"/>
     <text x="978" y="531" class="im-terr-label" fill="#1e4976" text-anchor="start">Planar polarity</text>
     <rect x="966" y="764" width="286" height="236" rx="10" fill="#e4eefb"/>
@@ -139,8 +139,8 @@
       <path class="im-edge-path" d="M 772 191.8 L 807.7 191.8 Q 837.7 191.8 837.7 221.8 L 837.7 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
     </g>
     <g class="im-edge" data-from="WNT5A" data-to="FZD8" data-kind="activate" data-tip="WNT5A binds FZD8 competitively against WNT3A while steering the complex away from LRP6.">
-      <path class="im-edge-hit" d="M 972 191.8 L 961.8 191.8 Q 937.8 191.8 931.2 214.9 L 924.9 237.2 Q 918.3 260.3 918.3 284.3 L 918.3 296" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 972 191.8 L 961.8 191.8 Q 937.8 191.8 931.2 214.9 L 924.9 237.2 Q 918.3 260.3 918.3 284.3 L 918.3 296" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
+      <path class="im-edge-hit" d="M 972 191.8 L 948.3 191.8 Q 918.3 191.8 918.3 221.8 L 918.3 296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 972 191.8 L 948.3 191.8 Q 918.3 191.8 918.3 221.8 L 918.3 296" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
     <g class="im-edge" data-from="WNT5A" data-to="ROR2" data-kind="activate" data-tip="WNT5A engages the cysteine-rich domain of ROR2 to assemble non-canonical receptor complexes.">
       <path class="im-edge-hit" d="M 998 208 L 998 296" fill="none" stroke="transparent" stroke-width="18"/>

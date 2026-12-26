@@ -57,15 +57,15 @@
     <rect x="394" y="50" width="368" height="214" rx="10" fill="#e4eefb"/>
     <text x="406" y="67" class="im-terr-label" fill="#1e4976" text-anchor="start">Ring loader</text>
     <rect x="776" y="50" width="198" height="214" rx="10" fill="#e4eefb"/>
-    <text x="788" y="67" class="im-terr-label" fill="#1e4976" text-anchor="start">Unwinding ring</text>
+    <text data-label-override="true" x="962" y="67" class="im-terr-label" fill="#1e4976" text-anchor="end">Unwinding ring</text>
     <rect x="46" y="350" width="530" height="212" rx="10" fill="#f8ecd7"/>
     <text data-label-override="true" x="564" y="367" class="im-terr-label" fill="#8a4b0f" text-anchor="end">S-phase engine</text>
     <rect x="590" y="350" width="172" height="212" rx="10" fill="#f8ecd7"/>
-    <text x="602" y="367" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Loader cage</text>
+    <text data-label-override="true" x="750" y="367" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Loader cage</text>
     <rect x="46" y="604" width="530" height="214" rx="10" fill="#f8ecd7"/>
     <text data-label-override="true" x="564" y="621" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Origin firing</text>
     <rect x="590" y="604" width="384" height="214" rx="10" fill="#f8ecd7"/>
-    <text x="602" y="621" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Fork shredder</text>
+    <text data-label-override="true" x="602" y="621" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Fork shredder</text>
   </g>
   <g class="im-divider-layer">
 
@@ -188,9 +188,9 @@
       <path class="im-edge-path" d="M 716.3 906 L 716.3 866.4 Q 716.3 843 739.7 843 L 741.6 843 Q 765 843 765 819.6 L 765 533.1 Q 765 509.8 741.7 509.8 L 730 509.8" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-15803d)"/>
     </g>
     <g class="im-edge" data-from="DTL" data-to="CDT1" data-kind="inhibit" data-tip="DTL ubiquitinates PCNA-bound CDT1 right behind moving forks to prevent re-licensing of copied DNA.">
-      <path class="im-edge-hit" d="M 676 640 L 676 621 Q 676 591 706 591 L 721 591 Q 751 591 751 561 L 751 221.1 Q 751 211.8 741.7 211.8 L 730 211.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 751 518 L 751 504" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 676 640 L 676 621 Q 676 591 706 591 L 721 591 Q 751 591 751 561 L 751 221.1 Q 751 211.8 741.7 211.8 L 730 211.8" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+      <path class="im-edge-hit" d="M 730 656.2 L 747 656.2 Q 777 656.2 777 626.2 L 777 241.8 Q 777 211.8 747 211.8 L 730 211.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 759.1 655.9 L 770.9 648.3" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 730 656.2 L 747 656.2 Q 777 656.2 777 626.2 L 777 241.8 Q 777 211.8 747 211.8 L 730 211.8" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="molecule-UNATTACHED_KINETOCHORE" data-to="MAD1L1" data-kind="activate" data-tip="Every unattached kinetochore acts as a docking scaffold that recruits MAD1L1 onto mitotic chromosomes.">
       <path class="im-edge-hit" d="M 256 1252 L 338 1252" fill="none" stroke="transparent" stroke-width="18"/>

@@ -653,7 +653,7 @@
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
-      "label_position": "below",
+      "label_position": "above",
       "label_size": 14,
       "label_background": true,
       "end": "",

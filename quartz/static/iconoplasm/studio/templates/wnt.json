@@ -180,8 +180,8 @@
       "height": 464,
       "color": "#334155",
       "fill": "#ebeff4",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "center",
+      "label_override": true
     },
     {
       "id": "comp-terr-13",
@@ -1536,12 +1536,8 @@
       },
       "vertices": [
         {
-          "x": 937.8,
-          "y": 191.8
-        },
-        {
           "x": 918.3,
-          "y": 260.3
+          "y": 191.8
         }
       ],
       "evidence": {

@@ -149,6 +149,40 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
       type.faces.join(", "),
     )
 
+    // B-1054: WAI-ARIA menubar (single Tab stop, ArrowRight/Left, hover-switch,
+    // typeahead, Escape restores focus).
+    const menuTabStops = await page.evaluate(() =>
+      [...document.querySelectorAll(".ics-menu-trigger")].map((el) => el.getAttribute("tabindex")),
+    )
+    assert.deepEqual(menuTabStops, ["0", "-1", "-1", "-1", "-1", "-1"], "menubar has one Tab stop")
+    await page.click('[data-studio-menu="file"]')
+    await page.locator('[data-studio-menu-popup="file"]').waitFor()
+    await page.hover('[data-studio-menu="edit"]')
+    await page.locator('[data-studio-menu-popup="edit"]').waitFor()
+    await page.keyboard.press("ArrowRight")
+    await page.locator('[data-studio-menu-popup="view"]').waitFor()
+    await page.keyboard.press("Escape")
+    await page.waitForFunction(
+      () =>
+        !document.querySelector(".ics-menu") &&
+        document.activeElement?.getAttribute("data-studio-menu") === "view",
+    )
+
+    // B-1053: Templates button sits at top-left of toolbar, and only one Add
+    // Genes search/paste input exists.
+    const toolbarOrder = await page.evaluate(() => {
+      const tpl = document
+        .querySelector('.ics-toolbar [data-studio-action="templates"]')
+        .getBoundingClientRect()
+      const bar = document.querySelector(".ics-toolbar").getBoundingClientRect()
+      return {
+        relX: (tpl.left - bar.left) / bar.width,
+        dupTextarea: document.querySelectorAll("#icono-studio-gene-list").length,
+      }
+    })
+    assert.ok(toolbarOrder.relX < 0.15, `Templates sits top-left, got ${toolbarOrder.relX}`)
+    assert.equal(toolbarOrder.dupTextarea, 0, "duplicate Add genes textarea removed")
+
     // 2. The template's ten characters all paint; none is a blank box.
     // The template library opens from the toolbar; a double-click inserts.
     await page.click('.ics-toolbar [data-studio-action="templates"]')
@@ -188,7 +222,9 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const stroke = () =>
       page.evaluate(() =>
         document
-          .querySelector('[data-cell-id="edge-5"] path:nth-of-type(2)')
+          .querySelector(
+            '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
+          )
           ?.getAttribute("stroke-width"),
       )
     assert.equal(await stroke(), "4")
@@ -196,7 +232,9 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     assert.equal(
       await page.evaluate(() =>
         document
-          .querySelector('[data-cell-id="edge-5"] path:nth-of-type(2)')
+          .querySelector(
+            '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
+          )
           ?.getAttribute("stroke"),
       ),
       "#a24834",
@@ -204,7 +242,11 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     // A routed horizontal/vertical edge meets the portrait edge squarely on
     // its own; curved/angled edges bend via cubic curves.
     const tbarPath = () =>
-      document.querySelector('[data-cell-id="edge-5"] path:nth-of-type(2)')?.getAttribute("d") || ""
+      document
+        .querySelector(
+          '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
+        )
+        ?.getAttribute("d") || ""
     const tbar = await page.evaluate(tbarPath)
     report.tbarPath = tbar
     const straightHorizontalOrVertical = (d) => {
@@ -251,7 +293,9 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     await page.waitForFunction(
       () =>
         document
-          .querySelector('[data-cell-id="edge-5"] path:nth-of-type(2)')
+          .querySelector(
+            '[data-cell-id="edge-5"] path:not(.im-edge-halo):not([stroke="transparent"])',
+          )
           ?.getAttribute("stroke-width") === "1.5",
     )
 
@@ -521,7 +565,11 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     // Explicit faction/inhibition colours (#a24834, #1b7269) stay pinned;
     // default-ink relationships flip to cream (#f1e9de) on a dark page.
     const darkInk = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-shape="edge"] path:nth-of-type(2)')]
+      [
+        ...document.querySelectorAll(
+          '[data-shape="edge"] path:not(.im-edge-halo):not([stroke="transparent"])',
+        ),
+      ]
         .map((line) => line.getAttribute("stroke"))
         .filter((stroke) => stroke !== "#a24834" && stroke !== "#1b7269"),
     )
@@ -536,7 +584,9 @@ test("the studio is a working diagram editor in the printed-lab skin", async (t)
     const popover = touring.page.locator(".driver-popover.ics-tour")
     await popover.waitFor({ state: "visible", timeout: 15_000 })
     report.tourFirstStep = await popover.textContent()
-    assert.match(report.tourFirstStep, /1 of \d/)
+    assert.match(report.tourFirstStep, /1 of 6/)
+    assert.match(report.tourFirstStep, /Welcome to Iconoplasm Studio/)
+    assert.match(report.tourFirstStep, /pathway diagrams/)
     await touring.page.screenshot({ path: path.join(OUT, "studio-tour.png") })
     // Escape right after Next, while driver.js changes steps. Its onDestroyed hook
     // skips a close with no active step, so this close used to forget the tour

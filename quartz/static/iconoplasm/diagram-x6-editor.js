@@ -15,8 +15,8 @@ import {
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=bc3a8aa9079853ad"
-import { matchesFactionColour } from "./pathway-core.js?v=bb38b8ad1bf2afa7"
+} from "./pathway-router.js?v=c9588f4c17908c3e"
+import { matchesFactionColour } from "./pathway-core.js?v=c1c4fb3510c8face"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -1258,6 +1258,8 @@ export async function createDiagramEditor({
   onView,
   onPointer,
   onHover,
+  onDragStart,
+  onDragEnd,
   gridVisible = true,
   snap = true,
   navigationMode = "auto",
@@ -1894,6 +1896,12 @@ export async function createDiagramEditor({
   graph.on("resize", () => onView?.())
   graph.on("node:change:position", () => onView?.())
   graph.on("edge:change:vertices", () => onView?.())
+  const handleCanvasPointerDown = () => onDragStart?.()
+  const handleCanvasPointerEnd = () => onDragEnd?.()
+  container.addEventListener("pointerdown", handleCanvasPointerDown, true)
+  window.addEventListener("pointerup", handleCanvasPointerEnd, true)
+  window.addEventListener("pointercancel", handleCanvasPointerEnd, true)
+  window.addEventListener("blur", handleCanvasPointerEnd)
   container.addEventListener("pointermove", (event) => {
     const point = graph.clientToLocal(event.clientX, event.clientY)
     onPointer?.({ x: Math.round(point.x), y: Math.round(point.y) })
@@ -2519,6 +2527,10 @@ export async function createDiagramEditor({
       routeGeneration += 1
       window.clearTimeout(smartRouteTimer)
       window.clearTimeout(haloRefreshTimer)
+      container.removeEventListener("pointerdown", handleCanvasPointerDown, true)
+      window.removeEventListener("pointerup", handleCanvasPointerEnd, true)
+      window.removeEventListener("pointercancel", handleCanvasPointerEnd, true)
+      window.removeEventListener("blur", handleCanvasPointerEnd)
       resizeObserver.disconnect()
       graph.dispose()
     },

@@ -780,8 +780,8 @@ export function resolvePorts(nodes, rawEdges) {
     const node = items[0].node
     const side = items[0].side
     const horizontal = side === "top" || side === "bottom"
-    const isPillSide = node.kind === "concept" && !horizontal
-    const isPillHoriz = node.kind === "concept" && horizontal
+    const isPillSide = node.kind === "molecule" && !horizontal
+    const isPillHoriz = node.kind === "molecule" && horizontal
     const span = horizontal ? node.w : node.h
     const base = horizontal ? node.x : node.y
     const avoidCaption = node.kind === "gene" && side === "bottom"
@@ -798,7 +798,7 @@ export function resolvePorts(nodes, rawEdges) {
     } else if (isPillSide) {
       candidates = [0.22, 0.78, 0.36, 0.64, 0.5]
     } else if (isPillHoriz) {
-      // Keep top/bottom pins on the flat roof of stadium pills (outside rounded endcaps).
+      // Keep top/bottom pins on the flat roof of stadium molecule pills (not gauges/genes).
       const rad = Math.min(node.h / 2, node.w / 2)
       const minFlat = Math.min(0.48, (rad + 2) / node.w)
       const maxFlat = Math.max(0.52, 1 - minFlat)
@@ -884,7 +884,7 @@ export function resolvePorts(nodes, rawEdges) {
         [base + span / 2 + capHalf + 5, base + span - 4],
       ].filter(([lo, hi]) => hi >= lo)
     }
-    if (node.kind === "concept" && horizontal) {
+    if (node.kind === "molecule" && horizontal) {
       const rad = Math.min(node.h / 2, node.w / 2)
       const pad = Math.min(span / 2 - 1, rad + 1)
       return [[base + pad, base + span - pad]]
@@ -1357,7 +1357,7 @@ export function routeStudioDocument(
     .filter((n) => n.type === "gene" || n.type === "molecule" || n.type === "gauge")
     .map((n) => ({
       id: n.id,
-      kind: n.type === "gene" ? "gene" : "concept",
+      kind: n.type === "gene" ? "gene" : n.type === "molecule" ? "molecule" : "gauge",
       label: n.symbol || n.label || n.id,
       x: Number(n.x),
       y: Number(n.y),
@@ -1937,7 +1937,7 @@ export function routeStudioDocument(
         [base + span / 2 + capHalf + 5, base + span - 4],
       ].filter(([lo, hi]) => hi >= lo)
     }
-    if (node.kind === "concept" && horiz) {
+    if (node.kind === "molecule" && horiz) {
       const rad = Math.min(node.h / 2, node.w / 2)
       const pad = Math.min(span / 2 - 1, rad + 1)
       return [[base + pad, base + span - pad]]

@@ -1,6 +1,6 @@
 # Iconoplasm Studio & Intro Pathway Maps — Architecture and Decisions
 
-Last updated: 2026-12-26 (live commit `d5837ee6e`).
+Last updated: 2026-12-26 (Studio Wave 2 — `B-1390`, `B-1393`, `B-1054`, `B-1053`).
 Linear counterpart: **`Iconoplasm decisions and lessons`** (project `P-B-12`) and **`Wiki, Court & Intro-Page Decisions`** (project `P-B-7`).
 
 This document records the architecture, tradeoffs, and rejected alternatives for Iconoplasm Studio (`/studio`) and Brinedew's `class: Intro` pathway maps (`/static/intro-maps/`).
@@ -55,6 +55,14 @@ This document records the architecture, tradeoffs, and rejected alternatives for
 
 - Compartment headers and divider labels (`layoutStudioLabels()`) are placed first (outer-symmetric column alignment, paired labels flanking membrane dividers, `label_override` lock checkbox). Arrows route around labels — never the reverse.
 
+### Menubar (`B-1054`), tour & toolbar (`B-1053`), and drag Undo coalescing
+
+- **Why vanilla WAI-ARIA APG menubar instead of Radix/Ariakit:** Quartz uses Preact and `@floating-ui/dom` with zero React runtime, and `diagram-studio.js` is a standalone vanilla ES module. Installing Radix or Ariakit would bundle React + ReactDOM into `/studio` purely for 6 top-level triggers. Instead, `diagram-studio.js` implements the full WAI-ARIA APG Menubar pattern directly: single Tab stop via roving `tabindex`, `ArrowLeft`/`ArrowRight`/`Home`/`End` across triggers (open or closed), hover-switch across `.ics-menu-trigger` while a menu is open, `ArrowDown`/`ArrowUp`/`Home`/`End` + first-letter typeahead inside open menus, `Escape` focus restore, outside-click dismissal, visible shortcut labels, and disabled styling.
+- **First-run tour & single gene input (`B-1053`):** Moved `Template…` to the semantic top-left of `.ics-toolbar`, deleted the duplicate `Add genes` textarea (`#icono-studio-gene-list`), upgraded `#icono-studio-gene-input` to normalize pasted newline/tab/comma/semicolon lists cleanly via `parseSymbols`, and rewrote all 6 `TOUR_STEPS` in plain, complete sentences covering what Studio is for and how browser autosave + Export work.
+- **One drag = one Undo step:** Continuous pointer drags on the canvas defer `pushSnapshot()` until `pointerup`/`pointercancel`/`blur` via `onDragStart`/`onDragEnd` hooks in `diagram-x6-editor.js`, replacing the old 350 ms debounce that split an 8-step vertex drag into 4 Undo entries.
+- **Gauge vs. molecule pin clamping (`B-1390`):** `pathway-router.js` previously mapped both `molecule` and `gauge` nodes to `kind: "concept"`, clamping `control-variable`'s `300×190` rounded-rectangle gauge pins to its center `[97, 203]` like a stadium pill and causing 4 crossings. Separating `kind: "gauge"` from `kind: "molecule"` returned `control-variable` to 0 crossings / 0 warnings.
+- **E2E selector resilience:** Updated `e2e/studio-editor.e2e.mjs` to query `path:not(.im-edge-halo):not([stroke="transparent"])` instead of `path:nth-of-type(2)` so crossing halos never hijack stroke/path assertions.
+
 ### Scoped linter (`d5837ee6e`)
 
 - `countTurns()` counts genuine directional turns (`> 30°`) and reports `"manual bends"` only when `manual_route === true` (else `"turns"`).
@@ -73,13 +81,15 @@ This document records the architecture, tradeoffs, and rejected alternatives for
 
 Tracked in Linear under `P-B-12` (Iconoplasm) and `B-1391`:
 
-- **`B-1388`** — Refresh live Iconoplasm portrait URLs on Studio template Insert.
-- **`B-1389`** — Eliminate `'unsafe-eval'` CSP requirement from `libavoid-js` embind (or evaluate `elkjs`).
-- **`B-1390`** — Forward-compile all 9 `intro-maps/maps/*.svg` from `studio/templates/*.json` (7 SVGs are from early morning 2026-12-26, `ureteric-bud`/`smad` from midday, all 12 JSONs from 16:31 local) and fix the 3 minor quirks in `wnt` and `hedgehog`. Also pass `portraitsMap` once in `sync-studio-templates.mjs`.
-- **`B-1392`** — Active page-tab clip (`~21 px`): switching onto a stepped page (`SMAD Signaling`) with 9+ tabs open triggers `scrollIntoView()` before the docked `Step` bar shrinks `.ics-pagetab-list`. Fix: `scroll-padding-inline-end: 22px` + defer scroll until after the `Step` bar renders.
-- **`B-1393`** — Template lint warning debt (`114` warnings, `0` errors): notably `ureteric-bud` (`25w`, incl. `HOXA11->GDNF enhancer` wrong faction colour), `control-variable` (`6w`, missing colors on `PTEN`/`INPP5D`), `faction` (`4w`, unpaired dividers), plus turn/S-wobble cleanup across `smad` (`15w`), `hedgehog` (`13w`), `wnt` (`12w`), `mtor` (`11w`), `dna-licensing` (`8w`), `g1s` (`8w`), `notch` (`6w`), `nuclear-envelope` (`5w`), `mechanism` (`1w`).
+- **`B-1388`** — Done (live portrait URL refresh on Studio template Insert, shipped in `f99fff728`).
+- **`B-1392`** — Done (active page-tab clip fixed in `f99fff728`).
+- **`B-1390`** — Forward-compiled all 9 `intro-maps/maps/*.svg` from `studio/templates/*.json` (`gauge` pin fix, E2E selector resilience, zero errors across all 9 SVGs and 49/49 sync entries).
+- **`B-1054`** — Rebuilt Studio menubar to full WAI-ARIA APG rules (hover-switch, roving `tabindex`, typeahead, Playwright checks).
+- **`B-1053`** — Moved `Template…` top-left, consolidated to one smart gene search/paste input, rewrote all 6 tour steps in plain English.
+- **`B-1393`** — Template lint warning debt cut from **`114` → `45` warnings** (`0` errors, `1` remaining cosmetic edge-vs-label overlap on `ureteric-bud` `Bud genes->WNT11`; `control-variable`, `faction`, and `mechanism` are completely clean). Remaining warnings are mostly multi-bend routes, `<68px` S-wobbles, and intentional biological cross-faction colours (`SMAD1->Bud genes`, `DVL2->AXIN1`, `DVL2->formin-bridge`, `FZD8->ca2`).
+- **`B-1389`** — External upstream blocker: eliminate `'unsafe-eval'` CSP requirement from `libavoid-js` embind (`0.5.0` latest on npm, no `emcc`/Docker locally). Scoped strictly to `/studio` and `/studio/*`.
 - **`B-1391`** — Resolve `.agents/*` Prettier churn breaking local `run-prettier.mjs --check`.
-- **`B-1394`** (`P-B-7`) — Resolve open Wiki Court `MAJOR_REVISION` defects (`71` across 6 Dec 25 articles + `18` across 2 older articles).
+- **`B-1394`** (`P-B-7`) — Resolve open Wiki Court `MAJOR_REVISION` defects (parked).
 
 ---
 

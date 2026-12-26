@@ -110,8 +110,8 @@
       "height": 400,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-8",
@@ -223,7 +223,7 @@
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "comp-div-16",
@@ -1544,20 +1544,20 @@
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 125.1
+        "dy": 106.1
       },
       "vertices": [
         {
           "x": 491.8,
-          "y": 937
+          "y": 932
         },
         {
-          "x": 685.5,
-          "y": 937
+          "x": 680.5,
+          "y": 932
         },
         {
-          "x": 685.5,
-          "y": 859.1
+          "x": 680.5,
+          "y": 840.1
         }
       ],
       "evidence": {
@@ -1597,11 +1597,11 @@
       "vertices": [
         {
           "x": 588.2,
-          "y": 927
+          "y": 922
         },
         {
           "x": 409.5,
-          "y": 927
+          "y": 922
         },
         {
           "x": 409.5,
@@ -1731,7 +1731,7 @@
           "y": 287
         },
         {
-          "x": 729,
+          "x": 738.3,
           "y": 371
         }
       ],
@@ -2326,7 +2326,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -2337,8 +2337,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20.4,
-        "dy": 142
+        "dx": -6,
+        "dy": 125.1
       },
       "target_anchor": {
         "dx": 108,
@@ -2346,12 +2346,16 @@
       },
       "vertices": [
         {
-          "x": 800.4,
-          "y": 1144
+          "x": 690.5,
+          "y": 859.1
+        },
+        {
+          "x": 690.5,
+          "y": 942
         },
         {
           "x": 535,
-          "y": 1144
+          "y": 942
         },
         {
           "x": 535,
@@ -2443,11 +2447,11 @@
         },
         {
           "x": 545,
-          "y": 1154
+          "y": 1149
         },
         {
           "x": 869.7,
-          "y": 1154
+          "y": 1149
         }
       ],
       "evidence": {
@@ -2491,11 +2495,11 @@
         },
         {
           "x": 563,
-          "y": 917
+          "y": 912
         },
         {
           "x": 608,
-          "y": 917
+          "y": 912
         },
         {
           "x": 608,

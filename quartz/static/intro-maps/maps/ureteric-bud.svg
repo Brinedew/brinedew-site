@@ -68,9 +68,9 @@
   <g class="im-edge-layer">
     <text x="28" y="51" class="im-comp-label" text-anchor="start">MESENCHYME NUCLEUS</text>
     <text x="28" y="304" class="im-comp-label" text-anchor="start">MESENCHYME NUCLEUS</text>
-    <text x="28" y="327" class="im-comp-label" text-anchor="start">EXTRACELLULAR / MESENCHYME</text>
-    <text x="28" y="770" class="im-comp-label" text-anchor="start">EXTRACELLULAR / MESENCHYME</text>
-    <text x="28" y="793" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE MEMBRANE</text>
+    <text data-label-override="true" x="548" y="327" class="im-comp-label" text-anchor="start">EXTRACELLULAR / MESENCHYME</text>
+    <text data-label-override="true" x="226" y="760" class="im-comp-label" text-anchor="start">EXTRACELLULAR / MESENCHYME</text>
+    <text data-label-override="true" x="242" y="791" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE MEMBRANE</text>
     <text x="28" y="1224" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE MEMBRANE</text>
     <text x="28" y="1247" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE NUCLEUS</text>
     <g class="im-edge" data-from="ETV4" data-to="SPRY1" data-kind="activate" data-tip="ETV4 induces transcription of the cytoplasmic brake SPRY1.">
@@ -83,11 +83,11 @@
       <path class="im-edge-path" d="M 376 1108 L 376 1097.8 Q 376 1089.6 384.2 1089.6 L 445 1089.6 Q 475 1089.6 475 1059.6 L 475 829 Q 475 799 445 799 L 376 799 L 376 810" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-bud-genes" data-to="WNT11" data-kind="activate" data-tip="Bud genes turn on WNT11 in the advancing tip to sustain the mesenchyme cap.">
-      <path class="im-edge-hit" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431.7 761.4 L 384.9 750.9 Q 361.5 745.7 361.5 721.7 L 361.5 710" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-hit" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431 768 L 391.5 768 Q 361.5 768 361.5 738 L 361.5 710" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 461 1057.4 L 461 1043.4" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 461 1093.5 L 461 1079.5" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 461 809.1 L 461 795.1" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431.7 761.4 L 384.9 750.9 Q 361.5 745.7 361.5 721.7 L 361.5 710" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431 768 L 391.5 768 Q 361.5 768 361.5 738 L 361.5 710" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="HOXA11" data-to="molecule-node-gdnf-enhancer" data-kind="activate" data-tip="HOXA11 marks the posterior axial band and docks on the GDNF enhancer.">
       <path class="im-edge-hit" d="M 122.5 188 L 122.5 222.2 L 122.5 244.2 Q 122.5 257 135.3 257 L 147 257" fill="none" stroke="transparent" stroke-width="18"/>

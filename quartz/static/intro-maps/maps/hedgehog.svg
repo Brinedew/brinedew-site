@@ -60,8 +60,8 @@
     <text x="184" y="416" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>
     <text x="184" y="439" class="im-comp-label" text-anchor="start">CILIUM MEMBRANE</text>
     <text x="28" y="598" class="im-comp-label" text-anchor="start">CILIUM MEMBRANE</text>
-    <text x="28" y="617" class="im-comp-label" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
-    <text x="28" y="1160" class="im-comp-label" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
+    <text data-label-override="true" x="20" y="617" class="im-comp-label" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
+    <text data-label-override="true" x="20" y="1160" class="im-comp-label" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
     <text x="28" y="1182" class="im-comp-label" text-anchor="start">NUCLEUS</text>
     <g class="im-edge" data-from="molecule-target-genes" data-to="GLI1" data-kind="activate" data-tip="Target genes transcribe GLI1 to amplify the active ON state.">
       <path class="im-edge-hit" d="M 346 1244 L 224 1244" fill="none" stroke="transparent" stroke-width="18"/>

@@ -163,7 +163,7 @@
       "id": "text-comp-3",
       "type": "text",
       "text": "EXTRACELLULAR / MESENCHYME",
-      "x": 28,
+      "x": 548,
       "y": 315,
       "width": 220,
       "height": 28,
@@ -173,14 +173,14 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "text-comp-4",
       "type": "text",
       "text": "EXTRACELLULAR / MESENCHYME",
-      "x": 28,
-      "y": 758,
+      "x": 226,
+      "y": 748,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -189,14 +189,14 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "text-comp-5",
       "type": "text",
       "text": "DUCT & VESICLE MEMBRANE",
-      "x": 28,
-      "y": 781,
+      "x": 242,
+      "y": 779,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -205,7 +205,7 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "text-comp-6",
@@ -1250,7 +1250,7 @@
         },
         {
           "x": 361.5,
-          "y": 745.7
+          "y": 768
         }
       ],
       "evidence": {

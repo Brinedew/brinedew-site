@@ -153,7 +153,7 @@
       "id": "text-comp-5",
       "type": "text",
       "text": "CILIUM & CYTOPLASM",
-      "x": 28,
+      "x": 20,
       "y": 605,
       "width": 220,
       "height": 28,
@@ -163,13 +163,13 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "text-comp-6",
       "type": "text",
       "text": "CILIUM & CYTOPLASM",
-      "x": 28,
+      "x": 20,
       "y": 1148,
       "width": 220,
       "height": 28,
@@ -179,7 +179,7 @@
       "bold": true,
       "italic": false,
       "fill": "none",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "text-comp-7",

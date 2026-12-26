@@ -31,7 +31,7 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=08bae40d55ea6228"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=beb9255574733891"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -39,7 +39,7 @@ import {
   templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=3078fb49e152c1c9"
+} from "./diagram-templates.js?v=90758e51935f9cf5"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -49,7 +49,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import { lintStudioDocument } from "./pathway-core.js?v=bb38b8ad1bf2afa7"
+import { lintStudioDocument } from "./pathway-core.js?v=c1c4fb3510c8face"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.
@@ -110,6 +110,9 @@ let activeStudioSearchIndex = -1
 let view = null
 let pointer = { x: 0, y: 0 }
 let openMenu = null
+let activeMenubarIndex = 0
+let pointerDragging = false
+let pendingDragSnapshot = false
 let styleClipboard = null
 let itemClipboard = null
 let undoStack = []
@@ -333,11 +336,30 @@ function syncWorkspacePage() {
 
 // One history for every kind of change (canvas drags, panel edits, genes the
 // resolver added), kept as document snapshots. A burst of edits within 350 ms,
-// such as a slider drag, is one undo step.
+// such as a slider drag, is one undo step; continuous pointer drags on the
+// canvas defer their snapshot until pointerup so one drag is always one step.
 function recordChange({ immediate = false } = {}) {
   window.clearTimeout(snapshotTimer)
+  if (pointerDragging && !immediate) {
+    pendingDragSnapshot = true
+    return
+  }
   if (immediate) pushSnapshot()
   else snapshotTimer = window.setTimeout(pushSnapshot, 350)
+}
+
+function beginDrag() {
+  pointerDragging = true
+  pendingDragSnapshot = false
+}
+
+function endDrag() {
+  if (!pointerDragging) return
+  pointerDragging = false
+  if (pendingDragSnapshot) {
+    pendingDragSnapshot = false
+    pushSnapshot()
+  }
 }
 
 function pushSnapshot() {
@@ -353,6 +375,8 @@ function pushSnapshot() {
 
 function resetHistory() {
   window.clearTimeout(snapshotTimer)
+  pointerDragging = false
+  pendingDragSnapshot = false
   undoStack = []
   redoStack = []
   lastSnapshot = JSON.stringify(currentDocument)
@@ -744,10 +768,10 @@ function studioMarkup() {
         </span>
       </header>
       <nav class="ics-menubar" role="menubar" aria-label="Diagram menus">
-        ${MENUS.map(([id, label]) => `<button type="button" role="menuitem" class="ics-menu-trigger" data-studio-menu="${id}" aria-haspopup="menu" aria-expanded="false">${label}</button>`).join("")}
+        ${MENUS.map(([id, label], index) => `<button type="button" role="menuitem" class="ics-menu-trigger" data-studio-menu="${id}" aria-haspopup="menu" aria-expanded="false" tabindex="${index === activeMenubarIndex ? 0 : -1}">${label}</button>`).join("")}
       </nav>
       <div class="ics-toolbar" role="toolbar" aria-label="Diagram tools">
-        ${toolButton("toggle-library", "panel-left", "Shapes", ' data-studio-pressed="library"')}${sep}
+        ${toolButton("toggle-library", "panel-left", "Shapes", ' data-studio-pressed="library"')}${toolButton("templates", "layout-template", "Template…")}${sep}
         ${toolMenu("zoom", '<span class="ics-zoom-value" data-studio-zoom>100%</span>', "Zoom")}
         ${toolButton("zoom-out", "zoom-out", "Zoom out (Ctrl+−)")}${toolButton("zoom-in", "zoom-in", "Zoom in (Ctrl+=)")}${sep}
         ${toolButton("undo", "undo-2", "Undo (Ctrl+Z)")}${toolButton("redo", "redo-2", "Redo (Ctrl+Shift+Z)")}${sep}
@@ -767,7 +791,7 @@ function studioMarkup() {
           <button type="button" data-studio-action="node-style:hgnc" aria-pressed="false" title="Text-only HGNC symbol boxes">HGNC</button>
           <button type="button" data-studio-action="node-style:blot" aria-pressed="false" title="Legacy gene blot cards">Blot</button>
         </span>${sep}
-        ${toolButton("insert-gene", "user-round-plus", "Gene (/)")}${toolButton("insert-text", "type", "Text")}${toolButton("insert-note", "sticky-note", "Note")}${toolButton("templates", "layout-template", "Template…")}
+        ${toolButton("insert-gene", "user-round-plus", "Gene (/)")}${toolButton("insert-text", "type", "Text")}${toolButton("insert-note", "sticky-note", "Note")}
         ${toolMenu("compartment", icon("square-dashed"), "Compartment")}${sep}
         ${toolButton("toggle-grid", "grid-3x3", "Grid (Ctrl+Shift+G)", ' data-studio-pressed="grid"')}${toolButton("toggle-snap", "magnet", "Snap to grid", ' data-studio-pressed="snap"')}${toolButton("toggle-rulers", "ruler", "Ruler", ' data-studio-pressed="rulers"')}
         <span class="ics-toolbar-end">${toolButton("fullscreen", "maximize", "Fullscreen")}${toolButton("toggle-format", "panel-right", "Format (Ctrl+Shift+P)", ' data-studio-pressed="format"')}</span>
@@ -777,19 +801,12 @@ function studioMarkup() {
           <div class="ics-sheet-head"><span>Shapes</span><button type="button" class="ics-tb" data-studio-action="toggle-library" aria-label="Close shapes">${icon("x")}</button></div>
           <div class="ics-library-search">
             <div class="icono-search-wrapper icono-studio-search">
-              <span class="ics-field ics-search-field">${icon("search")}<input class="icono-search-input" id="icono-studio-gene-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search genes" role="combobox" aria-label="Search genes" aria-autocomplete="list" aria-controls="icono-studio-gene-results" aria-expanded="false" /><kbd class="ics-kbd">/</kbd></span>
+              <span class="ics-field ics-search-field">${icon("search")}<input class="icono-search-input" id="icono-studio-gene-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search or paste genes (EGFR, GRB2…)" role="combobox" aria-label="Search or paste genes" aria-autocomplete="list" aria-controls="icono-studio-gene-results" aria-expanded="false" /><kbd class="ics-kbd">/</kbd></span>
               <div class="icono-search-results ics-search-results" id="icono-studio-gene-results" role="listbox" aria-label="Gene search results" data-studio-gene-results></div>
             </div>
           </div>
           <div class="ics-library-scroll">
             <details class="ics-sec" open><summary class="ics-sech">In this diagram<span class="ics-sech-count" data-studio-cast-count>0</span></summary><div class="ics-cast" data-studio-cast-list></div></details>
-            <details class="ics-sec" open><summary class="ics-sech">Add genes</summary>
-              <form class="ics-paste" data-studio-gene-form>
-                <label class="icono-studio-sr-only" for="icono-studio-gene-list">Gene list</label>
-                <textarea class="ics-field ics-textarea" id="icono-studio-gene-list" name="symbols" rows="3" spellcheck="false" placeholder="Paste a list: EGFR, GRB2, SOS1"></textarea>
-                <div class="ics-row ics-row-end"><span class="ics-muted ics-small">Symbols or aliases</span><button type="submit" class="ics-btn">Add</button></div>
-              </form>
-            </details>
             <details class="ics-sec" open><summary class="ics-sech">Compartments</summary><div class="ics-tiles">
               ${COMPARTMENT_SHAPES.map((shape) => `<button type="button" class="ics-tile" draggable="true" data-studio-action="insert-compartment:${shape.id}" data-studio-drag="compartment:${shape.id}" title="${escapeHtml(shape.label)}">${compartmentPreview(shape.id)}<span>${escapeHtml(shape.id === "er" ? "ER" : shape.label.replace("Plasma membrane", "Membrane"))}</span></button>`).join("")}
             </div></details>
@@ -2250,7 +2267,22 @@ function menuMarkup(name, items) {
     .join("")}</div>`
 }
 
+function setMenubarTabindex(nextIndex) {
+  const triggers = [...(mountedRoot?.querySelectorAll(".ics-menu-trigger") || [])]
+  if (!triggers.length) return null
+  activeMenubarIndex = ((nextIndex % triggers.length) + triggers.length) % triggers.length
+  triggers.forEach((btn, idx) =>
+    btn.setAttribute("tabindex", idx === activeMenubarIndex ? "0" : "-1"),
+  )
+  return triggers[activeMenubarIndex]
+}
+
 function openPopover(trigger, name, { focusFirst = true } = {}) {
+  if (trigger.matches(".ics-menu-trigger")) {
+    const triggers = [...(mountedRoot?.querySelectorAll(".ics-menu-trigger") || [])]
+    const idx = triggers.indexOf(trigger)
+    if (idx >= 0) setMenubarTabindex(idx)
+  }
   closePopover({ restoreFocus: false })
   const layer = mountedRoot?.querySelector("[data-studio-popover]")
   if (!layer) return
@@ -2304,9 +2336,15 @@ function handleMenuKeydown(event) {
   ) {
     const triggers = [...mountedRoot.querySelectorAll(".ics-menu-trigger")]
     const at = triggers.indexOf(openMenu.trigger)
-    const next =
-      triggers[(at + (event.key === "ArrowRight" ? 1 : -1) + triggers.length) % triggers.length]
-    openPopover(next, next.getAttribute("data-studio-menu"))
+    const next = setMenubarTabindex(at + (event.key === "ArrowRight" ? 1 : -1))
+    if (next) openPopover(next, next.getAttribute("data-studio-menu"))
+  } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const needle = event.key.toLowerCase()
+    const match =
+      items.slice(index + 1).find((el) => el.textContent.trim().toLowerCase().startsWith(needle)) ||
+      items.slice(0, index + 1).find((el) => el.textContent.trim().toLowerCase().startsWith(needle))
+    if (!match) return false
+    match.focus()
   } else return false
   if (event.key !== "Tab") event.preventDefault()
   return true
@@ -3393,17 +3431,48 @@ function handleStudioInput(event) {
   }
 }
 
+function handleStudioPointerOver(event) {
+  if (!openMenu || !openMenu.trigger.matches(".ics-menu-trigger")) return
+  const trigger = event.target.closest?.(".ics-menu-trigger")
+  if (!trigger || trigger === openMenu.trigger) return
+  openPopover(trigger, trigger.getAttribute("data-studio-menu"), { focusFirst: false })
+}
+
+function handleStudioPaste(event) {
+  if (!event.target.matches?.("#icono-studio-gene-input")) return
+  const raw = event.clipboardData?.getData("text/plain") || ""
+  if (!/[\r\n\t]/.test(raw)) return
+  event.preventDefault()
+  const input = event.target
+  const normalized = raw
+    .split(/[\r\n\t,;]+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .join(", ")
+  const start = input.selectionStart ?? input.value.length
+  const end = input.selectionEnd ?? input.value.length
+  input.value = `${input.value.slice(0, start)}${normalized}${input.value.slice(end)}`
+  const caret = start + normalized.length
+  input.setSelectionRange?.(caret, caret)
+  closeStudioSearch()
+}
+
 function handleStudioKeydown(event) {
   if (event.target.matches(".ics-menu-trigger") && !openMenu) {
     const triggers = [...mountedRoot.querySelectorAll(".ics-menu-trigger")]
     const at = triggers.indexOf(event.target)
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault()
-      triggers[
-        (at + (event.key === "ArrowRight" ? 1 : -1) + triggers.length) % triggers.length
-      ].focus()
+      setMenubarTabindex(at + (event.key === "ArrowRight" ? 1 : -1))?.focus()
+    } else if (event.key === "Home") {
+      event.preventDefault()
+      setMenubarTabindex(0)?.focus()
+    } else if (event.key === "End") {
+      event.preventDefault()
+      setMenubarTabindex(triggers.length - 1)?.focus()
     } else if (event.key === "ArrowDown") {
       event.preventDefault()
+      setMenubarTabindex(at)
       openPopover(event.target, event.target.getAttribute("data-studio-menu"))
     }
     return
@@ -3958,38 +4027,38 @@ function handleTemplateLibraryKeydown(event) {
 const TOUR_STEPS = [
   [
     '.ics-toolbar [data-studio-action="templates"]',
-    "Start from a template",
-    "Open the template library: a faction chart, a control variable chart or a mechanism chart, ready for your own genes.",
+    "Welcome to Iconoplasm Studio",
+    "This editor lets you draw pathway diagrams with Iconoplasm gene portraits. Start from a blank sheet, or click here to pick a ready-made template and swap in your own genes.",
     "bottom",
   ],
   [
     ".ics-library-search",
-    "Add genes",
-    "Type a symbol or alias. Click a result to place it, or drag it onto the sheet.",
+    "Add genes to the sheet",
+    "Type a gene symbol or alias and click a result to place it on the diagram. You can also paste a comma- or tab-separated list of genes and press Enter to add them all at once.",
     "right",
   ],
   [
     "[data-studio-x6-canvas]",
-    "Draw relationships",
-    "Hover over a portrait, then drag from one of its dots to another portrait. Scroll to pan; Ctrl+scroll zooms.",
+    "Connect genes on the canvas",
+    "Drag any gene portrait to reposition it on the sheet. To draw an arrow between two genes, drag from a small port dot on the edge of one gene to another gene.",
     "left",
   ],
   [
     "[data-studio-rels-section]",
-    "Pick the arrow",
-    "New relationships use the arrow picked here. Simple keeps the main four; KEGG lists all fourteen.",
+    "Choose the arrow style",
+    "This panel chooses which kind of arrow is drawn when you connect two genes. Keep Simple selected for the four everyday arrows, or switch to KEGG to see all fourteen.",
     "right",
   ],
   [
     "[data-studio-format]",
-    "Style the selection",
-    "Colour, line ends, labels and evidence for whatever you select. With nothing selected, the page itself.",
+    "Customize what is selected",
+    "Click any gene, arrow, label, or compartment to change its color, style, and notes in this panel. When nothing is selected, these controls adjust the page background and routing settings.",
     "left",
   ],
   [
     '[data-studio-menu="export"]',
-    "Export",
-    "Save the page as a PNG or SVG figure, or as JSON to keep editing it later.",
+    "Saving and exporting",
+    "Your diagram saves automatically in this browser as you edit, so you can close the tab and pick up where you left off. Open Export to download a PNG or SVG image, or save a JSON file to share or reopen elsewhere.",
     "bottom",
   ],
 ]
@@ -4100,6 +4169,8 @@ export function renderDiagramStudio(root) {
   mountedRoot.addEventListener("change", handleStudioChange)
   mountedRoot.addEventListener("input", handleStudioInput)
   mountedRoot.addEventListener("keydown", handleStudioKeydown)
+  mountedRoot.addEventListener("pointerover", handleStudioPointerOver)
+  mountedRoot.addEventListener("paste", handleStudioPaste)
   mountedRoot.addEventListener("focusout", handleStudioFocusOut)
   mountedRoot.addEventListener("dragstart", handleDragStart)
   mountedRoot.addEventListener("dragover", handleDragOver)
@@ -4131,6 +4202,8 @@ export function renderDiagramStudio(root) {
       if (coords) coords.textContent = `x ${pointer.x}  y ${pointer.y}`
     },
     onHover: showTooltip,
+    onDragStart: beginDrag,
+    onDragEnd: endDrag,
   })
     .then((instance) => {
       editor = instance
@@ -4157,6 +4230,8 @@ export function unmountDiagramStudio() {
   mountedRoot.removeEventListener("change", handleStudioChange)
   mountedRoot.removeEventListener("input", handleStudioInput)
   mountedRoot.removeEventListener("keydown", handleStudioKeydown)
+  mountedRoot.removeEventListener("pointerover", handleStudioPointerOver)
+  mountedRoot.removeEventListener("paste", handleStudioPaste)
   mountedRoot.removeEventListener("focusout", handleStudioFocusOut)
   mountedRoot.removeEventListener("dragstart", handleDragStart)
   mountedRoot.removeEventListener("dragover", handleDragOver)

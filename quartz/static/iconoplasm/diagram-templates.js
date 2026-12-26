@@ -435,7 +435,7 @@ export function buildTemplateDocument(id, assets, { documentId } = {}) {
       source_side: isTopToBottom ? "bottom" : "",
       target_side: isTopToBottom ? "top" : "",
       jumps: template.category === "Faction charts" ? "gap" : "none",
-      label_position: vertices.length ? "below" : "above",
+      label_position: "above",
       vertices,
     }).document
   }

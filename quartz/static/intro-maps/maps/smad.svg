@@ -55,7 +55,7 @@
     <rect x="24" y="294" width="322" height="400" rx="10" fill="#e3f3ef"/>
     <text data-label-override="true" x="334" y="311" class="im-terr-label" fill="#0f5e59" text-anchor="end">Arrest receptor</text>
     <rect x="384" y="294" width="312" height="400" rx="10" fill="#fae8e3"/>
-    <text x="396" y="311" class="im-terr-label" fill="#9a3412" text-anchor="start">Receptor brake</text>
+    <text data-label-override="true" x="684" y="311" class="im-terr-label" fill="#9a3412" text-anchor="end">Receptor brake</text>
     <rect x="762" y="294" width="294" height="190" rx="10" fill="#e4eefb"/>
     <text data-label-override="true" x="1044" y="311" class="im-terr-label" fill="#1e4976" text-anchor="end">Pattern receptor</text>
     <rect x="24" y="706" width="322" height="200" rx="10" fill="#e3f3ef"/>
@@ -71,7 +71,7 @@
     <rect x="384" y="1148" width="312" height="188" rx="10" fill="#fae8e3"/>
     <text x="396" y="1165" class="im-terr-label" fill="#9a3412" text-anchor="start">Nuclear cofactors</text>
     <rect x="762" y="942" width="294" height="394" rx="10" fill="#e4eefb"/>
-    <text x="774" y="959" class="im-terr-label" fill="#1e4976" text-anchor="start">Pattern genes</text>
+    <text data-label-override="true" x="774" y="959" class="im-terr-label" fill="#1e4976" text-anchor="start">Pattern genes</text>
   </g>
   <g class="im-divider-layer">
     <line x1="14" y1="273" x2="1066" y2="273" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -147,13 +147,13 @@
       <path class="im-edge-path" d="M 392 978.9 L 381.8 978.9 Q 357.8 978.9 347.2 957.3 L 335.5 933.3 Q 324.9 911.7 324.9 887.7 L 324.9 876" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="PPM1A" data-to="SMAD1" data-kind="inhibit" data-tip="PPM1A strips tail phosphates off SMAD1, resetting the patterning arm within minutes.">
-      <path class="im-edge-hit" d="M 491.8 962 L 491.8 951.8 Q 491.8 937 506.6 937 L 655.5 937 Q 685.5 937 685.5 907 L 685.5 889.1 Q 685.5 859.1 715.5 859.1 L 774 859.1" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 491.8 962 L 491.8 951.8 Q 491.8 937 506.6 937 L 655.5 937 Q 685.5 937 685.5 907 L 685.5 889.1 Q 685.5 859.1 715.5 859.1 L 774 859.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 491.8 962 L 491.8 951.8 Q 491.8 932 511.6 932 L 650.5 932 Q 680.5 932 680.5 902 L 680.5 870.1 Q 680.5 840.1 710.5 840.1 L 774 840.1" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 491.8 962 L 491.8 951.8 Q 491.8 932 511.6 932 L 650.5 932 Q 680.5 932 680.5 902 L 680.5 870.1 Q 680.5 840.1 710.5 840.1 L 774 840.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDK8" data-to="SMAD3" data-kind="inhibit" data-tip="CDK8 phosphorylates DNA-bound SMAD3's linker for coactivator burst then degradation.">
-      <path class="im-edge-hit" d="M 588.2 962 L 588.2 951.8 Q 588.2 927 563.4 927 L 439.5 927 Q 409.5 927 409.5 897 L 409.5 889.1 Q 409.5 859.1 379.5 859.1 L 336 859.1" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 588.7 942.9 L 581.1 931.1" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 588.2 962 L 588.2 951.8 Q 588.2 927 563.4 927 L 439.5 927 Q 409.5 927 409.5 897 L 409.5 889.1 Q 409.5 859.1 379.5 859.1 L 336 859.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 588.2 962 L 588.2 951.8 Q 588.2 922 558.4 922 L 439.5 922 Q 409.5 922 409.5 892 L 409.5 889.1 Q 409.5 859.1 379.5 859.1 L 336 859.1" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 586.7 937.9 L 579.1 926.1" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 588.2 962 L 588.2 951.8 Q 588.2 922 558.4 922 L 439.5 922 Q 409.5 922 409.5 892 L 409.5 889.1 Q 409.5 859.1 379.5 859.1 L 336 859.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDK8" data-to="SMAD1" data-kind="inhibit" data-tip="CDK8 phosphorylates DNA-bound SMAD1's linker to limit active complex lifetime.">
       <path class="im-edge-hit" d="M 688 978.9 L 698.2 978.9 Q 722.2 978.9 738.6 961.4 L 768.7 929.2 Q 785.1 911.7 785.1 887.7 L 785.1 876" fill="none" stroke="transparent" stroke-width="18"/>
@@ -164,8 +164,8 @@
       <path class="im-edge-path" d="M 396 390 L 336 390" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="SMAD7" data-to="BMPR1A" data-kind="inhibit" data-tip="SMAD7 also blocks active BMPR1A so high arrest signaling dampens patterning.">
-      <path class="im-edge-hit" d="M 495.8 316 L 495.8 305.8 Q 495.8 287 514.6 287 L 699 287 Q 729 287 729 317 L 729 341 Q 729 371 759 371 L 774 371" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 495.8 316 L 495.8 305.8 Q 495.8 287 514.6 287 L 699 287 Q 729 287 729 317 L 729 341 Q 729 371 759 371 L 774 371" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 495.8 316 L 495.8 305.8 Q 495.8 287 514.6 287 L 699 287 Q 729 287 732.3 316.8 L 735.7 347.1 Q 738.3 371 762.3 371 L 774 371" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 495.8 316 L 495.8 305.8 Q 495.8 287 514.6 287 L 699 287 Q 729 287 732.3 316.8 L 735.7 347.1 Q 738.3 371 762.3 371 L 774 371" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="SMAD7" data-to="SMURF1" data-kind="activate" data-tip="SMAD7 binds nuclear SMURF1 and exports it to active receptors at the membrane.">
       <path class="im-edge-hit" d="M 510 390 L 570 390" fill="none" stroke="transparent" stroke-width="18"/>
@@ -229,24 +229,25 @@
       <path class="im-edge-path" d="M 309.6 876 L 309.6 886.2 Q 309.6 910.2 313.6 933.9 L 352.3 1165.2 Q 356.3 1188.9 380.3 1188.9 L 392 1188.9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SMAD1" data-to="EP300" data-kind="activate" data-tip="DNA-bound SMAD1 also recruits EP300 as a shared chromatin-opening cofactor.">
-      <path class="im-edge-hit" d="M 800.4 876 L 800.4 1114 Q 800.4 1144 770.4 1144 L 556.6 1144 Q 535 1144 535 1165.6 L 535 1171.6 Q 535 1188.9 517.7 1188.9 L 506 1188.9" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 800.4 876 L 800.4 1114 Q 800.4 1144 770.4 1144 L 556.6 1144 Q 535 1144 535 1165.6 L 535 1171.6 Q 535 1188.9 517.7 1188.9 L 506 1188.9" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+      <path class="im-edge-hit" d="M 774 859.1 L 720.5 859.1 Q 690.5 859.1 690.5 889.1 L 690.5 912 Q 690.5 942 660.5 942 L 565 942 Q 535 942 535 972 L 535 1171.6 Q 535 1188.9 517.7 1188.9 L 506 1188.9" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 594.2 942 L 580.2 942" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 774 859.1 L 720.5 859.1 Q 690.5 859.1 690.5 889.1 L 690.5 912 Q 690.5 942 660.5 942 L 565 942 Q 535 942 535 972 L 535 1171.6 Q 535 1188.9 517.7 1188.9 L 506 1188.9" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="EP300" data-to="molecule-arrest-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Arrest genes.">
       <path class="im-edge-hit" d="M 392 1207.9 L 381.8 1207.9 Q 357.8 1207.9 347.7 1186.1 L 293.8 1069.4 Q 283.7 1047.6 259.7 1047.6 L 248 1047.6" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 392 1207.9 L 381.8 1207.9 Q 357.8 1207.9 347.7 1186.1 L 293.8 1069.4 Q 283.7 1047.6 259.7 1047.6 L 248 1047.6" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="EP300" data-to="molecule-pattern-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Pattern genes.">
-      <path class="im-edge-hit" d="M 506 1207.9 L 519.1 1207.9 Q 545 1207.9 545 1182 L 545 1179.9 Q 545 1154 570.9 1154 L 839.7 1154 Q 869.7 1154 869.7 1124 L 869.7 1062" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 506 1207.9 L 519.1 1207.9 Q 545 1207.9 545 1182 L 545 1179.9 Q 545 1154 570.9 1154 L 839.7 1154 Q 869.7 1154 869.7 1124 L 869.7 1062" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
+      <path class="im-edge-hit" d="M 506 1207.9 L 516.7 1207.9 Q 545 1207.9 545 1179.6 L 545 1177.3 Q 545 1149 573.3 1149 L 839.7 1149 Q 869.7 1149 869.7 1119 L 869.7 1062" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 506 1207.9 L 516.7 1207.9 Q 545 1207.9 545 1179.6 L 545 1177.3 Q 545 1149 573.3 1149 L 839.7 1149 Q 869.7 1149 869.7 1119 L 869.7 1062" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="SKI" data-to="SMAD4" data-kind="inhibit" data-tip="SKI binds SMAD4 to block EP300 recruitment and strip histone acetyl marks.">
-      <path class="im-edge-hit" d="M 574 1188.9 L 563.8 1188.9 Q 563 1188.9 563 1188.1 L 563 938.6 Q 563 917 584.6 917 L 586.4 917 Q 608 917 608 895.4 L 608 859.1 L 597 859.1" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 562.8 944 L 563.3 930" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 562.2 933.4 L 568.2 920.7" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 563 1151 L 563 1137" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 563 1161.8 L 563 1147.8" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 574 1188.9 L 563.8 1188.9 Q 563 1188.9 563 1188.1 L 563 938.6 Q 563 917 584.6 917 L 586.4 917 Q 608 917 608 895.4 L 608 859.1 L 597 859.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 574 1188.9 L 563.8 1188.9 Q 563 1188.9 563 1188.1 L 563 933.6 Q 563 912 584.6 912 L 586.4 912 Q 608 912 608 890.4 L 608 859.1 L 597 859.1" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 562.8 939 L 563.3 925" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 562 928.8 L 568 916.1" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 563 949.1 L 563 935.1" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 563 1157.2 L 563 1143.2" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 574 1188.9 L 563.8 1188.9 Q 563 1188.9 563 1188.1 L 563 933.6 Q 563 912 584.6 912 L 586.4 912 Q 608 912 608 890.4 L 608 859.1 L 597 859.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
   </g>
   <g class="im-node-layer">
