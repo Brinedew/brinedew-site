@@ -511,12 +511,16 @@ export function toRoundedPath(pts, radius90 = 26, radiusObtuse = 38) {
     }
     const targetR = dot < -0.25 ? radiusObtuse : radius90
     const maxStart =
-      i === 1 ? Math.max(2, d1 - FILLET_PARAMS.minStartStub) : d1 * FILLET_PARAMS.maxLegFraction
+      i === 1 ? Math.max(0, d1 - FILLET_PARAMS.minStartStub) : d1 * FILLET_PARAMS.maxLegFraction
     const maxEnd =
       i === pts.length - 2
-        ? Math.max(2, d2 - FILLET_PARAMS.minEndStub)
+        ? Math.max(0, d2 - FILLET_PARAMS.minEndStub)
         : d2 * FILLET_PARAMS.maxLegFraction
     const r = Math.min(targetR, maxStart, maxEnd)
+    if (r < 0.5) {
+      d += ` L ${round1(b[0])} ${round1(b[1])}`
+      continue
+    }
     const p1x = b[0] - ((b[0] - a[0]) / d1) * r
     const p1y = b[1] - ((b[1] - a[1]) / d1) * r
     const p2x = b[0] + ((c[0] - b[0]) / d2) * r
@@ -565,10 +569,30 @@ export function buildCrossingHalos(orderedEdges, bgRects, fallbackBg = "#ffffff"
   return halosById
 }
 
+export function factionBgRects(doc, fallbackBg = "#ffffff") {
+  return (doc.nodes || [])
+    .filter((n) => n.type === "compartment" && n.shape === "faction")
+    .map((n) => ({
+      x: Number(n.x),
+      y: Number(n.y),
+      w: Number(n.width),
+      h: Number(n.height),
+      fill: n.fill || fallbackBg,
+    }))
+}
+
 // Routes a native Studio v5 document using `libavoid-js`, applies open-air
 // string-pulling + 45° outer chamfers + soft quadratic fillets, orders solid
 // edges over dashed edges, and computes exact wash-colored crossing halos.
-export function routeStudioDocument(doc, Avoid, fallbackBg = "#ffffff") {
+// Edges listed in `skipEdgeIds` (user-edited `manual_route` edges) are skipped
+// so hand-tuned waypoints are never overwritten.
+export function routeStudioDocument(
+  doc,
+  Avoid,
+  fallbackBg = "#ffffff",
+  { skipEdgeIds = null } = {},
+) {
+  const skipped = skipEdgeIds instanceof Set ? skipEdgeIds : new Set()
   const actors = (doc.nodes || [])
     .filter((n) => n.type === "gene" || n.type === "molecule" || n.type === "gauge")
     .map((n) => ({
@@ -581,15 +605,7 @@ export function routeStudioDocument(doc, Avoid, fallbackBg = "#ffffff") {
       h: Number(n.height),
     }))
   const byId = new Map(actors.map((n) => [n.id, n]))
-  const bgRects = (doc.nodes || [])
-    .filter((n) => n.type === "compartment" && n.shape === "faction")
-    .map((n) => ({
-      x: Number(n.x),
-      y: Number(n.y),
-      w: Number(n.width),
-      h: Number(n.height),
-      fill: n.fill || fallbackBg,
-    }))
+  const bgRects = factionBgRects(doc, fallbackBg)
   const labelObstacles = (doc.nodes || [])
     .filter((n) => n.type === "text" && n.text)
     .map((n) => {
@@ -699,6 +715,7 @@ export function routeStudioDocument(doc, Avoid, fallbackBg = "#ffffff") {
   const pinCount = new Map()
   const routes = []
   for (const e of resolved) {
+    if (skipped.has(e.id)) continue
     const fn = byId.get(e.from)
     const tn = byId.get(e.to)
     if (!fn || !tn) continue
@@ -749,8 +766,12 @@ export function routeStudioDocument(doc, Avoid, fallbackBg = "#ffffff") {
     const dashed = rec.e.pattern === "dashed" || rec.e.kind === "indirect_effect"
     return {
       id: rec.e.id,
+      from: rec.e.from,
+      to: rec.e.to,
       d: useD,
       pts: usePts,
+      p1: { x: round1(rec.p1.sx), y: round1(rec.p1.sy), side: rec.e.fromSide },
+      p2: { x: round1(rec.p2.sx), y: round1(rec.p2.sy), side: rec.e.toSide },
       vertices: usePts.slice(1, -1).map(([x, y]) => ({ x: Math.round(x), y: Math.round(y) })),
       fromSide: rec.e.fromSide,
       toSide: rec.e.toSide,

@@ -28,9 +28,9 @@ import {
   relationshipKind,
   removeDiagramItem,
   updateDiagramItem,
-} from "./diagram-document.js?v=dc58de5e30915b97"
+} from "./diagram-document.js?v=7daf4922a06424a5"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=4cdf37710a54be7c"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=af6dfede0bf12e93"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -38,7 +38,7 @@ import {
   templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=90dc15d37c54307c"
+} from "./diagram-templates.js?v=6051703b5c3ca9e4"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -429,13 +429,15 @@ async function commitDocument(nextDocument, options = {}) {
 }
 
 function acceptEditorDocument(nextDocument) {
+  const prevManual = selectedItem()?.manual_route
   currentDocument = createDiagramDocument(nextDocument)
   syncWorkspacePage()
   selectedIds = selectedIds.filter((id) => findItem(id))
   storeWorkspace()
   recordChange()
   renderChrome()
-  syncFormatValues()
+  if (prevManual !== selectedItem()?.manual_route) renderFormat()
+  else syncFormatValues()
   scheduleViewUpdate()
 }
 
@@ -1284,9 +1286,12 @@ function relationshipStyleTab(edge, target) {
             ["cubic", "Cubic"],
           ],
         }),
-        single && edge.vertices.length
-          ? buttonRow([["clear-waypoints", `Clear waypoints (${edge.vertices.length})`, ""]])
-          : "",
+        single && currentDocument.smart_route
+          ? `<div class="ics-row"><span class="ics-lbl">Route</span><span class="ics-muted">${edge.manual_route ? "Manual (pinned)" : "Auto"}</span></div>` +
+            (edge.manual_route ? buttonRow([["reset-route", "Auto-route this line", ""]]) : "")
+          : single && edge.vertices.length
+            ? buttonRow([["clear-waypoints", `Clear waypoints (${edge.vertices.length})`, ""]])
+            : "",
         // draw.io's "Set as Default Style": this line's routing, sides and
         // T-bar become the page's lines, which every Auto line follows.
         single ? buttonRow([["set-default-lines", "Set as Default Style", ""]]) : "",
@@ -2938,9 +2943,21 @@ async function runAction(action) {
       await commitDocument(next)
       return setStatus("The page's lines now follow this relationship.", "success")
     }
+    case "reset-route": {
+      const edge = selectedItem()
+      if (edge?.type === "relationship") {
+        instance?.resetEdgeRoute(edge.id)
+        renderFormat()
+        setStatus("Returned this relationship to auto-routing.")
+      }
+      return
+    }
     case "clear-waypoints": {
       const edge = selectedItem()
-      if (edge?.type === "relationship") instance?.updateItem(edge.id, { vertices: [] })
+      if (edge?.type === "relationship") {
+        if (currentDocument.smart_route) instance?.resetEdgeRoute(edge.id)
+        else instance?.updateItem(edge.id, { vertices: [], manual_route: false })
+      }
       return renderFormat()
     }
     case "open-card": {

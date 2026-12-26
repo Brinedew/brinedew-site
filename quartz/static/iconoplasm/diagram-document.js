@@ -405,6 +405,7 @@ function normalizeEdge(rawEdge, index, nodeIds, legacy = false) {
     label_size: clamp(finiteNumber(edge.label_size, 14), 8, 28),
     label_background: edge.label_background !== false,
     end: oneOf(edge.end, LINE_END_MODES, ""),
+    manual_route: edge.manual_route === true,
     vertices: normalizeVertices(edge.vertices),
     evidence: normalizeEvidence(edge.evidence),
   }
@@ -753,6 +754,7 @@ const EDGE_PATCH_FIELDS = [
   "label_size",
   "label_background",
   "end",
+  "manual_route",
   "vertices",
   "evidence",
   "from",

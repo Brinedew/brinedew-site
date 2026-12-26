@@ -6,8 +6,13 @@ import {
   lineEnds,
   pageBackgroundColour,
   relationshipKind,
-} from "./diagram-document.js?v=dc58de5e30915b97"
-import { routeStudioDocument } from "./pathway-router.js?v=19cd2b33ce43cbd7"
+} from "./diagram-document.js?v=7daf4922a06424a5"
+import {
+  buildCrossingHalos,
+  factionBgRects,
+  routeStudioDocument,
+  toRoundedPath,
+} from "./pathway-router.js?v=9815bd1fcf4479dd"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -550,7 +555,12 @@ function registerShapes(Graph) {
     PATHWAY_CONNECTOR,
     function pathwaySmoothConnector(sourcePoint, targetPoint, routePoints = [], args = {}) {
       if (args && typeof args.d === "string" && args.d.length) return args.d
-      return squareEndConnector.call(this, sourcePoint, targetPoint, routePoints)
+      const pts = [
+        [sourcePoint.x, sourcePoint.y],
+        ...routePoints.map((p) => [p.x, p.y]),
+        [targetPoint.x, targetPoint.y],
+      ]
+      return toRoundedPath(pts, args?.radius90 ?? 26, args?.radiusObtuse ?? 38)
     },
     true,
   )
@@ -1064,16 +1074,17 @@ function terminal(cellId, end) {
   }
 }
 
-function graphEdge(edge, background, ink = INK, lines = null, ends = null) {
+function graphEdge(edge, background, ink = INK, lines = null, ends = null, smartRoute = false) {
   const drawn = drawnLine(edge, lines)
+  const useLiveSmooth = smartRoute || edge.manual_route === true
   return {
     id: edge.id,
     shape: "edge",
-    source: terminal(edge.from, ends?.source),
-    target: terminal(edge.to, ends?.target),
+    source: terminal(edge.from, useLiveSmooth ? null : ends?.source),
+    target: terminal(edge.to, useLiveSmooth ? null : ends?.target),
     vertices: edge.vertices || [],
-    router: routerFor(drawn),
-    connector: connectorFor(drawn, ends),
+    router: useLiveSmooth ? { name: "normal" } : routerFor(drawn),
+    connector: useLiveSmooth ? { name: PATHWAY_CONNECTOR } : connectorFor(drawn, ends),
     attrs: edgeAttrs(edge, false, ink),
     labels: edgeLabels(edge, background, ink),
     zIndex: 1000,
@@ -1225,6 +1236,8 @@ export async function createDiagramEditor({
   let currentNodeStyle = document.node_style || "portrait"
   let currentFocusStep = 0
   let smartRouteTimer = 0
+  let haloRefreshTimer = 0
+  let paintingRoute = false
 
   const isPage = (cell) => cell?.getData?.()?.itemType === "page"
   const itemType = (cell) => cell?.getData?.()?.itemType
@@ -1390,10 +1403,16 @@ export async function createDiagramEditor({
 
   // Every change passes here, so sided ends (B-1051) follow a drag, a nudge,
   // a layout or an edited relationship before the document is read back.
-  const emitChange = () => {
-    if (applyingDocument) return
-    refreshLineEnds()
-    if (baseDocument.smart_route) scheduleSmartRoute()
+  // In smart_route documents we never call refreshLineEnds() here (it used to
+  // rip every arrow off PATHWAY_CONNECTOR onto X6's plain orth router).
+  const emitChange = ({ reroute = false } = {}) => {
+    if (applyingDocument || paintingRoute) return
+    if (baseDocument.smart_route) {
+      if (reroute) scheduleSmartRoute()
+      else scheduleHaloRefresh()
+    } else {
+      refreshLineEnds()
+    }
     const next = documentFromGraph(graph, baseDocument)
     baseDocument = next
     onChange?.(next)
@@ -1406,36 +1425,109 @@ export async function createDiagramEditor({
     }
   }
 
-  function paintSmartRoute(result) {
+  function edgeLineElement(view) {
+    return (
+      view?.findOne?.("line") ||
+      view?.container?.querySelector(
+        '[selector="line"], path.connection, path:not([stroke="transparent"])',
+      ) ||
+      null
+    )
+  }
+
+  // Computes wash-colored crossing halos straight from each edge's live SVG
+  // path `d` without moving any edge or touching vertices.
+  function refreshHalos() {
     clearHalos()
-    if (!result) return
-    result.orderedEdgeIds.forEach((eid, idx) => {
-      const info = result.byEdgeId.get(eid)
-      const edge = graph.getCellById(eid)
-      if (!info || !edge) return
-      edge.setZIndex(1000 + idx)
-      edge.setConnector({ name: PATHWAY_CONNECTOR, args: { d: info.d } })
+    if (!baseDocument.smart_route) return
+    const edges = [...graph.getEdges()].sort((a, b) => (a.getZIndex() || 0) - (b.getZIndex() || 0))
+    const live = []
+    for (const edge of edges) {
       const view = graph.findViewByCell(edge)
-      const lineEl =
-        view?.findOne?.("line") ||
-        view?.container?.querySelector(
-          '[selector="line"], path.connection, path:not([stroke="transparent"])',
-        )
-      if (view?.container && info.halos.length) {
-        const refNode = lineEl || view.container.lastChild
-        for (const h of info.halos) {
-          const halo = window.document.createElementNS("http://www.w3.org/2000/svg", "path")
-          halo.setAttribute("class", "im-edge-halo")
-          halo.setAttribute("d", h.d)
-          halo.setAttribute("stroke", h.stroke)
-          halo.setAttribute("stroke-width", "6")
-          halo.setAttribute("stroke-linecap", "butt")
-          halo.setAttribute("fill", "none")
-          halo.setAttribute("pointer-events", "none")
-          view.container.insertBefore(halo, refNode)
-        }
+      const lineEl = edgeLineElement(view)
+      const d = lineEl?.getAttribute("d") || ""
+      if (!d) continue
+      live.push({ id: edge.id, d, edge, view, lineEl })
+    }
+    const bg = pageBackgroundColour(baseDocument)
+    const halosById = buildCrossingHalos(live, factionBgRects(baseDocument, bg), bg)
+    for (const item of live) {
+      const halos = halosById.get(item.id) || []
+      if (!item.view?.container || !halos.length) continue
+      const refNode = item.lineEl || item.view.container.lastChild
+      for (const h of halos) {
+        const halo = window.document.createElementNS("http://www.w3.org/2000/svg", "path")
+        halo.setAttribute("class", "im-edge-halo")
+        halo.setAttribute("d", h.d)
+        halo.setAttribute("stroke", h.stroke)
+        halo.setAttribute("stroke-width", "6")
+        halo.setAttribute("stroke-linecap", "butt")
+        halo.setAttribute("fill", "none")
+        halo.setAttribute("pointer-events", "none")
+        item.view.container.insertBefore(halo, refNode)
       }
-    })
+    }
+  }
+
+  function scheduleHaloRefresh() {
+    window.clearTimeout(haloRefreshTimer)
+    haloRefreshTimer = window.setTimeout(() => {
+      refreshHalos()
+      applyFocusStep(currentFocusStep)
+    }, 80)
+  }
+
+  function pinnedAnchor(cellId, point) {
+    const node = graph.getCellById(cellId)
+    if (!node?.isNode() || !point) return { cell: cellId }
+    const pos = node.getPosition()
+    return {
+      cell: cellId,
+      anchor: {
+        name: "topLeft",
+        args: {
+          dx: Math.round((point.x - pos.x) * 10) / 10,
+          dy: Math.round((point.y - pos.y) * 10) / 10,
+        },
+      },
+      connectionPoint: { name: "anchor" },
+    }
+  }
+
+  function paintSmartRoute(result) {
+    if (!result) return
+    paintingRoute = true
+    try {
+      const allEdges = graph.getEdges()
+      const dashedIds = new Set(
+        allEdges
+          .filter((e) => {
+            const d = e.getData() || {}
+            return d.pattern === "dashed" || d.kind === "indirect_effect"
+          })
+          .map((e) => e.id),
+      )
+      for (const eid of result.orderedEdgeIds) {
+        const info = result.byEdgeId.get(eid)
+        const edge = graph.getCellById(eid)
+        if (!info || !edge) continue
+        if (edge.getData()?.manual_route === true) continue
+        edge.setSource(pinnedAnchor(info.from, info.p1))
+        edge.setTarget(pinnedAnchor(info.to, info.p2))
+        edge.setRouter({ name: "normal" })
+        edge.setVertices(info.pts.slice(1, -1).map(([x, y]) => ({ x, y })))
+        edge.setConnector({ name: PATHWAY_CONNECTOR })
+      }
+      // Solid edges stay layered over dashed edges (preserving relative order).
+      const ordered = [
+        ...allEdges.filter((e) => dashedIds.has(e.id)),
+        ...allEdges.filter((e) => !dashedIds.has(e.id)),
+      ]
+      ordered.forEach((edge, idx) => edge.setZIndex(1000 + idx))
+      refreshHalos()
+    } finally {
+      paintingRoute = false
+    }
   }
 
   let hoveredCellId = ""
@@ -1540,11 +1632,24 @@ export async function createDiagramEditor({
     applyFocusStep(currentFocusStep)
   }
 
-  async function runSmartRoute({ save = false } = {}) {
+  async function runSmartRoute({ save = false, resetManual = false } = {}) {
     try {
       const Avoid = await loadLibavoid()
+      if (resetManual) {
+        paintingRoute = true
+        try {
+          for (const edge of graph.getEdges()) {
+            const data = edge.getData() || {}
+            if (data.manual_route)
+              edge.setData({ ...data, manual_route: false }, { overwrite: true })
+          }
+        } finally {
+          paintingRoute = false
+        }
+      }
       const doc = documentFromGraph(graph, baseDocument)
-      const res = routeStudioDocument(doc, Avoid, pageBackgroundColour(doc))
+      const skipEdgeIds = new Set(doc.edges.filter((e) => e.manual_route === true).map((e) => e.id))
+      const res = routeStudioDocument(doc, Avoid, pageBackgroundColour(doc), { skipEdgeIds })
       paintSmartRoute(res)
       applyFocusStep(currentFocusStep)
       if (save) {
@@ -1586,10 +1691,11 @@ export async function createDiagramEditor({
         tagName: "circle",
         attrs: { r: 5, fill: "#fbf7f1", stroke: TEAL, "stroke-width": 2, cursor: "move" },
       }
+      const data = selectedEdge.getData() || {}
+      const useSegments =
+        !baseDocument.smart_route && !data.manual_route && data.routing === "orthogonal"
       selectedEdge.addTools([
-        selectedEdge.getData()?.routing === "orthogonal"
-          ? { name: "segments", args: handles }
-          : { name: "vertices", args: handles },
+        useSegments ? { name: "segments", args: handles } : { name: "vertices", args: handles },
         { name: "source-arrowhead", args: end },
         { name: "target-arrowhead", args: end },
       ])
@@ -1603,18 +1709,21 @@ export async function createDiagramEditor({
     if (only?.isNode() && !isPage(only)) graph.createTransformWidget(only)
     if (!applyingDocument) onSelect?.(selected.map((cell) => cell.id))
   })
-  graph.on("node:moved", emitChange)
-  graph.on("node:resized", emitChange)
+  graph.on("node:moved", () => emitChange({ reroute: true }))
+  graph.on("node:resized", () => emitChange({ reroute: true }))
   // The dial is drawn for its box, so it is redrawn while the box changes.
   graph.on("node:change:size", ({ node }) => {
     if (itemType(node) === "gauge")
       node.setAttrs(gaugeAttrs({ ...node.getData(), ...node.getSize() }, inkFor(baseDocument)))
   })
-  graph.on("node:removed", emitChange)
+  graph.on("node:removed", () => emitChange({ reroute: true }))
   graph.on("edge:connected", ({ edge, isNew }) => {
-    // Dragging an existing arrowhead to another gene keeps the relationship.
+    // Dragging an existing arrowhead to another gene keeps the relationship
+    // and hands its route back to the router so it connects cleanly.
     if (!isNew) {
-      emitChange()
+      const prev = edge.getData() || {}
+      edge.setData({ ...prev, manual_route: false }, { overwrite: true })
+      emitChange({ reroute: true })
       return
     }
     const data = {
@@ -1633,18 +1742,28 @@ export async function createDiagramEditor({
       label_position: "above",
       label_size: 14,
       label_background: true,
+      manual_route: false,
       vertices: [],
       evidence: { reference: "", note: "" },
     }
     edge.setData(data, { overwrite: true })
     applyEdge(edge, data)
-    emitChange()
+    emitChange({ reroute: true })
     graph.cleanSelection()
     graph.select(edge)
   })
-  graph.on("edge:removed", emitChange)
-  graph.on("edge:change:vertices", () => {
-    if (!applyingDocument) emitChange()
+  graph.on("edge:removed", () => emitChange({ reroute: false }))
+  // draw.io per-edge ownership: dragging a vertex locks ONLY that edge to
+  // `manual_route: true` and leaves every other arrow completely untouched.
+  graph.on("edge:change:vertices", ({ edge }) => {
+    if (applyingDocument || paintingRoute) return
+    const data = edge.getData() || {}
+    if (!data.manual_route) {
+      edge.setData({ ...data, manual_route: true }, { overwrite: true })
+      edge.setRouter({ name: "normal" })
+      if (baseDocument.smart_route) edge.setConnector({ name: PATHWAY_CONNECTOR })
+    }
+    emitChange({ reroute: false })
   })
   graph.on("blank:click", () => graph.cleanSelection())
   graph.on("cell:dblclick", ({ cell }) => {
@@ -1706,10 +1825,10 @@ export async function createDiagramEditor({
   function applyEdge(edge, data) {
     const ink = inkFor(baseDocument)
     const drawn = drawnLine(data, baseDocument.lines)
-    edge.setRouter(routerFor(drawn))
+    if (!baseDocument.smart_route && !data.manual_route) edge.setRouter(routerFor(drawn))
     edge.attr(edgeAttrs(data, selectedEdgeIds.has(edge.id), ink), { overwrite: true })
     edge.setLabels(edgeLabels(data, pageBackgroundColour(baseDocument), ink))
-    refreshLineEnds()
+    if (!baseDocument.smart_route) refreshLineEnds()
   }
 
   // Sided ends depend on every other end on the same side (they spread) and on
@@ -1802,7 +1921,14 @@ export async function createDiagramEditor({
     graph.fromJSON({
       nodes: graphNodes(nextDocument, showGrid, defsIds, currentNodeStyle),
       edges: nextDocument.edges.map((edge) =>
-        graphEdge(edge, background, ink, nextDocument.lines, ends.get(edge.id)),
+        graphEdge(
+          edge,
+          background,
+          ink,
+          nextDocument.lines,
+          ends.get(edge.id),
+          Boolean(nextDocument.smart_route),
+        ),
       ),
     })
     const keep = selectedIds.map((id) => graph.getCellById(id)).filter(Boolean)
@@ -1966,7 +2092,26 @@ export async function createDiagramEditor({
       onChange?.(documentFromGraph(graph, baseDocument))
     },
     setFocusStep: applyFocusStep,
-    routePathways: () => runSmartRoute({ save: true }),
+    routePathways: (options = {}) =>
+      runSmartRoute({ save: true, resetManual: options.resetManual }),
+    resetEdgeRoute(id) {
+      const edge = graph.getCellById(id)
+      if (!edge?.isEdge()) return
+      const data = edge.getData() || {}
+      paintingRoute = true
+      try {
+        edge.setData({ ...data, manual_route: false }, { overwrite: true })
+        edge.setVertices([])
+      } finally {
+        paintingRoute = false
+      }
+      if (baseDocument.smart_route) {
+        void runSmartRoute({ save: true })
+      } else {
+        refreshLineEnds()
+        emitChange({ reroute: false })
+      }
+    },
     setRelationshipKind(kind) {
       activeRelationshipKind = kind
     },
@@ -1978,28 +2123,48 @@ export async function createDiagramEditor({
       const data = { ...(cell.getData() || {}), ...patch }
       if (patch.evidence) data.evidence = { ...(cell.getData()?.evidence || {}), ...patch.evidence }
       cell.setData(data, { overwrite: true })
+      let needsReroute = false
       if (cell.isEdge()) {
-        if (patch.vertices) cell.setVertices(patch.vertices)
+        if (patch.vertices) {
+          paintingRoute = true
+          try {
+            cell.setVertices(patch.vertices)
+          } finally {
+            paintingRoute = false
+          }
+        }
         applyEdge(cell, data)
+        needsReroute =
+          baseDocument.smart_route &&
+          (patch.source_side !== undefined ||
+            patch.target_side !== undefined ||
+            patch.manual_route === false)
       } else if (!applyNode(cell, data, patch)) {
         return "replace"
+      } else {
+        needsReroute = true
       }
-      emitChange()
+      emitChange({ reroute: needsReroute })
     },
     reverseEdge(id) {
       const edge = graph.getCellById(id)
       if (!edge?.isEdge()) return
-      const source = edge.getSourceCellId()
-      const target = edge.getTargetCellId()
-      edge.setSource({ cell: target })
-      edge.setTarget({ cell: source })
-      edge.setVertices([...edge.getVertices()].reverse())
+      const prevSource = edge.getSource()
+      const prevTarget = edge.getTarget()
+      paintingRoute = true
+      try {
+        edge.setSource(prevTarget)
+        edge.setTarget(prevSource)
+        edge.setVertices([...edge.getVertices()].reverse())
+      } finally {
+        paintingRoute = false
+      }
       // The end handles belong to the old ends; redraw them on the new ones.
       if (selectedEdgeIds.has(edge.id)) {
         edge.removeTools()
         decorateSelection(graph.getSelectedCells())
       }
-      emitChange()
+      emitChange({ reroute: false })
     },
     edgeAnchor(id) {
       const edge = graph.getCellById(id)
@@ -2169,6 +2334,7 @@ export async function createDiagramEditor({
     },
     dispose() {
       window.clearTimeout(smartRouteTimer)
+      window.clearTimeout(haloRefreshTimer)
       resizeObserver.disconnect()
       graph.dispose()
     },
