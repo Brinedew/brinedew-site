@@ -28,16 +28,17 @@ import {
   relationshipKind,
   removeDiagramItem,
   updateDiagramItem,
-} from "./diagram-document.js?v=660203c08375075e"
+} from "./diagram-document.js?v=dc58de5e30915b97"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=514e951cff384d78"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=72099d6463fbe515"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
   diagramTemplate,
+  templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
-} from "./diagram-templates.js?v=367987b24d4fb90d"
+} from "./diagram-templates.js?v=90dc15d37c54307c"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -57,7 +58,7 @@ import { lintStudioDocument } from "./pathway-core.js?v=b6b02a2f0602df32"
 // bar), skinned as Iconoplasm's printed lab. Menu and panel words are
 // draw.io's and BioRender's; relationship names are KEGG's.
 
-const STYLESHEET_URL = new URL("./diagram-studio.css?v=5879935fb3a50b66", import.meta.url).href
+const STYLESHEET_URL = new URL("./diagram-studio.css?v=cd4cbf979150f7fc", import.meta.url).href
 const LOGO_URL = new URL("./studio/iconoplasm-48.png", import.meta.url).href
 const WORKSPACE_KEY = "iconoplasm.diagramStudio.workspace.v3"
 const LEGACY_KEYS = ["iconoplasm.diagramStudio.document.v2", "iconoplasm.diagramStudio.document.v1"]
@@ -118,6 +119,8 @@ let hoverTimer = 0
 let viewFrame = 0
 let castKey = ""
 let pagesKey = ""
+let stepsKey = ""
+let activeFocusStep = 0
 let renamingPageId = ""
 const geneNames = new Map()
 
@@ -471,6 +474,7 @@ function blotEnvelopeFromGeneObject(symbol, geneObject) {
       canonical_url: `${origin}/blot/${encodeURIComponent(symbol)}.webp`,
       immutable_url: `${origin}/${objectKey}`,
       cdn_url: iconoplasmBlotCdnUrl(null, objectKey),
+      portrait_url: `https://img.brinedew.bio/portraits/v1/${sha.slice(0, 2)}/${sha}/small.webp`,
       info_url: `${origin}/api/public/v1/media/${encodeURIComponent(symbol)}`,
       blot_fingerprint: fingerprint,
       filename: iconoplasmBlotFilename(symbol),
@@ -753,7 +757,13 @@ function studioMarkup() {
         ${toolMenu("kind", relationshipGlyph("activation"), "Relationship type", " data-studio-kind-preview")}${sep}
         ${toolMenu("align", icon("align-center-vertical"), "Align", ' data-studio-needs="two"')}
         ${toolMenu("distribute", icon("align-horizontal-space-around"), "Distribute", ' data-studio-needs="three"')}
-        ${toolMenu("layout", `${icon("network")}<span class="ics-tdd-text">Layout</span>`, "Layout")}${sep}
+        ${toolMenu("layout", `${icon("network")}<span class="ics-tdd-text">Layout</span>`, "Layout")}
+        ${toolButton("route-pathways", "spline", "Auto-route pathways (45° chamfers + halos)")}${sep}
+        <span class="ics-style-seg" role="group" aria-label="Gene display" data-studio-node-style>
+          <button type="button" data-studio-action="node-style:portrait" aria-pressed="true" title="Clean portraits with HGNC caption">Portrait</button>
+          <button type="button" data-studio-action="node-style:hgnc" aria-pressed="false" title="Text-only HGNC symbol boxes">HGNC</button>
+          <button type="button" data-studio-action="node-style:blot" aria-pressed="false" title="Legacy gene blot cards">Blot</button>
+        </span>${sep}
         ${toolButton("insert-gene", "user-round-plus", "Gene (/)")}${toolButton("insert-text", "type", "Text")}${toolButton("insert-note", "sticky-note", "Note")}${toolButton("templates", "layout-template", "Template…")}
         ${toolMenu("compartment", icon("square-dashed"), "Compartment")}${sep}
         ${toolButton("toggle-grid", "grid-3x3", "Grid (Ctrl+Shift+G)", ' data-studio-pressed="grid"')}${toolButton("toggle-snap", "magnet", "Snap to grid", ' data-studio-pressed="snap"')}${toolButton("toggle-rulers", "ruler", "Ruler", ' data-studio-pressed="rulers"')}
@@ -801,6 +811,7 @@ function studioMarkup() {
             <button type="button" class="ics-btn" data-studio-action="insert-gene">${icon("user-round-plus")}<span>Add genes</span></button>
             <button type="button" class="ics-btn" data-studio-action="templates">${icon("layout-template")}<span>Open template</span></button>
           </div>
+          <div class="ics-step-bar" role="group" aria-label="Focus step" data-studio-step-bar hidden></div>
           <div class="ics-minibar" role="toolbar" aria-label="Relationship" data-studio-minibar hidden>${minibarMarkup()}</div>
           <div class="ics-tooltip" role="tooltip" data-studio-tooltip hidden></div>
         </section>
@@ -835,7 +846,7 @@ function castMarkup() {
   return cast
     .map(
       (node) =>
-        `<button type="button" class="ics-cast-item${selectedIds.includes(node.id) ? " is-selected" : ""}" data-studio-select="${escapeHtml(node.id)}" aria-label="Select ${escapeHtml(node.symbol)}" title="${escapeHtml(node.symbol)}"><span class="ics-cast-portrait"><img src="${escapeHtml(node.asset.cdn_url || node.asset.immutable_url || node.asset.canonical_url)}" alt="" loading="lazy" decoding="async"/></span><span class="ics-cast-symbol">${escapeHtml(node.symbol)}</span></button>`,
+        `<button type="button" class="ics-cast-item${selectedIds.includes(node.id) ? " is-selected" : ""}" data-studio-select="${escapeHtml(node.id)}" aria-label="Select ${escapeHtml(node.symbol)}" title="${escapeHtml(node.symbol)}"><span class="ics-cast-portrait"><img src="${escapeHtml(node.asset.portrait_url || node.asset.cdn_url || node.asset.immutable_url || node.asset.canonical_url)}" alt="" loading="lazy" decoding="async"/></span><span class="ics-cast-symbol">${escapeHtml(node.symbol)}</span></button>`,
     )
     .join("")
 }
@@ -982,6 +993,31 @@ function renderChrome() {
   shell?.classList.toggle("has-library", view.library)
   shell?.classList.toggle("has-format", view.format)
   shell?.classList.toggle("has-rulers", view.rulers)
+  const activeStyle = currentDocument.node_style || "portrait"
+  for (const button of root.querySelectorAll('[data-studio-action^="node-style:"]')) {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.getAttribute("data-studio-action").slice(11) === activeStyle),
+    )
+  }
+  const steps = Array.from(
+    new Set(currentDocument.nodes.map((node) => Number(node.step) || 0).filter((step) => step > 0)),
+  ).sort((a, b) => a - b)
+  if (activeFocusStep > 0 && !steps.includes(activeFocusStep)) activeFocusStep = 0
+  const nextStepsKey = JSON.stringify([steps, activeFocusStep])
+  if (nextStepsKey !== stepsKey) {
+    stepsKey = nextStepsKey
+    const bar = root.querySelector("[data-studio-step-bar]")
+    if (bar) {
+      if (steps.length > 1) {
+        bar.hidden = false
+        bar.innerHTML = `<span class="ics-step-label">Step</span><button type="button" class="ics-step-pill" data-studio-action="focus-step:0" aria-pressed="${activeFocusStep === 0}">All</button>${steps.map((s) => `<button type="button" class="ics-step-pill" data-studio-action="focus-step:${s}" aria-pressed="${activeFocusStep === s}">${s}</button>`).join("")}`
+      } else {
+        bar.hidden = true
+        bar.innerHTML = ""
+      }
+    }
+  }
   const fullscreen = root.querySelector('[data-studio-action="fullscreen"]')
   if (fullscreen) {
     const active = window.document.fullscreenElement === root
@@ -1797,7 +1833,20 @@ function formatBody(kind, tab) {
           value: item.label,
           label: "Text",
           maxlength: ICONOPLASM_DIAGRAM_LIMITS.labelLength,
-        }),
+        }) +
+          (item.shape === "faction"
+            ? segmented({
+                field: "label_align",
+                target: item.id,
+                value: item.label_align || "left",
+                label: "Align",
+                options: [
+                  ["left", "Left"],
+                  ["center", "Center"],
+                  ["right", "Right"],
+                ],
+              })
+            : ""),
       )
     }
     return section(
@@ -2059,6 +2108,7 @@ function menuItems(name) {
         { action: "layout:vertical", label: "Vertical flow" },
         { action: "layout:grid", label: "Grid" },
         "-",
+        { action: "route-pathways", label: "Auto-route pathways" },
         { action: "lint-pathway", label: "Check pathway rules" },
       ]
     case "align":
@@ -2321,6 +2371,7 @@ async function switchPage(pageId) {
   workspace.active = pageId
   currentDocument = activePage()
   selectedIds = []
+  activeFocusStep = 0
   resetHistory()
   storeWorkspace()
   await (await editorReady)?.setDocument(currentDocument, { fit: true })
@@ -2333,6 +2384,7 @@ async function replaceWorkspace(nextWorkspace, message) {
   workspace = createDiagramWorkspace(nextWorkspace)
   currentDocument = activePage()
   selectedIds = []
+  activeFocusStep = 0
   resetHistory()
   storeWorkspace()
   await (await editorReady)?.setDocument(currentDocument, { fit: true })
@@ -2417,10 +2469,19 @@ async function openTemplate(id = "mechanism") {
   const template = diagramTemplate(id)
   if (!template) return
   setStatus(`Loading the ${template.name.toLowerCase()}…`)
-  const payload = await resolveGeneAssets(templateSymbols(id))
-  const page = buildTemplateDocument(id, resolvedAssetMap(payload), {
-    documentId: currentDocument.id,
-  })
+  let page = null
+  const jsonUrl = template.json ? templateDocumentUrl(id) : ""
+  if (jsonUrl) {
+    const response = await fetch(jsonUrl)
+    if (!response.ok) throw new Error(`Could not load template JSON (${response.status}).`)
+    const raw = await response.json()
+    page = createDiagramDocument({ ...raw, id: currentDocument.id })
+  } else {
+    const payload = await resolveGeneAssets(templateSymbols(id))
+    page = buildTemplateDocument(id, resolvedAssetMap(payload), {
+      documentId: currentDocument.id,
+    })
+  }
   const message = `Opened the ${template.name.toLowerCase()}: ${template.subject}.`
   if (currentDocument.nodes.length) {
     syncWorkspacePage()
@@ -2429,6 +2490,7 @@ async function openTemplate(id = "mechanism") {
     return
   }
   selectedIds = []
+  activeFocusStep = 0
   await commitDocument(page, { fit: true, message })
 }
 
@@ -2632,6 +2694,35 @@ async function runAction(action) {
         "application/json",
       )
       return setStatus("Saved the diagram as JSON.", "success")
+    case "node-style": {
+      const style = ["portrait", "hgnc", "blot"].includes(argument) ? argument : "portrait"
+      currentDocument = createDiagramDocument({ ...currentDocument, node_style: style })
+      instance?.setNodeStyle(style)
+      renderChrome()
+      return setStatus(
+        style === "hgnc"
+          ? "Showing HGNC symbol boxes."
+          : style === "blot"
+            ? "Showing legacy blot cards."
+            : "Showing clean portraits.",
+      )
+    }
+    case "focus-step": {
+      activeFocusStep = Math.max(0, Number(argument) || 0)
+      instance?.setFocusStep(activeFocusStep)
+      renderChrome()
+      return
+    }
+    case "route-pathways": {
+      setStatus("Auto-routing pathways…")
+      const res = await instance?.routePathways()
+      if (!res) return setStatus("Smart routing could not run in this browser.", "error")
+      const haloCount = [...res.byEdgeId.values()].reduce((n, v) => n + v.halos.length, 0)
+      return setStatus(
+        `Routed ${res.orderedEdgeIds.length} pathways (${haloCount} crossing halo${haloCount === 1 ? "" : "s"}).`,
+        "success",
+      )
+    }
     case "lint-pathway":
       return showPathwayLint()
     case "export-svg":
@@ -3018,34 +3109,81 @@ function placeMinibar() {
   bar.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`
 }
 
-function showTooltip(nodeId) {
+function positionTooltip(tooltip, area, canvas, itemId, pointerEvent) {
+  const areaRect = area.getBoundingClientRect()
+  const width = tooltip.offsetWidth
+  const height = tooltip.offsetHeight
+  let left
+  let top
+  if (
+    pointerEvent &&
+    Number.isFinite(pointerEvent.clientX) &&
+    Number.isFinite(pointerEvent.clientY)
+  ) {
+    left = pointerEvent.clientX - areaRect.left + 14
+    top = pointerEvent.clientY - areaRect.top + 14
+    if (left + width > area.clientWidth - 8)
+      left = pointerEvent.clientX - areaRect.left - width - 14
+    if (top + height > area.clientHeight - 8)
+      top = pointerEvent.clientY - areaRect.top - height - 14
+  } else {
+    const rect = editor?.nodeRect(itemId)
+    if (!rect) return
+    left = canvas.offsetLeft + rect.x + rect.width + 10
+    if (left + width > area.clientWidth - 6) left = canvas.offsetLeft + rect.x - width - 10
+    top = canvas.offsetTop + rect.y
+  }
+  left = Math.min(Math.max(8, left), Math.max(8, area.clientWidth - width - 8))
+  top = Math.min(Math.max(8, top), Math.max(8, area.clientHeight - height - 8))
+  tooltip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`
+}
+
+function showTooltip(itemId, pointerEvent) {
   window.clearTimeout(hoverTimer)
   const tooltip = mountedRoot?.querySelector("[data-studio-tooltip]")
   if (!tooltip) return
-  if (!nodeId) {
+  if (!itemId) {
     tooltip.hidden = true
     return
   }
+  const canvas = mountedRoot?.querySelector("[data-studio-x6-canvas]")
+  const area = mountedRoot?.querySelector("[data-studio-canvas-area]")
+  if (
+    !tooltip.hidden &&
+    tooltip.getAttribute("data-item-id") === itemId &&
+    pointerEvent &&
+    area &&
+    canvas
+  ) {
+    positionTooltip(tooltip, area, canvas, itemId, pointerEvent)
+    return
+  }
   hoverTimer = window.setTimeout(async () => {
-    const node = findItem(nodeId)
-    const rect = editor?.nodeRect(nodeId)
-    if (!node || !rect || !mountedRoot) return
-    if (!geneNames.has(node.symbol)) await loadGeneName(node.symbol)
-    const incoming = currentDocument.edges.filter((edge) => edge.to === nodeId).length
-    const outgoing = currentDocument.edges.filter((edge) => edge.from === nodeId).length
-    tooltip.innerHTML = `<strong>${escapeHtml(node.symbol)}</strong><span>${escapeHtml(geneNames.get(node.symbol) || "")}</span><span class="ics-tooltip-meta">${incoming} in · ${outgoing} out</span>`
-    const canvas = mountedRoot.querySelector("[data-studio-x6-canvas]")
-    const area = mountedRoot.querySelector("[data-studio-canvas-area]")
+    const item = findItem(itemId)
+    if (!item || !mountedRoot || !area || !canvas) return
+    if (item.type === "relationship") {
+      const from = currentDocument.nodes.find((n) => n.id === item.from)
+      const to = currentDocument.nodes.find((n) => n.id === item.to)
+      const kind = relationshipKind(item.kind)
+      const arrow = kind.head === "bar" ? " ⊣ " : " → "
+      const head = `${from?.symbol || from?.label || item.from}${arrow}${to?.symbol || to?.label || item.to}`
+      const body = item.evidence?.note || item.label || kind.label
+      const meta = item.evidence?.reference ? `Source: ${item.evidence.reference}` : ""
+      tooltip.innerHTML = `<strong>${escapeHtml(head)}</strong><span>${escapeHtml(body)}</span>${meta ? `<span class="ics-tooltip-meta">${escapeHtml(meta)}</span>` : ""}`
+    } else if (item.type === "gene") {
+      if (!item.note && !geneNames.has(item.symbol)) await loadGeneName(item.symbol)
+      const incoming = currentDocument.edges.filter((edge) => edge.to === itemId).length
+      const outgoing = currentDocument.edges.filter((edge) => edge.from === itemId).length
+      const body = item.note || geneNames.get(item.symbol) || ""
+      tooltip.innerHTML = `<strong>${escapeHtml(item.symbol)}</strong>${body ? `<span>${escapeHtml(body)}</span>` : ""}<span class="ics-tooltip-meta">${incoming} in · ${outgoing} out${item.step ? ` · Step ${item.step}` : ""}</span>`
+    } else {
+      const body = item.note || ""
+      tooltip.innerHTML = `<strong>${escapeHtml(item.label || item.id)}</strong>${body ? `<span>${escapeHtml(body)}</span>` : ""}`
+    }
+    tooltip.setAttribute("data-item-id", itemId)
     tooltip.hidden = false
-    const width = tooltip.offsetWidth
-    let left = canvas.offsetLeft + rect.x + rect.width + 10
-    if (left + width > area.clientWidth - 6) left = canvas.offsetLeft + rect.x - width - 10
-    const top = Math.min(
-      area.clientHeight - tooltip.offsetHeight - 6,
-      Math.max(6, canvas.offsetTop + rect.y),
-    )
-    tooltip.style.transform = `translate(${Math.round(Math.max(6, left))}px, ${Math.round(top)}px)`
-  }, 320)
+    positionTooltip(tooltip, area, canvas, itemId, pointerEvent)
+  }, 180)
 }
 
 /* ───────── search ───────── */
@@ -3831,6 +3969,8 @@ export function renderDiagramStudio(root) {
   selectedIds = []
   castKey = ""
   pagesKey = ""
+  stepsKey = ""
+  activeFocusStep = 0
   resetHistory()
   mountedRoot = root
   mountedRoot.innerHTML = studioMarkup()

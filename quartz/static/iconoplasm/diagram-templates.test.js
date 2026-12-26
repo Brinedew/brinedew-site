@@ -1,11 +1,12 @@
 import assert from "node:assert/strict"
-import { statSync } from "node:fs"
+import { readFileSync, statSync } from "node:fs"
 import test from "node:test"
 
-import { lineEndPoint, lineEnds } from "./diagram-document.js"
+import { createDiagramDocument, lineEndPoint, lineEnds } from "./diagram-document.js"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
+  templateDocumentUrl,
   templateSymbols,
   templateThumbnail,
 } from "./diagram-templates.js"
@@ -99,45 +100,47 @@ function segmentsOverlap([a, b], [c, d]) {
 }
 
 for (const template of DIAGRAM_TEMPLATES) {
-  test(`${template.name}: shapes never collide and stay on the page`, () => {
-    const document = buildTemplateDocument(template.id, assetsFor(template.id))
-    const list = shapes(document)
-    for (const node of list) {
-      assert.ok(node.x >= 0 && node.y >= 0, `${node.id} starts off the page`)
-      assert.ok(node.x + node.width <= document.width, `${node.id} runs past the right edge`)
-      assert.ok(node.y + node.height <= document.height, `${node.id} runs past the bottom`)
-    }
-    for (let i = 0; i < list.length; i++)
-      for (let j = i + 1; j < list.length; j++)
-        assert.ok(!boxesOverlap(list[i], list[j]), `${list[i].id} collides with ${list[j].id}`)
-  })
-
-  test(`${template.name}: arrows only cross at points and never run through a portrait`, () => {
-    const document = buildTemplateDocument(template.id, assetsFor(template.id))
-    assert.equal(document.edges.length, template.edges.length, "every relationship was drawn")
-    const actors = document.nodes.filter((node) =>
-      ["gene", "molecule", "gauge"].includes(node.type),
-    )
-    const drawn = document.edges.map((edge) => ({ edge, parts: segments(document, edge) }))
-    for (const { edge, parts } of drawn) {
-      for (const actor of actors) {
-        if (actor.id === edge.from || actor.id === edge.to) continue
-        for (const part of parts)
-          assert.ok(
-            !segmentHitsBox(part, actor),
-            `${edge.from}→${edge.to} runs through ${actor.id}`,
-          )
+  if (Array.isArray(template.genes)) {
+    test(`${template.name} (${template.id}): shapes never collide and stay on the page`, () => {
+      const document = buildTemplateDocument(template.id, assetsFor(template.id))
+      const list = shapes(document)
+      for (const node of list) {
+        assert.ok(node.x >= 0 && node.y >= 0, `${node.id} starts off the page`)
+        assert.ok(node.x + node.width <= document.width, `${node.id} runs past the right edge`)
+        assert.ok(node.y + node.height <= document.height, `${node.id} runs past the bottom`)
       }
-    }
-    for (let i = 0; i < drawn.length; i++)
-      for (let j = i + 1; j < drawn.length; j++)
-        for (const left of drawn[i].parts)
-          for (const right of drawn[j].parts)
+      for (let i = 0; i < list.length; i++)
+        for (let j = i + 1; j < list.length; j++)
+          assert.ok(!boxesOverlap(list[i], list[j]), `${list[i].id} collides with ${list[j].id}`)
+    })
+
+    test(`${template.name} (${template.id}): arrows only cross at points and never run through a portrait`, () => {
+      const document = buildTemplateDocument(template.id, assetsFor(template.id))
+      assert.equal(document.edges.length, template.edges.length, "every relationship was drawn")
+      const actors = document.nodes.filter((node) =>
+        ["gene", "molecule", "gauge"].includes(node.type),
+      )
+      const drawn = document.edges.map((edge) => ({ edge, parts: segments(document, edge) }))
+      for (const { edge, parts } of drawn) {
+        for (const actor of actors) {
+          if (actor.id === edge.from || actor.id === edge.to) continue
+          for (const part of parts)
             assert.ok(
-              !segmentsOverlap(left, right),
-              `${drawn[i].edge.from}→${drawn[i].edge.to} runs along ${drawn[j].edge.from}→${drawn[j].edge.to}`,
+              !segmentHitsBox(part, actor),
+              `${edge.from}→${edge.to} runs through ${actor.id}`,
             )
-  })
+        }
+      }
+      for (let i = 0; i < drawn.length; i++)
+        for (let j = i + 1; j < drawn.length; j++)
+          for (const left of drawn[i].parts)
+            for (const right of drawn[j].parts)
+              assert.ok(
+                !segmentsOverlap(left, right),
+                `${drawn[i].edge.from}→${drawn[i].edge.to} runs along ${drawn[j].edge.from}→${drawn[j].edge.to}`,
+              )
+    })
+  }
 }
 
 test("faction and control variable charts use only activation and inhibition", () => {
@@ -197,12 +200,28 @@ test("a gene the resolver cannot find drops out with its relationships", () => {
   )
 })
 
-// The template library shows each template's picture (the Studio's own PNG
-// export, scaled down); a template without one would be a blank tile.
-test("every template has its library picture", () => {
+test("every template has its library picture and valid Studio v5 JSON", () => {
   for (const template of DIAGRAM_TEMPLATES) {
     const file = new URL(templateThumbnail(template.id))
     assert.ok(statSync(file).size > 8_000, `${template.id} has no real picture`)
     assert.ok(template.category, `${template.id} has no library category`)
+    if (template.json) {
+      const jsonFile = new URL(templateDocumentUrl(template.id))
+      const raw = JSON.parse(readFileSync(jsonFile, "utf8"))
+      const doc = createDiagramDocument(raw)
+      assert.equal(doc.node_style, "portrait", `${template.id} should default to clean portraits`)
+      assert.equal(doc.smart_route, true, `${template.id} should enable smart routing`)
+      assert.equal(doc.nodes.length, raw.nodes.length, `${template.id} lost nodes on normalize`)
+      assert.equal(doc.edges.length, raw.edges.length, `${template.id} lost edges on normalize`)
+      const genes = doc.nodes.filter((node) => node.type === "gene")
+      assert.ok(genes.length > 0, `${template.id} has no genes`)
+      for (const gene of genes) {
+        assert.match(
+          gene.asset.portrait_url,
+          /^https:\/\/img\.brinedew\.bio\/portraits\/v1\//,
+          `${template.id}:${gene.symbol} missing clean portrait_url`,
+        )
+      }
+    }
   }
 })

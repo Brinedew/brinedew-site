@@ -6,7 +6,7 @@ import {
   addTextNode,
   connectGeneNodes,
   createDiagramDocument,
-} from "./diagram-document.js?v=660203c08375075e"
+} from "./diagram-document.js?v=dc58de5e30915b97"
 
 // B-1050: the canvas templates. Each one is a kind of chart from the owner's
 // own writing, so the names are the owner's:
@@ -55,6 +55,7 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
     name: "Faction chart",
     category: "Faction charts",
     subject: "Oncogene-induced apoptosis",
+    json: true,
     page: { width: 1600, height: 1280 },
     background: "white",
     bins: [
@@ -106,363 +107,82 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
   }),
   Object.freeze({
     id: "smad",
-    name: "Two-arm faction chart",
+    name: "Faction chart",
     category: "Faction charts",
     subject: "SMAD signaling",
+    json: true,
     page: { width: 1080, height: 1360 },
-    background: "white",
-    lines: {
-      routing: "orthogonal",
-      source_side: "any",
-      target_side: "any",
-      spread: true,
-      tbar: "square",
-    },
-    bins: [
-      ["GROWTH-ARREST ARM", 14, 14, 342, 1332, "#0f766e", "#f3faf8"],
-      ["SHARED SUPPLY & BRAKES", 372, 14, 336, 1332, "#9a3412", "#fdf5f3"],
-      ["PATTERNING ARM", 752, 14, 314, 1332, "#1e4976", "#f3f7fd"],
-      ["Arrest signal", 24, 62, 322, 186, "#0f5e59", "#e3f3ef"],
-      ["Pattern signal", 762, 62, 294, 186, "#1e4976", "#e4eefb"],
-      ["Arrest receptor", 24, 294, 322, 400, "#0f5e59", "#e3f3ef"],
-      ["Receptor brake", 384, 294, 312, 400, "#9a3412", "#fae8e3"],
-      ["Pattern receptor", 762, 294, 294, 190, "#1e4976", "#e4eefb"],
-      ["Arrest messenger", 24, 706, 322, 200, "#0f5e59", "#e3f3ef"],
-      ["Shared partner", 384, 706, 312, 200, "#334155", "#eef2f7"],
-      ["Pattern messenger", 762, 706, 294, 200, "#1e4976", "#e4eefb"],
-      ["Arrest genes", 24, 942, 322, 394, "#0f5e59", "#e3f3ef"],
-      ["Nuclear reset", 384, 942, 312, 194, "#9a3412", "#fae8e3"],
-      ["Nuclear cofactors", 384, 1148, 312, 188, "#9a3412", "#fae8e3"],
-      ["Pattern genes", 762, 942, 294, 394, "#1e4976", "#e4eefb"],
-    ],
-    bands: [
-      ["membrane", "", 252, 24, "#cbd5e1"],
-      ["membrane", "", 484, 24, "#cbd5e1"],
-      ["membrane", "Nuclear envelope", 900, 24, "#cbd5e1"],
-    ],
-    regions: [
-      ["EXTRACELLULAR", 42, 28],
-      ["EXTRACELLULAR", 232, 28],
-      ["PLASMA MEMBRANE", 268, 28],
-      ["PLASMA MEMBRANE", 466, 28],
-      ["ENDOSOMES & CYTOSOL", 502, 28],
-      ["ENDOSOMES & CYTOSOL", 878, 28],
-      ["NUCLEUS", 918, 28],
-    ],
-    geneWidth: 102,
-    molecules: [
-      ["arrest-genes", "Arrest genes", 98, 1018, 144, 38, "#d5ebe6", "#0f5e59", 3],
-      ["pattern-genes", "Pattern genes", 838, 1018, 144, 38, "#d8e4f7", "#1e4976", 3],
-    ],
-    genes: [
-      ["TGFB1", 38, 88, 6],
-      ["DCN", 228, 88, 8],
-      ["BMP2", 780, 88, 6],
-      ["NOG", 940, 88, 8],
-      ["TGFBR2", 38, 322, 2],
-      ["TGFBR1", 228, 322, 2],
-      ["SMAD7", 402, 322, 5],
-      ["SMURF1", 576, 322, 5],
-      ["BMPR1A", 780, 322, 2],
-      ["BMPR2", 940, 322, 2],
-      ["ZFYVE9", 228, 538, 7],
-      ["FKBP1A", 489, 538, 7],
-      ["SMAD3", 228, 734, 3],
-      ["SMAD4", 489, 734, 3],
-      ["SMAD1", 780, 734, 3],
-      ["SMAD6", 940, 734, 7],
-      ["PPM1A", 398, 968, 4],
-      ["CDK8", 580, 968, 4],
-      ["CDKN1A", 119, 1178, 6],
-      ["EP300", 398, 1178, 8],
-      ["SKI", 580, 1178, 8],
-      ["ID1", 859, 1178, 6],
-    ],
-    edges: [
-      ["TGFBR2", "TGFBR1", "activation", "", [], "#0f766e"],
-      ["BMPR2", "BMPR1A", "activation", "", [], "#26507d"],
-      [
-        "TGFBR1",
-        "SMAD3",
-        "activation",
-        "",
-        [
-          { x: 210, y: 447 },
-          { x: 210, y: 745 },
-        ],
-        "#0f766e",
-      ],
-      ["BMPR1A", "SMAD1", "activation", "", [], "#26507d"],
-      ["SMAD3", "SMAD4", "activation", "", [], "#0f766e"],
-      ["SMAD1", "SMAD4", "activation", "", [], "#26507d"],
-      ["SMAD3", "arrest-genes", "activation", "", [{ x: 234, y: 944 }], "#0f766e"],
-      [
-        "SMAD1",
-        "pattern-genes",
-        "activation",
-        "",
-        [
-          { x: 876, y: 910 },
-          { x: 878, y: 990 },
-          { x: 850, y: 990 },
-        ],
-        "#26507d",
-      ],
-      [
-        "PPM1A",
-        "SMAD3",
-        "inhibition",
-        "",
-        [
-          { x: 354, y: 979 },
-          { x: 324, y: 979 },
-        ],
-        "#c25934",
-      ],
-      [
-        "PPM1A",
-        "SMAD1",
-        "inhibition",
-        "",
-        [
-          { x: 492, y: 918 },
-          { x: 724, y: 918 },
-          { x: 724, y: 859 },
-        ],
-        "#c25934",
-      ],
-      [
-        "CDK8",
-        "SMAD3",
-        "inhibition",
-        "",
-        [
-          { x: 588, y: 911 },
-          { x: 368, y: 911 },
-          { x: 368, y: 859 },
-        ],
-        "#c25934",
-      ],
-      [
-        "CDK8",
-        "SMAD1",
-        "inhibition",
-        "",
-        [
-          { x: 674, y: 952 },
-          { x: 674, y: 925 },
-          { x: 786, y: 925 },
-        ],
-        "#c25934",
-      ],
-      [
-        "arrest-genes",
-        "SMAD7",
-        "indirect_effect",
-        "",
-        [
-          { x: 378, y: 1026 },
-          { x: 378, y: 586 },
-          { x: 408, y: 586 },
-        ],
-        "#64748b",
-        "dashed",
-      ],
-      [
-        "pattern-genes",
-        "SMAD7",
-        "indirect_effect",
-        "",
-        [
-          { x: 714, y: 1026 },
-          { x: 714, y: 503 },
-          { x: 498, y: 503 },
-        ],
-        "#64748b",
-        "dashed",
-      ],
-      ["SMAD7", "TGFBR1", "inhibition", "", [], "#c25934"],
-      [
-        "SMAD7",
-        "BMPR1A",
-        "inhibition",
-        "",
-        [
-          { x: 496, y: 306 },
-          { x: 496, y: 284 },
-          { x: 729, y: 284 },
-          { x: 729, y: 371 },
-        ],
-        "#c25934",
-      ],
-      ["SMAD7", "SMURF1", "activation", "", [], "#c25934"],
-      ["SMURF1", "BMPR1A", "inhibition", "", [], "#c25934"],
-      [
-        "SMURF1",
-        "TGFBR1",
-        "inhibition",
-        "",
-        [
-          { x: 582, y: 492 },
-          { x: 371, y: 492 },
-          { x: 371, y: 371 },
-        ],
-        "#c25934",
-      ],
-      [
-        "TGFB1",
-        "TGFBR2",
-        "activation",
-        "",
-        [
-          { x: 10, y: 213 },
-          { x: 10, y: 333 },
-        ],
-        "#0f766e",
-      ],
-      [
-        "BMP2",
-        "BMPR1A",
-        "activation",
-        "",
-        [
-          { x: 762, y: 213 },
-          { x: 762, y: 333 },
-        ],
-        "#26507d",
-      ],
-      ["arrest-genes", "CDKN1A", "indirect_effect", "", [], "#64748b", "dashed"],
-      ["pattern-genes", "ID1", "indirect_effect", "", [], "#64748b", "dashed"],
-      [
-        "FKBP1A",
-        "TGFBR1",
-        "inhibition",
-        "",
-        [
-          { x: 361, y: 543 },
-          { x: 361, y: 428 },
-        ],
-        "#c25934",
-      ],
-      [
-        "FKBP1A",
-        "BMPR1A",
-        "inhibition",
-        "",
-        [
-          { x: 729, y: 543 },
-          { x: 729, y: 447 },
-        ],
-        "#c25934",
-      ],
-      [
-        "ZFYVE9",
-        "TGFBR1",
-        "activation",
-        "",
-        [
-          { x: 348, y: 543 },
-          { x: 348, y: 447 },
-        ],
-        "#0f766e",
-      ],
-      [
-        "ZFYVE9",
-        "SMAD3",
-        "activation",
-        "",
-        [
-          { x: 348, y: 657 },
-          { x: 348, y: 745 },
-        ],
-        "#0f766e",
-      ],
-      [
-        "pattern-genes",
-        "SMAD6",
-        "indirect_effect",
-        "",
-        [
-          { x: 1000, y: 1026 },
-          { x: 1000, y: 952 },
-          { x: 946, y: 952 },
-        ],
-        "#64748b",
-        "dashed",
-      ],
-      [
-        "SMAD6",
-        "BMPR1A",
-        "inhibition",
-        "",
-        [
-          { x: 906, y: 745 },
-          { x: 906, y: 447 },
-        ],
-        "#26507d",
-      ],
-      ["SMAD6", "SMAD1", "inhibition", "", [], "#26507d"],
-      ["DCN", "TGFB1", "inhibition", "", [], "#0f766e"],
-      ["NOG", "BMP2", "inhibition", "", [], "#26507d"],
-      ["SMAD3", "EP300", "activation", "", [{ x: 310, y: 1189 }], "#0f766e"],
-      [
-        "SMAD1",
-        "EP300",
-        "activation",
-        "",
-        [
-          { x: 800, y: 932 },
-          { x: 704, y: 932 },
-          { x: 704, y: 1146 },
-          { x: 538, y: 1146 },
-          { x: 538, y: 1189 },
-        ],
-        "#26507d",
-      ],
-      [
-        "EP300",
-        "arrest-genes",
-        "activation",
-        "",
-        [
-          { x: 320, y: 1208 },
-          { x: 320, y: 1048 },
-        ],
-        "#64748b",
-      ],
-      [
-        "EP300",
-        "pattern-genes",
-        "activation",
-        "",
-        [
-          { x: 548, y: 1208 },
-          { x: 548, y: 1156 },
-          { x: 760, y: 1156 },
-          { x: 760, y: 1048 },
-        ],
-        "#64748b",
-      ],
-      [
-        "SKI",
-        "SMAD4",
-        "inhibition",
-        "",
-        [
-          { x: 588, y: 1136 },
-          { x: 562, y: 1136 },
-          { x: 562, y: 904 },
-          { x: 585, y: 904 },
-        ],
-        "#c25934",
-      ],
-    ],
+  }),
+  Object.freeze({
+    id: "notch",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "Notch signaling",
+    json: true,
+    page: { width: 1040, height: 1240 },
+  }),
+  Object.freeze({
+    id: "wnt",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "Wnt signaling",
+    json: true,
+    page: { width: 1286, height: 1304 },
+  }),
+  Object.freeze({
+    id: "mtor",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "mTOR signaling",
+    json: true,
+    page: { width: 1040, height: 1310 },
+  }),
+  Object.freeze({
+    id: "hedgehog",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "Hedgehog signaling",
+    json: true,
+    page: { width: 1040, height: 1350 },
+  }),
+  Object.freeze({
+    id: "dna-licensing",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "DNA replication licensing",
+    json: true,
+    page: { width: 1020, height: 1380 },
+  }),
+  Object.freeze({
+    id: "g1s",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "G1–S checkpoint",
+    json: true,
+    page: { width: 1020, height: 1268 },
+  }),
+  Object.freeze({
+    id: "nuclear-envelope",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "Nuclear envelope & progeria",
+    json: true,
+    page: { width: 1040, height: 1080 },
+  }),
+  Object.freeze({
+    id: "ureteric-bud",
+    name: "Faction chart",
+    category: "Faction charts",
+    subject: "Ureteric bud development",
+    json: true,
+    page: { width: 1060, height: 1436 },
   }),
   Object.freeze({
     id: "control-variable",
     name: "Control variable chart",
     category: "Control variable charts",
     subject: "PIP₃ : PIP₂",
+    json: true,
     page: { width: 1400, height: 1000 },
     // B-1051: upstream arrows come in at the variable's top and downstream
     // ones leave from its bottom, each at its own point (the owner's example).
@@ -506,6 +226,7 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
     name: "Mechanism chart",
     category: "Mechanism charts",
     subject: "EGFR–MAPK signaling",
+    json: true,
     page: { width: 1400, height: 900 },
     bins: [],
     bands: [["membrane", "Plasma membrane", 170, 60, ""]],
@@ -549,11 +270,15 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
   }),
 ])
 
-// The template library shows a picture of each template, as draw.io's does:
-// the PNG export of the built page, scaled to 960 px wide (sharp in the magnifier)
-// (studio/templates/<id>.webp). Regenerate it when a template's layout moves.
+// The template library shows a crisp 960 px wide WebP picture of each
+// template (studio/templates/<id>.webp) and lazy-loads its full Studio v5 JSON
+// (studio/templates/<id>.json) on Insert. Regenerate via sync-studio-templates.mjs.
 export function templateThumbnail(id) {
   return new URL(`./studio/templates/${id}.webp`, import.meta.url).href
+}
+
+export function templateDocumentUrl(id) {
+  return new URL(`./studio/templates/${id}.json`, import.meta.url).href
 }
 
 export function diagramTemplate(id) {
@@ -569,6 +294,9 @@ export function templateSymbols(id) {
 export function buildTemplateDocument(id, assets, { documentId } = {}) {
   const template = diagramTemplate(id)
   if (!template) throw new RangeError(`Unknown template: ${id}`)
+  if (!Array.isArray(template.genes)) {
+    throw new RangeError(`Template ${id} is JSON-backed; load it via templateDocumentUrl(${id}).`)
+  }
   const width = template.geneWidth || GENE_WIDTH
   let document = createDiagramDocument({
     id: documentId,
@@ -682,6 +410,7 @@ export function buildTemplateDocument(id, assets, { documentId } = {}) {
   }
   for (const [from, to, kind, label, vertices = [], color = "", pattern = ""] of template.edges) {
     if (!ids.has(from) || !ids.has(to)) continue
+    const isTopToBottom = template.lines === "top-to-bottom"
     document = connectGeneNodes(document, {
       from: ids.get(from),
       to: ids.get(to),
@@ -689,6 +418,8 @@ export function buildTemplateDocument(id, assets, { documentId } = {}) {
       label,
       color,
       pattern,
+      source_side: isTopToBottom ? "bottom" : "",
+      target_side: isTopToBottom ? "top" : "",
       jumps: template.category === "Faction charts" ? "gap" : "none",
       label_position: vertices.length ? "below" : "above",
       vertices,

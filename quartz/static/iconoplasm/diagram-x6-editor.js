@@ -6,9 +6,23 @@ import {
   lineEnds,
   pageBackgroundColour,
   relationshipKind,
-} from "./diagram-document.js?v=660203c08375075e"
+} from "./diagram-document.js?v=dc58de5e30915b97"
+import { routeStudioDocument } from "./pathway-router.js?v=19cd2b33ce43cbd7"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
+const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
+const LIBAVOID_WASM_URL = new URL("./generated/libavoid.wasm", import.meta.url).href
+const PATHWAY_CONNECTOR = "iconoplasm-pathway-smooth"
+let libavoidPromise = null
+function loadLibavoid() {
+  libavoidPromise ||= import(LIBAVOID_JS_URL).then(async (mod) => {
+    const lib = mod.AvoidLib || mod.default?.AvoidLib || mod.default
+    if (!lib) throw new Error("libavoid module missing AvoidLib export")
+    await lib.load(LIBAVOID_WASM_URL)
+    return lib.getInstance()
+  })
+  return libavoidPromise
+}
 const GENE_SHAPE = "iconoplasm-gene"
 const TEXT_SHAPE = "iconoplasm-text"
 const MOLECULE_SHAPE = "iconoplasm-molecule"
@@ -346,11 +360,19 @@ function registerShapes(Graph) {
         { tagName: "text", selector: "fallback" },
         { tagName: "image", selector: "portrait" },
         { tagName: "rect", selector: "frame" },
+        { tagName: "rect", selector: "hgncBg" },
+        { tagName: "text", selector: "hgncText" },
+        { tagName: "text", selector: "caption" },
       ],
       attrs: {
-        body: { refWidth: "100%", refHeight: "100%", fill: "#2a1d15", stroke: "none" },
-        // B-1045: the symbol sits under the portrait, so a node that is still
-        // loading (or whose image failed) reads as the gene, never as a blank box.
+        body: {
+          refWidth: "100%",
+          refHeight: "100%",
+          rx: 3,
+          ry: 3,
+          fill: "transparent",
+          stroke: "none",
+        },
         fallback: {
           refX: "50%",
           refY: "50%",
@@ -358,20 +380,54 @@ function registerShapes(Graph) {
           textVerticalAnchor: "middle",
           fontFamily: SYMBOL_FONT,
           fontWeight: 800,
-          fontSize: 20,
-          ...textFill("#efe6d9"),
+          fontSize: 18,
+          ...textFill("#475569"),
         },
         portrait: {
           refWidth: "100%",
           refHeight: "100%",
-          preserveAspectRatio: "xMidYMid slice",
+          preserveAspectRatio: "xMidYMid meet",
         },
         frame: {
           refWidth: "100%",
           refHeight: "100%",
+          rx: 3,
+          ry: 3,
           fill: "none",
-          stroke: "rgba(32,18,11,0.35)",
+          stroke: "none",
           strokeWidth: 1,
+        },
+        hgncBg: {
+          refWidth: "100%",
+          refHeight: "100%",
+          rx: 4,
+          ry: 4,
+          fill: "#ffffff",
+          stroke: "none",
+          visibility: "hidden",
+        },
+        hgncText: {
+          refX: "50%",
+          refY: "50%",
+          textAnchor: "middle",
+          textVerticalAnchor: "middle",
+          fontFamily: UI_FONT,
+          fontWeight: 800,
+          fontSize: 15,
+          visibility: "hidden",
+          ...textFill("#0f172a"),
+        },
+        caption: {
+          refX: "50%",
+          refY: "100%",
+          refY2: 14,
+          textAnchor: "middle",
+          textVerticalAnchor: "middle",
+          fontFamily: UI_FONT,
+          fontWeight: 800,
+          fontSize: 13,
+          letterSpacing: "0.02em",
+          ...textFill("#0f172a"),
         },
       },
       ports: { groups: portGroups(), items: PORT_IDS.map((group) => ({ id: group, group })) },
@@ -407,15 +463,15 @@ function registerShapes(Graph) {
       width: 150,
       height: 72,
       markup: [
-        { tagName: "ellipse", selector: "body" },
+        { tagName: "rect", selector: "body" },
         { tagName: "text", selector: "label" },
       ],
       attrs: {
         body: {
-          refCx: "50%",
-          refCy: "50%",
-          refRx: "50%",
-          refRy: "50%",
+          refWidth: "100%",
+          refHeight: "100%",
+          rx: 36,
+          ry: 36,
           fill: "#fbf7f1",
           stroke: INK,
           strokeWidth: 1.5,
@@ -428,7 +484,7 @@ function registerShapes(Graph) {
           fontFamily: UI_FONT,
           fontWeight: 600,
           fontSize: 16,
-          textWrap: { width: -18, height: -8, ellipsis: true },
+          textWrap: { width: -16, height: -6, ellipsis: true },
           ...textFill(INK),
         },
       },
@@ -490,6 +546,14 @@ function registerShapes(Graph) {
     true,
   )
   Graph.registerConnector(SQUARE_END_CONNECTOR, squareEndConnector, true)
+  Graph.registerConnector(
+    PATHWAY_CONNECTOR,
+    function pathwaySmoothConnector(sourcePoint, targetPoint, routePoints = [], args = {}) {
+      if (args && typeof args.d === "string" && args.d.length) return args.d
+      return squareEndConnector.call(this, sourcePoint, targetPoint, routePoints)
+    },
+    true,
+  )
   for (const shape of COMPARTMENT_SHAPES) {
     const spec = COMPARTMENT_MARKUP[shape.id]
     Graph.registerNode(
@@ -705,14 +769,22 @@ function connectorFor(edge, ends = null) {
 
 function moleculeAttrs(node, ink = INK) {
   const colour = node.color || ink
+  const r = Math.max(8, Math.round(Math.min(node.width || 150, node.height || 72) / 2))
   return {
     body: {
+      rx: r,
+      ry: r,
       stroke: node.fill ? "none" : colour,
       fill:
         node.fill ||
         (node.color ? tint(node.color, 0.12) : ink === INK ? "#fbf7f1" : "rgba(241,233,222,0.08)"),
     },
-    label: { text: node.label, fontSize: node.font_size || 16, ...textFill(colour) },
+    label: {
+      text: node.label,
+      fontSize: node.font_size || 16,
+      fontWeight: node.fill ? 700 : 600,
+      ...textFill(colour),
+    },
   }
 }
 
@@ -810,12 +882,72 @@ function textAttrs(node, ink = INK) {
   }
 }
 
+function geneAttrs(node, style = "portrait", ink = INK, toneColor = "") {
+  const portraitUrl = node.asset?.portrait_url || ""
+  const blotUrl =
+    node.asset?.cdn_url || node.asset?.immutable_url || node.asset?.canonical_url || ""
+  const isBlot = style === "blot"
+  const isHgnc = style === "hgnc"
+  const imgUrl = isBlot ? blotUrl || portraitUrl : portraitUrl || blotUrl
+  const fontSize = Math.max(12, Math.min(16, Math.round(node.width * 0.145)))
+  const captionSize = Math.max(11, Math.min(13.5, Math.round(node.width * 0.118)))
+  return {
+    body: { fill: isBlot ? "#2a1d15" : "transparent", stroke: "none" },
+    fallback: {
+      text: node.symbol,
+      fontSize: Math.max(12, Math.round(node.width / 6.5)),
+      visibility: isHgnc || imgUrl ? "hidden" : "visible",
+    },
+    portrait: {
+      xlinkHref: imgUrl,
+      href: imgUrl,
+      preserveAspectRatio: isBlot ? "xMidYMid slice" : "xMidYMid meet",
+      visibility: isHgnc ? "hidden" : "visible",
+    },
+    frame: {
+      stroke: isBlot ? "rgba(32,18,11,0.35)" : "none",
+    },
+    hgncBg: {
+      visibility: isHgnc ? "visible" : "hidden",
+      fill: "#ffffff",
+      stroke: "none",
+    },
+    hgncText: {
+      text: node.label || node.symbol,
+      fontSize,
+      visibility: isHgnc ? "visible" : "hidden",
+      ...textFill(toneColor || ink),
+    },
+    caption: {
+      text: node.label || node.symbol,
+      fontSize: captionSize,
+      visibility: isBlot || isHgnc ? "hidden" : "visible",
+      ...textFill(ink),
+    },
+  }
+}
+
 function compartmentAttrs(node) {
-  const attrs = { label: { text: String(node.label || "").toUpperCase() } }
+  const isFaction = node.shape === "faction"
+  const isTallColumn = isFaction && (node.height || 0) >= 650
+  const attrs = {
+    label: {
+      text: isFaction ? String(node.label || "") : String(node.label || "").toUpperCase(),
+      letterSpacing: isFaction ? (isTallColumn ? 0.9 : 0.1) : 1.3,
+      fontWeight: isFaction ? 700 : 600,
+    },
+  }
   if (node.shape === "faction") {
     const colour = node.color || TEAL
+    const align = node.label_align || "left"
+    const labelPos =
+      align === "right"
+        ? { textAnchor: "end", refX: "100%", refX2: -14, refY: 13 }
+        : align === "center"
+          ? { textAnchor: "middle", refX: "50%", refX2: 0, refY: 13 }
+          : { textAnchor: "start", refX: 14, refX2: 0, refY: 13 }
     attrs.body = { stroke: "none", fill: node.fill || tint(colour, 0.08) }
-    Object.assign(attrs.label, textFill(colour))
+    Object.assign(attrs.label, labelPos, textFill(colour))
     return attrs
   }
   if (node.shape === "membrane" && node.height <= 26) {
@@ -859,8 +991,27 @@ function compartmentAttrs(node) {
   return attrs
 }
 
-function graphNodes(document, gridVisible, defsIds) {
+function enclosingFactionColour(node, factions) {
+  const cx = node.x + node.width / 2
+  const cy = node.y + node.height / 2
+  let best = ""
+  let bestArea = Infinity
+  for (const f of factions) {
+    if (!f.color) continue
+    if (cx >= f.x && cx <= f.x + f.width && cy >= f.y && cy <= f.y + f.height) {
+      const area = f.width * f.height
+      if (area < bestArea) {
+        bestArea = area
+        best = f.color
+      }
+    }
+  }
+  return best
+}
+
+function graphNodes(document, gridVisible, defsIds, nodeStyle = "portrait") {
   const ink = inkFor(document)
+  const factions = document.nodes.filter((n) => n.type === "compartment" && n.shape === "faction")
   const page = {
     id: PAGE_ID,
     shape: PAGE_SHAPE,
@@ -892,16 +1043,11 @@ function graphNodes(document, gridVisible, defsIds) {
     if (node.type === "gauge") return { ...base, shape: GAUGE_SHAPE, attrs: gaugeAttrs(node, ink) }
     if (node.type === "compartment")
       return { ...base, shape: compartmentShape(node.shape), attrs: compartmentAttrs(node) }
-    // B-846: cdn_url serves the same immutable bytes without a Worker request,
-    // so a shared or embedded diagram costs Iconoplasm nothing per view.
-    const imageUrl = node.asset.cdn_url || node.asset.immutable_url || node.asset.canonical_url
+    const toneColor = enclosingFactionColour(node, factions) || ink
     return {
       ...base,
       shape: GENE_SHAPE,
-      attrs: {
-        fallback: { text: node.symbol, fontSize: Math.max(12, Math.round(node.width / 6.5)) },
-        portrait: { xlinkHref: imageUrl, href: imageUrl },
-      },
+      attrs: geneAttrs(node, nodeStyle, ink, toneColor),
     }
   })
   return [page, ...nodes]
@@ -1076,6 +1222,9 @@ export async function createDiagramEditor({
   let activeRelationshipKind = "activation"
   let showGrid = gridVisible
   let snapping = snap
+  let currentNodeStyle = document.node_style || "portrait"
+  let currentFocusStep = 0
+  let smartRouteTimer = 0
 
   const isPage = (cell) => cell?.getData?.()?.itemType === "page"
   const itemType = (cell) => cell?.getData?.()?.itemType
@@ -1243,10 +1392,177 @@ export async function createDiagramEditor({
   // a layout or an edited relationship before the document is read back.
   const emitChange = () => {
     if (applyingDocument) return
-    refreshLineEnds()
+    if (baseDocument.smart_route) scheduleSmartRoute()
+    else refreshLineEnds()
     const next = documentFromGraph(graph, baseDocument)
     baseDocument = next
     onChange?.(next)
+  }
+
+  function clearHalos() {
+    for (const edge of graph.getEdges()) {
+      const view = graph.findViewByCell(edge)
+      view?.container?.querySelectorAll(".im-edge-halo").forEach((el) => el.remove())
+    }
+  }
+
+  function paintSmartRoute(result) {
+    clearHalos()
+    if (!result) return
+    result.orderedEdgeIds.forEach((eid, idx) => {
+      const info = result.byEdgeId.get(eid)
+      const edge = graph.getCellById(eid)
+      if (!info || !edge) return
+      edge.setZIndex(1000 + idx)
+      edge.setConnector({ name: PATHWAY_CONNECTOR, args: { d: info.d } })
+      const view = graph.findViewByCell(edge)
+      const lineEl =
+        view?.findOne?.("line") ||
+        view?.container?.querySelector(
+          '[selector="line"], path.connection, path:not([stroke="transparent"])',
+        )
+      if (view?.container && info.halos.length) {
+        const refNode = lineEl || view.container.lastChild
+        for (const h of info.halos) {
+          const halo = window.document.createElementNS("http://www.w3.org/2000/svg", "path")
+          halo.setAttribute("class", "im-edge-halo")
+          halo.setAttribute("d", h.d)
+          halo.setAttribute("stroke", h.stroke)
+          halo.setAttribute("stroke-width", "6")
+          halo.setAttribute("stroke-linecap", "butt")
+          halo.setAttribute("fill", "none")
+          halo.setAttribute("pointer-events", "none")
+          view.container.insertBefore(halo, refNode)
+        }
+      }
+    })
+  }
+
+  let hoveredCellId = ""
+  function setNodeVisualOpacity(node, op) {
+    const data = node.getData() || {}
+    const hasImg = Boolean(
+      data.asset?.portrait_url || data.asset?.cdn_url || data.asset?.immutable_url,
+    )
+    node.attr("body/opacity", op)
+    node.attr("portrait/opacity", op)
+    node.attr("caption/opacity", op)
+    node.attr("hgncBg/opacity", op)
+    node.attr("hgncText/opacity", op)
+    node.attr("fallback/opacity", hasImg ? 0 : op)
+    node.attr("label/opacity", op)
+  }
+
+  function setEdgeVisualOpacity(edge, op) {
+    edge.attr("line/opacity", op)
+    const view = graph.findViewByCell(edge)
+    view?.container?.querySelectorAll(".im-edge-halo").forEach((el) => {
+      el.setAttribute("opacity", String(op))
+    })
+  }
+
+  function applyVisualOpacities() {
+    const litNodes = new Set()
+    const litEdges = new Set()
+    if (hoveredCellId) {
+      const hovered = graph.getCellById(hoveredCellId)
+      if (hovered?.isNode() && isActor(hovered)) {
+        litNodes.add(hovered.id)
+        for (const edge of graph.getEdges()) {
+          const s = edge.getSourceCellId()
+          const t = edge.getTargetCellId()
+          if (s === hovered.id || t === hovered.id) {
+            litEdges.add(edge.id)
+            litNodes.add(s)
+            litNodes.add(t)
+          }
+        }
+      } else if (hovered?.isEdge()) {
+        litEdges.add(hovered.id)
+        litNodes.add(hovered.getSourceCellId())
+        litNodes.add(hovered.getTargetCellId())
+      }
+    }
+    const spotlight = litNodes.size > 0 || litEdges.size > 0
+    for (const node of graph.getNodes()) {
+      if (isPage(node)) continue
+      const data = node.getData() || {}
+      if (data.itemType === "compartment" || data.itemType === "text") continue
+      const ns = Number(data.step) || 0
+      let op = 1
+      if (currentFocusStep > 0 && ns > 0) {
+        if (ns > currentFocusStep) op = 0
+        else if (ns < currentFocusStep) op = 0.36
+      }
+      if (spotlight && op > 0) op = litNodes.has(node.id) ? 1 : 0.2
+      setNodeVisualOpacity(node, op)
+    }
+    for (const edge of graph.getEdges()) {
+      const s = graph.getCellById(edge.getSourceCellId())
+      const t = graph.getCellById(edge.getTargetCellId())
+      const ss = Number(s?.getData()?.step) || 0
+      const ts = Number(t?.getData()?.step) || 0
+      let op = 1
+      if (currentFocusStep > 0 && (ss > 0 || ts > 0)) {
+        const maxS = Math.max(ss, ts)
+        if (maxS > currentFocusStep) op = 0
+        else if (maxS < currentFocusStep) op = 0.32
+      }
+      if (spotlight && op > 0) op = litEdges.has(edge.id) ? 1 : 0.16
+      setEdgeVisualOpacity(edge, op)
+    }
+  }
+
+  function applyFocusStep(step = 0) {
+    currentFocusStep = Number(step) || 0
+    applyVisualOpacities()
+  }
+
+  function applyNodeStyle(style = "portrait") {
+    currentNodeStyle = ["portrait", "hgnc", "blot"].includes(style) ? style : "portrait"
+    const ink = inkFor(baseDocument)
+    const doc = documentFromGraph(graph, baseDocument)
+    const factions = doc.nodes.filter((n) => n.type === "compartment" && n.shape === "faction")
+    for (const node of graph.getNodes()) {
+      if (itemType(node) !== "gene") continue
+      const data = node.getData() || {}
+      const pos = node.getPosition()
+      const sz = node.getSize()
+      const tone =
+        enclosingFactionColour(
+          { x: pos.x, y: pos.y, width: sz.width, height: sz.height },
+          factions,
+        ) || ink
+      node.setAttrs(
+        geneAttrs({ ...data, width: sz.width, height: sz.height }, currentNodeStyle, ink, tone),
+      )
+    }
+    applyFocusStep(currentFocusStep)
+  }
+
+  async function runSmartRoute({ save = false } = {}) {
+    try {
+      const Avoid = await loadLibavoid()
+      const doc = documentFromGraph(graph, baseDocument)
+      const res = routeStudioDocument(doc, Avoid, pageBackgroundColour(doc))
+      paintSmartRoute(res)
+      applyFocusStep(currentFocusStep)
+      if (save) {
+        baseDocument = { ...baseDocument, smart_route: true }
+        onChange?.(documentFromGraph(graph, baseDocument))
+      }
+      return res
+    } catch (err) {
+      console.warn("Studio smart routing unavailable:", err)
+      return null
+    }
+  }
+
+  function scheduleSmartRoute() {
+    window.clearTimeout(smartRouteTimer)
+    smartRouteTimer = window.setTimeout(() => {
+      void runSmartRoute()
+    }, 120)
   }
 
   const selectedEdgeIds = new Set()
@@ -1335,10 +1651,34 @@ export async function createDiagramEditor({
     if (itemType(cell) === "text" || itemType(cell) === "relationship")
       onSelect?.([cell.id], { edit: true })
   })
-  graph.on("node:mouseenter", ({ node }) => {
-    if (itemType(node) === "gene") onHover?.(node.id)
+  graph.on("node:mouseenter", ({ node, e }) => {
+    if (isActor(node)) {
+      hoveredCellId = node.id
+      applyVisualOpacities()
+      onHover?.(node.id, e)
+    }
   })
-  graph.on("node:mouseleave", () => onHover?.(""))
+  graph.on("node:mousemove", ({ node, e }) => {
+    if (isActor(node)) onHover?.(node.id, e)
+  })
+  graph.on("node:mouseleave", () => {
+    hoveredCellId = ""
+    applyVisualOpacities()
+    onHover?.("")
+  })
+  graph.on("edge:mouseenter", ({ edge, e }) => {
+    hoveredCellId = edge.id
+    applyVisualOpacities()
+    onHover?.(edge.id, e)
+  })
+  graph.on("edge:mousemove", ({ edge, e }) => {
+    onHover?.(edge.id, e)
+  })
+  graph.on("edge:mouseleave", () => {
+    hoveredCellId = ""
+    applyVisualOpacities()
+    onHover?.("")
+  })
   graph.on("scale", () => {
     syncGridStep()
     onView?.()
@@ -1444,6 +1784,9 @@ export async function createDiagramEditor({
     applyingDocument = true
     const sameSize =
       baseDocument.width === nextDocument.width && baseDocument.height === nextDocument.height
+    if (baseDocument.id !== nextDocument.id) currentFocusStep = 0
+    hoveredCellId = ""
+    currentNodeStyle = nextDocument.node_style || "portrait"
     baseDocument = nextDocument
     const selectedIds = Array.isArray(select)
       ? select
@@ -1457,7 +1800,7 @@ export async function createDiagramEditor({
     installPatterns(graph, defsIds, gridStep, ink)
     const ends = lineEnds(nextDocument)
     graph.fromJSON({
-      nodes: graphNodes(nextDocument, showGrid, defsIds),
+      nodes: graphNodes(nextDocument, showGrid, defsIds, currentNodeStyle),
       edges: nextDocument.edges.map((edge) =>
         graphEdge(edge, background, ink, nextDocument.lines, ends.get(edge.id)),
       ),
@@ -1467,6 +1810,8 @@ export async function createDiagramEditor({
     applyingDocument = false
     onSelect?.(keep.map((cell) => cell.id))
     if (fit || !sameSize) fitDiagram()
+    if (nextDocument.smart_route) await runSmartRoute()
+    else if (currentFocusStep > 0) applyFocusStep(currentFocusStep)
     onView?.()
   }
 
@@ -1615,6 +1960,13 @@ export async function createDiagramEditor({
       if (cells.length) graph.select(cells)
     },
     selectedIds: () => graph.getSelectedCells().map((cell) => cell.id),
+    setNodeStyle(style) {
+      baseDocument = { ...baseDocument, node_style: style }
+      applyNodeStyle(style)
+      onChange?.(documentFromGraph(graph, baseDocument))
+    },
+    setFocusStep: applyFocusStep,
+    routePathways: () => runSmartRoute({ save: true }),
     setRelationshipKind(kind) {
       activeRelationshipKind = kind
     },
@@ -1816,6 +2168,7 @@ export async function createDiagramEditor({
       downloadUrl(await this.exportPng(scale), fileName)
     },
     dispose() {
+      window.clearTimeout(smartRouteTimer)
       resizeObserver.disconnect()
       graph.dispose()
     },

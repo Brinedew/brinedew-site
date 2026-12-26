@@ -1,5 +1,6 @@
-// ARCHITECTURE FENCE [IPD-003]: Studio documents reference the canonical
-// published gene blot. They never select or mint a parallel image identity.
+// Studio documents reference published Iconoplasm artwork via canonical CDN
+// URLs (`portrait_url` for clean text-free 3:4 portraits, with `gene_blot`
+// `cdn_url` kept available for optional blot mode).
 export const ICONOPLASM_DIAGRAM_SCHEMA_VERSION = 5
 export const ICONOPLASM_DIAGRAM_LIMITS = Object.freeze({
   nodes: 150,
@@ -68,6 +69,8 @@ export const EDGE_ROUTINGS = Object.freeze(["straight", "orthogonal", "curved"])
 export const LINE_JUMPS = Object.freeze(["none", "arc", "gap", "cubic"])
 export const LABEL_POSITIONS = Object.freeze(["above", "on", "below"])
 export const TEXT_FILLS = Object.freeze(["none", "paper", "note"])
+export const NODE_STYLES = Object.freeze(["portrait", "hgnc", "blot"])
+export const COMPARTMENT_LABEL_ALIGNS = Object.freeze(["", "left", "center", "right"])
 export const PAGE_BACKGROUNDS = Object.freeze({ paper: "#f7f1e8", white: "#ffffff" })
 // B-1050: a page can take any colour. These are the named sheets the picker
 // offers first; "paper" and "white" keep their version 3 names.
@@ -187,6 +190,7 @@ function cloneAsset(rawAsset, symbol) {
     canonical_url: canonicalUrl,
     immutable_url: immutableUrl,
     cdn_url: cdnUrl,
+    portrait_url: String(asset.portrait_url || asset.portraitUrl || "").trim(),
     width: Math.max(1, Math.round(finiteNumber(asset.width, 768))),
     height: Math.max(1, Math.round(finiteNumber(asset.height, 1024))),
     blot_fingerprint: boundedText(asset.blot_fingerprint || asset.fingerprint, 128),
@@ -276,6 +280,7 @@ function normalizeCompartmentNode(rawNode, index, width, height) {
       height: clamp(finiteNumber(node.height, shape.height), 24, 4000),
       color: hexColour(node.color),
       fill: hexColour(node.fill),
+      label_align: oneOf(node.label_align, COMPARTMENT_LABEL_ALIGNS, ""),
     },
     node,
     width,
@@ -301,6 +306,7 @@ function normalizeMoleculeNode(rawNode, index, width, height) {
       font_size: clamp(finiteNumber(node.font_size, 16), 8, 40),
       color: hexColour(node.color),
       fill: hexColour(node.fill),
+      label_align: oneOf(node.label_align, COMPARTMENT_LABEL_ALIGNS, ""),
       step: normalizeStep(node.step),
       note: boundedText(node.note, ICONOPLASM_DIAGRAM_LIMITS.noteLength),
     },
@@ -444,6 +450,8 @@ export function createDiagramDocument(rawDocument = {}) {
     width,
     height,
     background,
+    node_style: oneOf(rawDocument.node_style, NODE_STYLES, "portrait"),
+    smart_route: rawDocument.smart_route === true,
     lines: normalizeLines(rawDocument.lines),
     nodes,
     edges,
@@ -712,7 +720,7 @@ const NODE_PATCH_FIELDS = {
     "italic",
     "fill",
   ],
-  compartment: ["label", "x", "y", "width", "height", "color", "fill", "shape"],
+  compartment: ["label", "x", "y", "width", "height", "color", "fill", "label_align", "shape"],
   molecule: ["label", "x", "y", "width", "height", "color", "fill", "font_size", "step", "note"],
   gauge: [
     "label",
