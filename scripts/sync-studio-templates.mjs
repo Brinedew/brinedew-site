@@ -1,10 +1,10 @@
-// Reusable sync script: exports all 9 Brinedew Intro pathway SVGs plus the
-// 3 classic Iconoplasm Studio templates into native Studio v5 JSON documents
-// (`quartz/static/iconoplasm/studio/templates/<id>.json`) and crisp 960 px wide
-// WebP previews (`quartz/static/iconoplasm/studio/templates/<id>.webp`).
+// Forward-only template sync: refreshes live gene envelopes and 960 px WebP
+// previews from `quartz/static/iconoplasm/studio/templates/<id>.json` (the
+// single source of truth). Never overwrites template JSONs from legacy
+// `intro-maps/maps/*.svg` unless `--import-legacy-svgs` is passed explicitly.
 //
 // Usage:
-//   node ./scripts/sync-studio-templates.mjs
+//   node ./scripts/sync-studio-templates.mjs [--import-legacy-svgs] [--reroute]
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
@@ -20,6 +20,7 @@ import {
   templateSymbols,
 } from "../quartz/static/iconoplasm/diagram-templates.js"
 import { routeStudioDocument } from "../quartz/static/iconoplasm/pathway-router.js"
+import { buildIntroMapFromStudioDocument } from "./build-intro-map.mjs"
 import {
   ICONOPLASM_BLOT_HEIGHT,
   ICONOPLASM_BLOT_WIDTH,
@@ -696,16 +697,27 @@ async function renderSvgToWebp(page, svgText, viewW, viewH, outPath) {
 }
 
 async function main() {
+  const argv = process.argv.slice(2)
+  const importLegacySvgs = argv.includes("--import-legacy-svgs")
+  const reroute = argv.includes("--reroute")
   fs.mkdirSync(OUT_DIR, { recursive: true })
 
   // 1. Collect all gene symbols across all 12 templates.
   const introSvgs = new Map()
+  const existingIntroDocs = new Map()
   const allSymbols = []
   for (const id of INTRO_TEMPLATE_IDS) {
-    const svg = fs.readFileSync(path.join(MAPS_DIR, `${id}.svg`), "utf8")
-    introSvgs.set(id, svg)
-    for (const m of svg.matchAll(/data-id="([^"]+)"\s+data-kind="gene"/g)) {
-      allSymbols.push(m[1])
+    const jsonPath = path.join(OUT_DIR, `${id}.json`)
+    if (!importLegacySvgs && fs.existsSync(jsonPath)) {
+      const doc = createDiagramDocument(JSON.parse(fs.readFileSync(jsonPath, "utf8")))
+      existingIntroDocs.set(id, doc)
+      for (const n of doc.nodes) if (n.type === "gene") allSymbols.push(n.symbol || n.id)
+    } else {
+      const svg = fs.readFileSync(path.join(MAPS_DIR, `${id}.svg`), "utf8")
+      introSvgs.set(id, svg)
+      for (const m of svg.matchAll(/data-id="([^"]+)"\s+data-kind="gene"/g)) {
+        allSymbols.push(m[1])
+      }
     }
   }
   for (const id of CLASSIC_TEMPLATE_IDS) {
@@ -724,39 +736,96 @@ async function main() {
   const browser = await chromium.launch({ channel: "chrome" })
   const page = await browser.newPage({ deviceScaleFactor: 1 })
   try {
-    // 2. Sync all 9 Brinedew Intro pathway maps (saving routed vertices + anchors too).
-    for (const id of INTRO_TEMPLATE_IDS) {
-      const svg = introSvgs.get(id)
-      const doc = parseIntroSvgToDocument(id, svg, envelopes)
-      const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
-      const nodeById = new Map(doc.nodes.map((n) => [n.id, n]))
-      const enrichedEdges = doc.edges.map((e) => {
-        const info = routeRes.byEdgeId.get(e.id)
-        const fn = nodeById.get(e.from)
-        const tn = nodeById.get(e.to)
-        if (!info || !fn || !tn) return e
-        return {
-          ...e,
-          source_anchor: {
-            dx: Math.round((info.p1.x - fn.x) * 10) / 10,
-            dy: Math.round((info.p1.y - fn.y) * 10) / 10,
-          },
-          target_anchor: {
-            dx: Math.round((info.p2.x - tn.x) * 10) / 10,
-            dy: Math.round((info.p2.y - tn.y) * 10) / 10,
-          },
-          vertices: info.vertices,
+    // 2. Forward-only refresh of the 9 Intro templates (legacy SVG import only with --import-legacy-svgs).
+    const tmpSvgDir = path.join(OUT_DIR, ".tmp-render")
+    fs.mkdirSync(tmpSvgDir, { recursive: true })
+    try {
+      for (const id of INTRO_TEMPLATE_IDS) {
+        const jsonPath = path.join(OUT_DIR, `${id}.json`)
+        let savedDoc
+        let svg
+        if (existingIntroDocs.has(id)) {
+          const base = existingIntroDocs.get(id)
+          const updatedNodes = base.nodes.map((n) => {
+            if (n.type !== "gene") return n
+            const env = envelopes.get(normalizeGeneSymbol(n.symbol || n.id))
+            return env ? { ...n, asset: { ...n.asset, ...env } } : n
+          })
+          const doc = createDiagramDocument({ ...base, nodes: updatedNodes })
+          const needsRoute =
+            reroute ||
+            doc.edges.some((e) => !e.manual_route && (!e.source_anchor || !e.target_anchor))
+          if (needsRoute) {
+            const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
+            const nodeById = new Map(doc.nodes.map((n) => [n.id, n]))
+            const enrichedEdges = doc.edges.map((e) => {
+              const info = routeRes.byEdgeId.get(e.id)
+              const fn = nodeById.get(e.from)
+              const tn = nodeById.get(e.to)
+              if (!info || !fn || !tn) return e
+              return {
+                ...e,
+                source_anchor: {
+                  dx: Math.round((info.p1.x - fn.x) * 10) / 10,
+                  dy: Math.round((info.p1.y - fn.y) * 10) / 10,
+                },
+                target_anchor: {
+                  dx: Math.round((info.p2.x - tn.x) * 10) / 10,
+                  dy: Math.round((info.p2.y - tn.y) * 10) / 10,
+                },
+                vertices: info.vertices,
+              }
+            })
+            savedDoc = createDiagramDocument({ ...doc, edges: enrichedEdges })
+          } else {
+            savedDoc = doc
+          }
+          fs.writeFileSync(jsonPath, JSON.stringify(savedDoc, null, 2) + "\n", "utf8")
+          const rendered = await buildIntroMapFromStudioDocument(savedDoc, {
+            outId: id,
+            mapsDir: tmpSvgDir,
+            runLint: false,
+          })
+          svg = fs.readFileSync(rendered.outPath, "utf8")
+        } else {
+          svg = introSvgs.get(id)
+          const doc = parseIntroSvgToDocument(id, svg, envelopes)
+          const routeRes = routeStudioDocument(doc, Avoid, "#ffffff")
+          const nodeById = new Map(doc.nodes.map((n) => [n.id, n]))
+          const enrichedEdges = doc.edges.map((e) => {
+            const info = routeRes.byEdgeId.get(e.id)
+            const fn = nodeById.get(e.from)
+            const tn = nodeById.get(e.to)
+            if (!info || !fn || !tn) return e
+            return {
+              ...e,
+              source_anchor: {
+                dx: Math.round((info.p1.x - fn.x) * 10) / 10,
+                dy: Math.round((info.p1.y - fn.y) * 10) / 10,
+              },
+              target_anchor: {
+                dx: Math.round((info.p2.x - tn.x) * 10) / 10,
+                dy: Math.round((info.p2.y - tn.y) * 10) / 10,
+              },
+              vertices: info.vertices,
+            }
+          })
+          savedDoc = createDiagramDocument({ ...doc, edges: enrichedEdges })
+          fs.writeFileSync(jsonPath, JSON.stringify(savedDoc, null, 2) + "\n", "utf8")
         }
-      })
-      const savedDoc = createDiagramDocument({ ...doc, edges: enrichedEdges })
-      const jsonPath = path.join(OUT_DIR, `${id}.json`)
-      fs.writeFileSync(jsonPath, JSON.stringify(savedDoc, null, 2) + "\n", "utf8")
-      const vb = (svg.match(/viewBox="([^"]+)"/)?.[1] || "0 0 1080 1360").split(/\s+/).map(Number)
-      const webpPath = path.join(OUT_DIR, `${id}.webp`)
-      await renderSvgToWebp(page, svg, vb[2], vb[3], webpPath)
-      console.log(
-        `synced ${id}: ${doc.nodes.length} nodes, ${doc.edges.length} edges -> ${path.basename(webpPath)}`,
-      )
+        const vb = (
+          svg.match(/viewBox="([^"]+)"/)?.[1] || `0 0 ${savedDoc.width} ${savedDoc.height}`
+        )
+          .split(/\s+/)
+          .map(Number)
+        const webpPath = path.join(OUT_DIR, `${id}.webp`)
+        await renderSvgToWebp(page, svg, vb[2], vb[3], webpPath)
+        console.log(
+          `synced ${id}: ${savedDoc.nodes.length} nodes, ${savedDoc.edges.length} edges -> ${path.basename(webpPath)}`,
+        )
+      }
+    } finally {
+      fs.rmSync(tmpSvgDir, { recursive: true, force: true })
     }
 
     // 3. Modernize the 3 classic templates onto clean portraits + libavoid-js.

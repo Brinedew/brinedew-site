@@ -89,7 +89,11 @@ test("lintStudioDocument catches overlaps, missing notes, duplicate headers, and
   const report = lintStudioDocument(doc)
   assert.ok(report.errors.some((e) => /Overlapping nodes: TP53 and MDM2/i.test(e)))
   assert.ok(report.errors.some((e) => /Duplicate compartment label "CYTOPLASM"/i.test(e)))
-  assert.ok(report.warnings.some((w) => /missing a descriptive note/i.test(w)))
+  assert.equal(
+    report.warnings.some((w) => /missing a descriptive note/i.test(w)),
+    false,
+    "non-poster 1-faction charts skip missing-note spam",
+  )
   assert.ok(report.warnings.some((w) => /differs from originating faction/i.test(w)))
   // Horizontal canvases are completely valid in Studio — never scold for aspect.
   assert.equal(
@@ -361,4 +365,70 @@ test("routeStudioDocument routes SMAD template with crossing halos and respects 
   assert.ok(res.orderedEdgeIds.length >= 30)
   const totalHalos = [...res.byEdgeId.values()].reduce((s, v) => s + v.halos.length, 0)
   assert.ok(totalHalos > 0, "expected wash-colored crossing halos on SMAD template")
+})
+
+test("lintStudioDocument distinguishes auto turns from manual bends, allows full-width bilayer bands, and scopes poster warnings", () => {
+  let doc = createDiagramDocument({
+    title: "Horizontal mechanism",
+    width: 1400,
+    height: 700,
+    smart_route: true,
+  })
+  doc = addCompartmentNode(doc, {
+    id: "band",
+    shape: "membrane",
+    label: "Plasma membrane",
+    x: 0,
+    y: 200,
+    width: 1400,
+    height: 60,
+    color: "#cbd5e1",
+  }).document
+  doc = addGeneNode(doc, {
+    id: "a",
+    symbol: "EGFR",
+    x: 100,
+    y: 120,
+    width: 102,
+    asset: fakeAsset("EGFR"),
+  }).document
+  doc = addGeneNode(doc, {
+    id: "b",
+    symbol: "KRAS",
+    x: 600,
+    y: 360,
+    width: 102,
+    asset: fakeAsset("KRAS"),
+  }).document
+  doc = connectGeneNodes(doc, { id: "e-auto", from: "a", to: "b" }).document
+  doc = updateDiagramItem(doc, "e-auto", {
+    source_anchor: { dx: 102, dy: 50 },
+    target_anchor: { dx: 0, dy: 50 },
+    vertices: [
+      { x: 260, y: 170 },
+      { x: 260, y: 260 },
+      { x: 420, y: 260 },
+      { x: 420, y: 410 },
+    ],
+  })
+  const autoReport = lintStudioDocument(doc)
+  assert.equal(
+    autoReport.warnings.some((w) => /Membrane "Plasma membrane"/i.test(w)),
+    false,
+    "full-width bilayer band <= 80px tall should not warn",
+  )
+  assert.equal(
+    autoReport.warnings.some((w) => /missing a descriptive note/i.test(w)),
+    false,
+    "horizontal mechanism canvases skip vertical-poster note warnings",
+  )
+  assert.ok(autoReport.warnings.some((w) => /has 4 turns \(review topology\)/i.test(w)))
+  assert.equal(
+    autoReport.warnings.some((w) => /manual bends/i.test(w)),
+    false,
+  )
+
+  const manualDoc = updateDiagramItem(doc, "e-auto", { manual_route: true })
+  const manualReport = lintStudioDocument(manualDoc)
+  assert.ok(manualReport.warnings.some((w) => /has 4 manual bends \(review topology\)/i.test(w)))
 })

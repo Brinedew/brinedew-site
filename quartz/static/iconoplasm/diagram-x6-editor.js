@@ -16,7 +16,7 @@ import {
   routeStudioDocument,
   toRoundedPath,
 } from "./pathway-router.js?v=50b188fa95f23871"
-import { matchesFactionColour } from "./pathway-core.js?v=3eb027db14498ff4"
+import { matchesFactionColour } from "./pathway-core.js?v=1fe75662089b6912"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -2015,8 +2015,17 @@ export async function createDiagramEditor({
     applyingDocument = false
     onSelect?.(keep.map((cell) => cell.id))
     if (fit || !sameSize) fitDiagram()
-    if (nextDocument.smart_route) await runSmartRoute()
-    else if (currentFocusStep > 0) applyFocusStep(currentFocusStep)
+    const needsInitialRoute =
+      nextDocument.smart_route &&
+      nextDocument.edges.some(
+        (edge) => !edge.manual_route && (!edge.source_anchor || !edge.target_anchor),
+      )
+    if (needsInitialRoute) {
+      await runSmartRoute()
+    } else {
+      if (nextDocument.smart_route) refreshHalos()
+      if (currentFocusStep > 0) applyFocusStep(currentFocusStep)
+    }
     onView?.()
   }
 

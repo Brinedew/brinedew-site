@@ -77,6 +77,23 @@ function colourDist(a, b) {
   return Math.hypot(ra[0] - rb[0], ra[1] - rb[1], ra[2] - rb[2])
 }
 
+function countTurns(pts) {
+  if (!Array.isArray(pts) || pts.length < 3) return 0
+  let turns = 0
+  for (let i = 1; i < pts.length - 1; i++) {
+    const dx1 = pts[i][0] - pts[i - 1][0]
+    const dy1 = pts[i][1] - pts[i - 1][1]
+    const dx2 = pts[i + 1][0] - pts[i][0]
+    const dy2 = pts[i + 1][1] - pts[i][1]
+    const l1 = Math.hypot(dx1, dy1)
+    const l2 = Math.hypot(dx2, dy2)
+    if (l1 < 6 || l2 < 6) continue
+    const cos = Math.max(-1, Math.min(1, (dx1 * dx2 + dy1 * dy2) / (l1 * l2)))
+    if ((Math.acos(cos) * 180) / Math.PI > 30) turns += 1
+  }
+  return turns
+}
+
 export function matchesFactionColour(edgeColor, factionColor) {
   const ec = String(edgeColor || "")
     .trim()
@@ -117,11 +134,13 @@ export function lintStudioDocument(doc) {
     }
   }
 
+  const isVerticalPoster = factions.length >= 2 && width > 0 && height >= width * 0.9
+
   // 2. Actor tooltip notes & portrait aspect/coverage checks
   let portraitArea = 0
   for (const actor of actors) {
     const name = actor.symbol || actor.label || actor.id
-    if (String(actor.note || "").trim().length < 12 && factions.length >= 2) {
+    if (String(actor.note || "").trim().length < 12 && isVerticalPoster) {
       warnings.push(`Node ${name} is missing a descriptive note (>=12 chars).`)
     }
     if (actor.type === "gene") {
@@ -138,13 +157,14 @@ export function lintStudioDocument(doc) {
   }
   const coveragePct =
     width > 0 && height > 0 ? Number(((portraitArea / (width * height)) * 100).toFixed(1)) : 0
-  if (genes.length >= 10 && coveragePct < 18) {
+  if (isVerticalPoster && genes.length >= 10 && coveragePct < 18) {
     warnings.push(`Portrait coverage ${coveragePct}% is below 18% of canvas area.`)
   }
 
-  // 3. Suspicious membrane compartments (tall or narrow blocks masquerading as membranes)
+  // 3. Suspicious membrane compartments (allow full-width horizontal bilayer bands <= 80px tall)
   for (const m of membranes) {
-    if (Number(m.height) > 36 || (width > 0 && Number(m.width) < width * 0.5)) {
+    const isFullBand = width > 0 && Number(m.width) >= width * 0.8 && Number(m.height) <= 80
+    if (!isFullBand && (Number(m.height) > 36 || (width > 0 && Number(m.width) < width * 0.5))) {
       warnings.push(
         `Membrane "${m.label || m.id}" is ${Math.round(m.width)}x${Math.round(m.height)}px (membranes should be thin full-width dividers; use a region wash for compartments).`,
       )
@@ -260,12 +280,15 @@ export function lintStudioDocument(doc) {
     const fName = fromNode?.symbol || fromNode?.label || edge.from
     const tName = toNode?.symbol || toNode?.label || edge.to
     const note = String(edge.evidence?.note || "").trim()
-    if (note.length < 12) {
+    if (note.length < 12 && isVerticalPoster) {
       warnings.push(`Edge ${fName}->${tName} is missing a descriptive note (>=12 chars).`)
     }
-    const bends = Array.isArray(edge.vertices) ? edge.vertices.length : 0
-    if (bends >= 4) {
-      warnings.push(`Edge ${fName}->${tName} has ${bends} manual bends (review topology).`)
+    const pts = edgePolyline(edge, nodeById)
+    const turns = countTurns(pts)
+    if (turns >= 4) {
+      warnings.push(
+        `Edge ${fName}->${tName} has ${turns} ${edge.manual_route ? "manual bends" : "turns"} (review topology).`,
+      )
     }
     if (fromNode && fromNode.type === "gene" && factions.length) {
       const origin = enclosingFaction(fromNode, factions)
@@ -281,7 +304,6 @@ export function lintStudioDocument(doc) {
         }
       }
     }
-    const pts = edgePolyline(edge, nodeById)
     polylines.push({ id: `${fName}->${tName}`, edge, pts })
     if (pts.length >= 2) {
       if (edge.source_anchor) {

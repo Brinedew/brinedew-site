@@ -1593,8 +1593,11 @@ input.ics-hex {
   align-items: center;
   gap: 2px;
   min-width: 0;
+  padding-right: 18px;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
 }
 
 .ics-pagetab-wrap {

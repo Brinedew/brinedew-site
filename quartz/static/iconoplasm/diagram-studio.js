@@ -30,7 +30,7 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=540aa1af895b6408"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=0ee0e22026aa9f71"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=fef0e52b30495118"
 import {
   DIAGRAM_TEMPLATES,
   buildTemplateDocument,
@@ -48,7 +48,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import { lintStudioDocument } from "./pathway-core.js?v=3eb027db14498ff4"
+import { lintStudioDocument } from "./pathway-core.js?v=1fe75662089b6912"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.
@@ -58,7 +58,7 @@ import { lintStudioDocument } from "./pathway-core.js?v=3eb027db14498ff4"
 // bar), skinned as Iconoplasm's printed lab. Menu and panel words are
 // draw.io's and BioRender's; relationship names are KEGG's.
 
-const STYLESHEET_URL = new URL("./diagram-studio.css?v=3e816742c91f8eff", import.meta.url).href
+const STYLESHEET_URL = new URL("./diagram-studio.css?v=43c379f6b3daba70", import.meta.url).href
 const LOGO_URL = new URL("./studio/iconoplasm-48.png", import.meta.url).href
 const WORKSPACE_KEY = "iconoplasm.diagramStudio.workspace.v3"
 const LEGACY_KEYS = ["iconoplasm.diagramStudio.document.v2", "iconoplasm.diagramStudio.document.v1"]
@@ -923,7 +923,10 @@ function renderChrome() {
   if (nextPagesKey !== pagesKey) {
     pagesKey = nextPagesKey
     const tabs = root.querySelector("[data-studio-pagetab-list]")
-    if (tabs) tabs.innerHTML = pageTabsMarkup()
+    if (tabs) {
+      tabs.innerHTML = pageTabsMarkup()
+      tabs.querySelector(".is-active")?.scrollIntoView({ inline: "nearest", block: "nearest" })
+    }
     const rename = root.querySelector("[data-studio-page-rename]")
     if (rename) {
       rename.focus()
@@ -2491,7 +2494,7 @@ async function openTemplate(id = "mechanism") {
   let page = null
   const jsonUrl = template.json ? templateDocumentUrl(id) : ""
   if (jsonUrl) {
-    const response = await fetch(jsonUrl)
+    const response = await fetch(jsonUrl, { cache: "no-cache" })
     if (!response.ok) throw new Error(`Could not load template JSON (${response.status}).`)
     const raw = await response.json()
     page = createDiagramDocument({ ...raw, id: currentDocument.id })
@@ -3121,6 +3124,10 @@ function drawRulers() {
 function placeMinibar() {
   const bar = mountedRoot?.querySelector("[data-studio-minibar]")
   if (!bar || !editor) return
+  if (view.format) {
+    bar.hidden = true
+    return
+  }
   const item = selectedItem()
   const anchor = item?.type === "relationship" ? editor.edgeAnchor(item.id) : null
   if (!anchor) {
