@@ -176,8 +176,8 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="4.5" cy="10" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/><circle cx="15.5" cy="10" r="1.6" fill="currentColor"/></svg>'
   var ICONO_PLUS_ICON =
     '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-  var ICONO_STAR_ICON =
-    '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 2.9 2.15 4.35 4.8.7-3.47 3.38.82 4.77-4.3-2.26-4.3 2.26.82-4.77L3.05 7.95l4.8-.7L10 2.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  var ICONO_BOOKMARK_ICON =
+    '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" data-icono-icon="bookmark"><path d="M15.5 17.25 10 13.75l-5.5 3.5V4.25A1.5 1.5 0 0 1 6 2.75h8a1.5 1.5 0 0 1 1.5 1.5v13Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   var ICONO_PRINT_ICON =
     '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 7.5V3h9v4.5M5.5 14H4.25a1.5 1.5 0 0 1-1.5-1.5V9a1.5 1.5 0 0 1 1.5-1.5h11.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-1.5 1.5H14.5M5.5 11.5h9V17h-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
   var ICONO_SEARCH_ICON =
@@ -870,13 +870,13 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     var authenticated = !!currentUser
     var label = authenticated
       ? isFavorite
-        ? "Remove " + displayCode + " from favorites"
-        : "Add " + displayCode + " to favorites"
-      : "Log in to favorite " + displayCode
+        ? "Remove " + displayCode + " from bookmarked styles"
+        : "Add " + displayCode + " to bookmarked styles"
+      : "Log in to bookmark " + displayCode
     // B-1347: when the click happens on one known portrait (gene toolbar,
-    // candidate footer), carry its identity so Favorites can show exactly
-    // that portrait. Picker-card stars pass no ref and fall back to the
-    // style's top published preview.
+    // candidate footer), carry its identity so Bookmarked styles can show
+    // exactly that portrait. Picker-card bookmarks pass no ref and fall back to
+    // the style's top published preview.
     var refAttr = ""
     if (portraitRef && typeof portraitRef === "object") {
       try {
@@ -900,10 +900,12 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       (isFavorite ? "true" : "false") +
       '" aria-label="' +
       esc(label) +
+      '" title="' +
+      esc(label) +
       '"' +
       (isPending ? ' disabled aria-busy="true"' : "") +
       ">" +
-      ICONO_STAR_ICON +
+      ICONO_BOOKMARK_ICON +
       '<span class="icono-visually-hidden">' +
       esc(label) +
       "</span></button>"
@@ -928,10 +930,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       else button.removeAttribute("aria-busy")
       var label = currentUser
         ? favorite
-          ? "Remove " + displayEmulsionCode(emulsionId) + " from favorites"
-          : "Add " + displayEmulsionCode(emulsionId) + " to favorites"
-        : "Log in to favorite " + displayEmulsionCode(emulsionId)
+          ? "Remove " + displayEmulsionCode(emulsionId) + " from bookmarked styles"
+          : "Add " + displayEmulsionCode(emulsionId) + " to bookmarked styles"
+        : "Log in to bookmark " + displayEmulsionCode(emulsionId)
       button.setAttribute("aria-label", label)
+      button.setAttribute("title", label)
       var hiddenLabel = button.querySelector(".icono-visually-hidden")
       if (hiddenLabel) hiddenLabel.textContent = label
     }
@@ -970,7 +973,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         openVoteLoginDialog({
           loginUrl: voteLoginUrl(),
           returnFocus: button,
-          title: "Log in with Discord to save favorites",
+          title: "Log in with Discord to bookmark styles",
         })
         return
       }
@@ -989,7 +992,9 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
           announceEmulsionFavoriteStatus(
             (emulsionFavorites.has(emulsionId) ? "Added " : "Removed ") +
               displayEmulsionCode(emulsionId) +
-              (emulsionFavorites.has(emulsionId) ? " to favorites." : " from favorites."),
+              (emulsionFavorites.has(emulsionId)
+                ? " to bookmarked styles."
+                : " from bookmarked styles."),
           )
         })
         .catch(function () {
@@ -1000,7 +1005,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
             matching[i].classList.add("has-save-error")
           }
           announceEmulsionFavoriteStatus(
-            "Could not save favorite. The previous state was restored.",
+            "Could not save bookmark. The previous state was restored.",
           )
           window.setTimeout(function () {
             for (var i = 0; i < matching.length; i++) {
@@ -1460,7 +1465,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     return String(rawEmulsionId || "").trim()
   }
 
-  // The toolbar's start: star, print and edit, the same three icons for every
+  // The toolbar's start: bookmark, print and edit, the same three icons for every
   // reader, so they never move (B-1191).
   function renderCanonicalToolbarMetaMarkup(genePayload) {
     var portrait = (genePayload && genePayload.portrait) || null
@@ -1468,7 +1473,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     if (!emulsionInfo.primary)
       return '<div class="icono-candidate-toolbar-meta icono-canonical-toolbar-meta"></div>'
     // No "Emulsion: A1-20439" here: the card directly above prints its emulsion
-    // number, and the star and printer read as a pair without a divider.
+    // number, and the bookmark and printer read as a pair without a divider.
     var isEdited = isEditedPortraitRef(emulsionInfo.emulsionId, portrait && portrait.vision_id)
     var favoriteButtonMarkup = isEdited
       ? ""
@@ -1491,7 +1496,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   }
 
   // The print copy is the reader's take-home picture, so it sits beside the
-  // star, outside the card's fiction (owner, 2026-10-16: the card's own
+  // bookmark, outside the card's fiction (owner, 2026-10-16: the card's own
   // "download print copy" line was "too big and out-of-universe").
   function renderPrintCopyButtonMarkup(genePayload) {
     var key = normalizedSymbol(genePayload && genePayload.symbol)
@@ -3406,7 +3411,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
           syncEmulsionFavoriteButtons(document)
         })
         .catch(function () {
-          announceEmulsionFavoriteStatus("Favorites could not be loaded.")
+          announceEmulsionFavoriteStatus("Bookmarked styles could not be loaded.")
         })
     } else {
       requestInbox.stop()
@@ -6566,7 +6571,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       // search), so the cards scroll under an opaque strip.
       '<div class="icono-request-head" aria-hidden="true"></div>' +
       '<div class="icono-request-views" role="group" aria-label="Show">' +
-      '<button type="button" class="icono-request-view" data-icono-request-view="favorites" aria-pressed="false">Favorites <span data-icono-request-view-count></span></button>' +
+      '<button type="button" class="icono-request-view" data-icono-request-view="favorites" aria-pressed="false">Bookmarked styles <span data-icono-request-view-count></span></button>' +
       '<button type="button" class="icono-request-view" data-icono-request-view="all" aria-pressed="true">All styles</button>' +
       "</div>" +
       '<div class="icono-request-find-dock">' +
@@ -6597,9 +6602,9 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
 
   // One style card: the art (a button that requests the style, with "N
   // requested" on its corner) and, under it, the caption row with the number,
-  // the favorite star right after it (as on the gene page's "Emulsion 21329
-  // ☆") and the blot count. The star is never nested in the button; a click
-  // anywhere else on the card requests it.
+  // the bookmark button right after it (as on the gene page's toolbar) and the
+  // blot count. The bookmark is never nested in the button; a click anywhere
+  // else on the card requests it.
   function renderRequestStyleCardMarkup(option, requestedCount, firstRow, favoritesCtx) {
     var item = option || {}
     var visionId = String(item.vision_id || "").trim()
@@ -6614,10 +6619,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     )
     var shown = shownAll.slice(0, 4)
     var fallbackAsset = null
-    // B-1347 / B-1395: in Favorites, one large portrait per emulsion — the exact
-    // unedited portrait the reader starred when the star carried one (even if it
-    // is a candidate or outside the top-4 previews, never an edited portrait),
-    // else the top published preview. All styles keeps the mosaic.
+    // B-1347 / B-1395: in Bookmarked styles, one large portrait per emulsion —
+    // the exact unedited portrait the reader bookmarked when the bookmark
+    // carried one (even if it is a candidate or outside the top-4 previews,
+    // never an edited portrait), else the top published preview. All styles
+    // keeps the mosaic.
     if (favoritesCtx && favoritesCtx.favoritesView) {
       var resolved = resolveFavoritePreviewAsset(
         shownAll,
@@ -6787,10 +6793,10 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       footerClass: "icono-request-footer",
       footer:
         '<div class="icono-request-free-actions" data-icono-request-free-footer>' +
-        // B-1179: favorites at the left; at the right, the deck of every
-        // candidate requested and not yet received (it opens the inbox), then
-        // Request random.
-        '<button type="button" class="icono-button icono-request-all-favorites" data-icono-request-add-favorites hidden>Request all favorites</button>' +
+        // B-1179: bookmarked styles at the left; at the right, the deck of
+        // every candidate requested and not yet received (it opens the inbox),
+        // then Request random.
+        '<button type="button" class="icono-button icono-request-all-favorites" data-icono-request-add-favorites hidden>Request all bookmarked</button>' +
         '<button type="button" class="icono-request-deck" data-icono-request-deck data-icono-request-see-requests title="See your requests" hidden>' +
         '<span class="icono-request-deck-card" aria-hidden="true"></span>' +
         '<span class="icono-request-deck-card" aria-hidden="true"></span>' +
@@ -9313,7 +9319,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
             (String(renderQuery || "").trim()
               ? "No style has that number."
               : requestView === "favorites"
-                ? "No favorites yet. Star a style in All styles to keep it here."
+                ? "No bookmarked styles yet. Bookmark a style in All styles to keep it here."
                 : "No styles to show.") +
             "</p>"
         }
@@ -9652,8 +9658,8 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         paintRequestViews()
         paintRequestFooter()
         var state = event && event.detail
-        // The star paints at once; the grid waits for the server, so a failed
-        // save never leaves a style in Favorites.
+        // The bookmark paints at once; the grid waits for the server, so a
+        // failed save never leaves a style in Bookmarked styles.
         if (state && Array.isArray(state.pendingIds) && state.pendingIds.length) return
         if (state && state.changedId) {
           favoriteOptionsUnavailable.delete(normalizeEmulsionFamilyId(state.changedId))
@@ -9682,7 +9688,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
           void renderResultsList()
           return
         }
-        // The star has its own action; anywhere else on a card requests it.
+        // The bookmark has its own action; anywhere else on a card requests it.
         if (event.target.closest("[data-icono-emulsion-favorite]")) return
         var cardElement = event.target.closest("[data-icono-request-card]")
         var button = cardElement
@@ -9791,7 +9797,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       if (providerSelect) {
         providerSelect.addEventListener("change", updateDirectGenerationButtons)
       }
-      // The deck opens the inbox; "Request all favorites" requests one of each.
+      // The deck opens the inbox; "Request all bookmarked" requests one of each.
       if (deck) {
         deck.addEventListener("click", function () {
           closeDialog(dialog)

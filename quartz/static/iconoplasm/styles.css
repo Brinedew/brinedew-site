@@ -777,7 +777,7 @@ body[data-slug^="apps/iconoplasm"] #iconoplasm-root {
 }
 
 /* B-1191: the toolbar under the gene card has fixed ends, like YouTube's bar under
-   a video. Star, print and edit start it and Add portraits ends it for every
+   a video. Bookmark, print and edit start it and Add portraits ends it for every
    reader; the caretaker and the button to become or ask to become one sit between
    them, and take their own row above when the bar is too short. Nothing moves when
    the reader signs in or the gene changes hands, and nothing hides in a menu. */
@@ -815,7 +815,7 @@ body[data-slug^="apps/iconoplasm"] #iconoplasm-root {
   display: contents;
 }
 
-/* Start: star, print, edit. Every item in the bar is one 8 px gap from the next. */
+/* Start: bookmark, print, edit. Every item in the bar is one 8 px gap from the next. */
 .icono-canonical-toolbar-meta {
   display: flex;
   flex: none;
@@ -1261,7 +1261,7 @@ body[data-slug^="apps/iconoplasm"] #iconoplasm-root {
   justify-content: space-between;
 }
 
-/* B-1179: "Request all favorites" at the bottom-left; the deck and
+/* B-1179: "Request all bookmarked" at the bottom-left; the deck and
    "Request random" at the bottom-right. */
 .icono-request-free-actions {
   position: relative;
@@ -1426,6 +1426,7 @@ body[data-slug^="apps/iconoplasm"] #iconoplasm-root {
 }
 
 .icono-request-provider-select {
+  appearance: none;
   width: min(24rem, 100%);
   min-height: 2.5rem;
   min-width: 0;
@@ -1437,6 +1438,113 @@ body[data-slug^="apps/iconoplasm"] #iconoplasm-root {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.84rem;
   line-height: 1.2;
+  cursor: pointer;
+  transition:
+    border-color 0.16s var(--icono-ease-out),
+    background-color 0.16s var(--icono-ease-out);
+}
+
+@supports not (appearance: base-select) {
+  .icono-request-provider-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4d43' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.68rem center;
+    background-size: 0.9rem 0.9rem;
+  }
+
+  :root[saved-theme="dark"] .icono-request-provider-select,
+  :root[data-theme="dark"] .icono-request-provider-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc5ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  }
+}
+
+.icono-request-provider-select:hover:not(:disabled),
+.icono-request-provider-select:open {
+  border-color: var(--icono-action-border-hover);
+}
+
+.icono-request-provider-select:focus {
+  outline: none;
+}
+
+.icono-request-provider-select:focus-visible {
+  outline: none;
+  border-color: var(--darkgray);
+}
+
+.icono-request-provider-select option {
+  background: var(--light);
+  color: var(--dark);
+}
+
+@supports (appearance: base-select) {
+  .icono-request-provider-select {
+    appearance: base-select;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.45rem 0.7rem;
+    background-image: none;
+  }
+
+  .icono-request-provider-select::picker-icon {
+    content: "";
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    background-color: var(--darkgray);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: transform 160ms var(--icono-ease-out);
+  }
+
+  .icono-request-provider-select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  .icono-request-provider-select::picker(select) {
+    appearance: base-select;
+    margin-block: 0.25rem;
+    padding: 0.25rem 0;
+    min-width: anchor-size(width);
+    border: 1px solid color-mix(in srgb, var(--ui-border) 80%, var(--dark) 20%);
+    border-radius: var(--icono-radius-lg);
+    background: var(--light);
+    color: var(--dark);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.84rem;
+    box-shadow: 0 8px 22px rgba(15, 10, 6, 0.16);
+  }
+
+  .icono-request-provider-select option {
+    padding: 0.42rem 0.7rem;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+  }
+
+  .icono-request-provider-select option::checkmark {
+    display: none;
+  }
+
+  .icono-request-provider-select option:focus {
+    outline: none;
+  }
+
+  .icono-request-provider-select option:checked {
+    background: color-mix(in srgb, var(--ui-bg) 78%, var(--lightgray) 22%);
+    font-weight: 500;
+  }
+
+  .icono-request-provider-select option:hover,
+  .icono-request-provider-select option:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--lightgray) 48%, var(--light) 52%);
+    color: var(--dark);
+  }
 }
 
 .icono-request-dialog-shell {
@@ -2059,8 +2167,8 @@ img-comparison-slider.rendered [slot="second"] {
   color: color-mix(in srgb, var(--dark) 46%, var(--light) 54%);
 }
 
-/* All styles shows fewer, wider cards per row; Favorites packs more per row
-   (see is-favorites-view below). */
+/* All styles shows fewer, wider cards per row; Bookmarked styles packs more per
+   row (see is-favorites-view below). */
 .icono-request-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
@@ -2068,8 +2176,8 @@ img-comparison-slider.rendered [slot="second"] {
   align-content: start;
 }
 
-/* B-1347: Favorites cards hold one portrait per emulsion, so their narrower
-   column shows many styles per row, the other way around from All styles. */
+/* B-1347: Bookmarked styles cards hold one portrait per emulsion, so their
+   narrower column shows many styles per row, the other way around from All styles. */
 .icono-request-grid.is-favorites-view {
   grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
 }
@@ -2086,7 +2194,7 @@ img-comparison-slider.rendered [slot="second"] {
 }
 
 /* The whole card is the pick target (the click handler forwards to the
-   toggle); only the star keeps its own action. */
+   toggle); only the bookmark keeps its own action. */
 .icono-request-card {
   position: relative;
   min-width: 0;
@@ -2209,8 +2317,8 @@ img-comparison-slider.rendered [slot="second"] {
   outline-offset: 2px;
 }
 
-/* Number, star, then the count pushed right: the gene page's
-   "Emulsion 21329 ☆" pattern, on the card's caption line. */
+/* Number, bookmark, then the count pushed right: the gene page's pattern,
+   on the card's caption line. */
 .icono-request-card-meta {
   display: flex;
   align-items: center;
@@ -2264,8 +2372,8 @@ img-comparison-slider.rendered [slot="second"] {
     min-height: calc(2.5rem * 4 / 3);
   }
 
-  /* "Request all favorites", the deck and "Request random" fit one phone row
-     only when the favorites label takes two lines, as tall as the deck. */
+  /* "Request all bookmarked", the deck and "Request random" fit one phone row
+     only when the bookmarked label takes two lines, as tall as the deck. */
   .icono-request-all-favorites {
     max-width: 8.6rem;
     min-height: 3.35rem;
@@ -2283,8 +2391,8 @@ img-comparison-slider.rendered [slot="second"] {
   /* B-884: only the view switch sits above the cards. The search docks at
      the bottom of the scroller: under the gallery, in thumb reach, and in
      view while the cards scroll behind it. */
-  /* The grid row takes the spare height, so a short list (a few favorites,
-     the load error) still leaves the search at the bottom, not mid-sheet. */
+  /* The grid row takes the spare height, so a short list (a few bookmarked
+     styles, the load error) still leaves the search at the bottom, not mid-sheet. */
   .icono-request-browse {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
@@ -2319,7 +2427,7 @@ img-comparison-slider.rendered [slot="second"] {
   }
 }
 
-/* The narrowest phones (360 px) hold "Request all favorites", the deck and
+/* The narrowest phones (360 px) hold "Request all bookmarked", the deck and
    "Request random" on one row only with tighter buttons. */
 @media (max-width: 379px) {
   .icono-request-free-actions {
@@ -2772,7 +2880,7 @@ img-comparison-slider.rendered [slot="second"] {
   color: color-mix(in srgb, #b42318 76%, var(--dark) 24%);
 }
 
-/* On a style card the star follows the number on the caption line (B-884:
+/* On a style card the bookmark follows the number on the caption line (B-884:
    over the art it hid a portrait). 36px square keeps a usable touch target. */
 .icono-emulsion-favorite-button--card {
   flex: none;
@@ -6428,7 +6536,7 @@ a.icono-clan-ae:hover {
   touch-action: pan-y pinch-zoom;
 }
 
-/* 16rem holds a tile's footer (votes, star and ⋮) with room for the score. */
+/* 16rem holds a tile's footer (votes, bookmark and ⋮) with room for the score. */
 .icono-candidate-strip .icono-candidate-card {
   flex: 0 0 clamp(16rem, 40%, 17.5rem);
   min-width: 0;
@@ -6844,7 +6952,7 @@ a.icono-clan-ae:hover {
    is --icono-control-size tall, every glyph --icono-icon-size, every gap a
    --icono-space step; e2e/gene-page-layout.e2e.mjs measures the live geometry. */
 
-/* Icon-only controls without a frame: the star, print, edit and More buttons. */
+/* Icon-only controls without a frame: the bookmark, print, edit and More buttons. */
 .icono-gene-toolbar-rail .icono-emulsion-favorite-button--toolbar,
 .icono-candidate-footer .icono-emulsion-favorite-button--toolbar,
 .icono-gene-toolbar-rail .icono-canonical-edit-btn,
@@ -6889,7 +6997,7 @@ a.icono-clan-ae:hover {
   outline-offset: -2px;
 }
 
-/* Tile footer: approve, score, reject, star, and More on the trailing edge. */
+/* Tile footer: approve, score, reject, bookmark, and More on the trailing edge. */
 .icono-candidate-footer {
   display: flex;
   align-items: center;
@@ -7143,7 +7251,7 @@ h2.icono-section-label {
 /* ───────── Gene page: icons are bare, words are buttons ─────────
    Owner, 2026-10-17: the page looked "made like a kindergarten student". Every
    control was already 40 px, but icons came in two treatments: framed (the vote
-   box, the strip arrows, the count boxes) and bare (star, print, ⋯). Reddit's
+   box, the strip arrows, the count boxes) and bare (bookmark, print, ⋯). Reddit's
    post row puts every action in one shape, and the App Store's strip arrows are
    bare. Here an icon is always a bare glyph that tints on hover, and only a word
    (Add portraits, Comment, Join) gets a filled button. */

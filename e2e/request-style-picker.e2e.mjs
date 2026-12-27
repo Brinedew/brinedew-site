@@ -1,7 +1,7 @@
 // B-883: the Add portraits > Free queue style picker, checked in a real browser.
 // Owner decision (27 Sep 2026): 3:4 style cards, built from the design system.
 // Owner decision (26 Oct 2026, B-1179): no picking; a tap on a style requests
-// it, "Request all favorites" sits at the bottom-left, and a deck of what is
+// it, "Request all bookmarked" sits at the bottom-left, and a deck of what is
 // requested sits beside "Request random".
 //
 // Ways this picker can fail, written before the code, each asserted below at
@@ -10,9 +10,9 @@
 //    (retired 2026-10-28);
 // 2. anything artist-shaped reaches the page: the search offers artists, a
 //    card shows an artist label, or typing an artist name finds a style;
-// 3. "Request all favorites" is not a shared `.icono-button`, or it is not at
+// 3. "Request all bookmarked" is not a shared `.icono-button`, or it is not at
 //    the footer's left on the Request random row;
-// 4. the view switch offers anything beyond Favorites and All styles;
+// 4. the view switch offers anything beyond Bookmarked styles and All styles;
 // 5. the dialog explains open requests in prose instead of marking the card
 //    ("2 requested", on its picture's corner) of a style already requested on
 //    this gene;
@@ -25,14 +25,15 @@
 // 8. a tap on a style card (its picture or its number) does not request that
 //    style at once, as one specific order;
 // 9. the deck (every candidate requested and not yet received, with its count on the top card)
-//    is missing, is not between "Request all favorites" and Request random, or
+//    is missing, is not between "Request all bookmarked" and Request random, or
 //    tapping it does not take the reader to their requests;
-// 10. "Request all favorites" requests other than every favorite (22 here,
+// 10. "Request all bookmarked" requests other than every bookmarked style (22 here,
 //     under the 100-style order limit), in one order;
 // 11. the request payload changes shape (random vs specific batch);
-// 12. the card star no longer toggles a favorite, covers the art, or leaves
-//     the style number's line (it sits right after the number, as on the gene
-//     page); clicking the star requests the style;
+// 12. the card bookmark button no longer renders a bookmark icon, toggles a
+//     bookmark, covers the art, or leaves the style number's line (it sits
+//     right after the number, as on the gene page); clicking the bookmark
+//     requests the style;
 // 13. the dialog scrolls sideways at phone width;
 // 14. the analytics consent box (EU/UK, bottom-right, top z-index) covers the
 //     bottom-right Request random button while the dialog is open;
@@ -386,13 +387,17 @@ function measurePicker() {
   const viewSwitch = dialog.querySelector(".icono-request-views")
   const find = dialog.querySelector(".icono-request-find")
   const firstCard = cards.find(visible)
-  // Each visible card's star against its number and its art.
-  const stars = cards.filter(visible).map((c) => ({
-    card: c.getAttribute("data-icono-request-card"),
-    art: box(c.querySelector(".icono-request-card-art")),
-    label: box(c.querySelector(".icono-request-card-label")),
-    star: box(c.querySelector("[data-icono-emulsion-favorite]")),
-  }))
+  // Each visible card's bookmark against its number and its art.
+  const stars = cards.filter(visible).map((c) => {
+    const button = c.querySelector("[data-icono-emulsion-favorite]")
+    return {
+      card: c.getAttribute("data-icono-request-card"),
+      art: box(c.querySelector(".icono-request-card-art")),
+      label: box(c.querySelector(".icono-request-card-label")),
+      star: box(button),
+      hasBookmarkGlyph: Boolean(button && button.querySelector('[data-icono-icon="bookmark"]')),
+    }
+  })
   const text = dialog.innerText
   const attributes = [...dialog.querySelectorAll("*")]
     .flatMap((el) => [...el.attributes].map((a) => a.value))
@@ -619,6 +624,10 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
         for (const url of portraitRequests.slice(requestsBeforeOpen)) {
           if (!/medium\.webp/.test(url)) continue
           const sha = (/[0-9a-f]{64}/.exec(url) || [""])[0]
+          // Background lazy-loading on the gene page behind the modal (TP53's
+          // candidate strip) can also fetch /portraits/.../medium.webp when the
+          // toolbar button scrolls into view on a phone.
+          if (!GENE_BY_SHA.has(sha)) continue
           const wide = first.images.some((image) => image.src.includes(sha) && image.width > 192)
           assert.ok(wide, `${where}: fetched ${url} for no cell wider than 192 px`)
         }
@@ -668,15 +677,15 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
         assert.equal(/artist/i.test(first.searchPlaceholder || ""), false, `${where}: placeholder`)
         assert.equal(/artist/i.test(first.searchLabel || ""), false, `${where}: search label`)
 
-        // 3. "Request all favorites" is a shared button at the footer's left,
+        // 3. "Request all bookmarked" is a shared button at the footer's left,
         // on Request random's row; 9. the deck sits between them.
         const desktop = size === "desktop"
-        assert.ok(first.addAll, `${where}: Request all favorites is missing`)
-        assert.equal(first.addAll.tag, "BUTTON", `${where}: Request all favorites is not a button`)
+        assert.ok(first.addAll, `${where}: Request all bookmarked is missing`)
+        assert.equal(first.addAll.tag, "BUTTON", `${where}: Request all bookmarked is not a button`)
         assert.match(first.addAll.className, /\bicono-button\b/, `${where}: its style`)
         assert.equal(
           first.addAll.text.replace(/\s+/g, " "),
-          "Request all favorites",
+          "Request all bookmarked",
           `${where}: label`,
         )
         assert.equal(first.addAllInFooter, true, `${where}: it is not in the footer`)
@@ -700,7 +709,7 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
           ["favorites", "all"],
           `${where}: views`,
         )
-        assert.match(first.views[0].text, /^Favorites/, `${where}: Favorites label`)
+        assert.match(first.views[0].text, /^Bookmarked styles/, `${where}: Bookmarked styles label`)
         assert.match(first.views[1].text, /^All styles/, `${where}: All styles label`)
 
         // 5. Requested styles are marked on the card's picture, and nothing
@@ -738,19 +747,20 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
         }
         assert.equal(first.horizontalOverflow, false, `${where}: sideways scroll`)
 
-        // 12. The star sits right after the number, on its line, off the art.
+        // 12. The bookmark sits right after the number, on its line, off the art.
         for (const s of first.stars) {
           const at = `${where} card ${s.card}`
-          if (!s.star) continue // a style without portraits has no star
-          assert.ok(s.star.top >= s.art.bottom - 0.5, `${at}: the star covers the art`)
+          if (!s.star) continue // a style without portraits has no bookmark
+          assert.equal(s.hasBookmarkGlyph, true, `${at}: button does not render a bookmark icon`)
+          assert.ok(s.star.top >= s.art.bottom - 0.5, `${at}: the bookmark covers the art`)
           const starMid = (s.star.top + s.star.bottom) / 2
           assert.ok(
             starMid > s.label.top && starMid < s.label.bottom,
-            `${at}: the star is off the number's line`,
+            `${at}: the bookmark is off the number's line`,
           )
           assert.ok(
             s.star.left >= s.label.right - 1 && s.star.left - s.label.right < 12,
-            `${at}: the star is not right after the number`,
+            `${at}: the bookmark is not right after the number`,
           )
         }
 
@@ -802,7 +812,7 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
           `${where}: client batch id`,
         )
 
-        // 10. "Request all favorites" requests every favorite, in one order.
+        // 10. "Request all bookmarked" requests every bookmarked style, in one order.
         await page.click("[data-icono-request-add-favorites]")
         m = await page.evaluate(measurePicker)
         assert.equal(m.deck?.count, "26", `${where}: the deck did not take 22 favorites`)
@@ -859,7 +869,7 @@ test("the Free queue picker is a 3:4 style grid where a tap requests a style", a
         assert.equal(new Set(pagedGenes).size, pagedGenes.length, `${where}: paged repeats`)
         await page.$eval("[data-icono-request-browse]", (el) => el.scrollTo(0, 0))
 
-        // 12. The card star toggles a favorite, and requests nothing.
+        // 12. The card bookmark toggles a bookmarked style, and requests nothing.
         const star = `[data-icono-request-card='${ARTIST_SLOT}'] [data-icono-emulsion-favorite]`
         const before = await page.getAttribute(star, "aria-pressed")
         await page.click(star)
@@ -929,11 +939,20 @@ function measureQueue() {
   const controls = [...footer.querySelectorAll(":scope > button")].filter(visible)
   const box = footer.getBoundingClientRect()
   const rows = controls.map((el) => el.getBoundingClientRect())
+  const browse = document.querySelector("[data-icono-request-browse]")
+  const views = [...document.querySelectorAll("[data-icono-request-view]")].filter(visible)
+  const viewRects = views.map((el) => el.getBoundingClientRect())
   return {
     label: document.querySelector("[data-icono-request-free-submit]").textContent.trim(),
     count: visible(deck)
       ? deck.querySelector("[data-icono-request-random-count]").lastElementChild?.textContent || ""
       : "",
+    viewsOneRow:
+      viewRects.length === 2 &&
+      viewRects[0].top < viewRects[1].bottom &&
+      viewRects[1].top < viewRects[0].bottom &&
+      viewRects.every((r) => r.height <= 42),
+    browseOverflow: browse ? browse.scrollWidth > browse.clientWidth + 1 : false,
     chips: Object.fromEntries(
       [...document.querySelectorAll("[data-icono-request-queued]")].map((chip) => [
         chip.closest("[data-icono-request-card]").getAttribute("data-icono-request-card"),
@@ -1010,6 +1029,8 @@ test("random and style requests share one deck that survives every detour", asyn
       let q = await page.evaluate(measureQueue)
       assert.equal(q.count, "2", `${where}: the requests already open are not counted`)
       assert.equal(q.oneRow && q.inFooter, true, `${where}: the footer controls left their row`)
+      assert.equal(q.viewsOneRow, true, `${where}: Bookmarked styles and All styles wrapped`)
+      assert.equal(q.browseOverflow, false, `${where}: the picker scrolled sideways`)
 
       // 1. Two random clicks, then a style tap: all three join the deck at
       // once (22, 24).
@@ -1288,16 +1309,20 @@ test("a style starred after the picker loaded appears in Favorites", async (t) =
         element.getAttribute("data-icono-request-card"),
       ),
     }))
-    assert.equal(shown.favorites, "Favorites 23", "the Favorites count did not include the star")
+    assert.equal(
+      shown.favorites,
+      "Bookmarked styles 23",
+      "the Bookmarked styles count did not include the bookmark",
+    )
     assert.ok(
       shown.cards.includes(label),
-      `Favorites did not show style ${starId}: ${shown.cards.join(", ")}`,
+      `Bookmarked styles did not show style ${starId}: ${shown.cards.join(", ")}`,
     )
     await page.screenshot({ path: path.join(OUT, "style-picker-star-after-load.png") })
 
-    // B-1279: a starred callable style that the server's rollup has not indexed
+    // B-1279: a bookmarked callable style that the server's rollup has not indexed
     // yet (absent from both CDN and scope=favorites) must still appear in
-    // Favorites after a full page reload, with a working star button to unstar it.
+    // Bookmarked styles after a full page reload, with a working bookmark button to remove it.
     const unindexedId = "0-48488"
     favoriteIds.push(unindexedId)
     const reloaded = await browser.newContext({ viewport: { width, height } })
@@ -1333,13 +1358,13 @@ test("a style starred after the picker loaded appears in Favorites", async (t) =
     }))
     assert.equal(
       afterReload.favorites,
-      "Favorites 24",
-      "Favorites count missed an unindexed starred style after reload",
+      "Bookmarked styles 24",
+      "Bookmarked styles count missed an unindexed bookmarked style after reload",
     )
     assert.equal(
       afterReload.hasUnstarButton,
       true,
-      "unindexed starred style in Favorites had no active star button",
+      "unindexed bookmarked style in Bookmarked styles had no active bookmark button",
     )
     await reloaded.close()
     await context.close()

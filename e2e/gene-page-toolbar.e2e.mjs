@@ -183,6 +183,9 @@ function toolbarPlaces() {
       sliders: place(".icono-canonical-edit-btn"),
       add: place("[data-icono-request-dialog-open]"),
     },
+    hasBookmarkGlyph: Boolean(
+      rail.querySelector('[data-icono-emulsion-favorite] [data-icono-icon="bookmark"]'),
+    ),
     button: claim && claim.checkVisibility() ? claim.textContent.trim() : "",
     own:
       rail
@@ -248,6 +251,7 @@ test("gene toolbar: the same buttons in the same places for every reader", async
         for (const [name, box] of Object.entries(seen.fixed)) {
           assert.ok(box, `${where}: no ${name} button`)
         }
+        assert.equal(seen.hasBookmarkGlyph, true, `${where}: toolbar button lacks bookmark icon`)
         places.push([state.id, JSON.stringify(seen.fixed)])
 
         // 5.
