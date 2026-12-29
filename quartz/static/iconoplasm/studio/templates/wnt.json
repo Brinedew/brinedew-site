@@ -3,7 +3,7 @@
   "id": "wnt",
   "title": "Wnt Signaling",
   "width": 1286,
-  "height": 1304,
+  "height": 1340,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 316,
-      "height": 1276,
+      "height": 1312,
       "color": "#b8432b",
       "fill": "#fdf5f3",
       "label_align": "left",
@@ -37,7 +37,7 @@
       "x": 342,
       "y": 14,
       "width": 460,
-      "height": 1276,
+      "height": 1312,
       "color": "#a85a14",
       "fill": "#fdf8f0",
       "label_align": "center",
@@ -51,7 +51,7 @@
       "x": 954,
       "y": 14,
       "width": 318,
-      "height": 1276,
+      "height": 1312,
       "color": "#235387",
       "fill": "#f3f7fd",
       "label_align": "center"
@@ -62,7 +62,7 @@
       "shape": "faction",
       "label": "Antagonists",
       "x": 26,
-      "y": 56,
+      "y": 92,
       "width": 292,
       "height": 174,
       "color": "#9a3412",
@@ -76,7 +76,7 @@
       "shape": "faction",
       "label": "Clearance",
       "x": 188,
-      "y": 264,
+      "y": 300,
       "width": 130,
       "height": 210,
       "color": "#9a3412",
@@ -90,7 +90,7 @@
       "shape": "faction",
       "label": "Destruction complex",
       "x": 26,
-      "y": 514,
+      "y": 550,
       "width": 292,
       "height": 486,
       "color": "#9a3412",
@@ -104,7 +104,7 @@
       "shape": "faction",
       "label": "Feedback & lock",
       "x": 26,
-      "y": 1040,
+      "y": 1076,
       "width": 292,
       "height": 224,
       "color": "#9a3412",
@@ -118,7 +118,7 @@
       "shape": "faction",
       "label": "Niche",
       "x": 352,
-      "y": 56,
+      "y": 92,
       "width": 118,
       "height": 418,
       "color": "#8a4b0f",
@@ -132,7 +132,7 @@
       "shape": "faction",
       "label": "Co-receptor",
       "x": 504,
-      "y": 264,
+      "y": 300,
       "width": 284,
       "height": 218,
       "color": "#8a4b0f",
@@ -146,7 +146,7 @@
       "shape": "faction",
       "label": "Effector",
       "x": 460,
-      "y": 764,
+      "y": 800,
       "width": 204,
       "height": 236,
       "color": "#8a4b0f",
@@ -160,7 +160,7 @@
       "shape": "faction",
       "label": "Nuclear switch",
       "x": 352,
-      "y": 1040,
+      "y": 1076,
       "width": 436,
       "height": 224,
       "color": "#8a4b0f",
@@ -174,7 +174,7 @@
       "shape": "faction",
       "label": "Shared hub",
       "x": 818,
-      "y": 264,
+      "y": 300,
       "width": 120,
       "height": 464,
       "color": "#334155",
@@ -188,13 +188,13 @@
       "shape": "faction",
       "label": "Planar polarity",
       "x": 966,
-      "y": 514,
+      "y": 562,
       "width": 286,
-      "height": 214,
+      "height": 202,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-14",
@@ -202,7 +202,7 @@
       "shape": "faction",
       "label": "Calcium release",
       "x": 966,
-      "y": 764,
+      "y": 800,
       "width": 286,
       "height": 236,
       "color": "#1e4976",
@@ -216,7 +216,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 240,
+      "y": 276,
       "width": 1258,
       "height": 24,
       "color": "#cbd5e1",
@@ -230,7 +230,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 488,
+      "y": 524,
       "width": 1258,
       "height": 24,
       "color": "#cbd5e1",
@@ -244,7 +244,7 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 1011,
+      "y": 1047,
       "width": 1258,
       "height": 24,
       "color": "#cbd5e1",
@@ -257,7 +257,7 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 43,
+      "y": 79,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -273,7 +273,7 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 226,
+      "y": 262,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -289,7 +289,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 249,
+      "y": 285,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -305,7 +305,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 474,
+      "y": 510,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -321,7 +321,7 @@
       "type": "text",
       "text": "CYTOSOL",
       "x": 28,
-      "y": 497,
+      "y": 533,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -337,7 +337,7 @@
       "type": "text",
       "text": "CYTOSOL",
       "x": 28,
-      "y": 1002,
+      "y": 1038,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -353,7 +353,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 1024,
+      "y": 1060,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -370,9 +370,9 @@
       "symbol": "RSPO3",
       "label": "RSPO3",
       "x": 362,
-      "y": 82,
-      "width": 96,
-      "height": 128,
+      "y": 118,
+      "width": 99,
+      "height": 132,
       "step": 4,
       "note": "RSPO3 — Secreted niche potentiator that bridges LGR5 and RNF43 to strip receptor clearance off stem-cell membranes.",
       "asset": {
@@ -395,9 +395,9 @@
       "symbol": "DKK1",
       "label": "DKK1",
       "x": 36,
-      "y": 82,
-      "width": 96,
-      "height": 128,
+      "y": 118,
+      "width": 99,
+      "height": 132,
       "step": 4,
       "note": "DKK1 — Secreted stoichiometric antagonist that occupies LRP6 E3–E4 propellers to block canonical bridging while sparing FZD8.",
       "asset": {
@@ -420,9 +420,9 @@
       "symbol": "NOTUM",
       "label": "NOTUM",
       "x": 204,
-      "y": 82,
-      "width": 96,
-      "height": 128,
+      "y": 118,
+      "width": 99,
+      "height": 132,
       "step": 4,
       "note": "NOTUM — Secreted carboxylesterase that cleaves the palmitoleate tail off both WNT3A and WNT5A to silence all FZD reception.",
       "asset": {
@@ -445,9 +445,9 @@
       "symbol": "WNT3A",
       "label": "WNT3A",
       "x": 670,
-      "y": 82,
-      "width": 96,
-      "height": 128,
+      "y": 118,
+      "width": 99,
+      "height": 132,
       "step": 3,
       "note": "WNT3A — Palmitoleated canonical ligand that clamps FZD8 and LRP6 together to nucleate cytosolic destruction-complex arrest.",
       "asset": {
@@ -470,9 +470,9 @@
       "symbol": "WNT5A",
       "label": "WNT5A",
       "x": 978,
-      "y": 82,
-      "width": 96,
-      "height": 128,
+      "y": 118,
+      "width": 99,
+      "height": 132,
       "step": 6,
       "note": "WNT5A — Palmitoleated non-canonical ligand that engages ROR2 and FZD8 to drive planar polarity and Ca²⁺ while excluding LRP6.",
       "asset": {
@@ -495,9 +495,9 @@
       "symbol": "LGR5",
       "label": "LGR5",
       "x": 362,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 4,
       "note": "LGR5 — Seven-pass stem-cell marker receptor that captures niche RSPO3 to drive ternary internalization and clearance of RNF43.",
       "asset": {
@@ -520,9 +520,9 @@
       "symbol": "RNF43",
       "label": "RNF43",
       "x": 204,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 4,
       "note": "RNF43 — Transmembrane E3 ubiquitin ligase that constitutively removes FZD8 from the plasma membrane outside the stem-cell niche.",
       "asset": {
@@ -545,9 +545,9 @@
       "symbol": "LRP6",
       "label": "LRP6",
       "x": 514,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 3,
       "note": "LRP6 — Single-pass canonical co-receptor whose dually phosphorylated PPPSPxS tail docks AXIN1 and plugs GSK3B directly.",
       "asset": {
@@ -570,9 +570,9 @@
       "symbol": "CSNK1G1",
       "label": "CSNK1G1",
       "x": 670,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 3,
       "note": "CSNK1G1 — Palmitoylated plasma-membrane kinase that completes dual phosphorylation of primed LRP6 PPPSPxS motifs.",
       "asset": {
@@ -595,9 +595,9 @@
       "symbol": "FZD8",
       "label": "FZD8",
       "x": 830,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 3,
       "note": "FZD8 — Shared seven-pass Wnt receptor whose co-receptor pairing (LRP6 vs ROR2) decides canonical transcription versus polarity and Ca²⁺.",
       "asset": {
@@ -620,9 +620,9 @@
       "symbol": "ROR2",
       "label": "ROR2",
       "x": 978,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 6,
       "note": "ROR2 — Non-canonical receptor tyrosine kinase co-receptor that binds WNT5A, excludes LRP6, phosphorylates VANGL2, and boosts Ca²⁺.",
       "asset": {
@@ -645,9 +645,9 @@
       "symbol": "VANGL2",
       "label": "VANGL2",
       "x": 1130,
-      "y": 302,
-      "width": 96,
-      "height": 128,
+      "y": 338,
+      "width": 99,
+      "height": 132,
       "step": 6,
       "note": "VANGL2 — Four-pass core planar polarity scaffold phosphorylated in a WNT5A gradient to exclude DVL2 from proximal cell faces.",
       "asset": {
@@ -670,9 +670,9 @@
       "symbol": "APC",
       "label": "APC",
       "x": 36,
-      "y": 560,
-      "width": 96,
-      "height": 128,
+      "y": 596,
+      "width": 99,
+      "height": 132,
       "step": 2,
       "note": "APC — High-capacity scaffold that cross-links AXIN1 puncta, displaces phospho-CTNNB1 off AXIN1, and shields its degron for proteolysis.",
       "asset": {
@@ -695,9 +695,9 @@
       "symbol": "AXIN1",
       "label": "AXIN1",
       "x": 204,
-      "y": 560,
-      "width": 96,
-      "height": 128,
+      "y": 596,
+      "width": 99,
+      "height": 132,
       "step": 2,
       "note": "AXIN1 — Ultra-scarce rate-limiting scaffold that insulates destruction-complex GSK3B and is titrated to the membrane by DVL2 and LRP6.",
       "asset": {
@@ -720,9 +720,9 @@
       "symbol": "CSNK1A1",
       "label": "CSNK1A1",
       "x": 36,
-      "y": 816,
-      "width": 96,
-      "height": 128,
+      "y": 852,
+      "width": 99,
+      "height": 132,
       "step": 2,
       "note": "CSNK1A1 — Priming kinase that phosphorylates CTNNB1 at Ser45, building the recognition pocket required for processive GSK3B action.",
       "asset": {
@@ -745,9 +745,9 @@
       "symbol": "GSK3B",
       "label": "GSK3B",
       "x": 204,
-      "y": 816,
-      "width": 96,
-      "height": 128,
+      "y": 852,
+      "width": 99,
+      "height": 132,
       "step": 2,
       "note": "GSK3B — Processive kinase that builds the CTNNB1 phospho-degron (T41/S37/S33) and is directly plugged by phospho-LRP6 at the membrane.",
       "asset": {
@@ -770,9 +770,9 @@
       "symbol": "DVL2",
       "label": "DVL2",
       "x": 830,
-      "y": 560,
-      "width": 96,
-      "height": 128,
+      "y": 596,
+      "width": 99,
+      "height": 132,
       "step": 3,
       "note": "DVL2 — Shared membrane hub routing FZD8 signals either leftward via DIX polymerization to AXIN1 or rightward via DEP/PDZ to planar polarity.",
       "asset": {
@@ -795,9 +795,9 @@
       "symbol": "CTNNB1",
       "label": "CTNNB1",
       "x": 514,
-      "y": 816,
-      "width": 96,
-      "height": 128,
+      "y": 852,
+      "width": 99,
+      "height": 132,
       "step": 2,
       "note": "CTNNB1 — Dual-pool effector whose free cytosolic fraction surges upon signalosome arrest, enters the nucleus, and flips TCF7L2.",
       "asset": {
@@ -820,9 +820,9 @@
       "symbol": "RHOA",
       "label": "RHOA",
       "x": 1130,
-      "y": 560,
-      "width": 96,
-      "height": 128,
+      "y": 596,
+      "width": 99,
+      "height": 132,
       "step": 6,
       "note": "RHOA — Small GTPase activated via DVL2–formin complexes to orient actomyosin tension, convergent extension, and cell intercalation.",
       "asset": {
@@ -845,9 +845,9 @@
       "symbol": "CAMK2A",
       "label": "CAMK2A",
       "x": 1130,
-      "y": 816,
-      "width": 96,
-      "height": 128,
+      "y": 852,
+      "width": 99,
+      "height": 132,
       "step": 6,
       "note": "CAMK2A — Ca²⁺/calmodulin-dependent kinase that locks active via Thr286 autophosphorylation to drive the canonical-suppressing kinase relay.",
       "asset": {
@@ -870,9 +870,9 @@
       "symbol": "AXIN2",
       "label": "AXIN2",
       "x": 36,
-      "y": 1084,
-      "width": 96,
-      "height": 128,
+      "y": 1120,
+      "width": 99,
+      "height": 132,
       "step": 5,
       "note": "AXIN2 — Direct Wnt target gene encoding an inducible destruction-complex scaffold that drives pathway adaptation and clock oscillations.",
       "asset": {
@@ -895,9 +895,9 @@
       "symbol": "TLE1",
       "label": "TLE1",
       "x": 204,
-      "y": 1084,
-      "width": 96,
-      "height": 128,
+      "y": 1120,
+      "width": 99,
+      "height": 132,
       "step": 5,
       "note": "TLE1 — Groucho-family corepressor bound to unliganded TCF7L2 that recruits HDACs to keep target enhancers actively silent.",
       "asset": {
@@ -920,9 +920,9 @@
       "symbol": "TCF7L2",
       "label": "TCF7L2",
       "x": 362,
-      "y": 1084,
-      "width": 96,
-      "height": 128,
+      "y": 1120,
+      "width": 99,
+      "height": 132,
       "step": 5,
       "note": "TCF7L2 — Enhancer-resident HMG DNA-binding switch toggled from TLE1 repression to active transcription by arriving nuclear CTNNB1.",
       "asset": {
@@ -945,9 +945,9 @@
       "symbol": "BCL9",
       "label": "BCL9",
       "x": 514,
-      "y": 1084,
-      "width": 96,
-      "height": 128,
+      "y": 1120,
+      "width": 99,
+      "height": 132,
       "step": 5,
       "note": "BCL9 — Nuclear coactivator adapter docking on CTNNB1 Armadillo repeat 1 to tether chromatin-reading complexes cleanly clear of cadherins.",
       "asset": {
@@ -970,9 +970,9 @@
       "symbol": "EP300",
       "label": "EP300",
       "x": 670,
-      "y": 1084,
-      "width": 96,
-      "height": 128,
+      "y": 1120,
+      "width": 99,
+      "height": 132,
       "step": 5,
       "note": "EP300 — Histone acetyltransferase recruited by the CTNNB1 C-terminus to acetylate nucleosomes and launch target transcription.",
       "asset": {
@@ -994,7 +994,7 @@
       "type": "molecule",
       "label": "Formin bridge",
       "x": 971,
-      "y": 607,
+      "y": 643,
       "width": 110,
       "height": 34,
       "font_size": 13,
@@ -1009,7 +1009,7 @@
       "type": "molecule",
       "label": "Ca²⁺",
       "x": 1146,
-      "y": 744,
+      "y": 780,
       "width": 64,
       "height": 32,
       "font_size": 13,
@@ -1024,7 +1024,7 @@
       "type": "molecule",
       "label": "Kinase relay",
       "x": 974,
-      "y": 863,
+      "y": 899,
       "width": 104,
       "height": 34,
       "font_size": 13,
@@ -1068,11 +1068,11 @@
       "vertices": [
         {
           "x": 982.8,
-          "y": 474
+          "y": 510
         },
         {
           "x": 605.2,
-          "y": 474
+          "y": 510
         }
       ],
       "evidence": {
@@ -1147,11 +1147,11 @@
       "vertices": [
         {
           "x": 173,
-          "y": 677.8
+          "y": 713.8
         },
         {
           "x": 173,
-          "y": 826.2
+          "y": 862.2
         }
       ],
       "evidence": {
@@ -1261,11 +1261,11 @@
       "vertices": [
         {
           "x": 326,
-          "y": 191.8
+          "y": 227.8
         },
         {
           "x": 326,
-          "y": 312.2
+          "y": 348.2
         }
       ],
       "evidence": {
@@ -1319,7 +1319,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
+      "source_side": "bottom",
       "target_side": "left",
       "jumps": "none",
       "head_size": 8,
@@ -1340,19 +1340,19 @@
       "vertices": [
         {
           "x": 180.3,
-          "y": 191.8
+          "y": 227.8
         },
         {
           "x": 180.3,
-          "y": 252
+          "y": 288
         },
         {
           "x": 486,
-          "y": 252
+          "y": 288
         },
         {
           "x": 486,
-          "y": 312.2
+          "y": 348.2
         }
       ],
       "evidence": {
@@ -1392,27 +1392,27 @@
       "vertices": [
         {
           "x": 292.3,
-          "y": 56
+          "y": 92
         },
         {
           "x": 336,
-          "y": 56
+          "y": 92
         },
         {
           "x": 336,
-          "y": 236
+          "y": 272
         },
         {
           "x": 564,
-          "y": 236
+          "y": 272
         },
         {
           "x": 564,
-          "y": 56
+          "y": 92
         },
         {
           "x": 677.7,
-          "y": 56
+          "y": 92
         }
       ],
       "evidence": {
@@ -1452,11 +1452,11 @@
       "vertices": [
         {
           "x": 629.8,
-          "y": 191.8
+          "y": 227.8
         },
         {
           "x": 602.3,
-          "y": 260.3
+          "y": 296.3
         }
       ],
       "evidence": {
@@ -1496,7 +1496,7 @@
       "vertices": [
         {
           "x": 837.7,
-          "y": 191.8
+          "y": 227.8
         }
       ],
       "evidence": {
@@ -1536,7 +1536,7 @@
       "vertices": [
         {
           "x": 918.3,
-          "y": 191.8
+          "y": 227.8
         }
       ],
       "evidence": {
@@ -1611,15 +1611,15 @@
       "vertices": [
         {
           "x": 295.2,
-          "y": 244
+          "y": 280
         },
         {
           "x": 827.7,
-          "y": 244
+          "y": 280
         },
         {
           "x": 827.7,
-          "y": 138
+          "y": 174
         }
       ],
       "evidence": {
@@ -1694,11 +1694,11 @@
       "vertices": [
         {
           "x": 486,
-          "y": 419.8
+          "y": 455.8
         },
         {
           "x": 486,
-          "y": 570.2
+          "y": 606.2
         }
       ],
       "evidence": {
@@ -1738,11 +1738,11 @@
       "vertices": [
         {
           "x": 518.8,
-          "y": 729
+          "y": 765
         },
         {
           "x": 292.3,
-          "y": 729
+          "y": 765
         }
       ],
       "evidence": {
@@ -1817,15 +1817,15 @@
       "vertices": [
         {
           "x": 295.2,
-          "y": 464
+          "y": 500
         },
         {
           "x": 798,
-          "y": 464
+          "y": 500
         },
         {
           "x": 798,
-          "y": 366
+          "y": 402
         }
       ],
       "evidence": {
@@ -1900,19 +1900,19 @@
       "vertices": [
         {
           "x": 163,
-          "y": 677.8
+          "y": 713.8
         },
         {
           "x": 163,
-          "y": 760
+          "y": 796
         },
         {
           "x": 386,
-          "y": 760
+          "y": 796
         },
         {
           "x": 386,
-          "y": 826.2
+          "y": 862.2
         }
       ],
       "evidence": {
@@ -1987,15 +1987,15 @@
       "vertices": [
         {
           "x": 127.2,
-          "y": 978
+          "y": 1014
         },
         {
           "x": 324,
-          "y": 978
+          "y": 1014
         },
         {
           "x": 324,
-          "y": 862.1
+          "y": 898.1
         }
       ],
       "evidence": {
@@ -2049,7 +2049,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "bottom",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -2070,11 +2070,11 @@
       "vertices": [
         {
           "x": 1107.5,
-          "y": 419.8
+          "y": 455.8
         },
         {
           "x": 1107.5,
-          "y": 570.2
+          "y": 606.2
         }
       ],
       "evidence": {
@@ -2163,7 +2163,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
+      "source_side": "bottom",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -2184,15 +2184,15 @@
       "vertices": [
         {
           "x": 948.5,
-          "y": 419.8
+          "y": 455.8
         },
         {
           "x": 948.5,
-          "y": 724
+          "y": 760
         },
         {
           "x": 1169,
-          "y": 724
+          "y": 760
         }
       ],
       "evidence": {
@@ -2211,7 +2211,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
+      "source_side": "bottom",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -2232,19 +2232,19 @@
       "vertices": [
         {
           "x": 1097.5,
-          "y": 419.8
+          "y": 455.8
         },
         {
           "x": 1097.5,
-          "y": 503
+          "y": 539
         },
         {
           "x": 1244,
-          "y": 503
+          "y": 539
         },
         {
           "x": 1244,
-          "y": 751
+          "y": 787
         }
       ],
       "evidence": {
@@ -2389,11 +2389,11 @@
       "vertices": [
         {
           "x": 473.8,
-          "y": 933.8
+          "y": 969.8
         },
         {
           "x": 292.3,
-          "y": 1042.3
+          "y": 1078.3
         }
       ],
       "evidence": {
@@ -2433,11 +2433,11 @@
       "vertices": [
         {
           "x": 518.8,
-          "y": 984.2
+          "y": 1020.2
         },
         {
           "x": 488.7,
-          "y": 1094.2
+          "y": 1130.2
         }
       ],
       "evidence": {
@@ -2512,11 +2512,11 @@
       "vertices": [
         {
           "x": 650.2,
-          "y": 933.8
+          "y": 969.8
         },
         {
           "x": 677.7,
-          "y": 1042.3
+          "y": 1078.3
         }
       ],
       "evidence": {
@@ -2556,19 +2556,19 @@
       "vertices": [
         {
           "x": 996.9,
-          "y": 937.2
+          "y": 973.2
         },
         {
           "x": 996.9,
-          "y": 1150
+          "y": 1186
         },
         {
           "x": 900.9,
-          "y": 1246
+          "y": 1282
         },
         {
           "x": 453.2,
-          "y": 1246
+          "y": 1282
         }
       ],
       "evidence": {
@@ -2643,11 +2643,11 @@
       "vertices": [
         {
           "x": 366.8,
-          "y": 1246
+          "y": 1282
         },
         {
           "x": 127.2,
-          "y": 1246
+          "y": 1282
         }
       ],
       "evidence": {
@@ -2687,11 +2687,11 @@
       "vertices": [
         {
           "x": 172.2,
-          "y": 1094.2
+          "y": 1130.2
         },
         {
           "x": 174.3,
-          "y": 933.8
+          "y": 969.8
         }
       ],
       "evidence": {
@@ -2731,19 +2731,19 @@
       "vertices": [
         {
           "x": 344,
-          "y": 1094.2
+          "y": 1130.2
         },
         {
           "x": 344,
-          "y": 483
+          "y": 519
         },
         {
           "x": 186,
-          "y": 483
+          "y": 519
         },
         {
           "x": 186,
-          "y": 419.8
+          "y": 455.8
         }
       ],
       "evidence": {

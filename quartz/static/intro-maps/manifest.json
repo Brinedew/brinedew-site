@@ -194,7 +194,7 @@
     "svg": "intro-wnt-map-v2.svg",
     "map": "wnt",
     "width": 1286,
-    "height": 1304,
+    "height": 1340,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 2
@@ -204,7 +204,7 @@
     "svg": "intro-wnt-map-v3.svg",
     "map": "wnt",
     "width": 1286,
-    "height": 1304,
+    "height": 1340,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 3
@@ -214,7 +214,7 @@
     "svg": "intro-wnt-map-v4.svg",
     "map": "wnt",
     "width": 1286,
-    "height": 1304,
+    "height": 1340,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 4
@@ -224,7 +224,7 @@
     "svg": "intro-wnt-map-v5.svg",
     "map": "wnt",
     "width": 1286,
-    "height": 1304,
+    "height": 1340,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 5
@@ -234,7 +234,7 @@
     "svg": "intro-wnt-map-v6.svg",
     "map": "wnt",
     "width": 1286,
-    "height": 1304,
+    "height": 1340,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 6

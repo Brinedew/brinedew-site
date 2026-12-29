@@ -647,6 +647,121 @@ test("all 9 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/vertic
       }
     }
 
+    // 4b. Flattened Q-curve checks: zero same-node crossings, zero unrounded hard 90° turns,
+    // zero wires rising above top-edge faction headers, and zero horizontal runs hugging membrane lines.
+    const flatEdges = []
+    const topColYs = [...raw.matchAll(/<text\b[^>]*class="im-col-label"[^>]*>[^<]*<\/text>/gi)]
+      .map((m) => Number(attr(m[0], "y")))
+      .filter((y) => y > 0 && y < 60)
+    const topHeaderFloor = topColYs.length ? Math.max(...topColYs) + 2 : 0
+    const memLines = [...raw.matchAll(/<line\b[^>]*stroke-dasharray="[^"]*"[^>]*>/gi)]
+      .map((m) => ({
+        y1: Number(attr(m[0], "y1")),
+        y2: Number(attr(m[0], "y2")),
+      }))
+      .filter((l) => Math.abs(l.y1 - l.y2) < 0.5)
+    for (const m of edgeBlocks) {
+      const tag = m[0].match(/<g\b[^>]*>/i)[0]
+      const f = attr(tag, "data-from")
+      const t = attr(tag, "data-to")
+      const eid = `${f}->${t}`
+      const dStr = attr(m[1].match(/<path\b[^>]*class="im-edge-path"[^>]*>/i)?.[0] || "", "d")
+      const toks = dStr.match(/[MLQ]|-?\d*\.?\d+/g) || []
+      let cx = 0
+      let cy = 0
+      let prevSeg = null
+      const segs = []
+      let i = 0
+      while (i < toks.length) {
+        const k = toks[i++]
+        if (k === "M") {
+          cx = Number(toks[i++])
+          cy = Number(toks[i++])
+          prevSeg = null
+        } else if (k === "L") {
+          const nx = Number(toks[i++])
+          const ny = Number(toks[i++])
+          const seg = [cx, cy, nx, ny]
+          segs.push(seg)
+          if (prevSeg) {
+            const dx1 = prevSeg[2] - prevSeg[0]
+            const dy1 = prevSeg[3] - prevSeg[1]
+            const dx2 = nx - cx
+            const dy2 = ny - cy
+            const l1 = Math.hypot(dx1, dy1)
+            const l2 = Math.hypot(dx2, dy2)
+            assert.ok(
+              !(l1 > 0.5 && l2 > 0.5 && (dx1 * dx2 + dy1 * dy2) / (l1 * l2) < 0.9),
+              `${file}: edge ${eid} has unrounded hard 90° corner at (${cx},${cy})`,
+            )
+          }
+          prevSeg = seg
+          cx = nx
+          cy = ny
+        } else if (k === "Q") {
+          const qx = Number(toks[i++])
+          const qy = Number(toks[i++])
+          const nx = Number(toks[i++])
+          const ny = Number(toks[i++])
+          for (let s = 1; s <= 12; s++) {
+            const u0 = (s - 1) / 12
+            const u1 = s / 12
+            segs.push([
+              (1 - u0) * (1 - u0) * cx + 2 * (1 - u0) * u0 * qx + u0 * u0 * nx,
+              (1 - u0) * (1 - u0) * cy + 2 * (1 - u0) * u0 * qy + u0 * u0 * ny,
+              (1 - u1) * (1 - u1) * cx + 2 * (1 - u1) * u1 * qx + u1 * u1 * nx,
+              (1 - u1) * (1 - u1) * cy + 2 * (1 - u1) * u1 * qy + u1 * u1 * ny,
+            ])
+          }
+          prevSeg = null
+          cx = nx
+          cy = ny
+        }
+      }
+      if (topHeaderFloor > 0) {
+        const minY = Math.min(...segs.flatMap((sg) => [sg[1], sg[3]]))
+        assert.ok(
+          minY >= topHeaderFloor,
+          `${file}: edge ${eid} rises above top faction header (minY=${minY.toFixed(1)} < ${topHeaderFloor})`,
+        )
+      }
+      for (const ml of memLines) {
+        for (const sg of segs) {
+          if (
+            Math.abs(sg[1] - sg[3]) < 1 &&
+            Math.abs(sg[2] - sg[0]) > 16 &&
+            Math.abs(sg[1] - ml.y1) <= 6
+          ) {
+            assert.fail(
+              `${file}: edge ${eid} runs horizontally along membrane line y=${ml.y1} (seg y=${sg[1].toFixed(1)})`,
+            )
+          }
+        }
+      }
+      flatEdges.push({ eid, from: f, to: t, segs })
+    }
+    for (let i = 0; i < flatEdges.length; i++) {
+      for (let j = i + 1; j < flatEdges.length; j++) {
+        const A = flatEdges[i]
+        const B = flatEdges[j]
+        const share = A.from === B.from || A.to === B.to || A.from === B.to || A.to === B.from
+        if (!share) continue
+        for (const a of A.segs) {
+          for (const b of B.segs) {
+            const denom = (a[0] - a[2]) * (b[1] - b[3]) - (a[1] - a[3]) * (b[0] - b[2])
+            if (Math.abs(denom) < 1e-9) continue
+            const tt = ((a[0] - b[0]) * (b[1] - b[3]) - (a[1] - b[1]) * (b[0] - b[2])) / denom
+            const uu = -((a[0] - a[2]) * (a[1] - b[1]) - (a[1] - a[3]) * (a[0] - b[0])) / denom
+            if (tt > 0.001 && tt < 0.999 && uu > 0.001 && uu < 0.999) {
+              assert.fail(
+                `${file}: flattened Q-curve same-node crossing ${A.eid} X ${B.eid} at (${(a[0] + tt * (a[2] - a[0])).toFixed(0)},${(a[1] + tt * (a[3] - a[1])).toFixed(0)})`,
+              )
+            }
+          }
+        }
+      }
+    }
+
     // 5. No banned static auxiliary copy in visible <text> elements or title
     const visibleTexts = [
       attr(raw.match(/<svg\b[^>]*>/i)?.[0] || "", "data-title"),

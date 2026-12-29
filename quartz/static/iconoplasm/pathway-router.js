@@ -795,10 +795,10 @@ export function resolvePorts(nodes, rawEdges) {
         }
         return ax - bx || a.edge._idx - b.edge._idx
       }
-      if (ay < ncy && by < ncy && Math.abs(ax - bx) > 60) {
+      if (ay < ncy && by < ncy && Math.abs(ay - by) <= 60 && Math.abs(ax - bx) > 60) {
         return Math.abs(ax - ncx) - Math.abs(bx - ncx)
       }
-      if (ay > ncy && by > ncy && Math.abs(ax - bx) > 60) {
+      if (ay > ncy && by > ncy && Math.abs(ay - by) <= 60 && Math.abs(ax - bx) > 60) {
         return Math.abs(bx - ncx) - Math.abs(ax - ncx)
       }
       return ay - by || a.edge._idx - b.edge._idx
@@ -969,6 +969,37 @@ export function resolvePorts(nodes, rawEdges) {
         setFrac(A, rAvn, fB)
         setFrac(B, rBvn, fA)
       }
+    }
+  }
+  // Same-side U-loop nesting: on a left/right face, a same-column U-loop heading
+  // back inward (e.g. FZR1->DBF4 left->left) must take the inner pin closer to the
+  // target so a passing edge going farther down/up wraps cleanly around the outside.
+  for (const items of groups.values()) {
+    if (items.length !== 2) continue
+    const [itA, itB] = items
+    const side = itA.side
+    if (side !== "left" && side !== "right") continue
+    const node = itA.node
+    const otherOf = (it) => byId.get(it.role === "from" ? it.edge.to : it.edge.from)
+    const otherSideOf = (it) => (it.role === "from" ? it.edge.toSide : it.edge.fromSide)
+    const oA = otherOf(itA)
+    const oB = otherOf(itB)
+    const sameColA = Math.abs(oA.x - node.x) < 20 && otherSideOf(itA) === side
+    const sameColB = Math.abs(oB.x - node.x) < 20 && otherSideOf(itB) === side
+    if (sameColA === sameColB) continue
+    const loop = sameColA ? itA : itB
+    const pass = sameColA ? itB : itA
+    const loopO = sameColA ? oA : oB
+    const passO = sameColA ? oB : oA
+    const ncy = node.y + node.h / 2
+    const below = loopO.y + loopO.h / 2 > ncy && passO.y + passO.h / 2 > ncy
+    const above = loopO.y + loopO.h / 2 < ncy && passO.y + passO.h / 2 < ncy
+    if (!below && !above) continue
+    const fLoop = getFrac(loop.edge, loop.role)
+    const fPass = getFrac(pass.edge, pass.role)
+    if ((below && fLoop < fPass) || (above && fLoop > fPass)) {
+      setFrac(loop.edge, loop.role, fPass)
+      setFrac(pass.edge, pass.role, fLoop)
     }
   }
   // Snap opposite-facing unobstructed pairs whose pins fall within <= 42px
@@ -1504,6 +1535,12 @@ export function routeStudioDocument(
       y2: box.y2 + 6,
     })
   }
+  const topFactionBoxes = (workDoc.nodes || [])
+    .filter((n) => n.type === "compartment" && n.shape === "faction" && n.label && Number(n.y) < 40)
+    .map((n) => buildFactionLabelBox(n, n.label_align || "left", docHeight))
+  const topWallY = topFactionBoxes.length
+    ? Math.min(docHeight - 100, Math.max(...topFactionBoxes.map((b) => b.y2)) + 6)
+    : 2
   const nodeObstacles = []
   const captionObstacles = []
   for (const n of actors) {
@@ -1568,9 +1605,15 @@ export function routeStudioDocument(
   for (const r of labelObstacles) {
     router.addShape({ x: r.x1, y: r.y1, width: r.x2 - r.x1, height: r.y2 - r.y1 })
   }
-  // Keep auto-routed corridors inside the visible canvas margins (prevents negative OOB elbows).
+  // Keep auto-routed corridors inside the visible canvas margins (prevents negative OOB elbows)
+  // and strictly below top-edge faction header bands so faction names always sit above every wire.
   const wallPad = 40
-  router.addShape({ x: -wallPad, y: -wallPad, width: docWidth + wallPad * 2, height: wallPad + 2 })
+  router.addShape({
+    x: -wallPad,
+    y: -wallPad,
+    width: docWidth + wallPad * 2,
+    height: topWallY + wallPad,
+  })
   router.addShape({
     x: -wallPad,
     y: docHeight - 2,
@@ -1664,7 +1707,12 @@ export function routeStudioDocument(
       r2.setRoutingOption(Avoid.RoutingOption.nudgeSharedPathsWithCommonEndPoint, true)
       r2.setRoutingOption(Avoid.RoutingOption.penaliseOrthogonalSharedPathsAtConnEnds, true)
       r2.setRoutingOption(Avoid.RoutingOption.performUnifyingNudgingPreprocessingStep, true)
-      r2.addShape({ x: -wallPad, y: -wallPad, width: docWidth + wallPad * 2, height: wallPad + 2 })
+      r2.addShape({
+        x: -wallPad,
+        y: -wallPad,
+        width: docWidth + wallPad * 2,
+        height: topWallY + wallPad,
+      })
       r2.addShape({
         x: -wallPad,
         y: docHeight - 2,
@@ -1901,11 +1949,11 @@ export function routeStudioDocument(
       if (
         cand[i][0] < 4 ||
         cand[i][0] > docWidth - 4 ||
-        cand[i][1] < 4 ||
+        cand[i][1] < Math.max(4, topWallY) ||
         cand[i][1] > docHeight - 4 ||
         cand[i + 1][0] < 4 ||
         cand[i + 1][0] > docWidth - 4 ||
-        cand[i + 1][1] < 4 ||
+        cand[i + 1][1] < Math.max(4, topWallY) ||
         cand[i + 1][1] > docHeight - 4
       ) {
         continue
@@ -2003,14 +2051,67 @@ export function routeStudioDocument(
     return false
   }
   const tryShiftNoJog = (rec, i, offs) => {
-    const prev = rec.rawPts
-    if (!tryShiftInteriorSeg(rec, i, offs)) return false
-    if (hasShortSJog(rec.rawPts)) {
-      rec.rawPts = prev
-      return false
+    const pts = rec.rawPts
+    const a = pts[i]
+    const b = pts[i + 1]
+    const isH = Math.abs(a[1] - b[1]) < 0.8
+    const isV = Math.abs(a[0] - b[0]) < 0.8
+    if (!isH && !isV) return false
+    const origPrev = Math.hypot(a[0] - pts[i - 1][0], a[1] - pts[i - 1][1])
+    const origNext = Math.hypot(pts[i + 2][0] - b[0], pts[i + 2][1] - b[1])
+    const origMin = Math.min(origPrev, origNext)
+    let bestCand = null
+    let bestMin = origMin + 0.5
+    for (const off of offs) {
+      const cand = pts.map((p) => [p[0], p[1]])
+      if (isH) {
+        cand[i][1] = round1(cand[i][1] + off)
+        cand[i + 1][1] = round1(cand[i + 1][1] + off)
+      } else {
+        cand[i][0] = round1(cand[i][0] + off)
+        cand[i + 1][0] = round1(cand[i + 1][0] + off)
+      }
+      const dPrev = Math.hypot(cand[i][0] - cand[i - 1][0], cand[i][1] - cand[i - 1][1])
+      const dNext = Math.hypot(cand[i + 2][0] - cand[i + 1][0], cand[i + 2][1] - cand[i + 1][1])
+      if (i === 1 && dPrev < 10.5) continue
+      if (i === cand.length - 3 && dNext < 11.5) continue
+      if (Math.min(dPrev, dNext) <= bestMin) continue
+      if (
+        cand[i][0] < 4 ||
+        cand[i][0] > docWidth - 4 ||
+        cand[i][1] < Math.max(4, topWallY) ||
+        cand[i][1] > docHeight - 4 ||
+        cand[i + 1][0] < 4 ||
+        cand[i + 1][0] > docWidth - 4 ||
+        cand[i + 1][1] < Math.max(4, topWallY) ||
+        cand[i + 1][1] > docHeight - 4
+      ) {
+        continue
+      }
+      const simp = simplifyOrth(cand)
+      if (hasShortSJog(simp)) continue
+      if (
+        segClearAll(cand[i - 1], cand[i], rec.e.from, false) &&
+        segClearAll(cand[i], cand[i + 1], rec.e.id, true) &&
+        segClearAll(cand[i + 1], cand[i + 2], rec.e.to, false) &&
+        !hasSegHeadHit(cand, rec.e.id) &&
+        !hasSegOverlap(cand, rec.e.id) &&
+        !hasSegNodePortCross(cand, rec)
+      ) {
+        bestMin = Math.min(dPrev, dNext)
+        bestCand = simp
+      }
     }
-    return true
+    if (bestCand) {
+      rec.rawPts = bestCand
+      return true
+    }
+    return false
   }
+  const widenOffs = [
+    2, -2, 4, -4, 6, -6, 8, -8, 10, -10, 12, -12, 14, -14, 16, -16, 18, -18, 20, -20, 24, -24, 28,
+    -28, 32, -32, 36, -36,
+  ]
   for (const rec of routes) {
     if (rec.rawPts.length < 4) continue
     const firstLen = Math.hypot(
@@ -2018,7 +2119,7 @@ export function routeStudioDocument(
       rec.rawPts[1][1] - rec.rawPts[0][1],
     )
     if (firstLen < 26) {
-      tryShiftNoJog(rec, 1, [16, -16, 12, -12, 20, -20, 8, -8])
+      tryShiftNoJog(rec, 1, widenOffs)
     }
     const lastIdx = rec.rawPts.length - 2
     const lastLen = Math.hypot(
@@ -2026,7 +2127,7 @@ export function routeStudioDocument(
       rec.rawPts[lastIdx + 1][1] - rec.rawPts[lastIdx][1],
     )
     if (lastLen < 26 && rec.rawPts.length >= 4) {
-      tryShiftNoJog(rec, rec.rawPts.length - 3, [16, -16, 12, -12, 20, -20, 8, -8])
+      tryShiftNoJog(rec, rec.rawPts.length - 3, widenOffs)
     }
   }
   // Nudge interior segments that cross over faction/territory/header labels
@@ -2103,7 +2204,7 @@ export function routeStudioDocument(
     for (let i = 1; i <= rec.rawPts.length - 3; i++) {
       const a = rec.rawPts[i]
       const b = rec.rawPts[i + 1]
-      if (Math.abs(a[1] - b[1]) >= 0.8 || Math.abs(a[0] - b[0]) < 24) continue
+      if (Math.abs(a[1] - b[1]) >= 0.8 || Math.abs(a[0] - b[0]) < 16) continue
       const band = membraneBands.find((mb) => a[1] >= mb.y1 && a[1] <= mb.y2)
       if (!band) continue
       const targetsY = [
@@ -2126,7 +2227,7 @@ export function routeStudioDocument(
         if (i === 1 && dPrev < 10.5) continue
         if (i === cand.length - 3 && dNext < 11.5) continue
         if (dPrev < 2 || dNext < 2) continue
-        if (ty < 6 || ty > docHeight - 6) continue
+        if (ty < Math.max(6, topWallY) || ty > docHeight - 6) continue
         if (
           labelObstacles.some((lbl) =>
             segHitsRect(cand[i][0], cand[i][1], cand[i + 1][0], cand[i + 1][1], lbl),
@@ -2256,6 +2357,141 @@ export function routeStudioDocument(
         }
       }
     }
+  }
+
+  // Uncross sibling parallel vertical tracks leaving the same left/right face
+  // when swapping their X coordinates removes the crossing (e.g. FZR1->PLK1 vs FZR1->DBF4).
+  let didTrackSwap = false
+  for (let i = 0; i < routes.length; i++) {
+    const A = routes[i]
+    if (A.rawPts.length < 4 || (A.e.fromSide !== "left" && A.e.fromSide !== "right")) continue
+    if (Math.abs(A.rawPts[1][0] - A.rawPts[2][0]) >= 0.8) continue
+    for (let j = i + 1; j < routes.length; j++) {
+      const B = routes[j]
+      if (B.e.from !== A.e.from || B.e.fromSide !== A.e.fromSide) continue
+      if (B.rawPts.length < 4 || Math.abs(B.rawPts[1][0] - B.rawPts[2][0]) >= 0.8) continue
+      const xA = A.rawPts[1][0]
+      const xB = B.rawPts[1][0]
+      if (Math.abs(xA - xB) < 2) continue
+      const yA = A.rawPts[0][1]
+      const yB = B.rawPts[0][1]
+      const crossesBefore =
+        (yA > Math.min(B.rawPts[1][1], B.rawPts[2][1]) &&
+          yA < Math.max(B.rawPts[1][1], B.rawPts[2][1]) &&
+          xB > Math.min(A.rawPts[0][0], xA) &&
+          xB < Math.max(A.rawPts[0][0], xA)) ||
+        (yB > Math.min(A.rawPts[1][1], A.rawPts[2][1]) &&
+          yB < Math.max(A.rawPts[1][1], A.rawPts[2][1]) &&
+          xA > Math.min(B.rawPts[0][0], xB) &&
+          xA < Math.max(B.rawPts[0][0], xB))
+      if (!crossesBefore) continue
+      const cA = A.rawPts.map((p) => [p[0], p[1]])
+      const cB = B.rawPts.map((p) => [p[0], p[1]])
+      cA[1][0] = cA[2][0] = xB
+      cB[1][0] = cB[2][0] = xA
+      const crossesAfter =
+        (yA > Math.min(cB[1][1], cB[2][1]) &&
+          yA < Math.max(cB[1][1], cB[2][1]) &&
+          xA > Math.min(cA[0][0], xB) &&
+          xA < Math.max(cA[0][0], xB)) ||
+        (yB > Math.min(cA[1][1], cA[2][1]) &&
+          yB < Math.max(cA[1][1], cA[2][1]) &&
+          xB > Math.min(cB[0][0], xA) &&
+          xB < Math.max(cB[0][0], xA))
+      if (crossesAfter) continue
+      const okA =
+        segClearAll(cA[0], cA[1], A.e.from, false) &&
+        segClearAll(cA[1], cA[2], A.e.id, true) &&
+        segClearAll(cA[2], cA[3], cA.length === 4 ? A.e.to : A.e.id, cA.length > 4)
+      const okB =
+        segClearAll(cB[0], cB[1], B.e.from, false) &&
+        segClearAll(cB[1], cB[2], B.e.id, true) &&
+        segClearAll(cB[2], cB[3], cB.length === 4 ? B.e.to : B.e.id, cB.length > 4)
+      if (okA && okB) {
+        A.rawPts = simplifyOrth(cA)
+        B.rawPts = simplifyOrth(cB)
+        didTrackSwap = true
+      }
+    }
+  }
+  if (didTrackSwap) {
+    for (const rec of routes) {
+      if (rec.rawPts.length < 4 || !hasSegOverlap(rec.rawPts, rec.e.id)) continue
+      for (let i = 1; i <= rec.rawPts.length - 3; i++) {
+        const prev = rec.rawPts
+        if (tryShiftInteriorSeg(rec, i, [4, -4, 7, -7, 11, -11, 15, -15, 20, -20])) {
+          if (hasShortSJog(rec.rawPts)) {
+            rec.rawPts = prev
+            continue
+          }
+          break
+        }
+      }
+    }
+  }
+
+  // Widen cramped 1-bend L-paths (d1 < 21 or d2 < 22) by sliding the opposite endpoint
+  // pin inside its safe interval so fillets stay smooth (>= 9-10px) instead of hard 90s.
+  for (const rec of routes) {
+    if (rec.rawPts.length !== 3) continue
+    const [p0, p1, p2] = rec.rawPts
+    const fn = byId.get(rec.e.from)
+    const tn = byId.get(rec.e.to)
+    const trySlidePin = (role, minTargetLeg) => {
+      const isFrom = role === "from"
+      const curStub = isFrom
+        ? Math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        : Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+      if (curStub >= minTargetLeg) return false
+      const node = isFrom ? fn : tn
+      const side = isFrom ? rec.e.fromSide : rec.e.toSide
+      const pin = isFrom ? rec.p1 : rec.p2
+      const otherPt = isFrom ? p2 : p0
+      const horiz = side === "top" || side === "bottom"
+      const curCoord = horiz ? pin.sx : pin.sy
+      // Move pin away from the fixed axis of the other endpoint to lengthen the cramped leg.
+      const awayDir = (horiz ? p1[0] - otherPt[0] : p1[1] - otherPt[1]) >= 0 ? 1 : -1
+      const cands = []
+      const need = Math.ceil(minTargetLeg - curStub)
+      for (const delta of [need, need + 3, need + 6, need + 10, need + 14, need + 20, need + 26]) {
+        cands.push(round1(curCoord + awayDir * delta))
+      }
+      for (const c of cands) {
+        if (!safeRangeFor(node, side).some(([lo, hi]) => c >= lo && c <= hi)) continue
+        const nx = horiz ? c : pin.sx
+        const ny = horiz ? pin.sy : c
+        const nc = horiz ? [c, p1[1]] : [p1[0], c]
+        if (nc[1] < topWallY) continue
+        if (!pinFreeAt(rec, role, nx, ny)) continue
+        const cand = isFrom ? [[nx, ny], nc, p2] : [p0, nc, [nx, ny]]
+        const d01 = Math.hypot(cand[1][0] - cand[0][0], cand[1][1] - cand[0][1])
+        const d12 = Math.hypot(cand[2][0] - cand[1][0], cand[2][1] - cand[1][1])
+        if (d01 < 20 || d12 < 21.5) continue
+        if (
+          !segClearAll(cand[0], cand[1], rec.e.from, false) ||
+          !segClearAll(cand[1], cand[2], rec.e.to, false) ||
+          labelObstacles.some(
+            (lbl) =>
+              segHitsRect(cand[0][0], cand[0][1], cand[1][0], cand[1][1], lbl) ||
+              segHitsRect(cand[1][0], cand[1][1], cand[2][0], cand[2][1], lbl),
+          ) ||
+          hasSegHeadHit(cand, rec.e.id) ||
+          hasSegOverlap(cand, rec.e.id) ||
+          hasSegNodePortCross(cand, rec)
+        ) {
+          continue
+        }
+        if (isFrom) rec.p1 = { ...rec.p1, x: nx, y: ny, sx: nx, sy: ny }
+        else rec.p2 = { ...rec.p2, x: nx, y: ny, sx: nx, sy: ny }
+        rec.rawPts = cand
+        return true
+      }
+      return false
+    }
+    const d1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+    const d2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+    if (d1 < 20.5) trySlidePin("to", 20.5)
+    else if (d2 < 22) trySlidePin("from", 22)
   }
 
   for (const rec of routes) {
