@@ -152,7 +152,7 @@
       "height": 212,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "right",
+      "label_align": "center",
       "label_override": true
     },
     {
@@ -1812,7 +1812,7 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 102,
         "dy": 10.2

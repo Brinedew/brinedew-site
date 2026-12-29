@@ -110,7 +110,7 @@
       "height": 192,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left",
+      "label_align": "right",
       "label_override": true
     },
     {
@@ -134,7 +134,7 @@
       "label": "Licensing",
       "x": 28,
       "y": 1010,
-      "width": 454,
+      "width": 306,
       "height": 180,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
@@ -142,18 +142,32 @@
       "label_override": false
     },
     {
+      "id": "comp-terr-12",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Loader cage",
+      "x": 530,
+      "y": 1010,
+      "width": 136,
+      "height": 180,
+      "color": "#8a4b0f",
+      "fill": "#f8ecd7",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
       "id": "comp-terr-10",
       "type": "compartment",
       "shape": "faction",
       "label": "Firing",
-      "x": 530,
+      "x": 714,
       "y": 1010,
-      "width": 458,
+      "width": 274,
       "height": 180,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-div-11",
@@ -606,7 +620,7 @@
       "type": "gene",
       "symbol": "GMNN",
       "label": "GMNN",
-      "x": 352,
+      "x": 550,
       "y": 1042,
       "width": 96,
       "height": 128,
@@ -631,7 +645,7 @@
       "type": "gene",
       "symbol": "TICRR",
       "label": "TICRR",
-      "x": 602,
+      "x": 728,
       "y": 1042,
       "width": 96,
       "height": 128,
@@ -656,7 +670,7 @@
       "type": "gene",
       "symbol": "CDC45",
       "label": "CDC45",
-      "x": 836,
+      "x": 876,
       "y": 1042,
       "width": 96,
       "height": 128,
@@ -1153,7 +1167,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "bottom",
       "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
@@ -1162,10 +1176,10 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 99.8
+        "dx": 4.8,
+        "dy": 134
       },
       "target_anchor": {
         "dx": 91.2,
@@ -1173,19 +1187,15 @@
       },
       "vertices": [
         {
-          "x": 708,
-          "y": 709.8
+          "x": 746.8,
+          "y": 978
         },
         {
-          "x": 708,
-          "y": 986
+          "x": 700,
+          "y": 978
         },
         {
-          "x": 495,
-          "y": 986
-        },
-        {
-          "x": 495,
+          "x": 700,
           "y": 1204
         },
         {
@@ -1218,10 +1228,10 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 91.2,
+        "dy": 134
       },
       "target_anchor": {
         "dx": 7.7,
@@ -1229,16 +1239,12 @@
       },
       "vertices": [
         {
-          "x": 325,
-          "y": 483.8
-        },
-        {
-          "x": 325,
-          "y": 564
+          "x": 293.2,
+          "y": 575
         },
         {
           "x": 749.7,
-          "y": 564
+          "y": 575
         }
       ],
       "evidence": {
@@ -1612,16 +1618,25 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 23.8,
+        "dx": 91.2,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 23.8,
+        "dx": 7.7,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 443.2,
+          "y": 978
+        },
+        {
+          "x": 557.7,
+          "y": 978
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "FZR1 targets GMNN for proteolysis in G1 HOLD, keeping Licensing open."
@@ -1634,7 +1649,7 @@
       "to": "gene-cdt1",
       "kind": "inhibition",
       "label": "",
-      "color": "#0f766e",
+      "color": "#c25934",
       "width": 1.8,
       "pattern": "",
       "routing": "",
@@ -1709,7 +1724,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1717,25 +1732,16 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 4.8,
+        "dx": 72,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": 86,
+        "dy": -6
       },
-      "vertices": [
-        {
-          "x": 746.8,
-          "y": 778.2
-        },
-        {
-          "x": 739.7,
-          "y": 1052.2
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "CDK2 phosphorylates TICRR to trigger origin firing."
