@@ -1,7 +1,139 @@
 ;(() => {
   const MANIFEST_URL = "/static/intro-maps/manifest.json?v=3"
+  const ICON_STYLE_COOKIE_KEY = "brinedew_intro_map_icon_style"
+  const ICON_STYLE_STORAGE_KEY = "brinedew.introMap.iconStyle.v1"
+  const SESSION_PRESENCE_COOKIE = "brinedew_session_present"
   let manifestPromise = null
+  let accountIconStyleSyncPromise = null
   const framesByPath = new Map()
+  const iconStyleListeners = new Set()
+
+  function readCookie(name) {
+    try {
+      const parts = String(document.cookie || "").split(/;\s*/)
+      for (const part of parts) {
+        const idx = part.indexOf("=")
+        if (idx >= 0 && part.slice(0, idx) === name) {
+          return decodeURIComponent(part.slice(idx + 1))
+        }
+      }
+    } catch {}
+    return ""
+  }
+
+  function normalizeIconStyle(val) {
+    return String(val || "")
+      .trim()
+      .toLowerCase() === "iconoplasm"
+      ? "iconoplasm"
+      : "hgnc"
+  }
+
+  function readSavedIconStyle() {
+    const cookieVal = readCookie(ICON_STYLE_COOKIE_KEY)
+    if (cookieVal) return normalizeIconStyle(cookieVal)
+    try {
+      const stored = window.localStorage.getItem(ICON_STYLE_STORAGE_KEY)
+      if (stored) return normalizeIconStyle(stored)
+    } catch {}
+    return "hgnc"
+  }
+
+  function writeSavedIconStyle(style, source) {
+    const next = normalizeIconStyle(style)
+    try {
+      window.localStorage.setItem(ICON_STYLE_STORAGE_KEY, next)
+    } catch {}
+    try {
+      const host = String(window.location.hostname || "").toLowerCase()
+      const base = `${ICON_STYLE_COOKIE_KEY}=${encodeURIComponent(next)}; Path=/; SameSite=Lax; Max-Age=31536000`
+      document.cookie = base
+      if (host === "brinedew.bio" || host.endsWith(".brinedew.bio")) {
+        document.cookie = `${base}; Domain=.brinedew.bio`
+      }
+    } catch {}
+    notifyIconStyleListeners(next, source || "local")
+    return next
+  }
+
+  function notifyIconStyleListeners(style, source) {
+    for (const cb of iconStyleListeners) {
+      try {
+        cb(style, source)
+      } catch {}
+    }
+    for (const frame of framesByPath.values()) {
+      try {
+        frame.contentWindow?.postMessage(
+          { type: "intro-map-options", hgnc: style === "hgnc" },
+          window.location.origin,
+        )
+      } catch {}
+    }
+  }
+
+  function hasSessionPresence() {
+    return readCookie(SESSION_PRESENCE_COOKIE) === "1"
+  }
+
+  function persistAccountIconStyle(style) {
+    if (!hasSessionPresence()) return
+    fetch("/api/auth/preferences", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ intro_map_icon_style: normalizeIconStyle(style) }),
+    }).catch(() => {})
+  }
+
+  function syncAccountIconStyleOnce() {
+    if (!hasSessionPresence()) return Promise.resolve(readSavedIconStyle())
+    if (accountIconStyleSyncPromise) return accountIconStyleSyncPromise
+    accountIconStyleSyncPromise = fetch("/api/auth/me", {
+      credentials: "include",
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (!payload?.authenticated || !payload?.user?.intro_map_icon_style) {
+          return readSavedIconStyle()
+        }
+        const serverStyle = normalizeIconStyle(payload.user.intro_map_icon_style)
+        if (serverStyle !== readSavedIconStyle()) {
+          writeSavedIconStyle(serverStyle, "account-sync")
+        }
+        return serverStyle
+      })
+      .catch(() => readSavedIconStyle())
+    return accountIconStyleSyncPromise
+  }
+
+  function buildSwitchControl({ labelText, titleText, checked, onChange }) {
+    const label = document.createElement("label")
+    label.className = "brd-switch-control intro-stage-switch"
+    if (titleText) label.title = titleText
+
+    const text = document.createElement("span")
+    text.className = "brd-switch-label"
+    text.textContent = labelText
+
+    const track = document.createElement("span")
+    track.className = "brd-switch"
+
+    const input = document.createElement("input")
+    input.type = "checkbox"
+    input.setAttribute("role", "switch")
+    input.checked = Boolean(checked)
+    input.addEventListener("change", () => onChange(Boolean(input.checked)))
+
+    const slider = document.createElement("span")
+    slider.className = "brd-switch-slider"
+    slider.setAttribute("aria-hidden", "true")
+
+    track.append(input, slider)
+    label.append(text, track)
+    return { label, input }
+  }
 
   function appendQuery(baseUrl, paramsObj) {
     const pairs = Object.entries(paramsObj || {})
@@ -23,7 +155,13 @@
   window.addEventListener("message", (event) => {
     if (event.origin !== window.location.origin) return
     const data = event.data
-    if (!data || data.type !== "intro-map-height" || typeof data.height !== "number") return
+    if (!data || typeof data !== "object") return
+    if (data.type === "intro-map-icon-style" && typeof data.style === "string") {
+      const next = writeSavedIconStyle(data.style, "iframe-toggle")
+      persistAccountIconStyle(next)
+      return
+    }
+    if (data.type !== "intro-map-height" || typeof data.height !== "number") return
     const reported = Math.max(360, Math.ceil(data.height) + 4)
     for (const frame of framesByPath.values()) {
       if (frame.contentWindow === event.source) {
@@ -94,7 +232,11 @@
     toggle.className = "intro-map-btn"
     toggle.textContent = "Static SVG"
 
-    const frameUrl = appendQuery(entry.html, { chapter: entry.chapter })
+    const initialHgnc = readSavedIconStyle() === "hgnc"
+    const frameUrl = appendQuery(entry.html, {
+      chapter: entry.chapter,
+      hgnc: initialHgnc ? "1" : "0",
+    })
 
     const openLink = document.createElement("a")
     openLink.className = "intro-map-link"
@@ -324,19 +466,35 @@
       pillButtons.push({ idx, el: pill })
     })
 
-    const focusBtn = document.createElement("button")
-    focusBtn.type = "button"
-    focusBtn.className = "intro-map-btn"
-    focusBtn.textContent = "Focus"
-    focusBtn.title = "Dim earlier chapters to highlight newly introduced genes"
-    focusBtn.setAttribute("aria-pressed", "true")
+    const focusSwitch = buildSwitchControl({
+      labelText: "Focus",
+      titleText: "Dim earlier chapters to highlight newly introduced genes",
+      checked: true,
+      onChange: (checked) => {
+        focusMode = checked
+        const ch = chapters[activeIdx]
+        const rec = ch && ch.asset ? panesByKey.get(paneKeyFor(ch.asset)) : null
+        if (rec) sendOptionsToFrame(rec)
+        if (rec && ch) applyStaticMode(rec, ch)
+      },
+    })
 
-    const hgncBtn = document.createElement("button")
-    hgncBtn.type = "button"
-    hgncBtn.className = "intro-map-btn"
-    hgncBtn.textContent = "HGNC"
-    hgncBtn.title = "Switch between Iconoplasm portraits and plain HGNC gene boxes"
-    hgncBtn.setAttribute("aria-pressed", "false")
+    const iconoplasmSwitch = buildSwitchControl({
+      labelText: "Iconoplasm",
+      titleText: "Off shows plain HGNC symbol boxes (default). On shows Iconoplasm portraits.",
+      checked: readSavedIconStyle() === "iconoplasm",
+      onChange: (checked) => {
+        hgncMode = !checked
+        const nextStyle = writeSavedIconStyle(hgncMode ? "hgnc" : "iconoplasm", "stage-toggle")
+        persistAccountIconStyle(nextStyle)
+        const ch = chapters[activeIdx]
+        for (const rec of panesByKey.values()) {
+          sendOptionsToFrame(rec)
+        }
+        const activeRec = ch && ch.asset ? panesByKey.get(paneKeyFor(ch.asset)) : null
+        if (activeRec && ch) applyStaticMode(activeRec, ch)
+      },
+    })
 
     const staticBtn = document.createElement("button")
     staticBtn.type = "button"
@@ -350,7 +508,7 @@
     fullLink.textContent = "Full screen \u2197"
 
     if (pillButtons.length > 1) controls.appendChild(pillsWrap)
-    controls.append(focusBtn, hgncBtn, staticBtn, fullLink)
+    controls.append(focusSwitch.label, iconoplasmSwitch.label, staticBtn, fullLink)
     bar.append(stageTitle, controls)
 
     const viewport = document.createElement("div")
@@ -387,7 +545,7 @@
     const panesByKey = new Map()
     let activeIdx = -1
     let staticMode = false
-    let hgncMode = false
+    let hgncMode = readSavedIconStyle() === "hgnc"
     let focusMode = true
 
     function paneKeyFor(asset) {
@@ -437,8 +595,8 @@
         iframe.src = appendQuery(asset.html, {
           stage: "1",
           chapter: record.desiredChapter,
-          hgnc: hgncMode ? "1" : "",
-          focus: focusMode ? "" : "0",
+          hgnc: hgncMode ? "1" : "0",
+          focus: focusMode ? "1" : "0",
         })
         iframe.title = asset.entry?.title || "Pathway map"
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin")
@@ -473,21 +631,21 @@
       if (!record) return
       const asset = ch?.asset || record.asset
       if (asset.kind !== "iframe") {
-        focusBtn.style.display = "none"
-        hgncBtn.style.display = "none"
+        focusSwitch.label.style.display = "none"
+        iconoplasmSwitch.label.style.display = "none"
         staticBtn.style.display = "none"
         fullLink.style.display = "none"
         return
       }
       const targetChapter = ch?.chapterNum ? Number(ch.chapterNum) : asset.entry?.chapter || null
-      focusBtn.style.display = staticMode ? "none" : ""
-      hgncBtn.style.display = staticMode ? "none" : ""
+      focusSwitch.label.style.display = staticMode ? "none" : ""
+      iconoplasmSwitch.label.style.display = staticMode ? "none" : ""
       staticBtn.style.display = ""
       fullLink.style.display = ""
       fullLink.href = appendQuery(asset.html, {
         chapter: targetChapter,
-        hgnc: hgncMode ? "1" : "",
-        focus: focusMode ? "" : "0",
+        hgnc: hgncMode ? "1" : "0",
+        focus: focusMode ? "1" : "0",
       })
       staticBtn.textContent = staticMode ? "Interactive" : "Static SVG"
       if (record.img && asset.svgSrc && record.img.getAttribute("src") !== asset.svgSrc) {
@@ -524,23 +682,21 @@
       applyStaticMode(record, ch)
     }
 
-    focusBtn.addEventListener("click", () => {
-      focusMode = !focusMode
-      focusBtn.setAttribute("aria-pressed", focusMode ? "true" : "false")
+    const onIconStyleChange = (nextStyle) => {
+      hgncMode = normalizeIconStyle(nextStyle) === "hgnc"
+      iconoplasmSwitch.input.checked = !hgncMode
+      for (const rec of panesByKey.values()) {
+        sendOptionsToFrame(rec)
+      }
       const ch = chapters[activeIdx]
       const rec = ch && ch.asset ? panesByKey.get(paneKeyFor(ch.asset)) : null
-      if (rec) sendOptionsToFrame(rec)
       if (rec && ch) applyStaticMode(rec, ch)
-    })
-
-    hgncBtn.addEventListener("click", () => {
-      hgncMode = !hgncMode
-      hgncBtn.setAttribute("aria-pressed", hgncMode ? "true" : "false")
-      const ch = chapters[activeIdx]
-      const rec = ch && ch.asset ? panesByKey.get(paneKeyFor(ch.asset)) : null
-      if (rec) sendOptionsToFrame(rec)
-      if (rec && ch) applyStaticMode(rec, ch)
-    })
+    }
+    iconStyleListeners.add(onIconStyleChange)
+    const onExternalStyleEvent = (ev) => {
+      if (ev?.detail?.style) onIconStyleChange(ev.detail.style)
+    }
+    document.addEventListener("intromapiconstylechange", onExternalStyleEvent)
 
     staticBtn.addEventListener("click", () => {
       staticMode = !staticMode
@@ -585,6 +741,8 @@
     window.addEventListener("resize", onScrollOrResize, { passive: true })
     stageCleanup = () => {
       unlockObserver.disconnect()
+      iconStyleListeners.delete(onIconStyleChange)
+      document.removeEventListener("intromapiconstylechange", onExternalStyleEvent)
       window.removeEventListener("scroll", onScrollOrResize)
       window.removeEventListener("resize", onScrollOrResize)
     }
@@ -607,6 +765,7 @@
     loadManifest().then((manifest) => {
       targets.forEach((el) => enhanceTarget(el, manifest))
       setupIntroStage(manifest)
+      void syncAccountIconStyleOnce()
     })
   }
 

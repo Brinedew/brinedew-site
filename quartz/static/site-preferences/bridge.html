@@ -11,6 +11,7 @@
 
         var CHANNEL = "brinedew-site-preferences-bridge"
         var STORAGE_KEY = "brinedew.iconoplasm.settings.v1"
+        var INTRO_MAP_ICON_STYLE_KEY = "brinedew.introMap.iconStyle.v1"
         var DEFAULTS = {
           homeLayout: "bricks",
           cardVariant: "image-only",
@@ -133,6 +134,30 @@
             }
             if (data.type === "resetIconoplasmSettings") {
               respond(event.source, event.origin, data.id, true, resetStoredSettings())
+              return
+            }
+            if (data.type === "readIntroMapIconStyle") {
+              var rawStyle = String(localStorage.getItem(INTRO_MAP_ICON_STYLE_KEY) || "")
+                .trim()
+                .toLowerCase()
+              respond(
+                event.source,
+                event.origin,
+                data.id,
+                true,
+                rawStyle === "iconoplasm" ? "iconoplasm" : "hgnc",
+              )
+              return
+            }
+            if (data.type === "writeIntroMapIconStyle") {
+              var nextStyle =
+                String((data.payload && data.payload.style) || "")
+                  .trim()
+                  .toLowerCase() === "iconoplasm"
+                  ? "iconoplasm"
+                  : "hgnc"
+              localStorage.setItem(INTRO_MAP_ICON_STYLE_KEY, nextStyle)
+              respond(event.source, event.origin, data.id, true, nextStyle)
               return
             }
             respond(event.source, event.origin, data.id, false, {

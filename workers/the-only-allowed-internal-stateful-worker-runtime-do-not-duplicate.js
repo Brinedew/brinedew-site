@@ -293,6 +293,7 @@ import {
   handleLogin,
   handleCallback,
   handleMe,
+  handleUpdatePreferences,
   handleLogout,
 } from "./auth.js"
 import { readSession } from "./lib/sealed-session.js"
@@ -936,6 +937,15 @@ export async function handleRequestAtTheOnlyAllowedInternalStatefulWorkerDoNotDu
       }
       if (url.pathname === "/api/auth/me" && request.method === "GET") {
         const response = await handleMe(request, env)
+        const headers = new Headers(response.headers)
+        for (const [name, value] of Object.entries(corsHeaders)) headers.set(name, value)
+        return new Response(response.body, {
+          status: response.status,
+          headers,
+        })
+      }
+      if (url.pathname === "/api/auth/preferences" && request.method === "POST") {
+        const response = await handleUpdatePreferences(request, env)
         const headers = new Headers(response.headers)
         for (const [name, value] of Object.entries(corsHeaders)) headers.set(name, value)
         return new Response(response.body, {

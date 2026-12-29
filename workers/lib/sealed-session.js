@@ -86,6 +86,7 @@ const SESSION_FIELDS = [
   "avatar_url",
   "tier",
   "leaderboard_opt_in",
+  "intro_map_icon_style",
   "is_guild_member",
   "account_checked_at",
   "roles_checked_at",

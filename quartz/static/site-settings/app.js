@@ -1,22 +1,27 @@
 import {
   buildIconoplasmSettings,
   iconoplasmSettingsDefaults,
+  normalizeIntroMapIconStyle,
   readIconoplasmSettings,
+  readIntroMapIconStyle,
   resetIconoplasmSettings,
+  resetIntroMapIconStyle,
   writeIconoplasmSettings,
-} from "../site-preferences.js?v=822dd28d46b3a52d"
+  writeIntroMapIconStyle,
+} from "../site-preferences.js?v=69a04a01d29695e4"
 import {
   buildSharedUserPanelMarkup,
   fetchAuthenticatedUser,
   hasSharedSessionPresenceHint,
   mountSidebarStack,
   wireSharedUserPanel,
-} from "../shared/sidebar-shell.js?v=fde7f9f203abe6fd"
+} from "../shared/sidebar-shell.js?v=13aa76fac7a22ee8"
 ;(function () {
   "use strict"
 
   var ROOT_ID = "site-settings-root"
   var SECTION_LINKS = [
+    { id: "reading", label: "Reading" },
     { id: "iconoplasm", label: "Iconoplasm" },
     { id: "browser", label: "Browser" },
   ]
@@ -361,12 +366,14 @@ import {
   function comparableSnapshot(snapshot) {
     return {
       iconoplasm: buildIconoplasmSettings((snapshot && snapshot.iconoplasm) || null),
+      introMapIconStyle: normalizeIntroMapIconStyle(snapshot && snapshot.introMapIconStyle),
     }
   }
 
   function currentSettingsSnapshot() {
     return {
       iconoplasm: readIconoplasmSettings(),
+      introMapIconStyle: readIntroMapIconStyle(),
     }
   }
 
@@ -466,6 +473,9 @@ import {
       onAuthChanged: function (user) {
         currentUser = user
         currentUserIsIconoAdmin = !!(currentUser && currentUser.is_admin)
+        if (currentUser && currentUser.intro_map_icon_style) {
+          writeIntroMapIconStyle(currentUser.intro_map_icon_style, "account-sync")
+        }
         imageProviderState.loaded = false
         userEmulsionState.loaded = false
         void Promise.all([loadImageProviders(), loadUserEmulsion()])
@@ -491,6 +501,26 @@ import {
       '<header class="site-settings-header">' +
       '<h1 class="site-settings-title">Settings</h1>' +
       "</header>" +
+      '<section class="site-settings-section" id="reading">' +
+      '<div class="site-settings-section-head">' +
+      "<h2>Reading</h2>" +
+      "</div>" +
+      '<div class="site-settings-row">' +
+      '<div class="site-settings-copy"><h3>Pathway map icons</h3></div>' +
+      '<div class="site-settings-control site-settings-control--stack">' +
+      '<label class="site-settings-toggle site-settings-toggle--switch" for="site-settings-intro-map-iconoplasm">' +
+      '<span><span class="site-settings-toggle-title">Use Iconoplasm icons</span>' +
+      '<span class="site-settings-toggle-note">Off shows plain HGNC symbol boxes (default for new visitors). On shows Iconoplasm portraits on interactive Introduction maps. Synced to your account when signed in.</span></span>' +
+      '<span class="brd-switch brd-switch--settings">' +
+      '<input id="site-settings-intro-map-iconoplasm" type="checkbox" role="switch"' +
+      (snapshot.introMapIconStyle === "iconoplasm" ? " checked" : "") +
+      ">" +
+      '<span class="brd-switch-slider" aria-hidden="true"></span>' +
+      "</span>" +
+      "</label>" +
+      "</div>" +
+      "</div>" +
+      "</section>" +
       '<section class="site-settings-section" id="iconoplasm">' +
       '<div class="site-settings-section-head">' +
       "<h2>Iconoplasm</h2>" +
@@ -509,12 +539,15 @@ import {
         ? '<div class="site-settings-row">' +
           '<div class="site-settings-copy"><h3>Admin gallery</h3></div>' +
           '<div class="site-settings-control site-settings-control--stack">' +
-          '<label class="site-settings-toggle" for="site-settings-show-all-genes">' +
-          '<input id="site-settings-show-all-genes" type="checkbox"' +
-          (snapshot.iconoplasm.showAllGenes ? " checked" : "") +
-          ">" +
+          '<label class="site-settings-toggle site-settings-toggle--switch" for="site-settings-show-all-genes">' +
           '<span><span class="site-settings-toggle-title">Use classic full gallery</span>' +
           '<span class="site-settings-toggle-note">Admins can switch this browser between the personal Pokedex shelf and the old full-catalog gallery.</span></span>' +
+          '<span class="brd-switch brd-switch--settings">' +
+          '<input id="site-settings-show-all-genes" type="checkbox" role="switch"' +
+          (snapshot.iconoplasm.showAllGenes ? " checked" : "") +
+          ">" +
+          '<span class="brd-switch-slider" aria-hidden="true"></span>' +
+          "</span>" +
           "</label>" +
           "</div>" +
           "</div>"
@@ -527,7 +560,7 @@ import {
       '<div class="site-settings-row">' +
       '<div class="site-settings-copy"><h3>Storage</h3></div>' +
       '<div class="site-settings-control">' +
-      '<div class="site-settings-plain-value">Local to this browser.</div>' +
+      '<div class="site-settings-plain-value">Iconoplasm display settings are saved in this browser. Pathway map icon preference syncs to your account when signed in.</div>' +
       "</div>" +
       "</div>" +
       "</section>" +
@@ -537,6 +570,7 @@ import {
     wireSectionTracking(root)
 
     var cardVariantEl = document.getElementById("site-settings-iconoplasm-card-variant")
+    var introMapIconoplasmEl = document.getElementById("site-settings-intro-map-iconoplasm")
     var showAllGenesEl = document.getElementById("site-settings-show-all-genes")
     var imageApiProviderEl = document.getElementById("site-settings-image-api-provider")
     var imageApiKeyEl = document.getElementById("site-settings-image-api-key")
@@ -554,6 +588,7 @@ import {
     var savedComparableSnapshot = comparableSnapshot(currentSettingsSnapshot())
     var defaultComparableSnapshot = comparableSnapshot({
       iconoplasm: iconoplasmSettingsDefaults(),
+      introMapIconStyle: "hgnc",
     })
     var autosaveTimer = null
 
@@ -579,6 +614,8 @@ import {
           cardVariant: cardVariantEl && cardVariantEl.value,
           showAllGenes: showAllGenesEl ? showAllGenesEl.checked : snapshot.iconoplasm.showAllGenes,
         }),
+        introMapIconStyle:
+          introMapIconoplasmEl && introMapIconoplasmEl.checked ? "iconoplasm" : "hgnc",
       }
     }
 
@@ -593,25 +630,52 @@ import {
       setStatus(dirty ? "Unsaved." : "", dirty ? "dirty" : "", false)
     }
 
+    function saveAccountIconStyle(style) {
+      if (!currentUser) return Promise.resolve(true)
+      return fetchJson("/api/auth/preferences", {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify({ intro_map_icon_style: style }),
+      })
+        .then(function (payload) {
+          if (currentUser && payload && payload.intro_map_icon_style) {
+            currentUser.intro_map_icon_style = payload.intro_map_icon_style
+          }
+          return true
+        })
+        .catch(function () {
+          return false
+        })
+    }
+
     function saveIconoplasmDraft(options) {
       var opts = options || {}
       var draft = currentDraft()
       var iconoplasmOk = writeIconoplasmSettings(draft.iconoplasm)
-      if (!iconoplasmOk) {
+      var iconStyleOk = writeIntroMapIconStyle(draft.introMapIconStyle, "settings-page")
+      if (!iconoplasmOk || !iconStyleOk) {
         setStatus("Could not save in this browser.", "error", true)
         return false
       }
       savedComparableSnapshot = comparableSnapshot(currentSettingsSnapshot())
+      void saveAccountIconStyle(draft.introMapIconStyle).then(function (synced) {
+        if (!statusEl) return
+        if (!synced) {
+          setStatus("Saved in this browser; account sync failed.", "error", true)
+          return
+        }
+        setStatus(opts.auto ? "Autosaved." : "Saved.", "success", !opts.auto)
+        window.setTimeout(
+          function () {
+            if (!statusEl) return
+            if (statusEl.textContent !== "Saved." && statusEl.textContent !== "Autosaved.") return
+            statusEl.setAttribute("data-sticky", "false")
+            refreshDirtyState()
+          },
+          opts.auto ? 950 : 1600,
+        )
+      })
       setStatus(opts.auto ? "Autosaved." : "Saved.", "success", !opts.auto)
-      window.setTimeout(
-        function () {
-          if (!statusEl) return
-          if (statusEl.textContent !== "Saved." && statusEl.textContent !== "Autosaved.") return
-          statusEl.setAttribute("data-sticky", "false")
-          refreshDirtyState()
-        },
-        opts.auto ? 950 : 1600,
-      )
       refreshDirtyState()
       return true
     }
@@ -638,6 +702,7 @@ import {
     }
 
     bindDirtyTracking(cardVariantEl)
+    bindDirtyTracking(introMapIconoplasmEl)
     bindDirtyTracking(showAllGenesEl)
 
     function syncImageApiControls() {
@@ -795,10 +860,12 @@ import {
         var iconoplasmDefaults = iconoplasmSettingsDefaults()
         var iconoplasmOk = resetIconoplasmSettings()
         if (!iconoplasmOk) iconoplasmOk = writeIconoplasmSettings(iconoplasmDefaults)
-        if (!iconoplasmOk) {
+        var iconStyleOk = resetIntroMapIconStyle()
+        if (!iconoplasmOk || !iconStyleOk) {
           setStatus("Could not reset in this browser.", "error", true)
           return
         }
+        void saveAccountIconStyle("hgnc")
         render()
         var rerenderedStatus = document.getElementById("site-settings-status")
         if (rerenderedStatus) {
@@ -822,6 +889,9 @@ import {
       .then(function (user) {
         currentUser = user || null
         currentUserIsIconoAdmin = !!(currentUser && currentUser.is_admin)
+        if (currentUser && currentUser.intro_map_icon_style) {
+          writeIntroMapIconStyle(currentUser.intro_map_icon_style, "account-sync")
+        }
         return Promise.all([loadImageProviders(), loadUserEmulsion()]).then(render)
       })
       .catch(function () {

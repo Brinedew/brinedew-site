@@ -291,8 +291,18 @@ body.draft-unlocked .intro-stage.draft-locked {
   body.intro-has-stage .intro-stage-controls {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.55rem;
     flex-shrink: 0;
+  }
+
+  body.intro-has-stage .intro-stage-switch {
+    padding: 0.08rem 0.1rem;
+    color: inherit;
+  }
+
+  body.intro-has-stage .intro-stage-switch .brd-switch-label {
+    font-size: 0.74rem;
+    font-weight: 500;
   }
 
   body.intro-has-stage .intro-stage-pills {

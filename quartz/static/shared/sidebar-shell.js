@@ -1,4 +1,4 @@
-import { siteSettingsUrl } from "../site-preferences.js?v=822dd28d46b3a52d"
+import { siteSettingsUrl } from "../site-preferences.js?v=69a04a01d29695e4"
 
 export var COMMUNITY_URL = "https://discord.com/invite/kx8FVzUrpf"
 var SHARED_SESSION_PRESENCE_COOKIE = "brinedew_session_present"

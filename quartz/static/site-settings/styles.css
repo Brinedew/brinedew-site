@@ -148,7 +148,13 @@
   background: color-mix(in srgb, var(--light) 92%, transparent);
 }
 
-.site-settings-toggle input {
+.site-settings-toggle--switch {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  cursor: pointer;
+}
+
+.site-settings-toggle input:not([role="switch"]) {
   margin-top: 0.1rem;
   inline-size: 1rem;
   block-size: 1rem;

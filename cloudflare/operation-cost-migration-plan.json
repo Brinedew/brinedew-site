@@ -124,6 +124,14 @@
           "max": 30000
         }
       ]
+    },
+    "iconoplasm/0159_brinedew_user_preferences.sql": {
+      "online": true,
+      "prediction": {
+        "rows_read": 0,
+        "rows_written": 0,
+        "requests": 1
+      }
     }
   }
 }

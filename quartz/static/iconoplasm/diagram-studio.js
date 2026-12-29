@@ -1,4 +1,4 @@
-import { applyThemePreference, readEffectiveTheme } from "../site-preferences.js?v=822dd28d46b3a52d"
+import { applyThemePreference, readEffectiveTheme } from "../site-preferences.js?v=69a04a01d29695e4"
 import {
   COMPARTMENT_SHAPES,
   ICONOPLASM_DIAGRAM_LIMITS,

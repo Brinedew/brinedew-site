@@ -1,4 +1,4 @@
-import { readIconoplasmSettings } from "../site-preferences.js?v=822dd28d46b3a52d"
+import { readIconoplasmSettings } from "../site-preferences.js?v=69a04a01d29695e4"
 import {
   HOME_COLLECTION_ORDERS,
   normalizeDiscoveryEntries,
@@ -41,7 +41,7 @@ import {
   hasSharedSessionPresenceHint,
   mountSidebarStack,
   wireSharedUserPanel,
-} from "../shared/sidebar-shell.js?v=fde7f9f203abe6fd"
+} from "../shared/sidebar-shell.js?v=13aa76fac7a22ee8"
 import "./vendor/img-comparison-slider.js?v=bcbd959b739597fb"
 import {
   closeDialog,
@@ -13780,7 +13780,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   var diagramStudioRenders = 0
   function loadDiagramStudio() {
     if (!diagramStudioPromise) {
-      diagramStudioPromise = import("./diagram-studio.js?v=f05fd710f688bce2").then(
+      diagramStudioPromise = import("./diagram-studio.js?v=e8d36403612f5a43").then(
         function (module) {
           diagramStudio = module
           return module

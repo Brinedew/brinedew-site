@@ -34,6 +34,39 @@ export const SHARED_SESSION_PRESENCE_COOKIE = "brinedew_session_present"
 export const PERSISTENT_SESSION_MAX_AGE_SECONDS = SESSION_MAX_AGE_SECONDS
 const SHARED_SESSION_MAX_AGE_SECONDS = PERSISTENT_SESSION_MAX_AGE_SECONDS
 const OAUTH_HANDSHAKE_SECONDS = 600
+const INTRO_MAP_ICON_STYLES = new Set(["hgnc", "iconoplasm"])
+
+export function normalizeIntroMapIconStyle(value) {
+  const normalized = String(value || "")
+    .trim()
+    .toLowerCase()
+  return normalized === "iconoplasm" ? "iconoplasm" : "hgnc"
+}
+
+function parseStrictIntroMapIconStyle(value) {
+  if (typeof value !== "string") return null
+  const normalized = value.trim().toLowerCase()
+  return INTRO_MAP_ICON_STYLES.has(normalized) ? normalized : null
+}
+
+async function readUserIntroMapIconStyle(env, accountId) {
+  const id = String(accountId || "").trim()
+  if (!id || !env?.ICONOPLASM_DB?.prepare) return null
+  try {
+    const row = await env.ICONOPLASM_DB.prepare(
+      "SELECT intro_map_icon_style FROM brinedew_user_preferences WHERE account_id = ?",
+    )
+      .bind(id)
+      .first()
+    if (!row) return "hgnc"
+    return normalizeIntroMapIconStyle(row.intro_map_icon_style)
+  } catch (error) {
+    console.warn("User preference read unavailable", {
+      error: error?.message || String(error || "unknown"),
+    })
+    return null
+  }
+}
 
 function oauthAuthorityUnavailableResponse({ oauthCookieName, cookieDomainAttr }) {
   const retryAfter = secondsUntilCloudflareDailyReset()
@@ -574,6 +607,9 @@ export async function handleCallback(request, env) {
     return oauthAuthorityUnavailableResponse({ oauthCookieName, cookieDomainAttr })
   }
 
+  const savedIntroMapIconStyle =
+    (await readUserIntroMapIconStyle(env, accountIdentity.account_id)) || "hgnc"
+
   const sealedSession = await sealSession(env, {
     sid: crypto.randomUUID(),
     user_id: user.id,
@@ -583,6 +619,7 @@ export async function handleCallback(request, env) {
     avatar_url: toClientAvatarUrl(avatarUrl),
     tier: tier,
     leaderboard_opt_in: leaderboardOptIn === 1,
+    intro_map_icon_style: savedIntroMapIconStyle,
     is_guild_member: isMember,
     account_checked_at: now,
     roles_checked_at: now,
@@ -692,8 +729,14 @@ export async function handleMe(request, env) {
       session.is_guild_member = roles.isMember
       session.roles_checked_at = Date.now()
     }
+    const savedIconStyle = await readUserIntroMapIconStyle(env, session.account_id)
+    if (savedIconStyle) session.intro_map_icon_style = savedIconStyle
+  } else if (!session.intro_map_icon_style) {
+    const savedIconStyle = await readUserIntroMapIconStyle(env, session.account_id)
+    if (savedIconStyle) session.intro_map_icon_style = savedIconStyle
   }
   const tier = session.tier
+  const introMapIconStyle = normalizeIntroMapIconStyle(session.intro_map_icon_style)
 
   const adminUserId = String(env.ADMIN_DISCORD_USER_ID || "").trim()
 
@@ -714,6 +757,7 @@ export async function handleMe(request, env) {
         avatar_url: toClientAvatarUrl(session.avatar_url) || session.avatar_url || null,
         tier,
         leaderboard_opt_in: Boolean(session.leaderboard_opt_in),
+        intro_map_icon_style: introMapIconStyle,
         is_guild_member: session.is_guild_member,
         is_admin: adminUserId.length > 0 && session.user_id === adminUserId,
         discord_authorization_status: "active",
@@ -721,6 +765,63 @@ export async function handleMe(request, env) {
     },
     { headers },
   )
+}
+
+/**
+ * POST /api/auth/preferences
+ * Persist per-account site preferences (currently intro_map_icon_style).
+ */
+export async function handleUpdatePreferences(request, env) {
+  const resolved = await resolveAuthenticatedSession(request, env)
+  if (!resolved.ok) return resolved.response
+  const session = { ...resolved.session }
+  const accountId = String(session.account_id || "").trim()
+  if (!accountId) {
+    return Response.json({ error: "Account identity missing" }, { status: 403 })
+  }
+
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return Response.json({ error: "Invalid JSON" }, { status: 400 })
+  }
+
+  const iconStyle = parseStrictIntroMapIconStyle(body?.intro_map_icon_style)
+  if (!iconStyle) {
+    return Response.json(
+      { error: "intro_map_icon_style must be 'hgnc' or 'iconoplasm'" },
+      { status: 400 },
+    )
+  }
+
+  const now = Date.now()
+  try {
+    await env.ICONOPLASM_DB.prepare(
+      `INSERT INTO brinedew_user_preferences (account_id, intro_map_icon_style, updated_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(account_id) DO UPDATE SET
+         intro_map_icon_style = excluded.intro_map_icon_style,
+         updated_at = excluded.updated_at`,
+    )
+      .bind(accountId, iconStyle, now)
+      .run()
+  } catch (error) {
+    if (isD1DailyRowLimitError(error)) {
+      return sessionAuthorityUnavailableResponse({ dailyLimit: true })
+    }
+    console.error("Failed to update user preferences:", error)
+    return Response.json({ error: "Failed to save preferences" }, { status: 500 })
+  }
+
+  session.intro_map_icon_style = iconStyle
+  const url = new URL(request.url)
+  const cookieDomain = getSharedCookieDomain(url.hostname)
+  const headers = new Headers()
+  headers.append("Set-Cookie", sessionCookie(await sealSession(env, session), { cookieDomain }))
+  headers.append("Set-Cookie", sharedSessionPresenceCookie({ present: true, cookieDomain }))
+  headers.set("Cache-Control", "no-store")
+  return Response.json({ success: true, intro_map_icon_style: iconStyle }, { headers })
 }
 
 /**

@@ -10,6 +10,55 @@
 ;(function () {
   var SVG_NS = "http://www.w3.org/2000/svg"
   var ICONOPLASM_GENE_BASE = "https://iconoplasm.brinedew.bio/gene/"
+  var ICON_STYLE_COOKIE_KEY = "brinedew_intro_map_icon_style"
+  var ICON_STYLE_STORAGE_KEY = "brinedew.introMap.iconStyle.v1"
+
+  function readCookie(name) {
+    try {
+      var parts = String(document.cookie || "").split(/;\s*/)
+      for (var i = 0; i < parts.length; i++) {
+        var idx = parts[i].indexOf("=")
+        if (idx >= 0 && parts[i].slice(0, idx) === name) {
+          return decodeURIComponent(parts[i].slice(idx + 1))
+        }
+      }
+    } catch (e) {}
+    return ""
+  }
+
+  function normalizeIconStyle(val) {
+    return String(val || "")
+      .trim()
+      .toLowerCase() === "iconoplasm"
+      ? "iconoplasm"
+      : "hgnc"
+  }
+
+  function readSavedIconStyle() {
+    var cookieVal = readCookie(ICON_STYLE_COOKIE_KEY)
+    if (cookieVal) return normalizeIconStyle(cookieVal)
+    try {
+      var stored = localStorage.getItem(ICON_STYLE_STORAGE_KEY)
+      if (stored) return normalizeIconStyle(stored)
+    } catch (e) {}
+    return "hgnc"
+  }
+
+  function writeSavedIconStyle(style) {
+    var next = normalizeIconStyle(style)
+    try {
+      localStorage.setItem(ICON_STYLE_STORAGE_KEY, next)
+    } catch (e) {}
+    try {
+      var host = String(location.hostname || "").toLowerCase()
+      var base = ICON_STYLE_COOKIE_KEY + "=" + encodeURIComponent(next) + "; Path=/; SameSite=Lax; Max-Age=31536000"
+      document.cookie = base
+      if (host === "brinedew.bio" || host.endsWith(".brinedew.bio")) {
+        document.cookie = base + "; Domain=.brinedew.bio"
+      }
+    } catch (e) {}
+    return next
+  }
 
   var isEmbedded = false
   try {
@@ -36,8 +85,8 @@
   function wireSvg(svg, mapId) {
     var tooltip = document.getElementById("im-tooltip")
     var topTitle = document.getElementById("im-topbar-title")
-    var btnHgnc = document.getElementById("im-btn-hgnc")
-    var btnFocus = document.getElementById("im-btn-focus")
+    var inputIconoplasm = document.getElementById("im-btn-iconoplasm")
+    var inputFocus = document.getElementById("im-btn-focus")
 
     var title = svg.getAttribute("data-title") || svg.getAttribute("aria-label") || "Pathway Map"
     var maxChapter = Number(svg.getAttribute("data-max-chapter") || "99")
@@ -195,17 +244,17 @@
       eg.addEventListener("mouseleave", clearHover)
     })
 
-    // Progressive chapter masking (0px shift)
+    // Progressive chapter masking (0px shift); default is HGNC symbol icons
     var currentChapter = maxChapter
-    var hgncMode = false
+    var hgncMode = true
     var focusMode = true
 
     function syncOptionClasses() {
       document.documentElement.classList.toggle("im-hgnc", hgncMode)
       var showFocus = focusMode && currentChapter <= maxChapter
       document.documentElement.classList.toggle("im-focus", showFocus)
-      if (btnHgnc) btnHgnc.setAttribute("aria-pressed", hgncMode ? "true" : "false")
-      if (btnFocus) btnFocus.setAttribute("aria-pressed", focusMode ? "true" : "false")
+      if (inputIconoplasm) inputIconoplasm.checked = !hgncMode
+      if (inputFocus) inputFocus.checked = focusMode
     }
 
     function applyChapter(ch, opts) {
@@ -249,15 +298,31 @@
       syncOptionClasses()
     }
 
-    if (btnHgnc) {
-      btnHgnc.addEventListener("click", function () {
-        hgncMode = !hgncMode
+    if (inputIconoplasm) {
+      inputIconoplasm.addEventListener("change", function () {
+        hgncMode = !inputIconoplasm.checked
+        var savedStyle = writeSavedIconStyle(hgncMode ? "hgnc" : "iconoplasm")
         syncOptionClasses()
+        if (isEmbedded) {
+          try {
+            window.parent.postMessage(
+              { type: "intro-map-icon-style", style: savedStyle },
+              window.location.origin,
+            )
+          } catch (e) {}
+        } else if (readCookie("brinedew_session_present") === "1") {
+          fetch("/api/auth/preferences", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ intro_map_icon_style: savedStyle }),
+          }).catch(function () {})
+        }
       })
     }
-    if (btnFocus) {
-      btnFocus.addEventListener("click", function () {
-        focusMode = !focusMode
+    if (inputFocus) {
+      inputFocus.addEventListener("change", function () {
+        focusMode = Boolean(inputFocus.checked)
         syncOptionClasses()
       })
     }
@@ -275,9 +340,16 @@
     })
 
     var initCh = params.get("chapter")
+    var initHgncParam = params.get("hgnc")
+    var initHgnc =
+      initHgncParam === "1"
+        ? true
+        : initHgncParam === "0"
+          ? false
+          : readSavedIconStyle() === "hgnc"
     applyChapter(initCh ? Number(initCh) : maxChapter, {
       instant: true,
-      hgnc: params.get("hgnc") === "1",
+      hgnc: initHgnc,
       focus: params.get("focus") !== "0",
     })
 

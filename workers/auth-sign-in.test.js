@@ -12,6 +12,7 @@ import {
   handleLogin,
   handleLogout,
   handleMe,
+  handleUpdatePreferences,
 } from "./auth.js"
 import { ACCOUNT_RECHECK_MS, readSession } from "./lib/sealed-session.js"
 import { TEST_SESSION_SECRET } from "./test-helpers/sealed-session-cookie.js"
@@ -162,6 +163,12 @@ function revocationDb() {
   database.exec(
     readFileSync(
       new URL("../migrations-iconoplasm/0118_auth_session_revocations.sql", import.meta.url),
+      "utf8",
+    ),
+  )
+  database.exec(
+    readFileSync(
+      new URL("../migrations-iconoplasm/0159_brinedew_user_preferences.sql", import.meta.url),
       "utf8",
     ),
   )
@@ -619,4 +626,65 @@ test("a failed auth request is reported to Sentry without cookies, tokens, addre
   }
   const event = JSON.parse(envelopes[0].body.split("\n")[2])
   assert.equal(event.request.url, "https://brinedew.bio/api/auth/me")
+})
+
+test("intro_map_icon_style defaults to hgnc, persists per account via POST /api/auth/preferences, and rejects guests or invalid values", async (t) => {
+  const env = createEnv()
+  const guest = await worker.fetch(
+    new Request("https://brinedew.bio/api/auth/preferences", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ intro_map_icon_style: "iconoplasm" }),
+    }),
+    env,
+    { waitUntil() {} },
+  )
+  assert.equal(guest.status, 401)
+
+  const { cookie } = await signIn(t, env)
+  const initialMe = await (
+    await handleMe(withCookie("https://brinedew.bio/api/auth/me", cookie), env)
+  ).json()
+  assert.equal(initialMe.user.intro_map_icon_style, "hgnc")
+
+  const bad = await handleUpdatePreferences(
+    new Request("https://brinedew.bio/api/auth/preferences", {
+      method: "POST",
+      headers: { Cookie: cookie, "Content-Type": "application/json" },
+      body: JSON.stringify({ intro_map_icon_style: "sprites" }),
+    }),
+    env,
+  )
+  assert.equal(bad.status, 400)
+
+  const updated = await worker.fetch(
+    new Request("https://brinedew.bio/api/auth/preferences", {
+      method: "POST",
+      headers: { Cookie: cookie, "Content-Type": "application/json" },
+      body: JSON.stringify({ intro_map_icon_style: "iconoplasm" }),
+    }),
+    env,
+    { waitUntil() {} },
+  )
+  assert.equal(updated.status, 200)
+  assert.deepEqual(await updated.json(), {
+    success: true,
+    intro_map_icon_style: "iconoplasm",
+  })
+
+  const resealed = updated.headers
+    .getSetCookie()
+    .find((line) => line.startsWith("session="))
+    .split(";")[0]
+  const afterMe = await (
+    await handleMe(withCookie("https://brinedew.bio/api/auth/me", resealed), env)
+  ).json()
+  assert.equal(afterMe.user.intro_map_icon_style, "iconoplasm")
+
+  // Verify persistence in D1 across a fresh sign-in re-read past ROLE_VERIFY_TTL
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() + ACCOUNT_RECHECK_MS + 1000 })
+  const freshMe = await (
+    await handleMe(withCookie("https://brinedew.bio/api/auth/me", cookie), env)
+  ).json()
+  assert.equal(freshMe.user.intro_map_icon_style, "iconoplasm")
 })

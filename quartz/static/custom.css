@@ -2578,4 +2578,109 @@
     font-style: italic;
     margin-top: 1.25rem;
   }
+
+  /* Shared site-wide pill toggle switch (matches GeneGuessr .pg-auth-switch) */
+  .brd-switch-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1.2;
+  }
+
+  .brd-switch-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .brd-switch {
+    --brd-switch-w: 36px;
+    --brd-switch-h: 20px;
+    --brd-switch-b: 1px;
+    --brd-switch-thumb: 14px;
+    --brd-switch-inset-x: 2px;
+    --brd-switch-inset-y: calc(
+      (var(--brd-switch-h) - var(--brd-switch-thumb)) / 2 - var(--brd-switch-b)
+    );
+    --brd-switch-travel: calc(
+      var(--brd-switch-w) - (var(--brd-switch-b) * 2) - var(--brd-switch-thumb) -
+        (var(--brd-switch-inset-x) * 2)
+    );
+    position: relative;
+    display: inline-flex;
+    width: var(--brd-switch-w);
+    height: var(--brd-switch-h);
+    flex-shrink: 0;
+  }
+
+  .brd-switch--settings {
+    --brd-switch-w: 44px;
+    --brd-switch-h: 24px;
+    --brd-switch-thumb: 16px;
+    --brd-switch-inset-x: 3px;
+  }
+
+  .brd-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+  }
+
+  .brd-switch-slider {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: var(--brd-switch-w);
+    height: var(--brd-switch-h);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ui-border, #cbd5e1) 90%, var(--ui-bg, #f1f5f9));
+    border: var(--brd-switch-b) solid color-mix(in srgb, var(--ui-border, #cbd5e1) 80%, transparent);
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .brd-switch-slider::before {
+    content: "";
+    position: absolute;
+    top: var(--brd-switch-inset-y);
+    left: var(--brd-switch-inset-x);
+    width: var(--brd-switch-thumb);
+    height: var(--brd-switch-thumb);
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--light, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--ui-border, #cbd5e1) 75%, transparent);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      background 0.18s ease;
+  }
+
+  .brd-switch input:checked + .brd-switch-slider {
+    background: var(--accent, var(--secondary, #0f766e));
+    border-color: var(--accent, var(--secondary, #0f766e));
+  }
+
+  .brd-switch input:checked + .brd-switch-slider::before {
+    transform: translateX(var(--brd-switch-travel));
+  }
+
+  .brd-switch input:focus-visible + .brd-switch-slider {
+    outline: 2px solid var(--accent, var(--secondary, #0f766e));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brd-switch-slider,
+    .brd-switch-slider::before {
+      transition: none;
+    }
+  }
 }
+

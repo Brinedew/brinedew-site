@@ -5,7 +5,7 @@ import {
   hasSharedSessionPresenceHint,
   mountSidebarStack,
   wireSharedUserPanel,
-} from "../shared/sidebar-shell.js?v=fde7f9f203abe6fd"
+} from "../shared/sidebar-shell.js?v=13aa76fac7a22ee8"
 import {
   ANONYMOUS_PDB_HEADER,
   StructureTooLargeError,

@@ -6,8 +6,12 @@ var READER_MODE_COOKIE_KEY = "brinedew_reader_mode"
 var ICONOPLASM_LAYOUT_COOKIE_KEY = "brinedew_icono_layout"
 var ICONOPLASM_CARD_VARIANT_COOKIE_KEY = "brinedew_icono_card_variant"
 var ICONOPLASM_SHOW_ALL_GENES_COOKIE_KEY = "brinedew_icono_show_all_genes"
+var INTRO_MAP_ICON_STYLE_STORAGE_KEY = "brinedew.introMap.iconStyle.v1"
+var INTRO_MAP_ICON_STYLE_COOKIE_KEY = "brinedew_intro_map_icon_style"
+var INTRO_MAP_ICON_STYLE_CHANGE_EVENT = "intromapiconstylechange"
+var INTRO_MAP_DEFAULT_ICON_STYLE = "hgnc"
 var ICONOPLASM_SHARED_BRIDGE_CHANNEL = "brinedew-site-preferences-bridge"
-var ICONOPLASM_SHARED_BRIDGE_PATH = "/static/site-preferences/bridge.html?v=20260509a"
+var ICONOPLASM_SHARED_BRIDGE_PATH = "/static/site-preferences/bridge.html?v=20261229a"
 var ICONOPLASM_SHARED_REQUEST_TIMEOUT_MS = 4000
 var ICONOPLASM_SETTINGS_CHANGE_EVENT = "iconoplasmsettingschange"
 var ICONOPLASM_DEFAULT_SETTINGS = {
@@ -664,6 +668,53 @@ export function startSharedIconoplasmSettingsAutoSync() {
       syncIconoplasmSettingsFromSharedHints("visible-poll")
     }
   }, 1000)
+}
+
+export function normalizeIntroMapIconStyle(style) {
+  return String(style || "")
+    .trim()
+    .toLowerCase() === "iconoplasm"
+    ? "iconoplasm"
+    : INTRO_MAP_DEFAULT_ICON_STYLE
+}
+
+export function readIntroMapIconStyle() {
+  var shared = readCookieValue(INTRO_MAP_ICON_STYLE_COOKIE_KEY)
+  if (shared) return normalizeIntroMapIconStyle(shared)
+  var stored = readStringStorage(INTRO_MAP_ICON_STYLE_STORAGE_KEY)
+  if (stored) return normalizeIntroMapIconStyle(stored)
+  return INTRO_MAP_DEFAULT_ICON_STYLE
+}
+
+export function writeIntroMapIconStyle(style, source) {
+  var nextStyle = normalizeIntroMapIconStyle(style)
+  var prevStyle = readIntroMapIconStyle()
+  var okStorage = writeStringStorage(INTRO_MAP_ICON_STYLE_STORAGE_KEY, nextStyle)
+  var okCookie = writeCookieValue(INTRO_MAP_ICON_STYLE_COOKIE_KEY, nextStyle)
+  if (
+    prevStyle !== nextStyle &&
+    typeof document !== "undefined" &&
+    document.dispatchEvent &&
+    typeof CustomEvent === "function"
+  ) {
+    document.dispatchEvent(
+      new CustomEvent(INTRO_MAP_ICON_STYLE_CHANGE_EVENT, {
+        detail: { style: nextStyle, source: String(source || "local-write") },
+      }),
+    )
+  }
+  if (shouldUseSharedSettingsBridge()) {
+    void requestSharedIconoplasmSettings("writeIntroMapIconStyle", { style: nextStyle }).catch(
+      function () {
+        return null
+      },
+    )
+  }
+  return okStorage && okCookie
+}
+
+export function resetIntroMapIconStyle() {
+  return writeIntroMapIconStyle(INTRO_MAP_DEFAULT_ICON_STYLE, "reset")
 }
 
 export function siteSettingsUrl() {
