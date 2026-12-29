@@ -54,8 +54,7 @@
       "height": 1332,
       "color": "#1e4976",
       "fill": "#f3f7fd",
-      "label_align": "right",
-      "label_override": true
+      "label_align": "center"
     },
     {
       "id": "comp-terr-4",
@@ -783,7 +782,7 @@
       "id": "molecule-arrest-genes",
       "type": "molecule",
       "label": "Arrest genes",
-      "x": 98,
+      "x": 112,
       "y": 1018,
       "width": 144,
       "height": 38,

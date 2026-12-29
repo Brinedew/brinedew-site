@@ -17,6 +17,7 @@
     "sync:iconoplasm-shared": "node ./scripts/sync-iconoplasm-shared.mjs",
     "sync:iconoplasm-extension": "node ./scripts/sync-iconoplasm-shared.mjs --extension-only",
     "sync:intro-map-portraits": "node ./scripts/sync-intro-map-portraits.mjs",
+    "sync:anki-maps": "node ./scripts/sync-anki-maps.mjs",
     "build:intro-map": "node ./scripts/build-intro-map.mjs",
     "lint:intro-map": "node ./scripts/lint-intro-map.mjs",
     "render:intro-map-svgs": "node ./scripts/render-masked-svgs.mjs",

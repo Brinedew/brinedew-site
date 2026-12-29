@@ -8,11 +8,11 @@
     .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
   </style>
   <defs>
-    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#0f766e"/></marker>
+    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#0f766e"/></marker>
     <marker id="im-bar-0f766e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-2858a8" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#2858a8"/></marker>
+    <marker id="im-arr-2858a8" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#2858a8"/></marker>
     <marker id="im-bar-2858a8" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#2858a8" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-c44d5b" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c44d5b"/></marker>
+    <marker id="im-arr-c44d5b" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#c44d5b"/></marker>
     <marker id="im-bar-c44d5b" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c44d5b" stroke-width="2.4" stroke-linecap="round"/></marker>
     <clipPath id="im-clip-0"><rect x="37.0" y="62.0" width="90" height="120" rx="3"/></clipPath>
     <clipPath id="im-clip-1"><rect x="175.0" y="62.0" width="90" height="120" rx="3"/></clipPath>
@@ -45,7 +45,7 @@
   </defs>
   <g class="im-bg-layer">
     <rect x="14" y="14" width="510" height="1408" rx="12" fill="#f3faf8"/>
-    <text x="28" y="37" class="im-col-label" fill="#0f766e" text-anchor="start">OUTGROWTH</text>
+    <text x="269" y="37" class="im-col-label" fill="#0f766e" text-anchor="middle">OUTGROWTH</text>
     <rect x="538" y="14" width="508" height="1408" rx="12" fill="#fdf5f3"/>
     <text data-label-override="true" x="1032" y="37" class="im-col-label" fill="#b8432b" text-anchor="end">RESTRAINT &amp; NEPHRON</text>
   </g>
@@ -67,167 +67,167 @@
   </g>
   <g class="im-edge-layer">
     <text x="28" y="51" class="im-comp-label" text-anchor="start">MESENCHYME NUCLEUS</text>
-    <text x="28" y="304" class="im-comp-label" text-anchor="start">MESENCHYME NUCLEUS</text>
+    <text x="28" y="305" class="im-comp-label" text-anchor="start">MESENCHYME NUCLEUS</text>
     <text data-label-override="true" x="548" y="327" class="im-comp-label" text-anchor="start">EXTRACELLULAR / MESENCHYME</text>
     <text data-label-override="true" x="226" y="760" class="im-comp-label" text-anchor="start">EXTRACELLULAR / MESENCHYME</text>
     <text data-label-override="true" x="242" y="791" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE MEMBRANE</text>
-    <text x="28" y="1224" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE MEMBRANE</text>
-    <text x="28" y="1247" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE NUCLEUS</text>
+    <text x="28" y="1225" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE MEMBRANE</text>
+    <text x="28" y="1249" class="im-comp-label" text-anchor="start">DUCT &amp; VESICLE NUCLEUS</text>
     <g class="im-edge" data-from="ETV4" data-to="SPRY1" data-kind="activate" data-tip="ETV4 induces transcription of the cytoplasmic brake SPRY1.">
-      <path class="im-edge-hit" d="M 217 1079.6 L 251.2 1079.6 L 384.5 1079.6 Q 428.5 1079.6 461.2 1050.2 L 474.2 1038.4 Q 506.9 1009 511.5 965.2 L 514.8 933.5 Q 517.3 909.6 541.3 909.6 L 553 909.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 217 1079.6 L 251.2 1079.6 L 384.5 1079.6 Q 428.5 1079.6 461.2 1050.2 L 474.2 1038.4 Q 506.9 1009 511.5 965.2 L 514.8 933.5 Q 517.3 909.6 541.3 909.6 L 553 909.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 217 1079.6 L 257.2 1079.6 L 384.5 1079.6 Q 428.5 1079.6 460.7 1049.6 L 472.2 1038.8 Q 504.4 1008.8 507.5 964.9 L 509.2 939.5 Q 511.3 909.6 541.3 909.6 L 553 909.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 217 1079.6 L 257.2 1079.6 L 384.5 1079.6 Q 428.5 1079.6 460.7 1049.6 L 472.2 1038.8 Q 504.4 1008.8 507.5 964.9 L 509.2 939.5 Q 511.3 909.6 541.3 909.6 L 553 909.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-bud-genes" data-to="RET" data-kind="activate" data-tip="Active Bud genes boost RET transcription inside tip cells to drive bifurcation.">
       <path class="im-edge-hit" d="M 376 1108 L 376 1097.8 Q 376 1089.6 384.2 1089.6 L 445 1089.6 Q 475 1089.6 475 1059.6 L 475 829 Q 475 799 445 799 L 376 799 L 376 810" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 475 1044.6 L 475 1030.6" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 376 1108 L 376 1097.8 Q 376 1089.6 384.2 1089.6 L 445 1089.6 Q 475 1089.6 475 1059.6 L 475 829 Q 475 799 445 799 L 376 799 L 376 810" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-halo" d="M 475 1043.1 L 475 1029.1" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 376 1108 L 376 1097.8 Q 376 1089.6 384.2 1089.6 L 445 1089.6 Q 475 1089.6 475 1059.6 L 475 829 Q 475 799 445 799 L 376 799 L 376 810" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-bud-genes" data-to="WNT11" data-kind="activate" data-tip="Bud genes turn on WNT11 in the advancing tip to sustain the mesenchyme cap.">
       <path class="im-edge-hit" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431 768 L 391.5 768 Q 361.5 768 361.5 738 L 361.5 710" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 461 1057.4 L 461 1043.4" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 461 1056.3 L 461 1042.3" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 461 1093.5 L 461 1079.5" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 461 809.1 L 461 795.1" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431 768 L 391.5 768 Q 361.5 768 361.5 738 L 361.5 710" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 436 1121 L 446.2 1121 Q 461 1121 461 1106.2 L 461 798 Q 461 768 431 768 L 391.5 768 Q 361.5 768 361.5 738 L 361.5 710" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="HOXA11" data-to="molecule-node-gdnf-enhancer" data-kind="activate" data-tip="HOXA11 marks the posterior axial band and docks on the GDNF enhancer.">
-      <path class="im-edge-hit" d="M 122.5 188 L 122.5 222.2 L 122.5 244.2 Q 122.5 257 135.3 257 L 147 257" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 122.5 188 L 122.5 222.2 L 122.5 244.2 Q 122.5 257 135.3 257 L 147 257" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 122.5 188 L 122.5 244.2 Q 122.5 257 135.3 257 L 147 257" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 122.5 188 L 122.5 244.2 Q 122.5 257 135.3 257 L 147 257" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PAX2" data-to="molecule-node-gdnf-enhancer" data-kind="activate" data-tip="PAX2 marks the kidney-lineage strip and binds the GDNF enhancer.">
       <path class="im-edge-hit" d="M 195.8 188 L 195.8 244" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 195.8 188 L 195.8 244" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 195.8 188 L 195.8 244" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="EYA1" data-to="molecule-node-gdnf-enhancer" data-kind="activate" data-tip="EYA1 bridges HOXA11 and PAX2 into an active complex on the GDNF enhancer.">
-      <path class="im-edge-hit" d="M 317.5 188 L 317.5 222.2 L 317.5 244.2 Q 317.5 257 304.7 257 L 293 257" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 317.5 188 L 317.5 222.2 L 317.5 244.2 Q 317.5 257 304.7 257 L 293 257" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 317.5 188 L 317.5 244.2 Q 317.5 257 304.7 257 L 293 257" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 317.5 188 L 317.5 244.2 Q 317.5 257 304.7 257 L 293 257" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-gdnf-enhancer" data-to="GDNF" data-kind="activate" data-tip="The assembled enhancer fires initial caudal GDNF transcription.">
       <path class="im-edge-hit" d="M 220 288 L 220 354" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 220 288 L 220 354" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 220 288 L 220 354" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FGF10" data-to="FGFR2" data-kind="activate" data-tip="FGF10 binds parallel receptor FGFR2 on the bud membrane.">
-      <path class="im-edge-hit" d="M 31 470.4 L 20.8 470.4 Q 20 470.4 20 471.2 L 20 825.6 L 31 825.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 31 470.4 L 20.8 470.4 Q 20 470.4 20 471.2 L 20 825.6 L 31 825.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 31 470.4 L 20.8 470.4 Q 4 470.4 4 487.2 L 4 810.3 Q 4 825.6 19.3 825.6 L 31 825.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 31 470.4 L 20.8 470.4 Q 4 470.4 4 487.2 L 4 810.3 Q 4 825.6 19.3 825.6 L 31 825.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="GDNF" data-to="GFRA1" data-kind="activate" data-tip="GDNF diffuses across the gap to bind membrane-tethered GFRA1.">
       <path class="im-edge-hit" d="M 195.8 486 L 195.8 810" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 195.8 486 L 195.8 810" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 195.8 486 L 195.8 810" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="GFRA1" data-to="RET" data-kind="activate" data-tip="GDNF-bound GFRA1 dimerizes and activates RET.">
       <path class="im-edge-hit" d="M 271 876 L 325 876" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 271 876 L 325 876" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 271 876 L 325 876" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="RET" data-to="molecule-node-kinase-relay" data-kind="activate" data-tip="Active RET fires the intracellular Kinase relay.">
       <path class="im-edge-hit" d="M 355.6 942 L 355.6 982" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 355.6 942 L 355.6 982" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 355.6 942 L 355.6 982" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FGFR2" data-to="molecule-node-kinase-relay" data-kind="activate" data-tip="FGFR2 feeds into the same shared Kinase relay as RET.">
-      <path class="im-edge-hit" d="M 133 926.4 L 143.2 926.4 Q 151 926.4 151 934.2 L 151 965 Q 151 995 181 995 L 312 995" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 133 926.4 L 143.2 926.4 Q 151 926.4 151 934.2 L 151 965 Q 151 995 181 995 L 312 995" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 133 926.4 L 143.2 926.4 Q 163 926.4 163 946.2 L 163 965 Q 163 995 193 995 L 270.3 995 L 312 995" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 133 926.4 L 143.2 926.4 Q 163 926.4 163 946.2 L 163 965 Q 163 995 193 995 L 270.3 995 L 312 995" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-kinase-relay" data-to="ETV4" data-kind="activate" data-tip="The Kinase relay enters the duct nucleus to activate ETV4.">
-      <path class="im-edge-hit" d="M 343.5 1026 L 343.5 1036.2 Q 343.5 1045 334.7 1045 L 211.1 1045 Q 203.8 1045 203.8 1052.3 L 203.8 1064" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 343.5 1026 L 343.5 1036.2 Q 343.5 1045 334.7 1045 L 211.1 1045 Q 203.8 1045 203.8 1052.3 L 203.8 1064" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 343.5 1026 L 343.5 1036.2 Q 343.5 1037 342.7 1037 L 219.1 1037 Q 203.8 1037 203.8 1052.3 L 203.8 1064" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 343.5 1026 L 343.5 1036.2 Q 343.5 1037 342.7 1037 L 219.1 1037 Q 203.8 1037 203.8 1052.3 L 203.8 1064" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="ETV4" data-to="molecule-node-bud-genes" data-kind="activate" data-tip="ETV4 turns on Bud genes inside the advancing tip nucleus.">
-      <path class="im-edge-hit" d="M 217 1097 L 251.2 1097 L 345.8 1097 L 345.8 1108" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 217 1097 L 251.2 1097 L 345.8 1097 L 345.8 1108" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 217 1130 L 246.8 1130 Q 266.5 1130 266.5 1110.3 L 266.5 1108.7 Q 266.5 1089 286.2 1089 L 338.5 1089 Q 345.8 1089 345.8 1096.3 L 345.8 1108" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 217 1130 L 246.8 1130 Q 266.5 1130 266.5 1110.3 L 266.5 1108.7 Q 266.5 1089 286.2 1089 L 338.5 1089 Q 345.8 1089 345.8 1096.3 L 345.8 1108" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SPRY1" data-to="molecule-node-kinase-relay" data-kind="inhibit" data-tip="SPRY1 dampens the shared Kinase relay downstream of RET and FGFR2.">
       <path class="im-edge-hit" d="M 553 926.4 L 519.5 926.4 Q 489.5 926.4 489.5 956.4 L 489.5 965 Q 489.5 995 459.5 995 L 440 995" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 523.2 926.3 L 509.2 926.8" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 518.8 926.1 L 504.9 927.8" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 481.3 989.2 L 468.7 995.2" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 468 994.7 L 454 995.2" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 553 926.4 L 519.5 926.4 Q 489.5 926.4 489.5 956.4 L 489.5 965 Q 489.5 995 459.5 995 L 440 995" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c44d5b)"/>
+      <path class="im-edge-path" d="M 553 926.4 L 519.5 926.4 Q 489.5 926.4 489.5 956.4 L 489.5 965 Q 489.5 995 459.5 995 L 440 995" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="WNT11" data-to="molecule-node-cap-relay" data-kind="activate" data-tip="Tip-secreted WNT11 reinforces the mesenchyme Cap relay.">
-      <path class="im-edge-hit" d="M 358.8 578 L 358.8 567.8 Q 358.8 564 362.6 564 L 415 564 Q 445 564 445 534 L 445 344.4 L 434 344.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 358.8 578 L 358.8 567.8 Q 358.8 564 362.6 564 L 415 564 Q 445 564 445 534 L 445 344.4 L 434 344.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 358.8 578 L 358.8 567.8 Q 358.8 552 374.6 552 L 431 552 Q 461 552 461 522 L 461 359.7 Q 461 344.4 445.7 344.4 L 434 344.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 358.8 578 L 358.8 567.8 Q 358.8 552 374.6 552 L 431 552 Q 461 552 461 522 L 461 359.7 Q 461 344.4 445.7 344.4 L 434 344.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="NPNT" data-to="ITGA8" data-kind="activate" data-tip="Basement-membrane NPNT on the bud wall physically binds mesenchyme ITGA8.">
-      <path class="im-edge-hit" d="M 165.8 578 L 165.8 567.8 Q 165.8 543.8 189.3 539 L 265.8 523.2 Q 289.3 518.4 313.3 518.4 L 325 518.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 188.9 539.1 L 202.7 536.2" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 165.8 578 L 165.8 567.8 Q 165.8 543.8 189.3 539 L 265.8 523.2 Q 289.3 518.4 313.3 518.4 L 325 518.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 165.8 578 L 165.8 567.8 Q 165.8 537.8 195.4 532.9 L 253.7 523.3 Q 283.3 518.4 313.3 518.4 L 325 518.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 188.9 534 L 202.7 531.7" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 165.8 578 L 165.8 567.8 Q 165.8 537.8 195.4 532.9 L 253.7 523.3 Q 283.3 518.4 313.3 518.4 L 325 518.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="ITGA8" data-to="molecule-node-cap-relay" data-kind="activate" data-tip="Engaged ITGA8 signals into cap mesenchyme cells to sustain the Cap relay.">
       <path class="im-edge-hit" d="M 376 402 L 376 357" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 376 402 L 376 357" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 376 402 L 376 357" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-cap-relay" data-to="GDNF" data-kind="activate" data-tip="The active Cap relay sustains GDNF transcription ahead of each advancing tip.">
-      <path class="im-edge-hit" d="M 318 343 L 283.8 343 L 257.8 343 L 257.8 354" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 318 343 L 283.8 343 L 257.8 343 L 257.8 354" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 318 343 L 257.8 343 L 257.8 354" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 318 343 L 257.8 343 L 257.8 354" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="GREM1" data-to="BMP4" data-kind="inhibit" data-tip="GREM1 traps BMP4 in the extracellular space to open the caudal budding pocket.">
       <path class="im-edge-hit" d="M 507 644 L 537 644" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 507 644 L 537 644" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-path" d="M 507 644 L 537 644" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="BMP4" data-to="BMPR1A" data-kind="activate" data-tip="Stromal BMP4 binds transmembrane BMPR1A along the nephric duct.">
-      <path class="im-edge-hit" d="M 639 694.4 L 649.2 694.4 Q 654 694.4 654 699.2 L 654 742.9 Q 654 768 679.1 768 L 681.1 768 Q 706.2 768 706.2 793.1 L 706.2 810" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 639 694.4 L 649.2 694.4 Q 654 694.4 654 699.2 L 654 742.9 Q 654 768 679.1 768 L 681.1 768 Q 706.2 768 706.2 793.1 L 706.2 810" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-hit" d="M 639 694.4 L 649.2 694.4 Q 666 694.4 666 711.2 L 666 748.7 Q 666 768 685.3 768 L 686.9 768 Q 706.2 768 706.2 787.3 L 706.2 810" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 639 694.4 L 649.2 694.4 Q 666 694.4 666 711.2 L 666 748.7 Q 666 768 685.3 768 L 686.9 768 Q 706.2 768 706.2 787.3 L 706.2 810" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="BMPR1A" data-to="SMAD1" data-kind="activate" data-tip="BMPR1A phosphorylates SMAD1 so it enters the duct nucleus.">
-      <path class="im-edge-hit" d="M 693 926.4 L 682.8 926.4 Q 674 926.4 674 935.2 L 674 971 Q 674 1001 644 1001 L 539.5 1001 Q 509.5 1001 509.5 1031 L 509.5 1133.5 Q 509.5 1163.5 479.5 1163.5 L 328.5 1163.5 Q 298.5 1163.5 298.5 1193.5 L 298.5 1280.6 Q 298.5 1296.4 282.7 1296.4 L 271 1296.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 693 926.4 L 682.8 926.4 Q 674 926.4 674 935.2 L 674 971 Q 674 1001 644 1001 L 539.5 1001 Q 509.5 1001 509.5 1031 L 509.5 1133.5 Q 509.5 1163.5 479.5 1163.5 L 328.5 1163.5 Q 298.5 1163.5 298.5 1193.5 L 298.5 1280.6 Q 298.5 1296.4 282.7 1296.4 L 271 1296.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-hit" d="M 693 926.4 L 682.8 926.4 Q 658 926.4 658 951.2 L 658 971 Q 658 1001 628 1001 L 539.5 1001 Q 509.5 1001 509.5 1031 L 509.5 1133.5 Q 509.5 1163.5 479.5 1163.5 L 328.5 1163.5 Q 298.5 1163.5 298.5 1193.5 L 298.5 1280.6 Q 298.5 1296.4 282.7 1296.4 L 271 1296.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 693 926.4 L 682.8 926.4 Q 658 926.4 658 951.2 L 658 971 Q 658 1001 628 1001 L 539.5 1001 Q 509.5 1001 509.5 1031 L 509.5 1133.5 Q 509.5 1163.5 479.5 1163.5 L 328.5 1163.5 Q 298.5 1163.5 298.5 1193.5 L 298.5 1280.6 Q 298.5 1296.4 282.7 1296.4 L 271 1296.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="SMAD1" data-to="molecule-node-bud-genes" data-kind="inhibit" data-tip="Nuclear SMAD1 binds chromatin and silences Bud genes along the flat duct shaft.">
       <path class="im-edge-hit" d="M 271 1279.6 L 281.2 1279.6 Q 288.5 1279.6 288.5 1272.3 L 288.5 1154.8 Q 288.5 1139 304.3 1139 L 316 1139" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 271 1279.6 L 281.2 1279.6 Q 288.5 1279.6 288.5 1272.3 L 288.5 1154.8 Q 288.5 1139 304.3 1139 L 316 1139" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c44d5b)"/>
+      <path class="im-edge-path" d="M 271 1279.6 L 281.2 1279.6 Q 288.5 1279.6 288.5 1272.3 L 288.5 1154.8 Q 288.5 1139 304.3 1139 L 316 1139" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="SLIT2" data-to="ROBO2" data-kind="activate" data-tip="Duct-secreted SLIT2 binds mesenchyme ROBO2 to trigger anterior cord repulsion.">
-      <path class="im-edge-hit" d="M 688 578 L 688 543.8 L 688 466.4 L 677 466.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 688 578 L 688 543.8 L 688 466.4 L 677 466.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-hit" d="M 688 578 L 688 466.4 L 677 466.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 688 578 L 688 466.4 L 677 466.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="ROBO2" data-to="molecule-node-cord-separation" data-kind="activate" data-tip="ROBO2 drives Cord separation, pushing anterior mesenchyme away from the duct.">
       <path class="im-edge-hit" d="M 677 416 L 711 416" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 677 416 L 711 416" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 677 416 L 711 416" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="FOXC1" data-to="molecule-node-anterior-border" data-kind="activate" data-tip="Anterior-high FOXC1 activates the Anterior border program in trunk mesenchyme.">
       <path class="im-edge-hit" d="M 598 188 L 598 244" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 598 188 L 598 244" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 598 188 L 598 244" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="SIX2" data-to="molecule-node-nephron-genes" data-kind="inhibit" data-tip="SIX2 holds Nephron genes shut at the cap apex so progenitors keep self-renewing.">
-      <path class="im-edge-hit" d="M 841 89 L 875.2 89 L 921.6 89 L 921.6 100" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 841 89 L 875.2 89 L 921.6 89 L 921.6 100" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c44d5b)"/>
+      <path class="im-edge-hit" d="M 841 122 L 851.2 122 Q 864 122 864 109.2 L 864 96.5 Q 864 73 887.5 73 L 906.3 73 Q 921.6 73 921.6 88.3 L 921.6 100" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 841 122 L 851.2 122 Q 864 122 864 109.2 L 864 96.5 Q 864 73 887.5 73 L 906.3 73 Q 921.6 73 921.6 88.3 L 921.6 100" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-nephron-genes" data-to="WNT4" data-kind="activate" data-tip="Switched-on Nephron genes drive transcription and secretion of autocrine WNT4.">
       <path class="im-edge-hit" d="M 887 131 L 876.8 131 Q 876 131 876 131.8 L 876 434" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 887 131 L 876.8 131 Q 876 131 876 131.8 L 876 434" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 887 131 L 876.8 131 Q 876 131 876 131.8 L 876 434" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="WNT4" data-to="molecule-node-nephron-fold" data-kind="activate" data-tip="Secreted WNT4 triggers local condensation and folding into a hollow epithelial vesicle.">
       <path class="im-edge-hit" d="M 827.8 566 L 827.8 626" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 827.8 566 L 827.8 626" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 827.8 566 L 827.8 626" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="WNT9B" data-to="molecule-node-wnt-sensor" data-kind="activate" data-tip="Stalk-secreted WNT9B binds the Wnt sensor on adjacent mesenchyme behind the fork.">
       <path class="im-edge-hit" d="M 956 482 L 956 667" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 956 482 L 956 667" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 956 482 L 956 667" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-wnt-sensor" data-to="CTNNB1" data-kind="activate" data-tip="Active Wnt sensor stabilizes CTNNB1 in the mesenchyme.">
       <path class="im-edge-hit" d="M 984 709 L 984 810" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 984 709 L 984 810" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 984 709 L 984 810" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-nephron-fold" data-to="LHX1" data-kind="activate" data-tip="Local WNT9B gradient across the Nephron fold induces LHX1 at the distal pole closest to the stalk.">
-      <path class="im-edge-hit" d="M 869.1 670 L 869.1 704.2 L 869.1 971 Q 869.1 1001 839.1 1001 L 764 1001 Q 734 1001 734 1031 L 734 1258.8 Q 734 1279.6 754.8 1279.6 L 777.3 1279.6 L 813 1279.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 869.1 670 L 869.1 704.2 L 869.1 971 Q 869.1 1001 839.1 1001 L 764 1001 Q 734 1001 734 1031 L 734 1258.8 Q 734 1279.6 754.8 1279.6 L 777.3 1279.6 L 813 1279.6" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-hit" d="M 869.1 670 L 869.1 710.2 L 869.1 971 Q 869.1 1001 839.1 1001 L 764 1001 Q 734 1001 734 1031 L 734 1261.7 Q 734 1279.6 751.9 1279.6 L 771.3 1279.6 L 813 1279.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 869.1 670 L 869.1 710.2 L 869.1 971 Q 869.1 1001 839.1 1001 L 764 1001 Q 734 1001 734 1031 L 734 1261.7 Q 734 1279.6 751.9 1279.6 L 771.3 1279.6 L 813 1279.6" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="LHX1" data-to="JAG1" data-kind="activate" data-tip="LHX1 drives transcription of the membrane-bound Notch ligand JAG1 in the medial vesicle zone.">
-      <path class="im-edge-hit" d="M 858 1264 L 858 1229.8 L 858 1160.4 L 847 1160.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 858 1264 L 858 1229.8 L 858 1160.4 L 847 1160.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-hit" d="M 826.2 1264 L 826.2 1250.9 Q 826.2 1228 849.1 1228 L 851.1 1228 Q 874 1228 874 1205.1 L 874 1175.7 Q 874 1160.4 858.7 1160.4 L 847 1160.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 826.2 1264 L 826.2 1250.9 Q 826.2 1228 849.1 1228 L 851.1 1228 Q 874 1228 874 1205.1 L 874 1175.7 Q 874 1160.4 858.7 1160.4 L 847 1160.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="JAG1" data-to="NOTCH2" data-kind="activate" data-tip="Direct cell-to-cell JAG1–NOTCH2 contact locks in proximal tubule and podocyte filter fate.">
       <path class="im-edge-hit" d="M 847 1110 L 915 1110" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 847 1110 L 915 1110" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 847 1110 L 915 1110" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="LHX1" data-to="CDH1" data-kind="activate" data-tip="LHX1 upregulates epithelial cadherin CDH1 at the distal tip to drive adhesion-mediated Lumen fusion.">
       <path class="im-edge-hit" d="M 813 1296.4 L 746.5 1296.4 Q 716.5 1296.4 716.5 1266.4 L 716.5 1190.4 Q 716.5 1160.4 686.5 1160.4 L 673 1160.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 813 1296.4 L 746.5 1296.4 Q 716.5 1296.4 716.5 1266.4 L 716.5 1190.4 Q 716.5 1160.4 686.5 1160.4 L 673 1160.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 813 1296.4 L 746.5 1296.4 Q 716.5 1296.4 716.5 1266.4 L 716.5 1190.4 Q 716.5 1160.4 686.5 1160.4 L 673 1160.4" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="CDH1" data-to="molecule-node-lumen-fusion" data-kind="activate" data-tip="CDH1 forms an epithelial adhesion zipper that opens a continuous lumen into the collecting stalk.">
       <path class="im-edge-hit" d="M 597.8 1176 L 597.8 1307" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 597.8 1176 L 597.8 1307" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
+      <path class="im-edge-path" d="M 597.8 1176 L 597.8 1307" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="molecule-node-lumen-fusion" data-to="molecule-node-bud-stalk" data-kind="activate" data-tip="Epithelial CDH1 zippering fuses the distal nephron lumen directly into the Bud stalk.">
-      <path class="im-edge-hit" d="M 556 1320.5 L 545.8 1320.5 Q 521.8 1320.5 501.1 1308.4 L 426.9 1264.8 Q 406.2 1252.7 406.2 1228.7 L 406.2 1217" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 556 1320.5 L 545.8 1320.5 Q 521.8 1320.5 501.1 1308.4 L 426.9 1264.8 Q 406.2 1252.7 406.2 1228.7 L 406.2 1217" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
+      <path class="im-edge-hit" d="M 556 1320.5 L 545.8 1320.5 Q 515.8 1320.5 489.7 1305.8 L 432.3 1273.4 Q 406.2 1258.7 406.2 1228.7 L 406.2 1217" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 556 1320.5 L 545.8 1320.5 Q 515.8 1320.5 489.7 1305.8 L 432.3 1273.4 Q 406.2 1258.7 406.2 1228.7 L 406.2 1217" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
   </g>
   <g class="im-node-layer">

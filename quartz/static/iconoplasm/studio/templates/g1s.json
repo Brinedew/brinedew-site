@@ -40,8 +40,7 @@
       "height": 1162,
       "color": "#a85a14",
       "fill": "#fdf8f0",
-      "label_align": "right",
-      "label_override": true
+      "label_align": "center"
     },
     {
       "id": "comp-terr-3",

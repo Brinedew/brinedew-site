@@ -40,8 +40,7 @@
       "height": 1322,
       "color": "#b8432b",
       "fill": "#fdf5f3",
-      "label_align": "right",
-      "label_override": true
+      "label_align": "center"
     },
     {
       "id": "comp-div-3",
@@ -162,8 +161,7 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none",
-      "label_override": true
+      "fill": "none"
     },
     {
       "id": "text-comp-6",
@@ -178,8 +176,7 @@
       "color": "#64748b",
       "bold": true,
       "italic": false,
-      "fill": "none",
-      "label_override": true
+      "fill": "none"
     },
     {
       "id": "text-comp-7",

@@ -344,13 +344,10 @@ export function layoutStudioLabels(doc) {
     placedBoxes.push(buildTextLabelBox(n, Number(n.x), n.align || "left"))
   }
 
-  // 1. Tall faction columns & full-width bands: outer-symmetric default.
+  // 1. Tall faction columns & full-width bands: center-justified default.
   const columns = factions.filter((n) => !n.label_override && Number(n.height) >= docHeight * 0.65)
   for (const n of columns) {
-    const isBand = Number(n.width) >= docWidth * 0.7
-    const isRightmost =
-      !isBand && Number(n.x) + Number(n.width) >= docWidth - 40 && Number(n.x) > docWidth * 0.35
-    const order = isRightmost ? ["right", "left"] : ["left", "right"]
+    const order = ["center", "left", "right"]
     let chosen = order[0]
     for (let i = 0; i < order.length; i++) {
       const box = buildFactionLabelBox(n, order[i], docHeight)
@@ -370,14 +367,18 @@ export function layoutStudioLabels(doc) {
   // 2. Compartment headers grouped around horizontal membrane dividers.
   const dividers = nodes
     .filter((n) => n.type === "compartment" && n.shape === "membrane" && Number(n.width) > 200)
-    .map((n) => Number(n.y) + Number(n.height) / 2)
-    .sort((a, b) => a - b)
+    .map((n) => ({
+      y: Number(n.y) + Number(n.height) / 2,
+      isDouble: Number(n.height) >= 18 || /nuclear/i.test(n.label || ""),
+    }))
+    .sort((a, b) => a.y - b.y)
   const mergedDivs = []
-  for (const dy of dividers) {
-    if (mergedDivs.length && dy - mergedDivs[mergedDivs.length - 1].y2 <= 10) {
-      mergedDivs[mergedDivs.length - 1].y2 = dy
+  for (const div of dividers) {
+    if (mergedDivs.length && div.y - mergedDivs[mergedDivs.length - 1].y2 <= 10) {
+      mergedDivs[mergedDivs.length - 1].y2 = div.y
+      mergedDivs[mergedDivs.length - 1].isDouble = true
     } else {
-      mergedDivs.push({ y1: dy, y2: dy })
+      mergedDivs.push({ y1: div.y, y2: div.y, isDouble: div.isDouble })
     }
   }
   const openHeaders = headers
@@ -391,6 +392,19 @@ export function layoutStudioLabels(doc) {
     )
     if (members.length) {
       members.forEach((m) => used.add(m.id))
+      // Snap paired headers symmetrically around the divider's optical edges.
+      // Uppercase 10.5px labels have ~7.5px cap-height; baseline is rendered at h.y + 12.
+      const midY = (d.y1 + d.y2) / 2
+      const halfThick = d.isDouble ? 2 : 0.7
+      const gap = 6
+      for (const m of members) {
+        const isAbove = Number(m.y) + 12 < midY
+        const targetY = isAbove ? midY - halfThick - gap - 12 : midY + halfThick + gap + 7.5 - 12
+        const band = { x1: 14, y1: targetY - 2, x2: docWidth - 14, y2: targetY + 17 }
+        if (Math.abs(Number(m.y) - targetY) > 0.5) {
+          m._symY = targetY
+        }
+      }
       groups.push(members)
     }
   }
@@ -419,6 +433,12 @@ export function layoutStudioLabels(doc) {
   }
 
   for (const group of groups) {
+    for (const h of group) {
+      if (typeof h._symY === "number") {
+        h.y = h._symY
+        delete h._symY
+      }
+    }
     const cands = headerCands(group)
     let chosen = null
     for (let i = 0; i < cands.length; i++) {
@@ -1036,10 +1056,9 @@ function stringPullOpenAir(pts, obstacles, fromId, toId) {
   )
   const mk = (p, d, sgn, len) => [round1(p[0] + d[0] * sgn * len), round1(p[1] + d[1] * sgn * len)]
   const pickAnchor = (origin, dir, sgn, leg, minStub, skipId, reverse) => {
-    const cands = [minStub + 24, minStub + 14, minStub + 4]
+    const cands = [minStub + 30, minStub + 22]
       .map((v) => Math.min(leg, v))
-      .filter((v, idx, arr) => v >= minStub && arr.indexOf(v) === idx)
-    const fallback = mk(origin, dir, sgn, Math.min(leg, minStub + 2))
+      .filter((v, idx, arr) => v >= minStub + 18 && arr.indexOf(v) === idx)
     for (const len of cands) {
       const c = mk(origin, dir, sgn, len)
       const ok = reverse
@@ -1047,10 +1066,11 @@ function stringPullOpenAir(pts, obstacles, fromId, toId) {
         : lineClear(origin, c, obstacles, new Set([skipId]))
       if (ok) return c
     }
-    return fallback
+    return null
   }
   const sAnchor = pickAnchor(pStart, outDir, 1, firstLeg, FILLET_PARAMS.minStartStub, fromId, false)
   const eAnchor = pickAnchor(pEnd, inDir, -1, lastLeg, FILLET_PARAMS.minEndStub, toId, true)
+  if (!sAnchor || !eAnchor) return pts
   const interior = [sAnchor, ...pts.slice(1, -1), eAnchor]
   const pulled = [interior[0]]
   let i = 0
@@ -1065,9 +1085,20 @@ function stringPullOpenAir(pts, obstacles, fromId, toId) {
     pulled.push(interior[best])
     i = best
   }
-  return lineClear(pStart, pulled[0], obstacles, new Set([fromId]))
-    ? [pStart, ...pulled, pEnd]
-    : pts
+  const res = [pStart, ...pulled, pEnd]
+  // Reject acute whip-in or overshoot turns adjacent to start/end stubs (< 90 deg).
+  for (const idx of [1, res.length - 2]) {
+    if (idx <= 0 || idx >= res.length - 1) continue
+    const a = res[idx - 1]
+    const b = res[idx]
+    const c = res[idx + 1]
+    const d1 = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const d2 = Math.hypot(c[0] - b[0], c[1] - b[1])
+    if (d1 < 1 || d2 < 1) return pts
+    const dot = ((a[0] - b[0]) * (c[0] - b[0]) + (a[1] - b[1]) * (c[1] - b[1])) / (d1 * d2)
+    if (dot > 0) return pts
+  }
+  return lineClear(pStart, pulled[0], obstacles, new Set([fromId])) ? res : pts
 }
 
 function chamferOuter90(pts, obstacles) {
@@ -1861,6 +1892,53 @@ export function routeStudioDocument(
     if (!hasSegOverlap(rec.rawPts, rec.e.id)) continue
     for (let i = 1; i <= rec.rawPts.length - 3; i++) {
       if (tryShiftInteriorSeg(rec, i, [4, -4, 7, -7, 11, -11, 15, -15, 20, -20])) break
+    }
+  }
+  // Widen cramped start/end stubs (< 26px) so corners keep smooth >= 14px fillets
+  // without introducing any < 38px same-direction S-jog.
+  const hasShortSJog = (pts) => {
+    for (let ci = 1; ci < pts.length - 2; ci++) {
+      const p0 = pts[ci - 1]
+      const p1 = pts[ci]
+      const p2 = pts[ci + 1]
+      const p3 = pts[ci + 2]
+      const curLen = Math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+      const sameDir =
+        (Math.abs(p1[0] - p0[0]) < 0.5 &&
+          Math.abs(p3[0] - p2[0]) < 0.5 &&
+          (p1[1] - p0[1]) * (p3[1] - p2[1]) > 0) ||
+        (Math.abs(p1[1] - p0[1]) < 0.5 &&
+          Math.abs(p3[1] - p2[1]) < 0.5 &&
+          (p1[0] - p0[0]) * (p3[0] - p2[0]) > 0)
+      if (sameDir && curLen < 38) return true
+    }
+    return false
+  }
+  const tryShiftNoJog = (rec, i, offs) => {
+    const prev = rec.rawPts
+    if (!tryShiftInteriorSeg(rec, i, offs)) return false
+    if (hasShortSJog(rec.rawPts)) {
+      rec.rawPts = prev
+      return false
+    }
+    return true
+  }
+  for (const rec of routes) {
+    if (rec.rawPts.length < 4) continue
+    const firstLen = Math.hypot(
+      rec.rawPts[1][0] - rec.rawPts[0][0],
+      rec.rawPts[1][1] - rec.rawPts[0][1],
+    )
+    if (firstLen < 26) {
+      tryShiftNoJog(rec, 1, [16, -16, 12, -12, 20, -20, 8, -8])
+    }
+    const lastIdx = rec.rawPts.length - 2
+    const lastLen = Math.hypot(
+      rec.rawPts[lastIdx + 1][0] - rec.rawPts[lastIdx][0],
+      rec.rawPts[lastIdx + 1][1] - rec.rawPts[lastIdx][1],
+    )
+    if (lastLen < 26 && rec.rawPts.length >= 4) {
+      tryShiftNoJog(rec, rec.rawPts.length - 3, [16, -16, 12, -12, 20, -20, 8, -8])
     }
   }
   // Nudge interior segments that cross over faction/territory/header labels

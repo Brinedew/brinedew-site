@@ -137,7 +137,7 @@ export async function buildIntroMapFromStudioDocument(
       .join("\n      ")
     return `    <g class="im-edge" data-from="${esc(fromLabel)}" data-to="${esc(toLabel)}" data-kind="${kind}" data-tip="${esc(tip)}">
       <path class="im-edge-hit" d="${info.d}" fill="none" stroke="transparent" stroke-width="18"/>
-      ${halos ? `${halos}\n      ` : ""}<path class="im-edge-path" d="${info.d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"${dashAttr} marker-end="${marker}"/>
+      ${halos ? `${halos}\n      ` : ""}<path class="im-edge-path" d="${info.d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9"${dashAttr} marker-end="${marker}"/>
     </g>`
   })
 
@@ -145,7 +145,7 @@ export async function buildIntroMapFromStudioDocument(
     .sort()
     .map((stroke) => {
       const mk = markerKey(stroke)
-      return `    <marker id="im-arr-${mk}" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="${stroke}"/></marker>
+      return `    <marker id="im-arr-${mk}" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="${stroke}"/></marker>
     <marker id="im-bar-${mk}" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/></marker>`
     })
     .join("\n")

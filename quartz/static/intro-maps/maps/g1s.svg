@@ -8,13 +8,13 @@
     .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
   </style>
   <defs>
-    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#0f766e"/></marker>
+    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#0f766e"/></marker>
     <marker id="im-bar-0f766e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-26507d" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#26507d"/></marker>
+    <marker id="im-arr-26507d" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#26507d"/></marker>
     <marker id="im-bar-26507d" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#26507d" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-b92b3a" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#b92b3a"/></marker>
+    <marker id="im-arr-b92b3a" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#b92b3a"/></marker>
     <marker id="im-bar-b92b3a" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b92b3a" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <marker id="im-arr-c25934" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.3 L 8.8 5 L 0 8.7 z" fill="#c25934"/></marker>
+    <marker id="im-arr-c25934" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#c25934"/></marker>
     <marker id="im-bar-c25934" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#c25934" stroke-width="2.4" stroke-linecap="round"/></marker>
     <clipPath id="im-clip-0"><rect x="352.0" y="158.0" width="96" height="128" rx="3"/></clipPath>
     <clipPath id="im-clip-1"><rect x="608.0" y="158.0" width="96" height="128" rx="3"/></clipPath>
@@ -38,9 +38,9 @@
   </defs>
   <g class="im-bg-layer">
     <rect x="14" y="92" width="484" height="1162" rx="12" fill="#f3f7fd"/>
-    <text x="28" y="115" class="im-col-label" fill="#235387" text-anchor="start">HOLD</text>
+    <text x="256" y="115" class="im-col-label" fill="#235387" text-anchor="middle">HOLD</text>
     <rect x="512" y="92" width="494" height="1162" rx="12" fill="#fdf8f0"/>
-    <text data-label-override="true" x="992" y="115" class="im-col-label" fill="#a85a14" text-anchor="end">COMMIT</text>
+    <text x="759" y="115" class="im-col-label" fill="#a85a14" text-anchor="middle">COMMIT</text>
   </g>
   <g class="im-terr-layer">
     <rect x="318" y="128" width="164" height="178" rx="10" fill="#e4eefb"/>
@@ -65,125 +65,125 @@
     <line x1="14" y1="79" x2="1006" y2="79" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
   </g>
   <g class="im-edge-layer">
-    <text x="28" y="66" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
-    <text x="28" y="91" class="im-comp-label" text-anchor="start">NUCLEUS</text>
+    <text x="28" y="69" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
+    <text x="28" y="93" class="im-comp-label" text-anchor="start">NUCLEUS</text>
     <g class="im-edge" data-from="molecule-growth-input" data-to="CCND1" data-kind="activate" data-tip="Sustained external growth cues drive CCND1 synthesis.">
       <path class="im-edge-hit" d="M 858 60 L 858 152" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 858 60 L 858 152" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 858 60 L 858 152" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="E2F1" data-to="CCNE1" data-kind="activate" data-tip="Unchained E2F1 transcribes CCNE1.">
       <path class="im-edge-hit" d="M 710 465.8 L 871.7 465.8 Q 901.7 465.8 901.7 495.8 L 901.7 604" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 710 465.8 L 871.7 465.8 Q 901.7 465.8 901.7 495.8 L 901.7 604" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 710 465.8 L 871.7 465.8 Q 901.7 465.8 901.7 495.8 L 901.7 604" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="E2F1" data-to="FBXO5" data-kind="activate" data-tip="Unchained E2F1 transcribes FBXO5.">
       <path class="im-edge-hit" d="M 710 483.8 L 831 483.8 Q 861 483.8 861 513.8 L 861 792.2 Q 861 822.2 831 822.2 L 680 822.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 710 483.8 L 831 483.8 Q 861 483.8 861 513.8 L 861 792.2 Q 861 822.2 831 822.2 L 680 822.2" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 710 483.8 L 831 483.8 Q 861 483.8 861 513.8 L 861 792.2 Q 861 822.2 831 822.2 L 680 822.2" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Stabilized TP53 drives transcription of the durable clamp CDKN1A.">
       <path class="im-edge-hit" d="M 152 430 L 196 430" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 152 430 L 196 430" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
+      <path class="im-edge-path" d="M 152 430 L 196 430" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="CCND1" data-to="CDK4" data-kind="activate" data-tip="CCND1 binds and catalytically activates CDK4.">
       <path class="im-edge-hit" d="M 804 222 L 710 222" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 804 222 L 710 222" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 804 222 L 710 222" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDK4" data-to="RB1" data-kind="inhibit" data-tip="CDK4 mono-phosphorylates RB1 to prime the gene lock.">
       <path class="im-edge-hit" d="M 602 222 L 454 222" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 602 222 L 454 222" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-path" d="M 602 222 L 454 222" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="RB1" data-to="E2F1" data-kind="inhibit" data-tip="RB1 binds E2F1 and masks its transactivation domain.">
       <path class="im-edge-hit" d="M 454 275.8 L 486 275.8 Q 516 275.8 516 305.8 L 516 346.2 Q 516 376.2 546 376.2 L 602 376.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 454 275.8 L 486 275.8 Q 516 275.8 516 305.8 L 516 346.2 Q 516 376.2 546 376.2 L 602 376.2" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-path" d="M 454 275.8 L 486 275.8 Q 516 275.8 516 305.8 L 516 346.2 Q 516 376.2 546 376.2 L 602 376.2" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CCNE1" data-to="CDK2" data-kind="activate" data-tip="CCNE1 binds and activates the core Toggle kinase CDK2.">
       <path class="im-edge-hit" d="M 888 674 L 844 674" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 868 674 L 854 674" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 888 674 L 844 674" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 888 674 L 844 674" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDC25A" data-to="CDK2" data-kind="activate" data-tip="CDC25A strips inhibitory phosphates from CDK2.">
       <path class="im-edge-hit" d="M 658 674 L 736 674" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 658 674 L 736 674" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 658 674 L 736 674" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDKN1B" data-to="CDK2" data-kind="inhibit" data-tip="CDKN1B titrates CCNE1–CDK2 one-for-one during G1 HOLD.">
       <path class="im-edge-hit" d="M 454 483.8 L 466 483.8 Q 496 483.8 496 513.8 L 496 524 Q 496 554 526 554 L 746.6 554 Q 776.6 554 776.6 584 L 776.6 604" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 454 483.8 L 466 483.8 Q 496 483.8 496 513.8 L 496 524 Q 496 554 526 554 L 746.6 554 Q 776.6 554 776.6 584 L 776.6 604" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-path" d="M 454 483.8 L 466 483.8 Q 496 483.8 496 513.8 L 496 524 Q 496 554 526 554 L 746.6 554 Q 776.6 554 776.6 584 L 776.6 604" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDK2" data-to="FZR1" data-kind="inhibit" data-tip="CDK2 phosphorylates FZR1, knocking the Sweeper off its ligase core.">
       <path class="im-edge-hit" d="M 736 727.8 L 723.5 727.8 Q 697 727.8 697 754.3 L 697 756.5 Q 697 783 670.5 783 L 451.6 783 Q 440.3 783 440.3 794.3 L 440.3 806" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 736 727.8 L 723.5 727.8 Q 697 727.8 697 754.3 L 697 756.5 Q 697 783 670.5 783 L 451.6 783 Q 440.3 783 440.3 794.3 L 440.3 806" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-path" d="M 736 727.8 L 723.5 727.8 Q 697 727.8 697 754.3 L 697 756.5 Q 697 783 670.5 783 L 451.6 783 Q 440.3 783 440.3 794.3 L 440.3 806" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDK2" data-to="CDT1" data-kind="inhibit" data-tip="Active CDK2 phosphorylates CDT1 for proteolysis at S-phase entry.">
       <path class="im-edge-hit" d="M 736 709.8 L 725.8 709.8 Q 708 709.8 708 727.6 L 708 956 Q 708 986 678 986 L 525 986 Q 495 986 495 1016 L 495 1174 Q 495 1204 465 1204 L 309.5 1204 Q 293.2 1204 293.2 1187.7 L 293.2 1176" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 708 815.2 L 708 829.2" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 708 724.2 L 708 738.2" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 736 709.8 L 725.8 709.8 Q 708 709.8 708 727.6 L 708 956 Q 708 986 678 986 L 525 986 Q 495 986 495 1016 L 495 1174 Q 495 1204 465 1204 L 309.5 1204 Q 293.2 1204 293.2 1187.7 L 293.2 1176" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-path" d="M 736 709.8 L 725.8 709.8 Q 708 709.8 708 727.6 L 708 956 Q 708 986 678 986 L 525 986 Q 495 986 495 1016 L 495 1174 Q 495 1204 465 1204 L 309.5 1204 Q 293.2 1204 293.2 1187.7 L 293.2 1176" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDKN1A" data-to="CDK2" data-kind="inhibit" data-tip="CDKN1A clamps CDK2 stoichiometrically for hours without being shredded.">
-      <path class="im-edge-hit" d="M 304 483.8 L 314.2 483.8 Q 325 483.8 325 494.6 L 325 534 Q 325 564 355 564 L 721.4 564 Q 749.7 564 749.7 592.3 L 749.7 604" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 304 483.8 L 314.2 483.8 Q 325 483.8 325 494.6 L 325 534 Q 325 564 355 564 L 721.4 564 Q 749.7 564 749.7 592.3 L 749.7 604" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-hit" d="M 304 483.8 L 314.2 483.8 Q 341 483.8 341 510.6 L 341 534 Q 341 564 371 564 L 721.4 564 Q 749.7 564 749.7 592.3 L 749.7 604" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 304 483.8 L 314.2 483.8 Q 341 483.8 341 510.6 L 341 534 Q 341 564 371 564 L 721.4 564 Q 749.7 564 749.7 592.3 L 749.7 604" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDK2" data-to="CDKN1B" data-kind="inhibit" data-tip="Free CDK2 phosphorylates CDKN1B, tagging it for proteolysis.">
       <path class="im-edge-hit" d="M 803.4 604 L 803.4 574 Q 803.4 544 773.4 544 L 473.2 544 Q 443.2 544 443.2 514 L 443.2 500" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 508.4 544 L 494.4 544" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 803.4 604 L 803.4 574 Q 803.4 544 773.4 544 L 473.2 544 Q 443.2 544 443.2 514 L 443.2 500" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-path" d="M 803.4 604 L 803.4 574 Q 803.4 544 773.4 544 L 473.2 544 Q 443.2 544 443.2 514 L 443.2 500" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="CDK2" data-to="RB1" data-kind="inhibit" data-tip="CDK2 hyper-phosphorylates RB1, snapping the Restriction Point shut.">
       <path class="im-edge-hit" d="M 830.3 604 L 830.3 564 Q 830.3 534 800.3 534 L 536 534 Q 506 534 506 504 L 506 287.8 Q 506 257.8 476 257.8 L 454 257.8" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 506.3 287.8 L 504.7 273.9" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 830.3 604 L 830.3 564 Q 830.3 534 800.3 534 L 536 534 Q 506 534 506 504 L 506 287.8 Q 506 257.8 476 257.8 L 454 257.8" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-path" d="M 830.3 604 L 830.3 564 Q 830.3 534 800.3 534 L 536 534 Q 506 534 506 504 L 506 287.8 Q 506 257.8 476 257.8 L 454 257.8" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="molecule-dna-damage" data-to="ATM" data-kind="activate" data-tip="Double-strand breaks recruit and activate ATM kinase on chromatin.">
       <path class="im-edge-hit" d="M 77.6 851 L 77.6 744" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 77.6 851 L 77.6 744" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
+      <path class="im-edge-path" d="M 77.6 851 L 77.6 744" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
     </g>
     <g class="im-edge" data-from="ATM" data-to="CHEK2" data-kind="activate" data-tip="ATM phosphorylates and activates the rapid relay kinase CHEK2.">
       <path class="im-edge-hit" d="M 152 674 L 196 674" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 152 674 L 196 674" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
+      <path class="im-edge-path" d="M 152 674 L 196 674" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
     </g>
     <g class="im-edge" data-from="ATM" data-to="TP53" data-kind="activate" data-tip="ATM phosphorylates TP53 to block constitutive proteolysis.">
       <path class="im-edge-hit" d="M 55.8 604 L 55.8 500" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 55.8 604 L 55.8 500" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
+      <path class="im-edge-path" d="M 55.8 604 L 55.8 500" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
     </g>
     <g class="im-edge" data-from="CHEK2" data-to="TP53" data-kind="activate" data-tip="CHEK2 reinforces TP53 stabilization after DNA breaks.">
-      <path class="im-edge-hit" d="M 209.7 604 L 209.7 593.8 Q 209.7 569.8 188.2 559.1 L 162.7 546.4 Q 141.2 535.7 141.2 511.7 L 141.2 500" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 209.7 604 L 209.7 593.8 Q 209.7 569.8 188.2 559.1 L 162.7 546.4 Q 141.2 535.7 141.2 511.7 L 141.2 500" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
+      <path class="im-edge-hit" d="M 209.7 604 L 209.7 593.8 Q 209.7 563.8 181.1 554.6 L 169.8 550.9 Q 141.2 541.7 141.2 511.7 L 141.2 500" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 209.7 604 L 209.7 593.8 Q 209.7 563.8 181.1 554.6 L 169.8 550.9 Q 141.2 541.7 141.2 511.7 L 141.2 500" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b92b3a)"/>
     </g>
     <g class="im-edge" data-from="CHEK2" data-to="CDC25A" data-kind="inhibit" data-tip="CHEK2 phosphorylates CDC25A for rapid proteolysis within minutes.">
       <path class="im-edge-hit" d="M 304 674 L 550 674" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 304 674 L 550 674" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b92b3a)"/>
+      <path class="im-edge-path" d="M 304 674 L 550 674" fill="none" stroke="#b92b3a" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b92b3a)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="FBXO5" data-kind="inhibit" data-tip="Active FZR1 destroys low-level FBXO5 during G1 HOLD.">
       <path class="im-edge-hit" d="M 454 876 L 572 876" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 454 876 L 572 876" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-path" d="M 454 876 L 572 876" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="FBXO5" data-to="FZR1" data-kind="inhibit" data-tip="High FBXO5 clamps FZR1 stoichiometrically, locking in S-phase commitment.">
       <path class="im-edge-hit" d="M 572 858.1 L 454 858.1" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 572 858.1 L 454 858.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-path" d="M 572 858.1 L 454 858.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="GMNN" data-kind="inhibit" data-tip="FZR1 targets GMNN for proteolysis in G1 HOLD, keeping Licensing open.">
       <path class="im-edge-hit" d="M 375.8 946 L 375.8 1036" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 375.8 946 L 375.8 1036" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-path" d="M 375.8 946 L 375.8 1036" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="GMNN" data-to="CDT1" data-kind="inhibit" data-tip="Accumulated GMNN clamps CDT1 one-for-one to block origin reloading.">
       <path class="im-edge-hit" d="M 346 1106 L 304 1106" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 346 1106 L 304 1106" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-path" d="M 346 1106 L 304 1106" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="CDT1" data-to="MCM2" data-kind="activate" data-tip="CDT1 loads inert MCM2 helicase rings onto origin DNA during HOLD.">
       <path class="im-edge-hit" d="M 196 1106 L 152 1106" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 196 1106 L 152 1106" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 196 1106 L 152 1106" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="CDK2" data-to="TICRR" data-kind="activate" data-tip="CDK2 phosphorylates TICRR to trigger origin firing.">
-      <path class="im-edge-hit" d="M 746.8 744 L 746.8 778.2 L 740.3 1028.2 Q 739.7 1052.2 715.7 1052.2 L 704 1052.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 745.8 815.2 L 745.5 829.2" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 746.8 744 L 746.8 778.2 L 740.3 1028.2 Q 739.7 1052.2 715.7 1052.2 L 704 1052.2" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 746.8 744 L 746.8 784.2 L 745.8 1022.2 Q 745.7 1052.2 715.7 1052.2 L 704 1052.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 746.7 815.2 L 746.6 829.2" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 746.8 744 L 746.8 784.2 L 745.8 1022.2 Q 745.7 1052.2 715.7 1052.2 L 704 1052.2" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="TICRR" data-to="CDC45" data-kind="activate" data-tip="Phosphorylated TICRR recruits CDC45 to licensed origins.">
       <path class="im-edge-hit" d="M 704 1106 L 830 1106" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 704 1106 L 830 1106" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-path" d="M 704 1106 L 830 1106" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="MCM2" data-to="CDC45" data-kind="activate" data-tip="Licensed MCM2 rings combine with CDC45 to form active unwinding helicases.">
       <path class="im-edge-hit" d="M 141.2 1176 L 141.2 1186.2 Q 141.2 1214 169 1214 L 814.5 1214 Q 840.8 1214 840.8 1187.7 L 840.8 1176" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 141.2 1176 L 141.2 1186.2 Q 141.2 1214 169 1214 L 814.5 1214 Q 840.8 1214 840.8 1187.7 L 840.8 1176" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 141.2 1176 L 141.2 1186.2 Q 141.2 1214 169 1214 L 814.5 1214 Q 840.8 1214 840.8 1187.7 L 840.8 1176" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
   </g>
   <g class="im-node-layer">
