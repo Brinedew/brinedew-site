@@ -125,6 +125,16 @@ const FACTORY_COLUMNS = {
 }
 const FACTORY_VALUES = Object.values(FACTORY_COLUMNS)
 
+// Keep newly registered free ComfyUI edits out of the public pool until the
+// requester reviews before/after and clicks Publish (matching the legacy ingest
+// path in the stateful runtime, which B-1063 did not port).
+function isStagedImageEditPortrait(portrait) {
+  return String(portrait?.vision_id || "")
+    .trim()
+    .toLowerCase()
+    .startsWith("comfyui-edit:")
+}
+
 // One statement per table, the rows as one JSON parameter (SQLite's json_each;
 // the SELECT's WHERE keeps an upsert from parsing as a join). Building one
 // Drizzle statement per row cost 10-27 ms of CPU for 192 rows, past the free
@@ -136,7 +146,8 @@ const PORTRAIT_UPSERT_SQL = `INSERT INTO icono_portrait_assets (
     created_by, created_at)
   SELECT json_extract(value, '$.gene_symbol'), json_extract(value, '$.asset_sha256'),
     json_extract(value, '$.r2_key_full'), json_extract(value, '$.r2_key_medium'),
-    json_extract(value, '$.r2_key_thumb'), 'image/webp', 'draft', 1, 0,
+    json_extract(value, '$.r2_key_thumb'), 'image/webp',
+    json_extract(value, '$.status'), json_extract(value, '$.autopick_eligible'), 0,
     ${FACTORY_VALUES.map((column) => `json_extract(value, '$.${column}')`).join(", ")},
     json_extract(value, '$.placeholder'), json_extract(value, '$.created_by'), CURRENT_TIMESTAMP
   FROM json_each(?) WHERE true
@@ -171,12 +182,15 @@ const CANDIDATE_ADDED_SQL = `INSERT INTO icono_publish_events
   FROM json_each(?)`
 
 function portraitRow(portrait, createdBy) {
+  const stagedEdit = isStagedImageEditPortrait(portrait)
   return {
     gene_symbol: portrait.symbol,
     asset_sha256: portrait.asset_sha256,
     r2_key_full: portraitKey(portrait.asset_sha256, "full"),
     r2_key_medium: portraitKey(portrait.asset_sha256, "medium"),
     r2_key_thumb: portraitKey(portrait.asset_sha256, "small"),
+    status: stagedEdit ? "edit_pending" : "draft",
+    autopick_eligible: stagedEdit ? 0 : 1,
     placeholder: portrait.placeholder ?? null,
     width: portrait.width,
     height: portrait.height,
@@ -438,28 +452,54 @@ export function createIconoplasmApp({
         .map((symbol) => ({ symbol, ok: false, error: "The catalogue doesn't carry this gene" }))
       if (!portraits.length) return c.json({ ok: false, registered: 0, added: 0, genes })
       const existing = await db
-        .select({ symbol: portraitAssets.geneSymbol, sha: portraitAssets.assetSha256 })
+        .select({
+          symbol: portraitAssets.geneSymbol,
+          sha: portraitAssets.assetSha256,
+          status: portraitAssets.status,
+        })
         .from(portraitAssets)
         .where(inArray(portraitAssets.geneSymbol, symbols))
-      const known = new Set(existing.map((row) => `${row.symbol}|${row.sha}`))
-      const added = portraits.filter(
-        (portrait) => !known.has(`${portrait.symbol}|${portrait.asset_sha256}`),
+      const existingStatusByKey = new Map(
+        existing.map((row) => [`${row.symbol}|${row.sha}`, row.status]),
       )
+      const added = portraits.filter(
+        (portrait) => !existingStatusByKey.has(`${portrait.symbol}|${portrait.asset_sha256}`),
+      )
+      // Unapproved ComfyUI edits stay private until the requester clicks Publish
+      // (the legacy handler in the stateful runtime enforces the same rule):
+      // no candidate_added event, no card rebuild, no vision rollup mark.
+      const isStagedRow = (portrait) => {
+        const existingStatus = existingStatusByKey.get(
+          `${portrait.symbol}|${portrait.asset_sha256}`,
+        )
+        return existingStatus === undefined
+          ? isStagedImageEditPortrait(portrait)
+          : existingStatus === "edit_pending"
+      }
+      const publicAdded = added.filter((portrait) => !isStagedImageEditPortrait(portrait))
+      const publicPortraits = portraits.filter((portrait) => !isStagedRow(portrait))
+      const symbolsToPublish = new Set(publicPortraits.map((portrait) => portrait.symbol))
       const writes = [
         c.env.ICONOPLASM_DB.prepare(PORTRAIT_UPSERT_SQL).bind(
           JSON.stringify(portraits.map((portrait) => portraitRow(portrait, createdBy))),
         ),
       ]
-      if (added.length)
+      if (publicAdded.length)
         writes.push(
           c.env.ICONOPLASM_DB.prepare(CANDIDATE_ADDED_SQL).bind(
             createdBy,
-            JSON.stringify(added.map(({ symbol, asset_sha256 }) => ({ symbol, asset_sha256 }))),
+            JSON.stringify(
+              publicAdded.map(({ symbol, asset_sha256 }) => ({ symbol, asset_sha256 })),
+            ),
           ),
         )
       await c.env.ICONOPLASM_DB.batch(writes)
 
       for (const symbol of symbols) {
+        if (!symbolsToPublish.has(symbol)) {
+          genes.push({ symbol, ok: true, winner_asset_sha256: null, staged_edit: true })
+          continue
+        }
         try {
           const receipt = await publishGene(c.env, symbol)
           genes.push({
@@ -472,9 +512,12 @@ export function createIconoplasmApp({
           genes.push({ symbol, ok: false, error: String(error?.message || error).slice(0, 300) })
         }
       }
-      await refreshSummaries(c.env, {
-        visionIds: [...new Set(portraits.map((portrait) => portrait.vision_id).filter(Boolean))],
-      })
+      const publicVisionIds = [
+        ...new Set(publicPortraits.map((portrait) => portrait.vision_id).filter(Boolean)),
+      ]
+      if (publicVisionIds.length) {
+        await refreshSummaries(c.env, { visionIds: publicVisionIds })
+      }
       return c.json({
         ok: genes.every((gene) => gene.ok),
         registered: portraits.length,

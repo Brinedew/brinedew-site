@@ -572,3 +572,106 @@ test("expected D1 backoff 503s stay quiet in Sentry while broken-meter 503 and 5
   assert.equal(boomRes.response.status, 500)
   assert.equal(boomRes.envelopes.length, 1)
 })
+
+test("comfyui-edit portraits stage as edit_pending and never leak onto gene objects before approval", async () => {
+  const h = harness()
+  const editPortrait = (symbol, char, visionId = "comfyui-edit:qwen-image-2.1-turbo") =>
+    portrait(symbol, char, {
+      vision_id: visionId,
+      emulsion_id: null,
+      workflow_id: "D",
+      prompt_version: "11",
+    })
+
+  // 1. Registering a lone free edit stages it privately without publishing the gene,
+  // emitting candidate_added, or dirtying vision rollups.
+  const lone = await h.register({
+    created_by: "drain:local",
+    portraits: [editPortrait("TP53", "e", " COMFYUI-EDIT:qwen-image-2.1-turbo ")],
+  })
+  assert.equal(lone.status, 200, JSON.stringify(lone.body))
+  assert.equal(lone.body.ok, true)
+  assert.equal(lone.body.added, 1)
+  assert.deepEqual(lone.body.genes, [
+    { symbol: "TP53", ok: true, winner_asset_sha256: null, staged_edit: true },
+  ])
+  assert.deepEqual(
+    {
+      ...h.rows(
+        "SELECT status, autopick_eligible FROM icono_portrait_assets WHERE gene_symbol = 'TP53' AND asset_sha256 = ?",
+        sha("e"),
+      )[0],
+    },
+    { status: "edit_pending", autopick_eligible: 0 },
+  )
+  assert.equal(h.rows("SELECT COUNT(*) AS n FROM icono_publish_events")[0].n, 0)
+  assert.equal(h.rows("SELECT COUNT(*) AS n FROM icono_vision_rollup_dirty")[0].n, 0)
+  assert.equal(h.geneObjects.size, 0, "a lone staged edit must not rebuild the gene object")
+
+  // 2. Re-registering the staged edit writes nothing and still does not publish it.
+  h.db.database.exec("DELETE FROM portrait_writes")
+  const retry = await h.register({
+    created_by: "drain:local",
+    portraits: [editPortrait("TP53", "e", " COMFYUI-EDIT:qwen-image-2.1-turbo ")],
+  })
+  assert.equal(retry.status, 200)
+  assert.equal(retry.body.added, 0)
+  assert.equal(h.rows("SELECT COUNT(*) AS n FROM portrait_writes")[0].n, 0)
+  assert.equal(h.geneObjects.size, 0)
+  assert.deepEqual(retry.body.genes, [
+    { symbol: "TP53", ok: true, winner_asset_sha256: null, staged_edit: true },
+  ])
+
+  // 3. Registering a staged edit alongside a normal portrait publishes only the normal portrait.
+  const mixed = await h.register({
+    created_by: "drain:local",
+    portraits: [editPortrait("TP53", "f"), portrait("TP53", "1")],
+  })
+  assert.equal(mixed.status, 200, JSON.stringify(mixed.body))
+  assert.equal(mixed.body.ok, true)
+  const tp53Object = h.geneObjects.get("genes/v3/TP53.json")
+  assert.ok(tp53Object, "the normal portrait triggers a gene object rebuild")
+  assert.equal(tp53Object.portrait.asset_sha256, sha("1"))
+  assert.deepEqual(
+    tp53Object.portrait_candidates.map((candidate) => candidate.asset_sha256),
+    [sha("1")],
+  )
+  assert.deepEqual(
+    h
+      .rows("SELECT to_asset_sha256 FROM icono_publish_events WHERE action = 'candidate_added'")
+      .map((row) => row.to_asset_sha256),
+    [sha("1")],
+  )
+  assert.deepEqual(
+    h.rows("SELECT vision_id FROM icono_vision_rollup_dirty").map((row) => row.vision_id),
+    ["anima-v1-23013"],
+  )
+
+  // 4. Once an edit is approved by the user's Publish action, re-registering keeps it approved.
+  h.db.database
+    .prepare(
+      "UPDATE icono_portrait_assets SET status = 'approved', autopick_eligible = 1 WHERE gene_symbol = 'TP53' AND asset_sha256 = ?",
+    )
+    .run(sha("e"))
+  h.geneObjects.clear()
+  const afterApprove = await h.register({
+    created_by: "drain:local",
+    portraits: [editPortrait("TP53", "e", " COMFYUI-EDIT:qwen-image-2.1-turbo ")],
+  })
+  assert.equal(afterApprove.status, 200)
+  assert.deepEqual(
+    {
+      ...h.rows(
+        "SELECT status, autopick_eligible FROM icono_portrait_assets WHERE gene_symbol = 'TP53' AND asset_sha256 = ?",
+        sha("e"),
+      )[0],
+    },
+    { status: "approved", autopick_eligible: 1 },
+  )
+  assert.ok(h.geneObjects.has("genes/v3/TP53.json"))
+  assert.ok(
+    h.geneObjects
+      .get("genes/v3/TP53.json")
+      .portrait_candidates.some((candidate) => candidate.asset_sha256 === sha("e")),
+  )
+})
