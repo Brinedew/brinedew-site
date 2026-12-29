@@ -505,18 +505,17 @@ import {
       '<div class="site-settings-section-head">' +
       "<h2>Reading</h2>" +
       "</div>" +
-      '<div class="site-settings-row">' +
+      '<div class="site-settings-row site-settings-row--switch">' +
       '<div class="site-settings-copy"><h3>Pathway map icons</h3></div>' +
-      '<div class="site-settings-control site-settings-control--stack">' +
-      '<label class="site-settings-toggle site-settings-toggle--switch" for="site-settings-intro-map-iconoplasm">' +
-      '<span><span class="site-settings-toggle-title">Use Iconoplasm icons</span>' +
-      '<span class="site-settings-toggle-note">Off shows plain HGNC symbol boxes (default for new visitors). On shows Iconoplasm portraits on interactive Introduction maps. Synced to your account when signed in.</span></span>' +
+      '<div class="site-settings-control">' +
+      '<label class="brd-switch-control site-settings-switch-control" for="site-settings-intro-map-iconoplasm" title="Off shows plain HGNC symbol boxes (default). On shows Iconoplasm portraits on interactive Introduction maps.">' +
       '<span class="brd-switch brd-switch--settings">' +
       '<input id="site-settings-intro-map-iconoplasm" type="checkbox" role="switch"' +
       (snapshot.introMapIconStyle === "iconoplasm" ? " checked" : "") +
       ">" +
       '<span class="brd-switch-slider" aria-hidden="true"></span>' +
       "</span>" +
+      '<span class="site-settings-switch-label">Iconoplasm icons</span>' +
       "</label>" +
       "</div>" +
       "</div>" +
@@ -536,18 +535,17 @@ import {
       renderUserEmulsionSettingsMarkup() +
       renderImageApiSettingsMarkup() +
       (currentUserIsIconoAdmin
-        ? '<div class="site-settings-row">' +
+        ? '<div class="site-settings-row site-settings-row--switch">' +
           '<div class="site-settings-copy"><h3>Admin gallery</h3></div>' +
-          '<div class="site-settings-control site-settings-control--stack">' +
-          '<label class="site-settings-toggle site-settings-toggle--switch" for="site-settings-show-all-genes">' +
-          '<span><span class="site-settings-toggle-title">Use classic full gallery</span>' +
-          '<span class="site-settings-toggle-note">Admins can switch this browser between the personal Pokedex shelf and the old full-catalog gallery.</span></span>' +
+          '<div class="site-settings-control">' +
+          '<label class="brd-switch-control site-settings-switch-control" for="site-settings-show-all-genes" title="Switch this browser between the personal Pokedex shelf and the old full-catalog gallery.">' +
           '<span class="brd-switch brd-switch--settings">' +
           '<input id="site-settings-show-all-genes" type="checkbox" role="switch"' +
           (snapshot.iconoplasm.showAllGenes ? " checked" : "") +
           ">" +
           '<span class="brd-switch-slider" aria-hidden="true"></span>' +
           "</span>" +
+          '<span class="site-settings-switch-label">Classic full gallery</span>' +
           "</label>" +
           "</div>" +
           "</div>"
