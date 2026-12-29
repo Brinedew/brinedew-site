@@ -3,7 +3,7 @@
   "id": "g2m",
   "title": "G2–M Transition",
   "width": 1060,
-  "height": 1160,
+  "height": 1186,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 502,
-      "height": 1132,
+      "height": 1158,
       "color": "#235387",
       "fill": "#f3f7fd",
       "label_align": "center",
@@ -37,7 +37,7 @@
       "x": 530,
       "y": 14,
       "width": 516,
-      "height": 1132,
+      "height": 1158,
       "color": "#a85a14",
       "fill": "#fdf8f0",
       "label_align": "center",
@@ -77,7 +77,7 @@
       "shape": "faction",
       "label": "Nuclear lock",
       "x": 28,
-      "y": 304,
+      "y": 330,
       "width": 474,
       "height": 214,
       "color": "#1e4976",
@@ -91,7 +91,7 @@
       "shape": "faction",
       "label": "Entry primers",
       "x": 544,
-      "y": 304,
+      "y": 330,
       "width": 488,
       "height": 214,
       "color": "#8a4b0f",
@@ -105,7 +105,7 @@
       "shape": "faction",
       "label": "Fast DNA checkpoint",
       "x": 28,
-      "y": 546,
+      "y": 572,
       "width": 474,
       "height": 266,
       "color": "#1e4976",
@@ -119,7 +119,7 @@
       "shape": "faction",
       "label": "Mitotic switch",
       "x": 544,
-      "y": 546,
+      "y": 572,
       "width": 488,
       "height": 578,
       "color": "#8a4b0f",
@@ -133,7 +133,7 @@
       "shape": "faction",
       "label": "Sustained arrest",
       "x": 28,
-      "y": 842,
+      "y": 868,
       "width": 474,
       "height": 282,
       "color": "#1e4976",
@@ -147,7 +147,7 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 252,
+      "y": 278,
       "width": 1032,
       "height": 24,
       "color": "#cbd5e1",
@@ -160,7 +160,7 @@
       "type": "text",
       "text": "CYTOPLASM & CENTROSOME",
       "x": 28,
-      "y": 238,
+      "y": 264,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -176,7 +176,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 263,
+      "y": 289,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -318,7 +318,7 @@
       "symbol": "CDKN1A",
       "label": "CDKN1A",
       "x": 164,
-      "y": 336,
+      "y": 362,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -343,7 +343,7 @@
       "symbol": "WEE1",
       "label": "WEE1",
       "x": 376,
-      "y": 336,
+      "y": 362,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -368,7 +368,7 @@
       "symbol": "CCNB1",
       "label": "CCNB1",
       "x": 564,
-      "y": 336,
+      "y": 362,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -393,7 +393,7 @@
       "symbol": "CDC25B",
       "label": "CDC25B",
       "x": 734,
-      "y": 336,
+      "y": 362,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -418,7 +418,7 @@
       "symbol": "CCNA2",
       "label": "CCNA2",
       "x": 904,
-      "y": 336,
+      "y": 362,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -442,7 +442,7 @@
       "type": "molecule",
       "label": "Stalled forks",
       "x": 25,
-      "y": 571,
+      "y": 597,
       "width": 149,
       "height": 38,
       "font_size": 19.5,
@@ -458,7 +458,7 @@
       "symbol": "ATR",
       "label": "ATR",
       "x": 46,
-      "y": 642,
+      "y": 668,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -483,7 +483,7 @@
       "symbol": "CHEK1",
       "label": "CHEK1",
       "x": 206,
-      "y": 642,
+      "y": 668,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -508,7 +508,7 @@
       "symbol": "CHEK2",
       "label": "CHEK2",
       "x": 376,
-      "y": 642,
+      "y": 668,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -533,7 +533,7 @@
       "symbol": "CDC25C",
       "label": "CDC25C",
       "x": 564,
-      "y": 642,
+      "y": 668,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -558,7 +558,7 @@
       "symbol": "CDK1",
       "label": "CDK1",
       "x": 734,
-      "y": 642,
+      "y": 668,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -582,7 +582,7 @@
       "type": "molecule",
       "label": "DNA breaks",
       "x": 31,
-      "y": 871,
+      "y": 897,
       "width": 136,
       "height": 38,
       "font_size": 19.5,
@@ -598,7 +598,7 @@
       "symbol": "ATM",
       "label": "ATM",
       "x": 46,
-      "y": 944,
+      "y": 970,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -623,7 +623,7 @@
       "symbol": "TP53",
       "label": "TP53",
       "x": 206,
-      "y": 944,
+      "y": 970,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -648,7 +648,7 @@
       "symbol": "MDM2",
       "label": "MDM2",
       "x": 376,
-      "y": 944,
+      "y": 970,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -672,7 +672,7 @@
       "type": "molecule",
       "label": "Mitotic entry",
       "x": 714,
-      "y": 995,
+      "y": 1021,
       "width": 147,
       "height": 38,
       "font_size": 19.5,
@@ -716,11 +716,11 @@
       "vertices": [
         {
           "x": 663.8,
-          "y": 547
+          "y": 577.3
         },
         {
           "x": 786.5,
-          "y": 547
+          "y": 577.3
         }
       ],
       "evidence": {
@@ -760,11 +760,11 @@
       "vertices": [
         {
           "x": 475.8,
-          "y": 567
+          "y": 595.3
         },
         {
           "x": 757.1,
-          "y": 567
+          "y": 595.3
         }
       ],
       "evidence": {
@@ -783,7 +783,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -794,8 +794,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 99.8,
-        "dy": 146
+        "dx": 111,
+        "dy": 128.8
       },
       "target_anchor": {
         "dx": 67.2,
@@ -803,20 +803,24 @@
       },
       "vertices": [
         {
-          "x": 475.8,
-          "y": 250
+          "x": 522.5,
+          "y": 210.8
+        },
+        {
+          "x": 522.5,
+          "y": 276
         },
         {
           "x": 701.5,
-          "y": 250
+          "y": 276
         },
         {
           "x": 701.5,
-          "y": 537
+          "y": 568.3
         },
         {
           "x": 801.2,
-          "y": 537
+          "y": 568.3
         }
       ],
       "evidence": {
@@ -846,11 +850,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 98.7,
+        "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 98.7,
+        "dx": 99.8,
         "dy": -6
       },
       "vertices": [],
@@ -961,15 +965,15 @@
       "vertices": [
         {
           "x": 771.8,
-          "y": 557
+          "y": 586.3
         },
         {
-          "x": 516,
-          "y": 557
+          "x": 513.5,
+          "y": 586.3
         },
         {
-          "x": 516,
-          "y": 464.8
+          "x": 513.5,
+          "y": 490.8
         }
       ],
       "evidence": {
@@ -999,14 +1003,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 76.7,
+        "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 97.2,
+        "dx": 73.5,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 833.8,
+          "y": 854.2
+        },
+        {
+          "x": 787.5,
+          "y": 973.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Explosive CDK1 activation phosphorylates hundreds of substrates to launch nuclear breakdown and condensation."
@@ -1048,7 +1061,7 @@
         },
         {
           "x": 384.4,
-          "y": 288.3
+          "y": 314.3
         }
       ],
       "evidence": {
@@ -1088,23 +1101,23 @@
       "vertices": [
         {
           "x": 263.8,
-          "y": 279
+          "y": 301
         },
         {
-          "x": 317.5,
-          "y": 279
+          "x": 318,
+          "y": 301
         },
         {
-          "x": 317.5,
-          "y": 597
+          "x": 318,
+          "y": 617.3
         },
         {
-          "x": 542,
-          "y": 597
+          "x": 531.5,
+          "y": 617.3
         },
         {
-          "x": 542,
-          "y": 653.2
+          "x": 531.5,
+          "y": 679.2
         }
       ],
       "evidence": {
@@ -1134,14 +1147,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 28.3,
+        "dx": 52.5,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 28.3,
+        "dx": 5.3,
         "dy": 146
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 956.5,
+          "y": 301
+        },
+        {
+          "x": 909.3,
+          "y": 301
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Late-S/G2 CCNA2 complexes phosphorylate BORA to trigger centrosomal PLK1 activation."
@@ -1179,11 +1201,7 @@
       "vertices": [
         {
           "x": 909.3,
-          "y": 514
-        },
-        {
-          "x": 881.6,
-          "y": 653.2
+          "y": 679.2
         }
       ],
       "evidence": {
@@ -1283,11 +1301,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 98.7,
+        "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 98.7,
+        "dx": 99.8,
         "dy": -6
       },
       "vertices": [],
@@ -1318,7 +1336,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 21,
+        "dx": 18.8,
         "dy": 146
       },
       "target_anchor": {
@@ -1327,20 +1345,20 @@
       },
       "vertices": [
         {
-          "x": 755,
-          "y": 284
+          "x": 752.8,
+          "y": 310
         },
         {
-          "x": 526,
-          "y": 284
+          "x": 547.5,
+          "y": 310
         },
         {
-          "x": 526,
-          "y": 587
+          "x": 547.5,
+          "y": 617.3
         },
         {
           "x": 660.6,
-          "y": 587
+          "y": 617.3
         }
       ],
       "evidence": {
@@ -1380,11 +1398,11 @@
       "vertices": [
         {
           "x": 739.3,
-          "y": 274
+          "y": 301
         },
         {
           "x": 472.6,
-          "y": 274
+          "y": 301
         }
       ],
       "evidence": {
@@ -1414,11 +1432,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 74.3,
+        "dx": 74,
         "dy": 44
       },
       "target_anchor": {
-        "dx": 52.8,
+        "dx": 53,
         "dy": -6
       },
       "vertices": [],
@@ -1494,11 +1512,11 @@
       "vertices": [
         {
           "x": 287.9,
-          "y": 595.8
+          "y": 621.8
         },
         {
           "x": 381.3,
-          "y": 523.7
+          "y": 549.7
         }
       ],
       "evidence": {
@@ -1538,15 +1556,15 @@
       "vertices": [
         {
           "x": 302.6,
-          "y": 604
+          "y": 623.5
         },
         {
-          "x": 500,
-          "y": 604
+          "x": 522.5,
+          "y": 623.5
         },
         {
-          "x": 516.3,
-          "y": 672.8
+          "x": 522.5,
+          "y": 698.8
         }
       ],
       "evidence": {
@@ -1609,27 +1627,31 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": true,
+      "manual_route": false,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
         "dx": 111,
-        "dy": 118
+        "dy": 128.8
       },
       "vertices": [
         {
           "x": 145.8,
-          "y": 1118
+          "y": 1144.5
         },
         {
-          "x": 502,
-          "y": 1118
+          "x": 465.5,
+          "y": 1144.5
         },
         {
-          "x": 502,
-          "y": 760
+          "x": 532.6,
+          "y": 1076.5
+        },
+        {
+          "x": 528.7,
+          "y": 796.8
         }
       ],
       "evidence": {
@@ -1729,11 +1751,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 6.3,
+        "dx": 5.3,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 6.3,
+        "dx": 5.3,
         "dy": -6
       },
       "vertices": [],
@@ -1762,10 +1784,10 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": true,
+      "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 118
+        "dy": 128.8
       },
       "target_anchor": {
         "dx": 96.6,
@@ -1773,16 +1795,16 @@
       },
       "vertices": [
         {
-          "x": 346,
-          "y": 760
+          "x": 343.5,
+          "y": 796.8
         },
         {
-          "x": 346,
-          "y": 896
+          "x": 343.5,
+          "y": 898
         },
         {
           "x": 302.6,
-          "y": 896
+          "y": 898
         }
       ],
       "evidence": {
@@ -1813,28 +1835,28 @@
       "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 11.2
+        "dy": 11
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 128.8
+        "dy": 68
       },
       "vertices": [
         {
           "x": 180,
-          "y": 955.2
+          "y": 981
         },
         {
           "x": 180,
-          "y": 823
+          "y": 850
         },
         {
           "x": 22,
-          "y": 823
+          "y": 850
         },
         {
           "x": 22,
-          "y": 464.8
+          "y": 430
         }
       ],
       "evidence": {
@@ -1853,7 +1875,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1864,8 +1886,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 99.8,
-        "dy": 146
+        "dx": 111,
+        "dy": 128.8
       },
       "target_anchor": {
         "dx": 8.4,
@@ -1873,12 +1895,16 @@
       },
       "vertices": [
         {
-          "x": 263.8,
-          "y": 577
+          "x": 335.4,
+          "y": 490.8
+        },
+        {
+          "x": 335.4,
+          "y": 604.3
         },
         {
           "x": 742.4,
-          "y": 577
+          "y": 604.3
         }
       ],
       "evidence": {

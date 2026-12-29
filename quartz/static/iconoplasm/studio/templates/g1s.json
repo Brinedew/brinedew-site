@@ -828,11 +828,19 @@
       },
       "vertices": [
         {
+          "x": 750.2,
+          "y": 483.8
+        },
+        {
           "x": 861,
           "y": 483.8
         },
         {
           "x": 861,
+          "y": 822.2
+        },
+        {
+          "x": 721.7,
           "y": 822.2
         }
       ],
@@ -969,7 +977,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 102,
-        "dy": 117.8
+        "dy": 99.8
       },
       "target_anchor": {
         "dx": -6,
@@ -977,11 +985,11 @@
       },
       "vertices": [
         {
-          "x": 516,
-          "y": 275.8
+          "x": 524,
+          "y": 257.8
         },
         {
-          "x": 516,
+          "x": 524,
           "y": 376.2
         }
       ],
@@ -1071,7 +1079,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1091,16 +1099,16 @@
       },
       "vertices": [
         {
-          "x": 496,
+          "x": 494,
           "y": 483.8
         },
         {
-          "x": 496,
-          "y": 554
+          "x": 494,
+          "y": 567
         },
         {
           "x": 776.6,
-          "y": 554
+          "y": 567
         }
       ],
       "evidence": {
@@ -1144,11 +1152,11 @@
         },
         {
           "x": 697,
-          "y": 783
+          "y": 766
         },
         {
           "x": 440.3,
-          "y": 783
+          "y": 766
         }
       ],
       "evidence": {
@@ -1219,7 +1227,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1230,20 +1238,24 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 102,
+        "dy": 112
       },
       "target_anchor": {
-        "dx": 7.7,
+        "dx": 8,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 293.2,
+          "x": 326,
+          "y": 478
+        },
+        {
+          "x": 326,
           "y": 575
         },
         {
-          "x": 749.7,
+          "x": 750,
           "y": 575
         }
       ],
@@ -1278,17 +1290,21 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 102,
+        "dy": 99.8
       },
       "vertices": [
         {
           "x": 803.4,
-          "y": 544
+          "y": 561
         },
         {
-          "x": 443.2,
-          "y": 544
+          "x": 504,
+          "y": 561
+        },
+        {
+          "x": 504,
+          "y": 465.8
         }
       ],
       "evidence": {
@@ -1323,20 +1339,20 @@
       },
       "target_anchor": {
         "dx": 102,
-        "dy": 99.8
+        "dy": 117.8
       },
       "vertices": [
         {
           "x": 830.3,
-          "y": 534
+          "y": 551
         },
         {
-          "x": 506,
-          "y": 534
+          "x": 514,
+          "y": 551
         },
         {
-          "x": 506,
-          "y": 257.8
+          "x": 514,
+          "y": 275.8
         }
       ],
       "evidence": {
@@ -1355,8 +1371,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "top",
-      "target_side": "bottom",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1364,16 +1380,25 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 52.1,
-        "dy": -6
+        "dx": 151,
+        "dy": 19
       },
       "target_anchor": {
-        "dx": 27.6,
-        "dy": 134
+        "dx": 102,
+        "dy": 110
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 194,
+          "y": 876
+        },
+        {
+          "x": 194,
+          "y": 720
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Double-strand breaks recruit and activate ATM kinase on chromatin."
@@ -1436,11 +1461,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": 134
       },
       "vertices": [],
@@ -1481,11 +1506,11 @@
       "vertices": [
         {
           "x": 209.7,
-          "y": 569.8
+          "y": 563.8
         },
         {
           "x": 141.2,
-          "y": 535.7
+          "y": 541.7
         }
       ],
       "evidence": {
@@ -1609,8 +1634,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1620,21 +1645,21 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 102,
+        "dy": 114
       },
       "target_anchor": {
-        "dx": 7.7,
-        "dy": -6
+        "dx": -6,
+        "dy": 24
       },
       "vertices": [
         {
-          "x": 443.2,
-          "y": 978
+          "x": 466,
+          "y": 926
         },
         {
-          "x": 557.7,
-          "y": 978
+          "x": 466,
+          "y": 1066
         }
       ],
       "evidence": {
@@ -1734,14 +1759,23 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 72,
+        "dx": 91.2,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 86,
+        "dx": 61.4,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 833.2,
+          "y": 784.2
+        },
+        {
+          "x": 789.4,
+          "y": 994.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDK2 phosphorylates TICRR to trigger origin firing."
@@ -1814,11 +1848,11 @@
       "vertices": [
         {
           "x": 141.2,
-          "y": 1214
+          "y": 1210
         },
         {
-          "x": 840.8,
-          "y": 1214
+          "x": 880.8,
+          "y": 1210
         }
       ],
       "evidence": {

@@ -4,7 +4,7 @@
     "svg": "intro-nuclear-envelope-map-v2.svg",
     "map": "nuclear-envelope",
     "width": 1040,
-    "height": 1080,
+    "height": 1098,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=nuclear-envelope",
     "chapter": 2
@@ -14,7 +14,7 @@
     "svg": "intro-nuclear-envelope-map-v3.svg",
     "map": "nuclear-envelope",
     "width": 1040,
-    "height": 1080,
+    "height": 1098,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=nuclear-envelope",
     "chapter": 3
@@ -24,7 +24,7 @@
     "svg": "intro-nuclear-envelope-map-v4.svg",
     "map": "nuclear-envelope",
     "width": 1040,
-    "height": 1080,
+    "height": 1098,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=nuclear-envelope",
     "chapter": 4
@@ -34,7 +34,7 @@
     "svg": "intro-nuclear-envelope-map-v5.svg",
     "map": "nuclear-envelope",
     "width": 1040,
-    "height": 1080,
+    "height": 1098,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=nuclear-envelope",
     "chapter": 5
@@ -44,7 +44,7 @@
     "svg": "intro-nuclear-envelope-map-v6.svg",
     "map": "nuclear-envelope",
     "width": 1040,
-    "height": 1080,
+    "height": 1098,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=nuclear-envelope",
     "chapter": 6
@@ -94,7 +94,7 @@
     "svg": "intro-hedgehog-map-v2.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1350,
+    "height": 1428,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 2
@@ -104,7 +104,7 @@
     "svg": "intro-hedgehog-map-v3.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1350,
+    "height": 1428,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 3
@@ -114,7 +114,7 @@
     "svg": "intro-hedgehog-map-v4.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1350,
+    "height": 1428,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 4
@@ -124,7 +124,7 @@
     "svg": "intro-hedgehog-map-v5.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1350,
+    "height": 1428,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 5
@@ -134,7 +134,7 @@
     "svg": "intro-hedgehog-map-v6.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1350,
+    "height": 1428,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 6
@@ -144,7 +144,7 @@
     "svg": "intro-hedgehog-map-v7.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1350,
+    "height": 1428,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 7
@@ -154,7 +154,7 @@
     "svg": "intro-mtor-map-v2.svg",
     "map": "mtor",
     "width": 1200,
-    "height": 1380,
+    "height": 1406,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 2
@@ -164,7 +164,7 @@
     "svg": "intro-mtor-map-v3.svg",
     "map": "mtor",
     "width": 1200,
-    "height": 1380,
+    "height": 1406,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 3
@@ -174,7 +174,7 @@
     "svg": "intro-mtor-map-v4.svg",
     "map": "mtor",
     "width": 1200,
-    "height": 1380,
+    "height": 1406,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 4
@@ -184,7 +184,7 @@
     "svg": "intro-mtor-map-v5.svg",
     "map": "mtor",
     "width": 1200,
-    "height": 1380,
+    "height": 1406,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 5
@@ -194,7 +194,7 @@
     "svg": "intro-mtor-map-v6.svg",
     "map": "mtor",
     "width": 1200,
-    "height": 1380,
+    "height": 1406,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 6
@@ -204,7 +204,7 @@
     "svg": "intro-wnt-map-v2.svg",
     "map": "wnt",
     "width": 1380,
-    "height": 1540,
+    "height": 1584,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 2
@@ -214,7 +214,7 @@
     "svg": "intro-wnt-map-v3.svg",
     "map": "wnt",
     "width": 1380,
-    "height": 1540,
+    "height": 1584,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 3
@@ -224,7 +224,7 @@
     "svg": "intro-wnt-map-v4.svg",
     "map": "wnt",
     "width": 1380,
-    "height": 1540,
+    "height": 1584,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 4
@@ -234,7 +234,7 @@
     "svg": "intro-wnt-map-v5.svg",
     "map": "wnt",
     "width": 1380,
-    "height": 1540,
+    "height": 1584,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 5
@@ -244,7 +244,7 @@
     "svg": "intro-wnt-map-v6.svg",
     "map": "wnt",
     "width": 1380,
-    "height": 1540,
+    "height": 1584,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 6
@@ -254,7 +254,7 @@
     "svg": "intro-wnt-map-v7.svg",
     "map": "wnt",
     "width": 1380,
-    "height": 1540,
+    "height": 1584,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 7
@@ -263,7 +263,7 @@
     "title": "DNA Replication Licensing",
     "svg": "intro-dna-licensing-map-v2.svg",
     "map": "dna-licensing",
-    "width": 1020,
+    "width": 1044,
     "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=dna-licensing",
@@ -273,7 +273,7 @@
     "title": "DNA Replication Licensing",
     "svg": "intro-dna-licensing-map-v3.svg",
     "map": "dna-licensing",
-    "width": 1020,
+    "width": 1044,
     "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=dna-licensing",
@@ -283,7 +283,7 @@
     "title": "DNA Replication Licensing",
     "svg": "intro-dna-licensing-map-v4.svg",
     "map": "dna-licensing",
-    "width": 1020,
+    "width": 1044,
     "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=dna-licensing",
@@ -293,7 +293,7 @@
     "title": "DNA Replication Licensing",
     "svg": "intro-dna-licensing-map-v5.svg",
     "map": "dna-licensing",
-    "width": 1020,
+    "width": 1044,
     "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=dna-licensing",
@@ -303,7 +303,7 @@
     "title": "DNA Replication Licensing",
     "svg": "intro-dna-licensing-map-v6.svg",
     "map": "dna-licensing",
-    "width": 1020,
+    "width": 1044,
     "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=dna-licensing",
@@ -444,7 +444,7 @@
     "svg": "intro-smad-map-v2.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 2
@@ -454,7 +454,7 @@
     "svg": "intro-smad-map-v3.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 3
@@ -464,7 +464,7 @@
     "svg": "intro-smad-map-v4.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 4
@@ -474,7 +474,7 @@
     "svg": "intro-smad-map-v5.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 5
@@ -484,7 +484,7 @@
     "svg": "intro-smad-map-v6.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 6
@@ -494,7 +494,7 @@
     "svg": "intro-smad-map-v7.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 7
@@ -504,7 +504,7 @@
     "svg": "intro-smad-map-v8.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1360,
+    "height": 1374,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 8
@@ -514,7 +514,7 @@
     "svg": "intro-g2m-map-v2.svg",
     "map": "g2m",
     "width": 1060,
-    "height": 1160,
+    "height": 1186,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=g2m",
     "chapter": 2
@@ -524,7 +524,7 @@
     "svg": "intro-g2m-map-v3.svg",
     "map": "g2m",
     "width": 1060,
-    "height": 1160,
+    "height": 1186,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=g2m",
     "chapter": 3
@@ -534,7 +534,7 @@
     "svg": "intro-g2m-map-v4.svg",
     "map": "g2m",
     "width": 1060,
-    "height": 1160,
+    "height": 1186,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=g2m",
     "chapter": 4
@@ -544,7 +544,7 @@
     "svg": "intro-g2m-map-v5.svg",
     "map": "g2m",
     "width": 1060,
-    "height": 1160,
+    "height": 1186,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=g2m",
     "chapter": 5
@@ -554,7 +554,7 @@
     "svg": "intro-g2m-map-v6.svg",
     "map": "g2m",
     "width": 1060,
-    "height": 1160,
+    "height": 1186,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=g2m",
     "chapter": 6
@@ -564,7 +564,7 @@
     "svg": "intro-anaphase-map-v2.svg",
     "map": "anaphase",
     "width": 1200,
-    "height": 1220,
+    "height": 1266,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=anaphase",
     "chapter": 2
@@ -574,7 +574,7 @@
     "svg": "intro-anaphase-map-v3.svg",
     "map": "anaphase",
     "width": 1200,
-    "height": 1220,
+    "height": 1266,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=anaphase",
     "chapter": 3
@@ -584,7 +584,7 @@
     "svg": "intro-anaphase-map-v4.svg",
     "map": "anaphase",
     "width": 1200,
-    "height": 1220,
+    "height": 1266,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=anaphase",
     "chapter": 4
@@ -594,7 +594,7 @@
     "svg": "intro-anaphase-map-v5.svg",
     "map": "anaphase",
     "width": 1200,
-    "height": 1220,
+    "height": 1266,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=anaphase",
     "chapter": 5
@@ -604,7 +604,7 @@
     "svg": "intro-anaphase-map-v6.svg",
     "map": "anaphase",
     "width": 1200,
-    "height": 1220,
+    "height": 1266,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=anaphase",
     "chapter": 6

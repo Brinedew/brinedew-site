@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1350" role="img" aria-label="Hedgehog Signaling" data-title="Hedgehog Signaling" data-max-chapter="7">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1428" role="img" aria-label="Hedgehog Signaling" data-title="Hedgehog Signaling" data-max-chapter="7">
   <style>
     text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     .im-col-label{font-size:19px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -22,147 +22,132 @@
     <clipPath id="im-clip-3"><rect x="377.0" y="248.0" width="99" height="132" rx="3"/></clipPath>
     <clipPath id="im-clip-4"><rect x="225.0" y="248.0" width="99" height="132" rx="3"/></clipPath>
     <clipPath id="im-clip-5"><rect x="547.0" y="48.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-6"><rect x="71.0" y="436.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-7"><rect x="547.0" y="436.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-8"><rect x="717.0" y="436.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-9"><rect x="887.0" y="436.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-10"><rect x="199.0" y="640.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-11"><rect x="355.0" y="654.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-12"><rect x="547.0" y="672.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-13"><rect x="753.0" y="618.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-14"><rect x="179.0" y="918.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-15"><rect x="377.0" y="918.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-16"><rect x="547.0" y="918.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-17"><rect x="737.0" y="804.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-18"><rect x="887.0" y="804.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-19"><rect x="815.0" y="1006.0" width="99" height="132" rx="3"/></clipPath>
-    <clipPath id="im-clip-20"><rect x="119.0" y="1178.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="71.0" y="488.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="547.0" y="488.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="717.0" y="488.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="887.0" y="488.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="199.0" y="718.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="355.0" y="732.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="547.0" y="750.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="753.0" y="696.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="179.0" y="996.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="377.0" y="996.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="547.0" y="996.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-17"><rect x="737.0" y="882.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-18"><rect x="887.0" y="882.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-19"><rect x="815.0" y="1084.0" width="99" height="132" rx="3"/></clipPath>
+    <clipPath id="im-clip-20"><rect x="119.0" y="1256.0" width="99" height="132" rx="3"/></clipPath>
   </defs>
   <g class="im-bg-layer">
-    <rect x="14" y="14" width="486" height="1322" rx="12" fill="#f3faf8"/>
-    <rect x="514" y="14" width="512" height="1322" rx="12" fill="#fdf5f3"/>
+    <rect x="14" y="14" width="486" height="1400" rx="12" fill="#f3faf8"/>
+    <rect x="514" y="14" width="512" height="1400" rx="12" fill="#fdf5f3"/>
   </g>
   <g class="im-terr-layer">
 
   </g>
   <g class="im-divider-layer">
-    <line x1="14" y1="428" x2="1026" y2="428" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="432" x2="1026" y2="432" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="610" x2="1026" y2="610" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="614" x2="1026" y2="614" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="1167" x2="1026" y2="1167" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="1171" x2="1026" y2="1171" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="456" x2="1026" y2="456" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="460" x2="1026" y2="460" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="662" x2="1026" y2="662" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="666" x2="1026" y2="666" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="1245" x2="1026" y2="1245" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="1249" x2="1026" y2="1249" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
   </g>
   <g class="im-edge-layer">
     <g class="im-edge" data-from="molecule-target-genes" data-to="GLI1" data-kind="activate" data-tip="Target genes transcribe GLI1 to amplify the active ON state.">
-      <path class="im-edge-hit" d="M 345 1236.8 L 224 1236.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 345 1236.8 L 224 1236.8" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
+      <path class="im-edge-hit" d="M 345 1314.8 L 224 1314.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 345 1314.8 L 224 1314.8" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="molecule-target-genes" data-to="PTCH1" data-kind="activate" data-tip="Target genes upregulate PTCH1 synthesis to restore sterol pumping and sequester SHH.">
-      <path class="im-edge-hit" d="M 447 1218 L 447 1160.7 Q 447 1136.5 471.2 1136.5 L 473.3 1136.5 Q 497.5 1136.5 497.5 1112.3 L 497.5 587.4 Q 497.5 557.4 527.5 557.4 L 541 557.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 447 1218 L 447 1160.7 Q 447 1136.5 471.2 1136.5 L 473.3 1136.5 Q 497.5 1136.5 497.5 1112.3 L 497.5 587.4 Q 497.5 557.4 527.5 557.4 L 541 557.4" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
+      <path class="im-edge-hit" d="M 447 1296 L 447 1244.9 Q 447 1219 472.9 1219 L 475.1 1219 Q 501 1219 501 1193.1 L 501 637.7 Q 501 609.4 529.3 609.4 L 541 609.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 447 1296 L 447 1244.9 Q 447 1219 472.9 1219 L 475.1 1219 Q 501 1219 501 1193.1 L 501 637.7 Q 501 609.4 529.3 609.4 L 541 609.4" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="molecule-target-genes" data-to="HHIP" data-kind="activate" data-tip="Target genes transcribe HHIP and deploy it on the outer surface to trap excess SHH.">
-      <path class="im-edge-hit" d="M 507 1232.8 L 547.2 1232.8 L 981.5 1232.8 Q 1011.5 1232.8 1011.5 1202.8 L 1011.5 199.4 Q 1011.5 169.4 981.5 169.4 L 693.7 169.4 L 652 169.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 507 1232.8 L 547.2 1232.8 L 981.5 1232.8 Q 1011.5 1232.8 1011.5 1202.8 L 1011.5 199.4 Q 1011.5 169.4 981.5 169.4 L 693.7 169.4 L 652 169.4" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
+      <path class="im-edge-hit" d="M 507 1310.8 L 547.2 1310.8 L 993 1310.8 Q 1023 1310.8 1023 1280.8 L 1023 199.4 Q 1023 169.4 993 169.4 L 693.7 169.4 L 652 169.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 507 1310.8 L 547.2 1310.8 L 993 1310.8 Q 1023 1310.8 1023 1280.8 L 1023 199.4 Q 1023 169.4 993 169.4 L 693.7 169.4 L 652 169.4" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="HHIP" data-to="SHH" data-kind="inhibit" data-tip="HHIP binds and sequesters extracellular SHH to sharpen the tissue boundary.">
       <path class="im-edge-hit" d="M 541 169.4 L 500.8 169.4 L 398.5 169.4 Q 368.5 169.4 368.5 199.4 L 368.5 231.8 Q 368.5 258.6 341.7 258.6 L 330 258.6" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 541 169.4 L 500.8 169.4 L 398.5 169.4 Q 368.5 169.4 368.5 199.4 L 368.5 231.8 Q 368.5 258.6 341.7 258.6 L 330 258.6" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="SHH" data-to="PTCH1" data-kind="inhibit" data-tip="SHH inserts its palmitate tail into PTCH1's sterol tunnel, blocking cholesterol export.">
-      <path class="im-edge-hit" d="M 330 369.4 L 340.2 369.4 Q 368.5 369.4 368.5 397.7 L 368.5 416.6 Q 368.5 446.6 398.5 446.6 L 499.3 446.6 L 541 446.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 330 369.4 L 340.2 369.4 Q 368.5 369.4 368.5 397.7 L 368.5 416.6 Q 368.5 446.6 398.5 446.6 L 499.3 446.6 L 541 446.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 330 369.4 L 340.2 369.4 Q 368.5 369.4 368.5 397.7 L 368.5 408.5 Q 368.5 444.6 394 470.1 L 396.6 472.7 Q 422.5 498.6 459.2 498.6 L 499.3 498.6 L 541 498.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 330 369.4 L 340.2 369.4 Q 368.5 369.4 368.5 397.7 L 368.5 408.5 Q 368.5 444.6 394 470.1 L 396.6 472.7 Q 422.5 498.6 459.2 498.6 L 499.3 498.6 L 541 498.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PTCH1" data-to="molecule-cholesterol" data-kind="inhibit" data-tip="PTCH1 drains accessible cholesterol out of the ciliary membrane.">
-      <path class="im-edge-hit" d="M 541 531.2 L 474 531.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 541 531.2 L 474 531.2" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 541 565.4 L 474 565.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 541 565.4 L 474 565.4" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="molecule-cholesterol" data-to="SMO" data-kind="activate" data-tip="Accessible ciliary cholesterol binds SMO's hydrophobic pockets to activate it.">
-      <path class="im-edge-hit" d="M 228 523.8 L 176 523.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 228 523.8 L 176 523.8" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+      <path class="im-edge-hit" d="M 228 565.4 L 176 565.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 228 565.4 L 176 565.4" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="GPR161" data-to="GNAS" data-kind="activate" data-tip="Constitutively active GPR161 directly engages and activates GNAS.">
-      <path class="im-edge-hit" d="M 822 557.4 L 855.3 557.4 Q 868.5 557.4 868.5 570.6 L 868.5 571.8 Q 868.5 585 855.3 585 L 831.7 585 Q 816.4 585 816.4 600.3 L 816.4 612" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 822 557.4 L 855.3 557.4 Q 868.5 557.4 868.5 570.6 L 868.5 571.8 Q 868.5 585 855.3 585 L 831.7 585 Q 816.4 585 816.4 600.3 L 816.4 612" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 822 609.4 L 850 609.4 Q 869 609.4 869 628.4 L 869 630 Q 869 649 850 649 L 841.6 649 Q 816.4 649 816.4 674.2 L 816.4 690" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 822 609.4 L 850 609.4 Q 869 609.4 869 628.4 L 869 630 Q 869 649 850 649 L 841.6 649 Q 816.4 649 816.4 674.2 L 816.4 690" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="GNAS" data-to="ADCY6" data-kind="activate" data-tip="Activated GNAS binds and stimulates ciliary membrane enzyme ADCY6.">
-      <path class="im-edge-hit" d="M 858 628.6 L 868.2 628.6 Q 892 628.6 892 604.8 L 892 574" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 858 628.6 L 868.2 628.6 Q 892 628.6 892 604.8 L 892 574" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
-    </g>
-    <g class="im-edge" data-from="ADCY6" data-to="molecule-camp" data-kind="activate" data-tip="ADCY6 converts ATP into local ciliary cAMP.">
-      <path class="im-edge-hit" d="M 992 557.4 L 1004.5 557.4 Q 1034.5 557.4 1034.5 587.4 L 1034.5 643.4 Q 1034.5 673.4 1004.5 673.4 L 983 673.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 1004.5 557.1 L 1018.5 558.7" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 1018.5 672.1 L 1004.5 673.7" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 992 557.4 L 1004.5 557.4 Q 1034.5 557.4 1034.5 587.4 L 1034.5 643.4 Q 1034.5 673.4 1004.5 673.4 L 983 673.4" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 858 706.6 L 873.3 706.6 Q 892 706.6 892 687.9 L 892 667.7 L 892 626" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 858 706.6 L 873.3 706.6 Q 892 706.6 892 687.9 L 892 667.7 L 892 626" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="molecule-camp" data-to="PRKACA" data-kind="activate" data-tip="Elevated ciliary cAMP binds PKA regulatory subunits, releasing active PRKACA.">
-      <path class="im-edge-hit" d="M 924.5 709 L 924.5 749.2 L 924.5 766.5 Q 924.5 782.5 908.5 782.5 L 729.5 782.5 Q 699.5 782.5 697.4 752.6 L 695.8 730.9 Q 693.7 701 663.7 701 L 652 701" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 924.5 709 L 924.5 749.2 L 924.5 766.5 Q 924.5 782.5 908.5 782.5 L 729.5 782.5 Q 699.5 782.5 697.4 752.6 L 695.8 730.9 Q 693.7 701 663.7 701 L 652 701" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+      <path class="im-edge-hit" d="M 953.5 787 L 953.5 827.2 L 953.5 845.8 Q 953.5 863 936.3 863 L 729.5 863 Q 699.5 863 697.4 833.1 L 695.8 808.9 Q 693.7 779 663.7 779 L 652 779" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 953.5 787 L 953.5 827.2 L 953.5 845.8 Q 953.5 863 936.3 863 L 729.5 863 Q 699.5 863 697.4 833.1 L 695.8 808.9 Q 693.7 779 663.7 779 L 652 779" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="GRK2" data-to="GPR161" data-kind="inhibit" data-tip="GRK2 phosphorylates GPR161's cytoplasmic tail inside the cilium, tagging it for removal.">
-      <path class="im-edge-hit" d="M 290.1 634 L 290.1 623.8 Q 290.1 597 316.9 597 L 662.5 597 Q 681.5 597 681.5 578 L 681.5 575.2 Q 681.5 557.4 699.3 557.4 L 711 557.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 490.5 597 L 504.5 597" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 290.1 634 L 290.1 623.8 Q 290.1 597 316.9 597 L 662.5 597 Q 681.5 597 681.5 578 L 681.5 575.2 Q 681.5 557.4 699.3 557.4 L 711 557.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 290.1 712 L 290.1 701.8 Q 290.1 676.5 315.4 676.5 L 646.5 676.5 Q 676.5 676.5 676.5 646.5 L 676.5 613.8 Q 676.5 591 699.3 591 L 711 591" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 494 676.5 L 508 676.5" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 290.1 712 L 290.1 701.8 Q 290.1 676.5 315.4 676.5 L 646.5 676.5 Q 676.5 676.5 676.5 646.5 L 676.5 613.8 Q 676.5 591 699.3 591 L 711 591" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="ARRB2" data-to="GPR161" data-kind="inhibit" data-tip="ARRB2 binds GRK2-phosphorylated GPR161 and links it to retrograde ciliary export.">
-      <path class="im-edge-hit" d="M 446.1 648 L 446.1 637.8 Q 446.1 626 457.9 626 L 692 626 Q 722 626 722 596 L 722 574" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 490.5 626 L 504.5 626" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 446.1 648 L 446.1 637.8 Q 446.1 626 457.9 626 L 692 626 Q 722 626 722 596 L 722 574" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 446.1 726 L 446.1 715.8 Q 446.1 686.5 475.4 686.5 L 652.5 686.5 Q 682.5 686.5 682.5 656.5 L 682.5 626.2 Q 682.5 609.4 699.3 609.4 L 711 609.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 494 686.5 L 508 686.5" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 446.1 726 L 446.1 715.8 Q 446.1 686.5 475.4 686.5 L 652.5 686.5 Q 682.5 686.5 682.5 656.5 L 682.5 626.2 Q 682.5 609.4 699.3 609.4 L 711 609.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SMO" data-to="PRKACA" data-kind="inhibit" data-tip="Phosphorylated SMO exposes a decoy tail that binds and traps PRKACA's active cleft.">
-      <path class="im-edge-hit" d="M 165.1 574 L 165.1 788.5 Q 165.1 818.5 195.1 818.5 L 480.5 818.5 Q 510.5 818.5 510.5 788.5 L 510.5 701.4 Q 510.5 682.6 529.3 682.6 L 541 682.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 491.2 818 L 503.8 812" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 165.1 574 L 165.1 788.5 Q 165.1 818.5 195.1 818.5 L 480.5 818.5 Q 510.5 818.5 510.5 788.5 L 510.5 701.4 Q 510.5 682.6 529.3 682.6 L 541 682.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
-    </g>
-    <g class="im-edge" data-from="PRKACA" data-to="SUFU" data-kind="activate" data-tip="PRKACA phosphorylates SUFU to stabilize its cytoplasmic grip on GLI2.">
-      <path class="im-edge-hit" d="M 552 810 L 552 820.2 Q 552 850.2 522.8 857.2 L 497.3 863.3 Q 468.1 870.3 468.1 900.3 L 468.1 912" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 504.3 861.6 L 490.7 864.9" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 552 810 L 552 820.2 Q 552 850.2 522.8 857.2 L 497.3 863.3 Q 468.1 870.3 468.1 900.3 L 468.1 912" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 165.1 626 L 165.1 869 Q 165.1 899 195.1 899 L 481 899 Q 511 899 511 869 L 511 778.9 Q 511 760.6 529.3 760.6 L 541 760.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 495.1 897.4 L 506.9 889.8" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 165.1 626 L 165.1 869 Q 165.1 899 195.1 899 L 481 899 Q 511 899 511 869 L 511 778.9 Q 511 760.6 529.3 760.6 L 541 760.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PRKACA" data-to="GLI3" data-kind="activate" data-tip="PRKACA places initial priming phosphates on GLI3.">
-      <path class="im-edge-hit" d="M 640.1 810 L 640.1 912" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 640.1 810 L 640.1 912" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 652 871.4 L 669 871.4 Q 699 871.4 699 901.4 L 699 918.8 Q 699 948 669.8 948 L 667.3 948 Q 638.1 948 638.1 977.2 L 638.1 990" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 652 871.4 L 669 871.4 Q 699 871.4 699 901.4 L 699 918.8 Q 699 948 669.8 948 L 667.3 948 Q 638.1 948 638.1 977.2 L 638.1 990" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="SUFU" data-to="GLI2" data-kind="inhibit" data-tip="SUFU clamps intact GLI2 outside the nucleus, blocking premature target activation.">
-      <path class="im-edge-hit" d="M 371 984 L 284 984" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 371 984 L 284 984" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 371 1062 L 284 1062" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 371 1062 L 284 1062" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="CSNK1A1" data-to="GLI3" data-kind="activate" data-tip="CSNK1A1 extends PRKACA's priming phosphates along GLI3.">
-      <path class="im-edge-hit" d="M 731 927 L 652 927" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 731 927 L 652 927" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 731 1005 L 652 1005" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 731 1005 L 652 1005" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="GSK3B" data-to="GLI3" data-kind="activate" data-tip="GSK3B fills in spaced phosphorylation sites on primed GLI3.">
-      <path class="im-edge-hit" d="M 892 942 L 892 952.2 Q 892 968.5 875.7 968.5 L 652 968.5" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 892 942 L 892 952.2 Q 892 968.5 875.7 968.5 L 652 968.5" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 892 1020 L 892 1030.2 Q 892 1049 873.2 1049 L 693.7 1049 L 652 1049" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 892 1020 L 892 1030.2 Q 892 1049 873.2 1049 L 693.7 1049 L 652 1049" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="BTRC" data-to="GLI3" data-kind="activate" data-tip="BTRC binds hyperphosphorylated GLI3 and adds ubiquitin chains for partial proteolysis.">
-      <path class="im-edge-hit" d="M 809 1028 L 652 1028" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 809 1028 L 652 1028" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 809 1106 L 652 1106" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 809 1106 L 652 1106" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="GLI2" data-to="molecule-target-genes" data-kind="activate" data-tip="Liberated intact GLI2 enters the nucleus and activates Target genes.">
-      <path class="im-edge-hit" d="M 284 1039.4 L 294.2 1039.4 Q 324.2 1039.4 336.2 1066.9 L 372 1148.8 Q 384 1176.3 384 1206.3 L 384 1218" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 284 1039.4 L 294.2 1039.4 Q 324.2 1039.4 336.2 1066.9 L 372 1148.8 Q 384 1176.3 384 1206.3 L 384 1218" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 284 1117.4 L 294.2 1117.4 Q 324.2 1117.4 336.2 1144.9 L 372 1226.8 Q 384 1254.3 384 1284.3 L 384 1296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 284 1117.4 L 294.2 1117.4 Q 324.2 1117.4 336.2 1144.9 L 372 1226.8 Q 384 1254.3 384 1284.3 L 384 1296" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="GLI3" data-to="molecule-target-genes" data-kind="inhibit" data-tip="Partially clipped GLI3 enters the nucleus and actively silences Target genes.">
-      <path class="im-edge-hit" d="M 541 1039.4 L 530.8 1039.4 Q 511.5 1039.4 511.5 1058.7 L 511.5 1124.6 Q 511.5 1145.5 490.6 1145.5 L 488.9 1145.5 Q 468 1145.5 468 1166.4 L 468 1218" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 541 1039.4 L 530.8 1039.4 Q 511.5 1039.4 511.5 1058.7 L 511.5 1124.6 Q 511.5 1145.5 490.6 1145.5 L 488.9 1145.5 Q 468 1145.5 468 1166.4 L 468 1218" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 541 1117.4 L 530.8 1117.4 Q 511.5 1117.4 511.5 1136.7 L 511.5 1208.1 Q 511.5 1229 490.6 1229 L 488.9 1229 Q 468 1229 468 1249.9 L 468 1296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 541 1117.4 L 530.8 1117.4 Q 511.5 1117.4 511.5 1136.7 L 511.5 1208.1 Q 511.5 1229 490.6 1229 L 488.9 1229 Q 468 1229 468 1249.9 L 468 1296" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="GLI1" data-to="molecule-target-genes" data-kind="activate" data-tip="GLI1 binds Target genes directly as a pure activator to reinforce transcription.">
-      <path class="im-edge-hit" d="M 224 1251.2 L 345 1251.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 224 1251.2 L 345 1251.2" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 224 1329.2 L 345 1329.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 224 1329.2 L 345 1329.2" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="DISP1" data-to="SHH" data-kind="activate" data-tip="DISP1 uses the inward sodium gradient to lift lipidated SHH out of the sending membrane.">
-      <path class="im-edge-hit" d="M 240.8 186 L 240.8 242" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 240.8 186 L 240.8 242" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 230 186 L 230 196.2 Q 230 215 248.8 215 L 259.2 215 Q 274.5 215 274.5 230.3 L 274.5 242" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 230 186 L 230 196.2 Q 230 215 248.8 215 L 259.2 215 Q 274.5 215 274.5 230.3 L 274.5 242" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SCUBE2" data-to="SHH" data-kind="activate" data-tip="SCUBE2 binds SHH's exposed cholesterol and palmitate tails, shielding them in transit.">
-      <path class="im-edge-hit" d="M 176 169.4 L 186.2 169.4 Q 197.5 169.4 197.5 180.7 L 197.5 248.8 Q 197.5 258.6 207.3 258.6 L 219 258.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 176 169.4 L 186.2 169.4 Q 197.5 169.4 197.5 180.7 L 197.5 248.8 Q 197.5 258.6 207.3 258.6 L 219 258.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
-    </g>
-    <g class="im-edge" data-from="CDON" data-to="SCUBE2" data-kind="activate" data-tip="CDON on the receiving cell surface binds SCUBE2 directly to capture the soluble complex.">
-      <path class="im-edge-hit" d="M 159.9 242 L 159.9 186" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 159.9 242 L 159.9 186" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 176 151 L 186.2 151 Q 202.5 151 202.5 167.3 L 202.5 253.8 Q 202.5 258.6 207.3 258.6 L 219 258.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 176 151 L 186.2 151 Q 202.5 151 202.5 167.3 L 202.5 253.8 Q 202.5 258.6 207.3 258.6 L 219 258.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="CDON" data-to="SHH" data-kind="activate" data-tip="CDON contacts SHH's globular body while tethering the SCUBE2–SHH complex.">
       <path class="im-edge-hit" d="M 176 314 L 219 314" fill="none" stroke="transparent" stroke-width="18"/>
@@ -173,28 +158,40 @@
       <path class="im-edge-path" d="M 371 314 L 330 314" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="GAS1" data-to="PTCH1" data-kind="inhibit" data-tip="GAS1 transiently binds PTCH1 to hand off lipidated SHH directly into PTCH1, shutting down sterol export.">
-      <path class="im-edge-hit" d="M 482 369.4 L 504.1 369.4 Q 522.2 369.4 537.9 378.5 L 539.2 379.2 Q 554.9 388.3 554.9 406.4 L 554.9 430" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 482 369.4 L 504.1 369.4 Q 522.2 369.4 537.9 378.5 L 539.2 379.2 Q 554.9 388.3 554.9 406.4 L 554.9 430" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 482 369.4 L 492.2 369.4 Q 522.2 369.4 534.8 396.6 L 542.3 413.1 Q 554.9 440.3 554.9 470.3 L 554.9 482" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 482 369.4 L 492.2 369.4 Q 522.2 369.4 534.8 396.6 L 542.3 413.1 Q 554.9 440.3 554.9 470.3 L 554.9 482" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ADCY6" data-to="molecule-camp" data-kind="activate" data-tip="ADCY6 converts ATP into local ciliary cAMP.">
+      <path class="im-edge-hit" d="M 981 626 L 981 737" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 981 626 L 981 737" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="SMO" data-to="GRK2" data-kind="activate" data-tip="Active sterol-bound SMO recruits GRK2 from the ciliary base into the shaft.">
-      <path class="im-edge-hit" d="M 176 557.4 L 194.9 557.4 Q 206.9 557.4 206.9 569.4 L 206.9 634" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 176 557.4 L 194.9 557.4 Q 206.9 557.4 206.9 569.4 L 206.9 634" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 176 609.4 L 199 609.4 Q 211 609.4 211 621.4 L 211 712" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 176 609.4 L 199 609.4 Q 211 609.4 211 621.4 L 211 712" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="GRK2" data-to="SMO" data-kind="activate" data-tip="GRK2 phosphorylates SMO's cytoplasmic tail, enabling its decoy site to trap PRKACA.">
-      <path class="im-edge-hit" d="M 220.8 634 L 220.8 551 Q 220.8 539 208.8 539 L 176 539" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 220.8 634 L 220.8 551 Q 220.8 539 208.8 539 L 176 539" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 227 712 L 227 603 Q 227 591 215 591 L 176 591" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 227 712 L 227 603 Q 227 591 215 591 L 176 591" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="PRKACA" data-to="SUFU" data-kind="activate" data-tip="PRKACA phosphorylates SUFU to stabilize its cytoplasmic grip on GLI2.">
+      <path class="im-edge-hit" d="M 541 868 L 530.8 868 Q 523 868 523 875.8 L 523 928 Q 523 940 511 940 L 438 940 Q 426 940 426 952 L 426 990" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 508 940 L 494 940" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 541 868 L 530.8 868 Q 523 868 523 875.8 L 523 928 Q 523 940 511 940 L 438 940 Q 426 940 426 952 L 426 990" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+    </g>
+    <g class="im-edge" data-from="CDON" data-to="SCUBE2" data-kind="activate" data-tip="CDON on the receiving cell surface binds SCUBE2 directly to capture the soluble complex.">
+      <path class="im-edge-hit" d="M 120 242 L 120 224 Q 120 212 132 212 L 184 212 Q 196 212 196 200 L 196 176.3 Q 196 168 187.7 168 L 176 168" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 120 242 L 120 224 Q 120 212 132 212 L 184 212 Q 196 212 196 200 L 196 176.3 Q 196 168 187.7 168 L 176 168" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
   </g>
   <g class="im-label-layer">
-    <text x="257" y="40" class="im-col-label" fill="#0f766e" stroke="#f3faf8" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">ACTIVATION</text>
-    <text x="770" y="40" class="im-col-label" fill="#b8432b" stroke="#fdf5f3" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">SILENCING</text>
-    <text x="1012" y="57" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="end">EXTRACELLULAR</text>
-    <text x="184" y="422" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">EXTRACELLULAR</text>
-    <text x="184" y="449" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CILIUM MEMBRANE</text>
-    <text x="28" y="604" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CILIUM MEMBRANE</text>
-    <text x="20" y="631" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
-    <text x="22" y="1161" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
-    <text x="22" y="1188" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">NUCLEUS</text>
+    <text x="257" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">ACTIVATION</text>
+    <text x="770" y="40" class="im-col-label" fill="#b8432b" text-anchor="middle">SILENCING</text>
+    <text x="28" y="450" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>
+    <text x="28" y="477" class="im-comp-label" text-anchor="start">CILIUM MEMBRANE</text>
+    <text x="28" y="656" class="im-comp-label" stroke="#f3faf8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CILIUM MEMBRANE</text>
+    <text x="28" y="683" class="im-comp-label" stroke="#f3faf8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
+    <text x="22" y="1239" class="im-comp-label" text-anchor="start">CILIUM &amp; CYTOPLASM</text>
+    <text x="22" y="1266" class="im-comp-label" text-anchor="start">NUCLEUS</text>
   </g>
   <g class="im-node-layer">
     <g class="im-node" data-id="SCUBE2" data-kind="gene" data-label="SCUBE2" data-tone-color="#0f766e" data-chapter="7" data-tip="SCUBE2: Secreted extracellular carrier that shields SHH's cholesterol and palmitate tails in transit.">
@@ -235,105 +232,105 @@
     </g>
     <g class="im-node" data-id="SMO" data-kind="gene" data-label="SMO" data-tone-color="#0f766e" data-chapter="2" data-tip="SMO: Sterol-sensing ciliary transducer; recruits GRK2 and traps PRKACA via its decoy tail.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/0a/0a26e5bef44cbcb3e6b5171c9fb965a88b8a0ea4ef7ead74b4a1be2ddf07022e/small.webp" x="71.0" y="436.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="SMO"/>
+        <image href="https://img.brinedew.bio/portraits/v1/0a/0a26e5bef44cbcb3e6b5171c9fb965a88b8a0ea4ef7ead74b4a1be2ddf07022e/small.webp" x="71.0" y="488.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="SMO"/>
       </g>
-      <text x="120.5" y="588.0" class="im-gene-label">SMO</text>
+      <text x="120.5" y="640.0" class="im-gene-label">SMO</text>
     </g>
     <g class="im-node" data-id="PTCH1" data-kind="gene" data-label="PTCH1" data-tone-color="#b8432b" data-chapter="2" data-tip="PTCH1: Ciliary sterol exporter that drains accessible membrane cholesterol until plugged by SHH.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/bf/bfd01575803811b7ab05b791eb21fd114e3f70d7508d049bf09f485480cbf4c4/small.webp" x="547.0" y="436.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="PTCH1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/bf/bfd01575803811b7ab05b791eb21fd114e3f70d7508d049bf09f485480cbf4c4/small.webp" x="547.0" y="488.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="PTCH1"/>
       </g>
-      <text x="596.5" y="588.0" class="im-gene-label">PTCH1</text>
+      <text x="596.5" y="640.0" class="im-gene-label">PTCH1</text>
     </g>
     <g class="im-node" data-id="GPR161" data-kind="gene" data-label="GPR161" data-tone-color="#b8432b" data-chapter="6" data-tip="GPR161: Constitutively active ciliary orphan GPCR that drives resting cAMP production until evicted.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/62/6250ed99117a7b4b6d212d3d78d07e7ef52985a0cb860e572fd7fd7e76ce09a6/small.webp" x="717.0" y="436.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="GPR161"/>
+        <image href="https://img.brinedew.bio/portraits/v1/62/6250ed99117a7b4b6d212d3d78d07e7ef52985a0cb860e572fd7fd7e76ce09a6/small.webp" x="717.0" y="488.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="GPR161"/>
       </g>
-      <text x="766.5" y="588.0" class="im-gene-label">GPR161</text>
+      <text x="766.5" y="640.0" class="im-gene-label">GPR161</text>
     </g>
     <g class="im-node" data-id="ADCY6" data-kind="gene" data-label="ADCY6" data-tone-color="#b8432b" data-chapter="6" data-tip="ADCY6: Ciliary membrane adenylyl cyclase activated by GNAS to synthesize local cAMP.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/a8/a8e8eb7123978bf9065da5a2133c2c81b5ce601f52401c688b5c32a88b97f278/small.webp" x="887.0" y="436.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="ADCY6"/>
+        <image href="https://img.brinedew.bio/portraits/v1/a8/a8e8eb7123978bf9065da5a2133c2c81b5ce601f52401c688b5c32a88b97f278/small.webp" x="887.0" y="488.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="ADCY6"/>
       </g>
-      <text x="936.5" y="588.0" class="im-gene-label">ADCY6</text>
+      <text x="936.5" y="640.0" class="im-gene-label">ADCY6</text>
     </g>
     <g class="im-node" data-id="GRK2" data-kind="gene" data-label="GRK2" data-tone-color="#0f766e" data-chapter="6" data-tip="GRK2: Kinase recruited by active SMO to phosphorylate both SMO and GPR161.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/d0/d08105dabad06376b2ad904a1099a0e6c56dcc1084202be09bcd95b1a06a2ea3/small.webp" x="199.0" y="640.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="GRK2"/>
+        <image href="https://img.brinedew.bio/portraits/v1/d0/d08105dabad06376b2ad904a1099a0e6c56dcc1084202be09bcd95b1a06a2ea3/small.webp" x="199.0" y="718.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="GRK2"/>
       </g>
-      <text x="248.5" y="792.0" class="im-gene-label">GRK2</text>
+      <text x="248.5" y="870.0" class="im-gene-label">GRK2</text>
     </g>
     <g class="im-node" data-id="ARRB2" data-kind="gene" data-label="ARRB2" data-tone-color="#0f766e" data-chapter="6" data-tip="ARRB2: Export adaptor that binds GRK2-phosphorylated GPR161 and links it to retrograde ciliary exit.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/1a/1a589a6f5319f3b412e18ac8af5cd8b24e3c4c977dfbe6d647d8699aee30cc20/small.webp" x="355.0" y="654.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="ARRB2"/>
+        <image href="https://img.brinedew.bio/portraits/v1/1a/1a589a6f5319f3b412e18ac8af5cd8b24e3c4c977dfbe6d647d8699aee30cc20/small.webp" x="355.0" y="732.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="ARRB2"/>
       </g>
-      <text x="404.5" y="806.0" class="im-gene-label">ARRB2</text>
+      <text x="404.5" y="884.0" class="im-gene-label">ARRB2</text>
     </g>
     <g class="im-node" data-id="PRKACA" data-kind="gene" data-label="PRKACA" data-tone-color="#b8432b" data-chapter="3" data-tip="PRKACA: cAMP-activated kinase brake; primes GLI3 for clipping and stabilizes SUFU on GLI2.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/84/847ea1bac66e008c62405123489efbdfe7bf163c740dd3b2f262b36e394e7379/small.webp" x="547.0" y="672.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="PRKACA"/>
+        <image href="https://img.brinedew.bio/portraits/v1/84/847ea1bac66e008c62405123489efbdfe7bf163c740dd3b2f262b36e394e7379/small.webp" x="547.0" y="750.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="PRKACA"/>
       </g>
-      <text x="596.5" y="824.0" class="im-gene-label">PRKACA</text>
+      <text x="596.5" y="902.0" class="im-gene-label">PRKACA</text>
     </g>
     <g class="im-node" data-id="GNAS" data-kind="gene" data-label="GNAS" data-tone-color="#b8432b" data-chapter="6" data-tip="GNAS: Stimulatory G-protein alpha subunit relaying constitutive GPR161 activity to ADCY6.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/c8/c87152e9304aba2f12b84849a099559b7b8096bbd92edda4f8430861d1c41760/small.webp" x="753.0" y="618.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="GNAS"/>
+        <image href="https://img.brinedew.bio/portraits/v1/c8/c87152e9304aba2f12b84849a099559b7b8096bbd92edda4f8430861d1c41760/small.webp" x="753.0" y="696.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="GNAS"/>
       </g>
-      <text x="802.5" y="770.0" class="im-gene-label">GNAS</text>
+      <text x="802.5" y="848.0" class="im-gene-label">GNAS</text>
     </g>
     <g class="im-node" data-id="GLI2" data-kind="gene" data-label="GLI2" data-tone-color="#0f766e" data-chapter="3" data-tip="GLI2: Primary Hedgehog transcriptional activator; held by SUFU until SMO shuts down PRKACA.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/6b/6b1cb3f749a75424e59b641ae0dfa5039b6f0ce97f1ef247935abce5976e3be4/small.webp" x="179.0" y="918.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="GLI2"/>
+        <image href="https://img.brinedew.bio/portraits/v1/6b/6b1cb3f749a75424e59b641ae0dfa5039b6f0ce97f1ef247935abce5976e3be4/small.webp" x="179.0" y="996.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="GLI2"/>
       </g>
-      <text x="228.5" y="1070.0" class="im-gene-label">GLI2</text>
+      <text x="228.5" y="1148.0" class="im-gene-label">GLI2</text>
     </g>
     <g class="im-node" data-id="SUFU" data-kind="gene" data-label="SUFU" data-tone-color="#0f766e" data-chapter="3" data-tip="SUFU: Cytoplasmic anchor that clamps intact GLI2 outside the nucleus; stabilized by PRKACA.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/e6/e6f68dc7784ac839583a5aa68b896d3ab76fa53df21ab820ce491f773bfa752d/small.webp" x="377.0" y="918.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="SUFU"/>
+        <image href="https://img.brinedew.bio/portraits/v1/e6/e6f68dc7784ac839583a5aa68b896d3ab76fa53df21ab820ce491f773bfa752d/small.webp" x="377.0" y="996.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="SUFU"/>
       </g>
-      <text x="426.5" y="1070.0" class="im-gene-label">SUFU</text>
+      <text x="426.5" y="1148.0" class="im-gene-label">SUFU</text>
     </g>
     <g class="im-node" data-id="GLI3" data-kind="gene" data-label="GLI3" data-tone-color="#b8432b" data-chapter="3" data-tip="GLI3: Primary Hedgehog repressor after multi-kinase phosphorylation and partial proteasome clipping.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/06/064f4bf6ed57dc4eccc035f2507482b10a398eb0b8f749296d6fbb8b8e6569a1/small.webp" x="547.0" y="918.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="GLI3"/>
+        <image href="https://img.brinedew.bio/portraits/v1/06/064f4bf6ed57dc4eccc035f2507482b10a398eb0b8f749296d6fbb8b8e6569a1/small.webp" x="547.0" y="996.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="GLI3"/>
       </g>
-      <text x="596.5" y="1070.0" class="im-gene-label">GLI3</text>
+      <text x="596.5" y="1148.0" class="im-gene-label">GLI3</text>
     </g>
     <g class="im-node" data-id="CSNK1A1" data-kind="gene" data-label="CSNK1A1" data-tone-color="#b8432b" data-chapter="5" data-tip="CSNK1A1: Follow-up kinase that extends PRKACA's priming phosphates on GLI3.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/8b/8ba4de3c3b8158b0dded07918e2de9323041776ad8bcfa813fd574e5be176411/small.webp" x="737.0" y="804.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="CSNK1A1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/8b/8ba4de3c3b8158b0dded07918e2de9323041776ad8bcfa813fd574e5be176411/small.webp" x="737.0" y="882.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="CSNK1A1"/>
       </g>
-      <text x="786.5" y="956.0" class="im-gene-label">CSNK1A1</text>
+      <text x="786.5" y="1034.0" class="im-gene-label">CSNK1A1</text>
     </g>
     <g class="im-node" data-id="GSK3B" data-kind="gene" data-label="GSK3B" data-tone-color="#b8432b" data-chapter="5" data-tip="GSK3B: Follow-up kinase that completes the multi-site phosphodegron on PRKACA-primed GLI3.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/12/121f895debc3acfccb8b08587141189ca19fd0ddd176f4584527380bdddbfb2e/small.webp" x="887.0" y="804.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="GSK3B"/>
+        <image href="https://img.brinedew.bio/portraits/v1/12/121f895debc3acfccb8b08587141189ca19fd0ddd176f4584527380bdddbfb2e/small.webp" x="887.0" y="882.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="GSK3B"/>
       </g>
-      <text x="936.5" y="956.0" class="im-gene-label">GSK3B</text>
+      <text x="936.5" y="1034.0" class="im-gene-label">GSK3B</text>
     </g>
     <g class="im-node" data-id="BTRC" data-kind="gene" data-label="BTRC" data-tone-color="#b8432b" data-chapter="5" data-tip="BTRC: E3 ubiquitin ligase adaptor that routes hyperphosphorylated GLI3 for partial proteolysis.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/f8/f87a9b8cbf41f8e865dfd9ababf338aa5ef16bbe2b67422114382ec0cf5d530b/small.webp" x="815.0" y="1006.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-19)" data-gene="BTRC"/>
+        <image href="https://img.brinedew.bio/portraits/v1/f8/f87a9b8cbf41f8e865dfd9ababf338aa5ef16bbe2b67422114382ec0cf5d530b/small.webp" x="815.0" y="1084.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-19)" data-gene="BTRC"/>
       </g>
-      <text x="864.5" y="1158.0" class="im-gene-label">BTRC</text>
+      <text x="864.5" y="1236.0" class="im-gene-label">BTRC</text>
     </g>
     <g class="im-node" data-id="GLI1" data-kind="gene" data-label="GLI1" data-tone-color="#0f766e" data-chapter="4" data-tip="GLI1: Pure transcriptional activator induced by Target genes to amplify the ON state.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/a1/a11e0434320ed41fcba65a904db302f94edf174368d0b95578ff357e3347c20e/small.webp" x="119.0" y="1178.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-20)" data-gene="GLI1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/a1/a11e0434320ed41fcba65a904db302f94edf174368d0b95578ff357e3347c20e/small.webp" x="119.0" y="1256.0" width="99" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-20)" data-gene="GLI1"/>
       </g>
-      <text x="168.5" y="1330.0" class="im-gene-label">GLI1</text>
+      <text x="168.5" y="1408.0" class="im-gene-label">GLI1</text>
     </g>
     <g class="im-node" data-id="molecule-cholesterol" data-kind="concept" data-label="Membrane cholesterol" data-chapter="1" data-tip="Membrane cholesterol: Accessible ciliary sterol pool drained by PTCH1 and required to activate SMO.">
-      <rect x="234.0" y="515.0" width="234" height="38" rx="19.0" fill="#f3e2c3"/>
-      <text x="351.0" y="540.8" class="im-concept-label" fill="#8a4b0f">Membrane cholesterol</text>
+      <rect x="234.0" y="550.0" width="234" height="38" rx="19.0" fill="#f3e2c3"/>
+      <text x="351.0" y="575.8" class="im-concept-label" fill="#8a4b0f">Membrane cholesterol</text>
     </g>
     <g class="im-node" data-id="molecule-target-genes" data-kind="concept" data-label="Target genes" data-chapter="3" data-tip="Target genes: Nuclear Hedgehog transcriptional loci regulated by GLI1, GLI2, and clipped GLI3.">
-      <rect x="351.0" y="1224.0" width="150" height="40" rx="20.0" fill="#e3e9f0"/>
-      <text x="426.0" y="1250.8" class="im-concept-label" fill="#334155">Target genes</text>
+      <rect x="351.0" y="1302.0" width="150" height="40" rx="20.0" fill="#e3e9f0"/>
+      <text x="426.0" y="1328.8" class="im-concept-label" fill="#334155">Target genes</text>
     </g>
     <g class="im-node" data-id="molecule-camp" data-kind="concept" data-label="cAMP" data-chapter="6" data-tip="cAMP: Local ciliary second messenger produced by ADCY6 to keep PRKACA active at rest.">
-      <rect x="895.0" y="665.0" width="82" height="38" rx="19.0" fill="#f3e2c3"/>
-      <text x="936.0" y="690.8" class="im-concept-label" fill="#8a4b0f">cAMP</text>
+      <rect x="924.0" y="743.0" width="82" height="38" rx="19.0" fill="#f3e2c3"/>
+      <text x="965.0" y="768.8" class="im-concept-label" fill="#8a4b0f">cAMP</text>
     </g>
   </g>
 </svg>

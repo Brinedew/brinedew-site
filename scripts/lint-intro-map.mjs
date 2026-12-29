@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url"
 import { TONE_TO_STROKES } from "../quartz/static/iconoplasm/pathway-core.js"
 import {
   PATHWAY_TYPE_SCALE,
+  approxGeneLabelWidth,
   flattenSvgPath,
   hasSWobble,
   segHitsRect as routerSegHitsRect,
@@ -301,8 +302,8 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     nodes.push(rec)
     nodeById.set(id, rec)
     if (kind === "gene") {
-      const lw = Math.min(w, Math.max(24, label.length * 7.4))
-      geneLabelBoxes.push({ id, x: x + w / 2 - lw / 2, y: y + h + 4, w: lw, h: 14 })
+      const lw = approxGeneLabelWidth(label)
+      geneLabelBoxes.push({ id, x: x + w / 2 - lw / 2 - 4, y: y + h + 3, w: lw + 8, h: 19 })
     }
   }
 
@@ -433,13 +434,40 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
       }
       for (const gl of geneLabelBoxes) {
         if (segHitsRect(seg[0], seg[1], seg[2], seg[3], gl)) {
-          errors.push(`Edge ${e.id} crosses gene caption ${gl.id}`)
+          errors.push(`Edge ${e.id} crosses/crowds gene caption ${gl.id}`)
           break
         }
       }
       for (const lb of labelBoxes) {
         if (segHitsRect(seg[0], seg[1], seg[2], seg[3], lb)) {
           warnings.push(`Edge ${e.id} overlaps label "${lb.text}"`)
+          break
+        }
+      }
+    }
+    // Arrowhead / T-bar marker box MUST sit in open air — never masked behind any label or gene caption.
+    if (e.pts.length >= 2) {
+      const tip = e.pts[e.pts.length - 1]
+      const mBox = { x: tip[0] - 6, y: tip[1] - 6, w: 12, h: 12 }
+      for (const lb of labelBoxes) {
+        if (
+          mBox.x < lb.x + lb.w &&
+          mBox.x + mBox.w > lb.x &&
+          mBox.y < lb.y + lb.h &&
+          mBox.y + mBox.h > lb.y
+        ) {
+          errors.push(`Marker-end of ${e.id} hidden/masked behind label "${lb.text}"`)
+          break
+        }
+      }
+      for (const gl of geneLabelBoxes) {
+        if (
+          mBox.x < gl.x + gl.w &&
+          mBox.x + mBox.w > gl.x &&
+          mBox.y < gl.y + gl.h &&
+          mBox.y + mBox.h > gl.y
+        ) {
+          errors.push(`Marker-end of ${e.id} overlaps gene caption ${gl.id}`)
           break
         }
       }

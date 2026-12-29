@@ -569,7 +569,7 @@
       "type": "gene",
       "symbol": "ROBO2",
       "label": "ROBO2",
-      "x": 581,
+      "x": 548,
       "y": 356,
       "width": 90,
       "height": 120,
@@ -1126,31 +1126,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 96,
         "dy": 9.6
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 93.6
+        "dy": 110.4
       },
       "vertices": [
         {
-          "x": 251.2,
+          "x": 482,
           "y": 1079.6
         },
         {
-          "x": 428.5,
-          "y": 1079.6
-        },
-        {
-          "x": 506.9,
-          "y": 1009
-        },
-        {
-          "x": 517.3,
-          "y": 909.6
+          "x": 482,
+          "y": 926.4
         }
       ],
       "evidence": {
@@ -1198,14 +1190,6 @@
         },
         {
           "x": 496,
-          "y": 986
-        },
-        {
-          "x": 659,
-          "y": 986
-        },
-        {
-          "x": 659,
           "y": 796
         },
         {
@@ -1230,7 +1214,7 @@
       "pattern": "dashed",
       "routing": "",
       "source_side": "right",
-      "target_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1241,32 +1225,28 @@
       "manual_route": true,
       "source_anchor": {
         "dx": 130,
-        "dy": 8.4
+        "dy": 8
       },
       "target_anchor": {
-        "dx": 85.5,
-        "dy": 126
+        "dx": 96,
+        "dy": 106
       },
       "vertices": [
         {
-          "x": 508.8,
-          "y": 1119.4
+          "x": 508,
+          "y": 1119
         },
         {
-          "x": 508.8,
-          "y": 998
-        },
-        {
-          "x": 673,
-          "y": 998
-        },
-        {
-          "x": 673,
+          "x": 508,
           "y": 768
         },
         {
-          "x": 361.5,
+          "x": 388,
           "y": 768
+        },
+        {
+          "x": 388,
+          "y": 690
         }
       ],
       "evidence": {
@@ -1285,7 +1265,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "left",
       "jumps": "none",
       "head_size": 8,
@@ -1296,8 +1276,8 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 4.5,
-        "dy": 126
+        "dx": -6,
+        "dy": 98
       },
       "target_anchor": {
         "dx": -6,
@@ -1305,7 +1285,11 @@
       },
       "vertices": [
         {
-          "x": 41.5,
+          "x": 16,
+          "y": 160
+        },
+        {
+          "x": 16,
           "y": 266
         }
       ],
@@ -1336,11 +1320,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20.8,
+        "dx": 80.5,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 61.3,
+        "dx": 120.5,
         "dy": -6
       },
       "vertices": [],
@@ -1371,7 +1355,7 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 85.5,
+        "dx": 84.6,
         "dy": 126
       },
       "target_anchor": {
@@ -1380,7 +1364,7 @@
       },
       "vertices": [
         {
-          "x": 398.5,
+          "x": 397.6,
           "y": 266
         }
       ],
@@ -1411,11 +1395,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 85.5,
+        "dx": 85.3,
         "dy": 44
       },
       "target_anchor": {
-        "dx": 45,
+        "dx": 45.3,
         "dy": -6
       },
       "vertices": [],
@@ -1435,8 +1419,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
-      "target_side": "left",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1444,23 +1428,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 110.4
+        "dx": 6,
+        "dy": 126
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 9.6
+        "dx": 6,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 20,
-          "y": 470.4
+          "x": 43,
+          "y": 540
         },
         {
-          "x": 20,
-          "y": 825.6
+          "x": 43,
+          "y": 760
         }
       ],
       "evidence": {
@@ -1490,11 +1474,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20.8,
+        "dx": 8,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 20.8,
+        "dx": 8,
         "dy": -6
       },
       "vertices": [],
@@ -1560,11 +1544,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 24.6,
+        "dx": 73,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 52.1,
+        "dx": 100,
         "dy": -6
       },
       "vertices": [],
@@ -1600,16 +1584,16 @@
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 7
+        "dy": 8.4
       },
       "vertices": [
         {
-          "x": 151,
+          "x": 165,
           "y": 926.4
         },
         {
-          "x": 151,
-          "y": 995
+          "x": 165,
+          "y": 993.4
         }
       ],
       "evidence": {
@@ -1639,7 +1623,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 40,
+        "dx": 31.9,
         "dy": 44
       },
       "target_anchor": {
@@ -1648,12 +1632,12 @@
       },
       "vertices": [
         {
-          "x": 343.5,
-          "y": 1045
+          "x": 335.9,
+          "y": 1046.5
         },
         {
           "x": 203.8,
-          "y": 1045
+          "y": 1046.5
         }
       ],
       "evidence": {
@@ -1684,22 +1668,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 96,
-        "dy": 27
+        "dy": 56.6
       },
       "target_anchor": {
-        "dx": 23.8,
-        "dy": -6
+        "dx": -6,
+        "dy": 15.6
       },
-      "vertices": [
-        {
-          "x": 251.2,
-          "y": 1097
-        },
-        {
-          "x": 345.8,
-          "y": 1097
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "ETV4 turns on Bud genes inside the advancing tip nucleus."
@@ -1725,23 +1700,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 110.4
+        "dy": 93.6
       },
       "target_anchor": {
         "dx": 151,
-        "dy": 7
+        "dy": 19
       },
       "vertices": [
         {
-          "x": 489.5,
-          "y": 926.4
+          "x": 470,
+          "y": 909.6
         },
         {
-          "x": 489.5,
-          "y": 995
+          "x": 470,
+          "y": 1004
         }
       ],
       "evidence": {
@@ -1776,20 +1751,24 @@
       },
       "target_anchor": {
         "dx": 123,
-        "dy": 23.4
+        "dy": 29.6
       },
       "vertices": [
         {
           "x": 358.8,
-          "y": 564
+          "y": 553
         },
         {
-          "x": 445,
-          "y": 564
+          "x": 430,
+          "y": 553
         },
         {
-          "x": 445,
-          "y": 344.4
+          "x": 481,
+          "y": 502
+        },
+        {
+          "x": 481,
+          "y": 346.6
         }
       ],
       "evidence": {
@@ -1829,10 +1808,10 @@
       "vertices": [
         {
           "x": 165.8,
-          "y": 543.8
+          "y": 537.8
         },
         {
-          "x": 289.3,
+          "x": 283.3,
           "y": 518.4
         }
       ],
@@ -1863,11 +1842,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 45,
+        "dx": 45.3,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 58.5,
+        "dx": 58.3,
         "dy": 44
       },
       "vertices": [],
@@ -1899,7 +1878,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 22
+        "dy": 14.6
       },
       "target_anchor": {
         "dx": 82.8,
@@ -1907,12 +1886,8 @@
       },
       "vertices": [
         {
-          "x": 283.8,
-          "y": 343
-        },
-        {
           "x": 257.8,
-          "y": 343
+          "y": 331.6
         }
       ],
       "evidence": {
@@ -1986,16 +1961,16 @@
       },
       "vertices": [
         {
-          "x": 654,
+          "x": 666,
           "y": 694.4
         },
         {
-          "x": 654,
-          "y": 768
+          "x": 666,
+          "y": 769
         },
         {
           "x": 706.2,
-          "y": 768
+          "y": 769
         }
       ],
       "evidence": {
@@ -2014,7 +1989,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -2025,8 +2000,8 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 4.5,
-        "dy": 126
+        "dx": -6,
+        "dy": 112
       },
       "target_anchor": {
         "dx": 96,
@@ -2034,7 +2009,11 @@
       },
       "vertices": [
         {
-          "x": 703.5,
+          "x": 682,
+          "y": 928
+        },
+        {
+          "x": 682,
           "y": 1012
         },
         {
@@ -2046,11 +2025,11 @@
           "y": 1163
         },
         {
-          "x": 293.5,
+          "x": 293,
           "y": 1163
         },
         {
-          "x": 293.5,
+          "x": 293,
           "y": 1330
         }
       ],
@@ -2086,16 +2065,16 @@
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 25
+        "dy": 29.6
       },
       "vertices": [
         {
-          "x": 288.5,
+          "x": 285.5,
           "y": 1279.6
         },
         {
-          "x": 288.5,
-          "y": 1139
+          "x": 285.5,
+          "y": 1140.6
         }
       ],
       "evidence": {
@@ -2125,7 +2104,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 13,
+        "dx": 7.2,
         "dy": -6
       },
       "target_anchor": {
@@ -2134,11 +2113,11 @@
       },
       "vertices": [
         {
-          "x": 688,
-          "y": 543.8
+          "x": 682.2,
+          "y": 537.8
         },
         {
-          "x": 688,
+          "x": 682.2,
           "y": 466.4
         }
       ],
@@ -2174,7 +2153,7 @@
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 15
+        "dy": 19
       },
       "vertices": [],
       "evidence": {
@@ -2204,11 +2183,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 17,
+        "dx": 85.5,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 56.5,
+        "dx": 124.5,
         "dy": -6
       },
       "vertices": [],
@@ -2229,7 +2208,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "right",
-      "target_side": "top",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2240,22 +2219,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 96,
-        "dy": 27
+        "dy": 60
       },
       "target_anchor": {
-        "dx": 46.1,
-        "dy": -6
+        "dx": -6,
+        "dy": 19
       },
-      "vertices": [
-        {
-          "x": 875.2,
-          "y": 89
-        },
-        {
-          "x": 921.6,
-          "y": 89
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "SIX2 holds Nephron genes shut at the cap apex so progenitors keep self-renewing."
@@ -2283,14 +2253,23 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 15,
+        "dx": 36.3,
         "dy": 44
       },
       "target_anchor": {
-        "dx": 84,
+        "dx": 82.8,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 912.3,
+          "y": 187.2
+        },
+        {
+          "x": 889.8,
+          "y": 392.3
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Switched-on Nephron genes drive transcription and secretion of autocrine WNT4."
@@ -2318,11 +2297,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20.8,
+        "dx": 84.5,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 49.3,
+        "dx": 112.5,
         "dy": -6
       },
       "vertices": [],
@@ -2342,7 +2321,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -2351,16 +2330,29 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 17,
-        "dy": 126
+        "dx": 96,
+        "dy": 110
       },
       "target_anchor": {
-        "dx": 37.5,
+        "dx": 65,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 1048,
+          "y": 466
+        },
+        {
+          "x": 1048,
+          "y": 620
+        },
+        {
+          "x": 984,
+          "y": 620
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Stalk-secreted WNT9B binds the Wnt sensor on adjacent mesenchyme behind the fork."
@@ -2388,11 +2380,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 65.5,
+        "dx": 65.3,
         "dy": 44
       },
       "target_anchor": {
-        "dx": 45,
+        "dx": 45.3,
         "dy": -6
       },
       "vertices": [],
@@ -2423,7 +2415,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 90.6,
+        "dx": 32.3,
         "dy": 44
       },
       "target_anchor": {
@@ -2432,23 +2424,23 @@
       },
       "vertices": [
         {
-          "x": 869.1,
-          "y": 704.2
+          "x": 811.3,
+          "y": 713.2
         },
         {
-          "x": 869.1,
-          "y": 1001
+          "x": 811.3,
+          "y": 1002
         },
         {
-          "x": 734,
-          "y": 1001
+          "x": 741,
+          "y": 1002
         },
         {
-          "x": 734,
+          "x": 741,
           "y": 1279.6
         },
         {
-          "x": 777.3,
+          "x": 771.3,
           "y": 1279.6
         }
       ],
@@ -2479,7 +2471,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 39,
+        "dx": 19.8,
         "dy": -6
       },
       "target_anchor": {
@@ -2488,11 +2480,15 @@
       },
       "vertices": [
         {
-          "x": 858,
-          "y": 1229.8
+          "x": 838.8,
+          "y": 1220
         },
         {
-          "x": 858,
+          "x": 887,
+          "y": 1220
+        },
+        {
+          "x": 887,
           "y": 1160.4
         }
       ],
@@ -2567,11 +2563,11 @@
       },
       "vertices": [
         {
-          "x": 716.5,
+          "x": 709,
           "y": 1296.4
         },
         {
-          "x": 716.5,
+          "x": 709,
           "y": 1160.4
         }
       ],
@@ -2602,11 +2598,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20.8,
+        "dx": 80.5,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 53.3,
+        "dx": 112.5,
         "dy": -6
       },
       "vertices": [],
@@ -2638,20 +2634,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 7.5
+        "dy": 8.4
       },
       "target_anchor": {
-        "dx": 88.2,
+        "dx": 90.5,
         "dy": 44
       },
       "vertices": [
         {
-          "x": 521.8,
-          "y": 1320.5
+          "x": 498.8,
+          "y": 1319.4
         },
         {
-          "x": 406.2,
-          "y": 1252.7
+          "x": 408.5,
+          "y": 1262.7
         }
       ],
       "evidence": {

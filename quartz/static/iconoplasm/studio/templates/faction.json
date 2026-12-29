@@ -613,8 +613,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -648,8 +648,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -668,11 +668,11 @@
       },
       "vertices": [
         {
-          "x": 281.8,
+          "x": 275.8,
           "y": 173.8
         },
         {
-          "x": 205.7,
+          "x": 211.7,
           "y": 284.2
         }
       ],
@@ -692,8 +692,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -727,8 +727,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -762,8 +762,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -797,52 +797,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 21,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 88.3,
-        "dy": -6
-      },
-      "target_anchor": {
-        "dx": 7.7,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 210.3,
-          "y": 715.7
-        },
-        {
-          "x": 959.7,
-          "y": 715.7
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "BCL2 binds BAX to prevent mitochondrial outer-membrane pore formation."
-      }
-    },
-    {
-      "id": "edge-7",
-      "type": "relationship",
-      "from": "gene-bcl2l1",
-      "to": "gene-bax",
-      "kind": "inhibition",
-      "label": "",
-      "color": "#a24834",
-      "width": 1.5,
-      "pattern": "",
-      "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -861,12 +817,56 @@
       },
       "vertices": [
         {
-          "x": 430.3,
-          "y": 743
+          "x": 210.3,
+          "y": 706
         },
         {
           "x": 986.6,
-          "y": 743
+          "y": 706
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "BCL2 binds BAX to prevent mitochondrial outer-membrane pore formation."
+      }
+    },
+    {
+      "id": "edge-7",
+      "type": "relationship",
+      "from": "gene-bcl2l1",
+      "to": "gene-bax",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a24834",
+      "width": 1.5,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 88.3,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 7.7,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 430.3,
+          "y": 716
+        },
+        {
+          "x": 959.7,
+          "y": 716
         }
       ],
       "evidence": {
@@ -885,8 +885,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -896,7 +896,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 76.8,
+        "dx": 4.8,
         "dy": 134
       },
       "target_anchor": {
@@ -905,12 +905,12 @@
       },
       "vertices": [
         {
-          "x": 198.8,
-          "y": 968
+          "x": 126.8,
+          "y": 940.2
         },
         {
           "x": 236.6,
-          "y": 968
+          "y": 978.3
         }
       ],
       "evidence": {
@@ -929,8 +929,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -940,21 +940,17 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": -6,
+        "dy": 117.8
       },
       "target_anchor": {
-        "dx": 115.4,
+        "dx": 111.4,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 346.8,
-          "y": 960
-        },
-        {
-          "x": 319.4,
-          "y": 960
+          "x": 315.4,
+          "y": 883.8
         }
       ],
       "evidence": {
@@ -973,8 +969,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -994,11 +990,11 @@
       "vertices": [
         {
           "x": 159.2,
-          "y": 436
+          "y": 438
         },
         {
           "x": 612.8,
-          "y": 436
+          "y": 438
         }
       ],
       "evidence": {
@@ -1017,8 +1013,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1052,8 +1048,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1073,11 +1069,11 @@
       "vertices": [
         {
           "x": 784.8,
-          "y": 459
+          "y": 464
         },
         {
           "x": 696.3,
-          "y": 459
+          "y": 464
         }
       ],
       "evidence": {
@@ -1096,8 +1092,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1140,8 +1136,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1165,11 +1161,11 @@
         },
         {
           "x": 914,
-          "y": 449
+          "y": 454
         },
         {
           "x": 556,
-          "y": 449
+          "y": 454
         },
         {
           "x": 556,
@@ -1192,8 +1188,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1227,8 +1223,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1238,11 +1234,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": -6
       },
       "vertices": [],
@@ -1262,8 +1258,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1283,11 +1279,11 @@
       "vertices": [
         {
           "x": 699.2,
-          "y": 666.2
+          "y": 736
         },
         {
           "x": 787.7,
-          "y": 725.7
+          "y": 736
         }
       ],
       "evidence": {
@@ -1306,8 +1302,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1326,7 +1322,7 @@
       },
       "vertices": [
         {
-          "x": 744.2,
+          "x": 750.2,
           "y": 615.8
         },
         {
@@ -1350,8 +1346,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1371,11 +1367,11 @@
       "vertices": [
         {
           "x": 612.8,
-          "y": 938
+          "y": 930
         },
         {
           "x": 213.2,
-          "y": 938
+          "y": 930
         }
       ],
       "evidence": {
@@ -1394,8 +1390,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1405,21 +1401,29 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": -6,
+        "dy": 64
       },
       "target_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 102,
+        "dy": 64
       },
       "vertices": [
         {
-          "x": 784.8,
-          "y": 928
+          "x": 742,
+          "y": 830
         },
         {
-          "x": 433.2,
-          "y": 928
+          "x": 742,
+          "y": 743
+        },
+        {
+          "x": 538.1,
+          "y": 743
+        },
+        {
+          "x": 485.7,
+          "y": 830
         }
       ],
       "evidence": {
@@ -1438,8 +1442,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1459,11 +1463,15 @@
       "vertices": [
         {
           "x": 914,
-          "y": 932
+          "y": 883.8
+        },
+        {
+          "x": 914,
+          "y": 947
         },
         {
           "x": 742,
-          "y": 932
+          "y": 947
         },
         {
           "x": 742,
@@ -1486,8 +1494,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1521,8 +1529,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,

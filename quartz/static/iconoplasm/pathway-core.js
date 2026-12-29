@@ -3,11 +3,12 @@
 // diagram documents (`diagram-document.js`) — no parallel file format.
 import {
   PATHWAY_TYPE_SCALE,
+  approxGeneLabelWidth,
   approxLabelWidth,
   enclosingFaction,
   hasSWobble,
   segHitsRect,
-} from "./pathway-router.js?v=69f60bced4b90ca7"
+} from "./pathway-router.js?v=7e03fecb3ecfb965"
 
 // Maps tone-color hexes (node) -> accepted matching faction edge stroke hexes.
 export const TONE_TO_STROKES = new Map([
@@ -223,17 +224,14 @@ export function lintStudioDocument(doc) {
   // Structural & gene caption obstacle boxes for edge collision audits
   const captionBoxes = genes.map((g) => {
     const sym = g.symbol || g.label || g.id
-    const lw = Math.min(
-      Number(g.width),
-      Math.max(24, sym.length * (PATHWAY_TYPE_SCALE.geneCharWidth - 0.3)),
-    )
+    const lw = approxGeneLabelWidth(sym)
     const cx = Number(g.x) + Number(g.width) / 2
     return {
       id: sym,
-      x1: cx - lw / 2,
-      y1: Number(g.y) + Number(g.height) + 4,
-      x2: cx + lw / 2,
-      y2: Number(g.y) + Number(g.height) + 4 + PATHWAY_TYPE_SCALE.geneLabelHeight,
+      x1: cx - lw / 2 - 4,
+      y1: Number(g.y) + Number(g.height) + 2,
+      x2: cx + lw / 2 + 4,
+      y2: Number(g.y) + Number(g.height) + 2 + PATHWAY_TYPE_SCALE.geneLabelHeight,
     }
   })
   const structLabelBoxes = []

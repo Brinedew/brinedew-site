@@ -3,7 +3,7 @@
   "id": "hedgehog",
   "title": "Hedgehog Signaling",
   "width": 1040,
-  "height": 1350,
+  "height": 1428,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 486,
-      "height": 1322,
+      "height": 1400,
       "color": "#0f766e",
       "fill": "#f3faf8",
       "label_align": "left",
@@ -37,7 +37,7 @@
       "x": 514,
       "y": 14,
       "width": 512,
-      "height": 1322,
+      "height": 1400,
       "color": "#b8432b",
       "fill": "#fdf5f3",
       "label_align": "center",
@@ -49,7 +49,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 418,
+      "y": 446,
       "width": 1012,
       "height": 24,
       "color": "#cbd5e1",
@@ -63,7 +63,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 600,
+      "y": 652,
       "width": 1012,
       "height": 24,
       "color": "#cbd5e1",
@@ -77,7 +77,7 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 1157,
+      "y": 1235,
       "width": 1012,
       "height": 24,
       "color": "#cbd5e1",
@@ -86,27 +86,11 @@
       "label_override": false
     },
     {
-      "id": "text-comp-1",
-      "type": "text",
-      "text": "EXTRACELLULAR",
-      "x": 28,
-      "y": 43,
-      "width": 220,
-      "height": 28,
-      "font_size": 16,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
       "id": "text-comp-2",
       "type": "text",
       "text": "EXTRACELLULAR",
-      "x": 184,
-      "y": 404,
+      "x": 28,
+      "y": 432,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -121,8 +105,8 @@
       "id": "text-comp-3",
       "type": "text",
       "text": "CILIUM MEMBRANE",
-      "x": 184,
-      "y": 427,
+      "x": 28,
+      "y": 455,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -138,7 +122,7 @@
       "type": "text",
       "text": "CILIUM MEMBRANE",
       "x": 28,
-      "y": 586,
+      "y": 638,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -153,8 +137,8 @@
       "id": "text-comp-5",
       "type": "text",
       "text": "CILIUM & CYTOPLASM",
-      "x": 20,
-      "y": 605,
+      "x": 28,
+      "y": 657,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -169,8 +153,8 @@
       "id": "text-comp-6",
       "type": "text",
       "text": "CILIUM & CYTOPLASM",
-      "x": 20,
-      "y": 1148,
+      "x": 28,
+      "y": 1226,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -186,7 +170,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 1170,
+      "y": 1248,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -353,7 +337,7 @@
       "symbol": "SMO",
       "label": "SMO",
       "x": 71,
-      "y": 436,
+      "y": 488,
       "width": 99,
       "height": 132,
       "step": 2,
@@ -378,7 +362,7 @@
       "symbol": "PTCH1",
       "label": "PTCH1",
       "x": 547,
-      "y": 436,
+      "y": 488,
       "width": 99,
       "height": 132,
       "step": 2,
@@ -403,7 +387,7 @@
       "symbol": "GPR161",
       "label": "GPR161",
       "x": 717,
-      "y": 436,
+      "y": 488,
       "width": 99,
       "height": 132,
       "step": 6,
@@ -428,7 +412,7 @@
       "symbol": "ADCY6",
       "label": "ADCY6",
       "x": 887,
-      "y": 436,
+      "y": 488,
       "width": 99,
       "height": 132,
       "step": 6,
@@ -453,7 +437,7 @@
       "symbol": "GRK2",
       "label": "GRK2",
       "x": 199,
-      "y": 640,
+      "y": 718,
       "width": 99,
       "height": 132,
       "step": 6,
@@ -478,7 +462,7 @@
       "symbol": "ARRB2",
       "label": "ARRB2",
       "x": 355,
-      "y": 654,
+      "y": 732,
       "width": 99,
       "height": 132,
       "step": 6,
@@ -503,7 +487,7 @@
       "symbol": "PRKACA",
       "label": "PRKACA",
       "x": 547,
-      "y": 672,
+      "y": 750,
       "width": 99,
       "height": 132,
       "step": 3,
@@ -528,7 +512,7 @@
       "symbol": "GNAS",
       "label": "GNAS",
       "x": 753,
-      "y": 618,
+      "y": 696,
       "width": 99,
       "height": 132,
       "step": 6,
@@ -553,7 +537,7 @@
       "symbol": "GLI2",
       "label": "GLI2",
       "x": 179,
-      "y": 918,
+      "y": 996,
       "width": 99,
       "height": 132,
       "step": 3,
@@ -578,7 +562,7 @@
       "symbol": "SUFU",
       "label": "SUFU",
       "x": 377,
-      "y": 918,
+      "y": 996,
       "width": 99,
       "height": 132,
       "step": 3,
@@ -603,7 +587,7 @@
       "symbol": "GLI3",
       "label": "GLI3",
       "x": 547,
-      "y": 918,
+      "y": 996,
       "width": 99,
       "height": 132,
       "step": 3,
@@ -628,7 +612,7 @@
       "symbol": "CSNK1A1",
       "label": "CSNK1A1",
       "x": 737,
-      "y": 804,
+      "y": 882,
       "width": 99,
       "height": 132,
       "step": 5,
@@ -653,7 +637,7 @@
       "symbol": "GSK3B",
       "label": "GSK3B",
       "x": 887,
-      "y": 804,
+      "y": 882,
       "width": 99,
       "height": 132,
       "step": 5,
@@ -678,7 +662,7 @@
       "symbol": "BTRC",
       "label": "BTRC",
       "x": 815,
-      "y": 1006,
+      "y": 1084,
       "width": 99,
       "height": 132,
       "step": 5,
@@ -703,7 +687,7 @@
       "symbol": "GLI1",
       "label": "GLI1",
       "x": 119,
-      "y": 1178,
+      "y": 1256,
       "width": 99,
       "height": 132,
       "step": 4,
@@ -727,7 +711,7 @@
       "type": "molecule",
       "label": "Membrane cholesterol",
       "x": 234,
-      "y": 515,
+      "y": 550,
       "width": 234,
       "height": 38,
       "font_size": 19.5,
@@ -742,7 +726,7 @@
       "type": "molecule",
       "label": "Target genes",
       "x": 351,
-      "y": 1224,
+      "y": 1302,
       "width": 150,
       "height": 40,
       "font_size": 19.5,
@@ -756,8 +740,8 @@
       "id": "molecule-camp",
       "type": "molecule",
       "label": "cAMP",
-      "x": 895,
-      "y": 665,
+      "x": 924,
+      "y": 743,
       "width": 82,
       "height": 38,
       "font_size": 19.5,
@@ -792,11 +776,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 20
+        "dy": 12.8
       },
       "target_anchor": {
         "dx": 105,
-        "dy": 66
+        "dy": 58.8
       },
       "vertices": [],
       "evidence": {
@@ -826,7 +810,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 95.7,
+        "dx": 96,
         "dy": -6
       },
       "target_anchor": {
@@ -835,16 +819,16 @@
       },
       "vertices": [
         {
-          "x": 446.7,
-          "y": 1136.5
+          "x": 447,
+          "y": 1219
         },
         {
-          "x": 506.5,
-          "y": 1136.5
+          "x": 501,
+          "y": 1219
         },
         {
-          "x": 506.5,
-          "y": 557.4
+          "x": 501,
+          "y": 609.4
         }
       ],
       "evidence": {
@@ -883,19 +867,19 @@
       },
       "vertices": [
         {
-          "x": 540.2,
-          "y": 1232.8
+          "x": 547.2,
+          "y": 1310.8
         },
         {
-          "x": 1011.5,
-          "y": 1232.8
+          "x": 1023,
+          "y": 1310.8
         },
         {
-          "x": 1011.5,
+          "x": 1023,
           "y": 169.4
         },
         {
-          "x": 687.7,
+          "x": 693.7,
           "y": 169.4
         }
       ],
@@ -935,11 +919,15 @@
       },
       "vertices": [
         {
-          "x": 350.5,
+          "x": 500.8,
           "y": 169.4
         },
         {
-          "x": 350.5,
+          "x": 368.5,
+          "y": 169.4
+        },
+        {
+          "x": 368.5,
           "y": 258.6
         }
       ],
@@ -979,12 +967,20 @@
       },
       "vertices": [
         {
-          "x": 350.5,
+          "x": 368.5,
           "y": 369.4
         },
         {
-          "x": 350.5,
-          "y": 446.6
+          "x": 368.5,
+          "y": 444.6
+        },
+        {
+          "x": 422.5,
+          "y": 498.6
+        },
+        {
+          "x": 499.3,
+          "y": 498.6
         }
       ],
       "evidence": {
@@ -1012,10 +1008,10 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 95.4
+        "dy": 77.4
       },
       "target_anchor": {
         "dx": 240,
@@ -1047,25 +1043,16 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 33.9,
-        "dy": -6
+        "dx": -6,
+        "dy": 15.4
       },
       "target_anchor": {
         "dx": 105,
-        "dy": 63.5
+        "dy": 77.4
       },
-      "vertices": [
-        {
-          "x": 278.9,
-          "y": 499.5
-        },
-        {
-          "x": 211.7,
-          "y": 499.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Accessible ciliary cholesterol binds SMO's hydrophobic pockets to activate it."
@@ -1097,21 +1084,21 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 7.9,
+        "dx": 63.4,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 832.5,
-          "y": 557.4
+          "x": 869,
+          "y": 609.4
         },
         {
-          "x": 832.5,
-          "y": 601
+          "x": 869,
+          "y": 649
         },
         {
-          "x": 760.9,
-          "y": 601
+          "x": 816.4,
+          "y": 649
         }
       ],
       "evidence": {
@@ -1151,7 +1138,11 @@
       "vertices": [
         {
           "x": 892,
-          "y": 628.6
+          "y": 706.6
+        },
+        {
+          "x": 892,
+          "y": 667.7
         }
       ],
       "evidence": {
@@ -1170,8 +1161,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "right",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1179,23 +1170,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 94,
+        "dy": 138
       },
       "target_anchor": {
-        "dx": 88,
-        "dy": 7.5
+        "dx": 57,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 1002.5,
-          "y": 557.4
+          "x": 981,
+          "y": 636
         },
         {
-          "x": 1002.5,
-          "y": 674.5
+          "x": 981,
+          "y": 727
         }
       ],
       "evidence": {
@@ -1230,24 +1221,24 @@
       },
       "target_anchor": {
         "dx": 105,
-        "dy": 10.6
+        "dy": 29
       },
       "vertices": [
         {
-          "x": 924.5,
-          "y": 741.2
+          "x": 953.5,
+          "y": 827.2
         },
         {
-          "x": 924.5,
-          "y": 782.5
+          "x": 953.5,
+          "y": 863
         },
         {
           "x": 699.5,
-          "y": 782.5
+          "y": 863
         },
         {
-          "x": 687.7,
-          "y": 682.6
+          "x": 693.7,
+          "y": 779
         }
       ],
       "evidence": {
@@ -1281,13 +1272,13 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 7.9,
+        "dx": 12,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 206.9,
-          "y": 557.4
+          "x": 211,
+          "y": 609.4
         }
       ],
       "evidence": {
@@ -1317,7 +1308,7 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 21.8,
+        "dx": 28,
         "dy": -6
       },
       "target_anchor": {
@@ -1326,8 +1317,8 @@
       },
       "vertices": [
         {
-          "x": 220.8,
-          "y": 539
+          "x": 227,
+          "y": 591
         }
       ],
       "evidence": {
@@ -1362,20 +1353,20 @@
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 121.4
+        "dy": 103
       },
       "vertices": [
         {
           "x": 290.1,
-          "y": 611
+          "y": 676.5
         },
         {
-          "x": 681.5,
-          "y": 611
+          "x": 676.5,
+          "y": 676.5
         },
         {
-          "x": 681.5,
-          "y": 557.4
+          "x": 676.5,
+          "y": 591
         }
       ],
       "evidence": {
@@ -1395,7 +1386,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1409,17 +1400,21 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5,
-        "dy": 138
+        "dx": -6,
+        "dy": 121.4
       },
       "vertices": [
         {
           "x": 446.1,
-          "y": 620
+          "y": 686.5
         },
         {
-          "x": 722,
-          "y": 620
+          "x": 682.5,
+          "y": 686.5
+        },
+        {
+          "x": 682.5,
+          "y": 609.4
         }
       ],
       "evidence": {
@@ -1459,15 +1454,15 @@
       "vertices": [
         {
           "x": 165.1,
-          "y": 818.5
+          "y": 899
         },
         {
-          "x": 519.5,
-          "y": 818.5
+          "x": 511,
+          "y": 899
         },
         {
-          "x": 519.5,
-          "y": 682.6
+          "x": 511,
+          "y": 760.6
         }
       ],
       "evidence": {
@@ -1486,7 +1481,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1495,27 +1490,27 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 5,
-        "dy": 138
+        "dx": -6,
+        "dy": 118
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 10.6
+        "dx": 49,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 552,
-          "y": 861
+          "x": 523,
+          "y": 868
         },
         {
-          "x": 493.5,
-          "y": 861
+          "x": 523,
+          "y": 940
         },
         {
-          "x": 493.5,
-          "y": 928.6
+          "x": 426,
+          "y": 940
         }
       ],
       "evidence": {
@@ -1534,7 +1529,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1549,21 +1544,21 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 49.5,
+        "dx": 91.1,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 662.5,
-          "y": 793.4
+          "x": 699,
+          "y": 871.4
         },
         {
-          "x": 662.5,
-          "y": 869
+          "x": 699,
+          "y": 948
         },
         {
-          "x": 596.5,
-          "y": 869
+          "x": 638.1,
+          "y": 948
         }
       ],
       "evidence": {
@@ -1629,22 +1624,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 97.5
+        "dy": 123
       },
       "target_anchor": {
-        "dx": 91.1,
-        "dy": -6
+        "dx": 105,
+        "dy": 9
       },
-      "vertices": [
-        {
-          "x": 696.8,
-          "y": 901.5
-        },
-        {
-          "x": 638.1,
-          "y": 901.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "CSNK1A1 extends PRKACA's priming phosphates along GLI3."
@@ -1672,29 +1658,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
-        "dy": 121.4
+        "dx": 5,
+        "dy": 138
       },
       "target_anchor": {
         "dx": 105,
-        "dy": 10.6
+        "dy": 53
       },
       "vertices": [
         {
-          "x": 861.5,
-          "y": 925.4
+          "x": 892,
+          "y": 1049
         },
         {
-          "x": 861.5,
-          "y": 968.5
-        },
-        {
-          "x": 691.5,
-          "y": 968.5
-        },
-        {
-          "x": 691.5,
-          "y": 928.6
+          "x": 693.7,
+          "y": 1049
         }
       ],
       "evidence": {
@@ -1725,22 +1703,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.6
+        "dy": 22
       },
       "target_anchor": {
-        "dx": 94.1,
-        "dy": 138
+        "dx": 105,
+        "dy": 110
       },
-      "vertices": [
-        {
-          "x": 774.8,
-          "y": 1016.6
-        },
-        {
-          "x": 641.1,
-          "y": 1066.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "BTRC binds hyperphosphorylated GLI3 and adds ubiquitin chains for partial proteolysis."
@@ -1772,17 +1741,17 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 33.6,
+        "dx": 33,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 318.2,
-          "y": 1039.4
+          "x": 324.2,
+          "y": 1117.4
         },
         {
-          "x": 384.6,
-          "y": 1182.3
+          "x": 384,
+          "y": 1254.3
         }
       ],
       "evidence": {
@@ -1816,21 +1785,21 @@
         "dy": 121.4
       },
       "target_anchor": {
-        "dx": 116.4,
+        "dx": 117,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 515.5,
-          "y": 1039.4
+          "x": 511.5,
+          "y": 1117.4
         },
         {
-          "x": 515.5,
-          "y": 1145.5
+          "x": 511.5,
+          "y": 1229
         },
         {
-          "x": 467.4,
-          "y": 1145.5
+          "x": 468,
+          "y": 1229
         }
       ],
       "evidence": {
@@ -1861,26 +1830,13 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 105,
-        "dy": 47.5
+        "dy": 73.2
       },
       "target_anchor": {
-        "dx": 32.6,
-        "dy": 46
+        "dx": -6,
+        "dy": 27.2
       },
-      "vertices": [
-        {
-          "x": 285,
-          "y": 1225.5
-        },
-        {
-          "x": 285,
-          "y": 1280.5
-        },
-        {
-          "x": 384.6,
-          "y": 1280.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "GLI1 binds Target genes directly as a pure activator to reinforce transcription."
@@ -1908,14 +1864,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 21.5,
+        "dx": 5,
         "dy": 138
       },
       "target_anchor": {
-        "dx": 21.5,
+        "dx": 49.5,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 230,
+          "y": 215
+        },
+        {
+          "x": 274.5,
+          "y": 215
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "DISP1 uses the inward sodium gradient to lift lipidated SHH out of the sending membrane."
@@ -1944,7 +1909,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 105,
-        "dy": 121.4
+        "dy": 103
       },
       "target_anchor": {
         "dx": -6,
@@ -1952,11 +1917,11 @@
       },
       "vertices": [
         {
-          "x": 197.5,
-          "y": 169.4
+          "x": 202.5,
+          "y": 151
         },
         {
-          "x": 197.5,
+          "x": 202.5,
           "y": 258.6
         }
       ],
@@ -1977,7 +1942,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1985,16 +1950,29 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 94,
+        "dx": 49,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 94,
-        "dy": 138
+        "dx": 105,
+        "dy": 120
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 120,
+          "y": 212
+        },
+        {
+          "x": 196,
+          "y": 212
+        },
+        {
+          "x": 196,
+          "y": 168
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDON on the receiving cell surface binds SCUBE2 directly to capture the soluble complex."
@@ -2101,12 +2079,12 @@
       },
       "vertices": [
         {
-          "x": 516.2,
+          "x": 522.2,
           "y": 369.4
         },
         {
           "x": 554.9,
-          "y": 394.3
+          "y": 440.3
         }
       ],
       "evidence": {

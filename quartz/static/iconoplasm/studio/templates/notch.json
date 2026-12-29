@@ -796,7 +796,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 114.8,
+        "dx": 117,
         "dy": 44
       },
       "target_anchor": {
@@ -805,12 +805,12 @@
       },
       "vertices": [
         {
-          "x": 146.8,
-          "y": 1210
+          "x": 149,
+          "y": 1211
         },
         {
           "x": 453.3,
-          "y": 1210
+          "y": 1211
         }
       ],
       "evidence": {
@@ -840,7 +840,7 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 56.9,
+        "dx": 46,
         "dy": -6
       },
       "target_anchor": {
@@ -849,12 +849,16 @@
       },
       "vertices": [
         {
-          "x": 851.4,
-          "y": 40
+          "x": 841,
+          "y": 94.8
+        },
+        {
+          "x": 841,
+          "y": 49
         },
         {
           "x": 456.6,
-          "y": 40
+          "y": 49
         }
       ],
       "evidence": {
@@ -964,11 +968,11 @@
       "vertices": [
         {
           "x": 365.3,
-          "y": 260
+          "y": 259.5
         },
         {
           "x": 311.2,
-          "y": 260
+          "y": 259.5
         }
       ],
       "evidence": {
@@ -1012,7 +1016,7 @@
         },
         {
           "x": 325.9,
-          "y": 287
+          "y": 287.5
         }
       ],
       "evidence": {
@@ -1112,14 +1116,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 24.5,
+        "dx": 5.3,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 24.5,
+        "dx": 52.5,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 569.3,
+          "y": 500
+        },
+        {
+          "x": 616.5,
+          "y": 500
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "NCSTN blocks intact receptors and admits only trimmed NOTCH1 stubs into PSEN1."
@@ -1152,16 +1165,16 @@
       },
       "target_anchor": {
         "dx": 111,
-        "dy": 128.8
+        "dy": 109.2
       },
       "vertices": [
         {
-          "x": 379.5,
+          "x": 384.5,
           "y": 565.2
         },
         {
-          "x": 379.5,
-          "y": 454.8
+          "x": 384.5,
+          "y": 435.2
         }
       ],
       "evidence": {
@@ -1180,8 +1193,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1189,16 +1202,25 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 6.3,
-        "dy": 146
+        "dx": -6,
+        "dy": 126
       },
       "target_anchor": {
-        "dx": 6.3,
-        "dy": -6
+        "dx": -6,
+        "dy": 20
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 222,
+          "y": 452
+        },
+        {
+          "x": 222,
+          "y": 824
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Freed NOTCH1 tail enters the nucleus and nucleates the MAML1 coactivator complex."
@@ -1261,14 +1283,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 24.5,
+        "dx": 5.3,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 24.5,
+        "dx": 52.5,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 249.3,
+          "y": 994
+        },
+        {
+          "x": 296.5,
+          "y": 994
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "MAML1 recruits the histone acetyltransferase EP300 onto the DNA-bound Notch complex."
@@ -1331,11 +1362,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 76.7,
+        "dx": 85.5,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 80.7,
+        "dx": 89.5,
         "dy": -6
       },
       "vertices": [],
@@ -1371,32 +1402,24 @@
       },
       "target_anchor": {
         "dx": 215,
-        "dy": 28.1
+        "dy": 29.6
       },
       "vertices": [
         {
-          "x": 599.2,
+          "x": 645.5,
           "y": 1047.2
         },
         {
           "x": 645.5,
-          "y": 1210
+          "y": 1211
         },
         {
-          "x": 969,
-          "y": 1210
+          "x": 1064,
+          "y": 1211
         },
         {
-          "x": 1065,
-          "y": 1114
-        },
-        {
-          "x": 1065,
-          "y": 170.1
-        },
-        {
-          "x": 1031.7,
-          "y": 170.1
+          "x": 1064,
+          "y": 170.6
         }
       ],
       "evidence": {
@@ -1486,7 +1509,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1500,25 +1523,21 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 99.8,
-        "dy": 146
+        "dx": 111,
+        "dy": 128.8
       },
       "vertices": [
         {
           "x": 950.4,
-          "y": 757.8
+          "y": 758
         },
         {
-          "x": 434.7,
-          "y": 735.9
+          "x": 378.5,
+          "y": 758
         },
         {
-          "x": 343.8,
-          "y": 641
-        },
-        {
-          "x": 343.8,
-          "y": 513.7
+          "x": 378.5,
+          "y": 454.8
         }
       ],
       "evidence": {
@@ -1562,11 +1581,11 @@
         },
         {
           "x": 655.5,
-          "y": 998
+          "y": 1004
         },
         {
           "x": 192.5,
-          "y": 998
+          "y": 1004
         },
         {
           "x": 192.5,
@@ -1600,14 +1619,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 28.3,
+        "dx": 5.3,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 28.3,
+        "dx": 52.5,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 947.3,
+          "y": 500
+        },
+        {
+          "x": 994.5,
+          "y": 500
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "NUMB diverts intact NOTCH1 into endosomes and recruits the E3 ligase ITCH."
@@ -1640,24 +1668,24 @@
       },
       "target_anchor": {
         "dx": 111,
-        "dy": 109.2
+        "dy": 89.6
       },
       "vertices": [
         {
-          "x": 805.5,
+          "x": 895.8,
           "y": 565.2
         },
         {
           "x": 805.5,
-          "y": 500
+          "y": 524
         },
         {
-          "x": 385.5,
-          "y": 500
+          "x": 390.5,
+          "y": 524
         },
         {
-          "x": 385.5,
-          "y": 435.2
+          "x": 390.5,
+          "y": 415.6
         }
       ],
       "evidence": {
@@ -1696,16 +1724,16 @@
       },
       "vertices": [
         {
-          "x": 698.5,
+          "x": 703.5,
           "y": 356.8
         },
         {
-          "x": 698.5,
-          "y": 294
+          "x": 703.5,
+          "y": 295
         },
         {
           "x": 340.6,
-          "y": 294
+          "y": 295
         }
       ],
       "evidence": {
@@ -1744,11 +1772,11 @@
       },
       "vertices": [
         {
-          "x": 708.5,
+          "x": 713.5,
           "y": 337.2
         },
         {
-          "x": 708.5,
+          "x": 713.5,
           "y": 218.8
         }
       ],

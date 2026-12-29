@@ -56,6 +56,7 @@ export const PATHWAY_TYPE_SCALE = Object.freeze({
   terrLabelY: 21,
   geneLabel: 20,
   geneCharWidth: 11.3,
+  geneInkGap: 8,
   geneLabelOffsetY: 20,
   geneLabelHeight: 22,
   conceptLabel: 19.5,
@@ -70,6 +71,56 @@ export const PATHWAY_TYPE_SCALE = Object.freeze({
 })
 
 const round1 = (v) => Math.round(v * 10) / 10
+
+// Per-character advance widths (in em) measured against bold 20px uppercase
+// system-ui/Segoe UI rasterized by librsvg/sharp (worst error <= 0px across all symbols).
+export const GENE_CHAR_WIDTHS = Object.freeze({
+  0: 0.575,
+  1: 0.512,
+  2: 0.563,
+  3: 0.55,
+  4: 0.575,
+  5: 0.55,
+  6: 0.563,
+  7: 0.575,
+  8: 0.575,
+  9: 0.575,
+  A: 0.7,
+  B: 0.613,
+  C: 0.6,
+  D: 0.713,
+  E: 0.512,
+  F: 0.512,
+  G: 0.7,
+  H: 0.725,
+  I: 0.3,
+  J: 0.412,
+  K: 0.637,
+  L: 0.5,
+  M: 0.925,
+  N: 0.75,
+  O: 0.75,
+  P: 0.6,
+  Q: 0.762,
+  R: 0.65,
+  S: 0.55,
+  T: 0.6,
+  U: 0.7,
+  V: 0.675,
+  W: 1.0,
+  X: 0.65,
+  Y: 0.625,
+  Z: 0.6,
+})
+
+export function approxGeneLabelWidth(text, fontSize = PATHWAY_TYPE_SCALE.geneLabel) {
+  const s = String(text || "").toUpperCase()
+  let units = 0
+  for (const ch of s) {
+    units += GENE_CHAR_WIDTHS[ch] ?? (ch === " " ? 0.34 : 0.72)
+  }
+  return Math.max(24, Math.ceil(units * fontSize + 4))
+}
 
 export function approxLabelWidth(text, fontSize = PATHWAY_TYPE_SCALE.terrLabel, letterSpacing = 0) {
   let units = 0
@@ -347,7 +398,7 @@ export function layoutStudioLabels(doc) {
     nodeBoxes.push({ x1: x - 2, y1: y - 2, x2: x + w + 2, y2: y + h + 2 })
     if (n.type === "gene") {
       const sym = n.symbol || n.label || n.id
-      const lw = Math.min(w, Math.max(24, sym.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 4
+      const lw = approxGeneLabelWidth(sym) + 6
       const cx = x + w / 2
       nodeBoxes.push({
         x1: cx - lw / 2,
@@ -800,20 +851,17 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
               for (const gn of [fn, tn]) {
                 if (gn.kind !== "gene") continue
                 const lw =
-                  Math.min(
-                    gn.w,
-                    Math.max(24, String(gn.label || "").length * PATHWAY_TYPE_SCALE.geneCharWidth),
-                  ) + 10
+                  approxGeneLabelWidth(gn.label || gn.id) + PATHWAY_TYPE_SCALE.geneInkGap * 2
                 const cx = gn.x + gn.w / 2
-                if (x >= cx - lw / 2 - 2 && x <= cx + lw / 2 + 2) {
-                  if (y1 <= gn.y + gn.h + 20 && y2 >= gn.y + gn.h + 2) return true
+                if (x >= cx - lw / 2 && x <= cx + lw / 2) {
+                  if (y1 <= gn.y + gn.h + 22 && y2 >= gn.y + gn.h + 2) return true
                 }
               }
               return false
             }
             // Only shift within the same side of center so we never flip across a sibling pin.
-            const cands = preferred === 0.06 ? [0.06, 0.16] : [0.94, 0.84]
-            f = cands.find((cand) => !hitsAnyBox(cand)) ?? preferred
+            const cands = preferred === 0.06 ? [0.05, 0.14] : [0.95, 0.86]
+            f = cands.find((cand) => !hitsAnyBox(cand)) ?? null
           } else {
             f = null
           }
@@ -890,6 +938,90 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     }
   }
 
+  // Overflow non-manual edges attached to a gene's bottom edge when the bold
+  // 20px caption leaves fewer vertical slots (>= geneInkGap from ink, plus
+  // extra marker clearance on arriving arrowheads/T-bars, and >= 13.5px apart)
+  // than the edges assigned to that side.
+  const bottomSlotsFor = (node, needMarkerPad = false) => {
+    const span = node.w
+    const capHalf = approxGeneLabelWidth(node.label || node.id) / 2
+    const gap = PATHWAY_TYPE_SCALE.geneInkGap + (needMarkerPad ? 2 : 0)
+    const minPx = span * 0.05
+    const maxPx = span * 0.95
+    const leftEnd = span / 2 - capHalf - gap
+    const rightStart = span / 2 + capHalf + gap
+    const left = []
+    if (leftEnd >= minPx) {
+      for (let px = minPx; px <= leftEnd + 0.01; px += 13.5) left.push(px / span)
+    }
+    const right = []
+    if (rightStart <= maxPx) {
+      for (let px = maxPx; px >= rightStart - 0.01; px -= 13.5) right.push(px / span)
+    }
+    return { left, right }
+  }
+  const bottomBuckets = new Map()
+  for (const e of resolved) {
+    if (e.manualRoute) continue
+    for (const role of ["from", "to"]) {
+      const side = role === "from" ? e.fromSide : e.toSide
+      const nid = role === "from" ? e.from : e.to
+      const node = byId.get(nid)
+      if (side !== "bottom" || node.kind !== "gene") continue
+      if (!bottomBuckets.has(nid)) bottomBuckets.set(nid, [])
+      bottomBuckets.get(nid).push({ edge: e, role, node })
+    }
+  }
+  for (const items of bottomBuckets.values()) {
+    const node = items[0].node
+    const needMarker = items.some((it) => it.role === "to")
+    const { left: leftSlots, right: rightSlots } = bottomSlotsFor(node, needMarker)
+    const leftCap = leftSlots.length
+    const rightCap = rightSlots.length
+    const ncx = node.x + node.w / 2
+    const leftItems = []
+    const rightItems = []
+    for (const it of items) {
+      const other = byId.get(it.role === "from" ? it.edge.to : it.edge.from)
+      if (other.x + other.w / 2 >= ncx) rightItems.push(it)
+      else leftItems.push(it)
+    }
+    const moveSide = (it, newSide) => {
+      if (it.role === "from") {
+        it.edge.fromSide = newSide
+        it.edge.fromFrac = null
+      } else {
+        it.edge.toSide = newSide
+        it.edge.toFrac = null
+      }
+    }
+    const sortByVertDist = (arr) =>
+      arr.sort((a, b) => {
+        const oa = byId.get(a.role === "from" ? a.edge.to : a.edge.from)
+        const ob = byId.get(b.role === "from" ? b.edge.to : b.edge.from)
+        return Math.abs(oa.y - node.y) - Math.abs(ob.y - node.y)
+      })
+    if (leftCap === 0 && rightCap === 0) {
+      for (const it of leftItems) moveSide(it, "left")
+      for (const it of rightItems) moveSide(it, "right")
+      continue
+    }
+    if (leftItems.length > leftCap) {
+      const excess = sortByVertDist(leftItems).splice(leftCap)
+      for (const it of excess) {
+        if (rightItems.length < rightCap) rightItems.push(it)
+        else moveSide(it, "left")
+      }
+    }
+    if (rightItems.length > rightCap) {
+      const excess = sortByVertDist(rightItems).splice(rightCap)
+      for (const it of excess) {
+        if (leftItems.length < leftCap) leftItems.push(it)
+        else moveSide(it, "right")
+      }
+    }
+  }
+
   const groups = new Map()
   for (const e of resolved) {
     for (const role of ["from", "to"]) {
@@ -960,16 +1092,9 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     const avoidCaption = node.kind === "gene" && side === "bottom"
     let candidates
     if (avoidCaption) {
-      const lbl = String(node.label || node.id)
-      const capHalf = Math.min(
-        span / 2,
-        Math.max(12, lbl.length * (PATHWAY_TYPE_SCALE.geneCharWidth / 2) + 0.5),
-      )
-      const safeL = (span / 2 - capHalf - 5) / span
-      const safeR = (span / 2 + capHalf + 5) / span
-      const outer = [0.05, 0.95, 0.08, 0.92, 0.14, 0.86, 0.2, 0.8].filter(
-        (c) => c <= safeL || c >= safeR,
-      )
+      const needMarker = items.some((it) => it.role === "to")
+      const { left, right } = bottomSlotsFor(node, needMarker)
+      const outer = [...left, ...right]
       candidates = outer.length ? outer : [0.05, 0.95]
     } else if (isPillSide) {
       candidates = [0.32, 0.68, 0.22, 0.78, 0.5]
@@ -1154,13 +1279,11 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     const base = horizontal ? node.x : node.y
     if (node.kind === "gene" && side === "bottom") {
       const lbl = String(node.label || node.id)
-      const capHalf = Math.min(
-        span / 2,
-        Math.max(12, lbl.length * (PATHWAY_TYPE_SCALE.geneCharWidth / 2) + 0.5),
-      )
+      const capHalf = approxGeneLabelWidth(lbl) / 2
+      const gap = PATHWAY_TYPE_SCALE.geneInkGap
       return [
-        [base + 4, base + span / 2 - capHalf - 5],
-        [base + span / 2 + capHalf + 5, base + span - 4],
+        [base + 4, base + span / 2 - capHalf - gap],
+        [base + span / 2 + capHalf + gap, base + span - 4],
       ].filter(([lo, hi]) => hi >= lo)
     }
     if (node.kind === "molecule" && horizontal) {
@@ -1698,14 +1821,14 @@ export function routeStudioDocument(
       y2: n.y + n.h + 8,
     })
     if (n.kind === "gene") {
-      const lw = Math.min(n.w, Math.max(24, n.label.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 8
+      const lw = approxGeneLabelWidth(n.label || n.id) + PATHWAY_TYPE_SCALE.geneInkGap * 2
       const cx = n.x + n.w / 2
       // Dedicated owner so skipOwners([fromId]) never disables collision checks on a gene's own caption.
       captionObstacles.push({
         owner: `__cap:${n.id}`,
-        x1: cx - lw / 2 - 2,
+        x1: cx - lw / 2,
         y1: n.y + n.h + 2,
-        x2: cx + lw / 2 + 2,
+        x2: cx + lw / 2,
         y2: n.y + n.h + 2 + PATHWAY_TYPE_SCALE.geneLabelHeight,
       })
     }
@@ -1773,8 +1896,8 @@ export function routeStudioDocument(
   for (const n of actors) {
     shapes.set(n.id, router.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
     if (n.kind === "gene") {
-      const lw = Math.min(n.w, Math.max(24, n.label.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 10
-      router.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
+      const lw = approxGeneLabelWidth(n.label || n.id) + 12
+      router.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 20 })
     }
   }
   for (const r of labelObstacles) {
@@ -1915,9 +2038,8 @@ export function routeStudioDocument(
       for (const n of actors) {
         s2.set(n.id, r2.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
         if (n.kind === "gene") {
-          const lw =
-            Math.min(n.w, Math.max(24, n.label.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 8
-          r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
+          const lw = approxGeneLabelWidth(n.label || n.id) + 12
+          r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 20 })
         }
       }
       if (includeLabels) {
@@ -2503,13 +2625,11 @@ export function routeStudioDocument(
     const base = horiz ? node.x : node.y
     if (node.kind === "gene" && side === "bottom") {
       const lbl = String(node.label || node.id)
-      const capHalf = Math.min(
-        span / 2,
-        Math.max(12, lbl.length * (PATHWAY_TYPE_SCALE.geneCharWidth / 2) + 0.5),
-      )
+      const capHalf = approxGeneLabelWidth(lbl) / 2
+      const gap = PATHWAY_TYPE_SCALE.geneInkGap
       return [
-        [base + 4, base + span / 2 - capHalf - 5],
-        [base + span / 2 + capHalf + 5, base + span - 4],
+        [base + 4, base + span / 2 - capHalf - gap],
+        [base + span / 2 + capHalf + gap, base + span - 4],
       ].filter(([lo, hi]) => hi >= lo)
     }
     if (node.kind === "molecule" && horiz) {

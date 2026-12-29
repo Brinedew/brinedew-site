@@ -571,12 +571,12 @@ function renderClassicPreviewSvg(doc, routeRes) {
       const isDouble = /nuclear/i.test(n.label || "")
       if (isDouble) {
         out.push(
-          `<line x1="${n.x}" y1="${midY - 2}" x2="${n.x + n.width}" y2="${midY - 2}" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>`,
-          `<line x1="${n.x}" y1="${midY + 2}" x2="${n.x + n.width}" y2="${midY + 2}" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>`,
+          `<line x1="${n.x}" y1="${midY - 2}" x2="${n.x + n.width}" y2="${midY - 2}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`,
+          `<line x1="${n.x}" y1="${midY + 2}" x2="${n.x + n.width}" y2="${midY + 2}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`,
         )
       } else {
         out.push(
-          `<line x1="${n.x}" y1="${midY}" x2="${n.x + n.width}" y2="${midY}" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>`,
+          `<line x1="${n.x}" y1="${midY}" x2="${n.x + n.width}" y2="${midY}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`,
         )
       }
     } else if (n.shape === "nucleus") {

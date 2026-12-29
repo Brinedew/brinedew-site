@@ -496,11 +496,11 @@
       "vertices": [
         {
           "x": 203.2,
-          "y": 369.8
+          "y": 373.5
         },
         {
           "x": 564,
-          "y": 369.8
+          "y": 373.5
         }
       ],
       "evidence": {
@@ -519,7 +519,7 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -530,8 +530,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 102,
+        "dy": 117.8
       },
       "target_anchor": {
         "dx": 66,
@@ -539,12 +539,12 @@
       },
       "vertices": [
         {
-          "x": 391.2,
-          "y": 359.8
+          "x": 442,
+          "y": 263.8
         },
         {
           "x": 606,
-          "y": 359.8
+          "y": 387.3
         }
       ],
       "evidence": {
@@ -584,11 +584,11 @@
       "vertices": [
         {
           "x": 579.2,
-          "y": 314.2
+          "y": 320.2
         },
         {
           "x": 648,
-          "y": 393.3
+          "y": 387.3
         }
       ],
       "evidence": {
@@ -607,8 +607,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -642,8 +642,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -677,8 +677,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -712,7 +712,7 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -723,8 +723,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": -6,
+        "dy": 117.8
       },
       "target_anchor": {
         "dx": 234,
@@ -732,12 +732,16 @@
       },
       "vertices": [
         {
-          "x": 1068.8,
-          "y": 357.5
+          "x": 1019,
+          "y": 263.8
+        },
+        {
+          "x": 1019,
+          "y": 358.5
         },
         {
           "x": 774,
-          "y": 357.5
+          "y": 358.5
         }
       ],
       "evidence": {
@@ -777,11 +781,11 @@
       "vertices": [
         {
           "x": 1218.8,
-          "y": 367.5
+          "y": 368.5
         },
         {
           "x": 816,
-          "y": 367.5
+          "y": 368.5
         }
       ],
       "evidence": {
@@ -821,11 +825,11 @@
       "vertices": [
         {
           "x": 564,
-          "y": 693.4
+          "y": 701.5
         },
         {
           "x": 162.3,
-          "y": 693.4
+          "y": 701.5
         }
       ],
       "evidence": {
@@ -865,11 +869,11 @@
       "vertices": [
         {
           "x": 606,
-          "y": 703.4
+          "y": 711.5
         },
         {
           "x": 312.3,
-          "y": 703.4
+          "y": 711.5
         }
       ],
       "evidence": {
@@ -909,11 +913,11 @@
       "vertices": [
         {
           "x": 648,
-          "y": 713.4
+          "y": 721.5
         },
         {
           "x": 462.3,
-          "y": 713.4
+          "y": 721.5
         }
       ],
       "evidence": {
@@ -953,11 +957,11 @@
       "vertices": [
         {
           "x": 690,
-          "y": 723.4
+          "y": 731.5
         },
         {
           "x": 612.3,
-          "y": 723.4
+          "y": 731.5
         }
       ],
       "evidence": {
@@ -994,7 +998,24 @@
         "dx": 8.8,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 772.8,
+          "y": 642
+        },
+        {
+          "x": 700,
+          "y": 642
+        },
+        {
+          "x": 700,
+          "y": 735.5
+        },
+        {
+          "x": 772.8,
+          "y": 735.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Membrane PIP₃ recruits PDPK1 through its PH domain."
@@ -1032,11 +1053,19 @@
       "vertices": [
         {
           "x": 816,
-          "y": 665.2
+          "y": 698
+        },
+        {
+          "x": 709,
+          "y": 698
+        },
+        {
+          "x": 709,
+          "y": 725.5
         },
         {
           "x": 921.7,
-          "y": 738.3
+          "y": 725.5
         }
       ],
       "evidence": {
@@ -1055,8 +1084,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1090,8 +1119,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1125,8 +1154,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,

@@ -16,8 +16,8 @@ import {
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=69f60bced4b90ca7"
-import { matchesFactionColour } from "./pathway-core.js?v=faab64beb4b0f75f"
+} from "./pathway-router.js?v=7e03fecb3ecfb965"
+import { matchesFactionColour } from "./pathway-core.js?v=9e2842ecb527b88a"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -1007,27 +1007,27 @@ function compartmentAttrs(node) {
     return attrs
   }
   if (node.shape === "membrane" && node.height <= 26) {
-    const line = node.color || "#cbd5e1"
+    const line = node.color && node.color.toLowerCase() !== "#cbd5e1" ? node.color : "#94a3b8"
     const isDouble = /nuclear/i.test(node.label || "")
     attrs.body = { fill: "transparent", stroke: "none" }
     attrs.top = {
-      height: 1.5,
+      height: 1.6,
       refY: "50%",
-      y: isDouble ? -2.5 : -0.75,
+      y: isDouble ? -2.5 : -0.8,
       fill: "none",
       stroke: line,
-      strokeWidth: 1.4,
+      strokeWidth: 1.6,
       strokeDasharray: "6 5",
       refWidth: "100%",
     }
     attrs.bottom = isDouble
       ? {
-          height: 1.5,
+          height: 1.6,
           refY: "50%",
           y: 2.5,
           fill: "none",
           stroke: line,
-          strokeWidth: 1.4,
+          strokeWidth: 1.6,
           strokeDasharray: "6 5",
           refWidth: "100%",
         }

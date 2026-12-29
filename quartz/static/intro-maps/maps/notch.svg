@@ -46,17 +46,17 @@
     <rect x="726" y="770" width="348" height="456" rx="10" fill="#fae8e3"/>
   </g>
   <g class="im-divider-layer">
-    <line x1="14" y1="272" x2="1086" y2="272" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="276" x2="1086" y2="276" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="512" x2="1086" y2="512" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="516" x2="1086" y2="516" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="744" x2="1086" y2="744" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="14" y1="748" x2="1086" y2="748" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="272" x2="1086" y2="272" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="276" x2="1086" y2="276" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="512" x2="1086" y2="512" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="516" x2="1086" y2="516" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="744" x2="1086" y2="744" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="14" y1="748" x2="1086" y2="748" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
   </g>
   <g class="im-edge-layer">
     <g class="im-edge" data-from="molecule-target-genes" data-to="HES1" data-kind="activate" data-tip="Notch target transcription produces the repressor protein HES1.">
-      <path class="im-edge-hit" d="M 149 1128 L 149 1179 Q 149 1209 179 1209 L 438 1209 Q 453.3 1209 453.3 1193.7 L 453.3 1182" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 149 1128 L 149 1179 Q 149 1209 179 1209 L 438 1209 Q 453.3 1209 453.3 1193.7 L 453.3 1182" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
+      <path class="im-edge-hit" d="M 149 1128 L 149 1181 Q 149 1211 179 1211 L 436 1211 Q 453.3 1211 453.3 1193.7 L 453.3 1182" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 149 1128 L 149 1181 Q 149 1211 179 1211 L 436 1211 Q 453.3 1211 453.3 1193.7 L 453.3 1182" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="molecule-sending-genes" data-to="DLL1" data-kind="activate" data-tip="Own sending genes sustain DLL1 synthesis in cells with low Notch activation.">
       <path class="im-edge-hit" d="M 841 135 L 841 94.8 L 841 71 Q 841 49 819 49 L 479.9 49 Q 456.6 49 456.6 72.3 L 456.6 84" fill="none" stroke="transparent" stroke-width="18"/>
@@ -71,12 +71,12 @@
       <path class="im-edge-path" d="M 301 160 L 354 160" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="DLL1" data-to="NOTCH1" data-kind="activate" data-tip="Endocytic pulling on DLL1 transmits 4-12 pN of tension to unfold NOTCH1's extracellular lock.">
-      <path class="im-edge-hit" d="M 365.3 236 L 365.3 246.2 Q 365.3 260 351.5 260 L 337.2 260 Q 311.2 260 311.2 286 L 311.2 320" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 365.3 236 L 365.3 246.2 Q 365.3 260 351.5 260 L 337.2 260 Q 311.2 260 311.2 286 L 311.2 320" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 365.3 236 L 365.3 246.2 Q 365.3 259.5 352 259.5 L 337.2 259.5 Q 311.2 259.5 311.2 285.5 L 311.2 320" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 365.3 236 L 365.3 246.2 Q 365.3 259.5 352 259.5 L 337.2 259.5 Q 311.2 259.5 311.2 285.5 L 311.2 320" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="JAG1" data-to="NOTCH1" data-kind="activate" data-tip="JAG1 also engages and pulls NOTCH1 across the cell-cell gap.">
-      <path class="im-edge-hit" d="M 569.3 236 L 569.3 246.2 Q 569.3 276.2 539.3 277.5 L 347.2 286.1 Q 325.9 287 325.9 308.3 L 325.9 320" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 569.3 236 L 569.3 246.2 Q 569.3 276.2 539.3 277.5 L 347.2 286.1 Q 325.9 287 325.9 308.3 L 325.9 320" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 569.3 236 L 569.3 246.2 Q 569.3 276.2 539.3 277.6 L 346.7 286.5 Q 325.9 287.5 325.9 308.3 L 325.9 320" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 569.3 236 L 569.3 246.2 Q 569.3 276.2 539.3 277.6 L 346.7 286.5 Q 325.9 287.5 325.9 308.3 L 325.9 320" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FURIN" data-to="NOTCH1" data-kind="activate" data-tip="FURIN cleaves nascent NOTCH1 at site S1 in the Golgi, generating the mature surface heterodimer.">
       <path class="im-edge-hit" d="M 147 396 L 238 396" fill="none" stroke="transparent" stroke-width="18"/>
@@ -87,36 +87,32 @@
       <path class="im-edge-path" d="M 406 396 L 355 396" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="NCSTN" data-to="PSEN1" data-kind="activate" data-tip="NCSTN blocks intact receptors and admits only trimmed NOTCH1 stubs into PSEN1.">
-      <path class="im-edge-hit" d="M 582.8 472 L 582.8 548" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 582.8 472 L 582.8 548" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 569.3 472 L 569.3 482.2 Q 569.3 500 587.1 500 L 593.8 500 Q 616.5 500 616.5 522.7 L 616.5 548" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 569.3 472 L 569.3 482.2 Q 569.3 500 587.1 500 L 593.8 500 Q 616.5 500 616.5 522.7 L 616.5 548" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PSEN1" data-to="NOTCH1" data-kind="activate" data-tip="PSEN1 slices NOTCH1 inside the lipid bilayer (site S3) to release the intracellular tail.">
-      <path class="im-edge-hit" d="M 558 565.2 L 409.5 565.2 Q 379.5 565.2 379.5 535.2 L 379.5 467.6 Q 379.5 454.8 366.7 454.8 L 355 454.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 558 565.2 L 409.5 565.2 Q 379.5 565.2 379.5 535.2 L 379.5 467.6 Q 379.5 454.8 366.7 454.8 L 355 454.8" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
-    </g>
-    <g class="im-edge" data-from="NOTCH1" data-to="MAML1" data-kind="activate" data-tip="Freed NOTCH1 tail enters the nucleus and nucleates the MAML1 coactivator complex.">
-      <path class="im-edge-hit" d="M 250.3 472 L 250.3 798" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 250.3 472 L 250.3 798" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 558 565.2 L 414.5 565.2 Q 384.5 565.2 384.5 535.2 L 384.5 453 Q 384.5 435.2 366.7 435.2 L 355 435.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 558 565.2 L 414.5 565.2 Q 384.5 565.2 384.5 535.2 L 384.5 453 Q 384.5 435.2 366.7 435.2 L 355 435.2" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="MAML1" data-to="RBPJ" data-kind="activate" data-tip="MAML1 binds the composite NOTCH1-RBPJ groove, locking the active complex onto DNA.">
       <path class="im-edge-hit" d="M 238 874 L 147 874" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 238 874 L 147 874" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="MAML1" data-to="EP300" data-kind="activate" data-tip="MAML1 recruits the histone acetyltransferase EP300 onto the DNA-bound Notch complex.">
-      <path class="im-edge-hit" d="M 262.8 950 L 262.8 1030" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 262.8 950 L 262.8 1030" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 249.3 950 L 249.3 971.3 Q 249.3 994 272 994 L 273.8 994 Q 296.5 994 296.5 1016.7 L 296.5 1030" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 249.3 950 L 249.3 971.3 Q 249.3 994 272 994 L 273.8 994 Q 296.5 994 296.5 1016.7 L 296.5 1030" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="EP300" data-to="molecule-target-genes" data-kind="activate" data-tip="EP300 acetylates local histones to open chromatin at Notch target promoters.">
       <path class="im-edge-hit" d="M 238 1104.5 L 188 1104.5" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 238 1104.5 L 188 1104.5" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="RBPJ" data-to="molecule-target-genes" data-kind="activate" data-tip="Converted RBPJ-NOTCH1-MAML1 switches Target genes from repression to active transcription.">
-      <path class="im-edge-hit" d="M 116.6 950 L 116.6 1078" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 116.6 950 L 116.6 1078" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 121.5 950 L 121.5 1078" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 121.5 950 L 121.5 1078" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="HES1" data-to="molecule-sending-genes" data-kind="inhibit" data-tip="HES1 represses proneural activators driving Own sending genes, lowering DLL1 output.">
-      <path class="im-edge-hit" d="M 559 1047.2 L 615.5 1047.2 Q 645.5 1047.2 645.5 1077.2 L 645.5 1179 Q 645.5 1209 675.5 1209 L 1034 1209 Q 1064 1209 1064 1179 L 1064 200.6 Q 1064 170.6 1034 170.6 L 1010 170.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 559 1047.2 L 615.5 1047.2 Q 645.5 1047.2 645.5 1077.2 L 645.5 1179 Q 645.5 1209 675.5 1209 L 1034 1209 Q 1064 1209 1064 1179 L 1064 200.6 Q 1064 170.6 1034 170.6 L 1010 170.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 559 1047.2 L 615.5 1047.2 Q 645.5 1047.2 645.5 1077.2 L 645.5 1181 Q 645.5 1211 675.5 1211 L 1034 1211 Q 1064 1211 1064 1181 L 1064 200.6 Q 1064 170.6 1034 170.6 L 1010 170.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 559 1047.2 L 615.5 1047.2 Q 645.5 1047.2 645.5 1077.2 L 645.5 1181 Q 645.5 1211 675.5 1211 L 1034 1211 Q 1064 1211 1064 1181 L 1064 200.6 Q 1064 170.6 1034 170.6 L 1010 170.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="MAML1" data-to="CDK8" data-kind="activate" data-tip="Active MAML1 recruits CDK8 directly into the chromatin-bound complex.">
       <path class="im-edge-hit" d="M 355 874 L 742 874" fill="none" stroke="transparent" stroke-width="18"/>
@@ -127,47 +123,51 @@
       <path class="im-edge-path" d="M 859 874 L 936 874" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="FBXW7" data-to="NOTCH1" data-kind="inhibit" data-tip="FBXW7 ubiquitinates phosphorylated active NOTCH1 for proteasomal degradation.">
-      <path class="im-edge-hit" d="M 950.4 798 L 950.4 787.8 Q 950.4 757.8 920.4 757.8 L 483.8 757.2 Q 439.8 757.1 408.7 726 L 374.9 692.1 Q 343.8 661 343.8 617 L 343.8 513.7 L 343.8 472" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 950.4 798 L 950.4 787.8 Q 950.4 757.8 920.4 757.8 L 483.8 757.2 Q 439.8 757.1 408.7 726 L 374.9 692.1 Q 343.8 661 343.8 617 L 343.8 513.7 L 343.8 472" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 950.4 798 L 950.4 787.8 Q 950.4 758 920.6 758 L 408.5 758 Q 378.5 758 378.5 728 L 378.5 466.6 Q 378.5 454.8 366.7 454.8 L 355 454.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 950.4 798 L 950.4 787.8 Q 950.4 758 920.6 758 L 408.5 758 Q 378.5 758 378.5 728 L 378.5 466.6 Q 378.5 454.8 366.7 454.8 L 355 454.8" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="SPEN" data-to="RBPJ" data-kind="inhibit" data-tip="After NOTCH1 clears, SPEN re-binds RBPJ and recruits deacetylases to silence target loci.">
-      <path class="im-edge-hit" d="M 742 1047.2 L 679.1 1047.2 Q 655.5 1047.2 655.5 1023.6 L 655.5 1021.6 Q 655.5 998 631.9 998 L 222.5 998 Q 192.5 998 192.5 968 L 192.5 962.8 Q 192.5 932.8 162.5 932.8 L 147 932.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 269.8 998 L 255.8 998" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 742 1047.2 L 679.1 1047.2 Q 655.5 1047.2 655.5 1023.6 L 655.5 1021.6 Q 655.5 998 631.9 998 L 222.5 998 Q 192.5 998 192.5 968 L 192.5 962.8 Q 192.5 932.8 162.5 932.8 L 147 932.8" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 742 1047.2 L 676.2 1047.2 Q 655.5 1047.2 655.5 1026.5 L 655.5 1024.7 Q 655.5 1004 634.8 1004 L 222.5 1004 Q 192.5 1004 192.5 974 L 192.5 962.8 Q 192.5 932.8 162.5 932.8 L 147 932.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 300.9 1004 L 286.9 1004" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 742 1047.2 L 676.2 1047.2 Q 655.5 1047.2 655.5 1026.5 L 655.5 1024.7 Q 655.5 1004 634.8 1004 L 222.5 1004 Q 192.5 1004 192.5 974 L 192.5 962.8 Q 192.5 932.8 162.5 932.8 L 147 932.8" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="NUMB" data-to="ITCH" data-kind="activate" data-tip="NUMB diverts intact NOTCH1 into endosomes and recruits the E3 ligase ITCH.">
-      <path class="im-edge-hit" d="M 966.4 472 L 966.4 548" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 966.4 472 L 966.4 548" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 947.3 472 L 947.3 482.2 Q 947.3 500 965.1 500 L 971.8 500 Q 994.5 500 994.5 522.7 L 994.5 548" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 947.3 472 L 947.3 482.2 Q 947.3 500 965.1 500 L 971.8 500 Q 994.5 500 994.5 522.7 L 994.5 548" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="ITCH" data-to="NOTCH1" data-kind="inhibit" data-tip="ITCH ubiquitinates intact NOTCH1, routing it to lysosomes before cleavage occurs.">
-      <path class="im-edge-hit" d="M 936 565.2 L 835.5 565.2 Q 805.5 565.2 805.5 535.2 L 805.5 530 Q 805.5 500 775.5 500 L 415.5 500 Q 385.5 500 385.5 470 L 385.5 454 Q 385.5 435.2 366.7 435.2 L 355 435.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 589.8 500 L 575.8 500" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 936 565.2 L 835.5 565.2 Q 805.5 565.2 805.5 535.2 L 805.5 530 Q 805.5 500 775.5 500 L 415.5 500 Q 385.5 500 385.5 470 L 385.5 454 Q 385.5 435.2 366.7 435.2 L 355 435.2" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 936 565.2 L 925.8 565.2 Q 895.8 565.2 868.5 552.7 L 845.5 542.3 Q 805.5 524 761.5 524 L 420.5 524 Q 390.5 524 390.5 494 L 390.5 439.4 Q 390.5 415.6 366.7 415.6 L 355 415.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 623.5 524 L 609.5 524" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 936 565.2 L 925.8 565.2 Q 895.8 565.2 868.5 552.7 L 845.5 542.3 Q 805.5 524 761.5 524 L 420.5 524 Q 390.5 524 390.5 494 L 390.5 439.4 Q 390.5 415.6 366.7 415.6 L 355 415.6" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="LFNG" data-to="NOTCH1" data-kind="activate" data-tip="LFNG adds sugars to NOTCH1 in the Golgi, boosting DLL1-driven cleavage.">
-      <path class="im-edge-hit" d="M 742 356.8 L 731.8 356.8 Q 703.5 356.8 703.5 328.5 L 703.5 323 Q 703.5 293 673.5 293 L 355.9 293 Q 340.6 293 340.6 308.3 L 340.6 320" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 742 356.8 L 731.8 356.8 Q 703.5 356.8 703.5 328.5 L 703.5 323 Q 703.5 293 673.5 293 L 355.9 293 Q 340.6 293 340.6 308.3 L 340.6 320" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 742 356.8 L 731.8 356.8 Q 703.5 356.8 703.5 328.5 L 703.5 324.7 Q 703.5 295 673.8 295 L 353.9 295 Q 340.6 295 340.6 308.3 L 340.6 320" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 742 356.8 L 731.8 356.8 Q 703.5 356.8 703.5 328.5 L 703.5 324.7 Q 703.5 295 673.8 295 L 353.9 295 Q 340.6 295 340.6 308.3 L 340.6 320" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="LFNG" data-to="JAG1" data-kind="inhibit" data-tip="LFNG glycosylation suppresses productive activation of NOTCH1 by JAG1.">
       <path class="im-edge-hit" d="M 742 337.2 L 731.8 337.2 Q 713.5 337.2 713.5 318.9 L 713.5 245.6 Q 713.5 218.8 686.7 218.8 L 675 218.8" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 742 337.2 L 731.8 337.2 Q 713.5 337.2 713.5 318.9 L 713.5 245.6 Q 713.5 218.8 686.7 218.8 L 675 218.8" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
+    <g class="im-edge" data-from="NOTCH1" data-to="MAML1" data-kind="activate" data-tip="Freed NOTCH1 tail enters the nucleus and nucleates the MAML1 coactivator complex.">
+      <path class="im-edge-hit" d="M 238 452 L 227.8 452 Q 222 452 222 457.8 L 222 819.7 Q 222 824 226.3 824 L 238 824" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 238 452 L 227.8 452 Q 222 452 222 457.8 L 222 819.7 Q 222 824 226.3 824 L 238 824" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
   </g>
   <g class="im-label-layer">
-    <text x="357" y="40" class="im-col-label" fill="#0f766e" stroke="#f3faf8" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">SIGNALING</text>
-    <text x="900" y="40" class="im-col-label" fill="#b8432b" stroke="#fdf5f3" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">BRAKES &amp; RESET</text>
-    <text x="678" y="81" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Ligand pull</text>
-    <text x="678" y="315" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Cleavage gate</text>
-    <text x="738" y="315" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Surface brake</text>
-    <text x="678" y="791" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Gene switch</text>
-    <text x="738" y="791" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Signal reset</text>
-    <text x="28" y="57" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">SENDING CELL</text>
-    <text x="28" y="266" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">SENDING CELL</text>
-    <text x="28" y="293" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">RECEIVING MEMBRANE &amp; GOLGI</text>
-    <text x="28" y="506" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">RECEIVING MEMBRANE &amp; GOLGI</text>
-    <text x="28" y="533" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">INTRAMEMBRANE &amp; ENDOSOMES</text>
-    <text x="28" y="738" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">INTRAMEMBRANE &amp; ENDOSOMES</text>
-    <text x="28" y="765" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">NUCLEUS</text>
+    <text x="357" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">SIGNALING</text>
+    <text x="900" y="40" class="im-col-label" fill="#b8432b" text-anchor="middle">BRAKES &amp; RESET</text>
+    <text x="678" y="81" class="im-terr-label" fill="#0f5e59" text-anchor="end">Ligand pull</text>
+    <text x="678" y="315" class="im-terr-label" fill="#0f5e59" text-anchor="end">Cleavage gate</text>
+    <text x="738" y="315" class="im-terr-label" fill="#9a3412" text-anchor="start">Surface brake</text>
+    <text x="678" y="791" class="im-terr-label" fill="#0f5e59" text-anchor="end">Gene switch</text>
+    <text x="738" y="791" class="im-terr-label" fill="#9a3412" text-anchor="start">Signal reset</text>
+    <text x="28" y="57" class="im-comp-label" text-anchor="start">SENDING CELL</text>
+    <text x="28" y="266" class="im-comp-label" text-anchor="start">SENDING CELL</text>
+    <text x="28" y="293" class="im-comp-label" stroke="#f3faf8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">RECEIVING MEMBRANE &amp; GOLGI</text>
+    <text x="28" y="506" class="im-comp-label" stroke="#e3f3ef" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">RECEIVING MEMBRANE &amp; GOLGI</text>
+    <text x="28" y="533" class="im-comp-label" stroke="#e3f3ef" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">INTRAMEMBRANE &amp; ENDOSOMES</text>
+    <text x="28" y="738" class="im-comp-label" stroke="#f3faf8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">INTRAMEMBRANE &amp; ENDOSOMES</text>
+    <text x="28" y="765" class="im-comp-label" text-anchor="start">NUCLEUS</text>
   </g>
   <g class="im-node-layer">
     <g class="im-node" data-id="EPN1" data-kind="gene" data-label="EPN1" data-tone-color="#0f5e59" data-chapter="2" data-tip="EPN1: Endocytic adaptor that couples ubiquitinated DLL1 to clathrin- and actin-driven inward pulling.">

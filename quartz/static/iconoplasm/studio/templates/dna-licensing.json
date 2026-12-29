@@ -2,7 +2,7 @@
   "schema_version": 5,
   "id": "dna-licensing",
   "title": "DNA Replication Licensing",
-  "width": 1020,
+  "width": 1044,
   "height": 1380,
   "background": "white",
   "node_style": "portrait",
@@ -22,7 +22,7 @@
       "label": "LICENSING · G1",
       "x": 14,
       "y": 14,
-      "width": 992,
+      "width": 1016,
       "height": 274,
       "color": "#235387",
       "fill": "#f3f7fd",
@@ -36,11 +36,11 @@
       "label": "FIRING & LOCKOUT · S–M",
       "x": 14,
       "y": 314,
-      "width": 992,
+      "width": 1016,
       "height": 526,
       "color": "#a85a14",
       "fill": "#fdf8f0",
-      "label_align": "center",
+      "label_align": "right",
       "label_override": true
     },
     {
@@ -50,7 +50,7 @@
       "label": "MITOTIC RESET",
       "x": 14,
       "y": 866,
-      "width": 992,
+      "width": 1016,
       "height": 248,
       "color": "#15803d",
       "fill": "#f2faf4",
@@ -64,7 +64,7 @@
       "label": "SPINDLE BRAKE · M",
       "x": 14,
       "y": 1140,
-      "width": 992,
+      "width": 1016,
       "height": 226,
       "color": "#b8432b",
       "fill": "#fdf5f3",
@@ -1021,8 +1021,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1032,14 +1032,23 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 88,
-        "dy": 134
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
-        "dx": 105.5,
-        "dy": -6
+        "dx": 137,
+        "dy": 19
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 1004,
+          "y": 158
+        },
+        {
+          "x": 1004,
+          "y": 456
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Activated MCM2 rings eject one DNA strand and unzip the duplex bidirectionally into an Active fork."
@@ -1067,11 +1076,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 65.5,
+        "dx": 65.3,
         "dy": 44
       },
       "target_anchor": {
-        "dx": 48,
+        "dx": 48.3,
         "dy": -6
       },
       "vertices": [],
@@ -1103,23 +1112,23 @@
       "manual_route": true,
       "source_anchor": {
         "dx": 102,
-        "dy": 117.8
+        "dy": 118
       },
       "target_anchor": {
-        "dx": 34.6,
+        "dx": 34,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 210,
-          "y": 211.8
+          "x": 218,
+          "y": 212
         },
         {
-          "x": 210,
+          "x": 218,
           "y": 846
         },
         {
-          "x": 662.6,
+          "x": 662,
           "y": 846
         }
       ],
@@ -1151,20 +1160,20 @@
       "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 99.8
+        "dy": 64
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 28.2
+        "dy": 28
       },
       "vertices": [
         {
           "x": 28,
-          "y": 193.8
+          "y": 158
         },
         {
           "x": 28,
-          "y": 940.2
+          "y": 940
         }
       ],
       "evidence": {
@@ -1194,29 +1203,29 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 7.7,
+        "dx": 8,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 76,
+        "dx": 88,
         "dy": 134
       },
       "vertices": [
         {
-          "x": 449.7,
+          "x": 450,
           "y": 860
         },
         {
-          "x": 194,
+          "x": 206,
           "y": 860
         },
         {
-          "x": 194,
-          "y": 307
+          "x": 206,
+          "y": 298
         },
         {
-          "x": 154,
-          "y": 307
+          "x": 166,
+          "y": 298
         }
       ],
       "evidence": {
@@ -1236,7 +1245,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1244,16 +1253,29 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 5.8,
+        "dx": 18,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.8,
-        "dy": 134
+        "dx": -6,
+        "dy": 100
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 96,
+          "y": 322
+        },
+        {
+          "x": 56,
+          "y": 322
+        },
+        {
+          "x": 56,
+          "y": 194
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "FBXO5 wedges a non-degradable tail into FZR1's catalytic pocket to lock the sweeper off across S and G2."
@@ -1281,11 +1303,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": 134
       },
       "vertices": [],
@@ -1317,20 +1339,20 @@
       "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.2
+        "dy": 10
       },
       "target_anchor": {
         "dx": 102,
-        "dy": 99.8
+        "dy": 100
       },
       "vertices": [
         {
           "x": 226,
-          "y": 402.2
+          "y": 402
         },
         {
           "x": 226,
-          "y": 193.8
+          "y": 194
         }
       ],
       "evidence": {
@@ -1402,16 +1424,25 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 90.2,
+        "dx": 90,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 90.2,
+        "dx": 90,
         "dy": 134
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 718,
+          "y": 300
+        },
+        {
+          "x": 718,
+          "y": 240
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "During S and G2, GMNN dimers clamp directly onto soluble CDT1 to block MCM2 ring loading."
@@ -1429,7 +1460,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1439,29 +1470,33 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 88.3,
+        "dx": 88,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5,
-        "dy": 134
+        "dx": -6,
+        "dy": 98
       },
       "vertices": [
         {
-          "x": 346.3,
-          "y": 568
+          "x": 346,
+          "y": 556
         },
         {
-          "x": 784,
-          "y": 568
+          "x": 572,
+          "y": 556
         },
         {
-          "x": 784,
-          "y": 268
+          "x": 572,
+          "y": 262
         },
         {
-          "x": 833,
-          "y": 268
+          "x": 796,
+          "y": 262
+        },
+        {
+          "x": 796,
+          "y": 192
         }
       ],
       "evidence": {
@@ -1481,7 +1516,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "right",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1492,32 +1527,28 @@
       "manual_route": true,
       "source_anchor": {
         "dx": 102,
-        "dy": 10.2
+        "dy": 10
       },
       "target_anchor": {
-        "dx": 20,
-        "dy": 134
+        "dx": -6,
+        "dy": 116
       },
       "vertices": [
         {
-          "x": 583,
-          "y": 656.2
+          "x": 586,
+          "y": 656
         },
         {
-          "x": 583,
-          "y": 580
+          "x": 586,
+          "y": 274
         },
         {
-          "x": 798,
-          "y": 580
+          "x": 808,
+          "y": 274
         },
         {
-          "x": 798,
-          "y": 282
-        },
-        {
-          "x": 848,
-          "y": 282
+          "x": 808,
+          "y": 210
         }
       ],
       "evidence": {
@@ -1592,11 +1623,11 @@
       "vertices": [
         {
           "x": 635.7,
-          "y": 862
+          "y": 870
         },
         {
           "x": 346.3,
-          "y": 862
+          "y": 870
         }
       ],
       "evidence": {
@@ -1627,20 +1658,20 @@
       "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.2
+        "dy": 10
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 118
       },
       "vertices": [
         {
           "x": 52,
-          "y": 922.2
+          "y": 922
         },
         {
           "x": 52,
-          "y": 509.8
+          "y": 510
         }
       ],
       "evidence": {
@@ -1671,20 +1702,20 @@
       "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 82
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 10.2
+        "dy": 10
       },
       "vertices": [
         {
           "x": 40,
-          "y": 211.8
+          "y": 176
         },
         {
           "x": 40,
-          "y": 656.2
+          "y": 656
         }
       ],
       "evidence": {
@@ -1704,7 +1735,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "right",
-      "target_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1715,28 +1746,24 @@
       "manual_route": true,
       "source_anchor": {
         "dx": 102,
-        "dy": 81.9
+        "dy": 82
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 64
+        "dx": 8,
+        "dy": -6
       },
       "vertices": [
         {
           "x": 242,
-          "y": 175.9
+          "y": 176
         },
         {
           "x": 242,
           "y": 298
         },
         {
-          "x": 583,
+          "x": 636,
           "y": 298
-        },
-        {
-          "x": 583,
-          "y": 456
         }
       ],
       "evidence": {
@@ -1755,8 +1782,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "top",
-      "target_side": "bottom",
+      "source_side": "right",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1766,29 +1793,21 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 88,
-        "dy": -6
+        "dx": 102,
+        "dy": 14
       },
       "target_anchor": {
-        "dx": 88,
-        "dy": 134
+        "dx": 102,
+        "dy": 116
       },
       "vertices": [
         {
-          "x": 716,
-          "y": 846
+          "x": 752,
+          "y": 926
         },
         {
-          "x": 756,
-          "y": 846
-        },
-        {
-          "x": 756,
-          "y": 556
-        },
-        {
-          "x": 716,
-          "y": 556
+          "x": 752,
+          "y": 508
         }
       ],
       "evidence": {
@@ -1807,8 +1826,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "right",
+      "source_side": "left",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1818,21 +1837,21 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": -6,
+        "dy": 10
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": -6,
+        "dy": 108
       },
       "vertices": [
         {
-          "x": 768,
-          "y": 656.2
+          "x": 602,
+          "y": 656
         },
         {
-          "x": 768,
-          "y": 211.8
+          "x": 602,
+          "y": 202
         }
       ],
       "evidence": {
@@ -1932,11 +1951,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 4.8,
         "dy": 134
       },
       "vertices": [],
@@ -1977,11 +1996,11 @@
       "vertices": [
         {
           "x": 797.7,
-          "y": 1109
+          "y": 1107.3
         },
         {
           "x": 719.2,
-          "y": 1109
+          "y": 1107.3
         }
       ],
       "evidence": {

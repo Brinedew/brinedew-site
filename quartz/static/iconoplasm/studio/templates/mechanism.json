@@ -488,8 +488,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -499,11 +499,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 27.6,
+        "dx": 75.5,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 27.6,
+        "dx": 75.5,
         "dy": -6
       },
       "vertices": [],
@@ -523,8 +523,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -534,14 +534,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 23.8,
+        "dx": 91.2,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 23.8,
+        "dx": 48,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 171.2,
+          "y": 433
+        },
+        {
+          "x": 128,
+          "y": 433
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active EGFR phosphorylates SHC1 docking sites at the plasma membrane."
@@ -558,8 +567,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -593,8 +602,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -628,8 +637,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -649,11 +658,11 @@
       "vertices": [
         {
           "x": 488.3,
-          "y": 439.8
+          "y": 433.8
         },
         {
           "x": 564.8,
-          "y": 409.7
+          "y": 415.7
         }
       ],
       "evidence": {
@@ -672,8 +681,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -707,8 +716,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -718,11 +727,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 90.2,
+        "dx": 91.2,
         "dy": 134
       },
       "target_anchor": {
-        "dx": 90.2,
+        "dx": 91.2,
         "dy": -6
       },
       "vertices": [],
@@ -742,8 +751,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -777,8 +786,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -812,8 +821,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -847,8 +856,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -882,8 +891,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -893,8 +902,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": -6,
+        "dy": 99.8
       },
       "target_anchor": {
         "dx": 91.2,
@@ -902,12 +911,16 @@
       },
       "vertices": [
         {
-          "x": 1044.8,
-          "y": 642
+          "x": 1003,
+          "y": 579.8
+        },
+        {
+          "x": 1003,
+          "y": 644
         },
         {
           "x": 491.2,
-          "y": 642
+          "y": 644
         }
       ],
       "evidence": {
@@ -926,8 +939,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -961,8 +974,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -981,11 +994,15 @@
       },
       "vertices": [
         {
-          "x": 919.8,
+          "x": 808,
           "y": 357.8
         },
         {
           "x": 808,
+          "y": 279
+        },
+        {
+          "x": 751,
           "y": 222
         },
         {
@@ -1013,8 +1030,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1033,11 +1050,19 @@
       },
       "vertices": [
         {
-          "x": 1008,
+          "x": 1009,
           "y": 597.8
         },
         {
-          "x": 857.7,
+          "x": 1009,
+          "y": 703
+        },
+        {
+          "x": 868,
+          "y": 703
+        },
+        {
+          "x": 868,
           "y": 790.2
         }
       ],
@@ -1057,8 +1082,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1092,8 +1117,8 @@
       "width": 1.5,
       "pattern": "",
       "routing": "",
-      "source_side": "",
-      "target_side": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1113,11 +1138,11 @@
       "vertices": [
         {
           "x": 811.2,
-          "y": 942
+          "y": 944
         },
         {
           "x": 1124.8,
-          "y": 942
+          "y": 944
         }
       ],
       "evidence": {

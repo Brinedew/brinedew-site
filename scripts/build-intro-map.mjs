@@ -159,20 +159,100 @@ export async function buildIntroMapFromStudioDocument(
     .join("\n")
 
   const anchorFor = (align) => (align === "right" ? "end" : align === "center" ? "middle" : "start")
+  const flatEdgeSegs = []
+  for (const eid of routeRes.orderedEdgeIds) {
+    const info = routeRes.byEdgeId.get(eid)
+    if (!info?.d) continue
+    const pts = []
+    let cx = 0
+    let cy = 0
+    for (const cm of String(info.d).matchAll(/([MLQ])\s*([-\d.,\s]+)/g)) {
+      const nums = cm[2]
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number)
+      if (cm[1] === "M") {
+        cx = nums[0]
+        cy = nums[1]
+      } else if (cm[1] === "L") {
+        pts.push([cx, cy, nums[0], nums[1]])
+        cx = nums[0]
+        cy = nums[1]
+      } else if (cm[1] === "Q") {
+        const [qx, qy, ex, ey] = nums
+        pts.push([cx, cy, qx, qy], [qx, qy, ex, ey])
+        cx = ex
+        cy = ey
+      }
+    }
+    flatEdgeSegs.push(...pts)
+  }
+  const labelHitsAnyEdge = (bx, by, bw, bh) => {
+    const rx1 = bx - 3
+    const ry1 = by - 3
+    const rx2 = bx + bw + 3
+    const ry2 = by + bh + 3
+    for (const [x1, y1, x2, y2] of flatEdgeSegs) {
+      let t0 = 0
+      let t1 = 1
+      const dx = x2 - x1
+      const dy = y2 - y1
+      let ok = true
+      for (const [p, q] of [
+        [-dx, x1 - rx1],
+        [dx, rx2 - x1],
+        [-dy, y1 - ry1],
+        [dy, ry2 - y1],
+      ]) {
+        if (Math.abs(p) < 1e-9) {
+          if (q < 0) {
+            ok = false
+            break
+          }
+        } else {
+          const t = q / p
+          if (p < 0) {
+            if (t > t1) {
+              ok = false
+              break
+            }
+            if (t > t0) t0 = t
+          } else {
+            if (t < t0) {
+              ok = false
+              break
+            }
+            if (t < t1) t1 = t
+          }
+        }
+      }
+      if (ok && t0 <= t1) return true
+    }
+    return false
+  }
+  const strokeHaloAttr = (x, y, w, h, haloColor, sw = 4) =>
+    labelHitsAnyEdge(x, y, w, h)
+      ? ` stroke="${haloColor}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"`
+      : ""
 
   const renderWash = (n, cls, rx, padX, labelY) => {
     const stroke = n.color || "#64748b"
     const fill = n.fill || mixWithWhite(stroke, cls === "im-col-label" ? 0.06 : 0.12)
+    const align = n.label_align || "left"
+    const lx =
+      align === "right"
+        ? Number(n.x) + Number(n.width) - padX
+        : align === "center"
+          ? Number(n.x) + Number(n.width) / 2
+          : Number(n.x) + padX
+    const ly = Number(n.y) + labelY
+    const fsPx = cls === "im-col-label" ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel
+    const lw = Math.max(24, String(n.label || "").length * (fsPx * 0.62))
+    const bx = align === "right" ? lx - lw : align === "center" ? lx - lw / 2 : lx
     return {
       rect: `    <rect x="${Math.round(n.x)}" y="${Math.round(n.y)}" width="${Math.round(n.width)}" height="${Math.round(n.height)}" rx="${rx}" fill="${fill}"/>`,
       label: n.label
-        ? `    <text${n.label_override ? ' data-label-override="true"' : ""} x="${
-            (n.label_align || "left") === "right"
-              ? Number(n.x) + Number(n.width) - padX
-              : (n.label_align || "left") === "center"
-                ? Number(n.x) + Number(n.width) / 2
-                : Number(n.x) + padX
-          }" y="${Number(n.y) + labelY}" class="${cls}" fill="${stroke}" stroke="${fill}" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="${anchorFor(n.label_align || "left")}">${esc(n.label)}</text>`
+        ? `    <text${n.label_override ? ' data-label-override="true"' : ""} x="${lx}" y="${ly}" class="${cls}" fill="${stroke}"${strokeHaloAttr(bx, ly - fsPx * 0.85, lw, fsPx, fill, 4)} text-anchor="${anchorFor(align)}">${esc(n.label)}</text>`
         : "",
     }
   }
@@ -194,13 +274,13 @@ export async function buildIntroMapFromStudioDocument(
       const x1 = Math.round(d.x)
       const x2 = Math.round(Number(d.x) + Number(d.width))
       const midY = Math.round(Number(d.y) + Number(d.height) / 2)
-      const stroke = d.color || "#cbd5e1"
+      const stroke = d.color && d.color.toLowerCase() !== "#cbd5e1" ? d.color : "#94a3b8"
       const isDouble = Number(d.height) >= 18 || /nuclear/i.test(d.label || "")
       if (isDouble) {
-        return `    <line x1="${x1}" y1="${midY - 2}" x2="${x2}" y2="${midY - 2}" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <line x1="${x1}" y1="${midY + 2}" x2="${x2}" y2="${midY + 2}" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="6 5"/>`
+        return `    <line x1="${x1}" y1="${midY - 2}" x2="${x2}" y2="${midY - 2}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="${x1}" y1="${midY + 2}" x2="${x2}" y2="${midY + 2}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 5"/>`
       }
-      return `    <line x1="${x1}" y1="${midY}" x2="${x2}" y2="${midY}" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="6 5"/>`
+      return `    <line x1="${x1}" y1="${midY}" x2="${x2}" y2="${midY}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 5"/>`
     })
     .join("\n")
 
@@ -208,13 +288,28 @@ export async function buildIntroMapFromStudioDocument(
     .map((h) => {
       const override = h.label_override ? ' data-label-override="true"' : ""
       const align = h.align || "left"
+      const txt = String(h.text).trim()
       const lx =
         align === "right"
           ? Math.round(Number(h.x) + Number(h.width || 220))
           : align === "center"
             ? Math.round(Number(h.x) + Number(h.width || 220) / 2)
             : Math.round(Number(h.x))
-      return `    <text${override} x="${lx}" y="${Math.round(Number(h.y) + PATHWAY_TYPE_SCALE.compLabelY)}" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="${anchorFor(align)}">${esc(String(h.text).trim())}</text>`
+      const ly = Math.round(Number(h.y) + PATHWAY_TYPE_SCALE.compLabelY)
+      const lw = Math.max(
+        24,
+        txt.length * (PATHWAY_TYPE_SCALE.compLabel * 0.62 + PATHWAY_TYPE_SCALE.compLetterSpacing),
+      )
+      const bx = align === "right" ? lx - lw : align === "center" ? lx - lw / 2 : lx
+      const probeNode = {
+        x: bx,
+        y: ly - PATHWAY_TYPE_SCALE.compCapHeight,
+        width: lw,
+        height: PATHWAY_TYPE_SCALE.compCapHeight,
+      }
+      const enc = enclosingFaction(probeNode, [...territories, ...columns])
+      const haloFill = enc?.fill || (enc?.color ? mixWithWhite(enc.color, 0.06) : "#ffffff")
+      return `    <text${override} x="${lx}" y="${ly}" class="im-comp-label"${strokeHaloAttr(bx, ly - PATHWAY_TYPE_SCALE.compCapHeight, lw, PATHWAY_TYPE_SCALE.compCapHeight, haloFill, 3.5)} text-anchor="${anchorFor(align)}">${esc(txt)}</text>`
     })
     .join("\n")
 

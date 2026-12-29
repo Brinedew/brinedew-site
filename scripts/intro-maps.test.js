@@ -4,6 +4,7 @@ import path from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
 import vm from "node:vm"
+import { approxGeneLabelWidth } from "../quartz/static/iconoplasm/pathway-router.js"
 import { findUnmotivatedGeneIntros } from "./lint-intro-map.mjs"
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url))
@@ -182,7 +183,7 @@ test("all 11 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/verti
         const w = Number(attr(imgTag, "width"))
         const h = Number(attr(imgTag, "height"))
         // Arrows MUST attach directly to the portrait rectangle (NEVER to the subscript name ink or an empty shelf below!)
-        const approxInkW = Math.min(w, Math.max(24, label.length * 11.3))
+        const approxInkW = approxGeneLabelWidth(label)
         nodeRects.set(id, {
           x,
           y,
@@ -195,10 +196,10 @@ test("all 11 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/verti
         })
         geneLabelRects.push({
           id,
-          x: x + w / 2 - approxInkW / 2 - 2,
+          x: x + w / 2 - approxInkW / 2 - 4,
           y: y + h + 3,
-          w: approxInkW + 4,
-          h: 22,
+          w: approxInkW + 8,
+          h: 19,
         })
       }
     }
