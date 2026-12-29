@@ -3,7 +3,7 @@ import {
   normalizeEmulsionFamilyId,
   normalizeFavoritePortraitRef,
   resolveFavoritePreviewAsset,
-} from "./generated/emulsion-favorites-contract.js?v=a895058c99bbde0a"
+} from "./generated/emulsion-favorites-contract.js?v=365ea39be4a25516"
 
 export {
   isEditedPortraitRef,
