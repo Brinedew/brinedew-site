@@ -110,6 +110,20 @@
         "rows_written": 0,
         "requests": 2
       }
+    },
+    "iconoplasm/0158_style_cards_exclude_comfyui_edit.sql": {
+      "online": true,
+      "prediction": {
+        "rows_read": 60000,
+        "rows_written": 500,
+        "requests": 9
+      },
+      "guards": [
+        {
+          "sql": "SELECT COUNT(*) AS blots FROM icono_style_published_portraits",
+          "max": 30000
+        }
+      ]
     }
   }
 }

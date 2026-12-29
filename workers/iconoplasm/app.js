@@ -14,6 +14,7 @@ import { HTTPException } from "hono/http-exception"
 // evaluated by every cold isolate to check two routes' bodies.
 import * as z from "zod/mini"
 
+import { isStagedImageEditVisionId } from "../../shared/iconoplasm-emulsion-favorites.js"
 import {
   FREE_PLAN_DAILY_LIMITS,
   criticalityShareLimit,
@@ -125,16 +126,6 @@ const FACTORY_COLUMNS = {
 }
 const FACTORY_VALUES = Object.values(FACTORY_COLUMNS)
 
-// Keep newly registered free ComfyUI edits out of the public pool until the
-// requester reviews before/after and clicks Publish (matching the legacy ingest
-// path in the stateful runtime, which B-1063 did not port).
-function isStagedImageEditPortrait(portrait) {
-  return String(portrait?.vision_id || "")
-    .trim()
-    .toLowerCase()
-    .startsWith("comfyui-edit:")
-}
-
 // One statement per table, the rows as one JSON parameter (SQLite's json_each;
 // the SELECT's WHERE keeps an upsert from parsing as a join). Building one
 // Drizzle statement per row cost 10-27 ms of CPU for 192 rows, past the free
@@ -182,7 +173,7 @@ const CANDIDATE_ADDED_SQL = `INSERT INTO icono_publish_events
   FROM json_each(?)`
 
 function portraitRow(portrait, createdBy) {
-  const stagedEdit = isStagedImageEditPortrait(portrait)
+  const stagedEdit = isStagedImageEditVisionId(portrait?.vision_id)
   return {
     gene_symbol: portrait.symbol,
     asset_sha256: portrait.asset_sha256,
@@ -473,10 +464,12 @@ export function createIconoplasmApp({
           `${portrait.symbol}|${portrait.asset_sha256}`,
         )
         return existingStatus === undefined
-          ? isStagedImageEditPortrait(portrait)
+          ? isStagedImageEditVisionId(portrait?.vision_id)
           : existingStatus === "edit_pending"
       }
-      const publicAdded = added.filter((portrait) => !isStagedImageEditPortrait(portrait))
+      const publicAdded = added.filter(
+        (portrait) => !isStagedImageEditVisionId(portrait?.vision_id),
+      )
       const publicPortraits = portraits.filter((portrait) => !isStagedRow(portrait))
       const symbolsToPublish = new Set(publicPortraits.map((portrait) => portrait.symbol))
       const writes = [

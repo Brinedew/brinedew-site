@@ -1,6 +1,8 @@
 import {
   favoriteAssetRowFamilyId,
   isEditedPortraitRef,
+  isImageEditVisionId,
+  isStagedImageEditVisionId,
   normalizeEmulsionFamilyId as normalizeFavoriteEmulsionFamilyId,
   normalizeFavoritePortraitRef,
 } from "../shared/iconoplasm-emulsion-favorites.js"
@@ -8,6 +10,8 @@ import {
 export {
   favoriteAssetRowFamilyId,
   isEditedPortraitRef,
+  isImageEditVisionId,
+  isStagedImageEditVisionId,
   normalizeFavoriteEmulsionFamilyId,
   normalizeFavoritePortraitRef,
 }

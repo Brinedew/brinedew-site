@@ -24,7 +24,8 @@ export const portraitAssets = sqliteTable(
     width: integer("width"),
     height: integer("height"),
     bytes: integer("bytes"),
-    // Moderation state machine (`draft` = unreviewed candidate, `approved`, `rejected`).
+    // Moderation state machine (`draft` = unreviewed candidate, `edit_pending` =
+    // staged free edit awaiting requester approval, `approved`, `rejected`).
     // Orthogonal to publication: live published status comes solely from
     // `icono_publish_state.current_asset_sha256` (a `draft` asset may still be published).
     status: text("status").notNull().default("draft"),

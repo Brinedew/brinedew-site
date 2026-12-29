@@ -14,13 +14,23 @@ export function normalizeEmulsionFamilyId(raw) {
   return /^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(value) ? value : ""
 }
 
-// B-1278 / B-1395: edited portraits (-e suffix or image-edit: vision ID) are
-// never representative of the underlying style and must never get a favorite
-// star or appear in any style picker, including Favorites.
+// Free ComfyUI edits (`comfyui-edit:<model>`) start as `edit_pending` until
+// the requester inspects before/after and clicks Publish.
+export function isStagedImageEditVisionId(visionId) {
+  return /^comfyui-edit:/i.test(String(visionId || "").trim())
+}
+
+// Any edited-portrait vision ID (paid `image-edit:` or free `comfyui-edit:`).
+export function isImageEditVisionId(visionId) {
+  return /^image-edit:/i.test(String(visionId || "").trim()) || isStagedImageEditVisionId(visionId)
+}
+
+// B-1278 / B-1395: edited portraits (-e suffix, image-edit:, or comfyui-edit:
+// vision ID) are never representative of the underlying style and must never
+// get a favorite bookmark or appear in any style picker, including Bookmarked styles.
 export function isEditedPortraitRef(emulsionId, visionId) {
   var emulsion = String(emulsionId || "").trim()
-  var vision = String(visionId || "").trim()
-  return /-e$/i.test(emulsion) || /^image-edit:/i.test(vision)
+  return /-e$/i.test(emulsion) || isImageEditVisionId(visionId)
 }
 
 export function normalizeFavoritePortraitRef(raw) {

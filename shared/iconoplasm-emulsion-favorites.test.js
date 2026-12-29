@@ -4,6 +4,8 @@ import test from "node:test"
 import {
   favoriteAssetRowFamilyId,
   isEditedPortraitRef,
+  isImageEditVisionId,
+  isStagedImageEditVisionId,
   normalizeEmulsionFamilyId,
   normalizeFavoritePortraitRef,
   resolveFavoritePreviewAsset,
@@ -43,9 +45,16 @@ test("normalizeFavoritePortraitRef accepts unedited HGNC refs and rejects edited
     }),
     { symbol: "HLA-DRB1", asset_sha256: sha, emulsion_id: "D11-27939" },
   )
+  assert.equal(isStagedImageEditVisionId(" comfyui-edit:qwen-image-2.1-turbo "), true)
+  assert.equal(isStagedImageEditVisionId("COMFYUI-EDIT:flux-3-klein"), true)
+  assert.equal(isStagedImageEditVisionId("image-edit:job-9"), false)
+  assert.equal(isImageEditVisionId("image-edit:job-9"), true)
+  assert.equal(isImageEditVisionId(" COMFYUI-EDIT:qwen-image-2.1-turbo "), true)
+  assert.equal(isImageEditVisionId("anima-v1-27939"), false)
   assert.equal(isEditedPortraitRef("D11-27939-e", ""), true)
   assert.equal(isEditedPortraitRef("D11-27939-E", ""), true)
   assert.equal(isEditedPortraitRef("D11-27939", "image-edit:job-9"), true)
+  assert.equal(isEditedPortraitRef("D11-27939", "comfyui-edit:qwen-image-2.1-turbo"), true)
   assert.equal(isEditedPortraitRef("D11-27939", "anima-v1-27939"), false)
 
   for (const bad of [
@@ -57,6 +66,12 @@ test("normalizeFavoritePortraitRef accepts unedited HGNC refs and rejects edited
     { symbol: "TP53", asset_sha256: "xyz", emulsion_id: "A1-255" },
     { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255-e" },
     { symbol: "TP53", asset_sha256: sha, emulsion_id: "A1-255", vision_id: "image-edit:job-1" },
+    {
+      symbol: "TP53",
+      asset_sha256: sha,
+      emulsion_id: "D11-27939",
+      vision_id: "comfyui-edit:qwen-image-2.1-turbo",
+    },
   ]) {
     assert.equal(normalizeFavoritePortraitRef(bad), null)
   }

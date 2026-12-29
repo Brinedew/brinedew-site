@@ -651,3 +651,118 @@ test("0154 excludes edited canonical portraits from style card thumbnails withou
     await runtime.dispose()
   }
 })
+
+test("0158 excludes comfyui-edit canonical portraits even without a -e emulsion suffix", async () => {
+  const { Miniflare, convertV4MiniflareOptions } = createRequire(
+    require.resolve("wrangler/package.json"),
+  )("miniflare")
+  const runtime = new Miniflare(
+    convertV4MiniflareOptions({
+      modules: true,
+      script: "export default {fetch(){return new Response('local')}}",
+      compatibilityDate: "2026-08-01",
+      d1Databases: ["DB"],
+    }),
+  )
+  try {
+    const db = await runtime.getD1Database("DB")
+    const pre0158 = new DatabaseSync(":memory:")
+    for (const name of readdirSync(MIGRATIONS)
+      .filter((n) => n.endsWith(".sql") && parseInt(n) < 158)
+      .sort())
+      pre0158.exec(readFileSync(new URL(name, MIGRATIONS), "utf8"))
+    const definitions = pre0158
+      .prepare(
+        "SELECT sql, type FROM sqlite_schema WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'index' THEN 1 WHEN 'view' THEN 2 ELSE 3 END, rowid",
+      )
+      .all()
+    const structure = definitions.filter((x) => x.type !== "trigger")
+    for (let i = 0; i < structure.length; i += 20)
+      await db.batch(structure.slice(i, i + 20).map((x) => db.prepare(x.sql)))
+    const triggers = definitions.filter((x) => x.type === "trigger")
+    for (let i = 0; i < triggers.length; i += 20)
+      await db.batch(triggers.slice(i, i + 20).map((x) => db.prepare(x.sql)))
+
+    await db
+      .prepare(
+        `INSERT INTO icono_portrait_assets(gene_symbol, asset_sha256, r2_key_full, r2_key_thumb, emulsion_id, vision_id)
+         VALUES
+           ('G1', ${sha(1)}, 'f', 't', '0-18', 'anima-v1-18'),
+           ('G2', ${sha(2)}, 'f', 't', 'D11-18', 'comfyui-edit:qwen-image-2.1-turbo')`,
+      )
+      .run()
+    await db
+      .prepare(
+        `INSERT INTO icono_vote_asset_summary(gene_symbol, asset_sha256, candidate_ref, upvotes)
+         VALUES ('G1', ${sha(1)}, 'c1', 1), ('G2', ${sha(2)}, 'c2', 50)`,
+      )
+      .run()
+    await db
+      .prepare(
+        `INSERT INTO icono_publish_state(gene_symbol, current_asset_sha256)
+         VALUES ('G1', ${sha(1)}), ('G2', ${sha(2)})`,
+      )
+      .run()
+
+    // Before 0158, the suffix-less comfyui-edit: portrait leaked into portraits_json.
+    const before = styleCardBlots(
+      await db.prepare("SELECT * FROM icono_style_cards WHERE style_slot = 18").first(),
+    )
+    assert.equal(before.shown.length, 2)
+
+    const migration0158 = priceOf(
+      await db.batch(
+        migrationStatements(MIGRATIONS, "0158_style_cards_exclude_comfyui_edit.sql").map((sql) =>
+          db.prepare(sql),
+        ),
+      ),
+    )
+    const plan = JSON.parse(
+      readFileSync(new URL("../cloudflare/operation-cost-migration-plan.json", import.meta.url)),
+    )
+    const prediction =
+      plan.migrations["iconoplasm/0158_style_cards_exclude_comfyui_edit.sql"]?.prediction
+    if (prediction) {
+      assert.ok(
+        migration0158.rows_read <= prediction.rows_read,
+        `0158 read ${migration0158.rows_read}`,
+      )
+      assert.ok(
+        migration0158.rows_written <= prediction.rows_written,
+        `0158 wrote ${migration0158.rows_written}`,
+      )
+    }
+
+    const after = styleCardBlots(
+      await db.prepare("SELECT * FROM icono_style_cards WHERE style_slot = 18").first(),
+    )
+    assert.equal(after.count, 2, "blot_count still counts edited canonical portraits")
+    assert.deepEqual(
+      after.shown.map((p) => p.gene_symbol),
+      ["G1"],
+    )
+
+    // Trigger path: inserting a new suffix-less comfyui-edit: canonical portrait stays excluded.
+    await db
+      .prepare(
+        `INSERT INTO icono_portrait_assets(gene_symbol, asset_sha256, r2_key_full, r2_key_thumb, emulsion_id, vision_id)
+         VALUES ('G3', ${sha(3)}, 'f', 't', 'D11-18', 'COMFYUI-EDIT:flux-3-klein')`,
+      )
+      .run()
+    await db
+      .prepare(
+        `INSERT INTO icono_publish_state(gene_symbol, current_asset_sha256) VALUES ('G3', ${sha(3)})`,
+      )
+      .run()
+    const afterInsert = styleCardBlots(
+      await db.prepare("SELECT * FROM icono_style_cards WHERE style_slot = 18").first(),
+    )
+    assert.equal(afterInsert.count, 3)
+    assert.deepEqual(
+      afterInsert.shown.map((p) => p.gene_symbol),
+      ["G1"],
+    )
+  } finally {
+    await runtime.dispose()
+  }
+})

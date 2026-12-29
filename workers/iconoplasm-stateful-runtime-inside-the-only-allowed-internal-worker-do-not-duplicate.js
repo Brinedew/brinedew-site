@@ -219,6 +219,7 @@ import {
   addFavoriteEmulsion,
   favoriteAssetRowFamilyId,
   isEditedPortraitRef,
+  isStagedImageEditVisionId,
   listFavoriteEmulsionRows,
   normalizeFavoriteEmulsionFamilyId,
   normalizeFavoritePortraitRef,
@@ -5049,7 +5050,7 @@ async function stageQueuedImageEditFulfillment(env, { intent, preflightRow }) {
     )
       .bind(symbol, assetSha)
       .run()
-    await publishIconoplasmGeneStableObject(env, symbol).catch(() => null)
+    await republishGene(env, symbol)
   }
 
   const modelPresentation = resolveImageEditModelPresentation({
@@ -18083,6 +18084,7 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
               !assetRow ||
               isEditedPortraitRef(assetRow.emulsion_id, assetRow.vision_id) ||
               rowStatus === "rejected" ||
+              rowStatus === "edit_pending" ||
               rowFamilyId !== emulsionFamilyId
             ) {
               portraitRef = null
@@ -21437,9 +21439,7 @@ export async function handleIconoplasmApiRequestInsideTheOnlyAllowedStatefulWork
               : coerceBoolean(autopickEligibleRequested, true)
           const autopickEligible = blacklisted ? false : autopickEligibleBase
           const isStagedImageEdit =
-            !existingAsset &&
-            statusRequested === "draft" &&
-            String(visionId || "").startsWith("comfyui-edit:")
+            !existingAsset && statusRequested === "draft" && isStagedImageEditVisionId(visionId)
           let finalStatus = isStagedImageEdit ? "edit_pending" : statusRequested
           if (
             statusRequested === "draft" &&
