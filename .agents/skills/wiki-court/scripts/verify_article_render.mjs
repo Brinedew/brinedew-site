@@ -153,6 +153,144 @@ async function captureVegaVisualState(figLoc, page) {
   })
 }
 
+/**
+ * Inspect rendered Vega-Lite SVGs and `.vega-bindings` inside `rootLoc` for
+ * mark overflows (including line marks and per-panel concat/facet frames),
+ * colliding text labels, and stretched/detached radio or checkbox bindings.
+ */
+async function inspectVegaContainer(rootLoc) {
+  return rootLoc.evaluate((rootEl) => {
+    const embeds = rootEl.classList?.contains("vega-embed")
+      ? [rootEl]
+      : [...rootEl.querySelectorAll(".vega-embed")]
+    const overflows = []
+    const labelCollisions = []
+    const bindingIssues = []
+
+    const getPanelRect = (el, svg, fallbackRect) => {
+      let cur = el.parentElement
+      while (cur && cur !== svg) {
+        if (cur.classList?.contains("role-scope") || cur.classList?.contains("role-frame")) {
+          const bg = cur.querySelector(":scope > g > path.background, :scope > path.background")
+          if (bg) {
+            const br = bg.getBoundingClientRect()
+            if (br.width > 10 && br.height > 10) return br
+          }
+        }
+        cur = cur.parentElement
+      }
+      return fallbackRect
+    }
+
+    embeds.forEach((embed, idx) => {
+      const svg = embed.querySelector("svg")
+      if (svg) {
+        const svgRect = svg.getBoundingClientRect()
+        if (svgRect.width > 0 && svgRect.height > 0) {
+          const validFrames = [...svg.querySelectorAll("g.mark-group.role-frame > path.background")]
+            .map((p) => p.getBoundingClientRect())
+            .filter((r) => r.width > 10 && r.height > 10)
+          const fallbackFrameRect = validFrames.length === 1 ? validFrames[0] : svgRect
+          const hAxisLines =
+            validFrames.length === 1
+              ? [...svg.querySelectorAll("g.role-axis-domain line, g.role-axis-domain path")]
+                  .map((ln) => ln.getBoundingClientRect())
+                  .filter((r) => r.width > 20 && r.height <= 4)
+              : []
+          const hAxisRect = hAxisLines.length === 1 ? hAxisLines[0] : null
+
+          const markShapes = [
+            ...svg.querySelectorAll(
+              "g.mark-rect.role-mark path, g.mark-rect.role-mark rect, g.mark-area.role-mark path, g.mark-line.role-mark path, g.mark-symbol.role-mark path",
+            ),
+          ]
+          let overflowed = false
+          for (const el of markShapes) {
+            const r = el.getBoundingClientRect()
+            if (r.width <= 0 && r.height <= 0) continue
+            const panelRect = getPanelRect(el, svg, fallbackFrameRect)
+            if (
+              r.left < Math.min(panelRect.left, svgRect.left) - 4 ||
+              r.right > Math.max(panelRect.right, svgRect.right) + 4 ||
+              (hAxisRect && (r.right > hAxisRect.right + 4 || r.left < hAxisRect.left - 4)) ||
+              r.top < panelRect.top - 4 ||
+              r.top < svgRect.top - 4 ||
+              r.bottom > panelRect.bottom + 4 ||
+              r.bottom > svgRect.bottom + 4
+            ) {
+              overflowed = true
+              break
+            }
+          }
+          if (overflowed) overflows.push(idx)
+
+          const labelRects = [...svg.querySelectorAll("g.mark-text.role-mark text")]
+            .map((t) => ({ text: (t.textContent || "").trim(), rect: t.getBoundingClientRect() }))
+            .filter((item) => item.text && item.rect.width > 0 && item.rect.height > 0)
+          let collided = false
+          for (let a = 0; a < labelRects.length && !collided; a += 1) {
+            for (let b = a + 1; b < labelRects.length; b += 1) {
+              const r1 = labelRects[a].rect
+              const r2 = labelRects[b].rect
+              const overlapW = Math.min(r1.right, r2.right) - Math.max(r1.left, r2.left)
+              const overlapH = Math.min(r1.bottom, r2.bottom) - Math.max(r1.top, r2.top)
+              if (overlapW > 6 && overlapH > 4) {
+                collided = true
+                break
+              }
+            }
+          }
+          if (collided) labelCollisions.push(idx)
+        }
+      }
+
+      const fig = embed.closest("figure") || embed
+      const figRect = fig.getBoundingClientRect()
+      for (const bind of embed.querySelectorAll(".vega-bindings .vega-bind")) {
+        const bindName =
+          bind.querySelector(".vega-bind-name")?.textContent?.trim() || `chart[${idx}]`
+        const bindRect = bind.getBoundingClientRect()
+        if (
+          figRect.width > 0 &&
+          (bindRect.right > figRect.right + 4 || bindRect.left < figRect.left - 4)
+        ) {
+          bindingIssues.push(`chart[${idx}] "${bindName}" overflows container`)
+        }
+        for (const inp of bind.querySelectorAll("input[type='radio'], input[type='checkbox']")) {
+          const ir = inp.getBoundingClientRect()
+          if (ir.width > 32) {
+            bindingIssues.push(
+              `chart[${idx}] "${bindName}" stretched ${inp.type} input (${Math.round(ir.width)}px)`,
+            )
+            break
+          }
+          const lbl = inp.closest("label")
+          if (lbl) {
+            const walker = document.createTreeWalker(lbl, NodeFilter.SHOW_TEXT)
+            let tNode
+            let textLeft = Infinity
+            while ((tNode = walker.nextNode())) {
+              if (!tNode.textContent || !tNode.textContent.trim()) continue
+              const rng = document.createRange()
+              rng.selectNodeContents(tNode)
+              const tr = rng.getBoundingClientRect()
+              if (tr.width > 0) textLeft = Math.min(textLeft, tr.left)
+            }
+            if (Number.isFinite(textLeft) && textLeft - ir.right > 36) {
+              bindingIssues.push(
+                `chart[${idx}] "${bindName}" detached ${inp.type} label (${Math.round(textLeft - ir.right)}px gap)`,
+              )
+              break
+            }
+          }
+        }
+      }
+    })
+
+    return { overflows, labelCollisions, bindingIssues }
+  })
+}
+
 async function main() {
   const { slug, outDir, publicDir } = parseArgs(process.argv)
   fs.mkdirSync(outDir, { recursive: true })
@@ -334,62 +472,9 @@ async function main() {
         // Ignore raw HTML fetch issues
       }
 
-      // Inspect rendered Vega-Lite SVGs for marks extending outside plot/SVG bounds and colliding data labels
       const vegaOverflows = []
       const vegaLabelCollisions = []
-      ;[...document.querySelectorAll("article .vega-embed svg")].forEach((svg, idx) => {
-        const svgRect = svg.getBoundingClientRect()
-        if (svgRect.width <= 0 || svgRect.height <= 0) return
-        const frames = [...svg.querySelectorAll("g.mark-group.role-frame > path.background")]
-        const frameRect = frames.length === 1 ? frames[0].getBoundingClientRect() : svgRect
-        const hAxisLines =
-          frames.length === 1
-            ? [...svg.querySelectorAll("g.role-axis-domain line, g.role-axis-domain path")]
-                .map((ln) => ln.getBoundingClientRect())
-                .filter((r) => r.width > 20 && r.height <= 4)
-            : []
-        const hAxisRect = hAxisLines.length === 1 ? hAxisLines[0] : null
-
-        const markShapes = [
-          ...svg.querySelectorAll(
-            "g.mark-rect.role-mark path, g.mark-rect.role-mark rect, g.mark-area.role-mark path, g.mark-symbol.role-mark path",
-          ),
-        ]
-        let overflowed = false
-        for (const el of markShapes) {
-          const r = el.getBoundingClientRect()
-          if (r.width <= 0 && r.height <= 0) continue
-          if (
-            r.left < Math.min(frameRect.left, svgRect.left) - 4 ||
-            r.right > Math.max(frameRect.right, svgRect.right) + 4 ||
-            (hAxisRect && (r.right > hAxisRect.right + 4 || r.left < hAxisRect.left - 4)) ||
-            r.top < svgRect.top - 4 ||
-            r.bottom > svgRect.bottom + 4
-          ) {
-            overflowed = true
-            break
-          }
-        }
-        if (overflowed) vegaOverflows.push(idx)
-
-        const labelRects = [...svg.querySelectorAll("g.mark-text.role-mark text")]
-          .map((t) => ({ text: (t.textContent || "").trim(), rect: t.getBoundingClientRect() }))
-          .filter((item) => item.text && item.rect.width > 0 && item.rect.height > 0)
-        let collided = false
-        for (let a = 0; a < labelRects.length && !collided; a += 1) {
-          for (let b = a + 1; b < labelRects.length; b += 1) {
-            const r1 = labelRects[a].rect
-            const r2 = labelRects[b].rect
-            const overlapW = Math.min(r1.right, r2.right) - Math.max(r1.left, r2.left)
-            const overlapH = Math.min(r1.bottom, r2.bottom) - Math.max(r1.top, r2.top)
-            if (overlapW > 6 && overlapH > 4) {
-              collided = true
-              break
-            }
-          }
-        }
-        if (collided) vegaLabelCollisions.push(idx)
-      })
+      const vegaBindingIssues = []
 
       const katexCount = document.querySelectorAll(".katex").length
       const katexErrors = [...document.querySelectorAll(".katex-error")].map((e) => e.textContent)
@@ -441,6 +526,7 @@ async function main() {
         vegaInvalidFacetSpecs,
         vegaOverflows,
         vegaLabelCollisions,
+        vegaBindingIssues,
         katexCount,
         katexErrors,
         rawLatexMatches,
@@ -455,6 +541,11 @@ async function main() {
         bindings,
       }
     })
+
+    const vegaInitialDiag = await inspectVegaContainer(page.locator("article").first())
+    diagLight.vegaOverflows = vegaInitialDiag.overflows
+    diagLight.vegaLabelCollisions = vegaInitialDiag.labelCollisions
+    diagLight.vegaBindingIssues = vegaInitialDiag.bindingIssues
 
     // Remove stale figure/chart PNGs from previous runs so reordered/renumbered figures never leave ghosts
     for (const fname of fs.readdirSync(outDir)) {
@@ -618,6 +709,9 @@ async function main() {
           }, target)
           await page.waitForTimeout(400)
           const afterState = await captureVegaVisualState(sliderFig, page)
+          const sliderDiag = await inspectVegaContainer(
+            (await sliderFig.count()) > 0 ? sliderFig : page.locator("article").first(),
+          )
           const fname = !wrotePrimarySliderPng
             ? "chart_slider.png"
             : `chart_slider_${sIdx + 1}_${extreme}.png`
@@ -633,6 +727,8 @@ async function main() {
             extreme,
             value: target,
             changed: beforeState !== afterState,
+            overflows: sliderDiag.overflows,
+            labelCollisions: sliderDiag.labelCollisions,
             screenshot: sliderPath,
           })
         }
@@ -660,9 +756,14 @@ async function main() {
           await firstSelect.selectOption(targetVal)
           await page.waitForTimeout(450)
           const afterState = await captureVegaVisualState(selectFig, page)
+          const selectDiag = await inspectVegaContainer(
+            (await selectFig.count()) > 0 ? selectFig : page.locator("article").first(),
+          )
           selectChecks.push({
             selected: targetVal,
             changed: beforeState !== afterState,
+            overflows: selectDiag.overflows,
+            labelCollisions: selectDiag.labelCollisions,
           })
           const selectPath = path.join(outDir, "chart_select.png")
           await ((await selectFig.count()) > 0 ? selectFig : vegaFigs.first()).screenshot({
@@ -707,6 +808,8 @@ async function main() {
       scrollW: document.documentElement.scrollWidth,
       clientW: document.documentElement.clientWidth,
     }))
+    const mobileVegaDiag = await inspectVegaContainer(mpage.locator("article").first())
+    diagMobile.vegaBindingIssues = mobileVegaDiag.bindingIssues
     const mobilePath = path.join(outDir, "mobile.png")
     await mpage.screenshot({ path: mobilePath })
     screenshots.push(mobilePath)
@@ -734,6 +837,38 @@ async function main() {
       layoutWarnings.push(
         `Vega-Lite text labels collide: chart[${diagLight.vegaLabelCollisions.join(", ")}]`,
       )
+    }
+    if (diagLight.vegaBindingIssues.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite binding layout issue: ${diagLight.vegaBindingIssues.join("; ")}`,
+      )
+    }
+    if ((diagMobile.vegaBindingIssues || []).length > 0) {
+      layoutWarnings.push(
+        `mobile Vega-Lite binding layout issue: ${diagMobile.vegaBindingIssues.join("; ")}`,
+      )
+    }
+    const sliderOverflowChecks = sliderChecks.filter((c) => (c.overflows || []).length > 0)
+    if (sliderOverflowChecks.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite mark extends outside plot/SVG bounds during slider sweep (${sliderOverflowChecks.map((c) => `${c.name}=${c.value}`).join(", ")})`,
+      )
+    }
+    const sliderCollisionChecks = sliderChecks.filter((c) => (c.labelCollisions || []).length > 0)
+    if (sliderCollisionChecks.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite text labels collide during slider sweep (${sliderCollisionChecks.map((c) => `${c.name}=${c.value}`).join(", ")})`,
+      )
+    }
+    const selectOverflowChecks = selectChecks.filter((c) => (c.overflows || []).length > 0)
+    if (selectOverflowChecks.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite mark extends outside plot/SVG bounds on select (${selectOverflowChecks.map((c) => c.selected).join(", ")})`,
+      )
+    }
+    const vegaConsoleWarnings = [...new Set(consoleWarnings.filter((w) => /^WARN\b/i.test(w)))]
+    if (vegaConsoleWarnings.length > 0) {
+      layoutWarnings.push(`Vega-Lite console warning(s): ${vegaConsoleWarnings.join(" | ")}`)
     }
     const clippedImgs = diagLight.imgs.filter((i) => i.clipped)
     if (clippedImgs.length > 0) {
