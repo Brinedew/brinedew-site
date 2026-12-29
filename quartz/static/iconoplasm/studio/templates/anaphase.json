@@ -51,10 +51,10 @@
       "x": 26,
       "y": 56,
       "width": 586,
-      "height": 222,
+      "height": 260,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "right",
+      "label_align": "left",
       "label_override": true
     },
     {
@@ -65,10 +65,10 @@
       "x": 652,
       "y": 56,
       "width": 520,
-      "height": 222,
+      "height": 260,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "right",
+      "label_align": "left",
       "label_override": true
     },
     {
@@ -77,13 +77,13 @@
       "shape": "faction",
       "label": "Diffusible brake",
       "x": 26,
-      "y": 322,
+      "y": 398,
       "width": 586,
       "height": 200,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "comp-terr-4",
@@ -91,12 +91,12 @@
       "shape": "faction",
       "label": "APC/C shredder",
       "x": 652,
-      "y": 322,
+      "y": 398,
       "width": 520,
       "height": 200,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "right",
+      "label_align": "left",
       "label_override": true
     },
     {
@@ -105,13 +105,13 @@
       "shape": "faction",
       "label": "Metaphase clamps",
       "x": 26,
-      "y": 594,
+      "y": 652,
       "width": 586,
       "height": 206,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "comp-terr-6",
@@ -119,7 +119,7 @@
       "shape": "faction",
       "label": "Scissors & reset",
       "x": 652,
-      "y": 594,
+      "y": 652,
       "width": 520,
       "height": 206,
       "color": "#0f5e59",
@@ -133,13 +133,13 @@
       "shape": "faction",
       "label": "Centromere glue",
       "x": 26,
-      "y": 862,
+      "y": 902,
       "width": 586,
-      "height": 326,
+      "height": 280,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "comp-terr-8",
@@ -147,105 +147,13 @@
       "shape": "faction",
       "label": "Division exit",
       "x": 652,
-      "y": 862,
+      "y": 902,
       "width": 520,
-      "height": 326,
+      "height": 280,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "right",
+      "label_align": "left",
       "label_override": true
-    },
-    {
-      "id": "comp-div-1",
-      "type": "compartment",
-      "shape": "membrane",
-      "label": "Kinetochore boundary",
-      "x": 14,
-      "y": 288,
-      "width": 1172,
-      "height": 24,
-      "color": "#cbd5e1",
-      "fill": "",
-      "label_align": "",
-      "label_override": false
-    },
-    {
-      "id": "comp-div-2",
-      "type": "compartment",
-      "shape": "membrane",
-      "label": "Centromere chromatin",
-      "x": 14,
-      "y": 824,
-      "width": 1172,
-      "height": 24,
-      "color": "#cbd5e1",
-      "fill": "",
-      "label_align": "",
-      "label_override": false
-    },
-    {
-      "id": "text-comp-1",
-      "type": "text",
-      "text": "KINETOCHORE",
-      "x": 28,
-      "y": 270,
-      "width": 260,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-comp-2",
-      "type": "text",
-      "text": "SPINDLE & CYTOPLASM",
-      "x": 28,
-      "y": 298,
-      "width": 260,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-comp-3",
-      "type": "text",
-      "text": "SPINDLE & CYTOPLASM",
-      "x": 28,
-      "y": 806,
-      "width": 260,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
-    },
-    {
-      "id": "text-comp-4",
-      "type": "text",
-      "text": "CENTROMERE & CHROMATIN",
-      "x": 28,
-      "y": 834,
-      "width": 260,
-      "height": 28,
-      "font_size": 11,
-      "align": "left",
-      "color": "#64748b",
-      "bold": true,
-      "italic": false,
-      "fill": "none",
-      "label_override": false
     },
     {
       "id": "gene-aurkb",
@@ -253,7 +161,7 @@
       "symbol": "AURKB",
       "label": "AURKB",
       "x": 54,
-      "y": 116,
+      "y": 160,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -278,7 +186,7 @@
       "symbol": "TTK",
       "label": "TTK",
       "x": 260,
-      "y": 116,
+      "y": 160,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -303,7 +211,7 @@
       "symbol": "MAD1L1",
       "label": "MAD1L1",
       "x": 468,
-      "y": 116,
+      "y": 160,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -327,7 +235,7 @@
       "type": "molecule",
       "label": "Bipolar tension",
       "x": 688,
-      "y": 166,
+      "y": 210,
       "width": 136,
       "height": 36,
       "font_size": 13,
@@ -343,7 +251,7 @@
       "symbol": "TRIP13",
       "label": "TRIP13",
       "x": 1044,
-      "y": 116,
+      "y": 160,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -368,7 +276,7 @@
       "symbol": "SGO2",
       "label": "SGO2",
       "x": 54,
-      "y": 350,
+      "y": 428,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -393,7 +301,7 @@
       "symbol": "MAD2L1",
       "label": "MAD2L1",
       "x": 260,
-      "y": 350,
+      "y": 428,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -418,7 +326,7 @@
       "symbol": "BUB1B",
       "label": "BUB1B",
       "x": 468,
-      "y": 350,
+      "y": 428,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -443,7 +351,7 @@
       "symbol": "CDC20",
       "label": "CDC20",
       "x": 684,
-      "y": 350,
+      "y": 428,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -468,7 +376,7 @@
       "symbol": "ANAPC2",
       "label": "ANAPC2",
       "x": 852,
-      "y": 350,
+      "y": 428,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -493,7 +401,7 @@
       "symbol": "FZR1",
       "label": "FZR1",
       "x": 1044,
-      "y": 350,
+      "y": 428,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -518,7 +426,7 @@
       "symbol": "CCNB1",
       "label": "CCNB1",
       "x": 54,
-      "y": 624,
+      "y": 682,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -543,7 +451,7 @@
       "symbol": "CDK1",
       "label": "CDK1",
       "x": 260,
-      "y": 624,
+      "y": 682,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -568,7 +476,7 @@
       "symbol": "PTTG1",
       "label": "PTTG1",
       "x": 468,
-      "y": 624,
+      "y": 682,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -593,7 +501,7 @@
       "symbol": "ESPL1",
       "label": "ESPL1",
       "x": 684,
-      "y": 624,
+      "y": 682,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -618,7 +526,7 @@
       "symbol": "PLK1",
       "label": "PLK1",
       "x": 852,
-      "y": 624,
+      "y": 682,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -643,7 +551,7 @@
       "symbol": "PPP2CA",
       "label": "PPP2CA",
       "x": 1044,
-      "y": 624,
+      "y": 682,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -668,7 +576,7 @@
       "symbol": "SMC1A",
       "label": "SMC1A",
       "x": 38,
-      "y": 918,
+      "y": 958,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -693,7 +601,7 @@
       "symbol": "SMC3",
       "label": "SMC3",
       "x": 184,
-      "y": 918,
+      "y": 958,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -718,7 +626,7 @@
       "symbol": "RAD21",
       "label": "RAD21",
       "x": 332,
-      "y": 918,
+      "y": 958,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -743,7 +651,7 @@
       "symbol": "SGO1",
       "label": "SGO1",
       "x": 488,
-      "y": 918,
+      "y": 958,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -767,7 +675,7 @@
       "type": "molecule",
       "label": "Sister separation",
       "x": 672,
-      "y": 968,
+      "y": 1008,
       "width": 146,
       "height": 38,
       "font_size": 13,
@@ -782,7 +690,7 @@
       "type": "molecule",
       "label": "Mitotic exit (G1)",
       "x": 940,
-      "y": 968,
+      "y": 1008,
       "width": 148,
       "height": 38,
       "font_size": 13,
@@ -896,11 +804,11 @@
       "vertices": [
         {
           "x": 768,
-          "y": 810.2
+          "y": 876
         },
         {
           "x": 428.6,
-          "y": 870.3
+          "y": 876
         }
       ],
       "evidence": {
@@ -975,11 +883,11 @@
       "vertices": [
         {
           "x": 857.3,
-          "y": 1092
+          "y": 1132
         },
         {
           "x": 431.8,
-          "y": 1092
+          "y": 1132
         }
       ],
       "evidence": {
@@ -1089,19 +997,19 @@
       "vertices": [
         {
           "x": 153.8,
-          "y": 529
+          "y": 602
         },
         {
-          "x": 218.2,
-          "y": 529
+          "x": 20,
+          "y": 602
         },
         {
-          "x": 218.2,
-          "y": 808
+          "x": 20,
+          "y": 866
         },
         {
           "x": 705,
-          "y": 808
+          "y": 866
         }
       ],
       "evidence": {
@@ -1176,11 +1084,11 @@
       "vertices": [
         {
           "x": 359.8,
-          "y": 798
+          "y": 856
         },
         {
           "x": 689.3,
-          "y": 798
+          "y": 856
         }
       ],
       "evidence": {
@@ -1220,15 +1128,15 @@
       "vertices": [
         {
           "x": 341.9,
-          "y": 549
+          "y": 620
         },
         {
           "x": 800.5,
-          "y": 549
+          "y": 620
         },
         {
           "x": 800.5,
-          "y": 478.8
+          "y": 556.8
         }
       ],
       "evidence": {
@@ -1268,11 +1176,11 @@
       "vertices": [
         {
           "x": 356.6,
-          "y": 559
+          "y": 629
         },
         {
           "x": 1049.3,
-          "y": 559
+          "y": 629
         }
       ],
       "evidence": {
@@ -1347,11 +1255,11 @@
       "vertices": [
         {
           "x": 689.3,
-          "y": 569
+          "y": 642
         },
         {
           "x": 564.6,
-          "y": 569
+          "y": 642
         }
       ],
       "evidence": {
@@ -1391,15 +1299,15 @@
       "vertices": [
         {
           "x": 628.5,
-          "y": 478.8
+          "y": 556.8
         },
         {
           "x": 628.5,
-          "y": 539
+          "y": 611
         },
         {
           "x": 150.6,
-          "y": 539
+          "y": 611
         }
       ],
       "evidence": {
@@ -1439,11 +1347,11 @@
       "vertices": [
         {
           "x": 737,
-          "y": 54
+          "y": 96
         },
         {
           "x": 150.6,
-          "y": 54
+          "y": 96
         }
       ],
       "evidence": {
@@ -1483,11 +1391,11 @@
       "vertices": [
         {
           "x": 717.9,
-          "y": 84
+          "y": 106
         },
         {
           "x": 356.6,
-          "y": 84
+          "y": 106
         }
       ],
       "evidence": {
@@ -1597,11 +1505,11 @@
       "vertices": [
         {
           "x": 473.3,
-          "y": 302.2
+          "y": 346.2
         },
         {
           "x": 341.9,
-          "y": 311
+          "y": 380.3
         }
       ],
       "evidence": {
@@ -1746,19 +1654,19 @@
       "vertices": [
         {
           "x": 1049.3,
-          "y": 286
+          "y": 360
         },
         {
-          "x": 696.4,
-          "y": 286
+          "x": 501.3,
+          "y": 360
         },
         {
-          "x": 696.4,
-          "y": 321
+          "x": 501.3,
+          "y": 398
         },
         {
           "x": 356.6,
-          "y": 321
+          "y": 398
         }
       ],
       "evidence": {
@@ -1798,11 +1706,11 @@
       "vertices": [
         {
           "x": 1049.3,
-          "y": 810.2
+          "y": 868.2
         },
         {
           "x": 584.6,
-          "y": 870.3
+          "y": 910.3
         }
       ],
       "evidence": {
@@ -1877,15 +1785,11 @@
       "vertices": [
         {
           "x": 1134.3,
-          "y": 810.2
+          "y": 868.2
         },
         {
           "x": 1055.4,
-          "y": 824
-        },
-        {
-          "x": 1055.4,
-          "y": 920.3
+          "y": 960.3
         }
       ],
       "evidence": {
@@ -1960,11 +1864,11 @@
       "vertices": [
         {
           "x": 1052.4,
-          "y": 310
+          "y": 386
         },
         {
           "x": 780.6,
-          "y": 310
+          "y": 386
         }
       ],
       "evidence": {
@@ -2004,11 +1908,11 @@
       "vertices": [
         {
           "x": 1065,
-          "y": 569
+          "y": 639
         },
         {
           "x": 948.6,
-          "y": 569
+          "y": 639
         }
       ],
       "evidence": {
@@ -2047,16 +1951,12 @@
       },
       "vertices": [
         {
-          "x": 1195.2,
-          "y": 478.8
+          "x": 1195,
+          "y": 556.8
         },
         {
-          "x": 1196,
-          "y": 976.4
-        },
-        {
-          "x": 1135.7,
-          "y": 976.4
+          "x": 1195,
+          "y": 1016.4
         }
       ],
       "evidence": {

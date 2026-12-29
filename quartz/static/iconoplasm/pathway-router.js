@@ -518,7 +518,7 @@ function chooseFacingSides(fn, tn) {
   return dy >= 0 ? ["bottom", "top"] : ["top", "bottom"]
 }
 
-export function resolvePorts(nodes, rawEdges) {
+export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
   const byId = new Map(nodes.map((n) => [n.id, n]))
   const resolved = rawEdges
     .map((edge, idx) => {
@@ -684,7 +684,34 @@ export function resolvePorts(nodes, rawEdges) {
           }
           // Only pre-lock when one side is uncontested; when both sides pull,
           // leave it unlocked for the exact slot permutation search below.
-          f = leftSib && !rightSib ? 0.94 : !leftSib && rightSib ? 0.06 : null
+          // If the extreme edge slot (0.06 / 0.94) would slice across a text
+          // label box, try clean off-caption slots (0.78 / 0.22 / opposite edge)
+          // before falling back to center (0.5).
+          const preferred = leftSib && !rightSib ? 0.94 : !leftSib && rightSib ? 0.06 : null
+          if (preferred !== null) {
+            const hitsAnyBox = (candFrac) => {
+              const x = checkNode.x + checkNode.w * candFrac
+              const y1 = Math.min(fn.y + fn.h, tn.y + tn.h)
+              const y2 = Math.max(fn.y, tn.y)
+              if (y2 <= y1) return false
+              if (labelObstacles.some((ob) => segHitsRect(x, y1, x, y2, ob))) return true
+              // Never cut through a gene's own caption sitting just below its bottom edge.
+              for (const gn of [fn, tn]) {
+                if (gn.kind !== "gene") continue
+                const lw = Math.min(gn.w, Math.max(24, String(gn.label || "").length * 7.6)) + 10
+                const cx = gn.x + gn.w / 2
+                if (x >= cx - lw / 2 - 2 && x <= cx + lw / 2 + 2) {
+                  if (y1 <= gn.y + gn.h + 20 && y2 >= gn.y + gn.h + 2) return true
+                }
+              }
+              return false
+            }
+            // Only shift within the same side of center so we never flip across a sibling pin.
+            const cands = preferred === 0.06 ? [0.06, 0.16] : [0.94, 0.84]
+            f = cands.find((cand) => !hitsAnyBox(cand)) ?? preferred
+          } else {
+            f = null
+          }
         }
         if (f !== null) {
           const k1 = `${e.from}:${e.fromSide}:${f}`
@@ -796,6 +823,9 @@ export function resolvePorts(nodes, rawEdges) {
         return ax - bx || a.edge._idx - b.edge._idx
       }
       if (ay < ncy && by < ncy && Math.abs(ay - by) <= 60 && Math.abs(ax - bx) > 60) {
+        // Wrapping around the right side from left-of-node sources puts the farthest-left
+        // source on the outer (top) pin; entering the left face keeps the closest on top.
+        if (a.side === "right" && ax < ncx && bx < ncx) return ax - bx
         return Math.abs(ax - ncx) - Math.abs(bx - ncx)
       }
       if (ay > ncy && by > ncy && Math.abs(ay - by) <= 60 && Math.abs(ax - bx) > 60) {
@@ -1573,6 +1603,7 @@ export function routeStudioDocument(
       fromSide: e.source_side || "",
       toSide: e.target_side || "",
     })),
+    labelObstacles,
   )
 
   const router = new Avoid.Router(Avoid.RouterFlag.OrthogonalRouting)

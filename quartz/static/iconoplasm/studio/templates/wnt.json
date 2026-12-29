@@ -63,7 +63,7 @@
       "shape": "faction",
       "label": "Secretion (ER & Golgi)",
       "x": 768,
-      "y": 56,
+      "y": 44,
       "width": 300,
       "height": 192,
       "color": "#8a4b0f",
@@ -77,9 +77,9 @@
       "shape": "faction",
       "label": "Antagonists",
       "x": 24,
-      "y": 294,
+      "y": 308,
       "width": 412,
-      "height": 200,
+      "height": 186,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -133,9 +133,9 @@
       "shape": "faction",
       "label": "Niche",
       "x": 468,
-      "y": 294,
+      "y": 308,
       "width": 124,
-      "height": 440,
+      "height": 426,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "center",
@@ -203,9 +203,9 @@
       "shape": "faction",
       "label": "Planar polarity",
       "x": 1080,
-      "y": 774,
+      "y": 788,
       "width": 276,
-      "height": 208,
+      "height": 194,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "right",
@@ -231,7 +231,7 @@
       "shape": "membrane",
       "label": "Sending membrane",
       "x": 14,
-      "y": 258,
+      "y": 242,
       "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
@@ -245,7 +245,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 502,
+      "y": 506,
       "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
@@ -286,7 +286,7 @@
       "type": "text",
       "text": "SENDING CELL",
       "x": 28,
-      "y": 52,
+      "y": 44,
       "width": 240,
       "height": 28,
       "font_size": 11,
@@ -302,7 +302,7 @@
       "type": "text",
       "text": "SENDING CELL",
       "x": 28,
-      "y": 244,
+      "y": 228,
       "width": 240,
       "height": 28,
       "font_size": 11,
@@ -318,7 +318,7 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 269,
+      "y": 253,
       "width": 240,
       "height": 28,
       "font_size": 11,
@@ -334,7 +334,7 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 488,
+      "y": 492,
       "width": 240,
       "height": 28,
       "font_size": 11,
@@ -350,7 +350,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 513,
+      "y": 517,
       "width": 240,
       "height": 28,
       "font_size": 11,
@@ -431,7 +431,7 @@
       "symbol": "PORCN",
       "label": "PORCN",
       "x": 784,
-      "y": 86,
+      "y": 74,
       "width": 105,
       "height": 140,
       "step": 7,
@@ -456,7 +456,7 @@
       "symbol": "WLS",
       "label": "WLS",
       "x": 940,
-      "y": 86,
+      "y": 74,
       "width": 105,
       "height": 140,
       "step": 7,
@@ -481,7 +481,7 @@
       "symbol": "DKK1",
       "label": "DKK1",
       "x": 32,
-      "y": 318,
+      "y": 332,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -506,7 +506,7 @@
       "symbol": "SFRP1",
       "label": "SFRP1",
       "x": 174,
-      "y": 318,
+      "y": 332,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -531,7 +531,7 @@
       "symbol": "NOTUM",
       "label": "NOTUM",
       "x": 316,
-      "y": 318,
+      "y": 332,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -556,7 +556,7 @@
       "symbol": "RSPO3",
       "label": "RSPO3",
       "x": 478,
-      "y": 318,
+      "y": 332,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -581,7 +581,7 @@
       "symbol": "WNT3A",
       "label": "WNT3A",
       "x": 784,
-      "y": 318,
+      "y": 332,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -606,7 +606,7 @@
       "symbol": "WNT5A",
       "label": "WNT5A",
       "x": 1090,
-      "y": 318,
+      "y": 332,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -856,7 +856,7 @@
       "symbol": "DVL2",
       "label": "DVL2",
       "x": 940,
-      "y": 810,
+      "y": 818,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -881,7 +881,7 @@
       "symbol": "RHOA",
       "label": "RHOA",
       "x": 1242,
-      "y": 810,
+      "y": 818,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -1155,7 +1155,7 @@
       "type": "molecule",
       "label": "Formin bridge",
       "x": 1086,
-      "y": 856,
+      "y": 864,
       "width": 110,
       "height": 34,
       "font_size": 13,
@@ -1170,9 +1170,9 @@
       "type": "molecule",
       "label": "Ca²⁺",
       "x": 1262,
-      "y": 992,
+      "y": 990,
       "width": 64,
-      "height": 32,
+      "height": 36,
       "font_size": 13,
       "color": "#1e4976",
       "fill": "#d9e7f8",
@@ -1264,11 +1264,11 @@
       "vertices": [
         {
           "x": 945.3,
-          "y": 284
+          "y": 273
         },
         {
           "x": 880.6,
-          "y": 284
+          "y": 273
         }
       ],
       "evidence": {
@@ -1302,17 +1302,17 @@
         "dy": 146
       },
       "target_anchor": {
-        "dx": 8.4,
+        "dx": 23.1,
         "dy": -6
       },
       "vertices": [
         {
           "x": 1039.8,
-          "y": 256
+          "y": 273
         },
         {
-          "x": 1098.4,
-          "y": 256
+          "x": 1113.1,
+          "y": 273
         }
       ],
       "evidence": {
@@ -1544,11 +1544,11 @@
       },
       "vertices": [
         {
-          "x": 452.5,
-          "y": 446.8
+          "x": 449.5,
+          "y": 460.8
         },
         {
-          "x": 452.5,
+          "x": 449.5,
           "y": 571.2
         }
       ],
@@ -1624,11 +1624,11 @@
       "vertices": [
         {
           "x": 131.8,
-          "y": 535
+          "y": 510
         },
         {
           "x": 630.4,
-          "y": 535
+          "y": 510
         }
       ],
       "evidence": {
@@ -1662,17 +1662,17 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 8.4,
+        "dx": 23.1,
         "dy": -6
       },
       "vertices": [
         {
           "x": 270.6,
-          "y": 284
+          "y": 298
         },
         {
-          "x": 792.4,
-          "y": 284
+          "x": 807.1,
+          "y": 298
         }
       ],
       "evidence": {
@@ -1691,8 +1691,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "left",
+      "source_side": "top",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1702,37 +1702,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 99.8,
-        "dy": 146
+        "dx": 96.6,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 109.2
+        "dx": 8.4,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 415.8,
-          "y": 504
+          "x": 412.6,
+          "y": 304
         },
         {
-          "x": 446.5,
-          "y": 504
-        },
-        {
-          "x": 446.5,
-          "y": 331
-        },
-        {
-          "x": 487.5,
-          "y": 290
-        },
-        {
-          "x": 683.5,
-          "y": 290
-        },
-        {
-          "x": 736.3,
-          "y": 427.2
+          "x": 792.4,
+          "y": 304
         }
       ],
       "evidence": {
@@ -1751,8 +1735,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "left",
+      "source_side": "top",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1762,37 +1746,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 84,
-        "dy": 146
+        "dx": 81.9,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 109.2
+        "dx": 8.4,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 400,
-          "y": 500
+          "x": 397.9,
+          "y": 286
         },
         {
-          "x": 164,
-          "y": 500
-        },
-        {
-          "x": 164,
-          "y": 308
-        },
-        {
-          "x": 220,
-          "y": 252
-        },
-        {
-          "x": 935.3,
-          "y": 252
-        },
-        {
-          "x": 1042.3,
-          "y": 427.2
+          "x": 1098.4,
+          "y": 286
         }
       ],
       "evidence": {
@@ -1832,7 +1800,7 @@
       "vertices": [
         {
           "x": 737.8,
-          "y": 446.8
+          "y": 460.8
         },
         {
           "x": 718.6,
@@ -1876,7 +1844,7 @@
       "vertices": [
         {
           "x": 935.2,
-          "y": 446.8
+          "y": 460.8
         },
         {
           "x": 948.4,
@@ -1920,7 +1888,7 @@
       "vertices": [
         {
           "x": 1043.8,
-          "y": 446.8
+          "y": 460.8
         },
         {
           "x": 1036.6,
@@ -2196,11 +2164,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 70
+        "dy": 66
       },
       "target_anchor": {
         "dx": 111,
-        "dy": 70
+        "dy": 74
       },
       "vertices": [],
       "evidence": {
@@ -2428,15 +2396,15 @@
       "vertices": [
         {
           "x": 1247.3,
-          "y": 736
+          "y": 777
         },
         {
           "x": 1143.5,
-          "y": 736
+          "y": 777
         },
         {
           "x": 1143.5,
-          "y": 821.2
+          "y": 829.2
         }
       ],
       "evidence": {
@@ -2515,58 +2483,6 @@
       }
     },
     {
-      "id": "edge-33",
-      "type": "relationship",
-      "from": "gene-fzd8",
-      "to": "molecule-ca2",
-      "kind": "activation",
-      "label": "",
-      "color": "#2858a8",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 99.8,
-        "dy": 146
-      },
-      "target_anchor": {
-        "dx": 23,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 1039.8,
-          "y": 769
-        },
-        {
-          "x": 1357,
-          "y": 769
-        },
-        {
-          "x": 1357,
-          "y": 971
-        },
-        {
-          "x": 1285,
-          "y": 971
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "Non-canonical FZD8 couples to heterotrimeric G-proteins and PLC/IP3 to trigger rapid ER Ca²⁺ release."
-      }
-    },
-    {
       "id": "edge-34",
       "type": "relationship",
       "from": "gene-ror2",
@@ -2593,25 +2509,73 @@
       },
       "target_anchor": {
         "dx": 70,
-        "dy": 7
+        "dy": 24.5
       },
       "vertices": [
         {
           "x": 1189.8,
-          "y": 763
+          "y": 761
         },
         {
           "x": 1363,
-          "y": 763
+          "y": 761
         },
         {
           "x": 1363,
-          "y": 999
+          "y": 1014.5
         }
       ],
       "evidence": {
         "reference": "",
         "note": "WNT5A–ROR2 complexes synergize with FZD8 to amplify localized intracellular Ca²⁺ transients."
+      }
+    },
+    {
+      "id": "edge-33",
+      "type": "relationship",
+      "from": "gene-fzd8",
+      "to": "molecule-ca2",
+      "kind": "activation",
+      "label": "",
+      "color": "#2858a8",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 70,
+        "dy": 7.9
+      },
+      "vertices": [
+        {
+          "x": 1039.8,
+          "y": 767
+        },
+        {
+          "x": 1357,
+          "y": 767
+        },
+        {
+          "x": 1357,
+          "y": 997.9
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Non-canonical FZD8 couples to heterotrimeric G-proteins and PLC/IP3 to trigger rapid ER Ca²⁺ release."
       }
     },
     {
@@ -2637,7 +2601,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 32.3,
-        "dy": 38
+        "dy": 42
       },
       "target_anchor": {
         "dx": 52.3,

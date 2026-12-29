@@ -905,8 +905,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "bottom",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -916,23 +916,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.3,
-        "dy": 146
+        "dx": -6,
+        "dy": 50.4
       },
       "target_anchor": {
-        "dx": 99.8,
-        "dy": 146
+        "dx": 111,
+        "dy": 50.4
       },
-      "vertices": [
-        {
-          "x": 739.3,
-          "y": 836
-        },
-        {
-          "x": 663.8,
-          "y": 836
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Active CDK1 phosphorylates and hyper-activates CDC25C in a self-amplifying positive-feedback loop."
@@ -1008,11 +999,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 101,
+        "dx": 76.7,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 115,
+        "dx": 90.7,
         "dy": -6
       },
       "vertices": [],

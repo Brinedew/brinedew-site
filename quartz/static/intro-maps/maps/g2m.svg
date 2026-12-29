@@ -81,16 +81,16 @@
       <path class="im-edge-path" d="M 675 712 L 728 712" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="CDC25C" data-kind="activate" data-tip="Active CDK1 phosphorylates and hyper-activates CDC25C in a self-amplifying positive-feedback loop.">
-      <path class="im-edge-hit" d="M 739.3 788 L 739.3 806 Q 739.3 836 709.3 836 L 693.8 836 Q 663.8 836 663.8 806 L 663.8 788" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 739.3 788 L 739.3 806 Q 739.3 836 709.3 836 L 693.8 836 Q 663.8 836 663.8 806 L 663.8 788" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+      <path class="im-edge-hit" d="M 728 692.4 L 675 692.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 728 692.4 L 675 692.4" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="WEE1" data-kind="inhibit" data-tip="Active CDK1 phosphorylates WEE1 to inhibit and prime it for destruction (double-negative feedback).">
       <path class="im-edge-hit" d="M 771.8 636 L 771.8 587 Q 771.8 557 741.8 557 L 546 557 Q 516 557 516 527 L 516 482.1 Q 516 464.8 498.7 464.8 L 487 464.8" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 771.8 636 L 771.8 587 Q 771.8 557 741.8 557 L 546 557 Q 516 557 516 527 L 516 482.1 Q 516 464.8 498.7 464.8 L 487 464.8" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="molecule-mitotic-entry" data-kind="activate" data-tip="Explosive CDK1 activation phosphorylates hundreds of substrates to launch nuclear breakdown and condensation.">
-      <path class="im-edge-hit" d="M 835 788 L 835 990" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 835 788 L 835 990" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+      <path class="im-edge-hit" d="M 810.7 788 L 810.7 990" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 810.7 788 L 810.7 990" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="PPP2CA" data-to="WEE1" data-kind="activate" data-tip="PPP2CA strips CDK1 phosphates off WEE1, keeping the nuclear lock active against small CDK1 fluctuations.">
       <path class="im-edge-hit" d="M 275 210.8 L 285.2 210.8 Q 315.2 210.8 335.2 233.2 L 364.4 265.9 Q 384.4 288.3 384.4 318.3 L 384.4 330" fill="none" stroke="transparent" stroke-width="18"/>

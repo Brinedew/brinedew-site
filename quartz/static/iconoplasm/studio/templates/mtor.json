@@ -22,7 +22,7 @@
       "label": "PROLIFERATION DRIVE",
       "x": 14,
       "y": 14,
-      "width": 610,
+      "width": 598,
       "height": 1352,
       "color": "#a85a14",
       "fill": "#fdf8f0",
@@ -34,9 +34,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "TUMOR SUPPRESSION",
-      "x": 688,
+      "x": 696,
       "y": 14,
-      "width": 498,
+      "width": 490,
       "height": 1352,
       "color": "#235387",
       "fill": "#f3f7fd",
@@ -64,7 +64,7 @@
       "label": "Growth input",
       "x": 180,
       "y": 52,
-      "width": 430,
+      "width": 424,
       "height": 254,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
@@ -76,9 +76,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Stress input",
-      "x": 702,
+      "x": 708,
       "y": 52,
-      "width": 470,
+      "width": 464,
       "height": 254,
       "color": "#1e4976",
       "fill": "#e4eefb",
@@ -92,7 +92,7 @@
       "label": "Growth integrator",
       "x": 28,
       "y": 332,
-      "width": 582,
+      "width": 576,
       "height": 224,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
@@ -104,9 +104,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Clamp",
-      "x": 702,
+      "x": 708,
       "y": 332,
-      "width": 470,
+      "width": 464,
       "height": 224,
       "color": "#1e4976",
       "fill": "#e4eefb",
@@ -120,7 +120,7 @@
       "label": "Biomass arm",
       "x": 28,
       "y": 592,
-      "width": 582,
+      "width": 576,
       "height": 274,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
@@ -132,9 +132,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Recycling & survival",
-      "x": 702,
+      "x": 708,
       "y": 592,
-      "width": 470,
+      "width": 464,
       "height": 274,
       "color": "#1e4976",
       "fill": "#e4eefb",
@@ -148,7 +148,7 @@
       "label": "Cycle entry",
       "x": 28,
       "y": 918,
-      "width": 582,
+      "width": 576,
       "height": 432,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
@@ -160,9 +160,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Arrest lock",
-      "x": 702,
+      "x": 708,
       "y": 918,
-      "width": 470,
+      "width": 464,
       "height": 432,
       "color": "#1e4976",
       "fill": "#e4eefb",
@@ -1623,14 +1623,10 @@
       "vertices": [
         {
           "x": 590.9,
-          "y": 343
+          "y": 334.2
         },
         {
-          "x": 634,
-          "y": 343
-        },
-        {
-          "x": 634,
+          "x": 670.3,
           "y": 644.9
         }
       ],
@@ -1670,16 +1666,16 @@
       },
       "vertices": [
         {
-          "x": 660,
+          "x": 657,
           "y": 277.1
         },
         {
-          "x": 660,
-          "y": 589
+          "x": 657,
+          "y": 583
         },
         {
           "x": 1018,
-          "y": 589
+          "y": 583
         },
         {
           "x": 1018,
@@ -1915,7 +1911,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "bottom",
       "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
@@ -1926,8 +1922,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
-        "dy": 125.1
+        "dx": 5.1,
+        "dy": 142
       },
       "target_anchor": {
         "dx": 96.9,
@@ -1935,16 +1931,12 @@
       },
       "vertices": [
         {
-          "x": 648,
-          "y": 523.1
-        },
-        {
-          "x": 648,
-          "y": 572
+          "x": 723.1,
+          "y": 562
         },
         {
           "x": 442.9,
-          "y": 572
+          "y": 562
         }
       ],
       "evidence": {
@@ -2042,8 +2034,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "any",
-      "target_side": "any",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2053,29 +2045,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 108,
-        "dy": 125.1
+        "dx": 96.9,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 10.9
+        "dx": 8.2,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 316,
-          "y": 523.1
-        },
-        {
-          "x": 316,
+          "x": 292.9,
           "y": 601
         },
         {
-          "x": 410,
+          "x": 450.2,
           "y": 601
-        },
-        {
-          "x": 410,
-          "y": 644.9
         }
       ],
       "evidence": {
@@ -2141,7 +2125,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 108,
-        "dy": 106.1
+        "dy": 125.1
       },
       "target_anchor": {
         "dx": -6,
@@ -2149,11 +2133,11 @@
       },
       "vertices": [
         {
-          "x": 322,
-          "y": 504.1
+          "x": 319,
+          "y": 523.1
         },
         {
-          "x": 322,
+          "x": 319,
           "y": 595
         },
         {
@@ -2193,7 +2177,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 108,
-        "dy": 87
+        "dy": 106.1
       },
       "target_anchor": {
         "dx": -6,
@@ -2201,19 +2185,19 @@
       },
       "vertices": [
         {
-          "x": 336,
-          "y": 485
+          "x": 337,
+          "y": 504.1
         },
         {
-          "x": 336,
-          "y": 579
+          "x": 337,
+          "y": 569
         },
         {
-          "x": 1007,
-          "y": 579
+          "x": 1025,
+          "y": 569
         },
         {
-          "x": 1007,
+          "x": 1025,
           "y": 634.9
         }
       ],

@@ -38,30 +38,30 @@
     <clipPath id="im-clip-23"><rect x="1044.0" y="952.0" width="102" height="136" rx="3"/></clipPath>
   </defs>
   <g class="im-bg-layer">
-    <rect x="14" y="14" width="610" height="1352" rx="12" fill="#fdf8f0"/>
-    <text x="319" y="37" class="im-col-label" fill="#a85a14" text-anchor="middle">PROLIFERATION DRIVE</text>
-    <rect x="688" y="14" width="498" height="1352" rx="12" fill="#f3f7fd"/>
-    <text x="937" y="37" class="im-col-label" fill="#235387" text-anchor="middle">TUMOR SUPPRESSION</text>
+    <rect x="14" y="14" width="598" height="1352" rx="12" fill="#fdf8f0"/>
+    <text x="313" y="37" class="im-col-label" fill="#a85a14" text-anchor="middle">PROLIFERATION DRIVE</text>
+    <rect x="696" y="14" width="490" height="1352" rx="12" fill="#f3f7fd"/>
+    <text x="941" y="37" class="im-col-label" fill="#235387" text-anchor="middle">TUMOR SUPPRESSION</text>
   </g>
   <g class="im-terr-layer">
     <rect x="28" y="52" width="142" height="254" rx="10" fill="#f8ecd7"/>
     <text x="40" y="69" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Nutrient input</text>
-    <rect x="180" y="52" width="430" height="254" rx="10" fill="#f8ecd7"/>
+    <rect x="180" y="52" width="424" height="254" rx="10" fill="#f8ecd7"/>
     <text x="192" y="69" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Growth input</text>
-    <rect x="702" y="52" width="470" height="254" rx="10" fill="#e4eefb"/>
-    <text data-label-override="true" x="714" y="69" class="im-terr-label" fill="#1e4976" text-anchor="start">Stress input</text>
-    <rect x="28" y="332" width="582" height="224" rx="10" fill="#f8ecd7"/>
-    <text data-label-override="true" x="319" y="349" class="im-terr-label" fill="#8a4b0f" text-anchor="middle">Growth integrator</text>
-    <rect x="702" y="332" width="470" height="224" rx="10" fill="#e4eefb"/>
+    <rect x="708" y="52" width="464" height="254" rx="10" fill="#e4eefb"/>
+    <text data-label-override="true" x="720" y="69" class="im-terr-label" fill="#1e4976" text-anchor="start">Stress input</text>
+    <rect x="28" y="332" width="576" height="224" rx="10" fill="#f8ecd7"/>
+    <text data-label-override="true" x="316" y="349" class="im-terr-label" fill="#8a4b0f" text-anchor="middle">Growth integrator</text>
+    <rect x="708" y="332" width="464" height="224" rx="10" fill="#e4eefb"/>
     <text data-label-override="true" x="1160" y="349" class="im-terr-label" fill="#1e4976" text-anchor="end">Clamp</text>
-    <rect x="28" y="592" width="582" height="274" rx="10" fill="#f8ecd7"/>
+    <rect x="28" y="592" width="576" height="274" rx="10" fill="#f8ecd7"/>
     <text x="40" y="609" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Biomass arm</text>
-    <rect x="702" y="592" width="470" height="274" rx="10" fill="#e4eefb"/>
-    <text data-label-override="true" x="937" y="609" class="im-terr-label" fill="#1e4976" text-anchor="middle">Recycling &amp; survival</text>
-    <rect x="28" y="918" width="582" height="432" rx="10" fill="#f8ecd7"/>
+    <rect x="708" y="592" width="464" height="274" rx="10" fill="#e4eefb"/>
+    <text data-label-override="true" x="940" y="609" class="im-terr-label" fill="#1e4976" text-anchor="middle">Recycling &amp; survival</text>
+    <rect x="28" y="918" width="576" height="432" rx="10" fill="#f8ecd7"/>
     <text x="40" y="935" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Cycle entry</text>
-    <rect x="702" y="918" width="470" height="432" rx="10" fill="#e4eefb"/>
-    <text x="714" y="935" class="im-terr-label" fill="#1e4976" text-anchor="start">Arrest lock</text>
+    <rect x="708" y="918" width="464" height="432" rx="10" fill="#e4eefb"/>
+    <text x="720" y="935" class="im-terr-label" fill="#1e4976" text-anchor="start">Arrest lock</text>
   </g>
   <g class="im-divider-layer">
     <line x1="14" y1="896" x2="1186" y2="896" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -132,12 +132,12 @@
       <path class="im-edge-path" d="M 602 258.1 L 612.2 258.1 Q 642.2 258.1 662.4 280.3 L 706 328.1 Q 726.2 350.3 726.2 380.3 L 726.2 392" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="AKT1" data-to="BAD" data-kind="inhibit" data-tip="Active AKT1 phosphorylates BAD to sequester it away from mitochondria and suppress apoptosis.">
-      <path class="im-edge-hit" d="M 590.9 294 L 590.9 322.3 Q 590.9 343 611.6 343 L 613.3 343 Q 634 343 634 363.7 L 634 614.9 Q 634 644.9 664 644.9 L 712 644.9" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 590.9 294 L 590.9 322.3 Q 590.9 343 611.6 343 L 613.3 343 Q 634 343 634 363.7 L 634 614.9 Q 634 644.9 664 644.9 L 712 644.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+      <path class="im-edge-hit" d="M 590.9 294 L 590.9 304.2 Q 590.9 334.2 598.3 363.3 L 662.9 615.8 Q 670.3 644.9 700.3 644.9 L 712 644.9" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 590.9 294 L 590.9 304.2 Q 590.9 334.2 598.3 363.3 L 662.9 615.8 Q 670.3 644.9 700.3 644.9 L 712 644.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="AKT1" data-to="FOXO1" data-kind="inhibit" data-tip="Active AKT1 phosphorylates FOXO1 to trap it in the cytosol and silence arrest and stress-defense genes.">
-      <path class="im-edge-hit" d="M 602 277.1 L 630 277.1 Q 660 277.1 660 307.1 L 660 559 Q 660 589 690 589 L 988 589 Q 1018 589 1018 619 L 1018 1074 Q 1018 1104 988 1104 L 932.4 1104 Q 902.4 1104 902.4 1134 L 902.4 1156" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 602 277.1 L 630 277.1 Q 660 277.1 660 307.1 L 660 559 Q 660 589 690 589 L 988 589 Q 1018 589 1018 619 L 1018 1074 Q 1018 1104 988 1104 L 932.4 1104 Q 902.4 1104 902.4 1134 L 902.4 1156" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+      <path class="im-edge-hit" d="M 602 277.1 L 627 277.1 Q 657 277.1 657 307.1 L 657 553 Q 657 583 687 583 L 988 583 Q 1018 583 1018 613 L 1018 1074 Q 1018 1104 988 1104 L 932.4 1104 Q 902.4 1104 902.4 1134 L 902.4 1156" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 602 277.1 L 627 277.1 Q 657 277.1 657 307.1 L 657 553 Q 657 583 687 583 L 988 583 Q 1018 583 1018 613 L 1018 1074 Q 1018 1104 988 1104 L 932.4 1104 Q 902.4 1104 902.4 1134 L 902.4 1156" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="molecule-amp_atp" data-to="PRKAA1" data-kind="activate" data-tip="Elevated AMP-to-ATP ratios allosterically activate PRKAA1 to enforce metabolic restraint.">
       <path class="im-edge-hit" d="M 1095 112 L 1095 146" fill="none" stroke="transparent" stroke-width="18"/>
@@ -160,10 +160,10 @@
       <path class="im-edge-path" d="M 874 466 L 826 466" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="TSC2" data-to="RHEB" data-kind="inhibit" data-tip="TSC2 accelerates GTP hydrolysis on RHEB, keeping the lysosomal growth switch clamped OFF.">
-      <path class="im-edge-hit" d="M 712 523.1 L 671.5 523.1 Q 648 523.1 648 546.6 L 648 548.5 Q 648 572 624.5 572 L 463.2 572 Q 442.9 572 442.9 551.7 L 442.9 540" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 640.6 568.5 L 627.4 573" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 666.6 522.8 L 653.4 527.2" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 712 523.1 L 671.5 523.1 Q 648 523.1 648 546.6 L 648 548.5 Q 648 572 624.5 572 L 463.2 572 Q 442.9 572 442.9 551.7 L 442.9 540" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-hit" d="M 723.1 540 L 723.1 550.2 Q 723.1 562 711.3 562 L 453.2 562 Q 442.9 562 442.9 551.7 L 442.9 540" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 656.1 562 L 642.1 562" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 664.8 562 L 650.8 562" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 723.1 540 L 723.1 550.2 Q 723.1 562 711.3 562 L 453.2 562 Q 442.9 562 442.9 551.7 L 442.9 540" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="RHEB" data-to="MTOR" data-kind="activate" data-tip="GTP-bound RHEB contacts lysosome-docked MTOR to twist its catalytic cleft open.">
       <path class="im-edge-hit" d="M 340 466 L 304 466" fill="none" stroke="transparent" stroke-width="18"/>
@@ -174,25 +174,23 @@
       <path class="im-edge-path" d="M 201.1 540 L 201.1 580.2 L 198.9 633.9 Q 197.7 663.9 167.7 663.9 L 156 663.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="MTOR" data-to="EIF4EBP1" data-kind="inhibit" data-tip="MTOR hyperphosphorylates EIF4EBP1, forcing it to release EIF4E for cap-dependent translation.">
-      <path class="im-edge-hit" d="M 304 523.1 L 314.2 523.1 Q 316 523.1 316 524.9 L 316 571 Q 316 601 346 601 L 388.9 601 Q 410 601 410 622.1 L 410 630.6 Q 410 644.9 424.3 644.9 L 436 644.9" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 304 523.1 L 314.2 523.1 Q 316 523.1 316 524.9 L 316 571 Q 316 601 346 601 L 388.9 601 Q 410 601 410 622.1 L 410 630.6 Q 410 644.9 424.3 644.9 L 436 644.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+      <path class="im-edge-hit" d="M 292.9 540 L 292.9 571 Q 292.9 601 322.9 601 L 434.9 601 Q 450.2 601 450.2 616.3 L 450.2 628" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 292.9 540 L 292.9 571 Q 292.9 601 322.9 601 L 434.9 601 Q 450.2 601 450.2 616.3 L 450.2 628" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="EIF4EBP1" data-to="EIF4E" data-kind="inhibit" data-tip="Unphosphorylated EIF4EBP1 binds and clamps EIF4E shut to restrain proliferative and SASP translation.">
       <path class="im-edge-hit" d="M 436 702 L 384 702" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 436 702 L 384 702" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="MTOR" data-to="TFEB" data-kind="inhibit" data-tip="MTOR phosphorylates TFEB at the lysosome to strand it outside the nucleus and suppress lysosome biogenesis.">
-      <path class="im-edge-hit" d="M 304 504.1 L 314.2 504.1 Q 322 504.1 322 511.9 L 322 565 Q 322 595 352 595 L 806 595 Q 830 595 830 619 L 830 620.9 Q 830 644.9 854 644.9 L 874 644.9" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 627 595 L 641 595" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 304 504.1 L 314.2 504.1 Q 322 504.1 322 511.9 L 322 565 Q 322 595 352 595 L 806 595 Q 830 595 830 619 L 830 620.9 Q 830 644.9 854 644.9 L 874 644.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+      <path class="im-edge-hit" d="M 304 523.1 L 314.2 523.1 Q 319 523.1 319 527.9 L 319 565 Q 319 595 349 595 L 806 595 Q 830 595 830 619 L 830 620.9 Q 830 644.9 854 644.9 L 874 644.9" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 650.6 595 L 664.6 595" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 304 523.1 L 314.2 523.1 Q 319 523.1 319 527.9 L 319 565 Q 319 595 349 595 L 806 595 Q 830 595 830 619 L 830 620.9 Q 830 644.9 854 644.9 L 874 644.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="MTOR" data-to="ULK1" data-kind="inhibit" data-tip="MTOR places an inhibitory phosphate on ULK1 so autophagy cannot run concurrently with biomass growth.">
-      <path class="im-edge-hit" d="M 304 485 L 314.2 485 Q 336 485 336 506.8 L 336 549 Q 336 579 366 579 L 980.2 579 Q 1007 579 1007 605.8 L 1007 615.6 Q 1007 634.9 1026.3 634.9 L 1038 634.9" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 627 579 L 641 579" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 658.4 579 L 672.4 579" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 1001.7 586.1 L 1007.7 598.7" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 1011.4 631.5 L 1024.6 635.9" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 304 485 L 314.2 485 Q 336 485 336 506.8 L 336 549 Q 336 579 366 579 L 980.2 579 Q 1007 579 1007 605.8 L 1007 615.6 Q 1007 634.9 1026.3 634.9 L 1038 634.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+      <path class="im-edge-hit" d="M 304 504.1 L 314.2 504.1 Q 337 504.1 337 526.9 L 337 539 Q 337 569 367 569 L 995 569 Q 1025 569 1025 599 L 1025 633.6 Q 1025 634.9 1026.3 634.9 L 1038 634.9" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 643.9 569 L 657.9 569" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 653.1 569 L 667.1 569" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 304 504.1 L 314.2 504.1 Q 337 504.1 337 526.9 L 337 539 Q 337 569 367 569 L 995 569 Q 1025 569 1025 599 L 1025 633.6 Q 1025 634.9 1026.3 634.9 L 1038 634.9" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="RPS6KB1" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold.">
       <path class="im-edge-hit" d="M 134.6 776 L 134.6 998" fill="none" stroke="transparent" stroke-width="18"/>
