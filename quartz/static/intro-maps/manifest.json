@@ -314,7 +314,7 @@
     "svg": "intro-ureteric-bud-map-v2.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 2
@@ -324,7 +324,7 @@
     "svg": "intro-ureteric-bud-map-v3.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 3
@@ -334,7 +334,7 @@
     "svg": "intro-ureteric-bud-map-v4.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 4
@@ -344,7 +344,7 @@
     "svg": "intro-ureteric-bud-map-v5.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 5
@@ -354,7 +354,7 @@
     "svg": "intro-ureteric-bud-map-v6.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 6
@@ -364,7 +364,7 @@
     "svg": "intro-ureteric-bud-map-v7.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 7
@@ -374,7 +374,7 @@
     "svg": "intro-ureteric-bud-map-v8.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 8
@@ -384,7 +384,7 @@
     "svg": "intro-ureteric-bud-map-v9.svg",
     "map": "ureteric-bud",
     "width": 1060,
-    "height": 1436,
+    "height": 1450,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=ureteric-bud",
     "chapter": 9
@@ -394,7 +394,7 @@
     "svg": "intro-notch-map-v2.svg",
     "map": "notch",
     "width": 1100,
-    "height": 1260,
+    "height": 1272,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 2
@@ -404,7 +404,7 @@
     "svg": "intro-notch-map-v3.svg",
     "map": "notch",
     "width": 1100,
-    "height": 1260,
+    "height": 1272,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 3
@@ -414,7 +414,7 @@
     "svg": "intro-notch-map-v4.svg",
     "map": "notch",
     "width": 1100,
-    "height": 1260,
+    "height": 1272,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 4
@@ -424,7 +424,7 @@
     "svg": "intro-notch-map-v5.svg",
     "map": "notch",
     "width": 1100,
-    "height": 1260,
+    "height": 1272,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 5
@@ -434,7 +434,7 @@
     "svg": "intro-notch-map-v6.svg",
     "map": "notch",
     "width": 1100,
-    "height": 1260,
+    "height": 1272,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 6

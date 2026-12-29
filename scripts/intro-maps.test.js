@@ -655,12 +655,20 @@ test("all 11 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/verti
       .map((m) => Number(attr(m[0], "y")))
       .filter((y) => y > 0 && y < 60)
     const topHeaderFloor = topColYs.length ? Math.max(...topColYs) + 2 : 0
-    const memLines = [...raw.matchAll(/<line\b[^>]*stroke-dasharray="[^"]*"[^>]*>/gi)]
-      .map((m) => ({
-        y1: Number(attr(m[0], "y1")),
-        y2: Number(attr(m[0], "y2")),
-      }))
-      .filter((l) => Math.abs(l.y1 - l.y2) < 0.5)
+    const memRects = [
+      ...raw.matchAll(/<(?:rect|g)\b[^>]*data-membrane-y="(\d+(?:\.\d+)?)"[^>]*>/gi),
+    ].map((m) => ({
+      y1: Number(m[1]),
+      y2: Number(m[1]),
+    }))
+    const memLines = memRects.length
+      ? memRects
+      : [...raw.matchAll(/<line\b[^>]*stroke-dasharray="[^"]*"[^>]*>/gi)]
+          .map((m) => ({
+            y1: Number(attr(m[0], "y1")),
+            y2: Number(attr(m[0], "y2")),
+          }))
+          .filter((l) => Math.abs(l.y1 - l.y2) < 0.5)
     for (const m of edgeBlocks) {
       const tag = m[0].match(/<g\b[^>]*>/i)[0]
       const f = attr(tag, "data-from")

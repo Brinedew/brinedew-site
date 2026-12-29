@@ -160,7 +160,7 @@
       "type": "text",
       "text": "CYTOPLASM & CENTROSOME",
       "x": 28,
-      "y": 264,
+      "y": 265,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -176,7 +176,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 289,
+      "y": 298.4,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -1003,23 +1003,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 99.8,
+        "dx": 4,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 73.5,
+        "dx": 24,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 833.8,
-          "y": 854.2
-        },
-        {
-          "x": 787.5,
-          "y": 973.3
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Explosive CDK1 activation phosphorylates hundreds of substrates to launch nuclear breakdown and condensation."
@@ -1147,23 +1138,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 52.5,
+        "dx": 5.3,
         "dy": -6
       },
       "target_anchor": {
         "dx": 5.3,
         "dy": 146
       },
-      "vertices": [
-        {
-          "x": 956.5,
-          "y": 301
-        },
-        {
-          "x": 909.3,
-          "y": 301
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Late-S/G2 CCNA2 complexes phosphorylate BORA to trigger centrosomal PLK1 activation."

@@ -63,7 +63,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 652,
+      "y": 670,
       "width": 1012,
       "height": 24,
       "color": "#cbd5e1",
@@ -122,7 +122,7 @@
       "type": "text",
       "text": "CILIUM MEMBRANE",
       "x": 28,
-      "y": 638,
+      "y": 657,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -138,7 +138,7 @@
       "type": "text",
       "text": "CILIUM & CYTOPLASM",
       "x": 28,
-      "y": 657,
+      "y": 690.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -856,31 +856,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 156,
-        "dy": 8.8
+        "dy": 9
       },
       "target_anchor": {
         "dx": 105,
-        "dy": 121.4
+        "dy": 120
       },
       "vertices": [
         {
-          "x": 547.2,
-          "y": 1310.8
+          "x": 1020,
+          "y": 1311
         },
         {
-          "x": 1023,
-          "y": 1310.8
-        },
-        {
-          "x": 1023,
-          "y": 169.4
-        },
-        {
-          "x": 693.7,
-          "y": 169.4
+          "x": 1020,
+          "y": 168
         }
       ],
       "evidence": {
@@ -1442,7 +1434,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 94.1,
         "dy": 138

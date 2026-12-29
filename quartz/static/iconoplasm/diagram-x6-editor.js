@@ -16,8 +16,8 @@ import {
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=7e03fecb3ecfb965"
-import { matchesFactionColour } from "./pathway-core.js?v=9e2842ecb527b88a"
+} from "./pathway-router.js?v=2e70f415b4067491"
+import { matchesFactionColour } from "./pathway-core.js?v=4477e3fe0351d56d"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -1011,24 +1011,26 @@ function compartmentAttrs(node) {
     const isDouble = /nuclear/i.test(node.label || "")
     attrs.body = { fill: "transparent", stroke: "none" }
     attrs.top = {
-      height: 1.6,
+      height: 0.01,
       refY: "50%",
-      y: isDouble ? -2.5 : -0.8,
+      y: isDouble ? -3.4 : 0,
       fill: "none",
       stroke: line,
-      strokeWidth: 1.6,
-      strokeDasharray: "6 5",
+      strokeWidth: isDouble ? 3.3 : 3.8,
+      strokeLinecap: "round",
+      strokeDasharray: "0.01 9",
       refWidth: "100%",
     }
     attrs.bottom = isDouble
       ? {
-          height: 1.6,
+          height: 0.01,
           refY: "50%",
-          y: 2.5,
+          y: 3.4,
           fill: "none",
           stroke: line,
-          strokeWidth: 1.6,
-          strokeDasharray: "6 5",
+          strokeWidth: 3.3,
+          strokeLinecap: "round",
+          strokeDasharray: "0.01 9",
           refWidth: "100%",
         }
       : { height: 0, fill: "none", stroke: "none" }

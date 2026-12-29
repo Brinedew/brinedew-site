@@ -188,7 +188,7 @@
       "type": "text",
       "text": "CYTOPLASM",
       "x": 28,
-      "y": 900,
+      "y": 899,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -204,7 +204,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 925,
+      "y": 932.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -1245,23 +1245,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.1,
+        "dx": 4.1,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 51,
+        "dx": 6.1,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 55.1,
-          "y": 362
-        },
-        {
-          "x": 99,
-          "y": 362
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface."
@@ -2353,11 +2344,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20.5,
+        "dx": 11,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 29.5,
+        "dx": 20,
         "dy": -6
       },
       "vertices": [],
@@ -2388,23 +2379,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.1,
+        "dx": 9,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 62,
+        "dx": 20,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 1049.1,
-          "y": 814.5
-        },
-        {
-          "x": 1095,
-          "y": 814.5
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates."
@@ -2432,23 +2414,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 96.9,
+        "dx": 5,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 67,
+        "dx": 20,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 976.9,
-          "y": 842.2
-        },
-        {
-          "x": 932,
-          "y": 906.3
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery."

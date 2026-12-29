@@ -288,7 +288,7 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 246,
+      "y": 250,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -304,7 +304,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 271,
+      "y": 283.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -320,7 +320,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 478,
+      "y": 482,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -336,7 +336,7 @@
       "type": "text",
       "text": "ENDOSOMES & CYTOSOL",
       "x": 28,
-      "y": 501,
+      "y": 515.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -368,7 +368,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 923,
+      "y": 931.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -981,7 +981,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 8.4
@@ -997,11 +997,11 @@
         },
         {
           "x": 21,
-          "y": 285
+          "y": 287
         },
         {
           "x": 410.2,
-          "y": 285
+          "y": 287
         }
       ],
       "evidence": {
@@ -1268,7 +1268,7 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 106.1
+        "dy": 125.1
       },
       "target_anchor": {
         "dx": -6,
@@ -1276,11 +1276,11 @@
       },
       "vertices": [
         {
-          "x": 193,
-          "y": 428.1
+          "x": 175,
+          "y": 447.1
         },
         {
-          "x": 193,
+          "x": 175,
           "y": 744.9
         }
       ],
@@ -1414,7 +1414,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "bottom",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1423,27 +1423,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 125.1
+        "dx": 5.1,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 114.7,
+        "dx": 122.1,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 175,
-          "y": 859.1
+          "x": 233.1,
+          "y": 920
         },
         {
-          "x": 175,
-          "y": 935
-        },
-        {
-          "x": 225.7,
-          "y": 935
+          "x": 233.1,
+          "y": 960
         }
       ],
       "evidence": {
@@ -1565,11 +1561,11 @@
           "y": 933
         },
         {
-          "x": 709,
+          "x": 685.5,
           "y": 933
         },
         {
-          "x": 709,
+          "x": 685.5,
           "y": 840.1
         }
       ],
@@ -1737,14 +1733,14 @@
       "vertices": [
         {
           "x": 495.8,
-          "y": 275.8
+          "y": 289
         },
         {
           "x": 729,
-          "y": 261
+          "y": 289
         },
         {
-          "x": 732.3,
+          "x": 729,
           "y": 332.9
         }
       ],
@@ -2062,8 +2058,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
-      "target_side": "left",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2073,21 +2069,21 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 12
+        "dx": 5.1,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 126
+        "dx": 5.1,
+        "dy": 142
       },
       "vertices": [
         {
-          "x": 202,
-          "y": 544
+          "x": 233.1,
+          "y": 500
         },
         {
-          "x": 202,
-          "y": 448
+          "x": 233.1,
+          "y": 486
         }
       ],
       "evidence": {
@@ -2456,11 +2452,11 @@
         },
         {
           "x": 565,
-          "y": 1155
+          "y": 1150
         },
         {
           "x": 892.5,
-          "y": 1155
+          "y": 1150
         }
       ],
       "evidence": {
@@ -2479,7 +2475,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "right",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -2488,10 +2484,10 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 10.9
+        "dx": 108,
+        "dy": 11
       },
       "target_anchor": {
         "dx": 108,
@@ -2499,16 +2495,8 @@
       },
       "vertices": [
         {
-          "x": 527,
-          "y": 1188.9
-        },
-        {
-          "x": 527,
-          "y": 1147
-        },
-        {
           "x": 699,
-          "y": 1147
+          "y": 1189
         },
         {
           "x": 699,

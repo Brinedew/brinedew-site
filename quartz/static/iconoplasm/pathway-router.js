@@ -479,11 +479,11 @@ export function layoutStudioLabels(doc) {
     )
     if (members.length) {
       members.forEach((m) => used.add(m.id))
-      // Snap paired headers symmetrically around the divider's optical edges.
+      // Snap paired headers symmetrically around the filled-circle membrane's outer edges.
       const baseOff = PATHWAY_TYPE_SCALE.compLabelY
       const capH = PATHWAY_TYPE_SCALE.compCapHeight
       const midY = (d.y1 + d.y2) / 2
-      const halfThick = d.isDouble ? 2 : 0.7
+      const halfThick = d.isDouble ? 5 : 2
       const gap = 6
       for (const m of members) {
         const isAbove = Number(m.y) + baseOff < midY
@@ -840,28 +840,30 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
           // label box, try clean off-caption slots (0.78 / 0.22 / opposite edge)
           // before falling back to center (0.5).
           const preferred = leftSib && !rightSib ? 0.94 : !leftSib && rightSib ? 0.06 : null
-          if (preferred !== null) {
-            const hitsAnyBox = (candFrac) => {
-              const x = checkNode.x + checkNode.w * candFrac
-              const y1 = Math.min(fn.y + fn.h, tn.y + tn.h)
-              const y2 = Math.max(fn.y, tn.y)
-              if (y2 <= y1) return false
-              if (labelObstacles.some((ob) => segHitsRect(x, y1, x, y2, ob))) return true
-              // Never cut through a gene's own caption sitting just below its bottom edge.
-              for (const gn of [fn, tn]) {
-                if (gn.kind !== "gene") continue
-                const lw =
-                  approxGeneLabelWidth(gn.label || gn.id) + PATHWAY_TYPE_SCALE.geneInkGap * 2
-                const cx = gn.x + gn.w / 2
-                if (x >= cx - lw / 2 && x <= cx + lw / 2) {
-                  if (y1 <= gn.y + gn.h + 22 && y2 >= gn.y + gn.h + 2) return true
-                }
+          const hitsAnyBox = (candFrac) => {
+            const x = checkNode.x + checkNode.w * candFrac
+            const y1 = Math.min(fn.y + fn.h, tn.y + tn.h)
+            const y2 = Math.max(fn.y, tn.y)
+            if (y2 <= y1) return false
+            if (labelObstacles.some((ob) => segHitsRect(x, y1, x, y2, ob))) return true
+            // Never cut through a gene's own caption sitting just below its bottom edge.
+            for (const gn of [fn, tn]) {
+              if (gn.kind !== "gene") continue
+              const lw = approxGeneLabelWidth(gn.label || gn.id) + PATHWAY_TYPE_SCALE.geneInkGap * 2
+              const cx = gn.x + gn.w / 2
+              if (x >= cx - lw / 2 && x <= cx + lw / 2) {
+                if (y1 <= gn.y + gn.h + 22 && y2 >= gn.y + gn.h + 2) return true
               }
-              return false
             }
+            return false
+          }
+          if (preferred !== null) {
             // Only shift within the same side of center so we never flip across a sibling pin.
             const cands = preferred === 0.06 ? [0.05, 0.14] : [0.95, 0.86]
             f = cands.find((cand) => !hitsAnyBox(cand)) ?? null
+          } else if (!leftSib && !rightSib) {
+            // Lone vertically aligned gene-to-gene edge: align both pins on the same caption-clear rail.
+            f = [0.05, 0.95, 0.14, 0.86].find((cand) => !hitsAnyBox(cand)) ?? null
           } else {
             f = null
           }

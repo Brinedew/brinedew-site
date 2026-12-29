@@ -188,7 +188,7 @@
       "type": "text",
       "text": "CYTOPLASM",
       "x": 28,
-      "y": 54,
+      "y": 52,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -204,7 +204,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 79,
+      "y": 85.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -1371,8 +1371,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "right",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1382,21 +1382,21 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": 151,
-        "dy": 19
+        "dx": 114.8,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 110
+        "dx": 90.8,
+        "dy": 134
       },
       "vertices": [
         {
-          "x": 194,
-          "y": 876
+          "x": 140.8,
+          "y": 820
         },
         {
-          "x": 194,
-          "y": 720
+          "x": 140.8,
+          "y": 780
         }
       ],
       "evidence": {

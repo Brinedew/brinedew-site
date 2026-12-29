@@ -91,14 +91,6 @@
       <path class="im-edge-hit" d="M 795 506 L 846 506" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 795 506 L 846 506" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-    <g class="im-edge" data-from="molecule-bipolar-tension" data-to="AURKB" data-kind="inhibit" data-tip="Balanced bipolar tension pulls kinetochore substrates away from inner-centromere AURKB, stabilizing correct attachments.">
-      <path class="im-edge-hit" d="M 732.2 203 L 732.2 127 Q 732.2 97 702.2 97 L 180.6 97 Q 150.6 97 150.6 127 L 150.6 154" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 732.2 203 L 732.2 127 Q 732.2 97 702.2 97 L 180.6 97 Q 150.6 97 150.6 127 L 150.6 154" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
-    </g>
-    <g class="im-edge" data-from="molecule-bipolar-tension" data-to="TTK" data-kind="inhibit" data-tip="Stable amphitelic microtubule attachment displaces TTK from kinetochores and halts new checkpoint production.">
-      <path class="im-edge-hit" d="M 708.4 203 L 708.4 137 Q 708.4 107 678.4 107 L 386.6 107 Q 356.6 107 356.6 137 L 356.6 154" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 708.4 203 L 708.4 137 Q 708.4 107 678.4 107 L 386.6 107 Q 356.6 107 356.6 137 L 356.6 154" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
-    </g>
     <g class="im-edge" data-from="AURKB" data-to="TTK" data-kind="activate" data-tip="AURKB detaches slack or mis-oriented microtubules, exposing unattached kinetochores that recruit TTK.">
       <path class="im-edge-hit" d="M 165 230 L 254 230" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 165 230 L 254 230" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
@@ -150,38 +142,46 @@
       <path class="im-edge-path" d="M 1052.4 430 L 1052.4 419.8 Q 1052.4 413 1045.6 413 L 785.9 413 Q 780.6 413 780.6 418.3 L 780.6 430" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="PLK1" data-kind="inhibit" data-tip="APC/C–FZR1 ubiquitinates PLK1 for degradation to extinguish mitotic kinase drive in G1.">
-      <path class="im-edge-hit" d="M 1049.3 582 L 1049.3 630 Q 1049.3 660 1019.3 660 L 978.6 660 Q 948.6 660 948.6 690 L 948.6 720" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 1049.3 582 L 1049.3 630 Q 1049.3 660 1019.3 660 L 978.6 660 Q 948.6 660 948.6 690 L 948.6 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 1049.3 582 L 1049.3 592.2 Q 1049.3 622.2 1023.1 636.8 L 974.8 663.7 Q 948.6 678.3 948.6 708.3 L 948.6 720" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1049.3 582 L 1049.3 592.2 Q 1049.3 622.2 1023.1 636.8 L 974.8 663.7 Q 948.6 678.3 948.6 708.3 L 948.6 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="molecule-g1-exit" data-kind="activate" data-tip="Sustained FZR1 activity keeps mitotic cyclins and kinases near zero to lock both daughter cells cleanly in G1.">
       <path class="im-edge-hit" d="M 1155 564.8 L 1165.2 564.8 Q 1194 564.8 1194 593.6 L 1194 1030.4 Q 1194 1060.4 1164 1060.4 L 1109 1060.4" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1155 564.8 L 1165.2 564.8 Q 1194 564.8 1194 593.6 L 1194 1030.4 Q 1194 1060.4 1164 1060.4 L 1109 1060.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SGO2" data-to="ESPL1" data-kind="inhibit" data-tip="SGO2 (paired with closed MAD2L1) provides a backup steric lock holding ESPL1 inactive even without PTTG1.">
-      <path class="im-edge-hit" d="M 153.8 582 L 153.9 598 Q 154 610 166 610 L 636 610 Q 648 610 648 622 L 648 724 Q 648 736 660 736 L 678 736" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 153.8 582 L 153.9 598 Q 154 610 166 610 L 636 610 Q 648 610 648 622 L 648 724 Q 648 736 660 736 L 678 736" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-hit" d="M 148 582 L 148 592.2 Q 148 600 155.5 602 L 653.9 734.4 Q 660 736 666.3 736 L 678 736" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 148 582 L 148 592.2 Q 148 600 155.5 602 L 653.9 734.4 Q 660 736 666.3 736 L 678 736" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="ANAPC2" data-kind="activate" data-tip="High CDK1 phosphorylates the APC/C core to open its docking pocket for the mitotic co-activator CDC20.">
-      <path class="im-edge-hit" d="M 342 720 L 342 646 Q 342 634 354 634 L 816 634 Q 828 634 828 622 L 828 562.3 Q 828 556 834.3 556 L 846 556" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 641 634 L 655 634" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 342 720 L 342 646 Q 342 634 354 634 L 816 634 Q 828 634 828 622 L 828 562.3 Q 828 556 834.3 556 L 846 556" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+      <path class="im-edge-hit" d="M 342 720 L 342 709.8 Q 342 702 349.7 700.5 L 769.7 619.5 Q 798 614 812.4 589 L 824.9 567.5 Q 828 562 834.3 562 L 846 562" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 445.1 682.1 L 458.9 679.4" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 342 720 L 342 709.8 Q 342 702 349.7 700.5 L 769.7 619.5 Q 798 614 812.4 589 L 824.9 567.5 Q 828 562 834.3 562 L 846 562" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="FZR1" data-kind="inhibit" data-tip="High CDK1 phosphorylates FZR1 continuously to keep the late-mitotic adaptor off APC/C until CCNB1 falls.">
-      <path class="im-edge-hit" d="M 358 720 L 358 658 Q 358 646 370 646 L 1000 646 Q 1012 646 1012 634 L 1012 558 Q 1012 546 1024 546 L 1038 546" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 641 646 L 655 646" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 358 720 L 358 658 Q 358 646 370 646 L 1000 646 Q 1012 646 1012 634 L 1012 558 Q 1012 546 1024 546 L 1038 546" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-hit" d="M 358 720 L 358 709.8 Q 358 702 365.7 700.8 L 931.7 613.6 Q 968 608 993 581.1 L 1015.7 556.6 Q 1020 552 1026.3 552 L 1038 552" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 461.1 686.1 L 475 684" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 358 720 L 358 709.8 Q 358 702 365.7 700.8 L 931.7 613.6 Q 968 608 993 581.1 L 1015.7 556.6 Q 1020 552 1026.3 552 L 1038 552" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDC20" data-to="PTTG1" data-kind="inhibit" data-tip="APC/C–CDC20 polyubiquitinates PTTG1 for rapid proteasomal destruction, unlocking ESPL1.">
-      <path class="im-edge-hit" d="M 692 582 L 692 646 Q 692 658 680 658 L 576 658 Q 564 658 564 670 L 564 720" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 655 658 L 641 658" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 692 627 L 692 641" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 692 639 L 692 653" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 692 582 L 692 646 Q 692 658 680 658 L 576 658 Q 564 658 564 670 L 564 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 692 582 L 692 592.2 Q 692 600 685.2 603.8 L 515.5 698.9 Q 510 702 510 708.3 L 510 720" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 523.1 694.6 L 510.9 701.5" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 604.3 649.2 L 592 656" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 573.7 666.3 L 561.5 673.1" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 692 582 L 692 592.2 Q 692 600 685.2 603.8 L 515.5 698.9 Q 510 702 510 708.3 L 510 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="CDC20" data-to="CCNB1" data-kind="inhibit" data-tip="APC/C–CDC20 destroys CCNB1 in parallel with PTTG1, collapsing CDK1 activity right as sisters separate.">
-      <path class="im-edge-hit" d="M 678 560 L 634 560 Q 622 560 622 572 L 622 610 Q 622 622 610 622 L 162 622 Q 150 622 150 634 L 150 720" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 622 603 L 622 617" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 678 560 L 634 560 Q 622 560 622 572 L 622 610 Q 622 622 610 622 L 162 622 Q 150 622 150 634 L 150 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 678 566 L 667.8 566 Q 658 566 654.7 575.2 L 649.7 588.9 Q 642 610 619.9 614.1 L 156.2 700.8 Q 150 702 150 708.3 L 150 720" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 381 658.8 L 367.2 661.4" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 678 566 L 667.8 566 Q 658 566 654.7 575.2 L 649.7 588.9 Q 642 610 619.9 614.1 L 156.2 700.8 Q 150 702 150 708.3 L 150 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-bipolar-tension" data-to="AURKB" data-kind="inhibit" data-tip="Balanced bipolar tension pulls kinetochore substrates away from inner-centromere AURKB, stabilizing correct attachments.">
+      <path class="im-edge-hit" d="M 665 219 L 638 219 Q 626 219 626 207 L 626 126 Q 626 114 614 114 L 162.6 114 Q 150.6 114 150.6 126 L 150.6 154" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 665 219 L 638 219 Q 626 219 626 207 L 626 126 Q 626 114 614 114 L 162.6 114 Q 150.6 114 150.6 126 L 150.6 154" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-bipolar-tension" data-to="TTK" data-kind="inhibit" data-tip="Stable amphitelic microtubule attachment displaces TTK from kinetochores and halts new checkpoint production.">
+      <path class="im-edge-hit" d="M 665 237 L 628 237 Q 616 237 616 225 L 616 140 Q 616 128 604 128 L 368.6 128 Q 356.6 128 356.6 140 L 356.6 154" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 665 237 L 628 237 Q 616 237 616 225 L 616 140 Q 616 128 604 128 L 368.6 128 Q 356.6 128 356.6 140 L 356.6 154" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
   </g>
   <g class="im-label-layer">
@@ -191,7 +191,7 @@
     <text data-label-override="true" x="664" y="77" class="im-terr-label" fill="#0f5e59" text-anchor="start">Alarm silencer</text>
     <text data-label-override="true" x="38" y="403" class="im-terr-label" fill="#1e4976" text-anchor="start">Diffusible brake</text>
     <text data-label-override="true" x="664" y="403" class="im-terr-label" fill="#0f5e59" text-anchor="start">APC/C shredder</text>
-    <text data-label-override="true" x="38" y="677" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Metaphase clamps</text>
+    <text data-label-override="true" x="38" y="677" class="im-terr-label" fill="#1e4976" text-anchor="start">Metaphase clamps</text>
     <text data-label-override="true" x="664" y="677" class="im-terr-label" fill="#0f5e59" text-anchor="start">Scissors &amp; reset</text>
     <text data-label-override="true" x="38" y="957" class="im-terr-label" fill="#1e4976" text-anchor="start">Centromere glue</text>
     <text data-label-override="true" x="664" y="957" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Division exit</text>

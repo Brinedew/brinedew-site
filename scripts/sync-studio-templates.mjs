@@ -567,18 +567,28 @@ function renderClassicPreviewSvg(doc, routeRes) {
         )
       }
     } else if (n.shape === "membrane") {
-      const midY = n.y + n.height / 2
+      const x1 = Math.round(n.x)
+      const x2 = Math.round(n.x + n.width)
+      const midY = Math.round(n.y + n.height / 2)
       const isDouble = /nuclear/i.test(n.label || "")
-      if (isDouble) {
-        out.push(
-          `<line x1="${n.x}" y1="${midY - 2}" x2="${n.x + n.width}" y2="${midY - 2}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`,
-          `<line x1="${n.x}" y1="${midY + 2}" x2="${n.x + n.width}" y2="${midY + 2}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`,
-        )
-      } else {
-        out.push(
-          `<line x1="${n.x}" y1="${midY}" x2="${n.x + n.width}" y2="${midY}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`,
-        )
+      const stroke = n.color && n.color.toLowerCase() !== "#cbd5e1" ? n.color : "#94a3b8"
+      const h = isDouble ? 12 : 8
+      const step = 9
+      const dots = []
+      for (let cx = x1 + step / 2; cx < x2 - 2; cx += step) {
+        if (isDouble) {
+          dots.push(
+            `<circle cx="${cx}" cy="${midY - 3.4}" r="1.65" fill="${stroke}"/>`,
+            `<circle cx="${cx}" cy="${midY + 3.4}" r="1.65" fill="${stroke}"/>`,
+          )
+        } else {
+          dots.push(`<circle cx="${cx}" cy="${midY}" r="1.9" fill="${stroke}"/>`)
+        }
       }
+      out.push(
+        `<g data-membrane-y="${midY}" data-membrane-double="${isDouble}">${dots.join("")}</g>`,
+      )
+      void h
     } else if (n.shape === "nucleus") {
       out.push(
         `<ellipse cx="${n.x + n.width / 2}" cy="${n.y + n.height / 2}" rx="${n.width / 2}" ry="${n.height / 2}" fill="rgba(27,114,105,0.07)" stroke="rgba(27,114,105,0.5)" stroke-width="1.5"/>`,

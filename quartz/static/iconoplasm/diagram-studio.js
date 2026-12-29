@@ -31,7 +31,7 @@ import {
   updateDiagramItem,
 } from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import { STUDIO_ICONS } from "./diagram-studio-icons.js?v=f4f5c3cf1effb8eb"
-import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=7fb437d6a37f8f24"
+import { createDiagramEditor, exportDiagramWithX6 } from "./diagram-x6-editor.js?v=ed4e45c93ee06c12"
 import {
   DIAGRAM_TEMPLATES,
   diagramTemplate,
@@ -47,7 +47,7 @@ import {
   iconoplasmBlotObjectKey,
 } from "./generated/blot-identity.js?v=562534e2aefc2f41"
 import { iconoplasmPublicationReader } from "./publication-reader.js?v=9066513ea089543c"
-import { lintStudioDocument } from "./pathway-core.js?v=9e2842ecb527b88a"
+import { lintStudioDocument } from "./pathway-core.js?v=4477e3fe0351d56d"
 
 // ARCHITECTURE FENCE [IPD-003]: humans and WebMCP agents edit the same visible
 // document, and both obtain characters through the bounded canonical resolver.

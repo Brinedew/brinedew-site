@@ -157,7 +157,7 @@ function textBoxFromTag(tag, text) {
       : 0
   const w = Math.max(24, text.length * (fsPx * 0.56 + ls))
   const left = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x
-  return { x: left, y: y - fsPx * 0.85, w, h: fsPx * 1.05, text, cls, rawY: y }
+  return { x: left, y: y - fsPx * 0.85, w, h: fsPx * 1.05, text, cls, rawY: y, anchor }
 }
 
 const ROSTER_PREVIEW_RE =
@@ -326,17 +326,27 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     if (cls.includes("im-comp-label")) compLabels.push(box)
   }
 
-  const dividers = [
-    ...raw.matchAll(/<line\b[^>]*y1="(\d+(?:\.\d+)?)"[^>]*y2="(\d+(?:\.\d+)?)"[^>]*>/g),
-  ]
-    .filter((m) => Math.abs(Number(m[1]) - Number(m[2])) < 1)
-    .map((m) => Number(m[1]))
-    .sort((a, b) => a - b)
+  const memRects = [
+    ...raw.matchAll(/<(?:rect|g)\b[^>]*data-membrane-y="(\d+(?:\.\d+)?)"[^>]*>/g),
+  ].map((m) => ({
+    y: Number(m[1]),
+    isDouble: attr(m[0], "data-membrane-double") === "true",
+  }))
+  const dividers = memRects.length
+    ? memRects.sort((a, b) => a.y - b.y)
+    : [...raw.matchAll(/<line\b[^>]*y1="(\d+(?:\.\d+)?)"[^>]*y2="(\d+(?:\.\d+)?)"[^>]*>/g)]
+        .filter((m) => Math.abs(Number(m[1]) - Number(m[2])) < 1)
+        .map((m) => ({ y: Number(m[1]), isDouble: false }))
+        .sort((a, b) => a.y - b.y)
   // Collapse double-line nuclear envelope dividers (< 10 px apart) into one logical boundary
   const logicalDividers = []
-  for (const y of dividers) {
-    if (!logicalDividers.length || y - logicalDividers[logicalDividers.length - 1] > 10) {
-      logicalDividers.push(y)
+  for (const d of dividers) {
+    const prev = logicalDividers[logicalDividers.length - 1]
+    if (!prev || d.y - prev.y > 10) {
+      logicalDividers.push({ ...d })
+    } else {
+      prev.y = (prev.y + d.y) / 2
+      prev.isDouble = true
     }
   }
 
@@ -346,7 +356,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
   for (let i = 0; i < sortedComps.length - 1; i++) {
     const a = sortedComps[i]
     const b = sortedComps[i + 1]
-    const hasDividerBetween = logicalDividers.some((dy) => dy > a.rawY && dy < b.rawY)
+    const hasDividerBetween = logicalDividers.some((d) => d.y > a.rawY && d.y < b.rawY)
     if (
       !hasDividerBetween &&
       b.rawY - a.rawY < 60 &&
@@ -357,14 +367,40 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
       )
     }
   }
-  // Warn if a divider lacks a paired compartment label immediately above or below
-  for (const dy of logicalDividers) {
-    const above = compLabels.some((c) => c.rawY < dy && dy - c.rawY < 32)
-    const below = compLabels.some((c) => c.rawY > dy && c.rawY - dy < 32)
+  // Enforce paired, x-aligned, vertically symmetric compartment labels around every membrane divider
+  for (const d of logicalDividers) {
+    const dy = d.y
+    const above = compLabels
+      .filter((c) => c.rawY < dy && dy - c.rawY < 32)
+      .sort((a, b) => b.rawY - a.rawY)[0]
+    const below = compLabels
+      .filter((c) => c.rawY > dy && c.rawY - dy < 32)
+      .sort((a, b) => a.rawY - b.rawY)[0]
     if (compLabels.length && (!above || !below)) {
-      warnings.push(
+      errors.push(
         `Divider at y=${dy} missing paired compartment label (${above ? "" : "above"}${!above && !below ? " & " : ""}${below ? "" : "below"})`,
       )
+    } else if (above && below) {
+      const sameAnchor =
+        above.anchor === below.anchor &&
+        (above.anchor === "end"
+          ? Math.abs(above.x + above.w - (below.x + below.w)) <= 2
+          : above.anchor === "middle"
+            ? Math.abs(above.x + above.w / 2 - (below.x + below.w / 2)) <= 2
+            : Math.abs(above.x - below.x) <= 2)
+      if (!sameAnchor) {
+        errors.push(
+          `Divider at y=${dy} compartment labels misaligned horizontally (${above.text} x=${above.x} vs ${below.text} x=${below.x})`,
+        )
+      }
+      const halfThick = d.isDouble ? 5 : 2
+      const gapAbove = dy - halfThick - above.rawY
+      const gapBelow = below.rawY - PATHWAY_TYPE_SCALE.compCapHeight - (dy + halfThick)
+      if (gapAbove < 4.5 || gapBelow < 4.5 || Math.abs(gapAbove - gapBelow) > 2.5) {
+        errors.push(
+          `Divider at y=${dy} compartment labels asymmetric/tight (gapAbove=${gapAbove.toFixed(1)}, gapBelow=${gapBelow.toFixed(1)})`,
+        )
+      }
     }
   }
 
@@ -448,7 +484,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     // Arrowhead / T-bar marker box MUST sit in open air — never masked behind any label or gene caption.
     if (e.pts.length >= 2) {
       const tip = e.pts[e.pts.length - 1]
-      const mBox = { x: tip[0] - 6, y: tip[1] - 6, w: 12, h: 12 }
+      const mBox = { x: tip[0] - 3.5, y: tip[1] - 3.5, w: 7, h: 7 }
       for (const lb of labelBoxes) {
         if (
           mBox.x < lb.x + lb.w &&

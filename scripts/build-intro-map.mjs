@@ -276,11 +276,19 @@ export async function buildIntroMapFromStudioDocument(
       const midY = Math.round(Number(d.y) + Number(d.height) / 2)
       const stroke = d.color && d.color.toLowerCase() !== "#cbd5e1" ? d.color : "#94a3b8"
       const isDouble = Number(d.height) >= 18 || /nuclear/i.test(d.label || "")
-      if (isDouble) {
-        return `    <line x1="${x1}" y1="${midY - 2}" x2="${x2}" y2="${midY - 2}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 5"/>
-    <line x1="${x1}" y1="${midY + 2}" x2="${x2}" y2="${midY + 2}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 5"/>`
+      const step = 9
+      const dots = []
+      for (let cx = x1 + step / 2; cx < x2 - 2; cx += step) {
+        if (isDouble) {
+          dots.push(
+            `<circle cx="${cx}" cy="${midY - 3.4}" r="1.65" fill="${stroke}"/>`,
+            `<circle cx="${cx}" cy="${midY + 3.4}" r="1.65" fill="${stroke}"/>`,
+          )
+        } else {
+          dots.push(`<circle cx="${cx}" cy="${midY}" r="1.9" fill="${stroke}"/>`)
+        }
       }
-      return `    <line x1="${x1}" y1="${midY}" x2="${x2}" y2="${midY}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 5"/>`
+      return `    <g class="im-membrane" data-membrane-y="${midY}" data-membrane-double="${isDouble}">${dots.join("")}</g>`
     })
     .join("\n")
 
