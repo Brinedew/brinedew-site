@@ -85,6 +85,22 @@ function createStaticServer(publicDir) {
   })
 }
 
+async function scrollToTopAndSettle(page) {
+  await page.evaluate(async () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 2000)),
+      ])
+    }
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+  })
+  await page.waitForFunction(() => window.scrollY === 0, { timeout: 3000 }).catch(() => {})
+  await page.waitForTimeout(150)
+}
+
 async function setTheme(page, mode) {
   await page.evaluate((m) => {
     document.documentElement.setAttribute("saved-theme", m)
@@ -92,6 +108,49 @@ async function setTheme(page, mode) {
     document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: m } }))
   }, mode)
   await page.waitForTimeout(450)
+}
+
+/** Capture SVG geometry/transforms/text and canvas pixels within a Vega figure for interaction checks. */
+async function captureVegaVisualState(figLoc, page) {
+  const root = (await figLoc.count()) > 0 ? figLoc : page.locator("body")
+  return root.evaluate((el) => {
+    const embeds = [...el.querySelectorAll(".vega-embed")]
+    const scope = embeds.length > 0 ? embeds : [el]
+    const svgTokens = scope.flatMap((embed) =>
+      [...embed.querySelectorAll("path, circle, rect, line, text, g[transform]")].map((node) => {
+        const tag = node.tagName.toLowerCase()
+        if (tag === "text") {
+          return `${tag}:${node.getAttribute("transform") || ""}:${node.getAttribute("x") || ""},${node.getAttribute("y") || ""}:${node.textContent || ""}`
+        }
+        return [
+          tag,
+          node.getAttribute("transform") || "",
+          node.getAttribute("d") || "",
+          node.getAttribute("x") || "",
+          node.getAttribute("y") || "",
+          node.getAttribute("cx") || "",
+          node.getAttribute("cy") || "",
+          node.getAttribute("r") || "",
+          node.getAttribute("width") || "",
+          node.getAttribute("height") || "",
+          node.getAttribute("x1") || "",
+          node.getAttribute("y1") || "",
+          node.getAttribute("x2") || "",
+          node.getAttribute("y2") || "",
+        ].join("|")
+      }),
+    )
+    const canvasTokens = scope.flatMap((embed) =>
+      [...embed.querySelectorAll("canvas")].map((c) => {
+        try {
+          return c.toDataURL()
+        } catch {
+          return `${c.width}x${c.height}`
+        }
+      }),
+    )
+    return JSON.stringify({ svgTokens, canvasTokens })
+  })
 }
 
 async function main() {
@@ -162,7 +221,10 @@ async function main() {
     const chartCount = await chartFigs.count()
     if (chartCount > 0) {
       for (let i = 0; i < chartCount; i += 1) {
-        await chartFigs.nth(i).scrollIntoViewIfNeeded()
+        const chartFig = chartFigs.nth(i)
+        if (await chartFig.isVisible()) {
+          await chartFig.scrollIntoViewIfNeeded()
+        }
       }
       await page.waitForSelector(
         ".vega-chart svg, .vega-embed svg, .vega-chart canvas, .vega-embed canvas",
@@ -173,16 +235,162 @@ async function main() {
       await page.waitForTimeout(600)
     }
 
-    await page.evaluate(() => window.scrollTo(0, 0))
-    await page.waitForTimeout(250)
+    // Force lazy-loaded body images outside collapsed callouts to load before diagnostics.
+    await page.evaluate(async () => {
+      const imgs = [...document.querySelectorAll("article img")]
+      for (const img of imgs) {
+        if (img.closest(".callout.is-collapsed")) continue
+        img.loading = "eager"
+        img.scrollIntoView({ behavior: "instant", block: "center" })
+        if (!img.complete) {
+          await new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true })
+            img.addEventListener("error", resolve, { once: true })
+            setTimeout(resolve, 4000)
+          })
+        }
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    })
+    await scrollToTopAndSettle(page)
 
-    const diagLight = await page.evaluate(() => {
-      const imgs = [...document.querySelectorAll("article img")].map((img) => ({
-        src: img.getAttribute("src"),
-        ok: img.complete && img.naturalWidth > 0,
-        w: img.naturalWidth,
-        h: img.naturalHeight,
-      }))
+    const diagLight = await page.evaluate(async () => {
+      const imgs = [...document.querySelectorAll("article img")].map((img) => {
+        const rect = img.getBoundingClientRect()
+        const container = img.closest("figure, .callout, article") || img.parentElement
+        const containerRect = container ? container.getBoundingClientRect() : rect
+        const visible = rect.width > 0 && rect.height > 0
+        const collapsed_drawer = Boolean(img.closest(".callout.is-collapsed"))
+        const clipped =
+          visible &&
+          (rect.left < containerRect.left - 2 ||
+            rect.right > containerRect.right + 2 ||
+            img.scrollWidth > img.clientWidth + 2)
+        return {
+          src: img.getAttribute("src"),
+          ok: img.complete && img.naturalWidth > 0,
+          w: img.naturalWidth,
+          h: img.naturalHeight,
+          renderedW: Math.round(rect.width),
+          renderedH: Math.round(rect.height),
+          clipped,
+          collapsed_drawer,
+        }
+      })
+
+      // Check standalone .svg files loaded via visible <img> for `currentColor`, which falls back to #000 in dark mode
+      const svgCurrentColorImgs = []
+      for (const imgEl of document.querySelectorAll("article img")) {
+        if (imgEl.closest(".callout.is-collapsed")) continue
+        const rawSrc = imgEl.getAttribute("src") || ""
+        const cleanSrc = rawSrc.split(/[?#]/)[0].toLowerCase()
+        if (!cleanSrc.endsWith(".svg")) continue
+        try {
+          const resp = await fetch(imgEl.currentSrc || imgEl.src)
+          if (resp.ok) {
+            const svgText = await resp.text()
+            if (/\bcurrentColor\b/i.test(svgText)) {
+              svgCurrentColorImgs.push(rawSrc)
+            }
+          }
+        } catch {
+          // Ignore fetch failures; brokenImages already reports failed loads
+        }
+      }
+
+      // Inspect raw Vega-Lite specs in the built HTML for `row`/`column` nested inside a `layer` spec without `facet`
+      const vegaInvalidFacetSpecs = []
+      try {
+        const htmlResp = await fetch(location.href)
+        if (htmlResp.ok) {
+          const doc = new DOMParser().parseFromString(await htmlResp.text(), "text/html")
+          const blocks = [...doc.querySelectorAll('code[data-language="vega-lite"]')]
+          const findBadLayerFacet = (node) => {
+            if (!node || typeof node !== "object") return false
+            if (Array.isArray(node)) return node.some(findBadLayerFacet)
+            if (
+              Array.isArray(node.layer) &&
+              node.encoding &&
+              typeof node.encoding === "object" &&
+              ("row" in node.encoding || "column" in node.encoding) &&
+              !("facet" in node)
+            ) {
+              return true
+            }
+            return Object.values(node).some(findBadLayerFacet)
+          }
+          blocks.forEach((code, idx) => {
+            try {
+              const spec = JSON.parse(code.textContent || "")
+              if (findBadLayerFacet(spec)) {
+                vegaInvalidFacetSpecs.push(idx)
+              }
+            } catch {
+              // Ignore unparseable spec blocks
+            }
+          })
+        }
+      } catch {
+        // Ignore raw HTML fetch issues
+      }
+
+      // Inspect rendered Vega-Lite SVGs for marks extending outside plot/SVG bounds and colliding data labels
+      const vegaOverflows = []
+      const vegaLabelCollisions = []
+      ;[...document.querySelectorAll("article .vega-embed svg")].forEach((svg, idx) => {
+        const svgRect = svg.getBoundingClientRect()
+        if (svgRect.width <= 0 || svgRect.height <= 0) return
+        const frames = [...svg.querySelectorAll("g.mark-group.role-frame > path.background")]
+        const frameRect = frames.length === 1 ? frames[0].getBoundingClientRect() : svgRect
+        const hAxisLines =
+          frames.length === 1
+            ? [...svg.querySelectorAll("g.role-axis-domain line, g.role-axis-domain path")]
+                .map((ln) => ln.getBoundingClientRect())
+                .filter((r) => r.width > 20 && r.height <= 4)
+            : []
+        const hAxisRect = hAxisLines.length === 1 ? hAxisLines[0] : null
+
+        const markShapes = [
+          ...svg.querySelectorAll(
+            "g.mark-rect.role-mark path, g.mark-rect.role-mark rect, g.mark-area.role-mark path, g.mark-symbol.role-mark path",
+          ),
+        ]
+        let overflowed = false
+        for (const el of markShapes) {
+          const r = el.getBoundingClientRect()
+          if (r.width <= 0 && r.height <= 0) continue
+          if (
+            r.left < Math.min(frameRect.left, svgRect.left) - 4 ||
+            r.right > Math.max(frameRect.right, svgRect.right) + 4 ||
+            (hAxisRect && (r.right > hAxisRect.right + 4 || r.left < hAxisRect.left - 4)) ||
+            r.top < svgRect.top - 4 ||
+            r.bottom > svgRect.bottom + 4
+          ) {
+            overflowed = true
+            break
+          }
+        }
+        if (overflowed) vegaOverflows.push(idx)
+
+        const labelRects = [...svg.querySelectorAll("g.mark-text.role-mark text")]
+          .map((t) => ({ text: (t.textContent || "").trim(), rect: t.getBoundingClientRect() }))
+          .filter((item) => item.text && item.rect.width > 0 && item.rect.height > 0)
+        let collided = false
+        for (let a = 0; a < labelRects.length && !collided; a += 1) {
+          for (let b = a + 1; b < labelRects.length; b += 1) {
+            const r1 = labelRects[a].rect
+            const r2 = labelRects[b].rect
+            const overlapW = Math.min(r1.right, r2.right) - Math.max(r1.left, r2.left)
+            const overlapH = Math.min(r1.bottom, r2.bottom) - Math.max(r1.top, r2.top)
+            if (overlapW > 6 && overlapH > 4) {
+              collided = true
+              break
+            }
+          }
+        }
+        if (collided) vegaLabelCollisions.push(idx)
+      })
+
       const katexCount = document.querySelectorAll(".katex").length
       const katexErrors = [...document.querySelectorAll(".katex-error")].map((e) => e.textContent)
       const articleText = document.querySelector("article")?.textContent || ""
@@ -196,7 +404,7 @@ async function main() {
       ]
       const vegaCount = document.querySelectorAll(".vega-embed").length
       const nonVegaImgCount = document.querySelectorAll(
-        "article img, article figure:not(.vega-figure) svg, article object[type='image/svg+xml']",
+        "article img, article figure:not(.vega-figure):not([data-rehype-pretty-code-figure]) svg, article object[type='image/svg+xml']",
       ).length
       const tableMetrics = [...document.querySelectorAll("article table")].map((t, idx) => {
         const container = t.closest(".table-container") || t.parentElement
@@ -216,6 +424,10 @@ async function main() {
       const hScroll = document.documentElement.scrollWidth > document.documentElement.clientWidth
       const bindings = [...document.querySelectorAll(".vega-bindings input[type='range']")].map(
         (el) => ({
+          name:
+            el.getAttribute("name") ||
+            el.closest(".vega-bind")?.querySelector(".vega-bind-name")?.textContent?.trim() ||
+            "",
           val: el.value,
           min: el.min,
           max: el.max,
@@ -225,6 +437,10 @@ async function main() {
         title: document.title,
         imgs,
         brokenImages: imgs.filter((i) => !i.ok).length,
+        svgCurrentColorImgs,
+        vegaInvalidFacetSpecs,
+        vegaOverflows,
+        vegaLabelCollisions,
         katexCount,
         katexErrors,
         rawLatexMatches,
@@ -240,22 +456,63 @@ async function main() {
       }
     })
 
+    // Remove stale figure/chart PNGs from previous runs so reordered/renumbered figures never leave ghosts
+    for (const fname of fs.readdirSync(outDir)) {
+      if (
+        /^(?:figure_\d+_(?:light|dark)|chart(?:_\d+)?_(?:light|dark)|chart_slider(?:_\d+_(?:min|max))?|chart_select|top_(?:light|dark)|table_light|mobile)\.png$/.test(
+          fname,
+        )
+      ) {
+        fs.unlinkSync(path.join(outDir, fname))
+      }
+    }
+
+    await scrollToTopAndSettle(page)
     const topLightPath = path.join(outDir, "top_light.png")
     await page.screenshot({ path: topLightPath })
     screenshots.push(topLightPath)
 
-    // Capture embedded non-Vega figures / images / SVG objects in light and dark mode
-    const embeddedFigures = page.locator(
-      "article figure:not(.vega-figure), article p > img, article object[type='image/svg+xml']",
+    // Capture visible embedded figures / charts / SVG objects in true document order so
+    // non-Vega `figure_<N>_*.png` filenames match the article's actual Figure 1..N numbering
+    // even when interactive `.vega-figure` charts (`chart_*.png`) appear in between.
+    const orderedFigures = page.locator(
+      "article figure.vega-figure, article figure:not(.vega-figure):not([data-rehype-pretty-code-figure]):not(.callout.is-collapsed figure), article p > img:not(.callout.is-collapsed img), article object[type='image/svg+xml']",
     )
-    const figCount = Math.min(await embeddedFigures.count(), 4)
-    for (let i = 0; i < figCount; i += 1) {
-      const fig = embeddedFigures.nth(i)
+    const rawFigCount = await orderedFigures.count()
+    const visibleNonVega = []
+    const figureMap = []
+    let docFigNumber = 0
+    let vegaOrdinal = 0
+    for (let i = 0; i < rawFigCount && docFigNumber < 16; i += 1) {
+      const fig = orderedFigures.nth(i)
+      if (!(await fig.isVisible())) continue
+      docFigNumber += 1
+      const isVega = await fig.evaluate((el) => el.classList.contains("vega-figure"))
+      if (isVega) {
+        vegaOrdinal += 1
+        const chartLightName =
+          vegaOrdinal === 1 ? "chart_light.png" : `chart_${vegaOrdinal}_light.png`
+        const chartDarkName = vegaOrdinal === 1 ? "chart_dark.png" : `chart_${vegaOrdinal}_dark.png`
+        figureMap.push({
+          figureNumber: docFigNumber,
+          kind: "vega-chart",
+          light: path.join(outDir, chartLightName),
+          dark: path.join(outDir, chartDarkName),
+        })
+        continue
+      }
       await fig.scrollIntoViewIfNeeded()
       await page.waitForTimeout(250)
-      const figLightPath = path.join(outDir, `figure_${i + 1}_light.png`)
+      const figLightPath = path.join(outDir, `figure_${docFigNumber}_light.png`)
       await fig.screenshot({ path: figLightPath })
       screenshots.push(figLightPath)
+      visibleNonVega.push({ index: i, figureNumber: docFigNumber })
+      figureMap.push({
+        figureNumber: docFigNumber,
+        kind: "figure",
+        light: figLightPath,
+        dark: path.join(outDir, `figure_${docFigNumber}_dark.png`),
+      })
     }
 
     // Capture the largest data/conversion table container on the page (if present)
@@ -277,11 +534,13 @@ async function main() {
         return bestIdx
       })
       const mainTable = tables.nth(largestTableIdx)
-      await mainTable.scrollIntoViewIfNeeded()
-      await page.waitForTimeout(250)
-      const tableLightPath = path.join(outDir, "table_light.png")
-      await mainTable.screenshot({ path: tableLightPath })
-      screenshots.push(tableLightPath)
+      if (await mainTable.isVisible()) {
+        await mainTable.scrollIntoViewIfNeeded()
+        await page.waitForTimeout(250)
+        const tableLightPath = path.join(outDir, "table_light.png")
+        await mainTable.screenshot({ path: tableLightPath })
+        screenshots.push(tableLightPath)
+      }
     }
 
     const sliderChecks = []
@@ -291,6 +550,7 @@ async function main() {
       const vegaFigCount = Math.min(await vegaFigs.count(), 8)
       for (let i = 0; i < vegaFigCount; i += 1) {
         const chartBox = vegaFigs.nth(i)
+        if (!(await chartBox.isVisible())) continue
         await chartBox.scrollIntoViewIfNeeded()
         await page.waitForTimeout(300)
         const chartLightName = i === 0 ? "chart_light.png" : `chart_${i + 1}_light.png`
@@ -302,6 +562,7 @@ async function main() {
       await setTheme(page, "dark")
       for (let i = 0; i < vegaFigCount; i += 1) {
         const chartBox = vegaFigs.nth(i)
+        if (!(await chartBox.isVisible())) continue
         await chartBox.scrollIntoViewIfNeeded()
         await page.waitForTimeout(300)
         const chartDarkName = i === 0 ? "chart_dark.png" : `chart_${i + 1}_dark.png`
@@ -310,68 +571,98 @@ async function main() {
         screenshots.push(chartDarkPath)
       }
 
-      for (let i = 0; i < figCount; i += 1) {
-        const fig = embeddedFigures.nth(i)
+      for (const entry of visibleNonVega) {
+        const fig = orderedFigures.nth(entry.index)
+        if (!(await fig.isVisible())) continue
         await fig.scrollIntoViewIfNeeded()
         await page.waitForTimeout(250)
-        const figDarkPath = path.join(outDir, `figure_${i + 1}_dark.png`)
+        const figDarkPath = path.join(outDir, `figure_${entry.figureNumber}_dark.png`)
         await fig.screenshot({ path: figDarkPath })
         screenshots.push(figDarkPath)
       }
 
       await setTheme(page, "light")
-      const firstSlider = page.locator(".vega-bindings input[type='range']").first()
-      if ((await firstSlider.count()) > 0) {
-        const sliderFig = firstSlider
+      const rangeSliders = page.locator(".vega-bindings input[type='range']")
+      const sliderCount = Math.min(await rangeSliders.count(), 8)
+      let wrotePrimarySliderPng = false
+      for (let sIdx = 0; sIdx < sliderCount; sIdx += 1) {
+        const sliderLoc = rangeSliders.nth(sIdx)
+        const sliderFig = sliderLoc
           .locator("xpath=ancestor::figure[contains(@class,'vega-figure')]")
           .first()
-        const beforePaths = await page.evaluate(() =>
-          [...document.querySelectorAll(".vega-embed path")].map((p) => p.getAttribute("d") || ""),
-        )
-        await page.evaluate(() => {
-          const inp = document.querySelector(".vega-bindings input[type='range']")
-          if (!inp) return
-          const target = Number(inp.max) > Number(inp.value) ? inp.max : inp.min
-          inp.value = String(target)
-          inp.dispatchEvent(new Event("input", { bubbles: true }))
-          inp.dispatchEvent(new Event("change", { bubbles: true }))
-        })
-        await page.waitForTimeout(400)
-        const afterPaths = await page.evaluate(() =>
-          [...document.querySelectorAll(".vega-embed path")].map((p) => p.getAttribute("d") || ""),
-        )
-        sliderChecks.push({ changed: JSON.stringify(beforePaths) !== JSON.stringify(afterPaths) })
-        const sliderPath = path.join(outDir, "chart_slider.png")
-        await ((await sliderFig.count()) > 0 ? sliderFig : vegaFigs.first()).screenshot({
-          path: sliderPath,
-        })
-        screenshots.push(sliderPath)
+        const meta = await sliderLoc.evaluate((el) => ({
+          name:
+            el.getAttribute("name") ||
+            el.closest(".vega-bind")?.querySelector(".vega-bind-name")?.textContent?.trim() ||
+            "",
+          initial: el.value,
+          min: el.min,
+          max: el.max,
+        }))
+        const beforeState = await captureVegaVisualState(sliderFig, page)
+        const extremes = []
+        if (meta.min !== "" && meta.min !== meta.initial) {
+          extremes.push({ extreme: "min", target: meta.min })
+        }
+        if (meta.max !== "" && meta.max !== meta.initial) {
+          extremes.push({ extreme: "max", target: meta.max })
+        }
+        if (extremes.length === 0 && meta.max !== "") {
+          extremes.push({ extreme: "max", target: meta.max })
+        }
+        for (const { extreme, target } of extremes) {
+          await sliderLoc.evaluate((el, val) => {
+            el.value = String(val)
+            el.dispatchEvent(new Event("input", { bubbles: true }))
+            el.dispatchEvent(new Event("change", { bubbles: true }))
+          }, target)
+          await page.waitForTimeout(400)
+          const afterState = await captureVegaVisualState(sliderFig, page)
+          const fname = !wrotePrimarySliderPng
+            ? "chart_slider.png"
+            : `chart_slider_${sIdx + 1}_${extreme}.png`
+          wrotePrimarySliderPng = true
+          const sliderPath = path.join(outDir, fname)
+          await ((await sliderFig.count()) > 0 ? sliderFig : vegaFigs.first()).screenshot({
+            path: sliderPath,
+          })
+          screenshots.push(sliderPath)
+          sliderChecks.push({
+            index: sIdx,
+            name: meta.name,
+            extreme,
+            value: target,
+            changed: beforeState !== afterState,
+            screenshot: sliderPath,
+          })
+        }
+        // Reset slider to initial value so subsequent sliders sweep independently
+        await sliderLoc.evaluate((el, val) => {
+          el.value = String(val)
+          el.dispatchEvent(new Event("input", { bubbles: true }))
+          el.dispatchEvent(new Event("change", { bubbles: true }))
+        }, meta.initial)
+        await page.waitForTimeout(250)
       }
 
       const firstSelect = page.locator(".vega-bindings select").first()
       if ((await firstSelect.count()) > 0) {
+        const currentVal = await firstSelect.inputValue()
         const optVals = await firstSelect
           .locator("option")
           .evaluateAll((opts) => opts.map((o) => o.value))
-        if (optVals.length > 1) {
+        const targetVal = optVals.find((v) => v !== currentVal)
+        if (targetVal !== undefined) {
           const selectFig = firstSelect
             .locator("xpath=ancestor::figure[contains(@class,'vega-figure')]")
             .first()
-          const beforePaths = await page.evaluate(() =>
-            [...document.querySelectorAll(".vega-embed path")].map(
-              (p) => p.getAttribute("d") || "",
-            ),
-          )
-          await firstSelect.selectOption(optVals[1])
+          const beforeState = await captureVegaVisualState(selectFig, page)
+          await firstSelect.selectOption(targetVal)
           await page.waitForTimeout(450)
-          const afterPaths = await page.evaluate(() =>
-            [...document.querySelectorAll(".vega-embed path")].map(
-              (p) => p.getAttribute("d") || "",
-            ),
-          )
+          const afterState = await captureVegaVisualState(selectFig, page)
           selectChecks.push({
-            selected: optVals[1],
-            changed: JSON.stringify(beforePaths) !== JSON.stringify(afterPaths),
+            selected: targetVal,
+            changed: beforeState !== afterState,
           })
           const selectPath = path.join(outDir, "chart_select.png")
           await ((await selectFig.count()) > 0 ? selectFig : vegaFigs.first()).screenshot({
@@ -382,14 +673,16 @@ async function main() {
       }
     } else {
       await setTheme(page, "dark")
+      await scrollToTopAndSettle(page)
       const topDarkPath = path.join(outDir, "top_dark.png")
       await page.screenshot({ path: topDarkPath })
       screenshots.push(topDarkPath)
-      for (let i = 0; i < figCount; i += 1) {
-        const fig = embeddedFigures.nth(i)
+      for (const entry of visibleNonVega) {
+        const fig = orderedFigures.nth(entry.index)
+        if (!(await fig.isVisible())) continue
         await fig.scrollIntoViewIfNeeded()
         await page.waitForTimeout(250)
-        const figDarkPath = path.join(outDir, `figure_${i + 1}_dark.png`)
+        const figDarkPath = path.join(outDir, `figure_${entry.figureNumber}_dark.png`)
         await fig.screenshot({ path: figDarkPath })
         screenshots.push(figDarkPath)
       }
@@ -418,14 +711,77 @@ async function main() {
     await mpage.screenshot({ path: mobilePath })
     screenshots.push(mobilePath)
 
+    const layoutWarnings = []
+    if (diagLight.brokenImages > 0) {
+      layoutWarnings.push(`${diagLight.brokenImages} broken image(s)`)
+    }
+    if (diagLight.svgCurrentColorImgs.length > 0) {
+      layoutWarnings.push(
+        `SVG <img> uses currentColor (renders black in dark mode): ${diagLight.svgCurrentColorImgs.join(", ")}`,
+      )
+    }
+    if (diagLight.vegaInvalidFacetSpecs.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite spec has row/column inside layer without facet: chart[${diagLight.vegaInvalidFacetSpecs.join(", ")}]`,
+      )
+    }
+    if (diagLight.vegaOverflows.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite mark extends outside plot/SVG bounds: chart[${diagLight.vegaOverflows.join(", ")}]`,
+      )
+    }
+    if (diagLight.vegaLabelCollisions.length > 0) {
+      layoutWarnings.push(
+        `Vega-Lite text labels collide: chart[${diagLight.vegaLabelCollisions.join(", ")}]`,
+      )
+    }
+    const clippedImgs = diagLight.imgs.filter((i) => i.clipped)
+    if (clippedImgs.length > 0) {
+      layoutWarnings.push(
+        `clipped image(s): ${clippedImgs.map((i) => `${i.src} (${i.renderedW}px/${i.w}px)`).join(", ")}`,
+      )
+    }
+    const overflowingTables = diagLight.tableMetrics.filter((t) => t.overflowsContainer)
+    if (overflowingTables.length > 0) {
+      layoutWarnings.push(
+        `table container overflow: ${overflowingTables.map((t) => `table[${t.idx}] ${t.tableW}>${t.containerW}px`).join(", ")}`,
+      )
+    }
+    if (diagLight.hScroll) {
+      layoutWarnings.push(`desktop horizontal scroll (${diagLight.scrollW}>${diagLight.clientW}px)`)
+    }
+    if (diagMobile.hScroll) {
+      layoutWarnings.push(
+        `mobile horizontal scroll (${diagMobile.scrollW}>${diagMobile.clientW}px)`,
+      )
+    }
+    if (diagLight.katexErrors.length > 0) {
+      layoutWarnings.push(`${diagLight.katexErrors.length} KaTeX error(s)`)
+    }
+    if (diagLight.rawLatexMatches.length > 0) {
+      layoutWarnings.push(`raw LaTeX in article text: ${diagLight.rawLatexMatches.join(", ")}`)
+    }
+    if (diagLight.escapedHtmlTags.length > 0) {
+      layoutWarnings.push(
+        `escaped HTML tags in article text: ${diagLight.escapedHtmlTags.join(", ")}`,
+      )
+    }
+    if (consoleErrors.length > 0 || pageErrors.length > 0 || httpErrors.length > 0) {
+      layoutWarnings.push(
+        `runtime errors (console=${consoleErrors.length}, page=${pageErrors.length}, http=${httpErrors.length})`,
+      )
+    }
+
     const report = {
       slug,
       url: targetUrl,
-      status: "ok",
+      status: layoutWarnings.length > 0 ? "warn" : "ok",
+      layoutWarnings,
       diagLight,
       diagMobile,
       sliderChecks,
       selectChecks,
+      figureMap,
       screenshots,
       consoleErrors,
       consoleWarnings,

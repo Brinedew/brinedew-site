@@ -1,0 +1,264 @@
+{
+  "article": "IMR90 ER:RAS model",
+  "slug": "imr90-er-ras-model",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Teo et al. (2019) (PMC6486482) statistical and QC errors: Fisher exact p = 1.64e-6 belongs to the Monocle2 analysis (Fig. 1C) and was misattributed to the SC3 cluster 2x2 table (16/21 vs. 11/15), whose exact two-sided Fisher p is 0.00598 (OR = 8.8, 3,645x larger); also omits Smart-Seq2 day 2 (41/96, 42.7%) and day 4 (42/96, 43.8%) QC retention rates that expose the day-7 selection cliff (41/288, 14.2% pass / 85.8% dropout).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Estrogen-receptor domain nomenclature corruption: '*ER*™' (3x) and '*ER*™2' (1x) replace superscript T/M with the U+2122 trademark symbol and graft 'TM' onto Feil et al. (1997)'s human triple mutant ER^(T2) (which has no 'M'); must use ER^TM (Danielian 1993 / Littlewood 1995) and ER^T2 (Feil 1997).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "McHugh et al. (2023) (PMC10709147) library-size and causal-hit conflation: IMR90 ER:RAS used a ~5,500-gene druggable-genome siRNA library while doxorubicin-treated IMR90 used >7,300 genes, and the siRNA screen hit COPI vesicle trafficking whereas N-myristoyltransferase inhibitors (NMTi) were subsequently tested and phenocopied COPI depletion rather than being a screen hit.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Binary 'two-state switch' and 'predictable weekly clock' ontology refuted by Chan et al. (2024) (PMC11410659) and Zhu, Chan & Narita (2025) showing ER-HRAS(G12V) spans a continuous dose-response spectrum where only supraphysiological flux drives OIS, plus Guerra et al. (2003) / Tuveson et al. (2004) showing endogenous single-allele mutant K-ras drives proliferation; must reframe as a titratable, CMV-driven overexpression perturbation typically run at saturating 100 nM 4-OHT.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S1",
+      "summary": "Half-told switch biochemistry: must pair Hsp90 chaperone restraint with 4-OHT-induced protein stabilization from an unstable unliganded baseline (Chan et al., 2024) and explain why ER is placed at the N-terminus (to preserve HRAS's C-terminal CAAX motif for farnesylation/palmitoylation and membrane anchoring).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Erased historical provenance: missing Danielian et al. (1993) on the G525R estradiol-insensitive mutation, Tarutani et al. (2003) on K14-ER:Ras reversible epidermal hyperplasia demonstrating lineage specificity, and Addgene #67844 provenance (Viola Borgdorff / David Beach lab, pLNCX2 ER:ras with CMV immediate-early promoter).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Citation and protocol inaccuracies: Young et al. (2009) 0.1% serum G0 arrest-and-release applies specifically to Fig. 2B (mTORC1/p-AKT kinetics) rather than the Fig. 2A main timecourse and introduces a basal-autophagy confounder; Parrinello et al. (2003) tested 3% vs. 20% O2 rather than 5%; 4-OHT SERM activity independently induces macroautophagy, requiring an ER^TM-only + 4-OHT control beyond matched DMSO wells; phenol-red-free DMEM precaution must be attributed to published protocols generally; and [^acosta2013] needs a calm note on the April 2026 Author Correction (noting Fig. S2c in the collapsed excerpt).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Omitted landmark applications and autophagy contrast: add a concise fourth applications subsection covering Lamin B1 / 3D chromatin reorganization (Sadaie et al., 2013; Chandra et al., 2015), TASCC (Narita et al., 2011), and cardiac glycoside senolytic screening (Guerrero et al., 2019), plus one sentence contrasting Kang et al. (2015) basal p62-mediated selective autophagy (suppressing senescence/SASP via GATA4 degradation) with Young et al. (2009), since cellular-senescence.md and senolytics.md do not cover these topics.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Stacked Comparison table and cell inaccuracies: add real inducible competitors (Tet-On RAS/BRAF/p16/p21, RAF/MEK:ER fusions such as delta-Raf-1:ER and IMR90 MEK:ER, and epithelial ER:RAS lines such as HMEC-ER:RAS and RPE1), fix the backwards 'Skips the day-1 mitotic burst' tradeoff and sloppy citations on the Therapy-induced row, and remove the ghost 'DMSO' definition from the table legend.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Timeline table and prose mismatch: align the table's final row(s) with imr90-er-ras-timeline.svg's Day 5-7 primary vs. secondary bifurcation (and update the section title/prose), introduce orphaned HMGA2 in prose, and define gamma-H2AX, HMGA2, mTORC1/2, NOTCH1, TGF-beta, IL-6, and IL-8 in the table legend.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Prose craft and bibliographic completeness gap: convert the 5 bold-lead bullets/numbered items into cohesive flowing prose moving toward the GA 82-118 words/paragraph band (from 51.6 w/para), and verify and add full bibliographic metadata and DOIs for all newly integrated references (Danielian 1993, Feil 1997, Woods 1997, Tarutani 2003, Guerra 2003, Tuveson 2004, Narita 2011, Sadaie 2013, Chandra 2015, Kang 2015, Guerrero 2019, Chan 2024, Zhu et al. 2025, Addgene #67844).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "imr90-er-ras-timeline.svg visual and mechanism defects: '.note { font-size: 11px; }' overrides inline font-size='9.5' so '+4-OHT' collides with both Day 0 and Day 1 box borders; Day 0 box omits 4-OHT protein stabilization; and hardcoded light fills (#f7f3ec / #ffffff) cause dark-mode glare.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "image-54.png replacement: replace the tiny 263x356 px Arial crop (and dark-mode white box glare) with a crisp light/dark-aware custom SVG showing N-ER(G525R)-HRAS(G12V)-CAAX domain topology and membrane signaling vs. nuclear CreER/c-MycER inset (routing through asset-gate if required).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D14",
+      "severity": "S1",
+      "summary": "image-52.png caption and dark-mode polish: add the missing micrometer scale-bar length from McHugh et al. (2023) to the caption and soften the harsh white border/header glare on pure black in dark mode.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Article scope and length suitability",
+      "decision": "Keep IMR90 ER:RAS model as a focused, compact experimental-model article (~1,700-2,900 words, comparable to Theil-Sen estimator in GA), repairing its primary-source errors, RAS-dose ontology, and missing applications without expanding into a general OIS/SASP textbook.",
+      "rejected_alternative": "Alex's framing that the article does not belong on the nomination slate or needs a burn-it-down rewrite into a general OIS primer.",
+      "rationale": "Theil-Sen estimator (1,526 words, 90 w/para) confirms focused brevity is GA-compatible; the candidate's structure is B-grade rather than AI slop, and deep SASP mechanisms already belong on sibling pages.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Originating-lab citation concentration vs. counter-paradigm balance",
+      "decision": "Do not penalize or artificially dilute primary citations to the Narita and Gil laboratories for core IMR90 ER:RAS protocol and characterization studies; balance the bibliography instead by adding counter-paradigm RAS-titration, endogenous-RAS, and competing-platform studies.",
+      "rejected_alternative": "Alex's critique treating 7/13 Narita/Gil citations as citation inbreeding to be purged.",
+      "rationale": "An article about a lab's signature standardized plasmid and cell system naturally cites its originators heavily; the real defect was omitting counter-paradigm and competing-model literature, not citing Narita/Gil.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Switch biochemistry mechanism (Hsp90 restraint + ligand stabilization)",
+      "decision": "Retain Hsp90 chaperone restraint alongside 4-OHT-induced protein stabilization (Chan et al., 2024) and N-terminal CAAX motif preservation when explaining the ER:RAS switch mechanism.",
+      "rejected_alternative": "Alex's overreach discarding Hsp90 chaperone biology wholesale as wrong or CreER plagiarism.",
+      "rationale": "Unliganded steroid-receptor LBD chimeras bind Hsp90 chaperone complexes while also remaining destabilized until 4-OHT administration (PMC11410659); the existing prose told half the mechanism rather than fabricating it.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Selective sibling delegation boundaries",
+      "decision": "Delegate deep mechanistic coverage of TASCC, GATA4, cGAS-STING, BRD4, and LINE-1 to [[sasp]], while retaining concise coverage and citations in IMR90 ER:RAS model for Lamin B1/3D chromatin reorganization (Sadaie 2013, Chandra 2015), TASCC (Narita 2011), cardiac glycoside senolytics (Guerrero 2019), and one contrasting sentence on Kang et al. (2015).",
+      "rejected_alternative": "Advocate's blanket delegation defense claiming all omitted landmarks are already canonically covered in sibling pages.",
+      "rationale": "Direct inspection showed sasp.md covers SASP mechanisms, whereas cellular-senescence.md (class C) and senolytics.md (class B) lack Lamin B1, TASCC, GATA4, cardiac glycosides, and COPI/NMTi.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Acosta et al. (2013) April 2026 Author Correction handling",
+      "decision": "Address the April 2026 Acosta et al. (2013) Author Correction (Nat Cell Biol 28:1343-1344) with a single calm parenthetical inside [^acosta2013] (acknowledging Fig. S2c appears in the collapsed excerpt) without body-prose alarmism.",
+      "rejected_alternative": "Either elevating a presentation-only correction into body-prose alarmism or omitting it from [^acosta2013] altogether.",
+      "rationale": "The correction is presentation-only with conclusions unaffected, yet Advocate erred in claiming S2c is absent from cited materials because acosta2013-html-paracrine.png explicitly quotes Fig. S2c.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "mode": "judge",
+      "article_sha256": "ce08233b2bcfa540135703516f43ff35a0b7076d9ee047d7f64b8f14bd9d95b8",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 4,
+      "s1_count": 10,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/imr90-er-ras-model/2026-12-29-GA-major-revision.md"
+    }
+  ],
+  "skill_feedback_history": [
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "Model",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Splicing a p-value from one clustering/trajectory analysis onto a neighboring 2x2 contingency table without verifying or recomputing the exact test statistic (e.g., Monocle2 p = 1.64e-6 attached to SC3 counts whose exact Fisher p is 0.00598).",
+      "proposed_rule": "- When a primary study reports subgroup counts (such as a 2x2 cluster table) beside a p-value, verify which exact analysis owns that p-value and recompute the two-sided Fisher exact or chi-square test on the reported counts before citing it."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "Comparison",
+      "source_critic": "judge",
+      "target_skill_file": "macro.md",
+      "defect_pattern": "Stacking a comparison table solely against slow or crude legacy baselines while omitting direct contemporary or inducible competitors (making the focal system win by default).",
+      "proposed_rule": "When building a comparison table for an experimental model, tool, or method, include the direct contemporary or inducible alternatives a practitioner actually weighs against it rather than comparing only against slow or crude legacy baselines."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "All",
+      "source_critic": "judge",
+      "target_skill_file": "micro.md",
+      "defect_pattern": "Wrapping ordinary ratios, reagents, cell-line names, or biological abbreviations in inline code backticks in encyclopedic prose and table legends.",
+      "proposed_rule": "Never wrap ordinary numerical ratios, reagents, cell-line names, or biological abbreviations in inline code backticks in prose or table legends; reserve code formatting for literal code, commands, file paths, or software identifiers."
+    }
+  ]
+}

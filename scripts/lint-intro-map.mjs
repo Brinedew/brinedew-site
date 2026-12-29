@@ -6,7 +6,10 @@
 //           and unmapped drive-by genes in matching wiki prose (incl. Ch 1).
 //   Warnings: originating-faction arrow color mismatch, high-bend edges (>= 3),
 //             shallow crossings (< 35 deg), label hits, unpaired dividers,
-//             and coverage between 18% and 20%.
+//             coverage between 18% and 20%, and wiki prose jargon-dump cues
+//             (first mention of a mapped gene opening its sentence, an opening
+//             cast-list preview introducing unmotivated genes, or >= 4 newly
+//             introduced mapped genes with no inline SVG break between them).
 //
 // Usage:
 //   node ./scripts/lint-intro-map.mjs [--all] [--strict] [--json] [--wiki <file>] [mapId ...]
@@ -145,6 +148,92 @@ function textBoxFromTag(tag, text) {
   const w = Math.max(20, text.length * (fsPx * 0.56 + ls))
   const left = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x
   return { x: left, y: y - fsPx * 0.85, w, h: fsPx * 1.05, text, cls, rawY: y }
+}
+
+const ROSTER_PREVIEW_RE =
+  /\b(?:two|three|four|five|six|seven|eight)\s+(?:[a-z-]+\s+){0,2}(?:proteins|regulators|actors|sensors|genes|members|components)\b[^.]*:/i
+
+export function findUnmotivatedGeneIntros(md, geneSymbols) {
+  const warnings = []
+  const uniqueGenes = [...new Set(geneSymbols)].filter(Boolean)
+  if (!uniqueGenes.length) return warnings
+  const geneRes = uniqueGenes.map((sym) => ({
+    sym,
+    re: new RegExp(`\\b${sym.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`),
+  }))
+  const seen = new Set()
+  const chMatches = [...md.matchAll(/^##\s+Chapter\s+(\d+)\b.*$/gm)]
+  for (let i = 0; i < chMatches.length; i++) {
+    const chNum = Number(chMatches[i][1])
+    if (chNum < 2) continue
+    const start = chMatches[i].index + chMatches[i][0].length
+    const seeAlsoIdx = md.indexOf("\n## See also", start)
+    const end =
+      i + 1 < chMatches.length
+        ? chMatches[i + 1].index
+        : seeAlsoIdx > start
+          ? seeAlsoIdx
+          : md.length
+    const chBody = md.slice(start, end)
+    // Check pacing density: warn if >= 4 newly introduced genes occur between consecutive SVGs.
+    const svgSegs = chBody.split(/!\[\[[^\]]+\]\]/)
+    const paceSeen = new Set(seen)
+    for (const seg of svgSegs) {
+      const segLines = seg.split(/\r?\n/).filter((l) => l.trim() && !/^#|^\|/.test(l))
+      const debutedHere = []
+      for (const l of segLines) {
+        for (const { sym, re } of geneRes) {
+          if (!paceSeen.has(sym) && re.test(l)) {
+            paceSeen.add(sym)
+            debutedHere.push(sym)
+          }
+        }
+      }
+      if (debutedHere.length >= 4) {
+        warnings.push(
+          `Wiki Ch ${chNum}: ${debutedHere.length} new genes introduced with no inline SVG break (${debutedHere.join(", ")}) — consider splitting with a mid-chapter diagram`,
+        )
+      }
+    }
+    const lines = chBody.split(/\r?\n/)
+    for (let li = 0; li < lines.length; li++) {
+      const ln = lines[li]
+      if (!ln.trim() || /^---|^#|^\s*!\[\[|^\s*\|/.test(ln)) continue
+      if (ROSTER_PREVIEW_RE.test(ln)) {
+        const probeLines = [ln]
+        for (let k = li + 1; k < lines.length && probeLines.length < 3; k++) {
+          if (!lines[k].trim()) continue
+          if (/^\s*(?:[-*]|\d+\.)\s+/.test(lines[k])) probeLines.push(lines[k])
+          else break
+        }
+        const probe = probeLines.join(" ")
+        const unseen = geneRes.filter(({ sym, re }) => !seen.has(sym) && re.test(probe))
+        if (unseen.length) {
+          const preview = ln.replace(/\*\*/g, "").trim().slice(0, 80)
+          warnings.push(
+            `Wiki Ch ${chNum}: cast-list preview introduces unmotivated gene(s) (${unseen.map((g) => g.sym).join(", ")}) — double-check for an infodump: "${preview}"`,
+          )
+        }
+      }
+      const stripped = ln.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")
+      for (const rawSent of stripped.split(/(?<=[.!?])\s+/)) {
+        const clean = rawSent.replace(/\*\*|\*/g, "").replace(/^[^A-Za-z0-9]+/, "")
+        for (const { sym, re } of geneRes) {
+          if (seen.has(sym) || !re.test(clean)) continue
+          seen.add(sym)
+          const pos = clean.search(re)
+          const before = pos > 0 ? clean.slice(0, pos).trim() : ""
+          const wordsBefore = before ? before.split(/\s+/).length : 0
+          if (wordsBefore <= 2) {
+            warnings.push(
+              `Wiki Ch ${chNum}: first appearance of ${sym} opens its sentence (word ${wordsBefore + 1}) — double-check it isn't an unmotivated jargon dump: "${clean.slice(0, 80)}"`,
+            )
+          }
+        }
+      }
+    }
+  }
+  return warnings
 }
 
 export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}) {
@@ -415,6 +504,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
         }
       }
     }
+    warnings.push(...findUnmotivatedGeneIntros(md, [...geneChapters.keys()]))
   }
 
   return {

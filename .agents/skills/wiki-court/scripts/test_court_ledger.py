@@ -234,6 +234,7 @@ VERDICT: PROMOTE
         self.assertEqual(court_ledger.CLERK_OUTPUT_SCHEMA["type"], "object")
         self.assertIn("adr_conflicts", court_ledger.CLERK_OUTPUT_SCHEMA["properties"])
         self.assertIn("suppressed_s2_notes", court_ledger.CLERK_OUTPUT_SCHEMA["properties"])
+        self.assertIn("skill_feedback_items", court_ledger.CLERK_OUTPUT_SCHEMA["properties"])
 
         ledger = court_ledger.new_ledger("Sample", "sample", "GA")
         clerk_payload = {
@@ -265,6 +266,15 @@ VERDICT: PROMOTE
             ],
             "suppressed_s2_notes": ["Tighten legend font spacing on mobile."],
             "deadband_note": "",
+            "skill_feedback_items": [
+                {
+                    "archetype": "Mechanism",
+                    "source_critic": "alex",
+                    "defect_pattern": "Range-restricted subgroup correlation",
+                    "target_skill_file": "meso.md",
+                    "proposed_rule": "Never cite threshold-truncated correlations without noting range restriction.",
+                }
+            ],
         }
         updated = court_ledger.apply_ledger_update(
             ledger,
@@ -276,6 +286,9 @@ VERDICT: PROMOTE
             ruling_rel_path="r1.md",
         )
         self.assertEqual(updated["round_history"][-1]["adr_conflict_ids"], ["ADR0"])
+        self.assertEqual(len(updated["skill_feedback_history"]), 1)
+        self.assertEqual(updated["skill_feedback_history"][0]["archetype"], "Mechanism")
+        self.assertEqual(updated["skill_feedback_history"][0]["source_critic"], "alex")
 
         docket_md = court_ledger.format_clerk_docket_markdown(
             updated, clerk_payload, "MAJOR_REVISION"
@@ -285,6 +298,9 @@ VERDICT: PROMOTE
         self.assertIn("ADR0", docket_md)
         self.assertIn("Non-Blocking `S2` Nits Parked", docket_md)
         self.assertIn("Tighten legend font spacing on mobile.", docket_md)
+        self.assertIn("### Writing-Skill Feedback (For Phase 5)", docket_md)
+        self.assertIn("`meso.md`", docket_md)
+        self.assertIn("Range-restricted subgroup correlation", docket_md)
 
 
 if __name__ == "__main__":

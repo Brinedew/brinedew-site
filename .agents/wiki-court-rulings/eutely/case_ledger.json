@@ -1,0 +1,235 @@
+{
+  "article": "Eutely",
+  "slug": "eutely",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Fix lead opening four sentences: remove the false claim that mammals have indeterminate growth (contradicting `[[Indeterminate growth]]`) and reconcile the claim that somatic division ceases after embryogenesis with post-hatching larval/juvenile additions in *C. elegans* (42%–46%) and *Oikopleura dioica* (6.6-fold trunk expansion and slow gut division).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Disentangle the three separable traits conflated under eutely (low adult cell-number CV < 5%, post-developmental mitotic arrest with hypertrophy/endoreduplication, and invariant cleavage lineage), state an explicit operational boundary separating feeding-gut turnover (*O. dioica*) from molt-linked whole-body storage-cell proliferation (*Hypsibius exemplaris*), and move tissue-level constancy (*Hirudo*, *Arabidopsis*) out of the Taxonomic group table into prose.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Fix *C. elegans* embryonic-to-adult somatic arithmetic: separate total hatched L1 nuclei (558 hermaphrodite, 560 male) from somatic L1 nuclei excluding primordial germ cells Z2/Z3 (556 hermaphrodite, 558 male) so `556 + 403 = 959`, and correct male post-embryonic additions to `473` net somatic nuclei (45.9% of 1,031) rather than `403`.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Fix *Oikopleura dioica* hatched-larva trunk cell count digit transposition from `501` to `510` at 3 hpf (per Nishida et al. 2021).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Fix misattributed citations and conceptual wikilink: remove `[^alicea2016]` from the `200–300` cell MCT commitment claim (Alicea & Gordon 2016 analyze `180–300`/`200–400` minutes post-fertilization, not cells); replace `[[Cell lineage recorders|Lineage tracing]]` (barcode/mutation recorders, not live DIC microscopy) with accurate microscopy phrasing; and stop attributing Brinedew's house label \"clonal governance\" to Nelson & Masel (2017) while defining competition strength `α` in plain English and linking `[[Cell competition]]`.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S0",
+      "summary": "Repair Flemming et al. (2000) reporting and add the omitted Woodruff et al. (2018) refutation: clarify that Flemming et al. scored unilateral (one-side) hypodermal nuclei (vs. 139 total `hyp7` nuclei), distinguish Table 1 (`64.6` nuclei, `10.7C`) from Table 2 mutant controls (`76.3` nuclei, `9.5C`), note log-log scaling and dispersion (`O. myriophila` ratio-of-means `14.92` vs. `16.6C`), and incorporate Woodruff et al. (2018) showing *Caenorhabditis inopinata* evolves larger body size via cell enlargement without higher hypodermal ploidy or cell count.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S0",
+      "summary": "Add an `Evolutionary origins and life-history constraints` synthesis section covering rapid development/short generation time, miniaturization toward biophysical cell-size floors, developmental precision and genome streamlining, and ectothermic body-size/temperature plasticity constraints.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Correct Azevedo & Leroi (2001) statistical framing: disclose that 60% of the 2,177 estimates derive from four non-eutelic model species (`Drosophila`, rat, mouse, human) and clarify that log-log `R² = 98.2%` largely reflects spanning 9–10 orders of magnitude in mean $M$, whereas the meaningful result is the Taylor exponent $b \\approx 2$ (scale-invariant CV, matched by ~2% stochastic division-error branching).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Temper the tardigrade `20 mM` hydroxyurea causality overclaim (`96% ± 4%` molting fatalities reflect systemic replication-stress toxicity rather than isolated causal proof of storage-cell mitosis) and cite Gross, Bährle & Mayer (2018) on adult midgut turnover in *H. dujardini*.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Update taxonomy, comparative table, and history: replace junior synonym `Eorhynchus` with *Neoechinorhynchus*, place Acanthocephala inside Syndermata (Rotifera) noting amitotic nuclear fragmentation outside Eoacanthocephala, credit Richard Goldschmidt (1908–1910) for *Ascaris lumbricoides*'s 162 invariant cephalic neurons, add Dicyemida and Gastrotricha (Chaetonotida, including Wallnoefer et al. 2026), expand history with Martini (1909 *Eutelie* coinage on appendicularians; 1912 ~959 *Epiphanes/Hydatina* nuclei) and Shull (1918), and rewrite Table 1 cleanly (removing `Tissue-level constancy` row, separating growth mode from eutely status, replacing `72 -> 281` and undefined `HU`).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Fix Figure 3 Vega-Lite chart and caption: encode `adult_growth_pct` on a genuine color scale or remove `\"and darker\"` from the caption, add a visible size/color legend, add the log-log regression line with `r` and `P` readout, tighten the x-axis domain to eliminate empty right-side decades, and fix point-label collisions (`Pe. t.`/`Pa. ri.` on `chart_select.png`; `Pe. sp.`/`O. m.`, `R. o.`/`C. e.`, `A. m.`/`Pu. re.` and `\"X-axis cellular\\npredictor:\"` wrapping on `mobile.png`).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "Update Figure 2 caption (`eutely-epiphanes-gasiorowski2019.jpg`) to cover visible panels F–I (anterior/cerebral neuropil, longitudinal nerve cords, and posterior foot ganglion `fg` / pedal glands `pg`) alongside panels A–E, verified against the original 2019 legend.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "Remove the 204 inline monospace backtick pills on numbers, years, units, ions, and gene/protein names (applying standard *C. elegans* italics/roman nomenclature), fix HTML-scraping scars (`LIN-35Rb` -> `LIN-35/Rb`, `HLH-1MyoD` -> `HLH-1/MyoD`), label `S.E.` on McGee et al. (2011)'s `30 ± 0.6 S.E.` and `22 ± 1.9 S.E.`, and verify SD vs. SE for every `±` in Quiroga-Artigas (2024).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D14",
+      "severity": "S1",
+      "summary": "Convert all 9 bold-lead bullet catalogs into continuous encyclopedic prose and compress the 14-protein *C. elegans* wound-healing list to its comparative takeaway (syncytial repair via a 25.6 ± 2 µm s⁻¹ Ca²⁺ wave and 1–2 h actin-ring closure without mitosis).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Operational boundary for eutely and tissue-level constancy exceptions",
+      "decision": "Decompose eutely explicitly into three separable traits (low adult cell-number CV < 5%, post-developmental mitotic arrest with hypertrophy/endoreduplication, and invariant embryonic cleavage), distinguish slow feeding-gut maintenance turnover (*Oikopleura dioica*) from molt-linked whole-body storage-cell proliferation (*Hypsibius exemplaris*), and place non-eutelic focal organs (*Hirudo* ganglia, *Arabidopsis* root files) in prose rather than inside the clade table.",
+      "rejected_alternative": "Treating eutely as an undifferentiated single trait or listing tissue-level constancy as a row inside the Taxonomic group table.",
+      "rationale": "Resolves internal contradictions between the lead, prose, and comparative table without forcing incompatible traits into one taxonomy column.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Scope of *C. elegans* coverage in mechanistic genetics vs. wound healing",
+      "decision": "Retain *C. elegans* as the primary model in mechanistic cell-cycle arrest genetics while compressing adult syncytial wound healing to its comparative encyclopedic takeaway (intracellular Ca²⁺ wave and actin-ring closure without mitosis).",
+      "rejected_alternative": "Stripping *C. elegans* from mechanistic arrest genetics or retaining the 14-protein wound-healing cascade verbatim.",
+      "rationale": "*C. elegans* is the only eutelic metazoan with full pedigree and genetic arrest dissection, whereas a 14-protein *C. elegans* skin-puncture cascade is off-topic bloat for a comparative eutely article.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Comparative table scope for unassayed minor phyla",
+      "decision": "Cover well-characterized clades in the comparative table and handle genuinely unassayed minor phyla (kinorhynchs, loriciferans) in at most a single hedged sentence rather than tabular rows.",
+      "rejected_alternative": "Padding the comparative taxonomy table with unassayed minor phyla.",
+      "rationale": "Prevents inventing quantitative precision where primary proliferation or somatic cell-count assays do not exist.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Attribution of Brinedew house terminology (\"clonal governance\")",
+      "decision": "Attribute the cellular vigor/competition trade-off (`v`, `c`, `α`) to Nelson and Masel (2017) while explicitly identifying \"clonal governance\" as Brinedew's umbrella wiki label rather than Nelson & Masel's terminology.",
+      "rejected_alternative": "Attributing the phrase \"clonal governance\" directly to Nelson & Masel (2017).",
+      "rationale": "Preserves the valid `α` competition synthesis and `[[Cell competition]]` cross-link while avoiding false coinage attribution to primary authors.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Encyclopedic prose and formatting standard for Eutely",
+      "decision": "Write body prose in continuous encyclopedic paragraphs with zero bold-lead bullet catalogs, reserve monospace backticks strictly for code/literals (never numbers, years, units, ions, or genes), and follow standard *C. elegans* gene/protein italics and capitalization.",
+      "rejected_alternative": "Retaining bold-lead bullet summaries or monospace pill styling on numbers, units, and biological symbols.",
+      "rationale": "Calibrated directly against local Brinedew GA (`saturating-removal-model-of-senescence.md`: 0 backticks, 0 bold-lead bullets) and all 10 cached Wikipedia GA/FA exemplars (0/10 bold-lead bullets).",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-26",
+      "mode": "judge",
+      "article_sha256": "049a7e1b608990c316b04c429451be9469248dc29127740398d8e790144782ca",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 7,
+      "s1_count": 7,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/eutely/2026-12-26-GA-major-revision.md"
+    }
+  ]
+}

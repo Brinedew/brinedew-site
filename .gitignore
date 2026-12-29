@@ -151,3 +151,7 @@ iconoplasm-extension/.wxt-*/
 
 # Persistent local Wiki Court exemplar screenshots (keep index.json, README.md, and metrics/*.json tracked)
 .agents/wiki-court-exemplars/**/*.png
+
+# Scratch downloads & MCP plugin license notices
+.agents/tmp-pdfs/
+.licenses/

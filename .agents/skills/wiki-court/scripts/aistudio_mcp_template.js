@@ -71,13 +71,57 @@
         (ev) => {
           try {
             const data = ev.clipboardData?.getData("text/plain")
-            if (data) record(data)
+            if (data) {
+              record(data)
+              return
+            }
+            const active = document.activeElement
+            if (active && typeof active.value === "string" && active.value.length > 0) {
+              record(active.value)
+            }
           } catch {
             // ignore
           }
         },
         true,
       )
+
+      // Angular CDK CopyToClipboard uses a hidden offscreen <textarea>, calls
+      // ta.select() + document.execCommand("copy"), and reads empty clipboardData in
+      // some Chromium sandboxes. Intercept both DataTransfer.setData and execCommand("copy").
+      try {
+        if (typeof DataTransfer !== "undefined" && DataTransfer.prototype?.setData) {
+          const origSetData = DataTransfer.prototype.setData
+          DataTransfer.prototype.setData = function (format, data) {
+            if (/^text/i.test(String(format))) record(data)
+            return origSetData.apply(this, arguments)
+          }
+        }
+        const origSelect = HTMLTextAreaElement.prototype.select
+        HTMLTextAreaElement.prototype.select = function () {
+          if (typeof this.value === "string" && this.value.length > 100) {
+            window.__aistudioLastSelectedTextareaValue = this.value
+          }
+          return origSelect.apply(this, arguments)
+        }
+        const origExecCommand = document.execCommand?.bind(document)
+        if (origExecCommand) {
+          document.execCommand = function (cmd, ...rest) {
+            if (String(cmd).toLowerCase() === "copy") {
+              const active = document.activeElement
+              const cand =
+                (active && typeof active.value === "string" && active.value) ||
+                window.__aistudioLastSelectedTextareaValue ||
+                window.getSelection()?.toString() ||
+                ""
+              if (cand.length > 0) record(cand)
+            }
+            return origExecCommand(cmd, ...rest)
+          }
+        }
+      } catch {
+        // ignore fallback hook errors
+      }
     })
   }
 
@@ -147,6 +191,14 @@
     }
 
     let selectedModel = model
+    const modelMatches = (txt) => {
+      const low = (txt || "").toLowerCase()
+      if (low.includes(model.toLowerCase())) return true
+      if (/neon/i.test(model) && (low.includes("gemini-4-neon") || low.includes("gemini neon"))) {
+        return true
+      }
+      return false
+    }
     const modelControl = tab
       .locator(
         'ms-model-selector button, [aria-label*="model" i][role="button"], button:has-text("Gemini")',
@@ -155,12 +207,13 @@
     if (await modelControl.isVisible({ timeout: 2500 }).catch(() => false)) {
       const currentText = (await modelControl.innerText().catch(() => "")).trim()
       selectedModel = currentText.split("\n")[0] || model
-      if (!currentText.toLowerCase().includes(model.toLowerCase())) {
+      if (!modelMatches(currentText)) {
         await modelControl.click()
         await tab.waitForTimeout(500)
-        const option = tab
-          .getByText(new RegExp(model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"))
-          .first()
+        const optPattern = /neon/i.test(model)
+          ? /Gemini\s*(?:4\s*)?Neon|gemini-4-neon/i
+          : new RegExp(model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")
+        const option = tab.getByText(optPattern).first()
         await option.waitFor({ state: "visible", timeout: 5000 })
         await option.click()
         await tab.waitForTimeout(500)

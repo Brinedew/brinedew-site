@@ -1,0 +1,180 @@
+{
+  "article": "Senescence-associated secretory phenotype (SASP)",
+  "slug": "sasp",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Broken opening definition and ontology in lead: literally defines SASP as \"the mixture of proteins\" starting 4–7 days after DDR, excluding lipids/oxylipins (Wiley 2021), EVs/eSASP, HMGB1, post-mitotic SASP, and lineage-/phase-dependent modules (early NOTCH1/TGF-beta, PASP/CXCL14, MiDAS), and failing to distinguish chronic SASP from acute pathogen-driven inflammation.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Missing major aging scope on a vital_level 2 topic: body devotes ~35% (901 words) to tumor biology with zero coverage of inflammaging or non-neoplastic age-related diseases (osteoarthritis, atherosclerosis, organ fibrosis, adipose/metabolic dysfunction, neurodegeneration).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Missing canonical regulatory mechanisms and landmark literature: p38 MAPK, BRD4/epigenetics, HMGB1, TASCC, MiDAS, PASP/CXCL14, JAK/STAT pathway explanation (ruxolitinib cited without mechanism), Kuilman 2008, Rodier 2009, Coppé 2011, and Victorelli 2023 (miMOMP/mtDNA).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Acosta et al. (2013) range-restriction statistical fallacy: presents correlation drop from r=0.64 overall to r=0.15 above 4-fold induction without noting mechanical range restriction (bivariate normal conditioning collapses r to ~0.27–0.32 without tail decoupling); must anchor post-transcriptional control in independent perturbations (mTOR/IL-1alpha, MAPKAPK2/ZFP36L1, inflammasome cleavage).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Experimental-boundary, model, and clinical-translation gaps: Ruhland 2016 omits FASST tamoxifen-inducible p27Kip1 (non-DDR) mechanism; Lujambio 2013 drops \"in culture\" qualifier on M1 macrophage attack; Basisty 2020 overgeneralizes fibroblast-only CXCL1/MMP1/STC1 clustering, echoes \"tenfold\" without ~100-target denominator, and omits exosome/renal-epithelial negative findings (9 shared IR/RAS exosomal proteins; 20–30% renal decrease vs. fibroblast increase overlap); Interventions stub omits Grosse 2020/Reyes 2022 ablation harms, Hori 2026 vs. Wang & Demaria 2026 p16-3MR debate, and human RCT misses (UBX0101, Nambiar 2023, Farr 2024).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Catastrophic Vega-Lite chart failure and small-sample stats presentation: `row` inside `layer` encoding without top-level `facet`/`spec` collapses HaCaT and SCp2 onto one row, stacks bars past [0, 80] (~113%), collides labels into illegibility (dark text on dark teal bar; mobile right-edge overflow), and omits uncertainty on n=4–6 mice (Krtolica 2001 two-sided Fisher p=0.0619/0.0606 and wide Clopper–Pearson CIs). Remove chart (reporting exact stats in prose) or rebuild with valid `facet`/`spec` or Basisty/Tabula Sapiens heterogeneity data, verified in light/dark/mobile.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Lead SVG `sasp-biphasic-tumor-balance.svg` dark-mode invisibility and diagram errors: external `<img>` SVG uses `currentColor` (falls back to #000000 black on dark background), bottom-right chronic box contradicts itself with \"Acute therapy-induced senescence fuels relapse\" (should be \"Persistent\"), oversimplifies `p53 (restrains)`, uses unitalicized `Mcp1` instead of `Ccl2 (Mcp1)`, and leaves unexpanded acronyms (DDR, EMT, p53-WT, nu/nu).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Comparative regime table `table[0]` horizontal overflow (805>630px clips 5th outcome column in `table_light.png`), slash-stuffing, undefined acronyms (EMT, HCC, DMBA, DCA, MDSC), and unitalicized mouse genes (`Csf1, Mcp1, Cxcl1, Il15, Icam1`). Compress to 4 tight columns fitting <=630px with legend and proper gene formatting.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Prose craft and duplication: `History` (296 words) repeats papers covered in body and table (compress ~40% into an intellectual arc); 13/13 body bullets are bold-lead; `That/Those` sentence-opener tic (8/122 = 6.6%, back-to-back in Ruhland 2016); pop-science phrasing (\"enzymes that cut extracellular matrix fibers\", \"runs on molecular circuits\", \"perform normal structural tasks\", \"so liver cancer fails to form\").",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Citation, link, and typography hygiene: complete `[^jones2026]` citation (*Cell* 189(22):7212–7227.e8, doi:10.1016/j.cell.2026.08.010) and clarify 5/30 as 16.7% (printed ~16%); add missing wikilinks (`[[immune-surveillance|immune surveillance]]`, `[[Non-cell-autonomous tumor suppression]]`, `[[Post-mitotic senescence]]`, `[[saturating-removal-model-of-senescence|saturating-removal model of senescence]]`, `[[senolytics|Senolytics]]`); expand SILAC, ATM, ATR, cGAS, STING, cGAMP, MMTV-PyMT; fix superscripts (`*Nras*<sup>G12V</sup>`, `p16<sup>INK4a</sup>`, `p15<sup>INK4b</sup>`).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Senolytic clinical trial table delegation",
+      "decision": "Summarize human senolytic trial status concisely (e.g., UBX0101 Phase 2, Nambiar 2023, Farr 2024 missed primary endpoints) and delegate full clinical-trial tables to [[senolytics|Senolytics]].",
+      "rejected_alternative": "Duplicating full senolytic clinical-trial tables inside sasp.md.",
+      "rationale": "Avoids multi-page drift and preserves Brinedew graph factoring while keeping clinical claims honest.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Aging, inflammaging, and non-neoplastic disease scope",
+      "decision": "Include a dedicated synthesis section covering inflammaging and non-neoplastic age-related diseases (osteoarthritis, atherosclerosis, fibrosis, adipose/metabolic dysfunction) in sasp.md, while delegating post-mitotic cell secretomes to [[Post-mitotic senescence]] and population burden/mortality scaling to [[saturating-removal-model-of-senescence|saturating-removal model of senescence]].",
+      "rejected_alternative": "Advocate's claim that omitting non-cancer aging diseases is \"graph factoring\".",
+      "rationale": "No Inflammaging or OA/atherosclerosis/IPF SASP page exists in content/wiki, and Post-mitotic senescence explicitly covers only non-dividing cell types; SASP is a vital_level 2 aging topic.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Ontological framing of SASP",
+      "decision": "Frame SASP as a family of context-dependent secretory programs (inflammatory NF-κB/C-EBPβ, early NOTCH1/TGF-β, PASP/CXCL14, MiDAS, lipid/oxylipin, EV/eSASP) distinct from acute pathogen-driven inflammation.",
+      "rejected_alternative": "Alex's ontological nihilism declaring SASP an empty stipulative label, or Advocate's protein-only lead definition.",
+      "rationale": "Heterogeneous umbrella biology (like inflammation or autophagy) still carves real mechanisms at useful joints when lineage, phase, and module limits are stated explicitly.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Victorelli et al. (2023) miMOMP/mtDNA inclusion",
+      "decision": "Include Victorelli et al. (2023) miMOMP/mtDNA cGAS–STING signaling on its scientific merits; do not treat its 2024 Nature 625:E15 Author Correction (adding two NIH grant numbers to Acknowledgements) as a quality cloud.",
+      "rejected_alternative": "Advocate's dismissal of Victorelli et al. (2023) based on an unverified erratum citation.",
+      "rationale": "Direct check of Nature 625:E15 confirms zero changes to data, figures, or conclusions.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "mode": "judge",
+      "article_sha256": "7eb851dbb00ff5332fbf22e3cdf8f45f39956349cca67a2d9d350bc6b7577e98",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 5,
+      "s1_count": 5,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/sasp/2026-12-29-GA-major-revision.md"
+    }
+  ]
+}

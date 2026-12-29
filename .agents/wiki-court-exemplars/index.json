@@ -12,24 +12,9 @@
         "bytes": 589818
       },
       {
-        "file": "GA/ga_Enzyme_kinetics_mid.png",
-        "name": "ga_Enzyme_kinetics_mid",
-        "bytes": 146053
-      },
-      {
         "file": "GA/ga_Enzyme_kinetics_top.png",
         "name": "ga_Enzyme_kinetics_top",
         "bytes": 670664
-      },
-      {
-        "file": "GA/ga_Gene_mid.png",
-        "name": "ga_Gene_mid",
-        "bytes": 145781
-      },
-      {
-        "file": "GA/ga_Gene_top.png",
-        "name": "ga_Gene_top",
-        "bytes": 145781
       },
       {
         "file": "GA/ga_hidden_markov.png",
@@ -90,16 +75,6 @@
         "file": "GA/ga_Protein_top.png",
         "name": "ga_Protein_top",
         "bytes": 691574
-      },
-      {
-        "file": "GA/ga_Theil-Sen_estimator_mid.png",
-        "name": "ga_Theil-Sen_estimator_mid",
-        "bytes": 145607
-      },
-      {
-        "file": "GA/ga_Theil-Sen_estimator_top.png",
-        "name": "ga_Theil-Sen_estimator_top",
-        "bytes": 145607
       },
       {
         "file": "GA/ga_Theil_Sen_estimator_fig.png",
@@ -273,16 +248,6 @@
         "bytes": 435620
       },
       {
-        "file": "B/b_Hodgkin-Huxley_model_mid.png",
-        "name": "b_Hodgkin-Huxley_model_mid",
-        "bytes": 145724
-      },
-      {
-        "file": "B/b_Hodgkin-Huxley_model_top.png",
-        "name": "b_Hodgkin-Huxley_model_top",
-        "bytes": 145724
-      },
-      {
         "file": "B/b_Hodgkin_Huxley_model_fig.png",
         "name": "b_Hodgkin_Huxley_model_fig",
         "bytes": 443595
@@ -350,11 +315,6 @@
     ],
     "C": [],
     "List": [
-      {
-        "file": "List/fresh_list_life_extension.png",
-        "name": "fresh_list_life_extension",
-        "bytes": 48356
-      },
       {
         "file": "List/j_list_01_aging_processes_top.png",
         "name": "j_list_01_aging_processes_top",
@@ -478,16 +438,6 @@
         "bytes": 525722
       },
       {
-        "file": "ai-slop/ai_grok_michaelis_mid.png",
-        "name": "ai_grok_michaelis_mid",
-        "bytes": 192799
-      },
-      {
-        "file": "ai-slop/ai_grok_michaelis_top.png",
-        "name": "ai_grok_michaelis_top",
-        "bytes": 192799
-      },
-      {
         "file": "ai-slop/ai_grok_senescence_mid.png",
         "name": "ai_grok_senescence_mid",
         "bytes": 629437
@@ -546,16 +496,6 @@
         "file": "ai-slop/ai_grokipedia_timeline_table.png",
         "name": "ai_grokipedia_timeline_table",
         "bytes": 232153
-      },
-      {
-        "file": "ai-slop/fresh_ai_grokipedia_biological_age.png",
-        "name": "fresh_ai_grokipedia_biological_age",
-        "bytes": 70134
-      },
-      {
-        "file": "ai-slop/fresh_ai_grokipedia_geroprotector.png",
-        "name": "fresh_ai_grokipedia_geroprotector",
-        "bytes": 69464
       },
       {
         "file": "ai-slop/fresh_ai_grokipedia_gompertz.png",
@@ -692,35 +632,35 @@
       {
         "file": "metrics/all_30_exemplars.json",
         "name": "all_30_exemplars",
-        "bytes": 11666
+        "bytes": 11667
       },
       {
         "file": "metrics/grok_extra.json",
         "name": "grok_extra",
-        "bytes": 4339
+        "bytes": 4340
       },
       {
         "file": "metrics/judge_exemplars_report.json",
         "name": "judge_exemplars_report",
-        "bytes": 43194
+        "bytes": 41381
       },
       {
         "file": "metrics/non-technical-language-in-longevity__exemplars_report.json",
         "name": "non-technical-language-in-longevity__exemplars_report",
-        "bytes": 10927
+        "bytes": 10928
       },
       {
         "file": "metrics/saturating-removal-model-of-senescence__exemplars_report.json",
         "name": "saturating-removal-model-of-senescence__exemplars_report",
-        "bytes": 22828
+        "bytes": 22829
       },
       {
         "file": "metrics/wp_metrics.json",
         "name": "wp_metrics",
-        "bytes": 23725
+        "bytes": 23165
       }
     ]
   },
-  "total_files": 141,
-  "total_bytes": 41783118
+  "total_files": 129,
+  "total_bytes": 40186920
 }

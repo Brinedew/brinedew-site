@@ -1,0 +1,257 @@
+{
+  "article": "Cell lineage recorders",
+  "slug": "cell-lineage-recorders",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Lead ontology and scope contradiction: Sentence 1 defines a cell lineage recorder as writing permanent DNA marks across divisions inherited equally by every daughter cell, which excludes static barcodes (LARRY, Brainbow, Confetti), reversible fluctuating CpGs (Gabbutt 2022), heteroplasmic mtDNA (bottlenecks/selection), spontaneous somatic SNVs, and signal-coupled ENGRAM (Chen 2024). Also needs a crisp scope boundary explaining why post-mitotic protein assembly tickers (XRI/CytoTape) are excluded.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Taxonomy Table 1 misclassifications and broken axes: Row 4 (\"Non-DSB & ordered writers\") misclassifies CHYRON (Loveless 2021) as non-DSB when it uses Cas9 DSBs + TdT, misclassifies PEtracer (Koblan 2025) as ordered when its three parallel edit sites are edited stochastically, and lists \"base editing\" in the mechanism column without covering any base-editing recorder (such as SMALT, Liu et al. 2021) in the article. Also mislabels static delivery schedules and bundled endogenous clocks as \"write chemistries\".",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "PEtracer (Koblan 2025) primary-source inflation, cross-cohort conflation, and undefined LM: Table 2 inflates 368,722 total microenvironment cells across 18 cell types into \"tumor cells\" (filtered malignant trees contain 1,265-19,029 cells); Tumor evolution prose silently conflates Mouse 3's 175-gene MERFISH panel (145,954 cells) with Mice 1-2's 124-gene panel (1,265-19,029-cell trees); and Table 2 reports \"99.6% LM accuracy\" without defining LM anywhere or clarifying that 99.6% is control spot-decoding fidelity rather than tree reconstruction accuracy.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Polylox (Pei 2017) state-space vs empirical output error: claiming Cre recombination \"produced hundreds of thousands of blood cell barcodes\" conflates theoretical state space (>1.8M max; 611,260 within <=6 events) with empirical output (849 distinct barcodes observed in 30,000 splenic B cells, with generation probabilities skewed across >10 orders of magnitude).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Outdated human cell count and missing enucleated-cell caveat: cites 10^13 to 10^14 human cells from Salvador-Martinez (2019) instead of Sender, Fuchs & Milo (2016)'s 3.0 x 10^13 cells in a 70 kg reference male, and omits that ~89% (~84% erythrocytes, ~4.9% platelets) lack nuclear DNA entirely.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S0",
+      "summary": "DREAM Challenge (Gong 2021) distortion and post-2020 solver omission: Tree reconstruction asserts distance methods lose accuracy under heavy dropout while spotlighting Cassiopeia, omitting that distance-based DCLEAR won DREAM Subchallenges 2 and 3; also omits post-2020 solvers Startle (2023, star-homoplasy parsimony), LAML (2025, MLE under Probabilistic Mixed-type Missing [PMM] model), and LAML-Pro (2026, joint genotype/tree inference under imaging errors).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S0",
+      "summary": "Chart 1 sequential DNA Tape site-conservation violation and 2x/dead-code Vega-Lite spec: left-endpoint hazard evaluation overshoots the 60-site ceiling at mu_d = 0.20 (60.24) and slider max mu_d = 0.30 (63.44 vs exact 59.87), requiring the exact L=5 truncated-Poisson cumulative expectation difference; Vega-Lite spec also hardcodes min(0.95, 2 * mu_d) with zero prose justification for the 2x per-active-site rate and dead min(0.95, ...) code when mu_d <= 0.30.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S0",
+      "summary": "Choi et al. (2022) truncated-Poisson Fano fallacy: claims mu = 39.4, sigma^2 = 40.0 across 13 arrays (59 total sites) matches a homogeneous Poisson process; for 13 independent truncated-Poisson variables capped at 59 sites with mean 39.4, theoretical variance is compressed to 23.21-23.55 (Fano factor 0.59-0.60), so observed sigma^2 = 40.0 proves ~1.7x overdispersion from editor heterogeneity, chromatin silencing, division-count variation, and shared clonal ancestry.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S0",
+      "summary": "Missing information limits, tree-scale collision bounds, non-tree biology, and foundational natural/STR recorders: omits log2(N) = 16 bits for N=65,536 and sample-complexity theory (e.g., Wang et al. 2023); omits tree-scale homoplasy (~2,676 edits/site, ~167 independent origins/state at k=16 on a 16-division binary tree, and 94.6% pairwise collision probability at H(16)=2.84); omits biological violations (cell fusion/syncytia, tumor aneuploidy/CNV, apoptosis censoring); and omits natural V(D)J recombination + somatic hypermutation and Frumkin et al. (2005) microsatellites (STRs).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Human endogenous tracing synthesis gaps: neither the article nor its linked sibling pages cover Mitchell et al. (2022)'s 3,579 single-cell blood genomes across 10 donors (aged 0-81) and post-70 clonal diversity collapse, and the ReDeeM / Lareau et al. (2024 bioRxiv, 2025 PNAS) controversy (fragment-end single-molecule artifacts and purifying selection against m.7076A>G) is compressed into one oblique sentence.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Chart 2 dark-mode color collision and split matched pairs: in chart_2_dark.png, \"gray\" and \"brown\" dots collapse into nearly indistinguishable dark-taupe dots while the caption relies on color alone; strict descending sorting also splits matched perturbation pairs and mixes 10/32/64-target designs on one flat axis. Needs redundant shape + stroke + CVD-safe Okabe-Ito color grouped by perturbation type.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "Chart 1 x-axis domain quirk and unmarked t_50 guide: x-axis renders starting at 0 instead of 1 despite \"domain\": [1, 20] inside Layer 1 (needs \"nice\": false, \"domain\": [1, 20] on shared x encoding), and the 50%-saturation dashed homoplasy line lacks a vertical marker or dot at t_50 = -ln(2)/ln(1 - mu_d).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "Visual integration imbalance, unnumbered figures, and dark-mode white boxes: 0/4 main-body visuals are numbered or cross-referenced in prose; 3/4 body visuals come from one 2019 Drosophila simulation paper while DNA Typewriter, PEtracer, and endogenous SNV/methylation phylogenies lack body diagrams (7 PNGs sit collapsed in footnote callouts); and light-background eLife JPGs render as stark #FFFFFF rectangles in dark mode.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D14",
+      "severity": "S1",
+      "summary": "Incomparable Table 2 columns and 21 undefined abbreviations: Table 2 mixes heterogeneous metrics across studies without clearly typed columns; 20 table tokens (intBCs, CREs, DTT, gDNA, EPIC, SCs, FAP, ARI, LM, FMI, PE, scTAM-seq, PacBio, NGS, SNVs, WGS, ATAC, FISH, scRNA-seq, DSB) plus FAST in prose are undefined at first use, with DTT colliding with dithiothreitol and LM undefined anywhere.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D15",
+      "severity": "S1",
+      "summary": "Prose craft and LLM-finish defects: 12 bold-lead bullet items across three sections (vs 0/10 in cached GA/FA exemplars), choppy 16.9 words/sentence cadence (61.5% <= 18 words), monotonous year-stamped History roll call, 13 occurrences of \"stay/stays/stayed\", \"non-breaking enzymes\", tutorial/LLM phrasing (\"Picture a starting cell...\", \"narrow sweet spot\", \"Large animals defeat direct microscopy.\"), and verbatim lead-to-Target-depletion repetition.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Scope of static clonal barcode baselines",
+      "decision": "Retain static clonal barcode baselines (Brainbow, Confetti, LARRY, CellTagging) as foundational contrast systems, clearly labeled as one-time t=0 stamps rather than dynamic lineage recorders.",
+      "rejected_alternative": "Remove static barcodes from the article entirely or misclassify them as a \"write chemistry\".",
+      "rationale": "Covering static baselines is standard across Nature Reviews lineage-tracing syntheses (Baron & van Oudenaarden 2019; Wagner & Klein 2020; Sankaran et al. 2022) and anchors the contrast between t=0 clonal stamping and continuous dynamic recording.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Scope boundary for protein assembly tickers (XRI/CytoTape)",
+      "decision": "Exclude intracellular protein-ring assembly tickers (XRI, CytoTape) from the core DNA lineage-recorder taxonomy, noting briefly in scope framing that they log transcriptional/signaling history in post-mitotic cells rather than mitotic DNA genealogy.",
+      "rejected_alternative": "Expand the core lineage-recorder taxonomy to treat post-mitotic protein tickers as co-equal cell lineage recorders.",
+      "rationale": "Protein-ring tickers record temporal signaling/transcriptional history in post-mitotic cells and do not inherit single-copy nuclear marks across mitotic divisions; keeping the article focused on heritable DNA-based lineage tracing preserves ontological clarity.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Chart 1 50%-saturation homoplasy reference line",
+      "decision": "Keep the dashed 50%-saturation homoplasy reference line (m * 0.25 / k) in Chart 1 Panel 2, paired with an explicit vertical marker or dot at t_50 = -ln(2)/ln(1 - mu_d).",
+      "rejected_alternative": "Delete the 50%-saturation dashed reference line from Chart 1.",
+      "rationale": "m * (0.5)^2 / k is the exact expected homoplasy at 50% site saturation (0.9375 at default m=60, k=16); marking t_50 visually makes the threshold immediately interpretable without inspecting Vega-Lite JSON.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "ReDeeM and Lareau (2024-2025) mtDNA tracing controversy",
+      "decision": "Withhold ReDeeM as a settled human lineage milestone while explicitly covering the ReDeeM / Lareau et al. (2024 bioRxiv, 2025 PNAS) methodological controversy (fragment-end single-molecule artifacts and purifying selection against m.7076A>G in CD8+ effector memory T cells) in the endogenous mtDNA section.",
+      "rejected_alternative": "Treat ReDeeM uncritically as a settled milestone or compress the entire controversy into a single oblique sentence about m.7076A>G.",
+      "rationale": "Primary-literature audit confirms Lareau et al. (2024, 2025) undercut ReDeeM's dense mtDNA connectedness claims; readers need explicit coverage of the central methodological dispute in human endogenous tracing without treating disputed claims as settled milestones.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Direct coverage of Mitchell et al. (2022) human blood phylogenies",
+      "decision": "Synthesize Mitchell et al. (2022)'s 3,579 single-cell blood genomes across 10 donors (aged 0-81) and post-70 clonal diversity collapse directly in Cell lineage recorders rather than deferring to sibling pages.",
+      "rejected_alternative": "Omit Mitchell et al. (2022) on the assumption that linked sibling pages already cover it.",
+      "rationale": "Direct repo inspection confirmed that none of the three linked sibling pages (Clonal governance, Clonal interference, clonal-evolution) covers Mitchell et al. (2022) or the post-70 diversity collapse.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR6",
+      "round": 1,
+      "topic": "Taxonomy Table 1 classification structure",
+      "decision": "Organize Taxonomy Table 1 by recording class (static baseline, recombinase switchers, CRISPR DSB scar/insertion, nickase & base-editing, endogenous nuclear somatic, endogenous mtDNA, endogenous epigenetic clocks) with explicit columns for DNA break profile and array layout/ordering.",
+      "rejected_alternative": "Group delivery schedules (\"Static exogenous barcodes\") and bundled endogenous clocks under \"write chemistries\", or combine DSB/non-DSB/ordered/unordered properties into a single \"Non-DSB & ordered writers\" row.",
+      "rationale": "Separating recording class, DNA break profile, and array layout/ordering prevents category errors such as misclassifying Cas9-DSB CHYRON as non-DSB or unordered PEtracer as ordered, and avoids mislabeling delivery schedules as write chemistries.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-25",
+      "mode": "judge",
+      "article_sha256": "1a35bdc0b9626ff7afbf850bd46dc859a413c328a16b741d29219ffa1a0c15c9",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 9,
+      "s1_count": 6,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/cell-lineage-recorders/2026-12-25-GA-major-revision.md"
+    }
+  ]
+}

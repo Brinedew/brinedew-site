@@ -1,0 +1,224 @@
+{
+  "article": "NOTCH1 (NOTCH1)",
+  "slug": "notch1-notch1-p46531",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Figure 1 (notch1-lateral-effects.png) artwork and caption falsely label Dll1,3,4 as trans-activating ligands despite Ladi et al. (2005) showing DLL3 does not trans-activate Notch and acts as a cis-inhibitor, and lift an unattributed cartoon from uncited Tiemeijer et al. (2022); replace with bespoke accurate artwork (or corrected cis/trans schematic).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Figure 2 (notch1-ligands-activation.png) panel (C) depicts surface-immobilized ligand activation and secondary lateral propagation rather than the diffusible-factor comparison claimed in its caption, both BioRender PNGs render as stark white slabs in dark mode, and the article lacks bespoke dark-mode-friendly diagrams of NOTCH1 domain architecture (EGF 1-36, LNR A-C, HD-N/HD-C, S1/S2/S3, RAM, ANK, TAD, PEST, FBXW7) and T-ALL vs. epithelial mutation distribution.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Martincorena et al. (2018) is misstated in both table and prose: the table assigns 12%-80% to ages 20-75 while erasing the 1%-6% occupancy in the three donors under age 40, and the prose misreads the 25%-42% nine-donor cohort-mean zygosity/clonality estimation interval as a per-donor average range.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Summary table overflows its container horizontally (695 px inside 630 px, clipping the Primary source column) and mixes P(mutated) on five rows with P(truncating | mutated) on Head & neck SCC instead of reporting verified cohort prevalence from Agrawal et al. (2011) (21/120, 17.5% — verify exact eligible denominator) separately from 11/28 truncating mutations.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Therapeutic targeting stops at 2010 mouse data, omitting human clinical outcomes (semagacestat IDENTITY Phase III skin-cancer/SCC increase, brontictuzumab Phase I 71% diarrhea and 1.5 mg/kg Q3W DLT, nirogacestat Nov 27, 2023 FDA approval; omit unverified Aug 2025 EC date unless verified against EMA docs), and truncates wu2010-p4-b58-bbce660633.png mid-sentence to hide that anti-NRR1 alone induced mild goblet-cell metaplasia.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S0",
+      "summary": "Milano et al. (2004) days 1-5 crypt apoptosis time course is misattributed to both DBZ and BZ instead of BZ alone (10-100 umol/kg b.i.d.), and the structural/cleavage section cites mouse S1 motif RQRR (1651-1654) without human NOTCH1 (UniProt P46531) S1 RRRR (1661-1664) or explicit human vs. mouse S2 (A1720-V1721 vs. A1710-V1711) and S3 (G1753-V1754 vs. G1743-V1744) coordinates, while citing only NOTCH2 NRR (Gordon 2007) and omitting human NOTCH1 NRR structures (Gordon et al., 2009; PDB 3ETO, 3I08).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S0",
+      "summary": "YAML frontmatter metadata is corrupted (percent_disordered: 59 copied AlphaFold AF-P46531-F1 mean pLDDT 59.59 rather than MobiDB disorder 8.4%-15.8%, alongside persona_age: 59 and membrane_depth: 0 for a single-pass transmembrane receptor); fix both the article frontmatter and the upstream scraper pipeline.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S0",
+      "summary": "Major vital_level 2 scope omissions: add concise coverage of developmental/germline biology (embryonic lethality ~E9.5-E10.5, somitogenesis, DLL4-NOTCH1 arterial angiogenesis, vertebrate neurogenesis, AOVD1 Garg 2005, AOS5 Stittrich 2014), accurate signaling ontology (cis-inhibition instead of false physical-contact exclusivity, Fringe glycosylation, RBPJ repressor-to-activator switch driving HES/HEY, ADAM10 vs. ADAM17, FBXW7 E3 ligase), and NOTCH1-NOTCH4 paralog orientation.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S0",
+      "summary": "Cancer polarity dichotomy omits adenoid cystic carcinoma (Ferrarotto et al., 2017, JCO, 102 tumors; verify exact mutation % before tabulating), refuting the unqualified claim that epithelial NOTCH1 mutations are exclusively loss-of-function; if discussing murine 4NQO vs. DEN carcinogenesis, cite Sawangarun et al. (2018, Exp. Cell Res.) rather than Advocate's misattributed Natsuizaka (2018).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Weng et al. (2004) four-bullet subtype breakdown sums to 35/66 and silently drops 30 of 96 tumors (19 mutated) outside those six markers; replace all 7 bold-lead bullets and subtype bullet dumps with smooth integrated prose stating exact cohort coverage.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "History omits 70 years of classical Drosophila genetics (John S. Dexter 1914, Thomas Hunt Morgan 1917, Donald F. Poulson 1937 neural hyperplasia), jumps backward chronologically (2015 -> 2018 -> 2016 -> 2021 -> 2023) in paragraph 4, and duplicates later body sections.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "Fix \"# NOTCH1 (NOTCH1)\" title template collision (render as \"NOTCH1\" or \"NOTCH1 (receptor)\" while preserving aliases), lead tautology (\"gamma-secretase inhibitors inhibit\"), register whiplash (\"DNA swaps between chromosomes\" -> \"unmutated-immunoglobulin cases\" -> \"kinked 70 A helix\"), missing Rath1 gloss (rat Atoh1/Rath1), and all 42 misused inline-code backticks wrapping units and quantities.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "Add missing wikilinks to existing pages ([[cellular-senescence|Cellular senescence]], [[egf-egf-p01133|epidermal growth factor]], [[sasp|...]]), remove 10 \"et al..\" double periods, strip raw PDF whitespace inside [^weng2004], and add Tiemeijer et al. (2022) to References only if any derivative concept remains.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Vital-level 2 scope boundaries and no-phantom-page delegation",
+      "decision": "Include concise, tight paragraphs on core NOTCH1 developmental/germline biology (embryonic lethality ~E9.5-E10.5, somitogenesis, DLL4-NOTCH1 arterial angiogenesis, neurogenesis, AOVD1, AOS5), signaling ontology (cis-inhibition, Fringe glycosylation, RBPJ/HES-HEY repressor relay, ADAM10 vs. ADAM17, FBXW7), NOTCH1-4 paralog orientation, and activating epithelial ACC directly in NOTCH1, while rejecting sprawling textbook kinetics or paralog catalogs.",
+      "rejected_alternative": "Delegating core pathway/developmental mechanics to nonexistent sibling pages (Advocate) or adding coupled Collier ODEs, cis/trans kinetic phase diagrams, cytoneme biophysics, and exhaustive multi-paralog knockout catalogs (Alex).",
+      "rationale": "No Notch signaling or Gamma-secretase inhibitor page exists in content/wiki/, so delegating core biology to nonexistent pages leaves readers without foundational context; tight prose satisfies vital_level 2 breadth without textbook bloat.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Rath1 vs. Math1/Atoh1 nomenclature fidelity",
+      "decision": "Keep Rath1 when citing Milano et al. (2004) Han Wistar rat findings, paired with a brief parenthetical gloss linking it to Atoh1/Math1 (e.g., \"Rath1, the rat homolog of Atoh1/Math1\").",
+      "rejected_alternative": "Treating Rath1 as an error or typo and deleting it from Section 5 (Alex).",
+      "rationale": "Rath1 is the valid rat homolog of Drosophila atonal matching Milano et al.'s rat model; only an explanatory gloss is needed for cross-section clarity.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Visual architecture and compact summary table layout",
+      "decision": "Replace the two borrowed BioRender cartoons with bespoke dark-mode-compatible diagrams of (a) NOTCH1 domain architecture with S1/S2/S3 sites and human/mouse coordinates and (b) T-ALL gain-of-function vs. epithelial loss-of-function mutation distribution (plus an optional corrected cis/trans schematic). Narrow the cancer/mosaicism summary table to four columns (Context, Dominant allele class, Prevalence, Functional effect) with inline footnotes so it fits inside <630 px without horizontal clipping.",
+      "rejected_alternative": "Retaining generic white-background BioRender pathway cartoons or a 5-column table with a separate Primary source column that overflows the 630 px container.",
+      "rationale": "Borrowed cartoons rendered as white slabs in dark mode, imported a DLL3 trans-activation falsehood and panel C mismatch, and omitted NOTCH1's own structure and mutation map; moving Primary source into inline footnotes prevents horizontal overflow.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "GA-grade prose craft, typography, and title formatting",
+      "decision": "Format physical units and numbers in plain text, gene symbols in italics, and Kd/IC50 with proper HTML/KaTeX subscripts (eliminating misused inline-code backticks); convert bold-lead bullet catalogs into flowing encyclopedic prose; and render the page H1 as \"NOTCH1\" (or \"NOTCH1 (receptor)\" if disambiguating) while preserving legacy aliases.",
+      "rejected_alternative": "Keeping the \"NOTCH1 (NOTCH1)\" title collision, 7 bold-lead bullets, and 42 inline-code backticks around measurements and gene names.",
+      "rationale": "Matches both local Brinedew GA (\"Saturating-removal model of senescence\") and all 10 Wikipedia GA exemplars, which use zero bold-lead bullet catalogs and zero misused inline-code spans on units/quantities.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Clinical trial horizon, cancer polarity nuance, and 4NQO citation accuracy",
+      "decision": "Extend Therapeutic targeting to human clinical outcomes (semagacestat IDENTITY skin-cancer increase, brontictuzumab Phase I 71% diarrhea/DLT, nirogacestat Nov 2023 FDA approval) and include adenoid cystic carcinoma (Ferrarotto et al., 2017) as an activating epithelial counterexample; cite Sawangarun et al. (2018, Exp. Cell Res.) rather than Advocate's misattributed \"Natsuizaka 2018\" if discussing murine 4NQO squamous carcinogenesis.",
+      "rejected_alternative": "Stopping pharmacology at 2010 mouse weight curves, claiming all epithelial NOTCH1 mutations are loss-of-function, or copying Advocate's misattributed Natsuizaka (2018) reference.",
+      "rationale": "Stopping at 2010 mouse data misleads readers on human GI and cutaneous-SCC risks, omitting ACC falsifies the blood-activating vs. epithelial-inactivating dichotomy, and \"Natsuizaka 2018\" is a hallucinated citation splice.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-25",
+      "mode": "judge",
+      "article_sha256": "e1ca266d9d28eba3ed87933d92dc945d8b09f9f7cc7aaf4ad840f2482302cd41",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 9,
+      "s1_count": 4,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/notch1-notch1-p46531/2026-12-25-GA-major-revision.md"
+    }
+  ]
+}

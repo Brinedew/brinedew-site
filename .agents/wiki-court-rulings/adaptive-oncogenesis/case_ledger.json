@@ -1,0 +1,180 @@
+{
+  "article": "Adaptive oncogenesis",
+  "slug": "adaptive-oncogenesis",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Misattributed and empirically falsified mutation-timing cornerstone in Lead and Quantitative evolutionary models: cites Tomasetti, Li, & Vogelstein (2017) (~2/3 replication-error share) for a 'half of lifetime mutations before adulthood' claim from Tomasetti, Vogelstein, & Parmigiani (2013) (pre-tumor-initiation, not pre-adulthood) blended with Rozhok & DeGregori (2019)'s ~40-50% assumption, ignoring direct human sequencing (Blokzijl 2016, Abascal 2021, Mitchell 2022) showing linear ~17/yr blood accrual after ~55 at birth (~25.5% by age 18 vs age 80).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Misquoted, notation-broken, unit-inconsistent equations and unsourced constant in Quantitative evolutionary models: Eq. 1 silently renames Rozhok & DeGregori (2015) Eq. 3 D(t) to M(t), redefines p_i from per-division mutation probability to clonal survival probability, reuses t inside the integral instead of dummy tau, and omits that the expression is heuristic with dimensions of time; Eqs. 2-3 leave all symbols undefined in prose, have a 100x unit mismatch against the Vega-Lite spec (g_sel in % vs sel_ds_pct/100), and use k=0.1456 without citing Rozhok & DeGregori (2019) supplement/code or marking it illustrative.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Omission of human blood phylogenies directly testing MMC-DS: omits Fabre et al. (2022) (697 clones in 385 adults >=55; 92.4% steady exponential growth; DNMT3A/TP53 early expansion, only SRSF2/U2AF1 late acceleration), Williams et al. (2022) (JAK2 V617F and DNMT3A traced to gestation/childhood), and Lee-Six et al. (2018) / Mitchell et al. (2022) (20,000-200,000 active adult HSC/MPPs vs MMC-DS's 10,000 cap, with Mitchell 2022 reproducing post-75 diversity loss in a constant-pool simulation without an age-50 fitness flip).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Omission of CANOPY-A and Can-Prevent-Lung interim futility in clinical IL-1beta section and Lead: omits Phase III adjuvant CANOPY-A (n=1,382, mDFS 35.0 vs 29.7 mo, HR 0.94, one-sided P=0.258) and the published Nature Medicine interim analysis of early-interception trial Can-Prevent-Lung (NCT04789681: 0/15 >=30% partial responses crossing futility despite 10/15 minor shrinkages, prompting endpoint change to nonprogression).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Historical strawmanning, unresolved theoretical tensions, and overclaimed/unverified primary evidence: erases Berenblum (1941) initiation-promotion and MVK (1979-1981) TSCE; glosses over the age 2-5 pediatric ALL peak explained by Rozhok, Salstrom, & DeGregori (2016) via genetic drift; omits declining adaptive immune surveillance (immunosenescence) as an aged-host confounder; uses Peto et al. (1975) ambiguously without verifying whether it proposed young-into-old transplants; overclaims Marongiu et al. (2014) (n=8/arm, two-sided Fisher p=0.0769) as 'confirms... halts' in Lead; and states Higa et al. (2021) 'anti-IL-1beta antibodies reverse their advantage in 20 days' without primary-PDF verification against 20-day IL-1beta administration/withdrawal.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Table 1 layout and content defects (table_light.png): tableW (651px) exceeds containerW (630px), clipping rightmost citations mid-word ('Peto et al', 'DeGrego|', 'Rozhok e'); renders 'k - 1' in plain text instead of KaTeX; omits Armitage & Doll (1954) and MVK (1979-1981) citations/rows.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Figure rendering defects: Figure 3 (elife-39950-fig5.jpg, figure_3_light.png) has bottom x-axis tick labels (0, 50, 100 years) cropped off the stored JPEG and needs re-export/re-crop with legible axis labels; Figure 1 (41416_2019_721_Fig3_HTML.jpg, figure_1_light.png) shows tight/clipped right-edge 'Malignant (TP53*)' framing in rendered view.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Vega-Lite Figure 2 slider-extreme label collisions and schema warning: at switchAge=10 (chart_slider.png) 'MMC (+0.1%)' touches the rising curve; at genSelPct=0.1 (chart_slider_3_min.png) 'MMC-DS' sits on the dashed baseline while 'MMC fixed' touches the curve; update $schema from v5 to v6.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Prose craft, missing Assessment synthesis, and missing wikilinks: delete all 10 standalone 4-6 word staccato punchlines bolted onto paragraph ends; add a dedicated closing ## Assessment section separating established experimental findings from fitted/unproven claims; add wikilinks on first mention to [[notch1-notch1-p46531|NOTCH1]], [[telomeres|Telomeres]], and [[p53-tp53|TP53]].",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Scope factoring and sibling-page delegation",
+      "decision": "Keep Adaptive oncogenesis tightly scoped to context-dependent clonal selection, its mathematical models (MMC/MMC-DS), experimental niche tests, and clinical interception trials; summarize and delegate evolutionary aging theory, Peto's paradox, epithelial cell-competition mechanics, full TOFT, Armitage-Doll, somatic mutation supply, clonal evolution, and clonal interference to their canonical pages (expanding Start-class Clonal interference separately).",
+      "rejected_alternative": "Stuffing evolutionary aging theory, Peto's paradox, full TOFT, or expanded clonal-interference mechanics into Adaptive oncogenesis.",
+      "rationale": "Preserves tight ~2,500-word encyclopedic scope and clean wiki graph factoring without cloning sibling pages.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Retention and calibrated framing of Marongiu et al. (2014)",
+      "decision": "Retain Marongiu et al. (2014) as independent cross-species solid-organ evidence, but downgrade the Lead claim from 'confirms... halts liver cancer' to 'suggests... delays' reflecting n=8/arm and two-sided Fisher p=0.0769.",
+      "rejected_alternative": "Purging Marongiu et al. (2014) entirely or keeping the overclaimed 'confirms... halts' verb in the Lead.",
+      "rationale": "Independent non-DeGregori rat hepatocyte-transplant evidence adds genuine breadth when reported with sample-size and statistical precision.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Interactive Vega-Lite MMC vs. MMC-DS chart pedagogy",
+      "decision": "Keep the interactive dual-panel Vega-Lite MMC vs. MMC-DS comparison chart while fixing parameter definitions, /100 unit consistency, $schema v6, and slider-extreme label collisions.",
+      "rejected_alternative": "Deleting the interactive Vega-Lite chart as unnecessary 'graphing-calculator clipart'.",
+      "rationale": "Interactive comparison directly teaches constant vs. differential selection once mathematical notation and label layout are clean.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Historical lineage vs. Berenblum (1941) and MVK (1979-1981)",
+      "decision": "Frame adaptive oncogenesis as extending Berenblum (1941) initiation-promotion and MVK (1979-1981) TSCE via purifying selection in healthy young niches, life-history decay of tissue maintenance, and context-dependent fitness sign reversal.",
+      "rejected_alternative": "Jumping directly from Armitage-Doll (1954) and Nowell (1976) to DeGregori (2011), or dismissing adaptive oncogenesis as mere initiation-promotion with Sewall Wright clipart.",
+      "rationale": "Accurately situates adaptive oncogenesis's genuine additions within 80 years of carcinogenesis modeling rather than erasing prior work or dismissing the theory as mere initiation-promotion.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Human blood phylogeny integration and Pham-Danis (2025) precision",
+      "decision": "Directly test MMC-DS against human blood phylogenies (Fabre et al. 2022, Williams et al. 2022, Mitchell et al. 2022) with gene-specific nuance (e.g., SRSF2/U2AF1 late acceleration, Fabre's age-55 cohort floor), and retain the transparent P=0.28 null report for Pham-Danis et al. (2025).",
+      "rejected_alternative": "Excluding Fabre 2022/Williams 2022 as 'hematology-specific exceptions', claiming Fabre 2022 refutes all age-dependent selection outright, or softening Pham-Danis et al. (2025) to match its abstract spin.",
+      "rationale": "MMC-DS is explicitly parameterized on human hematopoiesis, making human blood phylogenies its primary empirical benchmark and requiring non-selective reporting.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "mode": "judge",
+      "article_sha256": "25b4a24b0749c21b7b16c4b84b2fcbf94d2703b54724d52a89eaa45fe3c3a6ac",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 5,
+      "s1_count": 4,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/adaptive-oncogenesis/2026-12-28-GA-major-revision.md"
+    }
+  ]
+}

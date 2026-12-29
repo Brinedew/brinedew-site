@@ -1,0 +1,202 @@
+{
+  "article": "Replicative Credit",
+  "slug": "replicative-credit",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Black-swan primary-source error in Section 3 bullet 1: claims Cagan et al. (2022) defined lifespan at '80th-percentile survival', whereas the embedded excerpt (cagan2022-p6-b7-8ec6b53aa4.png) defines lifespan as age at 80% adult mortality (= 20th-percentile survival); also states 16 species for the lifespan regression instead of 15 (harbour porpoise excluded due to unknown age).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Ontological confusion and scope overreach around 'Replicative Credit': frames a loose metaphor as an empirically tight currency despite post-mitotic neurons mutating at 17.1 SNVs/yr, mature granulocytes showing minimal excess over HSCs, human gut vs. liver ASCs (~80x division gap) sharing ~40 SNVs/yr, and non-mammalian boundaries (axolotl ~64 Gb diploid genome, trees scaling with absolute time). Needs reframing around somatic mutation supply (with owner sign-off check on renaming title to Somatic mutation supply).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Vanishing N_s and invalid per-cell ceiling equation: Lambda(T) introduces stem-cell pool N_s only to divide it back out in T(lambda), failing to separate per-cell burden B(T) from tissue-wide functional-target driver supply Lambda_driver(T) (G_eff << G) and extreme-value multistage cancer hazard 1 - exp(-c N_s r^k T^k).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Undisclosed and empirically falsified '0.62' constant in Figure 2 plus omitted Abascal et al. (2021) granulocyte headline result: hardcodes 0.62 (6.2e9 * 1e-10) without disclosure, mispredicts Cagan crypts (+32%) and Blokzijl liver (>2x), and omits Abascal's finding of insignificant excess (~57.7 SNVs, P=0.12) in granulocytes vs. HSCs. Either explicitly frame Figure 2 as a falsified naive benchmark against empirical overlays or replace with an empirical rate-decomposition chart.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Unresolved Lynch (2010) drift-barrier vs. Cagan (2022) lifespan-scaling sign flip and missing key literature/caveats: must distinguish per-generation germline rates (Bergeron et al. 2023) from per-year somatic rates, include Wu et al. (2016) extrinsic cancer risk rebuttal (and note tomasetti2015-html-431dd4c314.png's refuted uniform-rate claim), Saeidi et al. (2026 bioRxiv preprint) mouse neuron 25.9 SNVs/yr caveat, and bowhead whale CIRBP break-repair nuance (Firsanov et al. 2025).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S0",
+      "summary": "Misleading DNA-damage/progeria and PolgA summaries in Section 4: conflates point substitutions with replication-stalling/transcription-blocking damage (must contrast exonuclease-domain POLE/POLD1 cancer risk without progeria against POLD1 catalytic deletion p.Ser605del causing MDPL progeroid syndrome via Weedon et al. 2013, Cockayne/ERCC1), must add Vermulst et al. (2007, 2008) on heterozygous PolgA+/mut normal lifespans implicating mtDNA deletions/thresholds, and must scope Cairns immortal-strand refutation to blood/gut stem cells while noting Shinin et al. (2006) muscle satellite-cell report.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Interactive Vega-Lite Figure 2 defects: fidMult mislabeled 'fidelity multiplier' (higher = worse fidelity), raw ASCII 'μ_time' in subtitle/slider/annotation, hacky '+ 1e-9' epsilon, and T_divonly curve clipping off [0, 300] and colliding with hardcoded text labels at (98, 284) and (98, 264) when fidMult is 0.20–0.25.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Comparative table layout and precision defects (table_light.png): cramped 630px wrapping, rows 6–7 combine two species with 'vs.' instead of one cohort/species per row, inconsistent numeric precision, ambiguous '+13'/' +44 indels/yr' labels, and wild-type crypt indel rate needing direct verification from Robinson et al. (2021) primary table.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Figure 1 and Figure 3 caption, crop, and dark-mode presentation defects: Fig. 1 caption omits panels b (right), d (right), e, and f, miscounts 15 species as 16 in panel a, and clips panel letters a–c slightly on the left; Fig. 3 caption omits POLD1 L474P and POLD1 D316N groups and leaves the black 'x' healthy control in panel e unexplained; both white-background plates lack dark-mode card padding.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Fourth-wall wiki routing in Lead and Section 5 ('Four wiki pages direct readers here...'), redundant 6-bold-bullet 'Limits' recap (delete after folding 3-counter and ATP distinctions into Sections 1–2), 9/9 and 7/7 bold-lead listicles (vs. 0/10 in GA exemplars), and 8-footnote shopping-list paragraph in History.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Undefined variable, unit-whiplash, register/AI-cadence, and reciprocal-linking issues: define N in Derenyi & Szollosi (D* ≈ log2(N) + 1.91) as differentiated cells per stem cell over a lifetime without false 4-digit precision, state ~12 Mb haploid yeast genome in Kunkel & Erie unit conversion, remove colloquialisms/AI cadence ('cashes out', 'one reserve tank', 'right bases', choppy openings, repeated 'DNA mutations'/'DNA errors'), and add [[apoptosis|apoptosis]] and [[telomeres|telomere]] wikilinks.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Canonical wiki hub role for somatic mutation supply",
+      "decision": "Preserve this article as the canonical wiki hub unifying somatic mutation supply across Clonal evolution, Tomasetti–Vogelstein model, OGG1, NRF2, and Antagonistic pleiotropy (recommending an owner-approved rename from Replicative Credit to Somatic mutation supply with Replicative credit kept as alias/redirect).",
+      "rejected_alternative": "Abandoning or shredding the synthesis hub concept entirely (Alex overreach).",
+      "rationale": "Five existing wiki pages already route here for mutation supply; the flaw is presenting a loose metaphor as a tight biological currency, not the existence of a unified somatic mutation supply page.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Preserved primary-source excerpts and core explanatory anchors",
+      "decision": "Retain the six verified primary-source excerpt callouts, the Kunkel & Erie three-layer biochemical fidelity walkthrough, and the Robinson et al. (2021) POLE/POLD1 figure (Figure 3, with completed caption).",
+      "rejected_alternative": "Discarding primary-source excerpt callouts or the Kunkel/Erie fidelity walkthrough during structural revision.",
+      "rationale": "Render preflight and visual inspection confirmed these primary-source excerpts and core anchors are genuine, legible, and empirically sound.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Drift-barrier vs. lifespan-scaling reconciliation via timescale split",
+      "decision": "Reconcile Lynch (2010) and Cagan et al. (2022) by explicitly distinguishing per-generation germline mutation rates (lower in mice than humans, matching larger mouse N_e; Bergeron et al. 2023) from per-year somatic mutation rates (faster in mice due to short generation time and lifespan compression).",
+      "rejected_alternative": "Treating Lynch (2010) and Cagan et al. (2022) as an unresolvable biological contradiction requiring removal of drift-barrier discussion (Alex overreach), or defending the current incomplete Section 2 text as sufficient (Advocate whitewash).",
+      "rationale": "Modern comparative pedigree data confirm the per-generation germline sign matches Lynch's drift barrier while calendar-year rates invert due to life-history timescale compression.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Graph-factoring boundary on extrinsic vs. intrinsic cancer risk",
+      "decision": "Cover the Tomasetti–Vogelstein vs. Wu et al. (2016) extrinsic-causation controversy directly within this article rather than deflecting it to Tomasetti–Vogelstein model.",
+      "rejected_alternative": "Omitting Wu et al. (2016) on the grounds that Tomasetti–Vogelstein model owns the 2015/2017 controversy (Advocate deflection).",
+      "rationale": "Direct inspection shows Tomasetti–Vogelstein model.md is a 32-line Start stub with zero mention of Wu et al. (2016); graph delegation cannot point to nonexistent coverage.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Elimination of redundant Limits bullet catalog and bold-lead lists",
+      "decision": "Delete the redundant 6-bold-bullet 'Limits of the replicative-credit model' section (folding its non-redundant three-counter and ATP distinctions into Sections 1–2) and eliminate bold-lead bullet/numbered lists in favor of integrated GA-style prose.",
+      "rejected_alternative": "Preserving the 6-bold-bullet 'Limits' recap as 'essential epistemic protection' (Advocate over-protection).",
+      "rationale": "Caveats belong integrated with derivations rather than repeated verbatim in an AI-style bulleted executive recap; GA exemplars have 0/10 bold_bullets.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-25",
+      "mode": "judge",
+      "article_sha256": "235e161f51e2ff30a94b21df0166c54970bf6646463492e6289b044149d32123",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 6,
+      "s1_count": 5,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/replicative-credit/2026-12-25-GA-major-revision.md"
+    }
+  ]
+}

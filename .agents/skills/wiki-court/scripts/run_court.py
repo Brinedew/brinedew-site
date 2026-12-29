@@ -30,6 +30,7 @@ import subprocess
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 
 def locate_website_root() -> Path:
@@ -126,20 +127,55 @@ def extract_lead_snippet(body: str, max_chars: int = 340) -> str:
     return snippet or "(no lead text)"
 
 
+def normalize_markdown_wiki_target(raw_href: str) -> str | None:
+    href = unquote(raw_href.strip()).split("#", 1)[0].split("?", 1)[0].strip()
+    if not href or href.startswith("#") or "://" in href:
+        return None
+    lower = href.lower()
+    if lower.startswith(("mailto:", "javascript:", "data:", "tel:")):
+        return None
+    href = href.replace("\\", "/")
+    if href.startswith("./"):
+        href = href[2:]
+    has_wiki_prefix = False
+    for prefix in ("/wiki/", "wiki/", "../wiki/"):
+        if href.lower().startswith(prefix):
+            href = href[len(prefix) :]
+            has_wiki_prefix = True
+            break
+    if "/" in href:
+        return None
+    if href.lower().endswith(".md"):
+        return href[:-3].strip() or None
+    if has_wiki_prefix and "." not in Path(href).name:
+        return href.strip() or None
+    return None
+
+
+def extract_markdown_wiki_links(text: str) -> set[str]:
+    clean = strip_markdown_code(text)
+    targets: set[str] = set()
+    for m in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)', clean):
+        norm = normalize_markdown_wiki_target(m.group(1))
+        if norm:
+            targets.add(norm)
+    return targets
+
+
 def extract_links_and_assets(body: str) -> tuple[list[str], list[str], list[str]]:
     clean_body = strip_markdown_code(body)
     attachments = sorted(
         {m.group(1).split("|")[0].strip() for m in re.finditer(r"!\[\[([^\]]+)\]\]", clean_body)}
     )
-    wikilinks = sorted(
-        {
-            m.group(1).split("|")[0].split("#")[0].strip()
-            for m in re.finditer(r"(?<!!)\[\[([^\]]+)\]\]", clean_body)
-            if m.group(1).split("|")[0].split("#")[0].strip()
-        }
-    )
+    wikilinks = {
+        m.group(1).split("|")[0].split("#")[0].strip()
+        for m in re.finditer(r"(?<!!)\[\[([^\]]+)\]\]", clean_body)
+        if m.group(1).split("|")[0].split("#")[0].strip()
+    }
+    md_links = extract_markdown_wiki_links(clean_body)
+    outlinks = sorted(wikilinks | md_links)
     footnotes = sorted({m.group(1) for m in re.finditer(r"^\[\^([^\]]+)\]:", body, re.MULTILINE)})
-    return wikilinks, attachments, footnotes
+    return outlinks, attachments, footnotes
 
 
 def build_wiki_index(wiki_dir: Path) -> list[dict]:
@@ -236,7 +272,13 @@ def assemble_dossiers(
     for rec in records:
         if rec["path"] == target["path"]:
             continue
-        if target_pat.search(rec["raw"]):
+        has_wikilink_back = bool(target_pat.search(rec["raw"]))
+        md_targets = extract_markdown_wiki_links(rec["body"])
+        has_md_back = any(
+            t.lower() in target["keys"] or slugify_segment(t) in target["keys"]
+            for t in md_targets
+        )
+        if has_wikilink_back or has_md_back:
             backlinks.append(f"- `{rec['path']}` (class: `{rec['class']}`)")
             if rec["stem"].lower() not in seen_out_stems:
                 neighbor_digest_in.append(
@@ -254,7 +296,7 @@ def assemble_dossiers(
             t_clean = term.strip()
             if len(t_clean) < 5:
                 continue
-            if re.search(rf"\b{re.escape(t_clean.lower())}\b", body_lower):
+            if re.search(rf"(?<![\w-]){re.escape(t_clean.lower())}(?![\w-])", body_lower):
                 unlinked_candidates.append(
                     f"- Unlinked match `{t_clean}` -> `{rec['path']}` (class: `{rec['class']}`)"
                 )
@@ -277,7 +319,7 @@ def assemble_dossiers(
         f"- **Target File:** `{target['path']}`",
         f"- **Current Class / Vital Level:** `class: {target['class']}` / `vital_level: {target['vital_level']}`",
         f"- **Footnotes Count:** `{len(footnotes)}`",
-        f"- **Outbound `[[wikilinks]]` ({len(resolved_neighbors)} resolved, {len(broken_links)} broken):**",
+        f"- **Outbound Links (`[[wikilinks]]` & `[md](slug.md)`) ({len(resolved_neighbors)} resolved, {len(broken_links)} broken):**",
         *(resolved_neighbors or ["- (none)"]),
         *broken_links,
         f"- **Inbound Backlinks ({len(backlinks)} files link here):**",
@@ -412,8 +454,18 @@ async def run_render_preflight(slug: str, website_root: Path) -> tuple[str, Path
         )
         report_file = out_dir / "render_report.json"
         if proc.returncode == 0 and report_file.exists():
+            report_text = report_file.read_text(encoding="utf-8")
+            try:
+                warnings = json.loads(report_text).get("layoutWarnings") or []
+            except json.JSONDecodeError:
+                warnings = []
+            if warnings:
+                return (
+                    f"Render preflight completed with {len(warnings)} warning(s) ({'; '.join(warnings)}). Inspect `{report_file}` and all screenshots listed inside:\n```json\n{report_text}\n```",
+                    out_dir,
+                )
             return (
-                f"Render preflight passed cleanly. Inspect `{report_file}` and all screenshots listed inside:\n```json\n{report_file.read_text(encoding='utf-8')}\n```",
+                f"Render preflight passed cleanly. Inspect `{report_file}` and all screenshots listed inside:\n```json\n{report_text}\n```",
                 out_dir,
             )
         err_tail = (proc.stderr or proc.stdout or "")[-2000:]
@@ -602,6 +654,7 @@ async def reconcile_with_clerk(
         "escalated_defects": latest_round_stats["escalated_ids"],
         "circuit_breaker_defects": latest_round_stats["circuit_breaker_ids"],
         "adr_conflicts": clerk_output.get("adr_conflicts", []) if isinstance(clerk_output, dict) else [],
+        "skill_feedback_items": clerk_output.get("skill_feedback_items", []) if isinstance(clerk_output, dict) else [],
         "case_ledger_file": str(ledger_path),
         "permanent_ruling_file": str(permanent_ruling_file),
         "court_ruling_rel": ruling_rel_path,

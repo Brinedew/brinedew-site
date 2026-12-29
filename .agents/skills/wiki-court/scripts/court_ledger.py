@@ -76,6 +76,29 @@ CLERK_OUTPUT_SCHEMA: dict[str, Any] = {
         },
         "suppressed_s2_notes": {"type": "array", "items": {"type": "string"}},
         "deadband_note": {"type": "string"},
+        "skill_feedback_items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "archetype": {"type": "string"},
+                    "source_critic": {"type": "string", "enum": ["alex", "judge", "both"]},
+                    "defect_pattern": {"type": "string"},
+                    "target_skill_file": {
+                        "type": "string",
+                        "enum": ["macro.md", "meso.md", "micro.md", "intro.md"],
+                    },
+                    "proposed_rule": {"type": "string"},
+                },
+                "required": [
+                    "archetype",
+                    "source_critic",
+                    "defect_pattern",
+                    "target_skill_file",
+                    "proposed_rule",
+                ],
+            },
+        },
         "it_admin_actions": {"type": "array", "items": {"type": "string"}},
     },
     "required": [
@@ -86,6 +109,7 @@ CLERK_OUTPUT_SCHEMA: dict[str, Any] = {
         "adr_conflicts",
         "suppressed_s2_notes",
         "deadband_note",
+        "skill_feedback_items",
         "it_admin_actions",
     ],
 }
@@ -100,6 +124,7 @@ def new_ledger(article: str, slug: str, target_class: str) -> dict[str, Any]:
         "open_defects": [],
         "settled_decisions": [],
         "round_history": [],
+        "skill_feedback_history": [],
     }
 
 
@@ -122,6 +147,8 @@ def load_ledger(rulings_dir: Path, article: str, slug: str, target_class: str) -
         base["settled_decisions"] = data["settled_decisions"]
     if isinstance(data.get("round_history"), list):
         base["round_history"] = data["round_history"]
+    if isinstance(data.get("skill_feedback_history"), list):
+        base["skill_feedback_history"] = data["skill_feedback_history"]
     return base
 
 
@@ -189,6 +216,7 @@ def apply_ledger_update(
     new_adrs: list[dict[str, Any]] = []
     superseded: list[dict[str, Any]] = []
     raw_conflicts: list[dict[str, Any]] = []
+    raw_skill_feedback: list[dict[str, Any]] = []
 
     if isinstance(update, dict):
         resolved_ids = {
@@ -202,6 +230,10 @@ def apply_ledger_update(
             superseded = [s for s in update["superseded_decisions"] if isinstance(s, dict)]
         if isinstance(update.get("adr_conflicts"), list):
             raw_conflicts = [c for c in update["adr_conflicts"] if isinstance(c, dict)]
+        if isinstance(update.get("skill_feedback_items"), list):
+            raw_skill_feedback = [
+                f for f in update["skill_feedback_items"] if isinstance(f, dict)
+            ]
 
     next_open: list[dict[str, Any]] = []
     seen_open_ids: set[str] = set()
@@ -346,6 +378,25 @@ def apply_ledger_update(
         }
     )
     next_ledger["round_history"] = history
+
+    skill_history = list(next_ledger.get("skill_feedback_history", []))
+    for item in raw_skill_feedback:
+        pattern = str(item.get("defect_pattern") or "").strip()
+        rule = str(item.get("proposed_rule") or "").strip()
+        if not pattern or not rule:
+            continue
+        skill_history.append(
+            {
+                "round": current_round,
+                "date": ruling_date,
+                "archetype": str(item.get("archetype") or "All").strip(),
+                "source_critic": str(item.get("source_critic") or "judge").strip(),
+                "target_skill_file": str(item.get("target_skill_file") or "macro.md").strip(),
+                "defect_pattern": pattern,
+                "proposed_rule": rule,
+            }
+        )
+    next_ledger["skill_feedback_history"] = skill_history
     return next_ledger
 
 
@@ -538,6 +589,20 @@ def format_clerk_docket_markdown(
         for adr in active_adrs:
             lines.append(
                 f"- **`{adr['id']}` ({adr.get('topic', adr['id'])}, Round {adr.get('round', '?')}):** {adr['decision']}"
+            )
+
+    skill_items = (
+        [f for f in (clerk_output.get("skill_feedback_items") or []) if isinstance(f, dict)]
+        if isinstance(clerk_output, dict)
+        else []
+    )
+    if skill_items:
+        lines.append("\n### Writing-Skill Feedback (For Phase 5)")
+        for item in skill_items:
+            lines.append(
+                f"- **`[{item.get('archetype', 'All')}]`** "
+                f"(`{item.get('source_critic', 'judge')}` → `{item.get('target_skill_file', 'macro.md')}`): "
+                f"**{item.get('defect_pattern', '')}** — {item.get('proposed_rule', '')}"
             )
 
     it_actions = (

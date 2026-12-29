@@ -4,6 +4,7 @@ import path from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
 import vm from "node:vm"
+import { findUnmotivatedGeneIntros } from "./lint-intro-map.mjs"
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url))
 const STATIC_DIR = path.join(ROOT, "quartz", "static", "intro-maps")
@@ -715,4 +716,66 @@ test("Intro wiki prose contains zero stale UI control references", () => {
       `${file} references removed pathway-map buttons`,
     )
   }
+})
+
+test("findUnmotivatedGeneIntros warns on cold gene-initial debuts and cast lists while ignoring motivated prose", () => {
+  const sample = `
+## Chapter 1: Overview
+
+No genes here.
+
+## Chapter 2: Switch
+
+Five proteins execute that gate:
+
+1. **MTOR** is a kinase.
+2. **RPTOR** is a scaffold.
+
+![[sample-mid.svg|Visual break between pairs.]]
+
+To keep growth suppressed under stress, the cell relies on **TSC2**, a catalytic enzyme. TSC2 acts directly on the membrane switch **RHEB** to drive it to GDP.
+
+| Gene | Role |
+| --- | --- |
+| **RRAGA** | Dock |
+
+## Chapter 3: Recap
+
+Three proteins execute that step: **MTOR**, **RPTOR**, and **TSC2**.
+`
+  const warns = findUnmotivatedGeneIntros(sample, ["MTOR", "RPTOR", "TSC2", "RRAGA", "RHEB"])
+  assert.ok(
+    warns.some((w) => w.includes("cast-list preview") && w.includes("MTOR")),
+    `Expected cast-list warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    warns.some((w) => w.includes("first appearance of MTOR opens its sentence")),
+    `Expected MTOR cold-start warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    warns.some((w) => w.includes("first appearance of RPTOR opens its sentence")),
+    `Expected RPTOR cold-start warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    !warns.some((w) => w.includes("TSC2") || w.includes("RHEB")),
+    `Motivated TSC2 and RHEB debuts should not warn, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    !warns.some((w) => w.includes("RRAGA")),
+    `Table-only RRAGA should not warn, got: ${JSON.stringify(warns)}`,
+  )
+  const denseSample = `
+## Chapter 2: Dense
+
+Introduces **GENE1**, then **GENE2**, then **GENE3**, then **GENE4** with zero visual breaks.
+`
+  const denseWarns = findUnmotivatedGeneIntros(denseSample, ["GENE1", "GENE2", "GENE3", "GENE4"])
+  assert.ok(
+    denseWarns.some((w) => w.includes("4 new genes introduced with no inline SVG break")),
+    `Expected density warning, got: ${JSON.stringify(denseWarns)}`,
+  )
+  assert.ok(
+    !warns.some((w) => w.includes("Ch 3")),
+    `Recap of already-seen genes should not warn, got: ${JSON.stringify(warns)}`,
+  )
 })

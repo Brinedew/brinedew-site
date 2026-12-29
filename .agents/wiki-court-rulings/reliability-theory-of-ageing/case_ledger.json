@@ -1,0 +1,185 @@
+{
+  "article": "Reliability theory of ageing",
+  "slug": "reliability-theory-of-ageing",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Broken centerpiece derivation in `The derivation of the Gompertz law`: labels `h(t) = k*mu*lambda*exp(-lambda*t) / (exp(mu*exp(-lambda*t)) - 1)` as the single-block hazard and then multiplies by `k` again for `k` blocks in series (double-counting `k` into `k^2`). Separate single-block `h_1(t)` (no `k`) from `k`-block series `h(t) = k * h_1(t)`.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S1",
+      "summary": "Preprint wording from the June 2003 UC Berkeley manuscript (`\"compelled to approximate a line by skillful manipulation\"`) is quoted under the published 2004 Elsevier DOI (`doi:10.1016/j.tpb.2003.10.007`, `[^steinsaltz2004]`). Replace with the verified 2004 *Theoretical Population Biology* text (`\"it is a frail defense for a model with multiple parameters, to say that there is some range of parameters in which it approximates a line.\"`) and verify the full paragraph's verbatim punctuation (including `\"two significant errors\"`) directly against the Elsevier PDF.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "False 1978 origin claim (`Lead`, `History`) and collapsed 1-out-of-n biological ontology (`Lead`, `The model`). Place Gavrilov, Gavrilova, & Yaguzhinsky (1978) accurately after Armitage & Doll (1954), Szilard (1959), Strehler & Mildvan (1960), and Le Bras (1976); avoid locking blocks/elements solely to organs/cells in sentence two (Laird & Sherratt 2009 model genes/gene products; Gavrilov & Gavrilova 2024 cite telomeres); and explicitly state the four 1-out-of-n idealizations (k-out-of-n thresholds, load-sharing, active runaway pathology, and renewal/repair such as Vural et al. 2014).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Empirical falsification in `Tests against human and experimental mortality` relies on unpublished, window-confounded 2026 SSA regressions (ages 55-95 Makeham fit inflates `A` to `0.00416` / `57.0%` vs `0.00226` / `30.9%` on 30-95) instead of published demographic literature (Horiuchi & Wilmoth 1997, Golubev 2023). Replace primary empirical counter-evidence with published demographic studies, drop or subordinate the Makeham window test, replace the vague 2-1,000 sweep with Gavrilov & Gavrilova (2024)'s published Norwegian-1920 single-block binomial check (`n = 50, x_0 = 370`), add the human-cell scale comparison (`1.71e20` blocks vs ~`3e13` cells in Sender, Fuchs, & Milo 2016; 124 deaths/yr implies <3 days remaining lifespan), and remove the `Data and figures` appendix.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S1",
+      "summary": "Evidence integrity, drawer alignment, and sibling duplication across `Dietary restriction`, `Early-life conditions`, and `Mortality plateaus`: explain what `\"both effects\"` in Boonekamp et al. (2015) means (DR rapid reversal vs. persistent thermal history in Mair et al. 2003) and disclose the actual parameter retuning (`k` cut `0.0298 -> 0.0001` in 380/500 blocks plus somatic/reproductive element reallocation); align `gavrilov2015-html-93ae6a3d68.png` with birth-month odds ratios instead of parental longevity, note the exploratory census-screen context (including 1930 radio availability), and name competing theories (DOHaD/Barker, epigenetics, early-life reserve); reconcile the 2001 plateau prediction with Gavrilov & Gavrilova's 2011/2019/2020/2024 *gompertzialization* reversal while cutting paragraph 3's duplication of `[[Mortality rate models#late-life-deceleration-and-the-plateau-debate]]`.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Figure data-honesty and Vega-Lite maintainability (`Figures 1-3`): in Figure 1, either resample near median lifespan (~45 yr) or disclose in the caption that death at 74.6 is a 93.8th-percentile survivor under zero-truncated Poisson(`mu = 7, k = 12, lambda = 0.02/yr`; median 44.7 yr), remove hardcoded callout text/`lx = 14.3` from JSON, add tooltips on failed squares, and drop `\"Drag the slider to age the organism.\"`; in Figure 2, visually distinguish the `1910`, `1915`, and `1920` cohorts (color/shape + legend) to show their crossover in `reliability-ageing-rate.csv` and explain why 11-year rolling dots span 65-90 inside 60-95; in Figure 3, replace manual x-axis superscript text layers (`y: height + 7, dx: 3`) with native Vega-Lite `labelExpr`.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Prose craft and revision-scar cleanup: replace cartoonish lead phrasing (`\"pictures an organism as a chain\"`, `\"Inside each organ sit\"`, `\"stops working\"`), break repeated negative-parallelism cadence (`\"X rather than Y\"`, `\"not just X\"`, and the `\"not as a quantitative explanation\"` essay-closer in `Assessment`), remove inline `\"(see Data and figures)\"` pointers, and verify/bracket the `\"early developmental processes...\"` quote opening from PMC11090256.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Evidence-drawer callout convention",
+      "decision": "Keep Brinedew's collapsed `> [!info]-` evidence-drawer callouts with embedded source PNGs, requiring only that each drawer's highlight and excerpt match the specific claim cited beside it.",
+      "rejected_alternative": "Stripping `> [!info]-` evidence drawers and embedded screenshots as vault debris (Alex).",
+      "rationale": "Collapsed evidence drawers (`collapsed_drawer: true` in `render_report.json`) are Brinedew's deliberate citation-verification convention (also used on `class: GA` `saturating-removal-model-of-senescence.md`), not leaked Obsidian debris.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Reproducible checks vs. flawed/undisclosed reanalyses",
+      "decision": "Welcome transparent, reproducible mathematical checks, simulations, and reanalyses of public primary data when clearly labeled as our calculation with disclosed assumptions and window/parameter sensitivity, alongside relevant published or preprint studies. Reject flawed, window-confounded (e.g., 55-95 Makeham truncation), or undisclosed reanalyses—not for lacking a peer-review stamp (refined 2026-12-29 per owner correction).",
+      "rejected_alternative": "Banning all in-house calculus/reanalyses under Wikipedia's `WP:OR`, or treating peer-reviewed status itself as an epistemic arbiter above direct primary-data checks.",
+      "rationale": "Peer review is a publication status, not an unfalsifiable truth guarantee (e.g., PRNG/fraud screens like Blacklight Science and Metascience Observatory, plus routine replication/statistical errors). The real flaw in the Round 1 SSA Makeham check was truncating ages 30-54 and omitting prior demographic analyses (Horiuchi & Wilmoth 1997, Golubev 2023/2024), not that a check was run directly on public data.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Scope boundary and sibling-page delegation",
+      "decision": "Keep the article scoped to the Gavrilovs' series-parallel redundancy framework (`vital_level: 3`) while fixing the 1954-1978 pre-Gavrilov lineage and stating its 1-out-of-n idealizations; delegate full compensation-law regressions to `[[Strehler–Mildvan theory]]` and the detailed Italian-register/extreme-value plateau exchange to `[[Mortality rate models#late-life-deceleration-and-the-plateau-debate]]`.",
+      "rejected_alternative": "Expanding the page into a comprehensive survey of Finkelstein, Koltover, Steinsaltz & Goldwasser, and every repair/network variant, or duplicating compensation-law and Barbi 2018 plateau details locally (Alex).",
+      "rationale": "Focused `vital_level: 3` scope avoids duplicating adjacent wiki pages and keeps the article from bloating into an omnibus textbook while still correcting historical and ontological inaccuracies.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Integration of figure provenance without a methods appendix",
+      "decision": "Fold simulation assumptions, parameters, and data provenance directly into figure captions and surrounding prose, removing the standalone `Data and figures` appendix and inline `(see Data and figures)` pointers.",
+      "rejected_alternative": "Retaining a separate `Data and figures` methods and file-inventory appendix at the end of the page.",
+      "rationale": "A standalone repository/file manifest reads like a preprint README rather than an encyclopedia article; `Saturating-removal model of senescence` demonstrates integrating simulation checks cleanly into figure prose.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "mode": "judge",
+      "article_sha256": "c01a22206cff02c41f6dbfa10bf6feb5fb4f91d0bb02d4f7d1790c42a6ccecb8",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 3,
+      "s1_count": 4,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/reliability-theory-of-ageing/2026-12-29-GA-major-revision.md"
+    }
+  ],
+  "skill_feedback_history": [
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Quoting phrasing from an earlier preprint or working paper while citing the published journal DOI where copyediting changed the wording.",
+      "proposed_rule": "When citing a published journal DOI, verify every verbatim quotation against the published version of record rather than substituting wording from an earlier preprint or working paper."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "Model",
+      "source_critic": "judge",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Using unpublished in-house empirical regressions on external datasets as primary counter-evidence in place of peer-reviewed studies, without disclosing parameter/window sensitivity.",
+      "proposed_rule": "Exact algebraic checks and clearly labeled pedagogical simulations of published parameters are valid on model pages, whereas unpublished in-house empirical regressions on external datasets must not substitute for peer-reviewed literature as primary empirical evidence; any illustrative curve check must disclose its age or parameter window sensitivity."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "Model",
+      "source_critic": "judge",
+      "target_skill_file": "macro.md",
+      "defect_pattern": "Appending a standalone `Data and figures` repository-README appendix listing local files and methods at the end of a wiki page.",
+      "proposed_rule": "Fold simulation parameters, data sources, and asset provenance into figure captions and surrounding body prose rather than appending a standalone `Data and figures` methods or file-manifest appendix at the end of the article."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-29",
+      "archetype": "Model",
+      "source_critic": "both",
+      "target_skill_file": "macro.md",
+      "defect_pattern": "Displaying a single illustrative draw from a stochastic model (such as a 94th-percentile tail survivor) without stating the distribution's central tendency or the draw's quantile.",
+      "proposed_rule": "When a stochastic simulation figure plots a single illustrative trajectory, select a near-median draw or state the distribution's median/mean and the plotted trajectory's quantile in the caption rather than presenting an undisclosed tail outlier as typical behavior."
+    }
+  ]
+}

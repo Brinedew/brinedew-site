@@ -1,0 +1,147 @@
+{
+  "article": "ESC hypertranscription",
+  "slug": "esc-hypertranscription",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Broken lead ontology and normalization conflation: lead claims ESCs make more RNA than most specialized cells citing Efroni et al. (2008) (which normalized to DNA vs. NPCs only), contradicting Islam et al. (2011) (~4–5.5x less bulk RNA per cell in mESCs than MEFs); must separate total RNA per cell, RNA per DNA copy (cell-cycle ploidy), RNA per unit cell volume (Padovan-Merhar 2015, Swaffer 2023), and nascent synthesis rate.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Serum-vs-2i bait-and-switch and erased human ESCs: Definition and chromatin state cites Marks et al. (2012) only for bivalent H3K27me3 loss while omitting TT-seq evidence (Shao et al., 2022) that switching mESCs from serum/LIF to ground-state 2i/LIF sharply reduces global nascent transcription, total RNA, turnover, and Pol II elongation velocity; early sections also present mouse serum ESCs universally without stating the mouse anchor or contrasting primed human ESCs / human naïve data.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Primary-source misattributions and oversimplified perturbation logic: YAP is misattributed twice to [^bulut2021_chd1] instead of Lavado et al. (2018) (mouse neural progenitors, not ESCs); [^iyer2024_mirna] is misattributed to baseline OCT4/SOX2/NANOG miR-290 differentiation control instead of TFE3-driven diapause entry, paired with an uncited Polycomb recruitment clause; Chd1/Top2β prose oversimplifies etoposide vs. triptolide DSB logic in PMC8357957; Ding et al. (2026) direct conflict with Meshorer et al. (2006) on linker-histone FRAP (and abstract grouping ambiguity) is glossed over.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Single-lab literature imbalance and uncritical method summaries: 11/40 citations come from one lab lineage without independent counterweights (Islam 2011, Shao 2022, Sousa 2020 on INK128 limits, Collignon 2023 on Mettl3/N-Myc in diapause); Percharde et al. (2017) PGC cell-size correlation is omitted; Kim et al. (2023) spike-in-free UMI poly(A) scaling is overstated as 'total RNA count per cell'; Zatzman et al. (2022) RNAmp omits its admixed non-neoplastic biopsy comparator caveat and that ~65–85% of variance in Fig. 5D/F/H is Unexplained.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Interactive Figure 3 mathematical error and visual collision: subtitle falsely states apparent downregulation occurs for k > 1 (sign flip actually occurs strictly at k > 5/3 ≈ 1.67) and hides the balanced expression-weighted mean shift assumption; '0.60×' label collides with the dashed 1.0 reference rule across desktop, dark, k=4, and mobile viewports; description uses a tutorial imperative and hardcoded k=2.5 values, readout prints '4' instead of '4.0', and mobile wraps '(0.6 × k)'.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Raster figure captions, asset naming, and measurement table integration: Figure 2 (735×970) omits panels E–G and pertinent panel B from its caption; Figure 5 caption omits that light-gray Unexplained wedges dominate (~65–85%) panels D/F/H; esc-zatzman2022-survival-excerpt.png is misnamed (displays Fig. 2A–C fold-change/genome-doubling text, not survival); Kim et al. (2023) sits as an orphan sentence below the table instead of row 5.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Prose craft, broken promise, and register whiplash: 'Two classic conceptual models...' promises two models and delivers only the seesaw model; remove essayist throat-clearing ('A reader may wonder...'); replace juvenile glosses ('can become almost any cell type in the body', 'DNA-packaging remodelers', 'egg- and sperm-forming cells', 'cell specialization') with concise graduate-level terminology; tighten repetitive History stub.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Bibliography hygiene and wiki-graph linking: strip all 25 internal Europe PMC/paywall verification notes from public footnotes (after inspecting key paywalled primary papers efron2008, guzman2015, percharde2017_germline, kim2023_abs, meshorer2006, loven2012); add missing year 2008 to [^sampath2008]; rename [^schultz_kap1] to [^rowe2010_kap1]; add [sic] after 'NIH3T3cell chromatin' in ding2026_chromatin; add new primary refs (islam2011, shao2022, lavado2018, padovanmerhar2015, swaffer2023, collignon2023, sousa2020); link [[apoptosis]] and [[Cell competition]] and add reciprocal inbound links from [[myc]], [[Pluripotency silencing]], and [[Conflict between development and tumor suppression]].",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Canonical title and comparative mammalian scope",
+      "decision": "Keep the URL/title 'ESC hypertranscription' and retain the comparative section covering diapause, primordial germ cells, cell competition, adult stem activation, and cancer, while explicitly anchoring the lead and early sections to mouse serum/LIF ESCs and contrasting 2i/LIF and human ESCs.",
+      "rejected_alternative": "Renaming the page to 'Hypertranscription' immediately or stripping diapause, PGCs, cell competition, and cancer as off-scope bloat.",
+      "rationale": "Diapause, PGCs, cell competition, and tumor hypertranscription are the physiological off-switches, selective readouts, and pathological reuses of the same phenomenon; the defect was an uncalibrated universal lead, not their inclusion.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Placement of History section",
+      "decision": "Keep the History section near the end of the article, tightened to remove redundant recap and anchored with real pre-2006 citations.",
+      "rejected_alternative": "Moving History to the top of the article.",
+      "rationale": "End-placed History matches standard molecular-biology GA structure and Brinedew's existing GA exemplar (saturating-removal-model-of-senescence.md).",
+      "status": "superseded",
+      "superseded_in_round": 1,
+      "superseded_reason": "Owner corrected History placement on 2026-12-25: under rising comprehensibility, History belongs near the front rather than at the end. Moved directly after the lead on 2026-12-26."
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Balancing pioneer-lab citations with independent counterweights",
+      "decision": "Retain pioneer-lab citations (Ramalho-Santos / Bulut-Karslioglu / Percharde lineage) rather than stripping them, and balance single-lab gravity by adding independent counterweights (Islam 2011, Shao 2022, Sousa 2020) and explicit method caveats. Note: Collignon 2023 and Kim 2023 are both Miguel Ramalho-Santos senior-author papers (corrected from Round 1).",
+      "rejected_alternative": "Removing or artificially capping citations to the Ramalho-Santos / Bulut-Karslioglu / Percharde lineage.",
+      "rationale": "Foundational labs should be cited heavily; bias arose from omitting independent counterweights and replication caveats, not from citing the pioneer lineage.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-25",
+      "mode": "judge",
+      "article_sha256": "b6b85ceb7440cf63bf98775a0dd4904aad1f03b4ab0bd4d85f0dd5a132faff6d",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 5,
+      "s1_count": 3,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/esc-hypertranscription/2026-12-25-GA-major-revision.md"
+    }
+  ]
+}

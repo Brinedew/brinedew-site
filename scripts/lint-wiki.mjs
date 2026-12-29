@@ -19,6 +19,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
+import { findRedundantGlossesInLine, parseGlossaryKeys } from "./lib/redundant-gloss.mjs"
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..")
 const WIKI_DIR = path.join(REPO_ROOT, "content", "wiki")
@@ -212,8 +213,23 @@ function findUnwhitelistedOrs(term, defText) {
   return (scrubbed.match(/\bor\b/gi) || []).length
 }
 
+let CACHED_WIKI_KEYS = null
+let CACHED_GLOSSARY_KEYS = null
+
+function getCachedTermKeys() {
+  if (!CACHED_WIKI_KEYS) {
+    CACHED_WIKI_KEYS = loadNonFictionWikiKeys()
+  }
+  if (!CACHED_GLOSSARY_KEYS) {
+    const gPath = path.join(WIKI_DIR, "Glossary.md")
+    const gRaw = fs.existsSync(gPath) ? fs.readFileSync(gPath, "utf8") : ""
+    CACHED_GLOSSARY_KEYS = parseGlossaryKeys(gRaw, normalizeGlossaryKey, singularizeGlossaryKey)
+  }
+  return { wikiKeys: CACHED_WIKI_KEYS, glossaryKeys: CACHED_GLOSSARY_KEYS }
+}
+
 function lintGlossaryFile(raw, relPath, findings) {
-  const wikiKeys = loadNonFictionWikiKeys()
+  const { wikiKeys } = getCachedTermKeys()
   const lines = raw.split(/\r?\n/)
 
   let i = 0
@@ -626,6 +642,7 @@ function lintFile(filePath) {
 
   let inMainFrontmatter = false
   let inCodeFence = false
+  let inDisplayMath = false
   let inMermaid = false
   let mermaidStartLine = 0
   let mermaidLines = []
@@ -719,6 +736,11 @@ function lintFile(filePath) {
       if (inMermaid) mermaidLines.push(line)
       continue
     }
+    if (line.trim() === "$$") {
+      inDisplayMath = !inDisplayMath
+      continue
+    }
+    if (inDisplayMath) continue
 
     // Track whether we are inside any info callout or primary-source/OCR excerpt callout
     if (/^\s*>\s*\[!info\]-?/i.test(line)) {
@@ -893,9 +915,31 @@ function lintFile(filePath) {
         findings.push({
           file: relPath,
           line: lineNum,
+          severity: "warning",
           rule: "parenthetical-overuse",
           message: `Paragraph packs ${parens.length} parentheticals in one block. Break them into a bullet or numbered list instead.`,
         })
+      }
+
+      // 3h. Redundant parenthetical gloss for a term with an existing wiki page or Glossary.md entry
+      if (
+        articleClass !== "INTRO" &&
+        !STOP_WORDS_GLOSSARY.has(baseName.toLowerCase()) &&
+        !/^>\s*/.test(line)
+      ) {
+        const { wikiKeys, glossaryKeys } = getCachedTermKeys()
+        findings.push(
+          ...findRedundantGlossesInLine({
+            line,
+            lineNum,
+            relPath,
+            currentFileName: baseName,
+            wikiKeys,
+            glossaryKeys,
+            normalizeKey: normalizeGlossaryKey,
+            singularizeKey: singularizeGlossaryKey,
+          }),
+        )
       }
     }
 
@@ -1074,6 +1118,21 @@ function lintFile(filePath) {
       if (seenH1Intro && !seenH2Intro && /^##\s+/.test(l)) {
         seenH2Intro = true
       }
+      if (
+        articleClass === "INTRO" &&
+        seenH1Intro &&
+        !seenH2Intro &&
+        l.trim() &&
+        !/^\*(?:For |Part of |Main article:|Further information:)/i.test(l.trim())
+      ) {
+        findings.push({
+          file: relPath,
+          line: i + 1,
+          rule: "intro-spoiler-lead",
+          message:
+            "Remove Wikipedia-style summary lead before `## Chapter 1:`. Intro pathway walkthroughs go straight from the H1 title into Chapter 1 instead of infodumping what the chapters are about to teach.",
+        })
+      }
       if (seenH1Intro && !seenH2Intro && introMetaLeadRe.test(l)) {
         findings.push({
           file: relPath,
@@ -1159,8 +1218,19 @@ function collectTargets(args) {
     .map((name) => path.join(WIKI_DIR, name))
 }
 
-const targets = collectTargets(process.argv.slice(2))
-const allFindings = targets.flatMap(lintFile)
+const rawArgs = process.argv.slice(2)
+const metricsOnly = rawArgs.includes("--metrics-only")
+const jevOnly = rawArgs.includes("--jev-only")
+if (metricsOnly && jevOnly) {
+  console.error("lint-wiki: pass at most one of --metrics-only or --jev-only.")
+  process.exit(2)
+}
+const mode = metricsOnly ? "metrics" : jevOnly ? "jev" : "all"
+const pathArgs = rawArgs.filter((a) => a !== "--metrics-only" && a !== "--jev-only")
+const targets = collectTargets(pathArgs)
+
+const allFindings =
+  mode === "jev" ? [] : targets.flatMap(lintFile).map((f) => ({ ...f, stage: "metrics" }))
 
 // Surface open Court remands automatically so editors discover them without relying on memory
 const courtNotes = []
@@ -1182,10 +1252,10 @@ for (const filePath of targets) {
   )
 }
 
-// Phase 2: Internal spaCy stylometry, Biber syntax, and crash-blossom engine
+// Phase 2: Internal spaCy stylometry / crash-blossom engine and/or JEV reading-level linter
 const styleRun = spawnSync("python", [STYLE_ENGINE_PATH, ...targets], {
   cwd: REPO_ROOT,
-  env: { ...process.env, BRINEDEW_LINT_WIKI_INTERNAL: "1" },
+  env: { ...process.env, BRINEDEW_LINT_WIKI_INTERNAL: "1", BRINEDEW_LINT_MODE: mode },
   encoding: "utf8",
   maxBuffer: 20 * 1024 * 1024,
 })
@@ -1200,7 +1270,12 @@ if (styleRun.status !== 0) {
 try {
   const parsed = JSON.parse(styleRun.stdout || "{}")
   if (Array.isArray(parsed.findings)) {
-    allFindings.push(...parsed.findings)
+    allFindings.push(
+      ...parsed.findings.map((f) => ({
+        ...f,
+        stage: f.stage || (mode === "jev" ? "jev" : "metrics"),
+      })),
+    )
   }
   if (Array.isArray(parsed.warnings)) {
     for (const w of parsed.warnings) {
@@ -1212,35 +1287,93 @@ try {
   process.exit(1)
 }
 
-// Phase 3: Vale prose linter (warnings/suggestions are reported; errors fail)
-const valeTargets = process.argv.slice(2).length > 0 ? process.argv.slice(2) : ["content/wiki"]
-const valeRun = spawnSync("vale", valeTargets, {
-  cwd: REPO_ROOT,
-  stdio: "inherit",
-})
-if (valeRun.error?.code === "ENOENT") {
-  console.error(
-    "lint-wiki: `vale` binary not found on PATH. Install it (e.g. `winget install errata-ai.Vale` or `brew install vale`).",
-  )
-  process.exit(1)
+// Phase 3: Vale prose linter (Pass 1 mechanical check; skipped under --jev-only)
+let valeFailed = false
+if (mode !== "jev") {
+  const valeTargets = pathArgs.length > 0 ? pathArgs : ["content/wiki"]
+  const valeRun = spawnSync("vale", ["--output=JSON", ...valeTargets], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+    maxBuffer: 20 * 1024 * 1024,
+  })
+  if (valeRun.error?.code === "ENOENT") {
+    console.error(
+      "lint-wiki: `vale` binary not found on PATH. Install it (e.g. `winget install errata-ai.Vale` or `brew install vale`).",
+    )
+    process.exit(1)
+  }
+  let valeErrors = 0
+  if ((valeRun.stdout || "").trim()) {
+    try {
+      const valeJson = JSON.parse(valeRun.stdout)
+      for (const [rawFile, items] of Object.entries(valeJson)) {
+        const rel = path.relative(REPO_ROOT, path.resolve(REPO_ROOT, rawFile)).replaceAll("\\", "/")
+        for (const item of items) {
+          const sev = String(item.Severity || "warning").toLowerCase()
+          if (sev === "error") valeErrors++
+          allFindings.push({
+            file: rel,
+            line: item.Line || 1,
+            col: Array.isArray(item.Span) ? item.Span[0] : undefined,
+            severity: sev,
+            rule: item.Check || "vale",
+            message: item.Message || "",
+            stage: "metrics",
+          })
+        }
+      }
+    } catch (err) {
+      console.error(`lint-wiki: failed to parse Vale JSON output: ${err.message}`)
+      process.exit(1)
+    }
+  }
+  valeFailed = valeErrors > 0 || (valeRun.status !== null && valeRun.status >= 2)
 }
-const valeFailed = valeRun.status !== null && valeRun.status !== 0
 
 if (courtNotes.length > 0) {
   for (const note of courtNotes) console.log(note)
 }
 
+const isBlocking = (f) => f.severity !== "warning" && f.severity !== "suggestion"
+const sortFindings = (arr) =>
+  arr.sort((a, b) => a.file.localeCompare(b.file) || (a.line || 0) - (b.line || 0))
+const printFinding = (f) => {
+  const loc = f.col ? `${f.file}:${f.line}:${f.col}` : `${f.file}:${f.line}`
+  const tag = f.severity === "warning" || f.severity === "suggestion" ? `${f.severity} ` : ""
+  console.error(`${loc} ${tag}[${f.rule}] ${f.message}`)
+}
+
+const metricFindings = sortFindings(allFindings.filter((f) => f.stage !== "jev"))
+const jevFindings = sortFindings(allFindings.filter((f) => f.stage === "jev"))
+const blockingFindings = allFindings.filter(isBlocking)
+
 if (allFindings.length === 0 && !valeFailed) {
-  console.log(`lint-wiki: ${targets.length} file(s) checked, 0 issues found.`)
+  const label = mode === "metrics" ? " (metrics only)" : mode === "jev" ? " (jev only)" : ""
+  console.log(`lint-wiki${label}: ${targets.length} file(s) checked, 0 issues found.`)
   process.exit(0)
 }
 
-for (const f of allFindings) {
-  console.error(`${f.file}:${f.line} [${f.rule}] ${f.message}`)
-}
-if (allFindings.length > 0) {
+if (mode === "all") {
+  console.error("=== Pass 1: Hard Metrics & Mechanical Checks (--metrics-only) ===")
+  if (metricFindings.length === 0) console.error("(none)")
+  else metricFindings.forEach(printFinding)
+  console.error("\n=== Pass 2 (Final): Intuitive JEV Decision-Model Checks (--jev-only) ===")
+  if (jevFindings.length === 0) console.error("(none)")
+  else jevFindings.forEach(printFinding)
+  const mBlock = metricFindings.filter(isBlocking).length
+  const mWarn = metricFindings.length - mBlock
+  const jBlock = jevFindings.filter(isBlocking).length
+  const jWarn = jevFindings.length - jBlock
   console.error(
-    `\nlint-wiki: ${allFindings.length} issue(s) found across ${targets.length} file(s).`,
+    `\nlint-wiki: ${mBlock} Pass-1 blocking / ${mWarn} warning(s), ${jBlock} Pass-2 (JEV) blocking / ${jWarn} warning(s) across ${targets.length} file(s).`,
+  )
+} else {
+  const shown = mode === "jev" ? jevFindings : metricFindings
+  shown.forEach(printFinding)
+  const nonBlockingCount = shown.length - blockingFindings.length
+  const label = mode === "jev" ? " (jev only)" : " (metrics only)"
+  console.error(
+    `\nlint-wiki${label}: ${blockingFindings.length} blocking issue(s)${nonBlockingCount > 0 ? `, ${nonBlockingCount} warning(s)/suggestion(s)` : ""} across ${targets.length} file(s).`,
   )
 }
-process.exit(1)
+process.exit(blockingFindings.length > 0 || valeFailed ? 1 : 0)

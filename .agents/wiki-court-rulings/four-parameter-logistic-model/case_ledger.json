@@ -1,0 +1,180 @@
+{
+  "article": "Four-parameter logistic model",
+  "slug": "four-parameter-logistic-model",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Ontological conflation in lead and zero-dose derivation: sentence one conflates the log-logistic model (LL.4) with the linear-axis logistic function (L.4), omits disambiguation for L.4 and Barton & Lord (1981) 4PL IRT, and hardcodes descending curves (B > 0) while omitting ascending agonist curves (B < 0, f(0) = A, explicit x = 0 branching for ln 0).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Inverse-calibration mathematical error and missing ICH M10 framing: treats local infinitesimal elasticity 1/(|B|p(1-p)) = 132.6% at y = 0.50 cm (p = 0.0025, only 0.0185 cm above floor A = 0.481 cm) as the error of a finite 0.0731 cm shift (where downward shifts drop below A and are undefined, and upward shifts give -41.7%); also omits ICH M10 (2022) LBA calibration criteria (+/-20% nominal, +/-25% at LLOQ/ULOQ, >=75% of standards, >=6 levels).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Corrupted hardcoded residuals in Figure 2: hardcoded r values sum to +0.007 and yield RSS = 5.417 instead of 5.400/5.401 (1.88 mM shifted -0.027 cm, 7.5 mM shifted +0.029 cm); residuals must be computed dynamically from the fitted OLS 4PL equation, with clean dose ticks, curve legend, and '(lx = -0.35)' removed from caption.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Uncited and notation-broken thermodynamic rebuttal of Fallahi-Sichani et al. (2013): inserts macroscopic sequential Adair notation (K_2 > K_1) into the microscopic intrinsic-site formula 2/(1 + sqrt(k_2/k_1)) (under macroscopic constants n_H = 4/(2 + sqrt(K_2/K_1)), which equals 1.0 at K_2/K_1 = 4 rather than 2/3) and lacks a primary citation ([^weiss1997]).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Historical misdating, uncited claims, and .bib-dump History: misdates drc by 10 years (2015 instead of Ritz & Streibig 2005, JSS 12(5)), misattributes Verhulst's coinage of 'logistique' to 1838 instead of 1845 (p. 38), lacks citations for Clark/Gaddum, Healy (1972), and Pinheiro & Bates (2000) nlme::SSfpl, and reads as a chronological .bib dump instead of causal narrative.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "House-wiki biological slip on [[senolytics]]: writes 'anticancer compounds and [[senolytics]] tested on proliferating lines', falsely implying senescent cells divide instead of identifying proliferating lines as non-senescent counter-screen controls.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Missing practical failure-mode coverage under Extensions and failure modes: omits concise treatment of tight-binding ligand depletion (Morrison quadratic / Cheng-Prusoff adjustments) and boundary-collapse remedies (box constraints, penalized likelihood, hierarchical pooling) for partial/inactive HTS curves lacking plateaus.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Prose craft and tonal whiplash: 14 bullets / 7 bold-lead mini-theses (including the 'Three quantitative patterns stand out in that comparison:' catalog under Empirical fit) and pop-science phrasing ('slope number', 'plant acid', 'color signal', 'continuous blood-test assays', 'when one bend is sharper than the other') clashing with technical terminology.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Rendered table overflow, KaTeX norm-bar leak, and AICc convention: Table 2 (scrollWidth 741 > 630) and Table 3 (scrollWidth 863 > 630) clip rightmost columns on 1280px desktop; Table 1 renders ||B|| instead of |B| from escaped \\|B\\|; Table 3 uses constant-dropped AICc (-22.46, -20.79, -19.41) rather than full Gaussian log-likelihood AICc (+45.65, +47.32, +48.70) matching R AIC()/MuMIn.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Lead hero PNG (four-pl-ryegrass-sigcurve.png) axis and inflection mismatch: plots on a linear 0-40 mM x-axis (leaving 25% empty space and compressing 0-3.75 mM) while labeling (3.06 mM, 4.14 cm) as 'the relative inflection concentration' (coined jargon; true linear-axis inflection is 2.42 mM, 5.36 cm); needs log10 axis re-export labeled 'Relative EC50 (3.06 mM, 4.14 cm)' (or corrected linear marker) and dark-mode card styling.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Figure 1 and Figure 3 Vega-Lite visual defects: Figure 1 restricts B to [0.4, 5.0] (omitting ascending curves), omits the 5PL inflection point x_infl = C(1/g)^(1/B), prints 'rel x50 = 0.00' at log10(C) = -2, g = 3 instead of .3g (0.00407), leaves A/D rules unlabeled, and collides three text labels with curves; Figure 3's 'min at p = 0.5: 1.34%' label collides with the 0.5 x-axis tick in light/dark mode, needs clearer y-axis labeling, and lacks a curve legend.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Empirical benchmark dataset (drc::ryegrass)",
+      "decision": "Retain the 24-point public drc::ryegrass dataset for the nonlinear regression comparison table (OLS 4PL vs 3PL vs 5PL vs Box-Cox TBS vs 1/y^2 WLS) as reproducible WP:CALC benchmarking, while keeping ELISA inverse-calibration LLOQ/ULOQ examples distinct from ryegrass root-length data.",
+      "rejected_alternative": "Replacing drc::ryegrass with an ad hoc plate-reader dataset.",
+      "rationale": "Judge upheld Advocate's defense of drc::ryegrass as standardized, reproducible public benchmarking and rejected Alex's 'streetlight-effect laziness' objection, provided ryegrass root length is not conflated with an ELISA when illustrating LLOQ/ULOQ.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Wikilinking hTERT in reagent names",
+      "decision": "Keep hTERT unlinked inside the compound cell-line reagent name ('hTERT-immortalized RPE') rather than wikilinking to telomerase-tert.md.",
+      "rejected_alternative": "Wikilinking [[telomerase-tert|hTERT]] inside the cell-line reagent name.",
+      "rationale": "Judge upheld Advocate's position that jumping from a reagent modifier to a class-C protein card adds no value to understanding GR50 and hurts readability.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Article scope and adjacent-model depth",
+      "decision": "Keep scope centered on the continuous four-parameter log-logistic model (LL.4), immediate 3PL/5PL/hormetic comparisons, and concise one-paragraph treatments of Black-Leff operational efficacy, Morrison/Cheng-Prusoff ligand depletion, and ICH M10 bioanalytical criteria.",
+      "rejected_alternative": "Expanding the article into a full binomial-GLM / Weibull / Richards / hierarchical-MCMC textbook or omitting ICH M10 and Morrison/Cheng-Prusoff entirely.",
+      "rationale": "Judge explicitly ruled against expanding into a full binomial-GLM, Weibull, Richards, or hierarchical-MCMC manual while affirming that three-sentence treatments of ICH M10 and Morrison/Cheng-Prusoff fix genuine practitioner traps without bloating scope.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-25",
+      "mode": "judge",
+      "article_sha256": "3c904a8ae44320edb611c43c23d3cb6f2a0e2ad081211d1e253f7d4a47008af1",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 5,
+      "s1_count": 6,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/four-parameter-logistic-model/2026-12-25-GA-major-revision.md"
+    }
+  ]
+}

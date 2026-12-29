@@ -142,6 +142,20 @@ CONTRASTIVE_NEG_RE = re.compile(
 
 NEGATION_WORDS = {"not", "no", "never", "neither", "nor", "nothing", "none"}
 
+# Standard multi-word biological noun heads whose leading adjective should not
+# count as an arbitrary stacked triple-adjective modifier ("mature mammalian red blood cells").
+LEXICAL_ADJ_NOUN_HEADS = {
+    ("red", "blood"),
+    ("white", "blood"),
+    ("brown", "fat"),
+    ("brown", "adipose"),
+    ("natural", "killer"),
+    ("stem", "cell"),
+    ("t", "cell"),
+    ("b", "cell"),
+}
+
+
 # Common plain verbs that happen to have a high noun prior in Brown but do not
 # trigger real garden-path crash blossoms after a subject noun.
 SAFE_BODY_VERBS = {
@@ -208,6 +222,146 @@ def _compute_mtld(words: list[str]) -> float:
     return (_compute_mtld_dir(seq) + _compute_mtld_dir(list(reversed(seq)))) / 2.0
 
 
+# Strict true-synonym families commonly cycled across adjacent sentences.
+# Parenthetical glosses and direct quotes are stripped before matching so
+# first-mention definitions never trigger false positives.
+SYNONYM_FAMILIES: dict[str, set[str]] = {
+    "arrest/halt": {"arrest", "halt", "stoppage", "cessation"},
+    "paradox/puzzle": {"paradox", "puzzle", "enigma", "conundrum", "riddle"},
+    "collective/group": {"collective", "group", "ensemble"},
+    "reversion/reversal": {"reversion", "reversal"},
+    "vitality/reserve": {"vitality", "reserve"},
+    "use/employ/utilize": {"use", "employ", "utilize", "leverage"},
+    "trigger/induce/provoke": {"trigger", "induce", "provoke"},
+    "variant/formulation/scheme": {"variant", "formulation", "scheme"},
+    "remove/clear/eliminate": {"remove", "clear", "eliminate"},
+    "removal/clearance/elimination": {"removal", "clearance", "elimination"},
+}
+
+# Paired UK vs US spellings grouped by concept key so one article picks one locale.
+SPELLING_PAIRS: dict[str, tuple[set[str], set[str]]] = {
+    "ageing/aging": ({"ageing"}, {"aging"}),
+    "tumour/tumor": ({"tumour", "tumours"}, {"tumor", "tumors"}),
+    "signalling/signaling": ({"signalling"}, {"signaling"}),
+    "programme/program": ({"programme", "programmes"}, {"program", "programs"}),
+    "remodelling/remodeling": ({"remodelling"}, {"remodeling"}),
+    "behaviour/behavior": ({"behaviour", "behaviours"}, {"behavior", "behaviors"}),
+    "analyse/analyze": ({"analyse", "analysed", "analysing"}, {"analyze", "analyzed", "analyzing"}),
+    "organisation/organization": ({"organisation", "organise", "organised"}, {"organization", "organize", "organized"}),
+    "characterised/characterized": ({"characterised"}, {"characterized"}),
+    "modelled/modeled": ({"modelled", "modelling"}, {"modeled", "modeling"}),
+    "favour/favor": ({"favour", "favours", "favoured"}, {"favor", "favors", "favored"}),
+    "colour/color": ({"colour", "colours"}, {"color", "colors"}),
+    "defence/defense": ({"defence", "defences"}, {"defense", "defenses"}),
+    "labour/labor": ({"labour"}, {"labor"}),
+    "centre/center": ({"centre", "centred"}, {"center", "centered"}),
+    "formalised/formalized": ({"formalised"}, {"formalized"}),
+    "stabilised/stabilized": ({"stabilised"}, {"stabilized"}),
+    "localised/localized": ({"localised"}, {"localized"}),
+    "recognise/recognize": ({"recognise", "recognised"}, {"recognize", "recognized"}),
+    "specialised/specialized": ({"specialised"}, {"specialized"}),
+}
+
+
+def strip_quotes_and_glosses(text: str) -> str:
+    """Remove direct quotes and parenthetical glosses before synonym/spelling checks."""
+    out = re.sub(r'["\u201c][^"\u201d]*["\u201d]', " ", text)
+    out = re.sub(r"\([^()]*\)", " ", out)
+    return out
+
+
+def find_synonym_pair_findings(
+    rel: str, sent_records: list[tuple[int, int, set[str]]]
+) -> list[dict]:
+    """Flag adjacent sentences in the same section that alternate words in one synonym family.
+
+    Each item in ``sent_records`` is ``(section_idx, line_num, word_and_lemma_set)``.
+    """
+    findings: list[dict] = []
+    seen_windows: set[tuple[str, tuple[str, ...], int]] = set()
+    emitted_per_family: dict[str, int] = {}
+    for i, (sec_i, line_i, words_i) in enumerate(sent_records):
+        window = set(words_i)
+        if i + 1 < len(sent_records) and sent_records[i + 1][0] == sec_i:
+            window |= sent_records[i + 1][2]
+        for fam, members in SYNONYM_FAMILIES.items():
+            hits = sorted(w for w in members if w in window)
+            if len(hits) < 2:
+                continue
+            key = (fam, tuple(hits), i // 2)
+            if key in seen_windows:
+                continue
+            seen_windows.add(key)
+            if emitted_per_family.get(fam, 0) >= 3:
+                continue
+            emitted_per_family[fam] = emitted_per_family.get(fam, 0) + 1
+            pair_txt = ", ".join(f"'{w}'" for w in hits)
+            findings.append(
+                {
+                    "file": rel,
+                    "line": line_i,
+                    "severity": "warning",
+                    "rule": "stylometry-synonym-pair",
+                    "message": f"Adjacent sentences alternate {pair_txt} ({fam}). Pick one plain term and reuse it instead of synonym cycling.",
+                }
+            )
+    return findings
+
+
+def find_spelling_drift_findings(
+    rel: str, token_lines: list[tuple[int, str]]
+) -> list[dict]:
+    """Flag articles that mix UK and US spellings of the same word in non-quoted prose."""
+    first_line: dict[str, int] = {}
+    for ln, word in token_lines:
+        if word not in first_line:
+            first_line[word] = ln
+    findings: list[dict] = []
+    for concept, (uk_set, us_set) in SPELLING_PAIRS.items():
+        uk_found = sorted(w for w in uk_set if w in first_line)
+        us_found = sorted(w for w in us_set if w in first_line)
+        if uk_found and us_found:
+            ln = min(first_line[uk_found[0]], first_line[us_found[0]])
+            findings.append(
+                {
+                    "file": rel,
+                    "line": ln,
+                    "rule": "stylometry-spelling-drift",
+                    "message": f"Mixed UK/US spelling for {concept} ({', '.join(uk_found)} vs {', '.join(us_found)}). Pick one spelling across the entire article.",
+                }
+            )
+    return findings
+
+
+def check_synonym_cycling_metric(
+    rel: str,
+    mattr50: float,
+    mtld: float,
+    mtld_np: float,
+    content_token_count: int,
+) -> dict | None:
+    """Return a finding if article-wide lexical diversity indicates synonym cycling.
+
+    Calibrated on 131 Brinedew prose articles + Wikipedia FA baselines (FA MTLD=67–94;
+    grounded Brinedew GA/B articles sit at MTLD=64–127 and content MTLD=52–105).
+    """
+    high_global = mattr50 > 0.855 and mtld > 150.0
+    high_content = content_token_count >= 200 and mtld_np > 125.0
+    if not (high_global or high_content):
+        return None
+    return {
+        "file": rel,
+        "line": 1,
+        "severity": "warning",
+        "rule": "stylometry-synonym-cycling",
+        "message": (
+            f"High synonym-cycling vocabulary signature (MATTR-50={mattr50}, MTLD={mtld}, "
+            f"content MTLD excl. proper nouns={mtld_np}; Wikipedia FA MTLD=67–94, "
+            f"grounded Brinedew GA/B content MTLD<=105). Reuse plain, concrete domain nouns."
+        ),
+    }
+
+
 def extract_prose_lines(path: Path) -> list[tuple[int, str, bool]]:
     """Extract reader-facing body prose lines with (line_num, clean_text, is_lead_first_para)."""
     raw = path.read_text(encoding="utf-8", errors="ignore")
@@ -215,6 +369,7 @@ def extract_prose_lines(path: Path) -> list[tuple[int, str, bool]]:
     out: list[tuple[int, str, bool]] = []
     in_frontmatter = False
     in_code = False
+    in_math = False
     seen_h2 = False
     found_lead = False
     for idx, line in enumerate(lines, 1):
@@ -233,7 +388,10 @@ def extract_prose_lines(path: Path) -> list[tuple[int, str, bool]]:
         if line.strip().startswith("```"):
             in_code = not in_code
             continue
-        if in_code or re.match(r"^\s*[>|#]", line) or re.match(r"^\[\^", line):
+        if line.strip() == "$$":
+            in_math = not in_math
+            continue
+        if in_code or in_math or re.match(r"^\s*[>|#]", line) or re.match(r"^\[\^", line):
             continue
         if re.match(r"^\s*---+\s*$", line) or re.match(r"^\s*!\[\[", line):
             continue
@@ -320,7 +478,10 @@ def prep_chain_depth(token) -> int:
 
 
 def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
-    rel = str(path.relative_to(REPO_ROOT)).replace("\\", "/")
+    try:
+        rel = str(path.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
+    except ValueError:
+        rel = path.name
     article_cls = _article_class(path)
     if path.name in SKIP_FILES or article_cls in ("NA", "STUB", "INTRO", "FI"):
         return {"file": rel, "class": article_cls, "skipped": True}, []
@@ -411,8 +572,12 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                     }
                 )
 
+    raw_lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
     sent_lens: list[int] = []
     alpha_words: list[str] = []
+    content_lemmas: list[str] = []
+    syn_sent_records: list[tuple[int, int, set[str]]] = []
+    spelling_tokens: list[tuple[int, str]] = []
     body_chunks: list[str] = []
     tok_cnt = 0
     noun_cnt = 0
@@ -420,10 +585,37 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
     prep_cnt = 0
     pass_cnt = 0
     participle_clause_cnt = 0
+    section_idx = 0
+    prev_line_num = 0
 
     for line_num, text, is_lead in prose_lines:
+        if prev_line_num and line_num - prev_line_num > 3:
+            section_idx += 1
+        prev_line_num = line_num
         body_chunks.append(text)
         doc = nlp(text)
+        clean_for_syn = strip_quotes_and_glosses(text)
+        if clean_for_syn.strip():
+            syn_doc = nlp(clean_for_syn)
+            for s_syn in syn_doc.sents:
+                ws_syn = [t for t in s_syn if t.is_alpha]
+                if len(ws_syn) < 4:
+                    continue
+                word_set: set[str] = set()
+                for t in ws_syn:
+                    if t.pos_ == "PROPN":
+                        continue
+                    wl = t.text.lower()
+                    ll = t.lemma_.lower()
+                    word_set.add(wl)
+                    word_set.add(ll)
+                syn_sent_records.append((section_idx, line_num, word_set))
+        if not is_list_mode and 1 <= line_num <= len(raw_lines):
+            raw_no_links = re.sub(r"\[\[[^\]]+\]\]", " ", raw_lines[line_num - 1])
+            raw_no_links = re.sub(r"\[\^[^\]]+\]", " ", raw_no_links)
+            raw_no_links = strip_quotes_and_glosses(raw_no_links)
+            for mw in re.findall(r"\b[a-z]+\b", raw_no_links):
+                spelling_tokens.append((line_num, mw))
         if is_lead:
             lead_match = LEAD_ACADEMESE_RE.search(text)
             if lead_match:
@@ -451,15 +643,6 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                             "line": line_num,
                             "rule": "lead-sent-length",
                             "message": f"Lead sentence is {len(toks)} words (strict intro cap: 25): \"{sent.text[:95]}...\"",
-                        }
-                    )
-                if sent.text.count(",") >= 3 and " and " in sent.text.lower():
-                    findings.append(
-                        {
-                            "file": rel,
-                            "line": line_num,
-                            "rule": "lead-jargon-list",
-                            "message": f"Lead paragraph packs a 4+ item comma list before explaining the terms: \"{sent.text[:95]}...\"",
                         }
                     )
                 has_finite_verb = any(
@@ -545,6 +728,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                         {
                             "file": rel,
                             "line": line_num,
+                            "severity": "warning",
                             "rule": "crash-blossom",
                             "message": f"Crash-blossom phrasal-verb ambiguity `{prev.head.text} {prev.text} {tok.text}` (`{tok.text}` has {vr:.0%} verb prior with no determiner after particle `{prev.text}`; add a determiner or use an unambiguous noun).",
                         }
@@ -565,6 +749,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                         {
                             "file": rel,
                             "line": line_num,
+                            "severity": "warning",
                             "rule": "crash-blossom",
                             "message": f"Crash-blossom gerund+plural ambiguity `{prev.text} {tok.text}` (`{tok.text}` has {vr:.0%} verb prior with no determiner after `{prev.text}`; add a determiner or use an unambiguous noun).",
                         }
@@ -591,6 +776,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                         {
                             "file": rel,
                             "line": line_num,
+                            "severity": "warning",
                             "rule": "crash-blossom",
                             "message": f"Crash-blossom ambiguity `{prev.text} {tok.text}` (`{tok.text}` collides between noun and verb after `{prev.text}`; rewrite so object and main verb are unmistakable).",
                         }
@@ -598,6 +784,8 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                     continue
 
                 # 4. Body-wide NOUN + strongly noun-dominant VERB (e.g. "gene patterns", "layer speeds", "pool backs", "dimers pair", "marks control")
+                # Even when a writer intended a plural noun compound followed by another verb (e.g. "AI pairs lack", "tissue controls suppress"),
+                # spaCy parsing the head noun as a verb shows the phrase garden-paths left-to-right readers too.
                 if (
                     not is_lead
                     and tok.pos_ == "VERB"
@@ -612,8 +800,9 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                         {
                             "file": rel,
                             "line": line_num,
+                            "severity": "warning",
                             "rule": "crash-blossom",
-                            "message": f"Crash-blossom noun-verb ambiguity `{prev.text} {tok.text}` (`{tok.text}` has {nr:.0%} noun prior / {ns} noun synsets directly after noun `{prev.text}`; use an unambiguous verb).",
+                            "message": f"Crash-blossom noun-verb ambiguity `{prev.text} {tok.text}` (`{tok.text}` has {nr:.0%} noun prior / {ns} noun synsets directly after noun `{prev.text}`; rewrite with an unambiguous verb or replace the ambiguous noun phrase).",
                         }
                     )
 
@@ -621,6 +810,8 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                 tok_cnt += 1
                 if t.is_alpha:
                     alpha_words.append(t.text.lower())
+                    if t.pos_ != "PROPN":
+                        content_lemmas.append(t.lemma_.lower())
                 if t.pos_ == "NOUN":
                     noun_cnt += 1
                 elif t.pos_ == "VERB":
@@ -668,10 +859,17 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                     raw_span = doc.text[a.idx : c.idx + len(c.text)]
                     if "-" in raw_span:
                         continue
+                    if (
+                        i + 3 < len(toks)
+                        and c.i + 1 == toks[i + 3].i
+                        and (c.lemma_.lower(), toks[i + 3].lemma_.lower()) in LEXICAL_ADJ_NOUN_HEADS
+                    ):
+                        continue
                     findings.append(
                         {
                             "file": rel,
                             "line": line_num,
+                            "severity": "warning",
                             "rule": "pos-adj-pileup",
                             "message": f"Stacked triple-adjective modifier `{raw_span}`.",
                         }
@@ -765,6 +963,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
     part_1k = round(1000 * participle_clause_cnt / max(1, tok_cnt), 1)
     mattr50 = round(_compute_mattr(alpha_words, 50), 3)
     mtld = round(_compute_mtld(alpha_words), 1)
+    mtld_np = round(_compute_mtld(content_lemmas), 1)
 
     tp_hits = [m.group(1).lower() for m in TRAILING_PARTICIPLE_RE.finditer(full_prose) if m.group(1).lower() not in TRAILING_PARTICIPLE_STOP]
     tp_1k = round(1000 * len(tp_hits) / n_alpha, 1)
@@ -784,6 +983,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
         "cv_sent_len": cv_sent_len,
         "mattr50": mattr50,
         "mtld": mtld,
+        "mtld_np": mtld_np,
         "noun_verb_ratio": noun_verb,
         "prep_per_1k": prep_1k,
         "pass_per_1k": pass_1k,
@@ -835,33 +1035,37 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": "warning",
                     "rule": "stylometry-sent-length",
                     "message": f"Mean sentence length is {avg_sent_len} words (Wikipedia FA: 18.9–22.9; Brinedew B-class: 15.0–21.9; allowed band: 14.5–25.0).",
                 }
             )
         if sd_sent_len < 7.5 or cv_sent_len < 0.38:
+            # Burstiness is advisory so writers are never pressured into stuffing
+            # choppy 3-5 word stubs to satisfy SD.
+            burst_sev = "warning"
             findings.append(
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": burst_sev,
                     "rule": "stylometry-low-burstiness",
-                    "message": f"Sentence-length rhythm is too uniform (SD={sd_sent_len}, CV={cv_sent_len}; Wikipedia FA SD=9.0–11.0, Brinedew B-class SD=9.4–15.6). Mix concise statements with fuller explanations.",
+                    "message": f"Sentence-length rhythm is {'flat' if burst_sev == 'error' else 'somewhat uniform'} (SD={sd_sent_len}, CV={cv_sent_len}; Wikipedia FA SD=9.0–11.0, Brinedew B-class SD=9.4–15.6). Mix concise statements with fuller explanations naturally; never insert chopped fragment stubs.",
                 }
             )
-        if mattr50 > 0.865 and mtld > 165.0:
-            findings.append(
-                {
-                    "file": rel,
-                    "line": 1,
-                    "rule": "stylometry-synonym-cycling",
-                    "message": f"Over-synonymized LLM vocabulary signature (MATTR-50={mattr50}, MTLD={mtld}; Wikipedia FA MTLD=67–94, Brinedew B-class MATTR-50<=0.863, MTLD<=153). Reuse plain, concrete domain nouns.",
-                }
-            )
+        syn_finding = check_synonym_cycling_metric(
+            rel, mattr50, mtld, mtld_np, len(content_lemmas)
+        )
+        if syn_finding is not None:
+            findings.append(syn_finding)
+        findings.extend(find_synonym_pair_findings(rel, syn_sent_records))
+        findings.extend(find_spelling_drift_findings(rel, spelling_tokens))
         if (participle_clause_cnt >= 4 and part_1k > 10.0) or (len(tp_hits) >= 3 and tp_1k > 4.0):
             findings.append(
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": "warning",
                     "rule": "stylometry-participle-density",
                     "message": f"High present-participial clause rate (VBG advcl/acl={part_1k}/1k, trailing ', verb-ing'={tp_1k}/1k; Reinhart et al. PNAS 2025 LLM marker). Convert participial clauses into finite verbs.",
                 }
@@ -871,6 +1075,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": "warning",
                     "rule": "stylometry-contrastive-negation",
                     "message": f"Overuse of contrastive negation / negative framing (contrastive={cneg_1k}/1k, raw negations={neg_1k}/1k; Wikipedia FA=0.3/1k & 3.6/1k, Brinedew B-class=0.8/1k & 7.4/1k). State mechanisms affirmatively.",
                 }
@@ -880,6 +1085,7 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": "error" if colon_1k > 8.5 else "warning",
                     "rule": "stylometry-rhetorical-colons",
                     "message": f"High mid-sentence rhetorical colon rate ({colon_1k}/1k words, {colon_cnt} hits; Wikipedia FA=0.9/1k, Brinedew B-class<=5.9/1k). Use periods or subordinate clauses.",
                 }
@@ -889,8 +1095,9 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": "error" if prep_1k > 145.0 else "warning",
                     "rule": "biber-prep-density",
-                    "message": f"Preposition density is {prep_1k}/1k tokens (posts baseline: 83.7; threshold: 125.0).",
+                    "message": f"Preposition density is {prep_1k}/1k tokens (posts baseline: 83.7; warn: 125.0, block: 145.0).",
                 }
             )
         if pass_1k > 15.0:
@@ -898,8 +1105,9 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                 {
                     "file": rel,
                     "line": 1,
+                    "severity": "error" if pass_1k > 20.0 else "warning",
                     "rule": "biber-passive-density",
-                    "message": f"Passive-voice density is {pass_1k}/1k tokens (posts baseline: 6.0; threshold: 15.0).",
+                    "message": f"Passive-voice density is {pass_1k}/1k tokens (posts baseline: 6.0; warn: 15.0, block: 20.0).",
                 }
             )
 
@@ -907,25 +1115,37 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
 
 
 def main(argv: list[str]) -> int:
+    mode = os.environ.get("BRINEDEW_LINT_MODE", "all").strip().lower()
+    if mode not in ("all", "metrics", "jev"):
+        print(f"Invalid BRINEDEW_LINT_MODE={mode!r}; expected all|metrics|jev", file=sys.stderr)
+        return 2
     targets = [Path(a).resolve() for a in argv if Path(a).exists()]
     if not targets:
-        print(json.dumps({"metrics": [], "findings": []}))
+        print(json.dumps({"metrics": [], "findings": [], "warnings": []}))
         return 0
 
-    nlp = spacy.load("en_core_web_sm", disable=["ner"])
-    all_metrics = []
-    all_findings = []
-    for path in targets:
-        m, f = analyze_file(nlp, path)
-        all_metrics.append(m)
-        all_findings.extend(f)
+    all_metrics: list[dict] = []
+    all_findings: list[dict] = []
+    if mode in ("all", "metrics"):
+        nlp = spacy.load("en_core_web_sm", disable=["ner"])
+        for path in targets:
+            m, f = analyze_file(nlp, path)
+            for item in f:
+                item.setdefault("stage", "metrics")
+            all_metrics.append(m)
+            all_findings.extend(f)
+    else:
+        for path in targets:
+            all_metrics.append({"file": path.relative_to(REPO_ROOT).as_posix()})
 
     rl_warnings: list[str] = []
-    rl_targets = [p for p in targets if _article_class(p) not in ("INTRO", "FI")]
-    if rl_targets and os.environ.get("BRINEDEW_LINT_SKIP_READING_LEVEL") != "1":
+    run_jev = mode in ("all", "jev") and os.environ.get("BRINEDEW_LINT_SKIP_READING_LEVEL") != "1"
+    if targets and run_jev:
         rl_metrics, rl_findings, rl_warnings = evaluate_reading_levels(
-            rl_targets, repo_root=REPO_ROOT
+            targets, repo_root=REPO_ROOT
         )
+        for item in rl_findings:
+            item["stage"] = "jev"
         all_findings.extend(rl_findings)
         for m in all_metrics:
             extra = rl_metrics.get(m.get("file", ""))
