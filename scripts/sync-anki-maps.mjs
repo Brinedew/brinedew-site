@@ -35,6 +35,12 @@ export const ANKI_PATHWAY_MAPS = Object.freeze([
   Object.freeze({ mapId: "smad", mediaFile: "wiki_smad_map.webp", template: "smad.json" }),
   Object.freeze({ mapId: "mtor", mediaFile: "wiki_mtor_map.webp", template: "mtor.json" }),
   Object.freeze({ mapId: "g1s", mediaFile: "wiki_g1s_map.webp", template: "g1s.json" }),
+  Object.freeze({ mapId: "g2m", mediaFile: "wiki_g2m_map.webp", template: "g2m.json" }),
+  Object.freeze({
+    mapId: "anaphase",
+    mediaFile: "wiki_anaphase_map.webp",
+    template: "anaphase.json",
+  }),
   Object.freeze({
     mapId: "dna-licensing",
     mediaFile: "wiki_dna_licensing_map.webp",

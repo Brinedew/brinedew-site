@@ -2,8 +2,8 @@
   "schema_version": 5,
   "id": "wnt",
   "title": "Wnt Signaling",
-  "width": 1286,
-  "height": 1340,
+  "width": 1380,
+  "height": 1540,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -22,11 +22,11 @@
       "label": "QUIESCENCE",
       "x": 14,
       "y": 14,
-      "width": 316,
-      "height": 1312,
+      "width": 434,
+      "height": 1512,
       "color": "#b8432b",
       "fill": "#fdf5f3",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -34,10 +34,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "STEMNESS",
-      "x": 342,
+      "x": 460,
       "y": 14,
-      "width": 460,
-      "height": 1312,
+      "width": 456,
+      "height": 1512,
       "color": "#a85a14",
       "fill": "#fdf8f0",
       "label_align": "center",
@@ -48,26 +48,41 @@
       "type": "compartment",
       "shape": "faction",
       "label": "POLARITY & MOTILITY",
-      "x": 954,
+      "x": 1072,
       "y": 14,
-      "width": 318,
-      "height": 1312,
+      "width": 294,
+      "height": 1512,
       "color": "#235387",
       "fill": "#f3f7fd",
-      "label_align": "center"
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-0",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Secretion (ER & Golgi)",
+      "x": 768,
+      "y": 56,
+      "width": 300,
+      "height": 192,
+      "color": "#8a4b0f",
+      "fill": "#f8ecd7",
+      "label_align": "center",
+      "label_override": true
     },
     {
       "id": "comp-terr-4",
       "type": "compartment",
       "shape": "faction",
       "label": "Antagonists",
-      "x": 26,
-      "y": 92,
-      "width": 292,
-      "height": 174,
+      "x": 24,
+      "y": 294,
+      "width": 412,
+      "height": 200,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "center",
+      "label_align": "left",
       "label_override": true
     },
     {
@@ -75,10 +90,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Clearance",
-      "x": 188,
-      "y": 300,
-      "width": 130,
-      "height": 210,
+      "x": 296,
+      "y": 534,
+      "width": 140,
+      "height": 200,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -89,10 +104,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Destruction complex",
-      "x": 26,
-      "y": 550,
-      "width": 292,
-      "height": 486,
+      "x": 24,
+      "y": 774,
+      "width": 412,
+      "height": 468,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -103,9 +118,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Feedback & lock",
-      "x": 26,
-      "y": 1076,
-      "width": 292,
+      "x": 24,
+      "y": 1284,
+      "width": 412,
       "height": 224,
       "color": "#9a3412",
       "fill": "#fae8e3",
@@ -117,38 +132,38 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Niche",
-      "x": 352,
-      "y": 92,
-      "width": 118,
-      "height": 418,
+      "x": 468,
+      "y": 294,
+      "width": 124,
+      "height": 440,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "center",
+      "label_override": true
     },
     {
       "id": "comp-terr-9",
       "type": "compartment",
       "shape": "faction",
       "label": "Co-receptor",
-      "x": 504,
-      "y": 300,
-      "width": 284,
-      "height": 218,
+      "x": 610,
+      "y": 534,
+      "width": 294,
+      "height": 200,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-10",
       "type": "compartment",
       "shape": "faction",
       "label": "Effector",
-      "x": 460,
-      "y": 800,
-      "width": 204,
-      "height": 236,
+      "x": 580,
+      "y": 1020,
+      "width": 190,
+      "height": 222,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "left",
@@ -159,8 +174,8 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Nuclear switch",
-      "x": 352,
-      "y": 1076,
+      "x": 468,
+      "y": 1284,
       "width": 436,
       "height": 224,
       "color": "#8a4b0f",
@@ -173,10 +188,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Shared hub",
-      "x": 818,
-      "y": 300,
-      "width": 120,
-      "height": 464,
+      "x": 928,
+      "y": 534,
+      "width": 132,
+      "height": 448,
       "color": "#334155",
       "fill": "#ebeff4",
       "label_align": "center",
@@ -187,10 +202,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Planar polarity",
-      "x": 966,
-      "y": 562,
-      "width": 286,
-      "height": 202,
+      "x": 1080,
+      "y": 774,
+      "width": 276,
+      "height": 208,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "right",
@@ -201,13 +216,27 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Calcium release",
-      "x": 966,
-      "y": 800,
-      "width": 286,
-      "height": 236,
+      "x": 1080,
+      "y": 1020,
+      "width": 276,
+      "height": 222,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-div-14",
+      "type": "compartment",
+      "shape": "membrane",
+      "label": "Sending membrane",
+      "x": 14,
+      "y": 258,
+      "width": 1352,
+      "height": 24,
+      "color": "#cbd5e1",
+      "fill": "",
+      "label_align": "",
       "label_override": false
     },
     {
@@ -216,8 +245,8 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 276,
-      "width": 1258,
+      "y": 502,
+      "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -230,8 +259,8 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 524,
-      "width": 1258,
+      "y": 738,
+      "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -244,8 +273,8 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 1047,
-      "width": 1258,
+      "y": 1250,
+      "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -253,12 +282,44 @@
       "label_override": false
     },
     {
+      "id": "text-comp-0",
+      "type": "text",
+      "text": "SENDING CELL",
+      "x": 28,
+      "y": 52,
+      "width": 240,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-0b",
+      "type": "text",
+      "text": "SENDING CELL",
+      "x": 28,
+      "y": 244,
+      "width": 240,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
       "id": "text-comp-1",
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 79,
-      "width": 220,
+      "y": 269,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -273,8 +334,8 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 262,
-      "width": 220,
+      "y": 488,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -289,8 +350,8 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 285,
-      "width": 220,
+      "y": 513,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -305,8 +366,8 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 510,
-      "width": 220,
+      "y": 724,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -321,8 +382,8 @@
       "type": "text",
       "text": "CYTOSOL",
       "x": 28,
-      "y": 533,
-      "width": 220,
+      "y": 749,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -337,8 +398,8 @@
       "type": "text",
       "text": "CYTOSOL",
       "x": 28,
-      "y": 1038,
-      "width": 220,
+      "y": 1236,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -353,8 +414,8 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 1060,
-      "width": 220,
+      "y": 1261,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -365,26 +426,51 @@
       "label_override": false
     },
     {
-      "id": "gene-rspo3",
+      "id": "gene-porcn",
       "type": "gene",
-      "symbol": "RSPO3",
-      "label": "RSPO3",
-      "x": 362,
-      "y": 118,
-      "width": 99,
-      "height": 132,
-      "step": 4,
-      "note": "RSPO3 — Secreted niche potentiator that bridges LGR5 and RNF43 to strip receptor clearance off stem-cell membranes.",
+      "symbol": "PORCN",
+      "label": "PORCN",
+      "x": 784,
+      "y": 86,
+      "width": 105,
+      "height": 140,
+      "step": 7,
+      "note": "PORCN — ER O-acyltransferase that attaches the essential palmitoleate lipid tail onto every Wnt ligand before export.",
       "asset": {
         "type": "gene_blot",
-        "symbol": "RSPO3",
-        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RSPO3.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RSPO3-afa8903adb8506c92893bfb847e1b5de.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RSPO3-afa8903adb8506c92893bfb847e1b5de.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/88/88a62a4a5dea565e44cce1e172fb9117fa3226a6b36a92c7611159e0d31ac115/small.webp",
+        "symbol": "PORCN",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PORCN.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PORCN-bfface60994b304c6cf03e0b2c8abe4f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PORCN-bfface60994b304c6cf03e0b2c8abe4f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/db/dbabacb348eba8c16bff143cb864c2e04034bbb1f85a078faf8f11d538dc6938/small.webp",
         "width": 768,
         "height": 1024,
-        "blot_fingerprint": "afa8903adb8506c92893bfb847e1b5de",
+        "blot_fingerprint": "bfface60994b304c6cf03e0b2c8abe4f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-wls",
+      "type": "gene",
+      "symbol": "WLS",
+      "label": "WLS",
+      "x": 940,
+      "y": 86,
+      "width": 105,
+      "height": 140,
+      "step": 7,
+      "note": "WLS — Dedicated multi-pass ER-to-surface cargo receptor that binds only palmitoleated WNT3A and WNT5A to escort them for secretion.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "WLS",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/WLS.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/W/WLS-149ac13bcc44c041d685aea0f7488dee.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/W/WLS-149ac13bcc44c041d685aea0f7488dee.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/27/275d958aa25a4129cd8b2db2d6ac20471bebe036a61a59b1670252a20661953c/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "149ac13bcc44c041d685aea0f7488dee",
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
@@ -394,10 +480,10 @@
       "type": "gene",
       "symbol": "DKK1",
       "label": "DKK1",
-      "x": 36,
-      "y": 118,
-      "width": 99,
-      "height": 132,
+      "x": 32,
+      "y": 318,
+      "width": 105,
+      "height": 140,
       "step": 4,
       "note": "DKK1 — Secreted stoichiometric antagonist that occupies LRP6 E3–E4 propellers to block canonical bridging while sparing FZD8.",
       "asset": {
@@ -415,14 +501,39 @@
       }
     },
     {
+      "id": "gene-sfrp1",
+      "type": "gene",
+      "symbol": "SFRP1",
+      "label": "SFRP1",
+      "x": 174,
+      "y": 318,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "SFRP1 — Soluble Frizzled-like decoy that binds and sequesters extracellular WNT3A and WNT5A directly in solution.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SFRP1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SFRP1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SFRP1-9ad6e660133b81a105853afb2fa5f8b6.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SFRP1-9ad6e660133b81a105853afb2fa5f8b6.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/00/00f4a72f99fcc17edd91602ec486a2aa90ef2c0460cdbaa9746ec7cab8a2556c/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "9ad6e660133b81a105853afb2fa5f8b6",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-notum",
       "type": "gene",
       "symbol": "NOTUM",
       "label": "NOTUM",
-      "x": 204,
-      "y": 118,
-      "width": 99,
-      "height": 132,
+      "x": 316,
+      "y": 318,
+      "width": 105,
+      "height": 140,
       "step": 4,
       "note": "NOTUM — Secreted carboxylesterase that cleaves the palmitoleate tail off both WNT3A and WNT5A to silence all FZD reception.",
       "asset": {
@@ -440,14 +551,39 @@
       }
     },
     {
+      "id": "gene-rspo3",
+      "type": "gene",
+      "symbol": "RSPO3",
+      "label": "RSPO3",
+      "x": 478,
+      "y": 318,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "RSPO3 — Secreted niche potentiator that bridges LGR5 and RNF43 to strip receptor clearance off stem-cell membranes.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RSPO3",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RSPO3.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RSPO3-afa8903adb8506c92893bfb847e1b5de.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RSPO3-afa8903adb8506c92893bfb847e1b5de.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/88/88a62a4a5dea565e44cce1e172fb9117fa3226a6b36a92c7611159e0d31ac115/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "afa8903adb8506c92893bfb847e1b5de",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-wnt3a",
       "type": "gene",
       "symbol": "WNT3A",
       "label": "WNT3A",
-      "x": 670,
-      "y": 118,
-      "width": 99,
-      "height": 132,
+      "x": 784,
+      "y": 318,
+      "width": 105,
+      "height": 140,
       "step": 3,
       "note": "WNT3A — Palmitoleated canonical ligand that clamps FZD8 and LRP6 together to nucleate cytosolic destruction-complex arrest.",
       "asset": {
@@ -469,10 +605,10 @@
       "type": "gene",
       "symbol": "WNT5A",
       "label": "WNT5A",
-      "x": 978,
-      "y": 118,
-      "width": 99,
-      "height": 132,
+      "x": 1090,
+      "y": 318,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "WNT5A — Palmitoleated non-canonical ligand that engages ROR2 and FZD8 to drive planar polarity and Ca²⁺ while excluding LRP6.",
       "asset": {
@@ -490,39 +626,14 @@
       }
     },
     {
-      "id": "gene-lgr5",
-      "type": "gene",
-      "symbol": "LGR5",
-      "label": "LGR5",
-      "x": 362,
-      "y": 338,
-      "width": 99,
-      "height": 132,
-      "step": 4,
-      "note": "LGR5 — Seven-pass stem-cell marker receptor that captures niche RSPO3 to drive ternary internalization and clearance of RNF43.",
-      "asset": {
-        "type": "gene_blot",
-        "symbol": "LGR5",
-        "canonical_url": "https://iconoplasm.brinedew.bio/blot/LGR5.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/L/LGR5-e23bf78aa72846e755a900efe195f1f6.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/L/LGR5-e23bf78aa72846e755a900efe195f1f6.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/a6/a6cb56c5023fe799b5d4e3b0410eca0fa4e091d31d97007774823e100a47aef6/small.webp",
-        "width": 768,
-        "height": 1024,
-        "blot_fingerprint": "e23bf78aa72846e755a900efe195f1f6",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "usage_url": "https://iconoplasm.brinedew.bio/license"
-      }
-    },
-    {
       "id": "gene-rnf43",
       "type": "gene",
       "symbol": "RNF43",
       "label": "RNF43",
-      "x": 204,
-      "y": 338,
-      "width": 99,
-      "height": 132,
+      "x": 316,
+      "y": 560,
+      "width": 105,
+      "height": 140,
       "step": 4,
       "note": "RNF43 — Transmembrane E3 ubiquitin ligase that constitutively removes FZD8 from the plasma membrane outside the stem-cell niche.",
       "asset": {
@@ -540,14 +651,39 @@
       }
     },
     {
+      "id": "gene-lgr5",
+      "type": "gene",
+      "symbol": "LGR5",
+      "label": "LGR5",
+      "x": 478,
+      "y": 560,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "LGR5 — Seven-pass stem-cell marker receptor that captures niche RSPO3 to drive ternary internalization and clearance of RNF43.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "LGR5",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/LGR5.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/L/LGR5-e23bf78aa72846e755a900efe195f1f6.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/L/LGR5-e23bf78aa72846e755a900efe195f1f6.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/a6/a6cb56c5023fe799b5d4e3b0410eca0fa4e091d31d97007774823e100a47aef6/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "e23bf78aa72846e755a900efe195f1f6",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-lrp6",
       "type": "gene",
       "symbol": "LRP6",
       "label": "LRP6",
-      "x": 514,
-      "y": 338,
-      "width": 99,
-      "height": 132,
+      "x": 622,
+      "y": 560,
+      "width": 105,
+      "height": 140,
       "step": 3,
       "note": "LRP6 — Single-pass canonical co-receptor whose dually phosphorylated PPPSPxS tail docks AXIN1 and plugs GSK3B directly.",
       "asset": {
@@ -569,10 +705,10 @@
       "type": "gene",
       "symbol": "CSNK1G1",
       "label": "CSNK1G1",
-      "x": 670,
-      "y": 338,
-      "width": 99,
-      "height": 132,
+      "x": 784,
+      "y": 560,
+      "width": 105,
+      "height": 140,
       "step": 3,
       "note": "CSNK1G1 — Palmitoylated plasma-membrane kinase that completes dual phosphorylation of primed LRP6 PPPSPxS motifs.",
       "asset": {
@@ -594,10 +730,10 @@
       "type": "gene",
       "symbol": "FZD8",
       "label": "FZD8",
-      "x": 830,
-      "y": 338,
-      "width": 99,
-      "height": 132,
+      "x": 940,
+      "y": 560,
+      "width": 105,
+      "height": 140,
       "step": 3,
       "note": "FZD8 — Shared seven-pass Wnt receptor whose co-receptor pairing (LRP6 vs ROR2) decides canonical transcription versus polarity and Ca²⁺.",
       "asset": {
@@ -619,10 +755,10 @@
       "type": "gene",
       "symbol": "ROR2",
       "label": "ROR2",
-      "x": 978,
-      "y": 338,
-      "width": 99,
-      "height": 132,
+      "x": 1090,
+      "y": 560,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "ROR2 — Non-canonical receptor tyrosine kinase co-receptor that binds WNT5A, excludes LRP6, phosphorylates VANGL2, and boosts Ca²⁺.",
       "asset": {
@@ -644,10 +780,10 @@
       "type": "gene",
       "symbol": "VANGL2",
       "label": "VANGL2",
-      "x": 1130,
-      "y": 338,
-      "width": 99,
-      "height": 132,
+      "x": 1242,
+      "y": 560,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "VANGL2 — Four-pass core planar polarity scaffold phosphorylated in a WNT5A gradient to exclude DVL2 from proximal cell faces.",
       "asset": {
@@ -669,12 +805,12 @@
       "type": "gene",
       "symbol": "APC",
       "label": "APC",
-      "x": 36,
-      "y": 596,
-      "width": 99,
-      "height": 132,
+      "x": 32,
+      "y": 810,
+      "width": 105,
+      "height": 140,
       "step": 2,
-      "note": "APC — High-capacity scaffold that cross-links AXIN1 puncta, displaces phospho-CTNNB1 off AXIN1, and shields its degron for proteolysis.",
+      "note": "APC — High-capacity scaffold that cross-links AXIN1 puncta, displaces phospho-CTNNB1 off AXIN1, and shields its degron for BTRC.",
       "asset": {
         "type": "gene_blot",
         "symbol": "APC",
@@ -694,10 +830,10 @@
       "type": "gene",
       "symbol": "AXIN1",
       "label": "AXIN1",
-      "x": 204,
-      "y": 596,
-      "width": 99,
-      "height": 132,
+      "x": 174,
+      "y": 810,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "AXIN1 — Ultra-scarce rate-limiting scaffold that insulates destruction-complex GSK3B and is titrated to the membrane by DVL2 and LRP6.",
       "asset": {
@@ -715,14 +851,64 @@
       }
     },
     {
+      "id": "gene-dvl2",
+      "type": "gene",
+      "symbol": "DVL2",
+      "label": "DVL2",
+      "x": 940,
+      "y": 810,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "DVL2 — Shared membrane hub routing FZD8 signals either leftward via DIX polymerization to AXIN1 or rightward via DEP/PDZ to planar polarity.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "DVL2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/DVL2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/D/DVL2-02b5f7f6b8a3cc7baf4e872e0c241038.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/D/DVL2-02b5f7f6b8a3cc7baf4e872e0c241038.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/a8/a8338b1952a3533d5dfd17f81cfecb6d2647ef1004293581ea76ec044b3d43bb/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "02b5f7f6b8a3cc7baf4e872e0c241038",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-rhoa",
+      "type": "gene",
+      "symbol": "RHOA",
+      "label": "RHOA",
+      "x": 1242,
+      "y": 810,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "RHOA — Small GTPase activated via DVL2–formin complexes to orient actomyosin tension, convergent extension, and cell intercalation.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RHOA",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RHOA.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RHOA-6a9ec12351c9a47065dd9c3b4ec8a30d.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RHOA-6a9ec12351c9a47065dd9c3b4ec8a30d.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/13/1386973936b57db9405c3ea725490ff11ab7dc98746a0aecfab0b64872c70ed0/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "6a9ec12351c9a47065dd9c3b4ec8a30d",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-csnk1a1",
       "type": "gene",
       "symbol": "CSNK1A1",
       "label": "CSNK1A1",
-      "x": 36,
-      "y": 852,
-      "width": 99,
-      "height": 132,
+      "x": 32,
+      "y": 1054,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "CSNK1A1 — Priming kinase that phosphorylates CTNNB1 at Ser45, building the recognition pocket required for processive GSK3B action.",
       "asset": {
@@ -744,10 +930,10 @@
       "type": "gene",
       "symbol": "GSK3B",
       "label": "GSK3B",
-      "x": 204,
-      "y": 852,
-      "width": 99,
-      "height": 132,
+      "x": 174,
+      "y": 1054,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "GSK3B — Processive kinase that builds the CTNNB1 phospho-degron (T41/S37/S33) and is directly plugged by phospho-LRP6 at the membrane.",
       "asset": {
@@ -765,26 +951,26 @@
       }
     },
     {
-      "id": "gene-dvl2",
+      "id": "gene-btrc",
       "type": "gene",
-      "symbol": "DVL2",
-      "label": "DVL2",
-      "x": 830,
-      "y": 596,
-      "width": 99,
-      "height": 132,
-      "step": 3,
-      "note": "DVL2 — Shared membrane hub routing FZD8 signals either leftward via DIX polymerization to AXIN1 or rightward via DEP/PDZ to planar polarity.",
+      "symbol": "BTRC",
+      "label": "BTRC",
+      "x": 316,
+      "y": 1054,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "BTRC — SCF E3 ubiquitin-ligase receptor (beta-TrCP) that binds the phospho-degron on APC-shielded CTNNB1 and routes it to the proteasome.",
       "asset": {
         "type": "gene_blot",
-        "symbol": "DVL2",
-        "canonical_url": "https://iconoplasm.brinedew.bio/blot/DVL2.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/D/DVL2-02b5f7f6b8a3cc7baf4e872e0c241038.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/D/DVL2-02b5f7f6b8a3cc7baf4e872e0c241038.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/a8/a8338b1952a3533d5dfd17f81cfecb6d2647ef1004293581ea76ec044b3d43bb/small.webp",
+        "symbol": "BTRC",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/BTRC.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BTRC-fbb3975175bae59a7b2b50dadf19c4e7.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BTRC-fbb3975175bae59a7b2b50dadf19c4e7.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/f8/f87a9b8cbf41f8e865dfd9ababf338aa5ef16bbe2b67422114382ec0cf5d530b/small.webp",
         "width": 768,
         "height": 1024,
-        "blot_fingerprint": "02b5f7f6b8a3cc7baf4e872e0c241038",
+        "blot_fingerprint": "fbb3975175bae59a7b2b50dadf19c4e7",
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
@@ -794,10 +980,10 @@
       "type": "gene",
       "symbol": "CTNNB1",
       "label": "CTNNB1",
-      "x": 514,
-      "y": 852,
-      "width": 99,
-      "height": 132,
+      "x": 622,
+      "y": 1054,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "CTNNB1 — Dual-pool effector whose free cytosolic fraction surges upon signalosome arrest, enters the nucleus, and flips TCF7L2.",
       "asset": {
@@ -815,39 +1001,14 @@
       }
     },
     {
-      "id": "gene-rhoa",
-      "type": "gene",
-      "symbol": "RHOA",
-      "label": "RHOA",
-      "x": 1130,
-      "y": 596,
-      "width": 99,
-      "height": 132,
-      "step": 6,
-      "note": "RHOA — Small GTPase activated via DVL2–formin complexes to orient actomyosin tension, convergent extension, and cell intercalation.",
-      "asset": {
-        "type": "gene_blot",
-        "symbol": "RHOA",
-        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RHOA.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RHOA-6a9ec12351c9a47065dd9c3b4ec8a30d.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RHOA-6a9ec12351c9a47065dd9c3b4ec8a30d.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/13/1386973936b57db9405c3ea725490ff11ab7dc98746a0aecfab0b64872c70ed0/small.webp",
-        "width": 768,
-        "height": 1024,
-        "blot_fingerprint": "6a9ec12351c9a47065dd9c3b4ec8a30d",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "usage_url": "https://iconoplasm.brinedew.bio/license"
-      }
-    },
-    {
       "id": "gene-camk2a",
       "type": "gene",
       "symbol": "CAMK2A",
       "label": "CAMK2A",
-      "x": 1130,
-      "y": 852,
-      "width": 99,
-      "height": 132,
+      "x": 1242,
+      "y": 1054,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "CAMK2A — Ca²⁺/calmodulin-dependent kinase that locks active via Thr286 autophosphorylation to drive the canonical-suppressing kinase relay.",
       "asset": {
@@ -869,10 +1030,10 @@
       "type": "gene",
       "symbol": "AXIN2",
       "label": "AXIN2",
-      "x": 36,
-      "y": 1120,
-      "width": 99,
-      "height": 132,
+      "x": 174,
+      "y": 1320,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "AXIN2 — Direct Wnt target gene encoding an inducible destruction-complex scaffold that drives pathway adaptation and clock oscillations.",
       "asset": {
@@ -894,10 +1055,10 @@
       "type": "gene",
       "symbol": "TLE1",
       "label": "TLE1",
-      "x": 204,
-      "y": 1120,
-      "width": 99,
-      "height": 132,
+      "x": 316,
+      "y": 1320,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "TLE1 — Groucho-family corepressor bound to unliganded TCF7L2 that recruits HDACs to keep target enhancers actively silent.",
       "asset": {
@@ -919,10 +1080,10 @@
       "type": "gene",
       "symbol": "TCF7L2",
       "label": "TCF7L2",
-      "x": 362,
-      "y": 1120,
-      "width": 99,
-      "height": 132,
+      "x": 478,
+      "y": 1320,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "TCF7L2 — Enhancer-resident HMG DNA-binding switch toggled from TLE1 repression to active transcription by arriving nuclear CTNNB1.",
       "asset": {
@@ -944,22 +1105,22 @@
       "type": "gene",
       "symbol": "BCL9",
       "label": "BCL9",
-      "x": 514,
-      "y": 1120,
-      "width": 99,
-      "height": 132,
+      "x": 622,
+      "y": 1320,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "BCL9 — Nuclear coactivator adapter docking on CTNNB1 Armadillo repeat 1 to tether chromatin-reading complexes cleanly clear of cadherins.",
       "asset": {
         "type": "gene_blot",
         "symbol": "BCL9",
         "canonical_url": "https://iconoplasm.brinedew.bio/blot/BCL9.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BCL9-e86abf7a2812007b9e52d8826749e570.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BCL9-e86abf7a2812007b9e52d8826749e570.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/f6/f6cb53aa8f2a66c7a9f5b4d7daf46618c005056f277fa563c0b43afcef6f1806/small.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BCL9-32c9e972d828bc4d2129a9d12bd0fdfe.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BCL9-32c9e972d828bc4d2129a9d12bd0fdfe.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/ed/edb1bb7c64cc3b7a4e4717b8660b4aa8d88b0ae37485de67e95e8b5b5a358c1e/small.webp",
         "width": 768,
         "height": 1024,
-        "blot_fingerprint": "e86abf7a2812007b9e52d8826749e570",
+        "blot_fingerprint": "32c9e972d828bc4d2129a9d12bd0fdfe",
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
@@ -969,10 +1130,10 @@
       "type": "gene",
       "symbol": "EP300",
       "label": "EP300",
-      "x": 670,
-      "y": 1120,
-      "width": 99,
-      "height": 132,
+      "x": 784,
+      "y": 1320,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "EP300 — Histone acetyltransferase recruited by the CTNNB1 C-terminus to acetylate nucleosomes and launch target transcription.",
       "asset": {
@@ -993,8 +1154,8 @@
       "id": "molecule-formin-bridge",
       "type": "molecule",
       "label": "Formin bridge",
-      "x": 971,
-      "y": 643,
+      "x": 1086,
+      "y": 856,
       "width": 110,
       "height": 34,
       "font_size": 13,
@@ -1008,8 +1169,8 @@
       "id": "molecule-ca2",
       "type": "molecule",
       "label": "Ca²⁺",
-      "x": 1146,
-      "y": 780,
+      "x": 1262,
+      "y": 992,
       "width": 64,
       "height": 32,
       "font_size": 13,
@@ -1023,8 +1184,8 @@
       "id": "molecule-kinase-relay",
       "type": "molecule",
       "label": "Kinase relay",
-      "x": 974,
-      "y": 899,
+      "x": 1089,
+      "y": 1106,
       "width": 104,
       "height": 34,
       "font_size": 13,
@@ -1038,6 +1199,129 @@
   "edges": [
     {
       "id": "edge-1",
+      "type": "relationship",
+      "from": "gene-porcn",
+      "to": "gene-wls",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "PORCN palmitoleates Wnt ligands in the ER, creating the lipid handle required for WLS cargo recognition."
+      }
+    },
+    {
+      "id": "edge-2",
+      "type": "relationship",
+      "from": "gene-wls",
+      "to": "gene-wnt3a",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 945.3,
+          "y": 284
+        },
+        {
+          "x": 880.6,
+          "y": 284
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "WLS escorts palmitoleated WNT3A from the ER and Golgi to the plasma membrane for secretion."
+      }
+    },
+    {
+      "id": "edge-3",
+      "type": "relationship",
+      "from": "gene-wls",
+      "to": "gene-wnt5a",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 8.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1039.8,
+          "y": 256
+        },
+        {
+          "x": 1098.4,
+          "y": 256
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "WLS also escorts palmitoleated WNT5A to the surface, explaining why PORCN blockers halt both canonical and PCP branches."
+      }
+    },
+    {
+      "id": "edge-4",
       "type": "relationship",
       "from": "gene-ror2",
       "to": "gene-lrp6",
@@ -1058,21 +1342,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": 5.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 99.8,
+        "dy": 146
       },
       "vertices": [
         {
-          "x": 982.8,
-          "y": 510
+          "x": 1095.3,
+          "y": 736
         },
         {
-          "x": 605.2,
-          "y": 510
+          "x": 721.8,
+          "y": 736
         }
       ],
       "evidence": {
@@ -1081,7 +1365,7 @@
       }
     },
     {
-      "id": "edge-2",
+      "id": "edge-5",
       "type": "relationship",
       "from": "gene-apc",
       "to": "gene-axin1",
@@ -1102,12 +1386,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1116,7 +1400,7 @@
       }
     },
     {
-      "id": "edge-3",
+      "id": "edge-6",
       "type": "relationship",
       "from": "gene-axin1",
       "to": "gene-csnk1a1",
@@ -1126,8 +1410,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "left",
-      "target_side": "right",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1137,21 +1421,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
-        "dy": 117.8
+        "dx": 5.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": 96.6,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 173,
-          "y": 713.8
+          "x": 179.3,
+          "y": 998
         },
         {
-          "x": 173,
-          "y": 862.2
+          "x": 128.6,
+          "y": 998
         }
       ],
       "evidence": {
@@ -1160,7 +1444,7 @@
       }
     },
     {
-      "id": "edge-4",
+      "id": "edge-7",
       "type": "relationship",
       "from": "gene-axin1",
       "to": "gene-gsk3b",
@@ -1181,11 +1465,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.8,
-        "dy": 134
+        "dx": 24.5,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 5.8,
+        "dx": 24.5,
         "dy": -6
       },
       "vertices": [],
@@ -1195,7 +1479,7 @@
       }
     },
     {
-      "id": "edge-5",
+      "id": "edge-8",
       "type": "relationship",
       "from": "gene-rspo3",
       "to": "gene-lgr5",
@@ -1216,11 +1500,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20,
-        "dy": 134
+        "dx": 24.5,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 20,
+        "dx": 24.5,
         "dy": -6
       },
       "vertices": [],
@@ -1230,7 +1514,7 @@
       }
     },
     {
-      "id": "edge-6",
+      "id": "edge-9",
       "type": "relationship",
       "from": "gene-rspo3",
       "to": "gene-rnf43",
@@ -1252,20 +1536,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 128.8
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": 111,
+        "dy": 11.2
       },
       "vertices": [
         {
-          "x": 326,
-          "y": 227.8
+          "x": 452.5,
+          "y": 446.8
         },
         {
-          "x": 326,
-          "y": 348.2
+          "x": 452.5,
+          "y": 571.2
         }
       ],
       "evidence": {
@@ -1274,7 +1558,7 @@
       }
     },
     {
-      "id": "edge-7",
+      "id": "edge-10",
       "type": "relationship",
       "from": "gene-lgr5",
       "to": "gene-rnf43",
@@ -1296,11 +1580,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1309,7 +1593,7 @@
       }
     },
     {
-      "id": "edge-8",
+      "id": "edge-11",
       "type": "relationship",
       "from": "gene-dkk1",
       "to": "gene-lrp6",
@@ -1320,7 +1604,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1330,29 +1614,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 99.8,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 10.2
+        "dx": 8.4,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 180.3,
-          "y": 227.8
+          "x": 131.8,
+          "y": 535
         },
         {
-          "x": 180.3,
-          "y": 288
-        },
-        {
-          "x": 486,
-          "y": 288
-        },
-        {
-          "x": 486,
-          "y": 348.2
+          "x": 630.4,
+          "y": 535
         }
       ],
       "evidence": {
@@ -1361,9 +1637,9 @@
       }
     },
     {
-      "id": "edge-9",
+      "id": "edge-12",
       "type": "relationship",
-      "from": "gene-notum",
+      "from": "gene-sfrp1",
       "to": "gene-wnt3a",
       "kind": "inhibition",
       "label": "",
@@ -1382,37 +1658,81 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 88.3,
+        "dx": 96.6,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 7.7,
+        "dx": 8.4,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 292.3,
-          "y": 92
+          "x": 270.6,
+          "y": 284
         },
         {
-          "x": 336,
-          "y": 92
+          "x": 792.4,
+          "y": 284
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "SFRP1 mimics FZD8's binding groove as a soluble decoy, sequestering WNT3A in extracellular fluid."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-notum",
+      "to": "gene-wnt3a",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a63d40",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 109.2
+      },
+      "vertices": [
+        {
+          "x": 415.8,
+          "y": 504
         },
         {
-          "x": 336,
-          "y": 272
+          "x": 446.5,
+          "y": 504
         },
         {
-          "x": 564,
-          "y": 272
+          "x": 446.5,
+          "y": 331
         },
         {
-          "x": 564,
-          "y": 92
+          "x": 487.5,
+          "y": 290
         },
         {
-          "x": 677.7,
-          "y": 92
+          "x": 683.5,
+          "y": 290
+        },
+        {
+          "x": 736.3,
+          "y": 427.2
         }
       ],
       "evidence": {
@@ -1421,7 +1741,67 @@
       }
     },
     {
-      "id": "edge-10",
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-notum",
+      "to": "gene-wnt5a",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a63d40",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 84,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 109.2
+      },
+      "vertices": [
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 164,
+          "y": 500
+        },
+        {
+          "x": 164,
+          "y": 308
+        },
+        {
+          "x": 220,
+          "y": 252
+        },
+        {
+          "x": 935.3,
+          "y": 252
+        },
+        {
+          "x": 1042.3,
+          "y": 427.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "NOTUM hydrolyzes the palmitoleate tail of WNT5A, disarming both canonical and non-canonical reception."
+      }
+    },
+    {
+      "id": "edge-15",
       "type": "relationship",
       "from": "gene-wnt3a",
       "to": "gene-lrp6",
@@ -1443,20 +1823,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 128.8
       },
       "target_anchor": {
-        "dx": 88.3,
+        "dx": 96.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 629.8,
-          "y": 227.8
+          "x": 737.8,
+          "y": 446.8
         },
         {
-          "x": 602.3,
-          "y": 296.3
+          "x": 718.6,
+          "y": 512.3
         }
       ],
       "evidence": {
@@ -1465,7 +1845,7 @@
       }
     },
     {
-      "id": "edge-11",
+      "id": "edge-16",
       "type": "relationship",
       "from": "gene-wnt3a",
       "to": "gene-fzd8",
@@ -1486,17 +1866,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 111,
+        "dy": 128.8
       },
       "target_anchor": {
-        "dx": 7.7,
+        "dx": 8.4,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 837.7,
-          "y": 227.8
+          "x": 935.2,
+          "y": 446.8
+        },
+        {
+          "x": 948.4,
+          "y": 512.3
         }
       ],
       "evidence": {
@@ -1505,7 +1889,7 @@
       }
     },
     {
-      "id": "edge-12",
+      "id": "edge-17",
       "type": "relationship",
       "from": "gene-wnt5a",
       "to": "gene-fzd8",
@@ -1527,16 +1911,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 128.8
       },
       "target_anchor": {
-        "dx": 88.3,
+        "dx": 96.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 918.3,
-          "y": 227.8
+          "x": 1043.8,
+          "y": 446.8
+        },
+        {
+          "x": 1036.6,
+          "y": 512.3
         }
       ],
       "evidence": {
@@ -1545,7 +1933,7 @@
       }
     },
     {
-      "id": "edge-13",
+      "id": "edge-18",
       "type": "relationship",
       "from": "gene-wnt5a",
       "to": "gene-ror2",
@@ -1566,11 +1954,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 20,
-        "dy": 134
+        "dx": 24.5,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 20,
+        "dx": 24.5,
         "dy": -6
       },
       "vertices": [],
@@ -1580,55 +1968,7 @@
       }
     },
     {
-      "id": "edge-14",
-      "type": "relationship",
-      "from": "gene-notum",
-      "to": "gene-wnt5a",
-      "kind": "inhibition",
-      "label": "",
-      "color": "#a63d40",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "top",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 91.2,
-        "dy": 134
-      },
-      "target_anchor": {
-        "dx": -6,
-        "dy": 64
-      },
-      "vertices": [
-        {
-          "x": 295.2,
-          "y": 280
-        },
-        {
-          "x": 827.7,
-          "y": 280
-        },
-        {
-          "x": 827.7,
-          "y": 174
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "NOTUM hydrolyzes the palmitoleate tail of WNT5A, disarming both canonical and non-canonical reception."
-      }
-    },
-    {
-      "id": "edge-15",
+      "id": "edge-19",
       "type": "relationship",
       "from": "gene-csnk1g1",
       "to": "gene-lrp6",
@@ -1650,11 +1990,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1663,7 +2003,7 @@
       }
     },
     {
-      "id": "edge-16",
+      "id": "edge-20",
       "type": "relationship",
       "from": "gene-lrp6",
       "to": "gene-axin1",
@@ -1685,20 +2025,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 128.8
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": 111,
+        "dy": 11.2
       },
       "vertices": [
         {
-          "x": 486,
-          "y": 455.8
+          "x": 592.5,
+          "y": 688.8
         },
         {
-          "x": 486,
-          "y": 606.2
+          "x": 592.5,
+          "y": 821.2
         }
       ],
       "evidence": {
@@ -1707,7 +2047,7 @@
       }
     },
     {
-      "id": "edge-17",
+      "id": "edge-21",
       "type": "relationship",
       "from": "gene-lrp6",
       "to": "gene-gsk3b",
@@ -1728,21 +2068,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": 5.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 88.3,
+        "dx": 96.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 518.8,
-          "y": 765
+          "x": 627.3,
+          "y": 998
         },
         {
-          "x": 292.3,
-          "y": 765
+          "x": 270.6,
+          "y": 998
         }
       ],
       "evidence": {
@@ -1751,7 +2091,7 @@
       }
     },
     {
-      "id": "edge-18",
+      "id": "edge-22",
       "type": "relationship",
       "from": "gene-fzd8",
       "to": "gene-dvl2",
@@ -1772,11 +2112,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 23.8,
-        "dy": 134
+        "dx": 6.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 23.8,
+        "dx": 6.3,
         "dy": -6
       },
       "vertices": [],
@@ -1786,7 +2126,7 @@
       }
     },
     {
-      "id": "edge-19",
+      "id": "edge-23",
       "type": "relationship",
       "from": "gene-rnf43",
       "to": "gene-fzd8",
@@ -1807,25 +2147,25 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 99.8,
+        "dy": 146
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 128.8
       },
       "vertices": [
         {
-          "x": 295.2,
-          "y": 500
+          "x": 415.8,
+          "y": 746.2
         },
         {
-          "x": 798,
-          "y": 500
+          "x": 898.5,
+          "y": 762
         },
         {
-          "x": 798,
-          "y": 402
+          "x": 898.5,
+          "y": 688.8
         }
       ],
       "evidence": {
@@ -1834,7 +2174,7 @@
       }
     },
     {
-      "id": "edge-20",
+      "id": "edge-24",
       "type": "relationship",
       "from": "gene-dvl2",
       "to": "gene-axin1",
@@ -1856,11 +2196,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1869,11 +2209,11 @@
       }
     },
     {
-      "id": "edge-21",
+      "id": "edge-25",
       "type": "relationship",
-      "from": "gene-apc",
-      "to": "gene-ctnnb1",
-      "kind": "inhibition",
+      "from": "gene-csnk1a1",
+      "to": "gene-gsk3b",
+      "kind": "activation",
       "label": "",
       "color": "#a63d40",
       "width": 1.8,
@@ -1890,83 +2230,31 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 10.2
-      },
-      "vertices": [
-        {
-          "x": 163,
-          "y": 713.8
-        },
-        {
-          "x": 163,
-          "y": 796
-        },
-        {
-          "x": 386,
-          "y": 796
-        },
-        {
-          "x": 386,
-          "y": 862.2
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "APC displaces phosphorylated CTNNB1 off scarce AXIN1 and shields its phospho-degron for proteasomal delivery."
-      }
-    },
-    {
-      "id": "edge-22",
-      "type": "relationship",
-      "from": "gene-gsk3b",
-      "to": "gene-ctnnb1",
-      "kind": "inhibition",
-      "label": "",
-      "color": "#a63d40",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "right",
-      "target_side": "left",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 102,
-        "dy": 64
-      },
-      "target_anchor": {
-        "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "GSK3B processively phosphorylates Thr41, Ser37, and Ser33 on primed CTNNB1 to construct its phospho-degron."
+        "note": "CSNK1A1 primes CTNNB1 at Ser45, licensing processive GSK3B phosphorylation immediately downstream."
       }
     },
     {
-      "id": "edge-23",
+      "id": "edge-26",
       "type": "relationship",
-      "from": "gene-csnk1a1",
-      "to": "gene-ctnnb1",
-      "kind": "inhibition",
+      "from": "gene-gsk3b",
+      "to": "gene-btrc",
+      "kind": "activation",
       "label": "",
       "color": "#a63d40",
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "left",
       "jumps": "none",
       "head_size": 8,
@@ -1977,34 +2265,104 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 46.1
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "GSK3B writes the Thr41/Ser37/Ser33 phospho-degron recognized by the BTRC E3 ligase subunit."
+      }
+    },
+    {
+      "id": "edge-27",
+      "type": "relationship",
+      "from": "gene-apc",
+      "to": "gene-btrc",
+      "kind": "activation",
+      "label": "",
+      "color": "#a63d40",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 128.8
+      },
+      "target_anchor": {
+        "dx": 8.4,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 127.2,
-          "y": 1014
+          "x": 165.5,
+          "y": 938.8
         },
         {
-          "x": 324,
-          "y": 1014
+          "x": 165.5,
+          "y": 1010
         },
         {
-          "x": 324,
-          "y": 898.1
+          "x": 324.4,
+          "y": 1010
         }
       ],
       "evidence": {
         "reference": "",
-        "note": "CSNK1A1 primes CTNNB1 at Ser45, licensing processive GSK3B phosphorylation and proteasomal turnover."
+        "note": "APC pulls phosphorylated CTNNB1 off AXIN1 and shields its phospho-degron until BTRC docks."
       }
     },
     {
-      "id": "edge-24",
+      "id": "edge-28",
+      "type": "relationship",
+      "from": "gene-btrc",
+      "to": "gene-ctnnb1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#a63d40",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "BTRC ubiquitinates phospho-tagged CTNNB1, routing free cytosolic CTNNB1 to immediate proteasomal destruction."
+      }
+    },
+    {
+      "id": "edge-29",
       "type": "relationship",
       "from": "gene-ror2",
       "to": "gene-vangl2",
@@ -2025,12 +2383,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -2039,7 +2397,7 @@
       }
     },
     {
-      "id": "edge-25",
+      "id": "edge-30",
       "type": "relationship",
       "from": "gene-vangl2",
       "to": "gene-dvl2",
@@ -2060,21 +2418,25 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
-        "dy": 117.8
+        "dx": 5.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": 111,
+        "dy": 11.2
       },
       "vertices": [
         {
-          "x": 1107.5,
-          "y": 455.8
+          "x": 1247.3,
+          "y": 736
         },
         {
-          "x": 1107.5,
-          "y": 606.2
+          "x": 1143.5,
+          "y": 736
+        },
+        {
+          "x": 1143.5,
+          "y": 821.2
         }
       ],
       "evidence": {
@@ -2083,7 +2445,7 @@
       }
     },
     {
-      "id": "edge-26",
+      "id": "edge-31",
       "type": "relationship",
       "from": "gene-dvl2",
       "to": "molecule-formin-bridge",
@@ -2104,12 +2466,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 69.6
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 17
+        "dy": 23.6
       },
       "vertices": [],
       "evidence": {
@@ -2118,7 +2480,7 @@
       }
     },
     {
-      "id": "edge-27",
+      "id": "edge-32",
       "type": "relationship",
       "from": "molecule-formin-bridge",
       "to": "gene-rhoa",
@@ -2140,11 +2502,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 116,
-        "dy": 17
+        "dy": 23.6
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 69.6
       },
       "vertices": [],
       "evidence": {
@@ -2153,7 +2515,7 @@
       }
     },
     {
-      "id": "edge-28",
+      "id": "edge-33",
       "type": "relationship",
       "from": "gene-fzd8",
       "to": "molecule-ca2",
@@ -2174,8 +2536,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 99.8,
+        "dy": 146
       },
       "target_anchor": {
         "dx": 23,
@@ -2183,16 +2545,20 @@
       },
       "vertices": [
         {
-          "x": 948.5,
-          "y": 455.8
+          "x": 1039.8,
+          "y": 769
         },
         {
-          "x": 948.5,
-          "y": 760
+          "x": 1357,
+          "y": 769
         },
         {
-          "x": 1169,
-          "y": 760
+          "x": 1357,
+          "y": 971
+        },
+        {
+          "x": 1285,
+          "y": 971
         }
       ],
       "evidence": {
@@ -2201,7 +2567,7 @@
       }
     },
     {
-      "id": "edge-29",
+      "id": "edge-34",
       "type": "relationship",
       "from": "gene-ror2",
       "to": "molecule-ca2",
@@ -2222,8 +2588,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 99.8,
+        "dy": 146
       },
       "target_anchor": {
         "dx": 70,
@@ -2231,20 +2597,16 @@
       },
       "vertices": [
         {
-          "x": 1097.5,
-          "y": 455.8
+          "x": 1189.8,
+          "y": 763
         },
         {
-          "x": 1097.5,
-          "y": 539
+          "x": 1363,
+          "y": 763
         },
         {
-          "x": 1244,
-          "y": 539
-        },
-        {
-          "x": 1244,
-          "y": 787
+          "x": 1363,
+          "y": 999
         }
       ],
       "evidence": {
@@ -2253,7 +2615,7 @@
       }
     },
     {
-      "id": "edge-30",
+      "id": "edge-35",
       "type": "relationship",
       "from": "molecule-ca2",
       "to": "gene-camk2a",
@@ -2274,11 +2636,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 32,
+        "dx": 32.3,
         "dy": 38
       },
       "target_anchor": {
-        "dx": 48,
+        "dx": 52.3,
         "dy": -6
       },
       "vertices": [],
@@ -2288,7 +2650,7 @@
       }
     },
     {
-      "id": "edge-31",
+      "id": "edge-36",
       "type": "relationship",
       "from": "gene-camk2a",
       "to": "molecule-kinase-relay",
@@ -2310,11 +2672,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 69.5
       },
       "target_anchor": {
         "dx": 110,
-        "dy": 17
+        "dy": 17.5
       },
       "vertices": [],
       "evidence": {
@@ -2323,7 +2685,7 @@
       }
     },
     {
-      "id": "edge-32",
+      "id": "edge-37",
       "type": "relationship",
       "from": "molecule-kinase-relay",
       "to": "gene-ctnnb1",
@@ -2345,11 +2707,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 17
+        "dy": 17.5
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 69.5
       },
       "vertices": [],
       "evidence": {
@@ -2358,174 +2720,7 @@
       }
     },
     {
-      "id": "edge-33",
-      "type": "relationship",
-      "from": "gene-ctnnb1",
-      "to": "gene-tle1",
-      "kind": "inhibition",
-      "label": "",
-      "color": "#b3741b",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "left",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": -6,
-        "dy": 117.8
-      },
-      "target_anchor": {
-        "dx": 88.3,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 473.8,
-          "y": 969.8
-        },
-        {
-          "x": 292.3,
-          "y": 1078.3
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "Nuclear CTNNB1 competitively displaces the TLE1 corepressor and HDACs from TCF7L2 enhancers."
-      }
-    },
-    {
-      "id": "edge-34",
-      "type": "relationship",
-      "from": "gene-ctnnb1",
-      "to": "gene-tcf7l2",
-      "kind": "activation",
-      "label": "",
-      "color": "#b3741b",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
-      },
-      "target_anchor": {
-        "dx": 102,
-        "dy": 10.2
-      },
-      "vertices": [
-        {
-          "x": 518.8,
-          "y": 1020.2
-        },
-        {
-          "x": 488.7,
-          "y": 1130.2
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "Stabilized CTNNB1 enters the nucleus and docks on DNA-bound TCF7L2 via its central Armadillo repeats."
-      }
-    },
-    {
-      "id": "edge-35",
-      "type": "relationship",
-      "from": "gene-ctnnb1",
-      "to": "gene-bcl9",
-      "kind": "activation",
-      "label": "",
-      "color": "#b3741b",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 90.2,
-        "dy": 134
-      },
-      "target_anchor": {
-        "dx": 90.2,
-        "dy": -6
-      },
-      "vertices": [],
-      "evidence": {
-        "reference": "",
-        "note": "CTNNB1 recruits nuclear adapter BCL9 at Armadillo repeat 1, sparing cadherin junctions while anchoring transactivation."
-      }
-    },
-    {
-      "id": "edge-36",
-      "type": "relationship",
-      "from": "gene-ctnnb1",
-      "to": "gene-ep300",
-      "kind": "activation",
-      "label": "",
-      "color": "#b3741b",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "right",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 102,
-        "dy": 117.8
-      },
-      "target_anchor": {
-        "dx": 7.7,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 650.2,
-          "y": 969.8
-        },
-        {
-          "x": 677.7,
-          "y": 1078.3
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "The CTNNB1 C-terminal transactivation domain recruits histone acetyltransferase EP300 to open target chromatin."
-      }
-    },
-    {
-      "id": "edge-37",
+      "id": "edge-38",
       "type": "relationship",
       "from": "molecule-kinase-relay",
       "to": "gene-tcf7l2",
@@ -2550,25 +2745,25 @@
         "dy": 40
       },
       "target_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 99.8,
+        "dy": 146
       },
       "vertices": [
         {
-          "x": 996.9,
-          "y": 973.2
+          "x": 1111.9,
+          "y": 1186.2
         },
         {
-          "x": 996.9,
-          "y": 1186
+          "x": 1111.9,
+          "y": 1426
         },
         {
-          "x": 900.9,
-          "y": 1282
+          "x": 1015.9,
+          "y": 1519.4
         },
         {
-          "x": 453.2,
-          "y": 1282
+          "x": 577.8,
+          "y": 1507.7
         }
       ],
       "evidence": {
@@ -2577,7 +2772,174 @@
       }
     },
     {
-      "id": "edge-38",
+      "id": "edge-39",
+      "type": "relationship",
+      "from": "gene-ctnnb1",
+      "to": "gene-tle1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 128.8
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 521.5,
+          "y": 1182.8
+        },
+        {
+          "x": 521.5,
+          "y": 1248
+        },
+        {
+          "x": 412.6,
+          "y": 1248
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Nuclear CTNNB1 competitively displaces the TLE1 corepressor and HDACs from TCF7L2 enhancers."
+      }
+    },
+    {
+      "id": "edge-40",
+      "type": "relationship",
+      "from": "gene-ctnnb1",
+      "to": "gene-tcf7l2",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 627.3,
+          "y": 1248
+        },
+        {
+          "x": 574.6,
+          "y": 1248
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Stabilized CTNNB1 enters the nucleus and docks on DNA-bound TCF7L2 via its central Armadillo repeats."
+      }
+    },
+    {
+      "id": "edge-41",
+      "type": "relationship",
+      "from": "gene-ctnnb1",
+      "to": "gene-bcl9",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 98.7,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 98.7,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CTNNB1 recruits nuclear adapter BCL9 at Armadillo repeat 1, sparing cadherin junctions while anchoring transactivation."
+      }
+    },
+    {
+      "id": "edge-42",
+      "type": "relationship",
+      "from": "gene-ctnnb1",
+      "to": "gene-ep300",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 128.8
+      },
+      "target_anchor": {
+        "dx": 8.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 792.4,
+          "y": 1182.8
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "The CTNNB1 C-terminal transactivation domain recruits histone acetyltransferase EP300 to open target chromatin."
+      }
+    },
+    {
+      "id": "edge-43",
       "type": "relationship",
       "from": "gene-tle1",
       "to": "gene-tcf7l2",
@@ -2598,12 +2960,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 64
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 64
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -2612,7 +2974,7 @@
       }
     },
     {
-      "id": "edge-39",
+      "id": "edge-44",
       "type": "relationship",
       "from": "gene-tcf7l2",
       "to": "gene-axin2",
@@ -2633,21 +2995,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": 5.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 99.8,
+        "dy": 146
       },
       "vertices": [
         {
-          "x": 366.8,
-          "y": 1282
+          "x": 483.3,
+          "y": 1522
         },
         {
-          "x": 127.2,
-          "y": 1282
+          "x": 273.8,
+          "y": 1522
         }
       ],
       "evidence": {
@@ -2656,7 +3018,7 @@
       }
     },
     {
-      "id": "edge-40",
+      "id": "edge-45",
       "type": "relationship",
       "from": "gene-axin2",
       "to": "gene-gsk3b",
@@ -2666,8 +3028,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2677,30 +3039,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 102,
-        "dy": 10.2
+        "dx": 24.5,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 117.8
+        "dx": 24.5,
+        "dy": 146
       },
-      "vertices": [
-        {
-          "x": 172.2,
-          "y": 1130.2
-        },
-        {
-          "x": 174.3,
-          "y": 969.8
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Newly translated AXIN2 overwhelms finite signalosome capacity and reassembles cytosolic GSK3B destruction complexes."
       }
     },
     {
-      "id": "edge-41",
+      "id": "edge-46",
       "type": "relationship",
       "from": "gene-tcf7l2",
       "to": "gene-rnf43",
@@ -2722,28 +3075,28 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.2
+        "dy": 11.2
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 117.8
+        "dy": 128.8
       },
       "vertices": [
         {
-          "x": 344,
-          "y": 1130.2
+          "x": 429.5,
+          "y": 1331.2
         },
         {
-          "x": 344,
-          "y": 519
+          "x": 429.5,
+          "y": 1280
         },
         {
-          "x": 186,
-          "y": 519
+          "x": 22,
+          "y": 1280
         },
         {
-          "x": 186,
-          "y": 455.8
+          "x": 22,
+          "y": 688.8
         }
       ],
       "evidence": {

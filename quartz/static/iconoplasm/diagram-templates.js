@@ -13,19 +13,19 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
     id: "notch",
     name: "Notch signaling",
     category: "Faction charts",
-    page: { width: 1040, height: 1240 },
+    page: { width: 1100, height: 1260 },
   }),
   Object.freeze({
     id: "wnt",
     name: "Wnt signaling",
     category: "Faction charts",
-    page: { width: 1286, height: 1304 },
+    page: { width: 1380, height: 1540 },
   }),
   Object.freeze({
     id: "mtor",
     name: "mTOR signaling",
     category: "Faction charts",
-    page: { width: 1040, height: 1310 },
+    page: { width: 1200, height: 1380 },
   }),
   Object.freeze({
     id: "hedgehog",
@@ -44,6 +44,18 @@ export const DIAGRAM_TEMPLATES = Object.freeze([
     name: "G1–S checkpoint",
     category: "Faction charts",
     page: { width: 1020, height: 1268 },
+  }),
+  Object.freeze({
+    id: "g2m",
+    name: "G2–M transition",
+    category: "Faction charts",
+    page: { width: 1060, height: 1160 },
+  }),
+  Object.freeze({
+    id: "anaphase",
+    name: "Anaphase & mitotic exit",
+    category: "Faction charts",
+    page: { width: 1200, height: 1220 },
   }),
   Object.freeze({
     id: "nuclear-envelope",

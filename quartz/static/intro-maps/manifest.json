@@ -153,8 +153,8 @@
     "title": "mTOR Signaling",
     "svg": "intro-mtor-map-v2.svg",
     "map": "mtor",
-    "width": 1040,
-    "height": 1310,
+    "width": 1200,
+    "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 2
@@ -163,8 +163,8 @@
     "title": "mTOR Signaling",
     "svg": "intro-mtor-map-v3.svg",
     "map": "mtor",
-    "width": 1040,
-    "height": 1310,
+    "width": 1200,
+    "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 3
@@ -173,8 +173,8 @@
     "title": "mTOR Signaling",
     "svg": "intro-mtor-map-v4.svg",
     "map": "mtor",
-    "width": 1040,
-    "height": 1310,
+    "width": 1200,
+    "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 4
@@ -183,18 +183,28 @@
     "title": "mTOR Signaling",
     "svg": "intro-mtor-map-v5.svg",
     "map": "mtor",
-    "width": 1040,
-    "height": 1310,
+    "width": 1200,
+    "height": 1380,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=mtor",
     "chapter": 5
+  },
+  "intro-mtor-map-v6.svg": {
+    "title": "mTOR Signaling",
+    "svg": "intro-mtor-map-v6.svg",
+    "map": "mtor",
+    "width": 1200,
+    "height": 1380,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=mtor",
+    "chapter": 6
   },
   "intro-wnt-map-v2.svg": {
     "title": "Wnt Signaling",
     "svg": "intro-wnt-map-v2.svg",
     "map": "wnt",
-    "width": 1286,
-    "height": 1340,
+    "width": 1380,
+    "height": 1540,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 2
@@ -203,8 +213,8 @@
     "title": "Wnt Signaling",
     "svg": "intro-wnt-map-v3.svg",
     "map": "wnt",
-    "width": 1286,
-    "height": 1340,
+    "width": 1380,
+    "height": 1540,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 3
@@ -213,8 +223,8 @@
     "title": "Wnt Signaling",
     "svg": "intro-wnt-map-v4.svg",
     "map": "wnt",
-    "width": 1286,
-    "height": 1340,
+    "width": 1380,
+    "height": 1540,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 4
@@ -223,8 +233,8 @@
     "title": "Wnt Signaling",
     "svg": "intro-wnt-map-v5.svg",
     "map": "wnt",
-    "width": 1286,
-    "height": 1340,
+    "width": 1380,
+    "height": 1540,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 5
@@ -233,11 +243,21 @@
     "title": "Wnt Signaling",
     "svg": "intro-wnt-map-v6.svg",
     "map": "wnt",
-    "width": 1286,
-    "height": 1340,
+    "width": 1380,
+    "height": 1540,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=wnt",
     "chapter": 6
+  },
+  "intro-wnt-map-v7.svg": {
+    "title": "Wnt Signaling",
+    "svg": "intro-wnt-map-v7.svg",
+    "map": "wnt",
+    "width": 1380,
+    "height": 1540,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=wnt",
+    "chapter": 7
   },
   "intro-dna-licensing-map-v2.svg": {
     "title": "DNA Replication Licensing",
@@ -373,8 +393,8 @@
     "title": "Notch Signaling",
     "svg": "intro-notch-map-v2.svg",
     "map": "notch",
-    "width": 1040,
-    "height": 1240,
+    "width": 1100,
+    "height": 1260,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 2
@@ -383,8 +403,8 @@
     "title": "Notch Signaling",
     "svg": "intro-notch-map-v3.svg",
     "map": "notch",
-    "width": 1040,
-    "height": 1240,
+    "width": 1100,
+    "height": 1260,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 3
@@ -393,8 +413,8 @@
     "title": "Notch Signaling",
     "svg": "intro-notch-map-v4.svg",
     "map": "notch",
-    "width": 1040,
-    "height": 1240,
+    "width": 1100,
+    "height": 1260,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 4
@@ -403,8 +423,8 @@
     "title": "Notch Signaling",
     "svg": "intro-notch-map-v5.svg",
     "map": "notch",
-    "width": 1040,
-    "height": 1240,
+    "width": 1100,
+    "height": 1260,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 5
@@ -413,8 +433,8 @@
     "title": "Notch Signaling",
     "svg": "intro-notch-map-v6.svg",
     "map": "notch",
-    "width": 1040,
-    "height": 1240,
+    "width": 1100,
+    "height": 1260,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=notch",
     "chapter": 6
@@ -488,5 +508,105 @@
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 8
+  },
+  "intro-g2m-map-v2.svg": {
+    "title": "G2-M Transition",
+    "svg": "intro-g2m-map-v2.svg",
+    "map": "g2m",
+    "width": 1060,
+    "height": 1160,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=g2m",
+    "chapter": 2
+  },
+  "intro-g2m-map-v3.svg": {
+    "title": "G2-M Transition",
+    "svg": "intro-g2m-map-v3.svg",
+    "map": "g2m",
+    "width": 1060,
+    "height": 1160,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=g2m",
+    "chapter": 3
+  },
+  "intro-g2m-map-v4.svg": {
+    "title": "G2-M Transition",
+    "svg": "intro-g2m-map-v4.svg",
+    "map": "g2m",
+    "width": 1060,
+    "height": 1160,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=g2m",
+    "chapter": 4
+  },
+  "intro-g2m-map-v5.svg": {
+    "title": "G2-M Transition",
+    "svg": "intro-g2m-map-v5.svg",
+    "map": "g2m",
+    "width": 1060,
+    "height": 1160,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=g2m",
+    "chapter": 5
+  },
+  "intro-g2m-map-v6.svg": {
+    "title": "G2-M Transition",
+    "svg": "intro-g2m-map-v6.svg",
+    "map": "g2m",
+    "width": 1060,
+    "height": 1160,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=g2m",
+    "chapter": 6
+  },
+  "intro-anaphase-map-v2.svg": {
+    "title": "Anaphase & Mitotic Exit",
+    "svg": "intro-anaphase-map-v2.svg",
+    "map": "anaphase",
+    "width": 1200,
+    "height": 1220,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=anaphase",
+    "chapter": 2
+  },
+  "intro-anaphase-map-v3.svg": {
+    "title": "Anaphase & Mitotic Exit",
+    "svg": "intro-anaphase-map-v3.svg",
+    "map": "anaphase",
+    "width": 1200,
+    "height": 1220,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=anaphase",
+    "chapter": 3
+  },
+  "intro-anaphase-map-v4.svg": {
+    "title": "Anaphase & Mitotic Exit",
+    "svg": "intro-anaphase-map-v4.svg",
+    "map": "anaphase",
+    "width": 1200,
+    "height": 1220,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=anaphase",
+    "chapter": 4
+  },
+  "intro-anaphase-map-v5.svg": {
+    "title": "Anaphase & Mitotic Exit",
+    "svg": "intro-anaphase-map-v5.svg",
+    "map": "anaphase",
+    "width": 1200,
+    "height": 1220,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=anaphase",
+    "chapter": 5
+  },
+  "intro-anaphase-map-v6.svg": {
+    "title": "Anaphase & Mitotic Exit",
+    "svg": "intro-anaphase-map-v6.svg",
+    "map": "anaphase",
+    "width": 1200,
+    "height": 1220,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=anaphase",
+    "chapter": 6
   }
 }

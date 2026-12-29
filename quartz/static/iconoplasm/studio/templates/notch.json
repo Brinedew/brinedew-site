@@ -2,8 +2,8 @@
   "schema_version": 5,
   "id": "notch",
   "title": "Notch Signaling",
-  "width": 1040,
-  "height": 1240,
+  "width": 1100,
+  "height": 1260,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -22,11 +22,11 @@
       "label": "SIGNALING",
       "x": 14,
       "y": 14,
-      "width": 618,
-      "height": 1212,
+      "width": 686,
+      "height": 1232,
       "color": "#0f766e",
       "fill": "#f3faf8",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -34,23 +34,24 @@
       "type": "compartment",
       "shape": "faction",
       "label": "BRAKES & RESET",
-      "x": 646,
+      "x": 714,
       "y": 14,
-      "width": 380,
-      "height": 1212,
+      "width": 372,
+      "height": 1232,
       "color": "#b8432b",
       "fill": "#fdf5f3",
-      "label_align": "center"
+      "label_align": "center",
+      "label_override": false
     },
     {
       "id": "comp-terr-3",
       "type": "compartment",
       "shape": "faction",
       "label": "Ligand pull",
-      "x": 22,
+      "x": 24,
       "y": 60,
-      "width": 600,
-      "height": 190,
+      "width": 666,
+      "height": 194,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -61,10 +62,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Cleavage gate",
-      "x": 22,
-      "y": 288,
-      "width": 600,
-      "height": 422,
+      "x": 24,
+      "y": 294,
+      "width": 666,
+      "height": 428,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -75,10 +76,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Surface brake",
-      "x": 662,
-      "y": 288,
+      "x": 726,
+      "y": 294,
       "width": 348,
-      "height": 422,
+      "height": 428,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -89,10 +90,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Gene switch",
-      "x": 22,
-      "y": 762,
-      "width": 600,
-      "height": 446,
+      "x": 24,
+      "y": 770,
+      "width": 666,
+      "height": 456,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -103,10 +104,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Signal reset",
-      "x": 662,
-      "y": 762,
+      "x": 726,
+      "y": 770,
       "width": 348,
-      "height": 446,
+      "height": 456,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -118,8 +119,8 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 258,
-      "width": 1012,
+      "y": 262,
+      "width": 1072,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -132,8 +133,8 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 494,
-      "width": 1012,
+      "y": 502,
+      "width": 1072,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -146,8 +147,8 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 725,
-      "width": 1012,
+      "y": 734,
+      "width": 1072,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -160,7 +161,7 @@
       "text": "SENDING CELL",
       "x": 28,
       "y": 43,
-      "width": 220,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -175,8 +176,8 @@
       "type": "text",
       "text": "SENDING CELL",
       "x": 28,
-      "y": 244,
-      "width": 220,
+      "y": 248,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -191,8 +192,8 @@
       "type": "text",
       "text": "RECEIVING MEMBRANE & GOLGI",
       "x": 28,
-      "y": 267,
-      "width": 220,
+      "y": 273,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -207,8 +208,8 @@
       "type": "text",
       "text": "RECEIVING MEMBRANE & GOLGI",
       "x": 28,
-      "y": 480,
-      "width": 220,
+      "y": 488,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -223,8 +224,8 @@
       "type": "text",
       "text": "INTRAMEMBRANE & ENDOSOMES",
       "x": 28,
-      "y": 503,
-      "width": 220,
+      "y": 513,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -239,8 +240,8 @@
       "type": "text",
       "text": "INTRAMEMBRANE & ENDOSOMES",
       "x": 28,
-      "y": 716,
-      "width": 220,
+      "y": 720,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -255,8 +256,8 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 739,
-      "width": 220,
+      "y": 745,
+      "width": 240,
       "height": 28,
       "font_size": 11,
       "align": "left",
@@ -271,10 +272,10 @@
       "type": "gene",
       "symbol": "EPN1",
       "label": "EPN1",
-      "x": 30,
-      "y": 88,
-      "width": 102,
-      "height": 136,
+      "x": 36,
+      "y": 90,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "EPN1: Endocytic adaptor that couples ubiquitinated DLL1 to clathrin- and actin-driven inward pulling.",
       "asset": {
@@ -296,10 +297,10 @@
       "type": "gene",
       "symbol": "MIB1",
       "label": "MIB1",
-      "x": 178,
-      "y": 88,
-      "width": 102,
-      "height": 136,
+      "x": 190,
+      "y": 90,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "MIB1: Sending-cell E3 ubiquitin ligase that tags DLL1's intracellular tail for active endocytosis.",
       "asset": {
@@ -321,10 +322,10 @@
       "type": "gene",
       "symbol": "DLL1",
       "label": "DLL1",
-      "x": 356,
-      "y": 88,
-      "width": 102,
-      "height": 136,
+      "x": 360,
+      "y": 90,
+      "width": 105,
+      "height": 140,
       "step": 2,
       "note": "DLL1: Transmembrane Delta-like ligand pulled inward to unfold NOTCH1's mechanical lock across the gap.",
       "asset": {
@@ -346,10 +347,10 @@
       "type": "gene",
       "symbol": "JAG1",
       "label": "JAG1",
-      "x": 512,
-      "y": 88,
-      "width": 102,
-      "height": 136,
+      "x": 564,
+      "y": 90,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "JAG1: Alternate Jagged-class ligand whose activation of NOTCH1 is attenuated by Golgi LFNG sugar tags.",
       "asset": {
@@ -370,8 +371,8 @@
       "id": "molecule-sending-genes",
       "type": "molecule",
       "label": "Own sending genes",
-      "x": 750,
-      "y": 138,
+      "x": 814,
+      "y": 142,
       "width": 170,
       "height": 36,
       "font_size": 13,
@@ -382,26 +383,26 @@
       "note": "Own sending genes: Proneural genes that drive DLL1 synthesis; repressed by HES1 to split neighboring cell fates."
     },
     {
-      "id": "gene-adam10",
+      "id": "gene-furin",
       "type": "gene",
-      "symbol": "ADAM10",
-      "label": "ADAM10",
-      "x": 64,
-      "y": 316,
-      "width": 102,
-      "height": 136,
+      "symbol": "FURIN",
+      "label": "FURIN",
+      "x": 36,
+      "y": 326,
+      "width": 105,
+      "height": 140,
       "step": 3,
-      "note": "ADAM10: Surface metalloprotease that makes the first (S2) cut after pulling force opens NOTCH1's lock.",
+      "note": "FURIN: Trans-Golgi convertase that makes the constitutive S1 cut, maturing nascent NOTCH1 into a latched surface heterodimer.",
       "asset": {
         "type": "gene_blot",
-        "symbol": "ADAM10",
-        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ADAM10.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/ADAM10-1a3a3f70abd2612dc051c6124cb159e4.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/A/ADAM10-1a3a3f70abd2612dc051c6124cb159e4.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/c0/c061f83e699b7aef123762502faea52ff643e32ef7b85bd5e9e4953f5def879b/small.webp",
+        "symbol": "FURIN",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/FURIN.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/F/FURIN-6e62d6e2b9107fbf4ca336aefa7ae7f2.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/F/FURIN-6e62d6e2b9107fbf4ca336aefa7ae7f2.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/20/20ae7782420196136afaae94589dc5a382bd7afc4123c7b8fb8763579bf7bd75/small.webp",
         "width": 768,
         "height": 1024,
-        "blot_fingerprint": "1a3a3f70abd2612dc051c6124cb159e4",
+        "blot_fingerprint": "6e62d6e2b9107fbf4ca336aefa7ae7f2",
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
@@ -411,12 +412,12 @@
       "type": "gene",
       "symbol": "NOTCH1",
       "label": "NOTCH1",
-      "x": 278,
-      "y": 316,
-      "width": 102,
-      "height": 136,
+      "x": 214,
+      "y": 326,
+      "width": 105,
+      "height": 140,
       "step": 2,
-      "note": "NOTCH1: Transmembrane receptor whose intracellular tail is cut free to act directly in the nucleus.",
+      "note": "NOTCH1: Transmembrane receptor pre-cut by FURIN whose intracellular tail is freed by ADAM10 and PSEN1 to act in the nucleus.",
       "asset": {
         "type": "gene_blot",
         "symbol": "NOTCH1",
@@ -432,14 +433,39 @@
       }
     },
     {
+      "id": "gene-adam10",
+      "type": "gene",
+      "symbol": "ADAM10",
+      "label": "ADAM10",
+      "x": 392,
+      "y": 326,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "ADAM10: Surface metalloprotease that makes the pulling-gated S2 cut after force unfolds NOTCH1's outer lock.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ADAM10",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ADAM10.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/ADAM10-1a3a3f70abd2612dc051c6124cb159e4.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/ADAM10-1a3a3f70abd2612dc051c6124cb159e4.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/c0/c061f83e699b7aef123762502faea52ff643e32ef7b85bd5e9e4953f5def879b/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "1a3a3f70abd2612dc051c6124cb159e4",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-ncstn",
       "type": "gene",
       "symbol": "NCSTN",
       "label": "NCSTN",
-      "x": 492,
-      "y": 316,
-      "width": 102,
-      "height": 136,
+      "x": 564,
+      "y": 326,
+      "width": 105,
+      "height": 140,
       "step": 3,
       "note": "NCSTN: Extracellular gamma-secretase lid that excludes intact receptors and admits trimmed NOTCH1 stubs.",
       "asset": {
@@ -461,10 +487,10 @@
       "type": "gene",
       "symbol": "LFNG",
       "label": "LFNG",
-      "x": 696,
-      "y": 316,
-      "width": 102,
-      "height": 136,
+      "x": 748,
+      "y": 326,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "LFNG: Golgi glycosyltransferase that extends O-fucose sugars on NOTCH1, favoring DLL1 over JAG1.",
       "asset": {
@@ -486,10 +512,10 @@
       "type": "gene",
       "symbol": "NUMB",
       "label": "NUMB",
-      "x": 888,
-      "y": 316,
-      "width": 102,
-      "height": 136,
+      "x": 942,
+      "y": 326,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "NUMB: Asymmetrically inherited adaptor that diverts intact NOTCH1 off the recycling route into endosomes.",
       "asset": {
@@ -511,10 +537,10 @@
       "type": "gene",
       "symbol": "PSEN1",
       "label": "PSEN1",
-      "x": 492,
-      "y": 544,
-      "width": 102,
-      "height": 136,
+      "x": 564,
+      "y": 554,
+      "width": 105,
+      "height": 140,
       "step": 3,
       "note": "PSEN1: Catalytic gamma-secretase subunit whose intramembrane (S3) cut frees the NOTCH1 intracellular tail.",
       "asset": {
@@ -536,10 +562,10 @@
       "type": "gene",
       "symbol": "ITCH",
       "label": "ITCH",
-      "x": 888,
-      "y": 544,
-      "width": 102,
-      "height": 136,
+      "x": 942,
+      "y": 554,
+      "width": 105,
+      "height": 140,
       "step": 6,
       "note": "ITCH: E3 ubiquitin ligase recruited by NUMB to mark intact NOTCH1 for lysosomal degradation.",
       "asset": {
@@ -561,10 +587,10 @@
       "type": "gene",
       "symbol": "RBPJ",
       "label": "RBPJ",
-      "x": 64,
-      "y": 792,
-      "width": 102,
-      "height": 136,
+      "x": 36,
+      "y": 804,
+      "width": 105,
+      "height": 140,
       "step": 4,
       "note": "RBPJ: Permanent DNA-binding scaffold holding target enhancers repressed at rest and active with NOTCH1.",
       "asset": {
@@ -586,12 +612,12 @@
       "type": "gene",
       "symbol": "MAML1",
       "label": "MAML1",
-      "x": 278,
-      "y": 792,
-      "width": 102,
-      "height": 136,
+      "x": 214,
+      "y": 804,
+      "width": 105,
+      "height": 140,
       "step": 4,
-      "note": "MAML1: Coactivator scaffold binding the composite NOTCH1-RBPJ groove to open chromatin and recruit CDK8.",
+      "note": "MAML1: Coactivator scaffold binding the composite NOTCH1-RBPJ groove to recruit EP300 and CDK8.",
       "asset": {
         "type": "gene_blot",
         "symbol": "MAML1",
@@ -611,10 +637,10 @@
       "type": "gene",
       "symbol": "CDK8",
       "label": "CDK8",
-      "x": 696,
-      "y": 792,
-      "width": 102,
-      "height": 136,
+      "x": 748,
+      "y": 804,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "CDK8: Nuclear kinase recruited by MAML1 that phosphorylates active NOTCH1's destruction tail.",
       "asset": {
@@ -636,10 +662,10 @@
       "type": "gene",
       "symbol": "FBXW7",
       "label": "FBXW7",
-      "x": 888,
-      "y": 792,
-      "width": 102,
-      "height": 136,
+      "x": 942,
+      "y": 804,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "FBXW7: Ubiquitin-ligase receptor that binds CDK8-phosphorylated NOTCH1 and sends it to the proteasome.",
       "asset": {
@@ -660,8 +686,8 @@
       "id": "molecule-target-genes",
       "type": "molecule",
       "label": "Target genes",
-      "x": 44,
-      "y": 1071,
+      "x": 36,
+      "y": 1084,
       "width": 142,
       "height": 38,
       "font_size": 13,
@@ -669,17 +695,42 @@
       "fill": "#e3e9f0",
       "label_align": "",
       "step": 4,
-      "note": "Target genes: Nuclear Notch loci switched from SPEN-mediated silence to activation by NOTCH1-RBPJ-MAML1."
+      "note": "Target genes: Nuclear Notch loci switched from SPEN-mediated silence to activation by NOTCH1-RBPJ-MAML1-EP300."
+    },
+    {
+      "id": "gene-ep300",
+      "type": "gene",
+      "symbol": "EP300",
+      "label": "EP300",
+      "x": 214,
+      "y": 1036,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "EP300: Histone acetyltransferase recruited by MAML1 to acetylate nucleosomes and open Notch target enhancers.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "EP300",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/EP300.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/E/EP300-a50966bff0180afeacc44feb50c6d10b.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/E/EP300-a50966bff0180afeacc44feb50c6d10b.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/4d/4de9db872d01715689a0d3df0c2849c4cef1474c84fd4e9338c6628dc9010307/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a50966bff0180afeacc44feb50c6d10b",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
     },
     {
       "id": "gene-hes1",
       "type": "gene",
       "symbol": "HES1",
       "label": "HES1",
-      "x": 278,
-      "y": 1022,
-      "width": 102,
-      "height": 136,
+      "x": 448,
+      "y": 1036,
+      "width": 105,
+      "height": 140,
       "step": 4,
       "note": "HES1: Transcriptional repressor induced by Notch that shuts off Own sending genes to drive lateral inhibition.",
       "asset": {
@@ -701,10 +752,10 @@
       "type": "gene",
       "symbol": "SPEN",
       "label": "SPEN",
-      "x": 696,
-      "y": 1022,
-      "width": 102,
-      "height": 136,
+      "x": 748,
+      "y": 1036,
+      "width": 105,
+      "height": 140,
       "step": 5,
       "note": "SPEN: Corepressor scaffold that re-occupies RBPJ after NOTCH1 clears, recruiting deacetylases to silence genes.",
       "asset": {
@@ -734,8 +785,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -745,14 +796,23 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 148,
-        "dy": 19
+        "dx": 110.8,
+        "dy": 44
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 68
+        "dx": 5.3,
+        "dy": 146
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 146.8,
+          "y": 1209
+        },
+        {
+          "x": 453.3,
+          "y": 1209
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Notch target transcription produces the repressor protein HES1."
@@ -784,21 +844,17 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 93.8,
+        "dx": 96.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 787.4,
-          "y": 97.8
+          "x": 851.4,
+          "y": 41
         },
         {
-          "x": 787.4,
-          "y": 70
-        },
-        {
-          "x": 449.8,
-          "y": 70
+          "x": 456.6,
+          "y": 41
         }
       ],
       "evidence": {
@@ -808,41 +864,6 @@
     },
     {
       "id": "edge-3",
-      "type": "relationship",
-      "from": "gene-mib1",
-      "to": "gene-dll1",
-      "kind": "activation",
-      "label": "",
-      "color": "#0f766e",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "right",
-      "target_side": "left",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 108,
-        "dy": 68
-      },
-      "target_anchor": {
-        "dx": -6,
-        "dy": 68
-      },
-      "vertices": [],
-      "evidence": {
-        "reference": "",
-        "note": "MIB1 attaches ubiquitin chains to DLL1's intracellular tail to license endocytosis."
-      }
-    },
-    {
-      "id": "edge-4",
       "type": "relationship",
       "from": "gene-epn1",
       "to": "gene-mib1",
@@ -863,17 +884,52 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 108,
-        "dy": 68
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 68
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
         "reference": "",
         "note": "EPN1 reads ubiquitin tags on DLL1 and anchors the clathrin-actin pit generating pulling force."
+      }
+    },
+    {
+      "id": "edge-4",
+      "type": "relationship",
+      "from": "gene-mib1",
+      "to": "gene-dll1",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "MIB1 attaches ubiquitin chains to DLL1's intracellular tail to license endocytosis."
       }
     },
     {
@@ -887,7 +943,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "bottom",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -898,17 +954,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
-        "dy": 125.1
+        "dx": 5.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 60,
+        "dx": 67.2,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 338,
-          "y": 213.1
+          "x": 365.3,
+          "y": 260
+        },
+        {
+          "x": 281.2,
+          "y": 260
         }
       ],
       "evidence": {
@@ -919,7 +979,51 @@
     {
       "id": "edge-6",
       "type": "relationship",
-      "from": "gene-adam10",
+      "from": "gene-jag1",
+      "to": "gene-notch1",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 81.9,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 569.3,
+          "y": 276.2
+        },
+        {
+          "x": 295.9,
+          "y": 287
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "JAG1 also engages and pulls NOTCH1 across the cell-cell gap."
+      }
+    },
+    {
+      "id": "edge-7",
+      "type": "relationship",
+      "from": "gene-furin",
       "to": "gene-notch1",
       "kind": "activation",
       "label": "",
@@ -938,21 +1042,56 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 108,
-        "dy": 68
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 68
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "ADAM10 shears off the exposed outer stalk of NOTCH1 at site S2."
+        "note": "FURIN cleaves nascent NOTCH1 at site S1 in the Golgi, generating the mature surface heterodimer."
       }
     },
     {
-      "id": "edge-7",
+      "id": "edge-8",
+      "type": "relationship",
+      "from": "gene-adam10",
+      "to": "gene-notch1",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "ADAM10 shears off the exposed outer stalk of NOTCH1 at site S2 once pulling opens the lock."
+      }
+    },
+    {
+      "id": "edge-9",
       "type": "relationship",
       "from": "gene-ncstn",
       "to": "gene-psen1",
@@ -973,11 +1112,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 23,
-        "dy": 142
+        "dx": 24.5,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 23,
+        "dx": 24.5,
         "dy": -6
       },
       "vertices": [],
@@ -987,7 +1126,7 @@
       }
     },
     {
-      "id": "edge-8",
+      "id": "edge-10",
       "type": "relationship",
       "from": "gene-psen1",
       "to": "gene-notch1",
@@ -1009,20 +1148,20 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.9
+        "dy": 11.2
       },
       "target_anchor": {
-        "dx": 108,
-        "dy": 125.1
+        "dx": 111,
+        "dy": 128.8
       },
       "vertices": [
         {
-          "x": 431,
-          "y": 554.9
+          "x": 354.5,
+          "y": 565.2
         },
         {
-          "x": 431,
-          "y": 441.1
+          "x": 354.5,
+          "y": 454.8
         }
       ],
       "evidence": {
@@ -1031,7 +1170,7 @@
       }
     },
     {
-      "id": "edge-9",
+      "id": "edge-11",
       "type": "relationship",
       "from": "gene-notch1",
       "to": "gene-maml1",
@@ -1052,11 +1191,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 19.2,
-        "dy": 142
+        "dx": 6.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 19.2,
+        "dx": 6.3,
         "dy": -6
       },
       "vertices": [],
@@ -1066,7 +1205,7 @@
       }
     },
     {
-      "id": "edge-10",
+      "id": "edge-12",
       "type": "relationship",
       "from": "gene-maml1",
       "to": "gene-rbpj",
@@ -1088,11 +1227,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 68
+        "dy": 70
       },
       "target_anchor": {
-        "dx": 108,
-        "dy": 68
+        "dx": 111,
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1101,7 +1240,77 @@
       }
     },
     {
-      "id": "edge-11",
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-maml1",
+      "to": "gene-ep300",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 24.5,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 24.5,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "MAML1 recruits the histone acetyltransferase EP300 onto the DNA-bound Notch complex."
+      }
+    },
+    {
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-ep300",
+      "to": "molecule-target-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 68.5
+      },
+      "target_anchor": {
+        "dx": 148,
+        "dy": 20.5
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "EP300 acetylates local histones to open chromatin at Notch target promoters."
+      }
+    },
+    {
+      "id": "edge-15",
       "type": "relationship",
       "from": "gene-rbpj",
       "to": "molecule-target-genes",
@@ -1122,11 +1331,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 26.8,
-        "dy": 142
+        "dx": 76.7,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 46.8,
+        "dx": 76.7,
         "dy": -6
       },
       "vertices": [],
@@ -1136,7 +1345,7 @@
       }
     },
     {
-      "id": "edge-12",
+      "id": "edge-16",
       "type": "relationship",
       "from": "gene-hes1",
       "to": "molecule-sending-genes",
@@ -1157,8 +1366,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 108,
-        "dy": 10.9
+        "dx": 111,
+        "dy": 11.2
       },
       "target_anchor": {
         "dx": 176,
@@ -1166,28 +1375,28 @@
       },
       "vertices": [
         {
-          "x": 420.2,
-          "y": 1032.9
+          "x": 599.2,
+          "y": 1047.2
         },
         {
-          "x": 533,
-          "y": 1192
+          "x": 645.5,
+          "y": 1209
         },
         {
-          "x": 912,
-          "y": 1192
+          "x": 968,
+          "y": 1209
         },
         {
-          "x": 1008,
-          "y": 1096
+          "x": 1064,
+          "y": 1113
         },
         {
-          "x": 1008,
-          "y": 166.1
+          "x": 1064,
+          "y": 170.1
         },
         {
-          "x": 961.7,
-          "y": 166.1
+          "x": 1031.7,
+          "y": 170.1
         }
       ],
       "evidence": {
@@ -1196,7 +1405,7 @@
       }
     },
     {
-      "id": "edge-13",
+      "id": "edge-17",
       "type": "relationship",
       "from": "gene-maml1",
       "to": "gene-cdk8",
@@ -1217,12 +1426,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 108,
-        "dy": 68
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 68
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1231,7 +1440,7 @@
       }
     },
     {
-      "id": "edge-14",
+      "id": "edge-18",
       "type": "relationship",
       "from": "gene-cdk8",
       "to": "gene-fbxw7",
@@ -1252,12 +1461,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 108,
-        "dy": 68
+        "dx": 111,
+        "dy": 70
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 68
+        "dy": 70
       },
       "vertices": [],
       "evidence": {
@@ -1266,7 +1475,7 @@
       }
     },
     {
-      "id": "edge-15",
+      "id": "edge-19",
       "type": "relationship",
       "from": "gene-fbxw7",
       "to": "gene-notch1",
@@ -1277,7 +1486,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1287,25 +1496,29 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 8.2,
+        "dx": 8.4,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 108,
-        "dy": 106.1
+        "dx": 99.8,
+        "dy": 146
       },
       "vertices": [
         {
-          "x": 896.2,
-          "y": 732
+          "x": 950.4,
+          "y": 757.8
         },
         {
-          "x": 441,
-          "y": 732
+          "x": 409.8,
+          "y": 757.1
         },
         {
-          "x": 441,
-          "y": 422.1
+          "x": 313.8,
+          "y": 661
+        },
+        {
+          "x": 313.8,
+          "y": 513.7
         }
       ],
       "evidence": {
@@ -1314,7 +1527,7 @@
       }
     },
     {
-      "id": "edge-16",
+      "id": "edge-20",
       "type": "relationship",
       "from": "gene-spen",
       "to": "gene-rbpj",
@@ -1336,28 +1549,28 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.9
+        "dy": 11.2
       },
       "target_anchor": {
-        "dx": 108,
-        "dy": 125.1
+        "dx": 111,
+        "dy": 128.8
       },
       "vertices": [
         {
-          "x": 543,
-          "y": 1032.9
+          "x": 655.5,
+          "y": 1047.2
         },
         {
-          "x": 543,
-          "y": 983
+          "x": 655.5,
+          "y": 998
         },
         {
-          "x": 222,
-          "y": 983
+          "x": 177.5,
+          "y": 998
         },
         {
-          "x": 222,
-          "y": 917.1
+          "x": 177.5,
+          "y": 932.8
         }
       ],
       "evidence": {
@@ -1366,7 +1579,7 @@
       }
     },
     {
-      "id": "edge-17",
+      "id": "edge-21",
       "type": "relationship",
       "from": "gene-numb",
       "to": "gene-itch",
@@ -1387,11 +1600,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 26.8,
-        "dy": 142
+        "dx": 28.3,
+        "dy": 146
       },
       "target_anchor": {
-        "dx": 26.8,
+        "dx": 28.3,
         "dy": -6
       },
       "vertices": [],
@@ -1401,7 +1614,7 @@
       }
     },
     {
-      "id": "edge-18",
+      "id": "edge-22",
       "type": "relationship",
       "from": "gene-itch",
       "to": "gene-notch1",
@@ -1423,32 +1636,28 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.9
+        "dy": 11.2
       },
       "target_anchor": {
-        "dx": 108,
-        "dy": 87
+        "dx": 111,
+        "dy": 109.2
       },
       "vertices": [
         {
-          "x": 847.8,
-          "y": 554.9
+          "x": 805.5,
+          "y": 565.2
         },
         {
-          "x": 627.3,
-          "y": 554.9
+          "x": 805.5,
+          "y": 500
         },
         {
-          "x": 627.3,
-          "y": 298
+          "x": 360.5,
+          "y": 500
         },
         {
-          "x": 436,
-          "y": 298
-        },
-        {
-          "x": 421.7,
-          "y": 403
+          "x": 360.5,
+          "y": 435.2
         }
       ],
       "evidence": {
@@ -1457,7 +1666,7 @@
       }
     },
     {
-      "id": "edge-19",
+      "id": "edge-23",
       "type": "relationship",
       "from": "gene-lfng",
       "to": "gene-notch1",
@@ -1479,24 +1688,24 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 68
+        "dy": 30.8
       },
       "target_anchor": {
-        "dx": 93.8,
+        "dx": 96.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 637.3,
-          "y": 384
+          "x": 703.5,
+          "y": 356.8
         },
         {
-          "x": 637.3,
-          "y": 288
+          "x": 703.5,
+          "y": 293
         },
         {
-          "x": 371.8,
-          "y": 288
+          "x": 310.6,
+          "y": 293
         }
       ],
       "evidence": {
@@ -1505,7 +1714,7 @@
       }
     },
     {
-      "id": "edge-20",
+      "id": "edge-24",
       "type": "relationship",
       "from": "gene-lfng",
       "to": "gene-jag1",
@@ -1527,69 +1736,25 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 10.9
+        "dy": 11.2
       },
       "target_anchor": {
-        "dx": 108,
-        "dy": 125.1
+        "dx": 111,
+        "dy": 128.8
       },
       "vertices": [
         {
-          "x": 655.8,
-          "y": 326.9
+          "x": 713.5,
+          "y": 337.2
         },
         {
-          "x": 647.3,
-          "y": 213.1
+          "x": 713.5,
+          "y": 218.8
         }
       ],
       "evidence": {
         "reference": "",
         "note": "LFNG glycosylation suppresses productive activation of NOTCH1 by JAG1."
-      }
-    },
-    {
-      "id": "edge-21",
-      "type": "relationship",
-      "from": "gene-jag1",
-      "to": "gene-notch1",
-      "kind": "activation",
-      "label": "",
-      "color": "#0f766e",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 5.1,
-        "dy": 142
-      },
-      "target_anchor": {
-        "dx": 79.6,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 517.1,
-          "y": 264.2
-        },
-        {
-          "x": 357.6,
-          "y": 278
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "JAG1 also engages and pulls NOTCH1 across the cell-cell gap."
       }
     }
   ]

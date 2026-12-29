@@ -1,0 +1,2068 @@
+{
+  "schema_version": 5,
+  "id": "anaphase",
+  "title": "Anaphase & Mitotic Exit",
+  "width": 1200,
+  "height": 1220,
+  "background": "white",
+  "node_style": "portrait",
+  "smart_route": true,
+  "lines": {
+    "routing": "orthogonal",
+    "source_side": "any",
+    "target_side": "any",
+    "spread": true,
+    "tbar": "square"
+  },
+  "nodes": [
+    {
+      "id": "comp-col-1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "HOLD METAPHASE",
+      "x": 14,
+      "y": 14,
+      "width": 610,
+      "height": 1192,
+      "color": "#235387",
+      "fill": "#f3f7fd",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-col-2",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "SPLIT & EXIT MITOSIS",
+      "x": 638,
+      "y": 14,
+      "width": 548,
+      "height": 1192,
+      "color": "#0f766e",
+      "fill": "#f3faf8",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Kinetochore alarm",
+      "x": 26,
+      "y": 56,
+      "width": 586,
+      "height": 222,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-2",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Alarm silencer",
+      "x": 652,
+      "y": 56,
+      "width": 520,
+      "height": 222,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-3",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Diffusible brake",
+      "x": 26,
+      "y": 322,
+      "width": 586,
+      "height": 200,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-4",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "APC/C shredder",
+      "x": 652,
+      "y": 322,
+      "width": 520,
+      "height": 200,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-5",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Metaphase clamps",
+      "x": 26,
+      "y": 594,
+      "width": 586,
+      "height": 206,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-6",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Scissors & reset",
+      "x": 652,
+      "y": 594,
+      "width": 520,
+      "height": 206,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "left",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-7",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Centromere glue",
+      "x": 26,
+      "y": 862,
+      "width": 586,
+      "height": 326,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-8",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Division exit",
+      "x": 652,
+      "y": 862,
+      "width": 520,
+      "height": 326,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-div-1",
+      "type": "compartment",
+      "shape": "membrane",
+      "label": "Kinetochore boundary",
+      "x": 14,
+      "y": 288,
+      "width": 1172,
+      "height": 24,
+      "color": "#cbd5e1",
+      "fill": "",
+      "label_align": "",
+      "label_override": false
+    },
+    {
+      "id": "comp-div-2",
+      "type": "compartment",
+      "shape": "membrane",
+      "label": "Centromere chromatin",
+      "x": 14,
+      "y": 824,
+      "width": 1172,
+      "height": 24,
+      "color": "#cbd5e1",
+      "fill": "",
+      "label_align": "",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-1",
+      "type": "text",
+      "text": "KINETOCHORE",
+      "x": 28,
+      "y": 270,
+      "width": 260,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-2",
+      "type": "text",
+      "text": "SPINDLE & CYTOPLASM",
+      "x": 28,
+      "y": 298,
+      "width": 260,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-3",
+      "type": "text",
+      "text": "SPINDLE & CYTOPLASM",
+      "x": 28,
+      "y": 806,
+      "width": 260,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-4",
+      "type": "text",
+      "text": "CENTROMERE & CHROMATIN",
+      "x": 28,
+      "y": 834,
+      "width": 260,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "gene-aurkb",
+      "type": "gene",
+      "symbol": "AURKB",
+      "label": "AURKB",
+      "x": 54,
+      "y": 116,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "AURKB: Inner-centromere error-correction kinase that destabilizes slack microtubule attachments so mis-aligned kinetochores keep signaling.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "AURKB",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/AURKB.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/AURKB-fec63d517ca471db1c103ecd722d12c8.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/AURKB-fec63d517ca471db1c103ecd722d12c8.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/6f/6f513ade7d542a0f3ef6cd1d14fe0a5202e6de0f85c5b37005f8575f5eb8cb69/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "fec63d517ca471db1c103ecd722d12c8",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-ttk",
+      "type": "gene",
+      "symbol": "TTK",
+      "label": "TTK",
+      "x": 260,
+      "y": 116,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "TTK: Master spindle-checkpoint kinase (Mps1) recruited to unattached kinetochores to phosphorylate scaffolds and assemble MAD1L1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "TTK",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/TTK.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/T/TTK-e532f9280a85483fa24581fde0ccd54a.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/T/TTK-e532f9280a85483fa24581fde0ccd54a.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/3a/3a5add01a970485d412ed263ab916193736c1eca3d4e6b7db739857d035989f2/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "e532f9280a85483fa24581fde0ccd54a",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-mad1l1",
+      "type": "gene",
+      "symbol": "MAD1L1",
+      "label": "MAD1L1",
+      "x": 468,
+      "y": 116,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "MAD1L1: Unattached-kinetochore anchor holding a closed MAD2L1 template that converts soluble MAD2L1 catalytically.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "MAD1L1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/MAD1L1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/M/MAD1L1-ab9fc837f19b0b61ae2c18351857999c.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/M/MAD1L1-ab9fc837f19b0b61ae2c18351857999c.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/14/142b29e3b11e03f57419f5769a24a57b4b67d40319359ea627f0436f2b6f80d3/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "ab9fc837f19b0b61ae2c18351857999c",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "molecule-bipolar-tension",
+      "type": "molecule",
+      "label": "Bipolar tension",
+      "x": 688,
+      "y": 166,
+      "width": 136,
+      "height": 36,
+      "font_size": 13,
+      "color": "#0f5e59",
+      "fill": "#d3f0e6",
+      "label_align": "",
+      "step": 5,
+      "note": "Balanced pulling from opposite spindle poles stretching kinetochores away from AURKB and silencing TTK."
+    },
+    {
+      "id": "gene-trip13",
+      "type": "gene",
+      "symbol": "TRIP13",
+      "label": "TRIP13",
+      "x": 1044,
+      "y": 116,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "TRIP13: Hexameric AAA+ ATPase ring that continuously unfolds closed MAD2L1 so checkpoint inhibition clears within minutes of final attachment.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "TRIP13",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/TRIP13.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/T/TRIP13-432c4030b291217a959629b71ce73dd9.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/T/TRIP13-432c4030b291217a959629b71ce73dd9.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/41/41b6e36ec0cbe337819a81c4e533763d865b1e80392dae3a82a9cdcff6b920e3/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "432c4030b291217a959629b71ce73dd9",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-sgo2",
+      "type": "gene",
+      "symbol": "SGO2",
+      "label": "SGO2",
+      "x": 54,
+      "y": 350,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "SGO2: Shugoshin-2 backup clamp that pairs with closed MAD2L1 to hold ESPL1 inactive even when PTTG1 is absent.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SGO2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SGO2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SGO2-4f6799df38bdf6e9adddff2434e14248.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SGO2-4f6799df38bdf6e9adddff2434e14248.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/12/12e70a50a549bdd97941be228708dcf3a9a0a1c82ed80f5d0b02f46245755a3b/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "4f6799df38bdf6e9adddff2434e14248",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-mad2l1",
+      "type": "gene",
+      "symbol": "MAD2L1",
+      "label": "MAD2L1",
+      "x": 260,
+      "y": 350,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "MAD2L1: Conformational switch protein converted at MAD1L1 templates to wrap CDC20 and assist SGO2 in restraining ESPL1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "MAD2L1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/MAD2L1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/M/MAD2L1-3f46e6a14259e01945b42ff3fb3bb3f0.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/M/MAD2L1-3f46e6a14259e01945b42ff3fb3bb3f0.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/23/235427a1d718f5c9fbbc0a6350fb864e73057825162c5689f5f1c36c6cd6b1ce/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "3f46e6a14259e01945b42ff3fb3bb3f0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-bub1b",
+      "type": "gene",
+      "symbol": "BUB1B",
+      "label": "BUB1B",
+      "x": 468,
+      "y": 350,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "BUB1B: Pseudosubstrate checkpoint inhibitor (BubR1) that locks MAD2L1–CDC20 into the Mitotic Checkpoint Complex to block substrate capture.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BUB1B",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/BUB1B.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BUB1B-18acc4945ebf1749d3cc3fbfd821ca6e.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BUB1B-18acc4945ebf1749d3cc3fbfd821ca6e.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/c8/c866475a4003e6f014cfa1cb9138422bf1862db449835ec2476d2b45cb5094c2/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "18acc4945ebf1749d3cc3fbfd821ca6e",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdc20",
+      "type": "gene",
+      "symbol": "CDC20",
+      "label": "CDC20",
+      "x": 684,
+      "y": 350,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "CDC20: Mitotic APC/C co-activator unleashed at metaphase-to-anaphase transition to destroy PTTG1 and CCNB1 simultaneously.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDC20",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDC20.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDC20-6214c784086673713610ce3b9c635c80.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDC20-6214c784086673713610ce3b9c635c80.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b1/b1891a653027a4c398d31b05aa4b8abca491a4e145d5c798b0372b0817660300/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "6214c784086673713610ce3b9c635c80",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-anapc2",
+      "type": "gene",
+      "symbol": "ANAPC2",
+      "label": "ANAPC2",
+      "x": 852,
+      "y": 350,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "ANAPC2: Core cullin subunit of the Anaphase-Promoting Complex (APC/C) ubiquitin ligase switched between CDC20 and FZR1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ANAPC2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ANAPC2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/ANAPC2-a000ea096e3fe7408c0ea82e569e39b3.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/ANAPC2-a000ea096e3fe7408c0ea82e569e39b3.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/6b/6bee2c7c5de2c166b1b21024e6a3c926a88fd65e1b22c04924c8f699f53f13e7/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a000ea096e3fe7408c0ea82e569e39b3",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-fzr1",
+      "type": "gene",
+      "symbol": "FZR1",
+      "label": "FZR1",
+      "x": 1044,
+      "y": 350,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "FZR1: Late-mitotic and G1 APC/C co-activator (Cdh1) held off by CDK1 until PPP2CA activates it to sweep up CDC20, PLK1, and AURKB.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "FZR1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/FZR1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/F/FZR1-c4f28aca58d03dd599f0e27cafd2b652.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/F/FZR1-c4f28aca58d03dd599f0e27cafd2b652.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/02/02685ef1adcacb066001908cf79a73454271ab59d043f91a47a09513516c22ff/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "c4f28aca58d03dd599f0e27cafd2b652",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-ccnb1",
+      "type": "gene",
+      "symbol": "CCNB1",
+      "label": "CCNB1",
+      "x": 54,
+      "y": 624,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "CCNB1: Mitotic cyclin holding CDK1 active through metaphase; its destruction by CDC20 drops CDK1 to permit mitotic exit.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CCNB1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CCNB1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CCNB1-1eb4cc84020ac9129ac4ede53b1cdc25.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CCNB1-1eb4cc84020ac9129ac4ede53b1cdc25.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/55/55523749e871f0e1a9c4da894dc05c4649b2af6700500c97f297b9d538b229bb/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "1eb4cc84020ac9129ac4ede53b1cdc25",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdk1",
+      "type": "gene",
+      "symbol": "CDK1",
+      "label": "CDK1",
+      "x": 260,
+      "y": 624,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "CDK1: Mitotic kinase that primes ANAPC2 for CDC20 while holding both FZR1 and ESPL1 phosphorylated OFF until CCNB1 degrades.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDK1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDK1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDK1-20fc413e0db700d68696e6aab56ff193.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDK1-20fc413e0db700d68696e6aab56ff193.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/7e/7ecfef5abe5f38ebd8e3ead821e49c71bcbf83d2fbc547adc89a90b5200091b3/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "20fc413e0db700d68696e6aab56ff193",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-pttg1",
+      "type": "gene",
+      "symbol": "PTTG1",
+      "label": "PTTG1",
+      "x": 468,
+      "y": 624,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "PTTG1: Securin stoichiometric pseudosubstrate that wraps ESPL1's catalytic cleft until CDC20 routes PTTG1 to the proteasome.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PTTG1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PTTG1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PTTG1-7ff6c25aa47785e6b1ab7fe5694938fd.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PTTG1-7ff6c25aa47785e6b1ab7fe5694938fd.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/86/86a8543bbc1d21215f6ec7fd9585c6abb540dca5de8f588f339eae18606cc832/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "7ff6c25aa47785e6b1ab7fe5694938fd",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-espl1",
+      "type": "gene",
+      "symbol": "ESPL1",
+      "label": "ESPL1",
+      "x": 684,
+      "y": 624,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "ESPL1: Separase cysteine protease held under triple lock until anaphase, when it slices RAD21 synchronously across all 46 chromosomes.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ESPL1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ESPL1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/E/ESPL1-d5a03198bc854f92288a9b1d93af81fb.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/E/ESPL1-d5a03198bc854f92288a9b1d93af81fb.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/24/24fc3d35d14bbdc5ef2d66f35e8cceb9a2fccebba7682133b8a0808553cf38bd/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "d5a03198bc854f92288a9b1d93af81fb",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-plk1",
+      "type": "gene",
+      "symbol": "PLK1",
+      "label": "PLK1",
+      "x": 852,
+      "y": 624,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "PLK1: Polo-like kinase 1 that strips cohesin off chromosome arms in prophase and is cleared by FZR1 during mitotic exit.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PLK1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PLK1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PLK1-a5ea3e973998bf352ccabaaea6f6f99e.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PLK1-a5ea3e973998bf352ccabaaea6f6f99e.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b5/b5471d97e1068661a59cc97c3268a6094ca4de354574a8d6a0ad0eb4ebbb037c/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a5ea3e973998bf352ccabaaea6f6f99e",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-ppp2ca",
+      "type": "gene",
+      "symbol": "PPP2CA",
+      "label": "PPP2CA",
+      "x": 1044,
+      "y": 624,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "PPP2CA: Core PP2A phosphatase recruited by SGO1 to shield centromeric RAD21 in prophase and later erasing CDK1 marks to activate FZR1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PPP2CA",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PPP2CA.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PPP2CA-5abe5bfe75756a5f7d7939f503a1ed2a.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PPP2CA-5abe5bfe75756a5f7d7939f503a1ed2a.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/a7/a79c74dfb71532e23504f44632caa2c2c74e29f702f48fc5717a75a39e21b922/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "5abe5bfe75756a5f7d7939f503a1ed2a",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-smc1a",
+      "type": "gene",
+      "symbol": "SMC1A",
+      "label": "SMC1A",
+      "x": 38,
+      "y": 918,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "SMC1A: Coiled-coil cohesin ring subunit dimerizing with SMC3 to encircle sister chromatids from S phase until anaphase.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SMC1A",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SMC1A.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SMC1A-d3ddf2c89f9482eae14ef90de377877f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SMC1A-d3ddf2c89f9482eae14ef90de377877f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/0a/0aa1038203a4eda7b373f3af0e43ef6f2d79356e930b157af8fb4b4356fc8bfb/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "d3ddf2c89f9482eae14ef90de377877f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-smc3",
+      "type": "gene",
+      "symbol": "SMC3",
+      "label": "SMC3",
+      "x": 184,
+      "y": 918,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "SMC3: Partner cohesin ring arm hinged to SMC1A whose open head domains are latched shut by the kleisin RAD21.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SMC3",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SMC3.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SMC3-ac50ad11986543ffdbae2fa8428b3c16.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SMC3-ac50ad11986543ffdbae2fa8428b3c16.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b9/b91ea31dc8734c36f6837921ff390e9130139a80334706d458f9c1badc87bf16/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "ac50ad11986543ffdbae2fa8428b3c16",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-rad21",
+      "type": "gene",
+      "symbol": "RAD21",
+      "label": "RAD21",
+      "x": 332,
+      "y": 918,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "RAD21: Kleisin latch (Scc1) closing the SMC1A–SMC3 cohesin ring; cleaved directly by ESPL1 to separate sister chromatids.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RAD21",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RAD21.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RAD21-016124c47145bb547a618b08c23131d7.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RAD21-016124c47145bb547a618b08c23131d7.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/4d/4dfbd8e992b87ef529f57058eb8d53c7cbee852dfcf83564392913a86677faf1/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "016124c47145bb547a618b08c23131d7",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-sgo1",
+      "type": "gene",
+      "symbol": "SGO1",
+      "label": "SGO1",
+      "x": 488,
+      "y": 918,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "SGO1: Centromere guardian (Shugoshin-1) that docks PPP2CA at centromeres to protect centromeric RAD21 from prophase PLK1 removal.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SGO1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/SGO1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/S/SGO1-a5c08fa945b058b4660a8a00610ecb59.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/S/SGO1-a5c08fa945b058b4660a8a00610ecb59.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/aa/aa36f2606be0212816ad05635ec39e305ffb20308b35a65e5f1109aa6f74b029/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a5c08fa945b058b4660a8a00610ecb59",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "molecule-anaphase-split",
+      "type": "molecule",
+      "label": "Sister separation",
+      "x": 672,
+      "y": 968,
+      "width": 146,
+      "height": 38,
+      "font_size": 13,
+      "color": "#0f5e59",
+      "fill": "#d3f0e6",
+      "label_align": "",
+      "step": 2,
+      "note": "Synchronous poleward separation of all 46 sister-chromatid pairs once ESPL1 cleaves centromeric RAD21."
+    },
+    {
+      "id": "molecule-g1-exit",
+      "type": "molecule",
+      "label": "Mitotic exit (G1)",
+      "x": 940,
+      "y": 968,
+      "width": 148,
+      "height": 38,
+      "font_size": 13,
+      "color": "#0f5e59",
+      "fill": "#d3f0e6",
+      "label_align": "",
+      "step": 6,
+      "note": "Chromosome decondensation, nuclear-envelope reformation, and cytokinesis locked in by low CDK1 and active FZR1."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "type": "relationship",
+      "from": "gene-smc1a",
+      "to": "gene-smc3",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "SMC1A and SMC3 dimerize at their hinge to form the V-shaped structural arms of the cohesin ring."
+      }
+    },
+    {
+      "id": "edge-2",
+      "type": "relationship",
+      "from": "gene-smc3",
+      "to": "gene-rad21",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "RAD21 bridges the SMC1A–SMC3 ATPase heads to close the topological ring around sister chromatids."
+      }
+    },
+    {
+      "id": "edge-3",
+      "type": "relationship",
+      "from": "gene-espl1",
+      "to": "gene-rad21",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 84,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 768,
+          "y": 810.2
+        },
+        {
+          "x": 428.6,
+          "y": 870.3
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active ESPL1 cleaves the RAD21 kleisin latch directly, snapping every centromeric cohesin ring open at once."
+      }
+    },
+    {
+      "id": "edge-4",
+      "type": "relationship",
+      "from": "gene-espl1",
+      "to": "molecule-anaphase-split",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 111.8,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Opening centromeric cohesin lets opposing spindle tension pull all sister chromatids to opposite poles simultaneously."
+      }
+    },
+    {
+      "id": "edge-5",
+      "type": "relationship",
+      "from": "gene-plk1",
+      "to": "gene-rad21",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 857.3,
+          "y": 1092
+        },
+        {
+          "x": 431.8,
+          "y": 1092
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "During prophase, PLK1 phosphorylates cohesin along chromosome arms to clear arm rings before metaphase."
+      }
+    },
+    {
+      "id": "edge-6",
+      "type": "relationship",
+      "from": "gene-sgo1",
+      "to": "gene-rad21",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "SGO1 shields centromeric RAD21 from prophase PLK1 removal so sisters stay joined strictly at the centromere."
+      }
+    },
+    {
+      "id": "edge-7",
+      "type": "relationship",
+      "from": "gene-pttg1",
+      "to": "gene-espl1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "PTTG1 wraps ESPL1's active cleft as a tight stoichiometric clamp until anaphase onset."
+      }
+    },
+    {
+      "id": "edge-8",
+      "type": "relationship",
+      "from": "gene-sgo2",
+      "to": "gene-espl1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 21,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 153.8,
+          "y": 529
+        },
+        {
+          "x": 218.2,
+          "y": 529
+        },
+        {
+          "x": 218.2,
+          "y": 808
+        },
+        {
+          "x": 705,
+          "y": 808
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "SGO2 (paired with closed MAD2L1) provides a backup steric lock holding ESPL1 inactive even without PTTG1."
+      }
+    },
+    {
+      "id": "edge-9",
+      "type": "relationship",
+      "from": "gene-ccnb1",
+      "to": "gene-cdk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CCNB1 maintains active CDK1 throughout metaphase to sustain chromosome condensation and spindle stability."
+      }
+    },
+    {
+      "id": "edge-10",
+      "type": "relationship",
+      "from": "gene-cdk1",
+      "to": "gene-espl1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 359.8,
+          "y": 798
+        },
+        {
+          "x": 689.3,
+          "y": 798
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active CDK1 phosphorylates and binds ESPL1 directly, adding a second clamp alongside PTTG1."
+      }
+    },
+    {
+      "id": "edge-11",
+      "type": "relationship",
+      "from": "gene-cdk1",
+      "to": "gene-anapc2",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 81.9,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 128.8
+      },
+      "vertices": [
+        {
+          "x": 341.9,
+          "y": 549
+        },
+        {
+          "x": 800.5,
+          "y": 549
+        },
+        {
+          "x": 800.5,
+          "y": 478.8
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "High CDK1 phosphorylates the APC/C core to open its docking pocket for the mitotic co-activator CDC20."
+      }
+    },
+    {
+      "id": "edge-12",
+      "type": "relationship",
+      "from": "gene-cdk1",
+      "to": "gene-fzr1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 356.6,
+          "y": 559
+        },
+        {
+          "x": 1049.3,
+          "y": 559
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "High CDK1 phosphorylates FZR1 continuously to keep the late-mitotic adaptor off APC/C until CCNB1 falls."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-cdc20",
+      "to": "gene-anapc2",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Unleashed CDC20 docks onto primed ANAPC2 to steer the APC/C shredder onto metaphase substrates."
+      }
+    },
+    {
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-cdc20",
+      "to": "gene-pttg1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 689.3,
+          "y": 569
+        },
+        {
+          "x": 564.6,
+          "y": 569
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "APC/C–CDC20 polyubiquitinates PTTG1 for rapid proteasomal destruction, unlocking ESPL1."
+      }
+    },
+    {
+      "id": "edge-15",
+      "type": "relationship",
+      "from": "gene-cdc20",
+      "to": "gene-ccnb1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 128.8
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 628.5,
+          "y": 478.8
+        },
+        {
+          "x": 628.5,
+          "y": 539
+        },
+        {
+          "x": 150.6,
+          "y": 539
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "APC/C–CDC20 destroys CCNB1 in parallel with PTTG1, collapsing CDK1 activity right as sisters separate."
+      }
+    },
+    {
+      "id": "edge-16",
+      "type": "relationship",
+      "from": "molecule-bipolar-tension",
+      "to": "gene-aurkb",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 49,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 737,
+          "y": 54
+        },
+        {
+          "x": 150.6,
+          "y": 54
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Balanced bipolar tension pulls kinetochore substrates away from inner-centromere AURKB, stabilizing correct attachments."
+      }
+    },
+    {
+      "id": "edge-17",
+      "type": "relationship",
+      "from": "molecule-bipolar-tension",
+      "to": "gene-ttk",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 29.9,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 717.9,
+          "y": 84
+        },
+        {
+          "x": 356.6,
+          "y": 84
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Stable amphitelic microtubule attachment displaces TTK from kinetochores and halts new checkpoint production."
+      }
+    },
+    {
+      "id": "edge-18",
+      "type": "relationship",
+      "from": "gene-aurkb",
+      "to": "gene-ttk",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "AURKB detaches slack or mis-oriented microtubules, exposing unattached kinetochores that recruit TTK."
+      }
+    },
+    {
+      "id": "edge-19",
+      "type": "relationship",
+      "from": "gene-ttk",
+      "to": "gene-mad1l1",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "TTK phosphorylates outer-kinetochore scaffolds to assemble the MAD1L1 template platform."
+      }
+    },
+    {
+      "id": "edge-20",
+      "type": "relationship",
+      "from": "gene-mad1l1",
+      "to": "gene-mad2l1",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 81.9,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 473.3,
+          "y": 302.2
+        },
+        {
+          "x": 341.9,
+          "y": 311
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Kinetochore-bound MAD1L1 catalytically converts soluble open MAD2L1 into its closed inhibitory conformation."
+      }
+    },
+    {
+      "id": "edge-21",
+      "type": "relationship",
+      "from": "gene-mad2l1",
+      "to": "gene-sgo2",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Closed MAD2L1 pairs with SGO2 to build the backup separase-inhibiting complex."
+      }
+    },
+    {
+      "id": "edge-22",
+      "type": "relationship",
+      "from": "gene-mad2l1",
+      "to": "gene-bub1b",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Closed MAD2L1 wraps CDC20 and recruits BUB1B to assemble the diffusible Mitotic Checkpoint Complex."
+      }
+    },
+    {
+      "id": "edge-23",
+      "type": "relationship",
+      "from": "gene-bub1b",
+      "to": "gene-cdc20",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "BUB1B inserts pseudosubstrate loops into CDC20's binding pockets, blocking PTTG1 and CCNB1 destruction."
+      }
+    },
+    {
+      "id": "edge-24",
+      "type": "relationship",
+      "from": "gene-trip13",
+      "to": "gene-mad2l1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1049.3,
+          "y": 286
+        },
+        {
+          "x": 696.4,
+          "y": 286
+        },
+        {
+          "x": 696.4,
+          "y": 321
+        },
+        {
+          "x": 356.6,
+          "y": 321
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "TRIP13 pulls closed MAD2L1's tail through its ATPase pore, unfolding it back to open form to free CDC20 within minutes."
+      }
+    },
+    {
+      "id": "edge-25",
+      "type": "relationship",
+      "from": "gene-ppp2ca",
+      "to": "gene-sgo1",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1049.3,
+          "y": 810.2
+        },
+        {
+          "x": 584.6,
+          "y": 870.3
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "SGO1 anchors PPP2CA at centromeres so PPP2CA continuously strips PLK1 phosphates off centromeric RAD21."
+      }
+    },
+    {
+      "id": "edge-26",
+      "type": "relationship",
+      "from": "gene-ppp2ca",
+      "to": "gene-fzr1",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 98.7,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 98.7,
+        "dy": 146
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Once CCNB1 falls, PPP2CA removes CDK1's inhibitory phosphates from FZR1 so FZR1 takes over APC/C."
+      }
+    },
+    {
+      "id": "edge-27",
+      "type": "relationship",
+      "from": "gene-ppp2ca",
+      "to": "molecule-g1-exit",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 90.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 115.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1134.3,
+          "y": 810.2
+        },
+        {
+          "x": 1055.4,
+          "y": 824
+        },
+        {
+          "x": 1055.4,
+          "y": 920.3
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PPP2CA dephosphorylates bulk mitotic substrates to reform nuclear envelopes and decondense chromatin in G1."
+      }
+    },
+    {
+      "id": "edge-28",
+      "type": "relationship",
+      "from": "gene-fzr1",
+      "to": "gene-anapc2",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Dephosphorylated FZR1 docks on ANAPC2 to run the late-mitotic and G1 ubiquitin-shredding program."
+      }
+    },
+    {
+      "id": "edge-29",
+      "type": "relationship",
+      "from": "gene-fzr1",
+      "to": "gene-cdc20",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.4,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1052.4,
+          "y": 310
+        },
+        {
+          "x": 780.6,
+          "y": 310
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "APC/C–FZR1 degrades CDC20 during telophase, preventing APC/C handoff from reversing."
+      }
+    },
+    {
+      "id": "edge-30",
+      "type": "relationship",
+      "from": "gene-fzr1",
+      "to": "gene-plk1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 21,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1065,
+          "y": 569
+        },
+        {
+          "x": 948.6,
+          "y": 569
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "APC/C–FZR1 ubiquitinates PLK1 for degradation to extinguish mitotic kinase drive in G1."
+      }
+    },
+    {
+      "id": "edge-31",
+      "type": "relationship",
+      "from": "gene-fzr1",
+      "to": "molecule-g1-exit",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 128.8
+      },
+      "target_anchor": {
+        "dx": 154,
+        "dy": 8.4
+      },
+      "vertices": [
+        {
+          "x": 1195.2,
+          "y": 478.8
+        },
+        {
+          "x": 1196,
+          "y": 976.4
+        },
+        {
+          "x": 1135.7,
+          "y": 976.4
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Sustained FZR1 activity keeps mitotic cyclins and kinases near zero to lock both daughter cells cleanly in G1."
+      }
+    }
+  ]
+}

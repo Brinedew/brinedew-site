@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1220" role="img" aria-label="Anaphase &amp; Mitotic Exit" data-title="Anaphase &amp; Mitotic Exit" data-max-chapter="6">
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .im-col-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:12px;font-weight:700}
+    .im-gene-label{font-size:13.5px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
+  </style>
+  <defs>
+    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#0f766e"/></marker>
+    <marker id="im-bar-0f766e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-26507d" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#26507d"/></marker>
+    <marker id="im-bar-26507d" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#26507d" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="54.0" y="116.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="260.0" y="116.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="468.0" y="116.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="1044.0" y="116.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="54.0" y="350.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="260.0" y="350.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="468.0" y="350.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="684.0" y="350.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="852.0" y="350.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="1044.0" y="350.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="54.0" y="624.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="260.0" y="624.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="468.0" y="624.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="684.0" y="624.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="852.0" y="624.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="1044.0" y="624.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="38.0" y="918.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-17"><rect x="184.0" y="918.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-18"><rect x="332.0" y="918.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-19"><rect x="488.0" y="918.0" width="105" height="140" rx="3"/></clipPath>
+  </defs>
+  <g class="im-bg-layer">
+    <rect x="14" y="14" width="610" height="1192" rx="12" fill="#f3f7fd"/>
+    <text x="319" y="37" class="im-col-label" fill="#235387" text-anchor="middle">HOLD METAPHASE</text>
+    <rect x="638" y="14" width="548" height="1192" rx="12" fill="#f3faf8"/>
+    <text x="912" y="37" class="im-col-label" fill="#0f766e" text-anchor="middle">SPLIT &amp; EXIT MITOSIS</text>
+  </g>
+  <g class="im-terr-layer">
+    <rect x="26" y="56" width="586" height="222" rx="10" fill="#e4eefb"/>
+    <text data-label-override="true" x="600" y="73" class="im-terr-label" fill="#1e4976" text-anchor="end">Kinetochore alarm</text>
+    <rect x="652" y="56" width="520" height="222" rx="10" fill="#e3f3ef"/>
+    <text data-label-override="true" x="1160" y="73" class="im-terr-label" fill="#0f5e59" text-anchor="end">Alarm silencer</text>
+    <rect x="26" y="322" width="586" height="200" rx="10" fill="#e4eefb"/>
+    <text x="38" y="339" class="im-terr-label" fill="#1e4976" text-anchor="start">Diffusible brake</text>
+    <rect x="652" y="322" width="520" height="200" rx="10" fill="#e3f3ef"/>
+    <text data-label-override="true" x="1160" y="339" class="im-terr-label" fill="#0f5e59" text-anchor="end">APC/C shredder</text>
+    <rect x="26" y="594" width="586" height="206" rx="10" fill="#e4eefb"/>
+    <text x="38" y="611" class="im-terr-label" fill="#1e4976" text-anchor="start">Metaphase clamps</text>
+    <rect x="652" y="594" width="520" height="206" rx="10" fill="#e3f3ef"/>
+    <text data-label-override="true" x="664" y="611" class="im-terr-label" fill="#0f5e59" text-anchor="start">Scissors &amp; reset</text>
+    <rect x="26" y="862" width="586" height="326" rx="10" fill="#e4eefb"/>
+    <text x="38" y="879" class="im-terr-label" fill="#1e4976" text-anchor="start">Centromere glue</text>
+    <rect x="652" y="862" width="520" height="326" rx="10" fill="#e3f3ef"/>
+    <text data-label-override="true" x="1160" y="879" class="im-terr-label" fill="#0f5e59" text-anchor="end">Division exit</text>
+  </g>
+  <g class="im-divider-layer">
+    <line x1="14" y1="294" x2="1186" y2="294" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <line x1="14" y1="830" x2="1186" y2="830" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5"/>
+  </g>
+  <g class="im-edge-layer">
+    <text x="28" y="287" class="im-comp-label" text-anchor="start">KINETOCHORE</text>
+    <text x="28" y="308" class="im-comp-label" text-anchor="start">SPINDLE &amp; CYTOPLASM</text>
+    <text x="28" y="823" class="im-comp-label" text-anchor="start">SPINDLE &amp; CYTOPLASM</text>
+    <text x="28" y="844" class="im-comp-label" text-anchor="start">CENTROMERE &amp; CHROMATIN</text>
+    <g class="im-edge" data-from="SMC1A" data-to="SMC3" data-kind="activate" data-tip="SMC1A and SMC3 dimerize at their hinge to form the V-shaped structural arms of the cohesin ring.">
+      <path class="im-edge-hit" d="M 149 988 L 178 988" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 149 988 L 178 988" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="SMC3" data-to="RAD21" data-kind="activate" data-tip="RAD21 bridges the SMC1A–SMC3 ATPase heads to close the topological ring around sister chromatids.">
+      <path class="im-edge-hit" d="M 295 988 L 326 988" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 295 988 L 326 988" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="PLK1" data-to="RAD21" data-kind="inhibit" data-tip="During prophase, PLK1 phosphorylates cohesin along chromosome arms to clear arm rings before metaphase.">
+      <path class="im-edge-hit" d="M 857.3 770 L 857.3 1062 Q 857.3 1092 827.3 1092 L 448.1 1092 Q 431.8 1092 431.8 1075.7 L 431.8 1064" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 857.3 770 L 857.3 1062 Q 857.3 1092 827.3 1092 L 448.1 1092 Q 431.8 1092 431.8 1075.7 L 431.8 1064" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ESPL1" data-to="RAD21" data-kind="inhibit" data-tip="Active ESPL1 cleaves the RAD21 kleisin latch directly, snapping every centromeric cohesin ring open at once.">
+      <path class="im-edge-hit" d="M 768 770 L 768 780.2 Q 768 810.2 738.5 815.4 L 458.1 865.1 Q 428.6 870.3 428.6 900.3 L 428.6 912" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 768 770 L 768 780.2 Q 768 810.2 738.5 815.4 L 458.1 865.1 Q 428.6 870.3 428.6 900.3 L 428.6 912" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ESPL1" data-to="molecule-anaphase-split" data-kind="activate" data-tip="Opening centromeric cohesin lets opposing spindle tension pull all sister chromatids to opposite poles simultaneously.">
+      <path class="im-edge-hit" d="M 783.8 770 L 783.8 962" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 783.8 770 L 783.8 962" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="SGO1" data-to="RAD21" data-kind="activate" data-tip="SGO1 shields centromeric RAD21 from prophase PLK1 removal so sisters stay joined strictly at the centromere.">
+      <path class="im-edge-hit" d="M 482 988 L 443 988" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 482 988 L 443 988" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="PTTG1" data-to="ESPL1" data-kind="inhibit" data-tip="PTTG1 wraps ESPL1's active cleft as a tight stoichiometric clamp until anaphase onset.">
+      <path class="im-edge-hit" d="M 579 694 L 678 694" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 579 694 L 678 694" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="SGO2" data-to="ESPL1" data-kind="inhibit" data-tip="SGO2 (paired with closed MAD2L1) provides a backup steric lock holding ESPL1 inactive even without PTTG1.">
+      <path class="im-edge-hit" d="M 153.8 496 L 153.8 506.2 Q 153.8 529 176.6 529 L 188.2 529 Q 218.2 529 218.2 559 L 218.2 778 Q 218.2 808 248.2 808 L 678.7 808 Q 705 808 705 781.7 L 705 770" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 153.8 496 L 153.8 506.2 Q 153.8 529 176.6 529 L 188.2 529 Q 218.2 529 218.2 559 L 218.2 778 Q 218.2 808 248.2 808 L 678.7 808 Q 705 808 705 781.7 L 705 770" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CCNB1" data-to="CDK1" data-kind="activate" data-tip="CCNB1 maintains active CDK1 throughout metaphase to sustain chromosome condensation and spindle stability.">
+      <path class="im-edge-hit" d="M 165 694 L 254 694" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 211.2 694 L 225.2 694" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 165 694 L 254 694" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CDK1" data-to="ESPL1" data-kind="inhibit" data-tip="Active CDK1 phosphorylates and binds ESPL1 directly, adding a second clamp alongside PTTG1.">
+      <path class="im-edge-hit" d="M 359.8 770 L 359.8 780.2 Q 359.8 798 377.6 798 L 673 798 Q 689.3 798 689.3 781.7 L 689.3 770" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 359.8 770 L 359.8 780.2 Q 359.8 798 377.6 798 L 673 798 Q 689.3 798 689.3 781.7 L 689.3 770" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CDK1" data-to="ANAPC2" data-kind="activate" data-tip="High CDK1 phosphorylates the APC/C core to open its docking pocket for the mitotic co-activator CDC20.">
+      <path class="im-edge-hit" d="M 341.9 618 L 341.9 579 Q 341.9 549 371.9 549 L 770.5 549 Q 800.5 549 800.5 519 L 800.5 508.8 Q 800.5 478.8 830.5 478.8 L 846 478.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 341.9 618 L 341.9 579 Q 341.9 549 371.9 549 L 770.5 549 Q 800.5 549 800.5 519 L 800.5 508.8 Q 800.5 478.8 830.5 478.8 L 846 478.8" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CDK1" data-to="FZR1" data-kind="inhibit" data-tip="High CDK1 phosphorylates FZR1 continuously to keep the late-mitotic adaptor off APC/C until CCNB1 falls.">
+      <path class="im-edge-hit" d="M 356.6 618 L 356.6 589 Q 356.6 559 386.6 559 L 1019.3 559 Q 1049.3 559 1049.3 529 L 1049.3 496" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 356.6 618 L 356.6 589 Q 356.6 559 386.6 559 L 1019.3 559 Q 1049.3 559 1049.3 529 L 1049.3 496" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CDC20" data-to="ANAPC2" data-kind="activate" data-tip="Unleashed CDC20 docks onto primed ANAPC2 to steer the APC/C shredder onto metaphase substrates.">
+      <path class="im-edge-hit" d="M 795 420 L 846 420" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 795 420 L 846 420" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="CDC20" data-to="PTTG1" data-kind="inhibit" data-tip="APC/C–CDC20 polyubiquitinates PTTG1 for rapid proteasomal destruction, unlocking ESPL1.">
+      <path class="im-edge-hit" d="M 689.3 496 L 689.3 539 Q 689.3 569 659.3 569 L 594.6 569 Q 564.6 569 564.6 599 L 564.6 618" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 689.7 542.2 L 686.8 555.8" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 687.7 553.1 L 680.1 564.9" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 689.3 496 L 689.3 539 Q 689.3 569 659.3 569 L 594.6 569 Q 564.6 569 564.6 599 L 564.6 618" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="CDC20" data-to="CCNB1" data-kind="inhibit" data-tip="APC/C–CDC20 destroys CCNB1 in parallel with PTTG1, collapsing CDK1 activity right as sisters separate.">
+      <path class="im-edge-hit" d="M 678 478.8 L 657.4 478.8 Q 628.5 478.8 628.5 507.7 L 628.5 510.1 Q 628.5 539 599.6 539 L 180.6 539 Q 150.6 539 150.6 569 L 150.6 618" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 219.8 539 L 205.8 539" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 678 478.8 L 657.4 478.8 Q 628.5 478.8 628.5 507.7 L 628.5 510.1 Q 628.5 539 599.6 539 L 180.6 539 Q 150.6 539 150.6 569 L 150.6 618" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-bipolar-tension" data-to="AURKB" data-kind="inhibit" data-tip="Balanced bipolar tension pulls kinetochore substrates away from inner-centromere AURKB, stabilizing correct attachments.">
+      <path class="im-edge-hit" d="M 737 160 L 737 84 Q 737 54 707 54 L 180.6 54 Q 150.6 54 150.6 84 L 150.6 110" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 737 160 L 737 84 Q 737 54 707 54 L 180.6 54 Q 150.6 54 150.6 84 L 150.6 110" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-bipolar-tension" data-to="TTK" data-kind="inhibit" data-tip="Stable amphitelic microtubule attachment displaces TTK from kinetochores and halts new checkpoint production.">
+      <path class="im-edge-hit" d="M 717.9 160 L 717.9 114 Q 717.9 84 687.9 84 L 370.9 84 Q 356.6 84 356.6 98.3 L 356.6 110" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 717.9 160 L 717.9 114 Q 717.9 84 687.9 84 L 370.9 84 Q 356.6 84 356.6 98.3 L 356.6 110" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="AURKB" data-to="TTK" data-kind="activate" data-tip="AURKB detaches slack or mis-oriented microtubules, exposing unattached kinetochores that recruit TTK.">
+      <path class="im-edge-hit" d="M 165 186 L 254 186" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 165 186 L 254 186" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="TTK" data-to="MAD1L1" data-kind="activate" data-tip="TTK phosphorylates outer-kinetochore scaffolds to assemble the MAD1L1 template platform.">
+      <path class="im-edge-hit" d="M 371 186 L 462 186" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 371 186 L 462 186" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="MAD1L1" data-to="MAD2L1" data-kind="activate" data-tip="Kinetochore-bound MAD1L1 catalytically converts soluble open MAD2L1 into its closed inhibitory conformation.">
+      <path class="im-edge-hit" d="M 473.3 262 L 473.3 272.2 Q 473.3 302.2 443.4 304.2 L 363.2 309.6 Q 341.9 311 341.9 332.3 L 341.9 344" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 473.3 262 L 473.3 272.2 Q 473.3 302.2 443.4 304.2 L 363.2 309.6 Q 341.9 311 341.9 332.3 L 341.9 344" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="MAD2L1" data-to="SGO2" data-kind="activate" data-tip="Closed MAD2L1 pairs with SGO2 to build the backup separase-inhibiting complex.">
+      <path class="im-edge-hit" d="M 254 420 L 165 420" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 254 420 L 165 420" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="MAD2L1" data-to="BUB1B" data-kind="activate" data-tip="Closed MAD2L1 wraps CDC20 and recruits BUB1B to assemble the diffusible Mitotic Checkpoint Complex.">
+      <path class="im-edge-hit" d="M 371 420 L 462 420" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 371 420 L 462 420" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="BUB1B" data-to="CDC20" data-kind="inhibit" data-tip="BUB1B inserts pseudosubstrate loops into CDC20's binding pockets, blocking PTTG1 and CCNB1 destruction.">
+      <path class="im-edge-hit" d="M 579 420 L 678 420" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 579 420 L 678 420" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="TRIP13" data-to="MAD2L1" data-kind="inhibit" data-tip="TRIP13 pulls closed MAD2L1's tail through its ATPase pore, unfolding it back to open form to free CDC20 within minutes.">
+      <path class="im-edge-hit" d="M 1049.3 262 L 1049.3 272.2 Q 1049.3 280 1041.5 280 L 716.1 280 Q 696.4 280 696.4 299.7 L 696.4 301.3 Q 696.4 321 676.7 321 L 367.9 321 Q 356.6 321 356.6 332.3 L 356.6 344" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1049.3 262 L 1049.3 272.2 Q 1049.3 280 1041.5 280 L 716.1 280 Q 696.4 280 696.4 299.7 L 696.4 301.3 Q 696.4 321 676.7 321 L 367.9 321 Q 356.6 321 356.6 332.3 L 356.6 344" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="PPP2CA" data-to="SGO1" data-kind="activate" data-tip="SGO1 anchors PPP2CA at centromeres so PPP2CA continuously strips PLK1 phosphates off centromeric RAD21.">
+      <path class="im-edge-hit" d="M 1049.3 770 L 1049.3 780.2 Q 1049.3 810.2 1019.5 814 L 614.4 866.5 Q 584.6 870.3 584.6 900.3 L 584.6 912" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 864.2 834.1 L 850.4 835.9" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 790.7 843.6 L 776.9 845.4" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 1049.3 770 L 1049.3 780.2 Q 1049.3 810.2 1019.5 814 L 614.4 866.5 Q 584.6 870.3 584.6 900.3 L 584.6 912" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="PPP2CA" data-to="FZR1" data-kind="activate" data-tip="Once CCNB1 falls, PPP2CA removes CDK1's inhibitory phosphates from FZR1 so FZR1 takes over APC/C.">
+      <path class="im-edge-hit" d="M 1142.7 618 L 1142.7 496" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1142.7 618 L 1142.7 496" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="PPP2CA" data-to="molecule-g1-exit" data-kind="activate" data-tip="PPP2CA dephosphorylates bulk mitotic substrates to reform nuclear envelopes and decondense chromatin in G1.">
+      <path class="im-edge-hit" d="M 1134.3 770 L 1134.3 780.2 Q 1134.3 810.2 1104.4 812.4 L 1085.3 813.8 Q 1055.4 816 1055.4 846 L 1055.4 920.3 L 1055.4 962" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1134.3 770 L 1134.3 780.2 Q 1134.3 810.2 1104.4 812.4 L 1085.3 813.8 Q 1055.4 816 1055.4 846 L 1055.4 920.3 L 1055.4 962" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="FZR1" data-to="ANAPC2" data-kind="activate" data-tip="Dephosphorylated FZR1 docks on ANAPC2 to run the late-mitotic and G1 ubiquitin-shredding program.">
+      <path class="im-edge-hit" d="M 1038 420 L 963 420" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1038 420 L 963 420" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="FZR1" data-to="CDC20" data-kind="inhibit" data-tip="APC/C–FZR1 degrades CDC20 during telophase, preventing APC/C handoff from reversing.">
+      <path class="im-edge-hit" d="M 1052.4 344 L 1052.4 333.8 Q 1052.4 310 1028.6 310 L 802.9 310 Q 780.6 310 780.6 332.3 L 780.6 344" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1052.4 344 L 1052.4 333.8 Q 1052.4 310 1028.6 310 L 802.9 310 Q 780.6 310 780.6 332.3 L 780.6 344" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="FZR1" data-to="PLK1" data-kind="inhibit" data-tip="APC/C–FZR1 ubiquitinates PLK1 for degradation to extinguish mitotic kinase drive in G1.">
+      <path class="im-edge-hit" d="M 1065 496 L 1065 539 Q 1065 569 1035 569 L 978.6 569 Q 948.6 569 948.6 599 L 948.6 618" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1065 496 L 1065 539 Q 1065 569 1035 569 L 978.6 569 Q 948.6 569 948.6 599 L 948.6 618" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="FZR1" data-to="molecule-g1-exit" data-kind="activate" data-tip="Sustained FZR1 activity keeps mitotic cyclins and kinases near zero to lock both daughter cells cleanly in G1.">
+      <path class="im-edge-hit" d="M 1155 478.8 L 1165.2 478.8 Q 1195.2 478.8 1195.2 508.8 L 1196 947.5 Q 1196 976.4 1167.1 976.4 L 1135.7 976.4 L 1094 976.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1155 478.8 L 1165.2 478.8 Q 1195.2 478.8 1195.2 508.8 L 1196 947.5 Q 1196 976.4 1167.1 976.4 L 1135.7 976.4 L 1094 976.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+  </g>
+  <g class="im-node-layer">
+    <g class="im-node" data-id="AURKB" data-kind="gene" data-label="AURKB" data-tone-color="#1e4976" data-chapter="5" data-tip="AURKB: Inner-centromere error-correction kinase that destabilizes slack microtubule attachments so mis-aligned kinetochores keep signaling.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/6f/6f513ade7d542a0f3ef6cd1d14fe0a5202e6de0f85c5b37005f8575f5eb8cb69/small.webp" x="54.0" y="116.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="AURKB"/>
+      </g>
+      <text x="106.5" y="271.5" class="im-gene-label">AURKB</text>
+    </g>
+    <g class="im-node" data-id="TTK" data-kind="gene" data-label="TTK" data-tone-color="#1e4976" data-chapter="5" data-tip="TTK: Master spindle-checkpoint kinase (Mps1) recruited to unattached kinetochores to phosphorylate scaffolds and assemble MAD1L1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/3a/3a5add01a970485d412ed263ab916193736c1eca3d4e6b7db739857d035989f2/small.webp" x="260.0" y="116.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="TTK"/>
+      </g>
+      <text x="312.5" y="271.5" class="im-gene-label">TTK</text>
+    </g>
+    <g class="im-node" data-id="MAD1L1" data-kind="gene" data-label="MAD1L1" data-tone-color="#1e4976" data-chapter="5" data-tip="MAD1L1: Unattached-kinetochore anchor holding a closed MAD2L1 template that converts soluble MAD2L1 catalytically.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/14/142b29e3b11e03f57419f5769a24a57b4b67d40319359ea627f0436f2b6f80d3/small.webp" x="468.0" y="116.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="MAD1L1"/>
+      </g>
+      <text x="520.5" y="271.5" class="im-gene-label">MAD1L1</text>
+    </g>
+    <g class="im-node" data-id="molecule-bipolar-tension" data-kind="concept" data-label="Bipolar tension" data-chapter="5" data-tip="Balanced pulling from opposite spindle poles stretching kinetochores away from AURKB and silencing TTK.">
+      <rect x="688.0" y="166.0" width="136" height="36" rx="18.0" fill="#d3f0e6"/>
+      <text x="756.0" y="188.5" class="im-concept-label" fill="#0f5e59">Bipolar tension</text>
+    </g>
+    <g class="im-node" data-id="TRIP13" data-kind="gene" data-label="TRIP13" data-tone-color="#0f5e59" data-chapter="6" data-tip="TRIP13: Hexameric AAA+ ATPase ring that continuously unfolds closed MAD2L1 so checkpoint inhibition clears within minutes of final attachment.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/41/41b6e36ec0cbe337819a81c4e533763d865b1e80392dae3a82a9cdcff6b920e3/small.webp" x="1044.0" y="116.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="TRIP13"/>
+      </g>
+      <text x="1096.5" y="271.5" class="im-gene-label">TRIP13</text>
+    </g>
+    <g class="im-node" data-id="SGO2" data-kind="gene" data-label="SGO2" data-tone-color="#1e4976" data-chapter="3" data-tip="SGO2: Shugoshin-2 backup clamp that pairs with closed MAD2L1 to hold ESPL1 inactive even when PTTG1 is absent.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/12/12e70a50a549bdd97941be228708dcf3a9a0a1c82ed80f5d0b02f46245755a3b/small.webp" x="54.0" y="350.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="SGO2"/>
+      </g>
+      <text x="106.5" y="505.5" class="im-gene-label">SGO2</text>
+    </g>
+    <g class="im-node" data-id="MAD2L1" data-kind="gene" data-label="MAD2L1" data-tone-color="#1e4976" data-chapter="5" data-tip="MAD2L1: Conformational switch protein converted at MAD1L1 templates to wrap CDC20 and assist SGO2 in restraining ESPL1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/23/235427a1d718f5c9fbbc0a6350fb864e73057825162c5689f5f1c36c6cd6b1ce/small.webp" x="260.0" y="350.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="MAD2L1"/>
+      </g>
+      <text x="312.5" y="505.5" class="im-gene-label">MAD2L1</text>
+    </g>
+    <g class="im-node" data-id="BUB1B" data-kind="gene" data-label="BUB1B" data-tone-color="#1e4976" data-chapter="5" data-tip="BUB1B: Pseudosubstrate checkpoint inhibitor (BubR1) that locks MAD2L1–CDC20 into the Mitotic Checkpoint Complex to block substrate capture.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/c8/c866475a4003e6f014cfa1cb9138422bf1862db449835ec2476d2b45cb5094c2/small.webp" x="468.0" y="350.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="BUB1B"/>
+      </g>
+      <text x="520.5" y="505.5" class="im-gene-label">BUB1B</text>
+    </g>
+    <g class="im-node" data-id="CDC20" data-kind="gene" data-label="CDC20" data-tone-color="#0f5e59" data-chapter="4" data-tip="CDC20: Mitotic APC/C co-activator unleashed at metaphase-to-anaphase transition to destroy PTTG1 and CCNB1 simultaneously.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b1/b1891a653027a4c398d31b05aa4b8abca491a4e145d5c798b0372b0817660300/small.webp" x="684.0" y="350.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="CDC20"/>
+      </g>
+      <text x="736.5" y="505.5" class="im-gene-label">CDC20</text>
+    </g>
+    <g class="im-node" data-id="ANAPC2" data-kind="gene" data-label="ANAPC2" data-tone-color="#0f5e59" data-chapter="4" data-tip="ANAPC2: Core cullin subunit of the Anaphase-Promoting Complex (APC/C) ubiquitin ligase switched between CDC20 and FZR1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/6b/6bee2c7c5de2c166b1b21024e6a3c926a88fd65e1b22c04924c8f699f53f13e7/small.webp" x="852.0" y="350.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="ANAPC2"/>
+      </g>
+      <text x="904.5" y="505.5" class="im-gene-label">ANAPC2</text>
+    </g>
+    <g class="im-node" data-id="FZR1" data-kind="gene" data-label="FZR1" data-tone-color="#0f5e59" data-chapter="6" data-tip="FZR1: Late-mitotic and G1 APC/C co-activator (Cdh1) held off by CDK1 until PPP2CA activates it to sweep up CDC20, PLK1, and AURKB.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/02/02685ef1adcacb066001908cf79a73454271ab59d043f91a47a09513516c22ff/small.webp" x="1044.0" y="350.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="FZR1"/>
+      </g>
+      <text x="1096.5" y="505.5" class="im-gene-label">FZR1</text>
+    </g>
+    <g class="im-node" data-id="CCNB1" data-kind="gene" data-label="CCNB1" data-tone-color="#1e4976" data-chapter="4" data-tip="CCNB1: Mitotic cyclin holding CDK1 active through metaphase; its destruction by CDC20 drops CDK1 to permit mitotic exit.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/55/55523749e871f0e1a9c4da894dc05c4649b2af6700500c97f297b9d538b229bb/small.webp" x="54.0" y="624.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="CCNB1"/>
+      </g>
+      <text x="106.5" y="779.5" class="im-gene-label">CCNB1</text>
+    </g>
+    <g class="im-node" data-id="CDK1" data-kind="gene" data-label="CDK1" data-tone-color="#1e4976" data-chapter="4" data-tip="CDK1: Mitotic kinase that primes ANAPC2 for CDC20 while holding both FZR1 and ESPL1 phosphorylated OFF until CCNB1 degrades.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/7e/7ecfef5abe5f38ebd8e3ead821e49c71bcbf83d2fbc547adc89a90b5200091b3/small.webp" x="260.0" y="624.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="CDK1"/>
+      </g>
+      <text x="312.5" y="779.5" class="im-gene-label">CDK1</text>
+    </g>
+    <g class="im-node" data-id="PTTG1" data-kind="gene" data-label="PTTG1" data-tone-color="#1e4976" data-chapter="3" data-tip="PTTG1: Securin stoichiometric pseudosubstrate that wraps ESPL1's catalytic cleft until CDC20 routes PTTG1 to the proteasome.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/86/86a8543bbc1d21215f6ec7fd9585c6abb540dca5de8f588f339eae18606cc832/small.webp" x="468.0" y="624.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="PTTG1"/>
+      </g>
+      <text x="520.5" y="779.5" class="im-gene-label">PTTG1</text>
+    </g>
+    <g class="im-node" data-id="ESPL1" data-kind="gene" data-label="ESPL1" data-tone-color="#0f5e59" data-chapter="2" data-tip="ESPL1: Separase cysteine protease held under triple lock until anaphase, when it slices RAD21 synchronously across all 46 chromosomes.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/24/24fc3d35d14bbdc5ef2d66f35e8cceb9a2fccebba7682133b8a0808553cf38bd/small.webp" x="684.0" y="624.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="ESPL1"/>
+      </g>
+      <text x="736.5" y="779.5" class="im-gene-label">ESPL1</text>
+    </g>
+    <g class="im-node" data-id="PLK1" data-kind="gene" data-label="PLK1" data-tone-color="#0f5e59" data-chapter="3" data-tip="PLK1: Polo-like kinase 1 that strips cohesin off chromosome arms in prophase and is cleared by FZR1 during mitotic exit.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b5/b5471d97e1068661a59cc97c3268a6094ca4de354574a8d6a0ad0eb4ebbb037c/small.webp" x="852.0" y="624.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="PLK1"/>
+      </g>
+      <text x="904.5" y="779.5" class="im-gene-label">PLK1</text>
+    </g>
+    <g class="im-node" data-id="PPP2CA" data-kind="gene" data-label="PPP2CA" data-tone-color="#0f5e59" data-chapter="6" data-tip="PPP2CA: Core PP2A phosphatase recruited by SGO1 to shield centromeric RAD21 in prophase and later erasing CDK1 marks to activate FZR1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/a7/a79c74dfb71532e23504f44632caa2c2c74e29f702f48fc5717a75a39e21b922/small.webp" x="1044.0" y="624.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="PPP2CA"/>
+      </g>
+      <text x="1096.5" y="779.5" class="im-gene-label">PPP2CA</text>
+    </g>
+    <g class="im-node" data-id="SMC1A" data-kind="gene" data-label="SMC1A" data-tone-color="#1e4976" data-chapter="2" data-tip="SMC1A: Coiled-coil cohesin ring subunit dimerizing with SMC3 to encircle sister chromatids from S phase until anaphase.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/0a/0aa1038203a4eda7b373f3af0e43ef6f2d79356e930b157af8fb4b4356fc8bfb/small.webp" x="38.0" y="918.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="SMC1A"/>
+      </g>
+      <text x="90.5" y="1073.5" class="im-gene-label">SMC1A</text>
+    </g>
+    <g class="im-node" data-id="SMC3" data-kind="gene" data-label="SMC3" data-tone-color="#1e4976" data-chapter="2" data-tip="SMC3: Partner cohesin ring arm hinged to SMC1A whose open head domains are latched shut by the kleisin RAD21.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b9/b91ea31dc8734c36f6837921ff390e9130139a80334706d458f9c1badc87bf16/small.webp" x="184.0" y="918.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="SMC3"/>
+      </g>
+      <text x="236.5" y="1073.5" class="im-gene-label">SMC3</text>
+    </g>
+    <g class="im-node" data-id="RAD21" data-kind="gene" data-label="RAD21" data-tone-color="#1e4976" data-chapter="2" data-tip="RAD21: Kleisin latch (Scc1) closing the SMC1A–SMC3 cohesin ring; cleaved directly by ESPL1 to separate sister chromatids.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/4d/4dfbd8e992b87ef529f57058eb8d53c7cbee852dfcf83564392913a86677faf1/small.webp" x="332.0" y="918.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="RAD21"/>
+      </g>
+      <text x="384.5" y="1073.5" class="im-gene-label">RAD21</text>
+    </g>
+    <g class="im-node" data-id="SGO1" data-kind="gene" data-label="SGO1" data-tone-color="#1e4976" data-chapter="3" data-tip="SGO1: Centromere guardian (Shugoshin-1) that docks PPP2CA at centromeres to protect centromeric RAD21 from prophase PLK1 removal.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/aa/aa36f2606be0212816ad05635ec39e305ffb20308b35a65e5f1109aa6f74b029/small.webp" x="488.0" y="918.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-19)" data-gene="SGO1"/>
+      </g>
+      <text x="540.5" y="1073.5" class="im-gene-label">SGO1</text>
+    </g>
+    <g class="im-node" data-id="molecule-anaphase-split" data-kind="concept" data-label="Sister separation" data-chapter="2" data-tip="Synchronous poleward separation of all 46 sister-chromatid pairs once ESPL1 cleaves centromeric RAD21.">
+      <rect x="672.0" y="968.0" width="146" height="38" rx="19.0" fill="#d3f0e6"/>
+      <text x="745.0" y="991.5" class="im-concept-label" fill="#0f5e59">Sister separation</text>
+    </g>
+    <g class="im-node" data-id="molecule-g1-exit" data-kind="concept" data-label="Mitotic exit (G1)" data-chapter="6" data-tip="Chromosome decondensation, nuclear-envelope reformation, and cytokinesis locked in by low CDK1 and active FZR1.">
+      <rect x="940.0" y="968.0" width="148" height="38" rx="19.0" fill="#d3f0e6"/>
+      <text x="1014.0" y="991.5" class="im-concept-label" fill="#0f5e59">Mitotic exit (G1)</text>
+    </g>
+  </g>
+</svg>

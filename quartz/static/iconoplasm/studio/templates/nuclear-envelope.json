@@ -525,12 +525,12 @@
         "type": "gene_blot",
         "symbol": "PCNA",
         "canonical_url": "https://iconoplasm.brinedew.bio/blot/PCNA.webp",
-        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PCNA-72d287eb393bfdf94ab80602494b6536.webp",
-        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PCNA-72d287eb393bfdf94ab80602494b6536.webp",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/91/91c60b7441d104bd06055497242043a3a6b261ef8e6d4b279148117e8d5c0d87/small.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PCNA-f9bd3f3f259076efaecbed52100c4140.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PCNA-f9bd3f3f259076efaecbed52100c4140.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/11/11dea1ec4054190e13de4008352a1dda004e70af42b0a68805e6d9f142453206/small.webp",
         "width": 768,
         "height": 1024,
-        "blot_fingerprint": "72d287eb393bfdf94ab80602494b6536",
+        "blot_fingerprint": "f9bd3f3f259076efaecbed52100c4140",
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }

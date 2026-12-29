@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1160" role="img" aria-label="G2–M Transition" data-title="G2–M Transition" data-max-chapter="6">
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .im-col-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:12px;font-weight:700}
+    .im-gene-label{font-size:13.5px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
+  </style>
+  <defs>
+    <marker id="im-arr-26507d" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#26507d"/></marker>
+    <marker id="im-bar-26507d" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#26507d" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-b4651e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#b4651e"/></marker>
+    <marker id="im-bar-b4651e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b4651e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="164.0" y="82.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="376.0" y="82.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="564.0" y="82.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="734.0" y="82.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="904.0" y="82.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="164.0" y="336.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="376.0" y="336.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="564.0" y="336.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="734.0" y="336.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="904.0" y="336.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="46.0" y="642.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="206.0" y="642.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="376.0" y="642.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="564.0" y="642.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="734.0" y="642.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="46.0" y="944.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="206.0" y="944.0" width="105" height="140" rx="3"/></clipPath>
+    <clipPath id="im-clip-17"><rect x="376.0" y="944.0" width="105" height="140" rx="3"/></clipPath>
+  </defs>
+  <g class="im-bg-layer">
+    <rect x="14" y="14" width="502" height="1132" rx="12" fill="#f3f7fd"/>
+    <text x="265" y="37" class="im-col-label" fill="#235387" text-anchor="middle">HOLD IN G2</text>
+    <rect x="530" y="14" width="516" height="1132" rx="12" fill="#fdf8f0"/>
+    <text x="788" y="37" class="im-col-label" fill="#a85a14" text-anchor="middle">COMMIT TO MITOSIS</text>
+  </g>
+  <g class="im-terr-layer">
+    <rect x="28" y="54" width="474" height="198" rx="10" fill="#e4eefb"/>
+    <text x="40" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">Cytoplasmic lock</text>
+    <rect x="544" y="54" width="488" height="198" rx="10" fill="#f8ecd7"/>
+    <text data-label-override="true" x="1020" y="71" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Centrosome fuse</text>
+    <rect x="28" y="304" width="474" height="214" rx="10" fill="#e4eefb"/>
+    <text x="40" y="321" class="im-terr-label" fill="#1e4976" text-anchor="start">Nuclear lock</text>
+    <rect x="544" y="304" width="488" height="214" rx="10" fill="#f8ecd7"/>
+    <text data-label-override="true" x="556" y="321" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Entry primers</text>
+    <rect x="28" y="546" width="474" height="266" rx="10" fill="#e4eefb"/>
+    <text x="40" y="563" class="im-terr-label" fill="#1e4976" text-anchor="start">Fast DNA checkpoint</text>
+    <rect x="544" y="546" width="488" height="578" rx="10" fill="#f8ecd7"/>
+    <text data-label-override="true" x="1020" y="563" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Mitotic switch</text>
+    <rect x="28" y="842" width="474" height="282" rx="10" fill="#e4eefb"/>
+    <text x="40" y="859" class="im-terr-label" fill="#1e4976" text-anchor="start">Sustained arrest</text>
+  </g>
+  <g class="im-divider-layer">
+    <line x1="14" y1="262" x2="1046" y2="262" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <line x1="14" y1="266" x2="1046" y2="266" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+  </g>
+  <g class="im-edge-layer">
+    <text x="28" y="256" class="im-comp-label" text-anchor="start">CYTOPLASM &amp; CENTROSOME</text>
+    <text x="28" y="280" class="im-comp-label" text-anchor="start">NUCLEUS</text>
+    <g class="im-edge" data-from="CCNB1" data-to="CDK1" data-kind="activate" data-tip="Stockpiled CCNB1 binds CDK1 across G2 to form the dormant mitotic kinase complex.">
+      <path class="im-edge-hit" d="M 663.8 482 L 663.8 517 Q 663.8 547 693.8 547 L 756.5 547 Q 786.5 547 786.5 577 L 786.5 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 663.8 482 L 663.8 517 Q 663.8 547 693.8 547 L 756.5 547 Q 786.5 547 786.5 577 L 786.5 636" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="WEE1" data-to="CDK1" data-kind="inhibit" data-tip="WEE1 phosphorylates CDK1 on Tyr15 inside its ATP pocket, locking stockpiled CCNB1–CDK1 silent.">
+      <path class="im-edge-hit" d="M 475.8 482 L 475.8 537 Q 475.8 567 505.8 567 L 727.1 567 Q 757.1 567 757.1 597 L 757.1 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 475.8 482 L 475.8 537 Q 475.8 567 505.8 567 L 727.1 567 Q 757.1 567 757.1 597 L 757.1 636" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="PKMYT1" data-to="CDK1" data-kind="inhibit" data-tip="Cytoplasmic PKMYT1 places inhibitory Thr14 and Tyr15 phosphates on CDK1 to prevent premature firing.">
+      <path class="im-edge-hit" d="M 475.8 228 L 475.8 238.2 Q 475.8 250 487.6 250 L 671.5 250 Q 701.5 250 701.5 280 L 701.5 507 Q 701.5 537 731.5 537 L 771.2 537 Q 801.2 537 801.2 567 L 801.2 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 475.8 228 L 475.8 238.2 Q 475.8 250 487.6 250 L 671.5 250 Q 701.5 250 701.5 280 L 701.5 507 Q 701.5 537 731.5 537 L 771.2 537 Q 801.2 537 801.2 567 L 801.2 636" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CDC25B" data-to="CDK1" data-kind="activate" data-tip="CDC25B removes inhibitory phosphates from an initial pool of CDK1 to spark the positive-feedback loop.">
+      <path class="im-edge-hit" d="M 832.7 482 L 832.7 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 832.7 482 L 832.7 636" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CDC25C" data-to="CDK1" data-kind="activate" data-tip="CDC25C strips inhibitory Thr14/Tyr15 phosphates off CDK1 to unleash full mitotic activity.">
+      <path class="im-edge-hit" d="M 675 712 L 728 712" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 675 712 L 728 712" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CDK1" data-to="CDC25C" data-kind="activate" data-tip="Active CDK1 phosphorylates and hyper-activates CDC25C in a self-amplifying positive-feedback loop.">
+      <path class="im-edge-hit" d="M 739.3 788 L 739.3 806 Q 739.3 836 709.3 836 L 693.8 836 Q 663.8 836 663.8 806 L 663.8 788" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 739.3 788 L 739.3 806 Q 739.3 836 709.3 836 L 693.8 836 Q 663.8 836 663.8 806 L 663.8 788" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CDK1" data-to="WEE1" data-kind="inhibit" data-tip="Active CDK1 phosphorylates WEE1 to inhibit and prime it for destruction (double-negative feedback).">
+      <path class="im-edge-hit" d="M 771.8 636 L 771.8 587 Q 771.8 557 741.8 557 L 546 557 Q 516 557 516 527 L 516 482.1 Q 516 464.8 498.7 464.8 L 487 464.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 771.8 636 L 771.8 587 Q 771.8 557 741.8 557 L 546 557 Q 516 557 516 527 L 516 482.1 Q 516 464.8 498.7 464.8 L 487 464.8" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CDK1" data-to="molecule-mitotic-entry" data-kind="activate" data-tip="Explosive CDK1 activation phosphorylates hundreds of substrates to launch nuclear breakdown and condensation.">
+      <path class="im-edge-hit" d="M 835 788 L 835 990" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 835 788 L 835 990" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="PPP2CA" data-to="WEE1" data-kind="activate" data-tip="PPP2CA strips CDK1 phosphates off WEE1, keeping the nuclear lock active against small CDK1 fluctuations.">
+      <path class="im-edge-hit" d="M 275 210.8 L 285.2 210.8 Q 315.2 210.8 335.2 233.2 L 364.4 265.9 Q 384.4 288.3 384.4 318.3 L 384.4 330" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 275 210.8 L 285.2 210.8 Q 315.2 210.8 335.2 233.2 L 364.4 265.9 Q 384.4 288.3 384.4 318.3 L 384.4 330" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="PPP2CA" data-to="CDC25C" data-kind="inhibit" data-tip="PPP2CA dephosphorylates CDC25C to hold the positive-feedback phosphatase inactive until CDK1 overwhelms it.">
+      <path class="im-edge-hit" d="M 263.8 228 L 263.8 253.2 Q 263.8 279 289.6 279 L 291.7 279 Q 317.5 279 317.5 304.8 L 317.5 567 Q 317.5 597 347.5 597 L 515 597 Q 542 597 542 624 L 542 648.9 Q 542 653.2 546.3 653.2 L 558 653.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 263.8 228 L 263.8 253.2 Q 263.8 279 289.6 279 L 291.7 279 Q 317.5 279 317.5 304.8 L 317.5 567 Q 317.5 597 347.5 597 L 515 597 Q 542 597 542 624 L 542 648.9 Q 542 653.2 546.3 653.2 L 558 653.2" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CCNA2" data-to="BORA" data-kind="activate" data-tip="Late-S/G2 CCNA2 complexes phosphorylate BORA to trigger centrosomal PLK1 activation.">
+      <path class="im-edge-hit" d="M 932.3 330 L 932.3 228" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 932.3 330 L 932.3 228" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CCNA2" data-to="CDK1" data-kind="activate" data-tip="CCNA2 pairs with CDK1/2 in G2 to initiate early mitotic phosphorylation before CCNB1–CDK1 surges.">
+      <path class="im-edge-hit" d="M 909.3 482 L 909.3 492.2 Q 909.3 514 905 535.4 L 886.5 628.8 Q 881.6 653.2 856.7 653.2 L 845 653.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 909.3 482 L 909.3 492.2 Q 909.3 514 905 535.4 L 886.5 628.8 Q 881.6 653.2 856.7 653.2 L 845 653.2" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="AURKA" data-to="PLK1" data-kind="activate" data-tip="AURKA phosphorylates the activation loop of BORA-bound PLK1 to switch on the mitotic trigger kinase.">
+      <path class="im-edge-hit" d="M 675 152 L 728 152" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 675 152 L 728 152" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="BORA" data-to="PLK1" data-kind="activate" data-tip="BORA binds PLK1 and relieves autoinhibition so AURKA can reach PLK1's activation loop.">
+      <path class="im-edge-hit" d="M 898 152 L 845 152" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 898 152 L 845 152" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="PLK1" data-to="CDC25B" data-kind="activate" data-tip="Active PLK1 stimulates CDC25B to kick-start the first burst of CDK1 dephosphorylation.">
+      <path class="im-edge-hit" d="M 832.7 228 L 832.7 330" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 832.7 228 L 832.7 330" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="PLK1" data-to="CDC25C" data-kind="activate" data-tip="PLK1 phosphorylates CDC25C to drive nuclear accumulation and boost CDK1 activation.">
+      <path class="im-edge-hit" d="M 755 228 L 755 254 Q 755 284 725 284 L 556 284 Q 526 284 526 314 L 526 557 Q 526 587 556 587 L 630.6 587 Q 660.6 587 660.6 617 L 660.6 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 525.6 560.2 L 528.5 573.8" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 708.5 284 L 694.5 284" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 526 544.6 L 526 558.6" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 755 228 L 755 254 Q 755 284 725 284 L 556 284 Q 526 284 526 314 L 526 557 Q 526 587 556 587 L 630.6 587 Q 660.6 587 660.6 617 L 660.6 636" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="PLK1" data-to="WEE1" data-kind="inhibit" data-tip="PLK1 phosphorylates CDK1-primed WEE1 to create a degradation tag that clears the nuclear lock.">
+      <path class="im-edge-hit" d="M 739.3 228 L 739.3 244 Q 739.3 274 709.3 274 L 502.6 274 Q 472.6 274 472.6 304 L 472.6 330" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 708.1 274 L 694.1 274" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 739.3 228 L 739.3 244 Q 739.3 274 709.3 274 L 502.6 274 Q 472.6 274 472.6 304 L 472.6 330" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-stalled-forks" data-to="ATR" data-kind="activate" data-tip="Exposed single-stranded DNA at unfinished forks recruits and activates ATR.">
+      <path class="im-edge-hit" d="M 98.8 612 L 98.8 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 98.8 612 L 98.8 636" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="ATR" data-to="CHEK1" data-kind="activate" data-tip="ATR phosphorylates and activates CHEK1 to enforce immediate G2 arrest until replication finishes.">
+      <path class="im-edge-hit" d="M 157 712 L 200 712" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 157 712 L 200 712" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CHEK1" data-to="WEE1" data-kind="activate" data-tip="CHEK1 phosphorylates and stabilizes WEE1, strengthening the inhibitory phosphate clamp on CDK1.">
+      <path class="im-edge-hit" d="M 287.9 636 L 287.9 625.8 Q 287.9 595.8 311.6 577.5 L 357.6 542 Q 381.3 523.7 381.3 493.7 L 381.3 482" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 312.3 577 L 323.4 568.4" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 287.9 636 L 287.9 625.8 Q 287.9 595.8 311.6 577.5 L 357.6 542 Q 381.3 523.7 381.3 493.7 L 381.3 482" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CHEK1" data-to="CDC25C" data-kind="inhibit" data-tip="CHEK1 phosphorylates CDC25C to create a cytoplasmic trapping site that keeps it away from nuclear CDK1.">
+      <path class="im-edge-hit" d="M 302.6 636 L 302.6 625.8 Q 302.6 604 324.4 604 L 470 604 Q 500 604 506.9 633.2 L 509.4 643.6 Q 516.3 672.8 546.3 672.8 L 558 672.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 302.6 636 L 302.6 625.8 Q 302.6 604 324.4 604 L 470 604 Q 500 604 506.9 633.2 L 509.4 643.6 Q 516.3 672.8 546.3 672.8 L 558 672.8" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-dna-breaks" data-to="ATM" data-kind="activate" data-tip="Double-strand breaks recruit and activate ATM immediately in G2.">
+      <path class="im-edge-hit" d="M 98.8 912 L 98.8 938" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 98.8 912 L 98.8 938" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="ATM" data-to="CHEK2" data-kind="activate" data-tip="ATM phosphorylates and activates CHEK2 to halt mitotic entry within minutes.">
+      <path class="im-edge-hit" d="M 157 955.2 L 167.2 955.2 Q 174.8 955.2 174.8 947.6 L 174.8 896 Q 174.8 866 204.8 866 L 351.3 866 Q 381.3 866 381.3 836 L 381.3 788" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 157 955.2 L 167.2 955.2 Q 174.8 955.2 174.8 947.6 L 174.8 896 Q 174.8 866 204.8 866 L 351.3 866 Q 381.3 866 381.3 836 L 381.3 788" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CHEK2" data-to="CDC25C" data-kind="inhibit" data-tip="CHEK2 phosphorylates CDC25C to sequester it out of the nucleus and silence CDK1 activation.">
+      <path class="im-edge-hit" d="M 487 712 L 558 712" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 487 712 L 558 712" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="ATM" data-to="TP53" data-kind="activate" data-tip="ATM phosphorylates TP53 directly, disrupting MDM2 binding so TP53 accumulates immediately.">
+      <path class="im-edge-hit" d="M 157 1014 L 200 1014" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 157 1014 L 200 1014" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CHEK1" data-to="TP53" data-kind="activate" data-tip="CHEK1 phosphorylates TP53 under persistent replication stress to engage sustained arrest.">
+      <path class="im-edge-hit" d="M 212.3 788 L 212.3 938" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 212.3 859 L 212.3 873" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 212.3 788 L 212.3 938" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CHEK2" data-to="TP53" data-kind="activate" data-tip="CHEK2 reinforces TP53 phosphorylation to block MDM2-mediated ubiquitination.">
+      <path class="im-edge-hit" d="M 397 788 L 397 846 Q 397 876 367 876 L 332.6 876 Q 302.6 876 302.6 906 L 302.6 938" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 397 788 L 397 846 Q 397 876 367 876 L 332.6 876 Q 302.6 876 302.6 906 L 302.6 938" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Stabilized TP53 transcribes CDKN1A (p21) to lock down prolonged G2 arrest during repair.">
+      <path class="im-edge-hit" d="M 200 955.2 L 189.8 955.2 Q 184.8 955.2 184.8 950.2 L 184.8 853 Q 184.8 823 154.8 823 L 52 823 Q 22 823 22 793 L 22 494.8 Q 22 464.8 52 464.8 L 158 464.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 184.8 878.4 L 184.8 864.4" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 200 955.2 L 189.8 955.2 Q 184.8 955.2 184.8 950.2 L 184.8 853 Q 184.8 823 154.8 823 L 52 823 Q 22 823 22 793 L 22 494.8 Q 22 464.8 52 464.8 L 158 464.8" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="CDKN1A" data-to="CDK1" data-kind="inhibit" data-tip="CDKN1A binds and clamps CDK1 complexes shut, preventing mitotic entry for hours or days.">
+      <path class="im-edge-hit" d="M 263.8 482 L 263.8 547 Q 263.8 577 293.8 577 L 712.4 577 Q 742.4 577 742.4 607 L 742.4 636" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 311.6 577 L 325.6 577" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 524.4 577 L 538.4 577" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 305.2 577 L 319.2 577" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 263.8 482 L 263.8 547 Q 263.8 577 293.8 577 L 712.4 577 Q 742.4 577 742.4 607 L 742.4 636" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="TP53" data-to="MDM2" data-kind="activate" data-tip="TP53 transcribes fresh MDM2 in a delayed negative-feedback loop that resets arrest once breaks are repaired.">
+      <path class="im-edge-hit" d="M 317 1014 L 370 1014" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 317 1014 L 370 1014" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="MDM2" data-to="TP53" data-kind="inhibit" data-tip="Constitutive MDM2 ubiquitinates TP53 for proteasomal degradation, holding unstressed baseline near zero.">
+      <path class="im-edge-hit" d="M 381.3 1090 L 381.3 1108 Q 381.3 1138 351.3 1138 L 335.8 1138 Q 305.8 1138 305.8 1108 L 305.8 1090" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 381.3 1090 L 381.3 1108 Q 381.3 1138 351.3 1138 L 335.8 1138 Q 305.8 1138 305.8 1108 L 305.8 1090" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+    </g>
+  </g>
+  <g class="im-node-layer">
+    <g class="im-node" data-id="PPP2CA" data-kind="gene" data-label="PPP2CA" data-tone-color="#1e4976" data-chapter="3" data-tip="PPP2CA: Core PP2A phosphatase that strips CDK1 phosphates off WEE1 and CDC25C to keep mitotic noise from firing the switch.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/a7/a79c74dfb71532e23504f44632caa2c2c74e29f702f48fc5717a75a39e21b922/small.webp" x="164.0" y="82.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="PPP2CA"/>
+      </g>
+      <text x="216.5" y="237.5" class="im-gene-label">PPP2CA</text>
+    </g>
+    <g class="im-node" data-id="PKMYT1" data-kind="gene" data-label="PKMYT1" data-tone-color="#1e4976" data-chapter="2" data-tip="PKMYT1: ER/Golgi-tethered kinase that parks inhibitory Thr14 and Tyr15 phosphates inside cytoplasmic CDK1's ATP pocket.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/27/271c542db7de570a679425c07283d085baa9ae71b2cf6c796c29ee9ddcce08e5/small.webp" x="376.0" y="82.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="PKMYT1"/>
+      </g>
+      <text x="428.5" y="237.5" class="im-gene-label">PKMYT1</text>
+    </g>
+    <g class="im-node" data-id="AURKA" data-kind="gene" data-label="AURKA" data-tone-color="#8a4b0f" data-chapter="4" data-tip="AURKA: Centrosomal mitotic kinase that phosphorylates BORA-exposed PLK1 to ignite the G2/M trigger cascade.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/25/25290a36abeeec58b41ccf206f4887f7970e3cba0f001df9aabdd1f43e67f17d/small.webp" x="564.0" y="82.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="AURKA"/>
+      </g>
+      <text x="616.5" y="237.5" class="im-gene-label">AURKA</text>
+    </g>
+    <g class="im-node" data-id="PLK1" data-kind="gene" data-label="PLK1" data-tone-color="#8a4b0f" data-chapter="4" data-tip="PLK1: Polo-like kinase 1 that activates CDC25B and CDC25C while marking WEE1 for proteasomal destruction.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b5/b5471d97e1068661a59cc97c3268a6094ca4de354574a8d6a0ad0eb4ebbb037c/small.webp" x="734.0" y="82.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="PLK1"/>
+      </g>
+      <text x="786.5" y="237.5" class="im-gene-label">PLK1</text>
+    </g>
+    <g class="im-node" data-id="BORA" data-kind="gene" data-label="BORA" data-tone-color="#8a4b0f" data-chapter="4" data-tip="BORA: G2 cofactor phosphorylated by CCNA2-CDK complexes that unfolds PLK1's activation loop for AURKA.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/12/1237a89be8a1ab0924649b1ea6c8e16a2bdf98a41e56b97c5865b69096130576/small.webp" x="904.0" y="82.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="BORA"/>
+      </g>
+      <text x="956.5" y="237.5" class="im-gene-label">BORA</text>
+    </g>
+    <g class="im-node" data-id="CDKN1A" data-kind="gene" data-label="CDKN1A" data-tone-color="#1e4976" data-chapter="6" data-tip="CDKN1A: TP53-induced stoichiometric inhibitor (p21) that clamps CDK1 complexes shut during sustained G2 DNA-damage arrest.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp" x="164.0" y="336.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="CDKN1A"/>
+      </g>
+      <text x="216.5" y="491.5" class="im-gene-label">CDKN1A</text>
+    </g>
+    <g class="im-node" data-id="WEE1" data-kind="gene" data-label="WEE1" data-tone-color="#1e4976" data-chapter="2" data-tip="WEE1: Nuclear Tyr15 inhibitory kinase holding stockpiled CCNB1–CDK1 silent until PLK1 and CDK1 overwhelm and destroy it.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/90/902c27126682460def82f70bce61e14655b2965820a48dd12242d1c8362fc12e/small.webp" x="376.0" y="336.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="WEE1"/>
+      </g>
+      <text x="428.5" y="491.5" class="im-gene-label">WEE1</text>
+    </g>
+    <g class="im-node" data-id="CCNB1" data-kind="gene" data-label="CCNB1" data-tone-color="#8a4b0f" data-chapter="2" data-tip="CCNB1: Mitotic cyclin stockpiled throughout G2 to assemble an inactive reservoir of CCNB1–CDK1 ready to snap ON.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/55/55523749e871f0e1a9c4da894dc05c4649b2af6700500c97f297b9d538b229bb/small.webp" x="564.0" y="336.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="CCNB1"/>
+      </g>
+      <text x="616.5" y="491.5" class="im-gene-label">CCNB1</text>
+    </g>
+    <g class="im-node" data-id="CDC25B" data-kind="gene" data-label="CDC25B" data-tone-color="#8a4b0f" data-chapter="3" data-tip="CDC25B: Initial trigger phosphatase activated by PLK1 to spark the first wave of CCNB1–CDK1 activation.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/30/301ce1a8f6b244d009f7695ba0495ef5a48b0baf2cb070330df5f83ddc525364/small.webp" x="734.0" y="336.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="CDC25B"/>
+      </g>
+      <text x="786.5" y="491.5" class="im-gene-label">CDC25B</text>
+    </g>
+    <g class="im-node" data-id="CCNA2" data-kind="gene" data-label="CCNA2" data-tone-color="#8a4b0f" data-chapter="4" data-tip="CCNA2: Late-S/G2 cyclin that primes BORA and sparks early mitotic progression before CCNB1–CDK1 explodes.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/e4/e4550f00486e463b23cee466ac9c57ddda973faaa46bf0d46990c2da069b0caf/small.webp" x="904.0" y="336.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="CCNA2"/>
+      </g>
+      <text x="956.5" y="491.5" class="im-gene-label">CCNA2</text>
+    </g>
+    <g class="im-node" data-id="molecule-stalled-forks" data-kind="concept" data-label="Stalled forks" data-chapter="5" data-tip="Exposed single-stranded DNA at stalled replication forks signaling incomplete S phase to ATR.">
+      <rect x="42.0" y="574.0" width="114" height="32" rx="16.0" fill="#d9e7f8"/>
+      <text x="99.0" y="594.5" class="im-concept-label" fill="#1e4976">Stalled forks</text>
+    </g>
+    <g class="im-node" data-id="ATR" data-kind="gene" data-label="ATR" data-tone-color="#1e4976" data-chapter="5" data-tip="ATR: Replication-stress sensor kinase recruited to single-stranded DNA to activate CHEK1 and block premature mitosis.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/70/70eec69a713b5669797735e0026e5cad886035cf13de1042d41aef146773cce5/small.webp" x="46.0" y="642.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="ATR"/>
+      </g>
+      <text x="98.5" y="797.5" class="im-gene-label">ATR</text>
+    </g>
+    <g class="im-node" data-id="CHEK1" data-kind="gene" data-label="CHEK1" data-tone-color="#1e4976" data-chapter="5" data-tip="CHEK1: Fast G2 checkpoint kinase that boosts WEE1, inhibits CDC25C via cytoplasmic trapping, and stabilizes TP53.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/25/250150d6a5c7ad23c719e948be92aaffa0ac05e51b8510725f9e178d5f8ea58d/small.webp" x="206.0" y="642.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="CHEK1"/>
+      </g>
+      <text x="258.5" y="797.5" class="im-gene-label">CHEK1</text>
+    </g>
+    <g class="im-node" data-id="CHEK2" data-kind="gene" data-label="CHEK2" data-tone-color="#1e4976" data-chapter="5" data-tip="CHEK2: ATM-driven checkpoint kinase that phosphorylates CDC25C to block nuclear entry and reinforces TP53 stabilization.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/33/33c4203cf9fa8a117892cefa100f6a35e32f01b4f6968218c5bbbce86db1599e/small.webp" x="376.0" y="642.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="CHEK2"/>
+      </g>
+      <text x="428.5" y="797.5" class="im-gene-label">CHEK2</text>
+    </g>
+    <g class="im-node" data-id="CDC25C" data-kind="gene" data-label="CDC25C" data-tone-color="#8a4b0f" data-chapter="3" data-tip="CDC25C: Positive-feedback phosphatase that strips Thr14/Tyr15 phosphates off CDK1 and is activated in return by CDK1 and PLK1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b6/b6589f41ce507a0f3efe4399aeb9e6ed61811348b69d9ef389f7902b781112a9/small.webp" x="564.0" y="642.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="CDC25C"/>
+      </g>
+      <text x="616.5" y="797.5" class="im-gene-label">CDC25C</text>
+    </g>
+    <g class="im-node" data-id="CDK1" data-kind="gene" data-label="CDK1" data-tone-color="#8a4b0f" data-chapter="2" data-tip="CDK1: Master mitotic kinase locked OFF by WEE1/PKMYT1 until CDC25C and double feedback snap it irreversibly ON.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/7e/7ecfef5abe5f38ebd8e3ead821e49c71bcbf83d2fbc547adc89a90b5200091b3/small.webp" x="734.0" y="642.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="CDK1"/>
+      </g>
+      <text x="786.5" y="797.5" class="im-gene-label">CDK1</text>
+    </g>
+    <g class="im-node" data-id="molecule-dna-breaks" data-kind="concept" data-label="DNA breaks" data-chapter="5" data-tip="Double-strand chromosome breaks in G2 that must be repaired before nuclear-envelope breakdown.">
+      <rect x="42.0" y="874.0" width="114" height="32" rx="16.0" fill="#d9e7f8"/>
+      <text x="99.0" y="894.5" class="im-concept-label" fill="#1e4976">DNA breaks</text>
+    </g>
+    <g class="im-node" data-id="ATM" data-kind="gene" data-label="ATM" data-tone-color="#1e4976" data-chapter="5" data-tip="ATM: Double-strand break sensor kinase that fires fast CHEK2 arrest and stabilizes TP53 for durable G2 pause.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp" x="46.0" y="944.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="ATM"/>
+      </g>
+      <text x="98.5" y="1099.5" class="im-gene-label">ATM</text>
+    </g>
+    <g class="im-node" data-id="TP53" data-kind="gene" data-label="TP53" data-tone-color="#1e4976" data-chapter="6" data-tip="TP53: Damage-stabilized transcription factor that induces CDKN1A for durable arrest and MDM2 for post-repair reset.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp" x="206.0" y="944.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="TP53"/>
+      </g>
+      <text x="258.5" y="1099.5" class="im-gene-label">TP53</text>
+    </g>
+    <g class="im-node" data-id="MDM2" data-kind="gene" data-label="MDM2" data-tone-color="#1e4976" data-chapter="6" data-tip="MDM2: Constitutive E3 ubiquitin ligase holding TP53 near zero at rest and induced by TP53 in a delayed negative-feedback loop.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/17/17261c1eb33faae3f7e38ea714c59a06272fb584fa7b08ea8e647cf5ac538d86/small.webp" x="376.0" y="944.0" width="105" height="140" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="MDM2"/>
+      </g>
+      <text x="428.5" y="1099.5" class="im-gene-label">MDM2</text>
+    </g>
+    <g class="im-node" data-id="molecule-mitotic-entry" data-kind="concept" data-label="Mitotic entry" data-chapter="2" data-tip="Rapid nuclear-envelope breakdown, chromosome condensation, and bipolar spindle assembly triggered by active CDK1.">
+      <rect x="720.0" y="996.0" width="134" height="36" rx="18.0" fill="#f3e2c3"/>
+      <text x="787.0" y="1018.5" class="im-concept-label" fill="#8a4b0f">Mitotic entry</text>
+    </g>
+  </g>
+</svg>

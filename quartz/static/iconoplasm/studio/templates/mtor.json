@@ -2,8 +2,8 @@
   "schema_version": 5,
   "id": "mtor",
   "title": "mTOR Signaling",
-  "width": 1040,
-  "height": 1310,
+  "width": 1200,
+  "height": 1380,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -22,11 +22,11 @@
       "label": "PROLIFERATION DRIVE",
       "x": 14,
       "y": 14,
-      "width": 506,
-      "height": 1282,
+      "width": 610,
+      "height": 1352,
       "color": "#a85a14",
       "fill": "#fdf8f0",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -34,13 +34,14 @@
       "type": "compartment",
       "shape": "faction",
       "label": "TUMOR SUPPRESSION",
-      "x": 534,
+      "x": 688,
       "y": 14,
-      "width": 492,
-      "height": 1282,
+      "width": 498,
+      "height": 1352,
       "color": "#235387",
       "fill": "#f3f7fd",
-      "label_align": "center"
+      "label_align": "center",
+      "label_override": false
     },
     {
       "id": "comp-terr-3",
@@ -48,9 +49,9 @@
       "shape": "faction",
       "label": "Nutrient input",
       "x": 28,
-      "y": 40,
-      "width": 144,
-      "height": 248,
+      "y": 52,
+      "width": 142,
+      "height": 254,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "left",
@@ -61,10 +62,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Growth input",
-      "x": 184,
-      "y": 40,
-      "width": 322,
-      "height": 248,
+      "x": 180,
+      "y": 52,
+      "width": 430,
+      "height": 254,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "left",
@@ -75,14 +76,14 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Stress input",
-      "x": 548,
-      "y": 40,
-      "width": 464,
-      "height": 248,
+      "x": 702,
+      "y": 52,
+      "width": 470,
+      "height": 254,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
-      "label_override": false
+      "label_override": true
     },
     {
       "id": "comp-terr-6",
@@ -90,9 +91,9 @@
       "shape": "faction",
       "label": "Growth integrator",
       "x": 28,
-      "y": 324,
-      "width": 478,
-      "height": 198,
+      "y": 332,
+      "width": 582,
+      "height": 224,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "center",
@@ -103,14 +104,14 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Clamp",
-      "x": 548,
-      "y": 324,
-      "width": 464,
-      "height": 198,
+      "x": 702,
+      "y": 332,
+      "width": 470,
+      "height": 224,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-terr-8",
@@ -118,9 +119,9 @@
       "shape": "faction",
       "label": "Biomass arm",
       "x": 28,
-      "y": 560,
-      "width": 478,
-      "height": 254,
+      "y": 592,
+      "width": 582,
+      "height": 274,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "left",
@@ -130,15 +131,15 @@
       "id": "comp-terr-9",
       "type": "compartment",
       "shape": "faction",
-      "label": "Recycling arm",
-      "x": 548,
-      "y": 560,
-      "width": 464,
-      "height": 254,
+      "label": "Recycling & survival",
+      "x": 702,
+      "y": 592,
+      "width": 470,
+      "height": 274,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "center",
+      "label_override": true
     },
     {
       "id": "comp-terr-10",
@@ -146,9 +147,9 @@
       "shape": "faction",
       "label": "Cycle entry",
       "x": 28,
-      "y": 860,
-      "width": 478,
-      "height": 408,
+      "y": 918,
+      "width": 582,
+      "height": 432,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "left",
@@ -159,10 +160,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Arrest lock",
-      "x": 548,
-      "y": 860,
-      "width": 464,
-      "height": 408,
+      "x": 702,
+      "y": 918,
+      "width": 470,
+      "height": 432,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
@@ -174,8 +175,8 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 833,
-      "width": 1012,
+      "y": 886,
+      "width": 1172,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -187,7 +188,7 @@
       "type": "text",
       "text": "CYTOPLASM",
       "x": 28,
-      "y": 822,
+      "y": 874,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -203,7 +204,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 845,
+      "y": 899,
       "width": 220,
       "height": 28,
       "font_size": 11,
@@ -219,10 +220,10 @@
       "type": "gene",
       "symbol": "RRAGA",
       "label": "RRAGA",
-      "x": 51,
-      "y": 140,
-      "width": 99,
-      "height": 132,
+      "x": 50,
+      "y": 152,
+      "width": 102,
+      "height": 136,
       "step": 2,
       "note": "Lysosomal Rag GTPase that loads GTP upon amino acid sufficiency to capture RPTOR at the organelle surface.",
       "asset": {
@@ -244,10 +245,10 @@
       "type": "gene",
       "symbol": "PIK3CA",
       "label": "PIK3CA",
-      "x": 213,
-      "y": 140,
-      "width": 99,
-      "height": 132,
+      "x": 196,
+      "y": 152,
+      "width": 102,
+      "height": 136,
       "step": 3,
       "note": "Catalytic lipid kinase that phosphorylates PIP2 into PIP3 at the plasma membrane when systemic growth cues arrive.",
       "asset": {
@@ -265,16 +266,41 @@
       }
     },
     {
+      "id": "gene-pdpk1",
+      "type": "gene",
+      "symbol": "PDPK1",
+      "label": "PDPK1",
+      "x": 346,
+      "y": 152,
+      "width": 102,
+      "height": 136,
+      "step": 6,
+      "note": "PIP3-recruited kinase that phosphorylates AKT1's activation loop at the plasma membrane to license growth and survival signaling.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PDPK1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PDPK1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PDPK1-8d21bdf212873988101629edac65ac27.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PDPK1-8d21bdf212873988101629edac65ac27.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/39/398d1836b8959002d155ef619837bda6bb8cd2c06b066f9d7c106c8e4b62c51f/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "8d21bdf212873988101629edac65ac27",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-akt1",
       "type": "gene",
       "symbol": "AKT1",
       "label": "AKT1",
-      "x": 381,
-      "y": 140,
-      "width": 99,
-      "height": 132,
+      "x": 494,
+      "y": 152,
+      "width": 102,
+      "height": 136,
       "step": 3,
-      "note": "PIP3-recruited growth and survival kinase that phosphorylates and evicts TSC2 from the lysosomal membrane.",
+      "note": "PIP3-recruited growth and survival kinase activated by PDPK1 and RICTOR-MTOR to evict TSC2 and suppress BAD and FOXO1.",
       "asset": {
         "type": "gene_blot",
         "symbol": "AKT1",
@@ -294,10 +320,10 @@
       "type": "gene",
       "symbol": "PTEN",
       "label": "PTEN",
-      "x": 597,
-      "y": 84,
-      "width": 99,
-      "height": 132,
+      "x": 718,
+      "y": 152,
+      "width": 102,
+      "height": 136,
       "step": 3,
       "note": "Constitutive tumor-suppressive lipid phosphatase that strips PIP3 back to PIP2 to filter receptor noise and prevent malignancy.",
       "asset": {
@@ -319,10 +345,10 @@
       "type": "gene",
       "symbol": "PRKAA1",
       "label": "PRKAA1",
-      "x": 877,
-      "y": 140,
-      "width": 99,
-      "height": 132,
+      "x": 1044,
+      "y": 152,
+      "width": 102,
+      "height": 136,
       "step": 3,
       "note": "AMPK catalytic energy sensor that activates TSC2, directly silences RPTOR, and phosphorylates ULK1 to initiate autophagy.",
       "asset": {
@@ -344,10 +370,10 @@
       "type": "gene",
       "symbol": "RPTOR",
       "label": "RPTOR",
-      "x": 51,
-      "y": 358,
-      "width": 99,
-      "height": 132,
+      "x": 48,
+      "y": 398,
+      "width": 102,
+      "height": 136,
       "step": 2,
       "note": "Scaffold subunit docking MTOR onto lysosomal RRAGA while serving as PRKAA1's direct energy-stress bypass brake.",
       "asset": {
@@ -369,12 +395,12 @@
       "type": "gene",
       "symbol": "MTOR",
       "label": "MTOR",
-      "x": 213,
-      "y": 358,
-      "width": 99,
-      "height": 132,
+      "x": 196,
+      "y": 398,
+      "width": 102,
+      "height": 136,
       "step": 2,
-      "note": "Central coincidence-gated kinase setting the pace of biomass synthesis and somatic replication while suppressing recycling.",
+      "note": "Central coincidence-gated kinase pairing with RPTOR for growth synthesis and with RICTOR to complete AKT1 activation.",
       "asset": {
         "type": "gene_blot",
         "symbol": "MTOR",
@@ -394,10 +420,10 @@
       "type": "gene",
       "symbol": "RHEB",
       "label": "RHEB",
-      "x": 381,
-      "y": 358,
-      "width": 99,
-      "height": 132,
+      "x": 346,
+      "y": 398,
+      "width": 102,
+      "height": 136,
       "step": 2,
       "note": "Lysosome-tethered small GTPase that allosterically opens MTOR's kinase domain when bound to GTP.",
       "asset": {
@@ -415,14 +441,39 @@
       }
     },
     {
+      "id": "gene-rictor",
+      "type": "gene",
+      "symbol": "RICTOR",
+      "label": "RICTOR",
+      "x": 494,
+      "y": 398,
+      "width": 102,
+      "height": 136,
+      "step": 6,
+      "note": "Rapamycin-resistant scaffold assembling mTORC2 with MTOR to phosphorylate AKT1's tail for full catalytic activation.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RICTOR",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/RICTOR.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/R/RICTOR-0f5f33ea2470706019062d8e01dd3e95.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/R/RICTOR-0f5f33ea2470706019062d8e01dd3e95.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/01/012eafa3942112da33d7eb6d74288a2e4efe9d37202f40e6576ab5205fe04ee7/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "0f5f33ea2470706019062d8e01dd3e95",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-tsc2",
       "type": "gene",
       "symbol": "TSC2",
       "label": "TSC2",
-      "x": 597,
-      "y": 358,
-      "width": 99,
-      "height": 132,
+      "x": 718,
+      "y": 398,
+      "width": 102,
+      "height": 136,
       "step": 2,
       "note": "Catalytic GAP clamp hydrolyzing RHEB-GTP into inactive RHEB-GDP to hold the growth switch off by default.",
       "asset": {
@@ -440,14 +491,39 @@
       }
     },
     {
+      "id": "gene-tsc1",
+      "type": "gene",
+      "symbol": "TSC1",
+      "label": "TSC1",
+      "x": 880,
+      "y": 398,
+      "width": 102,
+      "height": 136,
+      "step": 2,
+      "note": "Obligate structural partner that stabilizes TSC2 and anchors the GAP complex at the lysosome.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "TSC1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/TSC1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/T/TSC1-08b053c5af381e9f8027077423ec20ce.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/T/TSC1-08b053c5af381e9f8027077423ec20ce.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/61/614deaa017319e48fae368ff6d715b522312078cf1f887c5e2f12c6827dec7ad/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "08b053c5af381e9f8027077423ec20ce",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-rps6kb1",
       "type": "gene",
       "symbol": "RPS6KB1",
       "label": "RPS6KB1",
-      "x": 51,
-      "y": 600,
-      "width": 99,
-      "height": 132,
+      "x": 48,
+      "y": 634,
+      "width": 102,
+      "height": 136,
       "step": 4,
       "note": "MTOR effector kinase accelerating ribosome biogenesis for G1 biomass while feeding back to damp receptor coupling.",
       "asset": {
@@ -469,10 +545,10 @@
       "type": "gene",
       "symbol": "EIF4E",
       "label": "EIF4E",
-      "x": 249,
-      "y": 600,
-      "width": 99,
-      "height": 132,
+      "x": 276,
+      "y": 634,
+      "width": 102,
+      "height": 136,
       "step": 4,
       "note": "Cap-binding translation initiator driving proliferative cyclins and converting arrested cells into inflammatory SASP.",
       "asset": {
@@ -494,10 +570,10 @@
       "type": "gene",
       "symbol": "EIF4EBP1",
       "label": "EIF4EBP1",
-      "x": 389,
-      "y": 600,
-      "width": 99,
-      "height": 132,
+      "x": 442,
+      "y": 634,
+      "width": 102,
+      "height": 136,
       "step": 4,
       "note": "Midline translational brake sequestering EIF4E until MTOR phosphorylates and releases its grip.",
       "asset": {
@@ -515,14 +591,39 @@
       }
     },
     {
+      "id": "gene-bad",
+      "type": "gene",
+      "symbol": "BAD",
+      "label": "BAD",
+      "x": 718,
+      "y": 634,
+      "width": 102,
+      "height": 136,
+      "step": 6,
+      "note": "Pro-apoptotic BH3-only sensor silenced by AKT1 phosphorylation so growth-factor-fed clones resist cell death.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BAD",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/BAD.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BAD-4d0eaae6b8654eeb8c51743eeff60118.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BAD-4d0eaae6b8654eeb8c51743eeff60118.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/52/52659a8907e29975b27d430da5d2dc4f33a4c639a302147fafd0d03a219a0180/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "4d0eaae6b8654eeb8c51743eeff60118",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-tfeb",
       "type": "gene",
       "symbol": "TFEB",
       "label": "TFEB",
-      "x": 607,
-      "y": 600,
-      "width": 99,
-      "height": 132,
+      "x": 880,
+      "y": 634,
+      "width": 102,
+      "height": 136,
       "step": 4,
       "note": "Master lysosomal transcription factor trapped in the cytosol by MTOR until metabolic restraint frees nuclear entry.",
       "asset": {
@@ -544,10 +645,10 @@
       "type": "gene",
       "symbol": "ULK1",
       "label": "ULK1",
-      "x": 877,
-      "y": 584,
-      "width": 99,
-      "height": 132,
+      "x": 1044,
+      "y": 624,
+      "width": 102,
+      "height": 136,
       "step": 4,
       "note": "Autophagy-initiating kinase held silent by MTOR and switched on by PRKAA1 to clear damaged mitochondria.",
       "asset": {
@@ -569,10 +670,10 @@
       "type": "gene",
       "symbol": "CDK4",
       "label": "CDK4",
-      "x": 325,
-      "y": 890,
-      "width": 99,
-      "height": 132,
+      "x": 356,
+      "y": 952,
+      "width": 102,
+      "height": 136,
       "step": 5,
       "note": "G1 cyclin-dependent kinase converting biomass momentum into RB1 phosphorylation to unlock S-phase commitment.",
       "asset": {
@@ -594,10 +695,10 @@
       "type": "gene",
       "symbol": "E2F1",
       "label": "E2F1",
-      "x": 325,
-      "y": 1086,
-      "width": 99,
-      "height": 132,
+      "x": 356,
+      "y": 1162,
+      "width": 102,
+      "height": 136,
       "step": 5,
       "note": "Proliferative transcription factor freed from RB1 to trigger S-phase DNA replication and fix somatic mutations.",
       "asset": {
@@ -619,12 +720,12 @@
       "type": "gene",
       "symbol": "CDKN1A",
       "label": "CDKN1A",
-      "x": 573,
-      "y": 890,
-      "width": 99,
-      "height": 132,
+      "x": 718,
+      "y": 952,
+      "width": 102,
+      "height": 136,
       "step": 5,
-      "note": "TP53-induced CDK inhibitor (p21) clamping CDK4 shut to stop mutant clones while exposing arrested cells to geroconversion.",
+      "note": "TP53- and FOXO1-induced CDK inhibitor (p21) clamping CDK4 shut to stop mutant clones while exposing arrested cells to geroconversion.",
       "asset": {
         "type": "gene_blot",
         "symbol": "CDKN1A",
@@ -644,10 +745,10 @@
       "type": "gene",
       "symbol": "RB1",
       "label": "RB1",
-      "x": 573,
-      "y": 1086,
-      "width": 99,
-      "height": 132,
+      "x": 718,
+      "y": 1162,
+      "width": 102,
+      "height": 136,
       "step": 5,
       "note": "Pocket tumor suppressor binding and silencing E2F1 across the midline until CDK4 phosphorylates it.",
       "asset": {
@@ -665,14 +766,39 @@
       }
     },
     {
+      "id": "gene-foxo1",
+      "type": "gene",
+      "symbol": "FOXO1",
+      "label": "FOXO1",
+      "x": 880,
+      "y": 1162,
+      "width": 102,
+      "height": 136,
+      "step": 6,
+      "note": "Stress-resistance and arrest transcription factor excluded from the nucleus by AKT1; when freed it induces CDKN1A and survival restraint.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "FOXO1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/FOXO1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/F/FOXO1-33a0bd97489d0c53282ac31a0df71dc0.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/F/FOXO1-33a0bd97489d0c53282ac31a0df71dc0.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/fe/fed64b3d8a9d50134626c50aa733e2915521816571ad88903b984c6bc2a4b70c/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "33a0bd97489d0c53282ac31a0df71dc0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
       "id": "gene-tp53",
       "type": "gene",
       "symbol": "TP53",
       "label": "TP53",
-      "x": 887,
-      "y": 890,
-      "width": 99,
-      "height": 132,
+      "x": 1044,
+      "y": 952,
+      "width": 102,
+      "height": 136,
       "step": 5,
       "note": "Guardian tumor suppressor sensing replication stress and DNA lesions to transcribe CDKN1A and retire compromised clones.",
       "asset": {
@@ -693,9 +819,9 @@
       "id": "molecule-amino_acids",
       "type": "molecule",
       "label": "Amino acids",
-      "x": 51,
-      "y": 61,
-      "width": 99,
+      "x": 48,
+      "y": 76,
+      "width": 102,
       "height": 30,
       "font_size": 13,
       "color": "#8a4b0f",
@@ -708,9 +834,9 @@
       "id": "molecule-receptor_coupling",
       "type": "molecule",
       "label": "Receptor",
-      "x": 213,
-      "y": 61,
-      "width": 99,
+      "x": 196,
+      "y": 76,
+      "width": 102,
       "height": 30,
       "font_size": 13,
       "color": "#8a4b0f",
@@ -723,24 +849,24 @@
       "id": "molecule-pip2_pip3",
       "type": "molecule",
       "label": "PIP2 / PIP3",
-      "x": 378,
-      "y": 61,
-      "width": 104,
+      "x": 343,
+      "y": 76,
+      "width": 108,
       "height": 30,
       "font_size": 13,
       "color": "#8a4b0f",
       "fill": "#f3e2c3",
       "label_align": "",
       "step": 3,
-      "note": "Plasma-membrane lipid tug-of-war written into PIP3 by PIK3CA and erased back to PIP2 by PTEN to gate AKT1 recruitment."
+      "note": "Plasma-membrane lipid tug-of-war written into PIP3 by PIK3CA and erased back to PIP2 by PTEN to gate PDPK1 and AKT1 recruitment."
     },
     {
       "id": "molecule-amp_atp",
       "type": "molecule",
       "label": "AMP / ATP",
-      "x": 875,
-      "y": 61,
-      "width": 102,
+      "x": 1043,
+      "y": 76,
+      "width": 104,
       "height": 30,
       "font_size": 13,
       "color": "#1e4976",
@@ -750,11 +876,26 @@
       "note": "Rising cellular energy deficit ratio that switches PRKAA1 on to clamp growth and trigger organelle clearance."
     },
     {
+      "id": "molecule-apoptosis",
+      "type": "molecule",
+      "label": "Apoptosis",
+      "x": 712,
+      "y": 818,
+      "width": 114,
+      "height": 32,
+      "font_size": 13,
+      "color": "#1e4976",
+      "fill": "#d9e7f8",
+      "label_align": "",
+      "step": 6,
+      "note": "Mitochondrial cell death executed by unphosphorylated BAD when systemic survival cues withdraw."
+    },
+    {
       "id": "molecule-autophagy",
       "type": "molecule",
       "label": "Autophagy",
-      "x": 870,
-      "y": 778,
+      "x": 1039,
+      "y": 818,
       "width": 112,
       "height": 32,
       "font_size": 13,
@@ -768,9 +909,9 @@
       "id": "molecule-lysosome_genes",
       "type": "molecule",
       "label": "Lysosomes",
-      "x": 729,
-      "y": 871,
-      "width": 118,
+      "x": 874,
+      "y": 932,
+      "width": 116,
       "height": 30,
       "font_size": 13,
       "color": "#1e4976",
@@ -783,8 +924,8 @@
       "id": "molecule-g1_biomass",
       "type": "molecule",
       "label": "G1 biomass",
-      "x": 80,
-      "y": 939,
+      "x": 92,
+      "y": 1004,
       "width": 118,
       "height": 34,
       "font_size": 13,
@@ -798,8 +939,8 @@
       "id": "molecule-dna_replication",
       "type": "molecule",
       "label": "DNA replication",
-      "x": 62,
-      "y": 1135,
+      "x": 78,
+      "y": 1214,
       "width": 136,
       "height": 34,
       "font_size": 13,
@@ -813,8 +954,8 @@
       "id": "molecule-senescent_sasp",
       "type": "molecule",
       "label": "SASP",
-      "x": 732,
-      "y": 941,
+      "x": 876,
+      "y": 1004,
       "width": 112,
       "height": 30,
       "font_size": 13,
@@ -828,8 +969,8 @@
       "id": "molecule-dna_lesions",
       "type": "molecule",
       "label": "DNA lesions",
-      "x": 877,
-      "y": 1135,
+      "x": 1036,
+      "y": 1214,
       "width": 118,
       "height": 34,
       "font_size": 13,
@@ -863,8 +1004,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 10.6
+        "dx": 108,
+        "dy": 10.9
       },
       "target_anchor": {
         "dx": -6,
@@ -872,12 +1013,12 @@
       },
       "vertices": [
         {
-          "x": 187,
-          "y": 610.6
+          "x": 177,
+          "y": 644.9
         },
         {
-          "x": 187,
-          "y": 84.4
+          "x": 177,
+          "y": 99.4
         }
       ],
       "evidence": {
@@ -896,8 +1037,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -907,8 +1048,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 108,
+        "dy": 125.1
       },
       "target_anchor": {
         "dx": -6,
@@ -916,20 +1057,20 @@
       },
       "vertices": [
         {
-          "x": 368.5,
-          "y": 721.4
+          "x": 410,
+          "y": 759.1
         },
         {
-          "x": 368.5,
-          "y": 819
+          "x": 410,
+          "y": 884
         },
         {
-          "x": 700.5,
-          "y": 819
+          "x": 829,
+          "y": 884
         },
         {
-          "x": 700.5,
-          "y": 947.6
+          "x": 829,
+          "y": 1010.6
         }
       ],
       "evidence": {
@@ -968,20 +1109,20 @@
       },
       "vertices": [
         {
-          "x": 168.1,
-          "y": 1209.2
+          "x": 184.1,
+          "y": 1294.2
         },
         {
-          "x": 168.1,
-          "y": 1251
+          "x": 184.1,
+          "y": 1324
         },
         {
-          "x": 903,
-          "y": 1251
+          "x": 1062,
+          "y": 1324
         },
         {
-          "x": 903,
-          "y": 1210.7
+          "x": 1062,
+          "y": 1295.7
         }
       ],
       "evidence": {
@@ -991,6 +1132,50 @@
     },
     {
       "id": "edge-4",
+      "type": "relationship",
+      "from": "gene-mtor",
+      "to": "gene-rictor",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 93.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 8.2,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 289.8,
+          "y": 370
+        },
+        {
+          "x": 502.2,
+          "y": 370
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "MTOR pairs with RICTOR to assemble the rapamycin-resistant mTORC2 complex."
+      }
+    },
+    {
+      "id": "edge-5",
       "type": "relationship",
       "from": "molecule-amino_acids",
       "to": "gene-rraga",
@@ -1011,11 +1196,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 49.5,
+        "dx": 52,
         "dy": 36
       },
       "target_anchor": {
-        "dx": 49.5,
+        "dx": 50,
         "dy": -6
       },
       "vertices": [],
@@ -1025,7 +1210,7 @@
       }
     },
     {
-      "id": "edge-5",
+      "id": "edge-6",
       "type": "relationship",
       "from": "gene-rraga",
       "to": "gene-rptor",
@@ -1046,30 +1231,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 23,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 10.6
+        "dx": 25,
+        "dy": -6
       },
-      "vertices": [
-        {
-          "x": 167,
-          "y": 261.4
-        },
-        {
-          "x": 167,
-          "y": 368.6
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface."
       }
     },
     {
-      "id": "edge-6",
+      "id": "edge-7",
       "type": "relationship",
       "from": "gene-rptor",
       "to": "gene-mtor",
@@ -1090,12 +1266,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 66
+        "dx": 108,
+        "dy": 68
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68
       },
       "vertices": [],
       "evidence": {
@@ -1104,7 +1280,7 @@
       }
     },
     {
-      "id": "edge-7",
+      "id": "edge-8",
       "type": "relationship",
       "from": "molecule-receptor_coupling",
       "to": "gene-pik3ca",
@@ -1125,11 +1301,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 49.5,
+        "dx": 51,
         "dy": 36
       },
       "target_anchor": {
-        "dx": 49.5,
+        "dx": 51,
         "dy": -6
       },
       "vertices": [],
@@ -1139,7 +1315,7 @@
       }
     },
     {
-      "id": "edge-8",
+      "id": "edge-9",
       "type": "relationship",
       "from": "gene-pik3ca",
       "to": "molecule-pip2_pip3",
@@ -1160,8 +1336,8 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 10.6
+        "dx": 108,
+        "dy": 10.9
       },
       "target_anchor": {
         "dx": -6,
@@ -1169,12 +1345,12 @@
       },
       "vertices": [
         {
-          "x": 345,
-          "y": 150.6
+          "x": 320.5,
+          "y": 162.9
         },
         {
-          "x": 345,
-          "y": 84.4
+          "x": 320.5,
+          "y": 99.4
         }
       ],
       "evidence": {
@@ -1183,10 +1359,10 @@
       }
     },
     {
-      "id": "edge-9",
+      "id": "edge-10",
       "type": "relationship",
       "from": "molecule-pip2_pip3",
-      "to": "gene-akt1",
+      "to": "gene-pdpk1",
       "kind": "activation",
       "label": "",
       "color": "#b4651e",
@@ -1204,32 +1380,32 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 52.3,
+        "dx": 54,
         "dy": 36
       },
       "target_anchor": {
-        "dx": 49.3,
+        "dx": 51,
         "dy": -6
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "Membrane PIP3 recruits cytosolic AKT1 via its PH domain for activating phosphorylation."
+        "note": "Membrane PIP3 recruits PDPK1 via its PH domain directly beside AKT1."
       }
     },
     {
-      "id": "edge-10",
+      "id": "edge-11",
       "type": "relationship",
-      "from": "gene-pten",
-      "to": "molecule-pip2_pip3",
-      "kind": "inhibition",
+      "from": "molecule-pip2_pip3",
+      "to": "gene-akt1",
+      "kind": "activation",
       "label": "",
-      "color": "#26507d",
+      "color": "#b4651e",
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
-      "target_side": "bottom",
+      "source_side": "right",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1239,30 +1415,30 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 7.9,
-        "dy": -6
+        "dx": 114,
+        "dy": 23.4
       },
       "target_anchor": {
-        "dx": 110,
-        "dy": 6
+        "dx": 8.2,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 604.9,
-          "y": 67
+          "x": 502.2,
+          "y": 99.4
         }
       ],
       "evidence": {
         "reference": "",
-        "note": "PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent."
+        "note": "Membrane PIP3 recruits cytosolic AKT1 via its PH domain so local kinases can activate it."
       }
     },
     {
-      "id": "edge-11",
+      "id": "edge-12",
       "type": "relationship",
-      "from": "gene-akt1",
-      "to": "gene-tsc2",
-      "kind": "inhibition",
+      "from": "gene-pdpk1",
+      "to": "gene-akt1",
+      "kind": "activation",
       "label": "",
       "color": "#b4651e",
       "width": 1.8,
@@ -1279,21 +1455,135 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 108,
+        "dy": 68
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 10.6
+        "dy": 68
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "PDPK1 phosphorylates AKT1's activation loop (Thr308) at the plasma membrane."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-rictor",
+      "to": "gene-akt1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 26.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 26.8,
+        "dy": 142
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "RICTOR-bound MTOR (mTORC2) phosphorylates AKT1's hydrophobic tail (Ser473) to unlock full kinase activity."
+      }
+    },
+    {
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-pten",
+      "to": "molecule-pip2_pip3",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.2,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 114,
+        "dy": 9.6
       },
       "vertices": [
         {
-          "x": 520.2,
-          "y": 261.4
+          "x": 726.2,
+          "y": 105.8
         },
         {
-          "x": 555.3,
-          "y": 368.6
+          "x": 498.7,
+          "y": 85.6
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PTEN strips the 3-phosphate from PIP3 back to inert PIP2, holding basal growth signaling silent."
+      }
+    },
+    {
+      "id": "edge-15",
+      "type": "relationship",
+      "from": "gene-akt1",
+      "to": "gene-tsc2",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 106.1
+      },
+      "target_anchor": {
+        "dx": 8.2,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 642.2,
+          "y": 258.1
+        },
+        {
+          "x": 726.2,
+          "y": 350.3
         }
       ],
       "evidence": {
@@ -1302,7 +1592,111 @@
       }
     },
     {
-      "id": "edge-12",
+      "id": "edge-16",
+      "type": "relationship",
+      "from": "gene-akt1",
+      "to": "gene-bad",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 96.9,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 590.9,
+          "y": 343
+        },
+        {
+          "x": 634,
+          "y": 343
+        },
+        {
+          "x": 634,
+          "y": 644.9
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active AKT1 phosphorylates BAD to sequester it away from mitochondria and suppress apoptosis."
+      }
+    },
+    {
+      "id": "edge-17",
+      "type": "relationship",
+      "from": "gene-akt1",
+      "to": "gene-foxo1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 125.1
+      },
+      "target_anchor": {
+        "dx": 22.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 660,
+          "y": 277.1
+        },
+        {
+          "x": 660,
+          "y": 589
+        },
+        {
+          "x": 1018,
+          "y": 589
+        },
+        {
+          "x": 1018,
+          "y": 1104
+        },
+        {
+          "x": 902.4,
+          "y": 1104
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active AKT1 phosphorylates FOXO1 to trap it in the cytosol and silence arrest and stress-defense genes."
+      }
+    },
+    {
+      "id": "edge-18",
       "type": "relationship",
       "from": "molecule-amp_atp",
       "to": "gene-prkaa1",
@@ -1323,11 +1717,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 51.3,
+        "dx": 52,
         "dy": 36
       },
       "target_anchor": {
-        "dx": 49.3,
+        "dx": 51,
         "dy": -6
       },
       "vertices": [],
@@ -1337,7 +1731,7 @@
       }
     },
     {
-      "id": "edge-13",
+      "id": "edge-19",
       "type": "relationship",
       "from": "gene-prkaa1",
       "to": "gene-tsc2",
@@ -1347,52 +1741,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "right",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": 5,
-        "dy": 138
-      },
-      "target_anchor": {
-        "dx": 105,
-        "dy": 10.6
-      },
-      "vertices": [
-        {
-          "x": 882,
-          "y": 312.2
-        },
-        {
-          "x": 737.7,
-          "y": 368.6
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "PRKAA1 phosphorylates TSC2 at activating sites to tighten its lysosomal GAP clamp on RHEB."
-      }
-    },
-    {
-      "id": "edge-14",
-      "type": "relationship",
-      "from": "gene-prkaa1",
-      "to": "gene-rptor",
-      "kind": "inhibition",
-      "label": "",
-      "color": "#26507d",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "left",
-      "target_side": "right",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1403,28 +1753,80 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 121.4
+        "dy": 125.1
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 29
+        "dx": 108,
+        "dy": 10.9
       },
       "vertices": [
         {
-          "x": 678.5,
-          "y": 261.4
+          "x": 997.8,
+          "y": 277.1
         },
         {
-          "x": 678.5,
-          "y": 323
+          "x": 923,
+          "y": 277.1
         },
         {
-          "x": 177,
-          "y": 323
+          "x": 869.1,
+          "y": 330.1
         },
         {
-          "x": 177,
-          "y": 387
+          "x": 867.7,
+          "y": 408.9
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PRKAA1 phosphorylates TSC2 at activating sites to tighten its lysosomal GAP clamp on RHEB."
+      }
+    },
+    {
+      "id": "edge-20",
+      "type": "relationship",
+      "from": "gene-prkaa1",
+      "to": "gene-rptor",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "any",
+      "target_side": "any",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 106.1
+      },
+      "target_anchor": {
+        "dx": 108,
+        "dy": 10.9
+      },
+      "vertices": [
+        {
+          "x": 931.5,
+          "y": 258.1
+        },
+        {
+          "x": 931.5,
+          "y": 48
+        },
+        {
+          "x": 171,
+          "y": 48
+        },
+        {
+          "x": 171,
+          "y": 408.9
         }
       ],
       "evidence": {
@@ -1433,7 +1835,7 @@
       }
     },
     {
-      "id": "edge-15",
+      "id": "edge-21",
       "type": "relationship",
       "from": "gene-prkaa1",
       "to": "gene-ulk1",
@@ -1454,11 +1856,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 93.1,
-        "dy": 138
+        "dx": 19.2,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 93.1,
+        "dx": 19.2,
         "dy": -6
       },
       "vertices": [],
@@ -1468,11 +1870,11 @@
       }
     },
     {
-      "id": "edge-16",
+      "id": "edge-22",
       "type": "relationship",
-      "from": "gene-tsc2",
-      "to": "gene-rheb",
-      "kind": "inhibition",
+      "from": "gene-tsc1",
+      "to": "gene-tsc2",
+      "kind": "activation",
       "label": "",
       "color": "#26507d",
       "width": 1.8,
@@ -1490,20 +1892,68 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 66
+        "dx": 108,
+        "dy": 68
       },
       "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "TSC1 binds and stabilizes TSC2, anchoring the functional GAP clamp at the lysosome."
+      }
+    },
+    {
+      "id": "edge-23",
+      "type": "relationship",
+      "from": "gene-tsc2",
+      "to": "gene-rheb",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 125.1
+      },
+      "target_anchor": {
+        "dx": 96.9,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 648,
+          "y": 523.1
+        },
+        {
+          "x": 648,
+          "y": 572
+        },
+        {
+          "x": 442.9,
+          "y": 572
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "TSC2 accelerates GTP hydrolysis on RHEB, keeping the lysosomal growth switch clamped OFF."
       }
     },
     {
-      "id": "edge-17",
+      "id": "edge-24",
       "type": "relationship",
       "from": "gene-rheb",
       "to": "gene-mtor",
@@ -1525,11 +1975,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 66
+        "dx": 108,
+        "dy": 68
       },
       "vertices": [],
       "evidence": {
@@ -1538,7 +1988,7 @@
       }
     },
     {
-      "id": "edge-18",
+      "id": "edge-25",
       "type": "relationship",
       "from": "gene-mtor",
       "to": "gene-rps6kb1",
@@ -1559,21 +2009,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5,
-        "dy": 138
+        "dx": 5.1,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 29
+        "dx": 108,
+        "dy": 29.9
       },
       "vertices": [
         {
-          "x": 218,
-          "y": 530.2
+          "x": 201.1,
+          "y": 580.2
         },
         {
-          "x": 191.7,
-          "y": 629
+          "x": 197.7,
+          "y": 663.9
         }
       ],
       "evidence": {
@@ -1582,7 +2032,7 @@
       }
     },
     {
-      "id": "edge-19",
+      "id": "edge-26",
       "type": "relationship",
       "from": "gene-mtor",
       "to": "gene-eif4ebp1",
@@ -1592,8 +2042,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "top",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1603,21 +2053,29 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 94.1,
-        "dy": 138
+        "dx": 108,
+        "dy": 125.1
       },
       "target_anchor": {
-        "dx": 7.9,
-        "dy": -6
+        "dx": -6,
+        "dy": 10.9
       },
       "vertices": [
         {
-          "x": 307.1,
-          "y": 557.7
+          "x": 316,
+          "y": 523.1
         },
         {
-          "x": 396.9,
-          "y": 557.7
+          "x": 316,
+          "y": 601
+        },
+        {
+          "x": 410,
+          "y": 601
+        },
+        {
+          "x": 410,
+          "y": 644.9
         }
       ],
       "evidence": {
@@ -1626,7 +2084,7 @@
       }
     },
     {
-      "id": "edge-20",
+      "id": "edge-27",
       "type": "relationship",
       "from": "gene-eif4ebp1",
       "to": "gene-eif4e",
@@ -1648,11 +2106,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 66
+        "dx": 108,
+        "dy": 68
       },
       "vertices": [],
       "evidence": {
@@ -1661,7 +2119,7 @@
       }
     },
     {
-      "id": "edge-21",
+      "id": "edge-28",
       "type": "relationship",
       "from": "gene-mtor",
       "to": "gene-tfeb",
@@ -1671,8 +2129,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1682,29 +2140,29 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 108,
+        "dy": 106.1
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 10.6
+        "dy": 10.9
       },
       "vertices": [
         {
-          "x": 341.5,
-          "y": 479.4
+          "x": 322,
+          "y": 504.1
         },
         {
-          "x": 341.5,
-          "y": 547.7
+          "x": 322,
+          "y": 595
         },
         {
-          "x": 547.5,
-          "y": 547.7
+          "x": 830,
+          "y": 595
         },
         {
-          "x": 547.5,
-          "y": 610.6
+          "x": 830,
+          "y": 644.9
         }
       ],
       "evidence": {
@@ -1713,7 +2171,7 @@
       }
     },
     {
-      "id": "edge-22",
+      "id": "edge-29",
       "type": "relationship",
       "from": "gene-mtor",
       "to": "gene-ulk1",
@@ -1723,8 +2181,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "top",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1734,25 +2192,29 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 103
+        "dx": 108,
+        "dy": 87
       },
       "target_anchor": {
-        "dx": 7.9,
-        "dy": -6
+        "dx": -6,
+        "dy": 10.9
       },
       "vertices": [
         {
-          "x": 351.5,
-          "y": 461
+          "x": 336,
+          "y": 485
         },
         {
-          "x": 351.5,
-          "y": 537.7
+          "x": 336,
+          "y": 579
         },
         {
-          "x": 884.9,
-          "y": 537.7
+          "x": 1007,
+          "y": 579
+        },
+        {
+          "x": 1007,
+          "y": 634.9
         }
       ],
       "evidence": {
@@ -1761,13 +2223,92 @@
       }
     },
     {
-      "id": "edge-23",
+      "id": "edge-30",
       "type": "relationship",
       "from": "gene-rps6kb1",
       "to": "molecule-g1_biomass",
       "kind": "activation",
       "label": "",
       "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "any",
+      "target_side": "any",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 86.6,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 42.6,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold."
+      }
+    },
+    {
+      "id": "edge-31",
+      "type": "relationship",
+      "from": "gene-eif4e",
+      "to": "molecule-g1_biomass",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "any",
+      "target_side": "any",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.1,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 92,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 281.1,
+          "y": 816.2
+        },
+        {
+          "x": 184,
+          "y": 956.3
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression."
+      }
+    },
+    {
+      "id": "edge-32",
+      "type": "relationship",
+      "from": "gene-bad",
+      "to": "molecule-apoptosis",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
       "width": 1.8,
       "pattern": "",
       "routing": "",
@@ -1782,65 +2323,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 85.1,
-        "dy": 138
+        "dx": 30.6,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 56.1,
+        "dx": 36.6,
         "dy": -6
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold."
+        "note": "Unphosphorylated BAD neutralizes survival guards at mitochondria to trigger apoptosis."
       }
     },
     {
-      "id": "edge-24",
-      "type": "relationship",
-      "from": "gene-eif4e",
-      "to": "molecule-g1_biomass",
-      "kind": "activation",
-      "label": "",
-      "color": "#b4651e",
-      "width": 1.8,
-      "pattern": "",
-      "routing": "",
-      "source_side": "left",
-      "target_side": "top",
-      "jumps": "none",
-      "head_size": 8,
-      "opacity": 1,
-      "label_position": "above",
-      "label_size": 14,
-      "label_background": true,
-      "end": "",
-      "manual_route": false,
-      "source_anchor": {
-        "dx": -6,
-        "dy": 121.4
-      },
-      "target_anchor": {
-        "dx": 92,
-        "dy": -6
-      },
-      "vertices": [
-        {
-          "x": 208.8,
-          "y": 721.4
-        },
-        {
-          "x": 172,
-          "y": 897.3
-        }
-      ],
-      "evidence": {
-        "reference": "",
-        "note": "Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression."
-      }
-    },
-    {
-      "id": "edge-25",
+      "id": "edge-33",
       "type": "relationship",
       "from": "gene-ulk1",
       "to": "molecule-autophagy",
@@ -1861,11 +2358,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 25.3,
-        "dy": 138
+        "dx": 26.8,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 32.3,
+        "dx": 31.8,
         "dy": -6
       },
       "vertices": [],
@@ -1875,7 +2372,7 @@
       }
     },
     {
-      "id": "edge-26",
+      "id": "edge-34",
       "type": "relationship",
       "from": "gene-tfeb",
       "to": "molecule-lysosome_genes",
@@ -1885,7 +2382,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
+      "source_side": "bottom",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1896,30 +2393,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 75.2,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 26,
+        "dx": 81.2,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 746.2,
-          "y": 721.4
-        },
-        {
-          "x": 755,
-          "y": 829.3
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery."
       }
     },
     {
-      "id": "edge-27",
+      "id": "edge-35",
       "type": "relationship",
       "from": "molecule-g1_biomass",
       "to": "gene-cdk4",
@@ -1941,11 +2429,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": 124,
-        "dy": 17
+        "dy": 16.5
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68.5
       },
       "vertices": [],
       "evidence": {
@@ -1954,7 +2442,7 @@
       }
     },
     {
-      "id": "edge-28",
+      "id": "edge-36",
       "type": "relationship",
       "from": "gene-cdk4",
       "to": "gene-rb1",
@@ -1964,8 +2452,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1975,21 +2463,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 108,
+        "dy": 125.1
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 10.6
+        "dy": 10.9
       },
       "vertices": [
         {
-          "x": 464.2,
-          "y": 1011.4
+          "x": 504.2,
+          "y": 1077.1
         },
         {
-          "x": 531.3,
-          "y": 1096.6
+          "x": 670.3,
+          "y": 1172.9
         }
       ],
       "evidence": {
@@ -1998,7 +2486,7 @@
       }
     },
     {
-      "id": "edge-29",
+      "id": "edge-37",
       "type": "relationship",
       "from": "gene-rb1",
       "to": "gene-e2f1",
@@ -2020,11 +2508,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 66
+        "dx": 108,
+        "dy": 68
       },
       "vertices": [],
       "evidence": {
@@ -2033,7 +2521,7 @@
       }
     },
     {
-      "id": "edge-30",
+      "id": "edge-38",
       "type": "relationship",
       "from": "gene-e2f1",
       "to": "molecule-dna_replication",
@@ -2055,11 +2543,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68.5
       },
       "target_anchor": {
         "dx": 142,
-        "dy": 17
+        "dy": 16.5
       },
       "vertices": [],
       "evidence": {
@@ -2068,7 +2556,7 @@
       }
     },
     {
-      "id": "edge-31",
+      "id": "edge-39",
       "type": "relationship",
       "from": "molecule-dna_lesions",
       "to": "gene-tp53",
@@ -2089,12 +2577,12 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 35.3,
+        "dx": 34.8,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 25.3,
-        "dy": 138
+        "dx": 26.8,
+        "dy": 142
       },
       "vertices": [],
       "evidence": {
@@ -2103,7 +2591,7 @@
       }
     },
     {
-      "id": "edge-32",
+      "id": "edge-40",
       "type": "relationship",
       "from": "gene-tp53",
       "to": "gene-cdkn1a",
@@ -2113,8 +2601,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
-      "target_side": "right",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2124,21 +2612,21 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5,
-        "dy": 138
+        "dx": 5.1,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 94.1,
-        "dy": 138
+        "dx": 96.9,
+        "dy": 142
       },
       "vertices": [
         {
-          "x": 892,
-          "y": 1039
+          "x": 1049.1,
+          "y": 1126
         },
         {
-          "x": 667.1,
-          "y": 1039
+          "x": 814.9,
+          "y": 1126
         }
       ],
       "evidence": {
@@ -2147,7 +2635,51 @@
       }
     },
     {
-      "id": "edge-33",
+      "id": "edge-41",
+      "type": "relationship",
+      "from": "gene-foxo1",
+      "to": "gene-cdkn1a",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "any",
+      "target_side": "any",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 8.2,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 14.3,
+        "dy": 142
+      },
+      "vertices": [
+        {
+          "x": 888.2,
+          "y": 1133
+        },
+        {
+          "x": 732.3,
+          "y": 1133
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Nuclear FOXO1 transcribes CDKN1A and stress-defense genes to pause division when survival cues drop."
+      }
+    },
+    {
+      "id": "edge-42",
       "type": "relationship",
       "from": "gene-cdkn1a",
       "to": "gene-cdk4",
@@ -2169,11 +2701,11 @@
       "manual_route": false,
       "source_anchor": {
         "dx": -6,
-        "dy": 66
+        "dy": 68
       },
       "target_anchor": {
-        "dx": 105,
-        "dy": 66
+        "dx": 108,
+        "dy": 68
       },
       "vertices": [],
       "evidence": {
@@ -2182,7 +2714,7 @@
       }
     },
     {
-      "id": "edge-34",
+      "id": "edge-43",
       "type": "relationship",
       "from": "gene-cdkn1a",
       "to": "molecule-senescent_sasp",
@@ -2192,8 +2724,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "any",
+      "target_side": "any",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2203,23 +2735,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 105,
-        "dy": 98
+        "dx": 108,
+        "dy": 72.4
       },
       "target_anchor": {
-        "dx": 24.6,
-        "dy": 36
+        "dx": -6,
+        "dy": 20.4
       },
-      "vertices": [
-        {
-          "x": 712.2,
-          "y": 988
-        },
-        {
-          "x": 756.6,
-          "y": 988
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP."

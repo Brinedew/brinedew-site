@@ -1,0 +1,1974 @@
+{
+  "schema_version": 5,
+  "id": "g2m",
+  "title": "G2–M Transition",
+  "width": 1060,
+  "height": 1160,
+  "background": "white",
+  "node_style": "portrait",
+  "smart_route": true,
+  "lines": {
+    "routing": "orthogonal",
+    "source_side": "any",
+    "target_side": "any",
+    "spread": true,
+    "tbar": "square"
+  },
+  "nodes": [
+    {
+      "id": "comp-col-1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "HOLD IN G2",
+      "x": 14,
+      "y": 14,
+      "width": 502,
+      "height": 1132,
+      "color": "#235387",
+      "fill": "#f3f7fd",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-col-2",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "COMMIT TO MITOSIS",
+      "x": 530,
+      "y": 14,
+      "width": 516,
+      "height": 1132,
+      "color": "#a85a14",
+      "fill": "#fdf8f0",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Cytoplasmic lock",
+      "x": 28,
+      "y": 54,
+      "width": 474,
+      "height": 198,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-2",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Centrosome fuse",
+      "x": 544,
+      "y": 54,
+      "width": 488,
+      "height": 198,
+      "color": "#8a4b0f",
+      "fill": "#f8ecd7",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-3",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Nuclear lock",
+      "x": 28,
+      "y": 304,
+      "width": 474,
+      "height": 214,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-4",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Entry primers",
+      "x": 544,
+      "y": 304,
+      "width": 488,
+      "height": 214,
+      "color": "#8a4b0f",
+      "fill": "#f8ecd7",
+      "label_align": "left",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-5",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Fast DNA checkpoint",
+      "x": 28,
+      "y": 546,
+      "width": 474,
+      "height": 266,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-6",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Mitotic switch",
+      "x": 544,
+      "y": 546,
+      "width": 488,
+      "height": 578,
+      "color": "#8a4b0f",
+      "fill": "#f8ecd7",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-7",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Sustained arrest",
+      "x": 28,
+      "y": 842,
+      "width": 474,
+      "height": 282,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-div-1",
+      "type": "compartment",
+      "shape": "membrane",
+      "label": "Nuclear envelope",
+      "x": 14,
+      "y": 252,
+      "width": 1032,
+      "height": 24,
+      "color": "#cbd5e1",
+      "fill": "",
+      "label_align": "",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-1",
+      "type": "text",
+      "text": "CYTOPLASM & CENTROSOME",
+      "x": 28,
+      "y": 238,
+      "width": 240,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-2",
+      "type": "text",
+      "text": "NUCLEUS",
+      "x": 28,
+      "y": 263,
+      "width": 240,
+      "height": 28,
+      "font_size": 11,
+      "align": "left",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": false
+    },
+    {
+      "id": "gene-ppp2ca",
+      "type": "gene",
+      "symbol": "PPP2CA",
+      "label": "PPP2CA",
+      "x": 164,
+      "y": 82,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "PPP2CA: Core PP2A phosphatase that strips CDK1 phosphates off WEE1 and CDC25C to keep mitotic noise from firing the switch.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PPP2CA",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PPP2CA.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PPP2CA-5abe5bfe75756a5f7d7939f503a1ed2a.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PPP2CA-5abe5bfe75756a5f7d7939f503a1ed2a.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/a7/a79c74dfb71532e23504f44632caa2c2c74e29f702f48fc5717a75a39e21b922/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "5abe5bfe75756a5f7d7939f503a1ed2a",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-pkmyt1",
+      "type": "gene",
+      "symbol": "PKMYT1",
+      "label": "PKMYT1",
+      "x": 376,
+      "y": 82,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "PKMYT1: ER/Golgi-tethered kinase that parks inhibitory Thr14 and Tyr15 phosphates inside cytoplasmic CDK1's ATP pocket.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PKMYT1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PKMYT1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PKMYT1-b70c6e0644201f25df0db9c2fcb3a4ba.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PKMYT1-b70c6e0644201f25df0db9c2fcb3a4ba.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/27/271c542db7de570a679425c07283d085baa9ae71b2cf6c796c29ee9ddcce08e5/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "b70c6e0644201f25df0db9c2fcb3a4ba",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-aurka",
+      "type": "gene",
+      "symbol": "AURKA",
+      "label": "AURKA",
+      "x": 564,
+      "y": 82,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "AURKA: Centrosomal mitotic kinase that phosphorylates BORA-exposed PLK1 to ignite the G2/M trigger cascade.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "AURKA",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/AURKA.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/AURKA-06d38d1ec4d336e7f1cfebf7a0564ae4.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/AURKA-06d38d1ec4d336e7f1cfebf7a0564ae4.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/25/25290a36abeeec58b41ccf206f4887f7970e3cba0f001df9aabdd1f43e67f17d/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "06d38d1ec4d336e7f1cfebf7a0564ae4",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-plk1",
+      "type": "gene",
+      "symbol": "PLK1",
+      "label": "PLK1",
+      "x": 734,
+      "y": 82,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "PLK1: Polo-like kinase 1 that activates CDC25B and CDC25C while marking WEE1 for proteasomal destruction.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PLK1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/PLK1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/P/PLK1-a5ea3e973998bf352ccabaaea6f6f99e.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/P/PLK1-a5ea3e973998bf352ccabaaea6f6f99e.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b5/b5471d97e1068661a59cc97c3268a6094ca4de354574a8d6a0ad0eb4ebbb037c/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a5ea3e973998bf352ccabaaea6f6f99e",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-bora",
+      "type": "gene",
+      "symbol": "BORA",
+      "label": "BORA",
+      "x": 904,
+      "y": 82,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "BORA: G2 cofactor phosphorylated by CCNA2-CDK complexes that unfolds PLK1's activation loop for AURKA.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BORA",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/BORA.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/B/BORA-a80da3aa1b583e691cb27b3585112f4a.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/B/BORA-a80da3aa1b583e691cb27b3585112f4a.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/12/1237a89be8a1ab0924649b1ea6c8e16a2bdf98a41e56b97c5865b69096130576/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "a80da3aa1b583e691cb27b3585112f4a",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdkn1a",
+      "type": "gene",
+      "symbol": "CDKN1A",
+      "label": "CDKN1A",
+      "x": 164,
+      "y": 336,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "CDKN1A: TP53-induced stoichiometric inhibitor (p21) that clamps CDK1 complexes shut during sustained G2 DNA-damage arrest.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDKN1A",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDKN1A.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDKN1A-b218954c0e21203e4c2015104506b0ed.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDKN1A-b218954c0e21203e4c2015104506b0ed.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/7e/7e566343e506e472ccfeb1923abb3ec9325a94b33e8e360f72c49ba3305c2690/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "b218954c0e21203e4c2015104506b0ed",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-wee1",
+      "type": "gene",
+      "symbol": "WEE1",
+      "label": "WEE1",
+      "x": 376,
+      "y": 336,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "WEE1: Nuclear Tyr15 inhibitory kinase holding stockpiled CCNB1–CDK1 silent until PLK1 and CDK1 overwhelm and destroy it.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "WEE1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/WEE1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/W/WEE1-64ebeee877e1db852af6593ae4976f74.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/W/WEE1-64ebeee877e1db852af6593ae4976f74.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/90/902c27126682460def82f70bce61e14655b2965820a48dd12242d1c8362fc12e/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "64ebeee877e1db852af6593ae4976f74",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-ccnb1",
+      "type": "gene",
+      "symbol": "CCNB1",
+      "label": "CCNB1",
+      "x": 564,
+      "y": 336,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "CCNB1: Mitotic cyclin stockpiled throughout G2 to assemble an inactive reservoir of CCNB1–CDK1 ready to snap ON.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CCNB1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CCNB1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CCNB1-1eb4cc84020ac9129ac4ede53b1cdc25.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CCNB1-1eb4cc84020ac9129ac4ede53b1cdc25.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/55/55523749e871f0e1a9c4da894dc05c4649b2af6700500c97f297b9d538b229bb/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "1eb4cc84020ac9129ac4ede53b1cdc25",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdc25b",
+      "type": "gene",
+      "symbol": "CDC25B",
+      "label": "CDC25B",
+      "x": 734,
+      "y": 336,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "CDC25B: Initial trigger phosphatase activated by PLK1 to spark the first wave of CCNB1–CDK1 activation.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDC25B",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDC25B.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDC25B-481fcb6f090ac24ebae569f0c957ba1f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDC25B-481fcb6f090ac24ebae569f0c957ba1f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/30/301ce1a8f6b244d009f7695ba0495ef5a48b0baf2cb070330df5f83ddc525364/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "481fcb6f090ac24ebae569f0c957ba1f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-ccna2",
+      "type": "gene",
+      "symbol": "CCNA2",
+      "label": "CCNA2",
+      "x": 904,
+      "y": 336,
+      "width": 105,
+      "height": 140,
+      "step": 4,
+      "note": "CCNA2: Late-S/G2 cyclin that primes BORA and sparks early mitotic progression before CCNB1–CDK1 explodes.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CCNA2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CCNA2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CCNA2-2612124ad3508f255cf4a8e9bd552f76.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CCNA2-2612124ad3508f255cf4a8e9bd552f76.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/e4/e4550f00486e463b23cee466ac9c57ddda973faaa46bf0d46990c2da069b0caf/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "2612124ad3508f255cf4a8e9bd552f76",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "molecule-stalled-forks",
+      "type": "molecule",
+      "label": "Stalled forks",
+      "x": 42,
+      "y": 574,
+      "width": 114,
+      "height": 32,
+      "font_size": 13,
+      "color": "#1e4976",
+      "fill": "#d9e7f8",
+      "label_align": "",
+      "step": 5,
+      "note": "Exposed single-stranded DNA at stalled replication forks signaling incomplete S phase to ATR."
+    },
+    {
+      "id": "gene-atr",
+      "type": "gene",
+      "symbol": "ATR",
+      "label": "ATR",
+      "x": 46,
+      "y": 642,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "ATR: Replication-stress sensor kinase recruited to single-stranded DNA to activate CHEK1 and block premature mitosis.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ATR",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ATR.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/ATR-dcf428625f83097911866f3a19378786.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/ATR-dcf428625f83097911866f3a19378786.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/70/70eec69a713b5669797735e0026e5cad886035cf13de1042d41aef146773cce5/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "dcf428625f83097911866f3a19378786",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-chek1",
+      "type": "gene",
+      "symbol": "CHEK1",
+      "label": "CHEK1",
+      "x": 206,
+      "y": 642,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "CHEK1: Fast G2 checkpoint kinase that boosts WEE1, inhibits CDC25C via cytoplasmic trapping, and stabilizes TP53.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CHEK1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CHEK1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CHEK1-cbaae5cb5e14b6843314a4fcf78ecb2f.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CHEK1-cbaae5cb5e14b6843314a4fcf78ecb2f.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/25/250150d6a5c7ad23c719e948be92aaffa0ac05e51b8510725f9e178d5f8ea58d/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "cbaae5cb5e14b6843314a4fcf78ecb2f",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-chek2",
+      "type": "gene",
+      "symbol": "CHEK2",
+      "label": "CHEK2",
+      "x": 376,
+      "y": 642,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "CHEK2: ATM-driven checkpoint kinase that phosphorylates CDC25C to block nuclear entry and reinforces TP53 stabilization.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CHEK2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CHEK2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CHEK2-874d172357f030eb1e09b75edfcfbfc8.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CHEK2-874d172357f030eb1e09b75edfcfbfc8.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/33/33c4203cf9fa8a117892cefa100f6a35e32f01b4f6968218c5bbbce86db1599e/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "874d172357f030eb1e09b75edfcfbfc8",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdc25c",
+      "type": "gene",
+      "symbol": "CDC25C",
+      "label": "CDC25C",
+      "x": 564,
+      "y": 642,
+      "width": 105,
+      "height": 140,
+      "step": 3,
+      "note": "CDC25C: Positive-feedback phosphatase that strips Thr14/Tyr15 phosphates off CDK1 and is activated in return by CDK1 and PLK1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDC25C",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDC25C.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDC25C-e3177d1af87a037b8cdad5dfe25870b2.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDC25C-e3177d1af87a037b8cdad5dfe25870b2.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b6/b6589f41ce507a0f3efe4399aeb9e6ed61811348b69d9ef389f7902b781112a9/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "e3177d1af87a037b8cdad5dfe25870b2",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-cdk1",
+      "type": "gene",
+      "symbol": "CDK1",
+      "label": "CDK1",
+      "x": 734,
+      "y": 642,
+      "width": 105,
+      "height": 140,
+      "step": 2,
+      "note": "CDK1: Master mitotic kinase locked OFF by WEE1/PKMYT1 until CDC25C and double feedback snap it irreversibly ON.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CDK1",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/CDK1.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/C/CDK1-20fc413e0db700d68696e6aab56ff193.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/C/CDK1-20fc413e0db700d68696e6aab56ff193.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/7e/7ecfef5abe5f38ebd8e3ead821e49c71bcbf83d2fbc547adc89a90b5200091b3/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "20fc413e0db700d68696e6aab56ff193",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "molecule-dna-breaks",
+      "type": "molecule",
+      "label": "DNA breaks",
+      "x": 42,
+      "y": 874,
+      "width": 114,
+      "height": 32,
+      "font_size": 13,
+      "color": "#1e4976",
+      "fill": "#d9e7f8",
+      "label_align": "",
+      "step": 5,
+      "note": "Double-strand chromosome breaks in G2 that must be repaired before nuclear-envelope breakdown."
+    },
+    {
+      "id": "gene-atm",
+      "type": "gene",
+      "symbol": "ATM",
+      "label": "ATM",
+      "x": 46,
+      "y": 944,
+      "width": 105,
+      "height": 140,
+      "step": 5,
+      "note": "ATM: Double-strand break sensor kinase that fires fast CHEK2 arrest and stabilizes TP53 for durable G2 pause.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ATM",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/ATM.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/A/ATM-7fade43fe1bc6122d913bb5b1ae64291.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/A/ATM-7fade43fe1bc6122d913bb5b1ae64291.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/52/52a4b2d9fec1fc783a9c36a3fdccd8bff53486572027150c94519ec821a0e909/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "7fade43fe1bc6122d913bb5b1ae64291",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-tp53",
+      "type": "gene",
+      "symbol": "TP53",
+      "label": "TP53",
+      "x": 206,
+      "y": 944,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "TP53: Damage-stabilized transcription factor that induces CDKN1A for durable arrest and MDM2 for post-repair reset.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "TP53",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/TP53.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/T/TP53-26b51a7ee1e19d6afc31d4bfe68c14f7.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/T/TP53-26b51a7ee1e19d6afc31d4bfe68c14f7.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b8/b85a9223982c9774df9d1a7144a62cfed8780426bc1c0f9e843e162505ca91e1/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "26b51a7ee1e19d6afc31d4bfe68c14f7",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "gene-mdm2",
+      "type": "gene",
+      "symbol": "MDM2",
+      "label": "MDM2",
+      "x": 376,
+      "y": 944,
+      "width": 105,
+      "height": 140,
+      "step": 6,
+      "note": "MDM2: Constitutive E3 ubiquitin ligase holding TP53 near zero at rest and induced by TP53 in a delayed negative-feedback loop.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "MDM2",
+        "canonical_url": "https://iconoplasm.brinedew.bio/blot/MDM2.webp",
+        "immutable_url": "https://iconoplasm.brinedew.bio/blots/v2/M/MDM2-10d3317672669de47a4058b476b3ce69.webp",
+        "cdn_url": "https://img.brinedew.bio/blots/v2/M/MDM2-10d3317672669de47a4058b476b3ce69.webp",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/17/17261c1eb33faae3f7e38ea714c59a06272fb584fa7b08ea8e647cf5ac538d86/small.webp",
+        "width": 768,
+        "height": 1024,
+        "blot_fingerprint": "10d3317672669de47a4058b476b3ce69",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "usage_url": "https://iconoplasm.brinedew.bio/license"
+      }
+    },
+    {
+      "id": "molecule-mitotic-entry",
+      "type": "molecule",
+      "label": "Mitotic entry",
+      "x": 720,
+      "y": 996,
+      "width": 134,
+      "height": 36,
+      "font_size": 13,
+      "color": "#8a4b0f",
+      "fill": "#f3e2c3",
+      "label_align": "",
+      "step": 2,
+      "note": "Rapid nuclear-envelope breakdown, chromosome condensation, and bipolar spindle assembly triggered by active CDK1."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "type": "relationship",
+      "from": "gene-ccnb1",
+      "to": "gene-cdk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 52.5,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 663.8,
+          "y": 547
+        },
+        {
+          "x": 786.5,
+          "y": 547
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Stockpiled CCNB1 binds CDK1 across G2 to form the dormant mitotic kinase complex."
+      }
+    },
+    {
+      "id": "edge-2",
+      "type": "relationship",
+      "from": "gene-wee1",
+      "to": "gene-cdk1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 23.1,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 475.8,
+          "y": 567
+        },
+        {
+          "x": 757.1,
+          "y": 567
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "WEE1 phosphorylates CDK1 on Tyr15 inside its ATP pocket, locking stockpiled CCNB1–CDK1 silent."
+      }
+    },
+    {
+      "id": "edge-3",
+      "type": "relationship",
+      "from": "gene-pkmyt1",
+      "to": "gene-cdk1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 67.2,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 475.8,
+          "y": 250
+        },
+        {
+          "x": 701.5,
+          "y": 250
+        },
+        {
+          "x": 701.5,
+          "y": 537
+        },
+        {
+          "x": 801.2,
+          "y": 537
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Cytoplasmic PKMYT1 places inhibitory Thr14 and Tyr15 phosphates on CDK1 to prevent premature firing."
+      }
+    },
+    {
+      "id": "edge-4",
+      "type": "relationship",
+      "from": "gene-cdc25b",
+      "to": "gene-cdk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 98.7,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 98.7,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CDC25B removes inhibitory phosphates from an initial pool of CDK1 to spark the positive-feedback loop."
+      }
+    },
+    {
+      "id": "edge-5",
+      "type": "relationship",
+      "from": "gene-cdc25c",
+      "to": "gene-cdk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CDC25C strips inhibitory Thr14/Tyr15 phosphates off CDK1 to unleash full mitotic activity."
+      }
+    },
+    {
+      "id": "edge-6",
+      "type": "relationship",
+      "from": "gene-cdk1",
+      "to": "gene-cdc25c",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 739.3,
+          "y": 836
+        },
+        {
+          "x": 663.8,
+          "y": 836
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active CDK1 phosphorylates and hyper-activates CDC25C in a self-amplifying positive-feedback loop."
+      }
+    },
+    {
+      "id": "edge-7",
+      "type": "relationship",
+      "from": "gene-cdk1",
+      "to": "gene-wee1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 37.8,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 128.8
+      },
+      "vertices": [
+        {
+          "x": 771.8,
+          "y": 557
+        },
+        {
+          "x": 516,
+          "y": 557
+        },
+        {
+          "x": 516,
+          "y": 464.8
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Active CDK1 phosphorylates WEE1 to inhibit and prime it for destruction (double-negative feedback)."
+      }
+    },
+    {
+      "id": "edge-8",
+      "type": "relationship",
+      "from": "gene-cdk1",
+      "to": "molecule-mitotic-entry",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 101,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 115,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Explosive CDK1 activation phosphorylates hundreds of substrates to launch nuclear breakdown and condensation."
+      }
+    },
+    {
+      "id": "edge-9",
+      "type": "relationship",
+      "from": "gene-ppp2ca",
+      "to": "gene-wee1",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 128.8
+      },
+      "target_anchor": {
+        "dx": 8.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 315.2,
+          "y": 210.8
+        },
+        {
+          "x": 384.4,
+          "y": 288.3
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PPP2CA strips CDK1 phosphates off WEE1, keeping the nuclear lock active against small CDK1 fluctuations."
+      }
+    },
+    {
+      "id": "edge-10",
+      "type": "relationship",
+      "from": "gene-ppp2ca",
+      "to": "gene-cdc25c",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 11.2
+      },
+      "vertices": [
+        {
+          "x": 263.8,
+          "y": 279
+        },
+        {
+          "x": 317.5,
+          "y": 279
+        },
+        {
+          "x": 317.5,
+          "y": 597
+        },
+        {
+          "x": 542,
+          "y": 597
+        },
+        {
+          "x": 542,
+          "y": 653.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PPP2CA dephosphorylates CDC25C to hold the positive-feedback phosphatase inactive until CDK1 overwhelms it."
+      }
+    },
+    {
+      "id": "edge-11",
+      "type": "relationship",
+      "from": "gene-ccna2",
+      "to": "gene-bora",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 28.3,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 28.3,
+        "dy": 146
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Late-S/G2 CCNA2 complexes phosphorylate BORA to trigger centrosomal PLK1 activation."
+      }
+    },
+    {
+      "id": "edge-12",
+      "type": "relationship",
+      "from": "gene-ccna2",
+      "to": "gene-cdk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 11.2
+      },
+      "vertices": [
+        {
+          "x": 909.3,
+          "y": 514
+        },
+        {
+          "x": 881.6,
+          "y": 653.2
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CCNA2 pairs with CDK1/2 in G2 to initiate early mitotic phosphorylation before CCNB1–CDK1 surges."
+      }
+    },
+    {
+      "id": "edge-13",
+      "type": "relationship",
+      "from": "gene-aurka",
+      "to": "gene-plk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "AURKA phosphorylates the activation loop of BORA-bound PLK1 to switch on the mitotic trigger kinase."
+      }
+    },
+    {
+      "id": "edge-14",
+      "type": "relationship",
+      "from": "gene-bora",
+      "to": "gene-plk1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "BORA binds PLK1 and relieves autoinhibition so AURKA can reach PLK1's activation loop."
+      }
+    },
+    {
+      "id": "edge-15",
+      "type": "relationship",
+      "from": "gene-plk1",
+      "to": "gene-cdc25b",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 98.7,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 98.7,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Active PLK1 stimulates CDC25B to kick-start the first burst of CDK1 dephosphorylation."
+      }
+    },
+    {
+      "id": "edge-16",
+      "type": "relationship",
+      "from": "gene-plk1",
+      "to": "gene-cdc25c",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 21,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 755,
+          "y": 284
+        },
+        {
+          "x": 526,
+          "y": 284
+        },
+        {
+          "x": 526,
+          "y": 587
+        },
+        {
+          "x": 660.6,
+          "y": 587
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PLK1 phosphorylates CDC25C to drive nuclear accumulation and boost CDK1 activation."
+      }
+    },
+    {
+      "id": "edge-17",
+      "type": "relationship",
+      "from": "gene-plk1",
+      "to": "gene-wee1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 739.3,
+          "y": 274
+        },
+        {
+          "x": 472.6,
+          "y": 274
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "PLK1 phosphorylates CDK1-primed WEE1 to create a degradation tag that clears the nuclear lock."
+      }
+    },
+    {
+      "id": "edge-18",
+      "type": "relationship",
+      "from": "molecule-stalled-forks",
+      "to": "gene-atr",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 56.8,
+        "dy": 38
+      },
+      "target_anchor": {
+        "dx": 52.8,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Exposed single-stranded DNA at unfinished forks recruits and activates ATR."
+      }
+    },
+    {
+      "id": "edge-19",
+      "type": "relationship",
+      "from": "gene-atr",
+      "to": "gene-chek1",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "ATR phosphorylates and activates CHEK1 to enforce immediate G2 arrest until replication finishes."
+      }
+    },
+    {
+      "id": "edge-20",
+      "type": "relationship",
+      "from": "gene-chek1",
+      "to": "gene-wee1",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 81.9,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 287.9,
+          "y": 595.8
+        },
+        {
+          "x": 381.3,
+          "y": 523.7
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CHEK1 phosphorylates and stabilizes WEE1, strengthening the inhibitory phosphate clamp on CDK1."
+      }
+    },
+    {
+      "id": "edge-21",
+      "type": "relationship",
+      "from": "gene-chek1",
+      "to": "gene-cdc25c",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "top",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 30.8
+      },
+      "vertices": [
+        {
+          "x": 302.6,
+          "y": 604
+        },
+        {
+          "x": 500,
+          "y": 604
+        },
+        {
+          "x": 516.3,
+          "y": 672.8
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CHEK1 phosphorylates CDC25C to create a cytoplasmic trapping site that keeps it away from nuclear CDK1."
+      }
+    },
+    {
+      "id": "edge-22",
+      "type": "relationship",
+      "from": "molecule-dna-breaks",
+      "to": "gene-atm",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 56.8,
+        "dy": 38
+      },
+      "target_anchor": {
+        "dx": 52.8,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Double-strand breaks recruit and activate ATM immediately in G2."
+      }
+    },
+    {
+      "id": "edge-23",
+      "type": "relationship",
+      "from": "gene-atm",
+      "to": "gene-chek2",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 11.2
+      },
+      "target_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 174.8,
+          "y": 955.2
+        },
+        {
+          "x": 174.8,
+          "y": 866
+        },
+        {
+          "x": 381.3,
+          "y": 866
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "ATM phosphorylates and activates CHEK2 to halt mitotic entry within minutes."
+      }
+    },
+    {
+      "id": "edge-24",
+      "type": "relationship",
+      "from": "gene-chek2",
+      "to": "gene-cdc25c",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CHEK2 phosphorylates CDC25C to sequester it out of the nucleus and silence CDK1 activation."
+      }
+    },
+    {
+      "id": "edge-25",
+      "type": "relationship",
+      "from": "gene-atm",
+      "to": "gene-tp53",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "ATM phosphorylates TP53 directly, disrupting MDM2 binding so TP53 accumulates immediately."
+      }
+    },
+    {
+      "id": "edge-26",
+      "type": "relationship",
+      "from": "gene-chek1",
+      "to": "gene-tp53",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 6.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 6.3,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CHEK1 phosphorylates TP53 under persistent replication stress to engage sustained arrest."
+      }
+    },
+    {
+      "id": "edge-27",
+      "type": "relationship",
+      "from": "gene-chek2",
+      "to": "gene-tp53",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 21,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 96.6,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 397,
+          "y": 876
+        },
+        {
+          "x": 302.6,
+          "y": 876
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CHEK2 reinforces TP53 phosphorylation to block MDM2-mediated ubiquitination."
+      }
+    },
+    {
+      "id": "edge-28",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "gene-cdkn1a",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 11.2
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 128.8
+      },
+      "vertices": [
+        {
+          "x": 184.8,
+          "y": 955.2
+        },
+        {
+          "x": 184.8,
+          "y": 823
+        },
+        {
+          "x": 22,
+          "y": 823
+        },
+        {
+          "x": 22,
+          "y": 464.8
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Stabilized TP53 transcribes CDKN1A (p21) to lock down prolonged G2 arrest during repair."
+      }
+    },
+    {
+      "id": "edge-29",
+      "type": "relationship",
+      "from": "gene-cdkn1a",
+      "to": "gene-cdk1",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 8.4,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 263.8,
+          "y": 577
+        },
+        {
+          "x": 742.4,
+          "y": 577
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CDKN1A binds and clamps CDK1 complexes shut, preventing mitotic entry for hours or days."
+      }
+    },
+    {
+      "id": "edge-30",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "gene-mdm2",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 70
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 70
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "TP53 transcribes fresh MDM2 in a delayed negative-feedback loop that resets arrest once breaks are repaired."
+      }
+    },
+    {
+      "id": "edge-31",
+      "type": "relationship",
+      "from": "gene-mdm2",
+      "to": "gene-tp53",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 14,
+      "label_background": true,
+      "end": "",
+      "manual_route": false,
+      "source_anchor": {
+        "dx": 5.3,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "vertices": [
+        {
+          "x": 381.3,
+          "y": 1138
+        },
+        {
+          "x": 305.8,
+          "y": 1138
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Constitutive MDM2 ubiquitinates TP53 for proteasomal degradation, holding unstressed baseline near zero."
+      }
+    }
+  ]
+}

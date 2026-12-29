@@ -41,6 +41,8 @@ const INTRO_TEMPLATE_IDS = [
   "hedgehog",
   "dna-licensing",
   "g1s",
+  "g2m",
+  "anaphase",
   "nuclear-envelope",
   "ureteric-bud",
 ]
