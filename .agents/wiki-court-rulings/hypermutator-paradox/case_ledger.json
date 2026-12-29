@@ -1,0 +1,253 @@
+{
+  "article": "Hypermutator paradox",
+  "slug": "hypermutator-paradox",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Broken diploid-buffering math model, textbook X-inactivation error, and broken Figure 3: omits functionally haploid X-linked core fitness genes (~54-63 genes via Lyonization in both sexes, underestimating cell loss 27x-265x across clinical burdens), ~3,000 haploinsufficient genes (pLI > 0.9), CDS length skew, nonsense enrichment, and indels; misattributes survival solely to diploid buffering instead of diploidy plus stem-cell turnover and clonal purging; Figure 3 uses 18 kinked points, clips past the top border at fLoF=0.30 (75.89% > 60%), and plots a static slider-unresponsive (M/4,000)^2 line ignoring 1-hit oncogenes and SBS+LOH APC scaling. Rebuild model and Figure 3 from first principles (>=100 log-spaced points, dynamic/log y-axis, autosomal 2-hit + X-linked 1-hit + combined curves with fLoF/nEss/nX sliders, dynamic 1-hit/LOH vs. 2-hit cancer panel, and remove unreconciled PD44890=33,350 marker).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "False claim on Cockayne syndrome point-mutation rates: table ('Normal genome point rate') and prose ('leaves baseline mutation rates nearly unchanged in unexposed organs') are contradicted by Lodato et al. (2018, Science), which measured ~2.3-fold somatic SNV excess in prefrontal cortex neurons (nearly matching XP's ~2.5-fold), and omit childhood mortality (~12 yr) and extreme sun-avoidance confounding.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Sanitized depiction of XPC (xeroderma pigmentosum): table reduces XPC to 'Extreme skin cancer risk; normal growth' to force a GG-NER vs. TC-NER contrast, omitting Yurchenko et al. (2020, Nature Communications) and cohort data showing ~25-fold elevated mutation rate in internal tumors from endogenous bulky lesions, >100-fold MDS/AML risk (median diagnosis ~22 yr), and median age of death ~25 yr.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Citation misattribution, wrong allele symbol, and missing primary paper for mouse Pold1 survival: attributes 10-month median survival of '*Pold1*^{d/d}' to [^goldsby2001][^albertson2009], omitting Goldsby et al. (2002, PNAS 99:15560-15565) which actually reports 10-month survival for Pold1^D400A/D400A, while Albertson et al. (2009, PNAS) designates the allele Pold1^e/e (death during first year for single mutant; ~6 months is the Pole^e/e Pold1^e/e double mutant).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Unreconciled 44% arithmetic discrepancy on PD44890 and missing phase/pedigree context: prints both 1,446 SBS/yr at age 16 (= 23,136, mutational age ~503 yr) and 33,350 SBS (= 2,084 SBS/yr, ~725 yr) from Robinson et al. (2022) without reconciling raw median burden against colibactin-confounded LME rates (and marks PD44890 at 33,350 on Figure 3); omits that OGG1 R46Q/G308E variants are compound heterozygous in trans and that PD44890's identical-genotype older brother developed jejunal cancer at 23 and metastatic PNET at 28.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Epistemic overclaim on unmeasured aging endpoints and SBS-vs-mosaicism conflation: converts Cagan et al. (2022) SI's caution ('does not rule out a possible role...') into a resolved paradox ('The contradiction fades...') based on unstandardized cancer-clinic notes of ~100 carriers (zero frailty, grip strength, VO2max, vascular, or epigenetic-clock phenotyping) and a 16-year-old outlier (PD44890); conflates SBS with all somatic mosaicism without noting proofreading mutants do not elevate CNAs, structural variants, aneuploidy (e.g. mLOY), or retrotransposition.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Missing MBD4 counterexample and overstated MAP blood burden: omits Sanders et al. (2018, Blood) showing germline biallelic MBD4 loss amplifies clock-like SBS1 33-fold in AML and drives recurrent DNMT3A clonal hematopoiesis, invalidating the Clonal kinetics generalization from 14 POLE/POLD1 carriers; also note typical MUTYH blood mutates at 25 vs. 19 SBS/yr (1.3x WT), undercutting the lead's sweeping claim.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Under-synthesized post-mitotic exceptions to Cagan's 1/lifespan scaling: buries saeidi2026 (bioRxiv Nov 2026, mouse cortical neurons 25.9 SBS/yr) in a closing sentence and omits de Manuel et al. (2026, PLOS Biology) and Choudhury et al. (2022, Nature Aging; ~118 sSNVs/yr per tetraploid cardiomyocyte genome, ~59 per diploid equivalent).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Overstated MDPL 'no cancers reported' and missing Pold1/RNAPII/CpG literature nuances: rare/young MDPL cohort (~30-40 patients) cannot prove absence of excess cancer; add Venkatesan et al. (2007, MCB) on heterozygous Pold1^+/L604K genomic instability, 18% lifespan reduction, and accelerated tumorigenesis, plus brief nuance notes for Papadakis et al. (2023, Nat. Genet.) reconciling Gyenis vs. Debes and Koch et al. (2025, Nature Aging) on +/-10 kb methylome remodeling around CpG substitutions.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Overflowing Franken-table (842>630px), stale preprint prominence, and split duplicate footnotes: split the 842px mixed-unit slash-stuffed table (which clips Source and Primary clinical outcome in table_light.png) into clean <=630px tables separating nuclear hypermutators from mechanistic/organelle contrasts; add explicit status caveat/corroboration for unpublished April 2021 sanders2021 preprint; add missing primary sources (goldsby2002, lodato2018, yurchenko2020, sanders2018, venkatesan2007, demanuel2026, choudhury2022, koch2025, papadakis2023) and collapse duplicate robinson2021-* (5->1) and robinson2022-* (2->1) footnotes.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Figure 2 (Vega-Lite bar chart) layout, labeling, and spec warnings: fix the broken Scope radio-button layout in chart_light.png and mobile.png, separate or standardize the mixed 'Mean or median' axis subtitle, remove UI meta-instructions ('Toggle to restrict the chart...') from Vega-Lite description so Quartz does not print them as visible caption copy, and resolve the 3x conflicting-sort domain console warnings.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "Uncropped 6-panel plates and sibling image clone: replace the dense uncropped 6-panel Nature/Nature Genetics plates (figure_1_light.png and figure_4_light.png) with focused visuals, and stop cloning repcredit-cagan2022-scaling.jpg verbatim from Somatic mutation supply.md (link outward or build a focused single-purpose schematic).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "Register whiplash, AI cadence, notation drift, and structure: unify into one adult encyclopedic register (remove 'letter changes', 'body-cell mutations', 'physical decline', 'smooth', 'lottery math', 'rather than' section closers, 8x 'overt', dangling 'exceed several shorter-lived mammals', clumsy 'colon mutational age'), standardize HGVS/allele notation, delete the invented alias 'Polymerase proofreading paradox' and add brief SHM strand-bias disambiguation, and move '## History' after the mechanism/evidence.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Article title, alias, and disambiguation",
+      "decision": "Keep the title 'Hypermutator paradox' (grounded in Cagan et al. 2022 SI) with a brief parenthetical disambiguating it from immunology's somatic-hypermutation strand-bias paradox, and delete the invented frontmatter alias 'Polymerase proofreading paradox'.",
+      "rejected_alternative": "Dropping or renaming the article as 'zero-hit hype' (Alex) or retaining the invented alias (Advocate).",
+      "rationale": "Cagan et al. (2022) Supplementary Information explicitly uses 'hypermutator paradox' in the aging/cancer sense, whereas 'Polymerase proofreading paradox' has zero literature currency.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Primary-quote callouts and footnote consolidation",
+      "decision": "Preserve Brinedew's collapsed '> [!info]-' primary-source quote callouts while collapsing duplicate footnotes for the same paper (robinson2021-* from 5 to 1; robinson2022-* from 2 to 1).",
+      "rejected_alternative": "Stripping all '> [!info]-' primary-quote drawers as 'Obsidian-vault bloat' (Alex) or keeping 5 separate footnotes for Robinson 2021 (Advocate).",
+      "rationale": "Collapsed primary-quote callouts are Brinedew's standard audit convention (also used 7x in promoted GA exemplar saturating-removal-model-of-senescence.md), whereas splitting one study across five bibliography entries inflates citation counts.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Mitochondrial PolgA section scope",
+      "decision": "Retain a bounded PolgA mitochondrial proofreading counterexample section that partitions the Vermulst (2008) deletion vs. Edgar (2009) point-mutation dispute without declaring a fake winner.",
+      "rejected_alternative": "Deleting the PolgA section entirely or expanding it into a full review of PolgA breeding artifacts and stem-cell bioenergetics.",
+      "rationale": "PolgA^D257A/D257A is the canonical experimental counterexample to nuclear proofreading tolerance; keeping it bounded prevents derailing the nuclear-hypermutator page while avoiding partisan oversimplification.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Incidental links and draft frontmatter flag",
+      "decision": "Leave incidental 'insulin resistance' phrasing unlinked from the thin Insulin stub, and treat frontmatter 'draft: true' as an independent publishing flag irrelevant to GA eligibility.",
+      "rejected_alternative": "Adding a wikilink to Insulin or penalizing draft: true during promotion review.",
+      "rationale": "Linking incidental phrasing to an unrelated hormone stub adds noise without teaching the model, and draft status is orthogonal to encyclopedic quality.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "History section placement",
+      "decision": "Place '## History' after the mechanism and empirical evidence sections (matching saturating-removal-model-of-senescence.md) rather than before the central model.",
+      "rejected_alternative": "Keeping '## History' before the mechanism and empirical sections.",
+      "rationale": "Narrative history interrupts the empirical tension and DNA-lesion vs. substitution mechanism when placed upfront on this problem/model page.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "mode": "judge",
+      "article_sha256": "c02865041f58361466efe94a141fe31013d054e6cf207c678dbc867907667de6",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 5,
+      "s1_count": 8,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/hypermutator-paradox/2026-12-30-GA-major-revision.md"
+    }
+  ],
+  "skill_feedback_history": [
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Treating unstandardized clinical-record absences ('no overt progeria', 'no cancers reported'), young patient cohorts, or competing early mortality/exposure avoidance as evidence against subclinical late-life physiological acceleration or disease risk.",
+      "proposed_rule": "Do not present unstandardized clinical-record absences, young patient cohorts, or outcomes censored by competing early mortality or exposure avoidance as proof against late-life physiological acceleration or disease risk; state the missing phenotyping endpoints and competing-risk confounders explicitly."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "Model",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Using an exclusion disclaimer ('toy calculation omits...') to defend an illustrative model when the omitted lower-order linear term O(M) dominates the plotted higher-order term O(M^2) across the entire displayed range.",
+      "proposed_rule": "Do not rely on an exclusion disclaimer to defend an illustrative calculation when an omitted lower-order mechanism dominates the plotted domain by orders of magnitude; check leading-order scaling across the full displayed parameter range and include dominant terms explicitly."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Splitting a single primary study into five separate numbered footnote/bibliography entries solely to attach distinct passage crops.",
+      "proposed_rule": "Keep one citation key and bibliography entry per unique source rather than duplicating the same paper across multiple footnotes; stack labeled passage crops or inline page/figure locators inside that single reference callout when distinct claims rely on separate passages."
+    }
+  ]
+}
