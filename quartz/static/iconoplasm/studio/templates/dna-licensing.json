@@ -40,7 +40,7 @@
       "height": 526,
       "color": "#a85a14",
       "fill": "#fdf8f0",
-      "label_align": "right",
+      "label_align": "center",
       "label_override": true
     },
     {
@@ -313,7 +313,7 @@
       "type": "gene",
       "symbol": "PLK1",
       "label": "PLK1",
-      "x": 442,
+      "x": 78,
       "y": 912,
       "width": 96,
       "height": 128,
@@ -463,7 +463,7 @@
       "type": "gene",
       "symbol": "CCNB1",
       "label": "CCNB1",
-      "x": 78,
+      "x": 258,
       "y": 912,
       "width": 96,
       "height": 128,
@@ -488,7 +488,7 @@
       "type": "gene",
       "symbol": "CDK1",
       "label": "CDK1",
-      "x": 258,
+      "x": 442,
       "y": 912,
       "width": 96,
       "height": 128,
@@ -1021,8 +1021,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "right",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1030,25 +1030,16 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 117.8
+        "dx": 88,
+        "dy": 134
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 7.9
+        "dx": 103,
+        "dy": -6
       },
-      "vertices": [
-        {
-          "x": 796,
-          "y": 211.8
-        },
-        {
-          "x": 796,
-          "y": 445.9
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Activated MCM2 rings eject one DNA strand and unzip the duplex bidirectionally into an Active fork."
@@ -1109,27 +1100,27 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 102,
-        "dy": 81.9
+        "dy": 117.8
       },
       "target_anchor": {
-        "dx": 61.4,
+        "dx": 34.6,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 226,
-          "y": 175.9
+          "x": 210,
+          "y": 211.8
         },
         {
-          "x": 226,
-          "y": 851
+          "x": 210,
+          "y": 846
         },
         {
-          "x": 689.4,
-          "y": 851
+          "x": 662.6,
+          "y": 846
         }
       ],
       "evidence": {
@@ -1149,7 +1140,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "left",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1157,27 +1148,23 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 99.8
       },
       "target_anchor": {
-        "dx": 19.2,
-        "dy": 134
+        "dx": -6,
+        "dy": 28.2
       },
       "vertices": [
         {
-          "x": 41,
+          "x": 28,
           "y": 193.8
         },
         {
-          "x": 41,
-          "y": 1083
-        },
-        {
-          "x": 461.2,
-          "y": 1083
+          "x": 28,
+          "y": 940.2
         }
       ],
       "evidence": {
@@ -1196,8 +1183,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
-      "target_side": "right",
+      "source_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1205,23 +1192,31 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 10.2
+        "dx": 7.7,
+        "dy": -6
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 74,
+        "dy": 134
       },
       "vertices": [
         {
-          "x": 206,
-          "y": 922.2
+          "x": 449.7,
+          "y": 860
         },
         {
-          "x": 206,
-          "y": 211.8
+          "x": 194,
+          "y": 860
+        },
+        {
+          "x": 194,
+          "y": 307
+        },
+        {
+          "x": 152,
+          "y": 307
         }
       ],
       "evidence": {
@@ -1251,11 +1246,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 23.8,
+        "dx": 5.8,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 23.8,
+        "dx": 5.8,
         "dy": 134
       },
       "vertices": [],
@@ -1319,7 +1314,7 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 10.2
@@ -1330,11 +1325,11 @@
       },
       "vertices": [
         {
-          "x": 216,
+          "x": 226,
           "y": 402.2
         },
         {
-          "x": 216,
+          "x": 226,
           "y": 193.8
         }
       ],
@@ -1375,11 +1370,11 @@
       "vertices": [
         {
           "x": 346.3,
-          "y": 351.8
+          "y": 345.8
         },
         {
           "x": 446.8,
-          "y": 263.7
+          "y": 269.7
         }
       ],
       "evidence": {
@@ -1409,11 +1404,11 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 23.8,
+        "dx": 90.2,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 23.8,
+        "dx": 90.2,
         "dy": 134
       },
       "vertices": [],
@@ -1434,7 +1429,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "top",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1442,31 +1437,31 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 88.3,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 7.7,
-        "dy": -6
+        "dx": 5,
+        "dy": 134
       },
       "vertices": [
         {
           "x": 346.3,
-          "y": 591
+          "y": 568
         },
         {
-          "x": 593,
-          "y": 591
+          "x": 784,
+          "y": 568
         },
         {
-          "x": 593,
-          "y": 77
+          "x": 784,
+          "y": 268
         },
         {
-          "x": 835.7,
-          "y": 77
+          "x": 833,
+          "y": 268
         }
       ],
       "evidence": {
@@ -1494,14 +1489,14 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 102,
         "dy": 10.2
       },
       "target_anchor": {
-        "dx": 34.6,
-        "dy": -6
+        "dx": 20,
+        "dy": 134
       },
       "vertices": [
         {
@@ -1510,11 +1505,19 @@
         },
         {
           "x": 583,
-          "y": 67
+          "y": 580
         },
         {
-          "x": 862.6,
-          "y": 67
+          "x": 798,
+          "y": 580
+        },
+        {
+          "x": 798,
+          "y": 282
+        },
+        {
+          "x": 848,
+          "y": 282
         }
       ],
       "evidence": {
@@ -1533,8 +1536,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "top",
-      "target_side": "top",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1544,23 +1547,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 88.3,
-        "dy": -6
+        "dx": 102,
+        "dy": 64
       },
       "target_anchor": {
-        "dx": 34.6,
-        "dy": -6
+        "dx": -6,
+        "dy": 64
       },
-      "vertices": [
-        {
-          "x": 346.3,
-          "y": 895
-        },
-        {
-          "x": 662.6,
-          "y": 895
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "High CCNB1–CDK1 phosphorylates the core ubiquitin ligase in mitosis to open CDC20's binding pocket."
@@ -1598,11 +1592,11 @@
       "vertices": [
         {
           "x": 635.7,
-          "y": 885
+          "y": 862
         },
         {
-          "x": 166.3,
-          "y": 885
+          "x": 346.3,
+          "y": 862
         }
       ],
       "evidence": {
@@ -1621,7 +1615,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "left",
       "jumps": "none",
       "head_size": 8,
@@ -1630,10 +1624,10 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 4.8,
-        "dy": 134
+        "dx": -6,
+        "dy": 10.2
       },
       "target_anchor": {
         "dx": -6,
@@ -1641,15 +1635,11 @@
       },
       "vertices": [
         {
-          "x": 446.8,
-          "y": 1073
+          "x": 52,
+          "y": 922.2
         },
         {
-          "x": 51,
-          "y": 1073
-        },
-        {
-          "x": 51,
+          "x": 52,
           "y": 509.8
         }
       ],
@@ -1678,7 +1668,7 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 117.8
@@ -1689,11 +1679,11 @@
       },
       "vertices": [
         {
-          "x": 31,
+          "x": 40,
           "y": 211.8
         },
         {
-          "x": 31,
+          "x": 40,
           "y": 656.2
         }
       ],
@@ -1713,7 +1703,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "top",
+      "source_side": "right",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1722,27 +1712,27 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 88.3,
-        "dy": -6
+        "dx": 102,
+        "dy": 81.9
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 10.2
+        "dx": 7.7,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 166.3,
-          "y": 77
+          "x": 242,
+          "y": 175.9
         },
         {
-          "x": 573,
-          "y": 77
+          "x": 242,
+          "y": 298
         },
         {
-          "x": 573,
-          "y": 402.2
+          "x": 635.7,
+          "y": 298
         }
       ],
       "evidence": {
@@ -1762,7 +1752,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "top",
-      "target_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1770,27 +1760,31 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 88.3,
+        "dx": 88,
         "dy": -6
       },
       "target_anchor": {
-        "dx": 102,
-        "dy": 117.8
+        "dx": 88,
+        "dy": 134
       },
       "vertices": [
         {
-          "x": 716.3,
-          "y": 843
+          "x": 716,
+          "y": 846
         },
         {
-          "x": 765,
-          "y": 843
+          "x": 756,
+          "y": 846
         },
         {
-          "x": 765,
-          "y": 509.8
+          "x": 756,
+          "y": 556
+        },
+        {
+          "x": 716,
+          "y": 556
         }
       ],
       "evidence": {
@@ -1829,11 +1823,11 @@
       },
       "vertices": [
         {
-          "x": 777,
+          "x": 768,
           "y": 656.2
         },
         {
-          "x": 777,
+          "x": 768,
           "y": 211.8
         }
       ],
@@ -1979,11 +1973,11 @@
       "vertices": [
         {
           "x": 797.7,
-          "y": 1147.8
+          "y": 1109
         },
         {
           "x": 719.2,
-          "y": 1081.7
+          "y": 1109
         }
       ],
       "evidence": {
@@ -2003,7 +1997,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2017,25 +2011,17 @@
         "dy": 134
       },
       "target_anchor": {
-        "dx": 91.2,
-        "dy": 134
+        "dx": 88.3,
+        "dy": -6
       },
       "vertices": [
         {
           "x": 832.8,
-          "y": 1080.2
+          "y": 1086.2
         },
         {
-          "x": 903,
-          "y": 1122
-        },
-        {
-          "x": 903,
-          "y": 1349
-        },
-        {
-          "x": 719.2,
-          "y": 1349
+          "x": 716.3,
+          "y": 1140.3
         }
       ],
       "evidence": {
