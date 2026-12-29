@@ -155,14 +155,13 @@
       <path class="im-edge-path" d="M 544 656.2 L 554.2 656.2 Q 583 656.2 583 627.4 L 583 97 Q 583 67 613 67 L 853.3 67 Q 862.6 67 862.6 76.3 L 862.6 88" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="CDC20" data-kind="activate" data-tip="High CCNB1–CDK1 phosphorylates the core ubiquitin ligase in mitosis to open CDC20's binding pocket.">
-      <path class="im-edge-hit" d="M 346.3 906 L 346.3 895.8 Q 346.3 895 347.1 895 L 662.6 895 L 662.6 906" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 346.3 906 L 346.3 895.8 Q 346.3 895 347.1 895 L 662.6 895 L 662.6 906" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-15803d)"/>
+      <path class="im-edge-hit" d="M 346.3 906 L 346.3 895.8 Q 346.3 895 347.1 895 L 635.7 895 L 635.7 906" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 346.3 906 L 346.3 895.8 Q 346.3 895 347.1 895 L 635.7 895 L 635.7 906" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-15803d)"/>
     </g>
     <g class="im-edge" data-from="CDC20" data-to="CCNB1" data-kind="inhibit" data-tip="Once released at anaphase onset, CDC20 targets CCNB1 for proteasomal destruction to collapse CDK1 activity.">
-      <path class="im-edge-hit" d="M 635.7 906 L 635.7 895.8 Q 635.7 885 624.9 885 L 175.6 885 Q 166.3 885 166.3 894.3 L 166.3 906" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 213 885 L 199 885" stroke="#f2faf4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 635.9 902 L 635.4 888" stroke="#f2faf4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 635.7 906 L 635.7 895.8 Q 635.7 885 624.9 885 L 175.6 885 Q 166.3 885 166.3 894.3 L 166.3 906" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-15803d)"/>
+      <path class="im-edge-hit" d="M 662.6 906 L 662.6 895.8 Q 662.6 869 635.8 869 L 191.6 869 Q 166.3 869 166.3 894.3 L 166.3 906" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 213 869 L 199 869" stroke="#f2faf4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 662.6 906 L 662.6 895.8 Q 662.6 869 635.8 869 L 191.6 869 Q 166.3 869 166.3 894.3 L 166.3 906" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-15803d)"/>
     </g>
     <g class="im-edge" data-from="PLK1" data-to="FBXO5" data-kind="inhibit" data-tip="At mitotic entry, PLK1 phosphorylates FBXO5 to trigger its destruction and unplug the ubiquitin ligase.">
       <path class="im-edge-hit" d="M 446.8 1046 L 446.8 1056.2 Q 446.8 1073 430 1073 L 81 1073 Q 51 1073 51 1043 L 51 519.1 Q 51 509.8 60.3 509.8 L 72 509.8" fill="none" stroke="transparent" stroke-width="18"/>

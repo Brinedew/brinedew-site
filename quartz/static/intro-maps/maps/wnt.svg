@@ -16,11 +16,11 @@
     <marker id="im-bar-a63d40" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#a63d40" stroke-width="2.4" stroke-linecap="round"/></marker>
     <marker id="im-arr-b3741b" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#b3741b"/></marker>
     <marker id="im-bar-b3741b" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b3741b" stroke-width="2.4" stroke-linecap="round"/></marker>
-    <clipPath id="im-clip-0"><rect x="362.0" y="74.0" width="96" height="128" rx="3"/></clipPath>
-    <clipPath id="im-clip-1"><rect x="36.0" y="74.0" width="96" height="128" rx="3"/></clipPath>
-    <clipPath id="im-clip-2"><rect x="204.0" y="74.0" width="96" height="128" rx="3"/></clipPath>
-    <clipPath id="im-clip-3"><rect x="670.0" y="74.0" width="96" height="128" rx="3"/></clipPath>
-    <clipPath id="im-clip-4"><rect x="978.0" y="74.0" width="96" height="128" rx="3"/></clipPath>
+    <clipPath id="im-clip-0"><rect x="362.0" y="82.0" width="96" height="128" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="36.0" y="82.0" width="96" height="128" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="204.0" y="82.0" width="96" height="128" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="670.0" y="82.0" width="96" height="128" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="978.0" y="82.0" width="96" height="128" rx="3"/></clipPath>
     <clipPath id="im-clip-5"><rect x="362.0" y="302.0" width="96" height="128" rx="3"/></clipPath>
     <clipPath id="im-clip-6"><rect x="204.0" y="302.0" width="96" height="128" rx="3"/></clipPath>
     <clipPath id="im-clip-7"><rect x="514.0" y="302.0" width="96" height="128" rx="3"/></clipPath>
@@ -46,21 +46,21 @@
     <rect x="14" y="14" width="316" height="1276" rx="12" fill="#fdf5f3"/>
     <text x="172" y="37" class="im-col-label" fill="#b8432b" text-anchor="middle">QUIESCENCE</text>
     <rect x="342" y="14" width="460" height="1276" rx="12" fill="#fdf8f0"/>
-    <text data-label-override="true" x="356" y="37" class="im-col-label" fill="#a85a14" text-anchor="start">STEMNESS</text>
+    <text x="572" y="37" class="im-col-label" fill="#a85a14" text-anchor="middle">STEMNESS</text>
     <rect x="954" y="14" width="318" height="1276" rx="12" fill="#f3f7fd"/>
     <text x="1113" y="37" class="im-col-label" fill="#235387" text-anchor="middle">POLARITY &amp; MOTILITY</text>
   </g>
   <g class="im-terr-layer">
-    <rect x="26" y="50" width="292" height="180" rx="10" fill="#fae8e3"/>
-    <text data-label-override="true" x="172" y="67" class="im-terr-label" fill="#9a3412" text-anchor="middle">Antagonists</text>
+    <rect x="26" y="56" width="292" height="174" rx="10" fill="#fae8e3"/>
+    <text data-label-override="true" x="172" y="73" class="im-terr-label" fill="#9a3412" text-anchor="middle">Antagonists</text>
     <rect x="188" y="264" width="130" height="210" rx="10" fill="#fae8e3"/>
     <text x="200" y="281" class="im-terr-label" fill="#9a3412" text-anchor="start">Clearance</text>
     <rect x="26" y="514" width="292" height="486" rx="10" fill="#fae8e3"/>
     <text x="306" y="531" class="im-terr-label" fill="#9a3412" text-anchor="end">Destruction complex</text>
     <rect x="26" y="1040" width="292" height="224" rx="10" fill="#fae8e3"/>
     <text x="38" y="1057" class="im-terr-label" fill="#9a3412" text-anchor="start">Feedback &amp; lock</text>
-    <rect x="352" y="50" width="118" height="424" rx="10" fill="#f8ecd7"/>
-    <text x="364" y="67" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Niche</text>
+    <rect x="352" y="56" width="118" height="418" rx="10" fill="#f8ecd7"/>
+    <text x="364" y="73" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Niche</text>
     <rect x="504" y="264" width="284" height="218" rx="10" fill="#f8ecd7"/>
     <text x="516" y="281" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Co-receptor</text>
     <rect x="460" y="764" width="204" height="236" rx="10" fill="#f8ecd7"/>
@@ -83,7 +83,7 @@
     <line x1="14" y1="1025" x2="1272" y2="1025" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
   </g>
   <g class="im-edge-layer">
-    <text x="1258" y="55" class="im-comp-label" text-anchor="end">EXTRACELLULAR</text>
+    <text x="28" y="55" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>
     <text x="28" y="244" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>
     <text x="28" y="268" class="im-comp-label" text-anchor="start">PLASMA MEMBRANE</text>
     <text x="28" y="492" class="im-comp-label" text-anchor="start">PLASMA MEMBRANE</text>
@@ -107,47 +107,46 @@
       <path class="im-edge-path" d="M 209.8 694 L 209.8 810" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-a63d40)"/>
     </g>
     <g class="im-edge" data-from="RSPO3" data-to="LGR5" data-kind="activate" data-tip="RSPO3 binds the high-affinity stem-cell receptor LGR5 to anchor potentiation strictly inside the niche.">
-      <path class="im-edge-hit" d="M 382 208 L 382 296" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 382 208 L 382 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
+      <path class="im-edge-hit" d="M 382 216 L 382 296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 382 216 L 382 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
     </g>
     <g class="im-edge" data-from="RSPO3" data-to="RNF43" data-kind="inhibit" data-tip="RSPO3 bridges RNF43 to LGR5, driving ternary internalization and clearance of the E3 ligase.">
-      <path class="im-edge-hit" d="M 356 191.8 L 345.8 191.8 Q 343 191.8 343 194.6 L 343 286.9 Q 343 312.2 317.7 312.2 L 306 312.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 356 191.8 L 345.8 191.8 Q 343 191.8 343 194.6 L 343 286.9 Q 343 312.2 317.7 312.2 L 306 312.2" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
+      <path class="im-edge-hit" d="M 356 199.8 L 345.8 199.8 Q 343 199.8 343 202.6 L 343 286.9 Q 343 312.2 317.7 312.2 L 306 312.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 356 199.8 L 345.8 199.8 Q 343 199.8 343 202.6 L 343 286.9 Q 343 312.2 317.7 312.2 L 306 312.2" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
     </g>
     <g class="im-edge" data-from="LGR5" data-to="RNF43" data-kind="inhibit" data-tip="LGR5 mediates RSPO3-triggered endocytosis of RNF43, lifting surface receptor clearance in stem cells.">
       <path class="im-edge-hit" d="M 356 366 L 306 366" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 356 366 L 306 366" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
     </g>
     <g class="im-edge" data-from="DKK1" data-to="LRP6" data-kind="inhibit" data-tip="DKK1 stoichiometrically occupies the LRP6 E3–E4 beta-propellers, blocking WNT3A-driven receptor bridging.">
-      <path class="im-edge-hit" d="M 138 191.8 L 148.2 191.8 Q 168 191.8 168 211.6 L 168 230 Q 168 260 198 260 L 444.9 260 Q 470 260 470 285.1 L 470 287.1 Q 470 312.2 495.1 312.2 L 508 312.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 375 260 L 389 260" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 336 260 L 350 260" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 138 191.8 L 148.2 191.8 Q 168 191.8 168 211.6 L 168 230 Q 168 260 198 260 L 444.9 260 Q 470 260 470 285.1 L 470 287.1 Q 470 312.2 495.1 312.2 L 508 312.2" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
+      <path class="im-edge-hit" d="M 138 199.8 L 148.2 199.8 Q 168 199.8 168 219.6 L 168 234 Q 168 264 198 264 L 446.9 264 Q 470 264 470 287.1 L 470 289.1 Q 470 312.2 493.1 312.2 L 508 312.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 375 264 L 389 264" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 336 264 L 350 264" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 138 199.8 L 148.2 199.8 Q 168 199.8 168 219.6 L 168 234 Q 168 264 198 264 L 446.9 264 Q 470 264 470 287.1 L 470 289.1 Q 470 312.2 493.1 312.2 L 508 312.2" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="NOTUM" data-to="WNT3A" data-kind="inhibit" data-tip="NOTUM enzymatically hydrolyzes the essential palmitoleate tail of WNT3A, disarming canonical reception.">
-      <path class="im-edge-hit" d="M 265.4 68 L 265.4 57.8 Q 265.4 57 266.2 57 L 677.7 57 L 677.7 68" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 265.4 68 L 265.4 57.8 Q 265.4 57 266.2 57 L 677.7 57 L 677.7 68" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
+      <path class="im-edge-hit" d="M 292.3 76 L 292.3 65.8 Q 292.3 47 311.1 47 L 660.4 47 Q 677.7 47 677.7 64.3 L 677.7 76" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 292.3 76 L 292.3 65.8 Q 292.3 47 311.1 47 L 660.4 47 Q 677.7 47 677.7 64.3 L 677.7 76" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="WNT3A" data-to="LRP6" data-kind="activate" data-tip="WNT3A bridges LRP6 into a ternary complex with FZD8 to nucleate canonical signalosomes.">
-      <path class="im-edge-hit" d="M 664 191.8 L 653.8 191.8 Q 623.8 191.8 614 220.2 L 612.1 225.9 Q 602.3 254.3 602.3 284.3 L 602.3 296" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 664 191.8 L 653.8 191.8 Q 623.8 191.8 614 220.2 L 612.1 225.9 Q 602.3 254.3 602.3 284.3 L 602.3 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
+      <path class="im-edge-hit" d="M 664 199.8 L 651.9 199.8 Q 623.8 199.8 613.5 226 L 612.6 228.1 Q 602.3 254.3 602.3 282.4 L 602.3 296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 664 199.8 L 651.9 199.8 Q 623.8 199.8 613.5 226 L 612.6 228.1 Q 602.3 254.3 602.3 282.4 L 602.3 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
     </g>
     <g class="im-edge" data-from="WNT3A" data-to="FZD8" data-kind="activate" data-tip="WNT3A inserts its palmitoleate thumb into the hydrophobic CRD groove of FZD8.">
-      <path class="im-edge-hit" d="M 772 191.8 L 807.7 191.8 Q 837.7 191.8 837.7 221.8 L 837.7 296" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 772 191.8 L 807.7 191.8 Q 837.7 191.8 837.7 221.8 L 837.7 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
+      <path class="im-edge-hit" d="M 772 199.8 L 807.7 199.8 Q 837.7 199.8 837.7 229.8 L 837.7 296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 772 199.8 L 807.7 199.8 Q 837.7 199.8 837.7 229.8 L 837.7 296" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
     </g>
     <g class="im-edge" data-from="WNT5A" data-to="FZD8" data-kind="activate" data-tip="WNT5A binds FZD8 competitively against WNT3A while steering the complex away from LRP6.">
-      <path class="im-edge-hit" d="M 972 191.8 L 948.3 191.8 Q 918.3 191.8 918.3 221.8 L 918.3 296" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 972 191.8 L 948.3 191.8 Q 918.3 191.8 918.3 221.8 L 918.3 296" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
+      <path class="im-edge-hit" d="M 972 199.8 L 948.3 199.8 Q 918.3 199.8 918.3 229.8 L 918.3 296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 972 199.8 L 948.3 199.8 Q 918.3 199.8 918.3 229.8 L 918.3 296" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
     <g class="im-edge" data-from="WNT5A" data-to="ROR2" data-kind="activate" data-tip="WNT5A engages the cysteine-rich domain of ROR2 to assemble non-canonical receptor complexes.">
-      <path class="im-edge-hit" d="M 998 208 L 998 296" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 998 208 L 998 296" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
+      <path class="im-edge-hit" d="M 998 216 L 998 296" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 998 216 L 998 296" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
     <g class="im-edge" data-from="NOTUM" data-to="WNT5A" data-kind="inhibit" data-tip="NOTUM hydrolyzes the palmitoleate tail of WNT5A, disarming both canonical and non-canonical reception.">
-      <path class="im-edge-hit" d="M 292.3 68 L 292.3 57.8 Q 292.3 47 303.1 47 L 976.4 47 Q 985.7 47 985.7 56.3 L 985.7 68" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 292.1 64 L 292.6 50" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 292.3 68 L 292.3 57.8 Q 292.3 47 303.1 47 L 976.4 47 Q 985.7 47 985.7 56.3 L 985.7 68" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
+      <path class="im-edge-hit" d="M 265.4 76 L 265.4 43 Q 265.4 13 295.4 13 L 955.7 13 Q 985.7 13 985.7 43 L 985.7 76" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 265.4 76 L 265.4 43 Q 265.4 13 295.4 13 L 955.7 13 Q 985.7 13 985.7 43 L 985.7 76" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="CSNK1G1" data-to="LRP6" data-kind="activate" data-tip="Membrane-tethered CSNK1G1 completes dual phosphorylation of LRP6 PPPSPxS motifs to arm AXIN1 docking and GSK3B blockade.">
       <path class="im-edge-hit" d="M 664 366 L 616 366" fill="none" stroke="transparent" stroke-width="18"/>
@@ -158,8 +157,8 @@
       <path class="im-edge-path" d="M 508 419.8 L 497.8 419.8 Q 470 419.8 470 447.6 L 470 484.6 Q 470 519.2 445.5 543.7 L 443.2 546 Q 419 570.2 384.8 570.2 L 347.7 570.2 L 306 570.2" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
     </g>
     <g class="im-edge" data-from="LRP6" data-to="GSK3B" data-kind="inhibit" data-tip="Dually phosphorylated LRP6 PPPSPxS tails insert into the GSK3B catalytic cleft as a tight pseudosubstrate inhibitor.">
-      <path class="im-edge-hit" d="M 518.8 436 L 518.8 731 Q 518.8 761 488.8 761 L 322.3 761 Q 292.3 761 292.3 791 L 292.3 810" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 518.8 436 L 518.8 731 Q 518.8 761 488.8 761 L 322.3 761 Q 292.3 761 292.3 791 L 292.3 810" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
+      <path class="im-edge-hit" d="M 518.8 436 L 518.8 721 Q 518.8 751 488.8 751 L 322.3 751 Q 292.3 751 292.3 781 L 292.3 810" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 518.8 436 L 518.8 721 Q 518.8 751 488.8 751 L 322.3 751 Q 292.3 751 292.3 781 L 292.3 810" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
     </g>
     <g class="im-edge" data-from="FZD8" data-to="DVL2" data-kind="activate" data-tip="Clustered FZD8 recruits DVL2 via DEP-domain docking to nucleate head-to-tail signalosome filaments.">
       <path class="im-edge-hit" d="M 853.8 436 L 853.8 554" fill="none" stroke="transparent" stroke-width="18"/>
@@ -167,11 +166,11 @@
       <path class="im-edge-path" d="M 853.8 436 L 853.8 554" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
     </g>
     <g class="im-edge" data-from="RNF43" data-to="FZD8" data-kind="inhibit" data-tip="RNF43 ubiquitinates the intracellular loops of FZD8, triggering rapid endocytosis and lysosomal turnover.">
-      <path class="im-edge-hit" d="M 295.2 436 L 295.2 446.2 Q 295.2 463 312 463 L 768 463 Q 798 463 798 433 L 798 380.3 Q 798 366 812.3 366 L 824 366" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-hit" d="M 295.2 436 L 295.2 446.2 Q 295.2 463 312 463 L 777.3 463 Q 798 463 798 442.3 L 798 434.1 Q 798 419.8 812.3 419.8 L 824 419.8" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 601.7 463 L 615.7 463" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 463 463 L 477 463" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 511.8 463 L 525.8 463" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 295.2 436 L 295.2 446.2 Q 295.2 463 312 463 L 768 463 Q 798 463 798 433 L 798 380.3 Q 798 366 812.3 366 L 824 366" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
+      <path class="im-edge-path" d="M 295.2 436 L 295.2 446.2 Q 295.2 463 312 463 L 777.3 463 Q 798 463 798 442.3 L 798 434.1 Q 798 419.8 812.3 419.8 L 824 419.8" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="DVL2" data-to="AXIN1" data-kind="inhibit" data-tip="DVL2 polymers co-polymerize with AXIN1 via multivalent DIX–DAX avidity, titrating it away from cytosolic destruction.">
       <path class="im-edge-hit" d="M 824 624 L 306 624" fill="none" stroke="transparent" stroke-width="18"/>
@@ -179,20 +178,19 @@
       <path class="im-edge-path" d="M 824 624 L 306 624" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
     </g>
     <g class="im-edge" data-from="APC" data-to="CTNNB1" data-kind="inhibit" data-tip="APC displaces phosphorylated CTNNB1 off scarce AXIN1 and shields its phospho-degron for proteasomal delivery.">
-      <path class="im-edge-hit" d="M 138 677.8 L 148.2 677.8 Q 175 677.8 175 704.6 L 175 721 Q 175 751 205 751 L 377 751 Q 407 751 407 781 L 407 796.2 Q 407 826.2 437 826.2 L 508 826.2" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 179.1 741.8 L 190.9 749.4" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 202.8 751 L 216.8 751" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 397.8 755.1 L 405.4 766.9" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 138 677.8 L 148.2 677.8 Q 175 677.8 175 704.6 L 175 721 Q 175 751 205 751 L 377 751 Q 407 751 407 781 L 407 796.2 Q 407 826.2 437 826.2 L 508 826.2" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
+      <path class="im-edge-hit" d="M 138 677.8 L 148.2 677.8 Q 175 677.8 175 704.6 L 175 731 Q 175 761 205 761 L 377 761 Q 407 761 407 791 L 407 796.2 Q 407 826.2 437 826.2 L 508 826.2" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 179.1 751.8 L 190.9 759.4" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 202.8 761 L 216.8 761" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 290.7 761 L 304.7 761" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 138 677.8 L 148.2 677.8 Q 175 677.8 175 704.6 L 175 731 Q 175 761 205 761 L 377 761 Q 407 761 407 791 L 407 796.2 Q 407 826.2 437 826.2 L 508 826.2" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="GSK3B" data-to="CTNNB1" data-kind="inhibit" data-tip="GSK3B processively phosphorylates Thr41, Ser37, and Ser33 on primed CTNNB1 to construct its phospho-degron.">
       <path class="im-edge-hit" d="M 306 880 L 508 880" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 306 880 L 508 880" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="CSNK1A1" data-to="CTNNB1" data-kind="inhibit" data-tip="CSNK1A1 primes CTNNB1 at Ser45, licensing processive GSK3B phosphorylation and proteasomal turnover.">
-      <path class="im-edge-hit" d="M 127.2 950 L 127.2 960.2 Q 127.2 977 144 977 L 372 977 Q 402 977 402 947 L 402 892.1 Q 402 862.1 432 862.1 L 508 862.1" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 401.4 886.6 L 405.8 873.4" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 127.2 950 L 127.2 960.2 Q 127.2 977 144 977 L 372 977 Q 402 977 402 947 L 402 892.1 Q 402 862.1 432 862.1 L 508 862.1" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
+      <path class="im-edge-hit" d="M 127.2 950 L 127.2 960.2 Q 127.2 977 144 977 L 372.6 977 Q 402 977 402 947.6 L 402 945.2 Q 402 915.8 431.4 915.8 L 508 915.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 127.2 950 L 127.2 960.2 Q 127.2 977 144 977 L 372.6 977 Q 402 977 402 947.6 L 402 945.2 Q 402 915.8 431.4 915.8 L 508 915.8" fill="none" stroke="#a63d40" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-a63d40)"/>
     </g>
     <g class="im-edge" data-from="ROR2" data-to="VANGL2" data-kind="activate" data-tip="WNT5A-engaged ROR2 induces graded phosphorylation of VANGL2 to orient planar cell polarity across tissues.">
       <path class="im-edge-hit" d="M 1080 366 L 1124 366" fill="none" stroke="transparent" stroke-width="18"/>
@@ -218,9 +216,9 @@
       <path class="im-edge-path" d="M 932 419.8 L 942.2 419.8 Q 948.5 419.8 948.5 426.1 L 948.5 682 Q 948.5 712 978.5 712 L 1154.7 712 Q 1169 712 1169 726.3 L 1169 738" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
     <g class="im-edge" data-from="ROR2" data-to="molecule-ca2" data-kind="activate" data-tip="WNT5A–ROR2 complexes synergize with FZD8 to amplify localized intracellular Ca²⁺ transients.">
-      <path class="im-edge-hit" d="M 1080 419.8 L 1090.2 419.8 Q 1097 419.8 1097 426.6 L 1097 473 Q 1097 503 1127 503 L 1213 503 Q 1243 503 1243 533 L 1243 735.7 Q 1243 751 1227.7 751 L 1216 751" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 1101.1 493.8 L 1112.9 501.4" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 1080 419.8 L 1090.2 419.8 Q 1097 419.8 1097 426.6 L 1097 473 Q 1097 503 1127 503 L 1213 503 Q 1243 503 1243 533 L 1243 735.7 Q 1243 751 1227.7 751 L 1216 751" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
+      <path class="im-edge-hit" d="M 1080 419.8 L 1090.2 419.8 Q 1097 419.8 1097 426.6 L 1097 456 Q 1097 486 1127 486 L 1213 486 Q 1243 486 1243 516 L 1243 735.7 Q 1243 751 1227.7 751 L 1216 751" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 1101.1 476.8 L 1112.9 484.4" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 1080 419.8 L 1090.2 419.8 Q 1097 419.8 1097 426.6 L 1097 456 Q 1097 486 1127 486 L 1213 486 Q 1243 486 1243 516 L 1243 735.7 Q 1243 751 1227.7 751 L 1216 751" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
     <g class="im-edge" data-from="molecule-ca2" data-to="CAMK2A" data-kind="activate" data-tip="Cytosolic Ca²⁺ spikes trigger calmodulin binding and Thr286 autophosphorylation to lock CAMK2A active.">
       <path class="im-edge-hit" d="M 1178 782 L 1178 810" fill="none" stroke="transparent" stroke-width="18"/>
@@ -235,8 +233,8 @@
       <path class="im-edge-path" d="M 968 880 L 616 880" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-2858a8)"/>
     </g>
     <g class="im-edge" data-from="CTNNB1" data-to="TLE1" data-kind="inhibit" data-tip="Nuclear CTNNB1 competitively displaces the TLE1 corepressor and HDACs from TCF7L2 enhancers.">
-      <path class="im-edge-hit" d="M 508 933.8 L 442 933.8 Q 412 933.8 412 963.8 L 412 993 Q 412 1023 382 1023 L 322.3 1023 Q 292.3 1023 292.3 1053 L 292.3 1078" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 508 933.8 L 442 933.8 Q 412 933.8 412 963.8 L 412 993 Q 412 1023 382 1023 L 322.3 1023 Q 292.3 1023 292.3 1053 L 292.3 1078" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
+      <path class="im-edge-hit" d="M 508 933.8 L 442 933.8 Q 412 933.8 412 963.8 L 412 979 Q 412 1009 382 1009 L 322.3 1009 Q 292.3 1009 292.3 1039 L 292.3 1078" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 508 933.8 L 442 933.8 Q 412 933.8 412 963.8 L 412 979 Q 412 1009 382 1009 L 322.3 1009 Q 292.3 1009 292.3 1039 L 292.3 1078" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b3741b)"/>
     </g>
     <g class="im-edge" data-from="CTNNB1" data-to="TCF7L2" data-kind="activate" data-tip="Stabilized CTNNB1 enters the nucleus and docks on DNA-bound TCF7L2 via its central Armadillo repeats.">
       <path class="im-edge-hit" d="M 518.8 950 L 518.8 960.2 Q 518.8 990.2 493.9 1006.9 L 475.2 1019.6 Q 450.3 1036.3 450.3 1066.3 L 450.3 1078" fill="none" stroke="transparent" stroke-width="18"/>
@@ -269,7 +267,7 @@
     </g>
     <g class="im-edge" data-from="TCF7L2" data-to="RNF43" data-kind="activate" data-tip="Nuclear TCF7L2 induces RNF43 expression, tightening membrane FZD8 clearance to restrict stem-cell niche width.">
       <path class="im-edge-hit" d="M 356 1094.2 L 345.8 1094.2 Q 315.8 1094.2 315.6 1064.2 L 315.2 1025 Q 315 995 285 995 L 49 995 Q 19 995 19 965 L 19 449.8 Q 19 419.8 49 419.8 L 156.3 419.8 L 198 419.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 315.4 1030.5 L 314.8 1016.5" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 315.5 1016.3 L 309.5 1003.7" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 175 995 L 161 995" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 356 1094.2 L 345.8 1094.2 Q 315.8 1094.2 315.6 1064.2 L 315.2 1025 Q 315 995 285 995 L 49 995 Q 19 995 19 965 L 19 449.8 Q 19 419.8 49 419.8 L 156.3 419.8 L 198 419.8" fill="none" stroke="#b3741b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b3741b)"/>
     </g>
@@ -277,33 +275,33 @@
   <g class="im-node-layer">
     <g class="im-node" data-id="RSPO3" data-kind="gene" data-label="RSPO3" data-tone-color="#8a4b0f" data-chapter="4" data-tip="RSPO3 — Secreted niche potentiator that bridges LGR5 and RNF43 to strip receptor clearance off stem-cell membranes.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/88/88a62a4a5dea565e44cce1e172fb9117fa3226a6b36a92c7611159e0d31ac115/small.webp" x="362.0" y="74.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="RSPO3"/>
+        <image href="https://img.brinedew.bio/portraits/v1/88/88a62a4a5dea565e44cce1e172fb9117fa3226a6b36a92c7611159e0d31ac115/small.webp" x="362.0" y="82.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="RSPO3"/>
       </g>
-      <text x="410.0" y="217.5" class="im-gene-label">RSPO3</text>
+      <text x="410.0" y="225.5" class="im-gene-label">RSPO3</text>
     </g>
     <g class="im-node" data-id="DKK1" data-kind="gene" data-label="DKK1" data-tone-color="#9a3412" data-chapter="4" data-tip="DKK1 — Secreted stoichiometric antagonist that occupies LRP6 E3–E4 propellers to block canonical bridging while sparing FZD8.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/ed/ed9417f02cbec464c7c36d5070f89aa1375d854cd3393a01acfdd713a9f9431e/small.webp" x="36.0" y="74.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="DKK1"/>
+        <image href="https://img.brinedew.bio/portraits/v1/ed/ed9417f02cbec464c7c36d5070f89aa1375d854cd3393a01acfdd713a9f9431e/small.webp" x="36.0" y="82.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="DKK1"/>
       </g>
-      <text x="84.0" y="217.5" class="im-gene-label">DKK1</text>
+      <text x="84.0" y="225.5" class="im-gene-label">DKK1</text>
     </g>
     <g class="im-node" data-id="NOTUM" data-kind="gene" data-label="NOTUM" data-tone-color="#9a3412" data-chapter="4" data-tip="NOTUM — Secreted carboxylesterase that cleaves the palmitoleate tail off both WNT3A and WNT5A to silence all FZD reception.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/c5/c5644a78d235af02cd9c59ce0aa23828392ab148ab22b355b5bbd4bbe824347e/small.webp" x="204.0" y="74.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="NOTUM"/>
+        <image href="https://img.brinedew.bio/portraits/v1/c5/c5644a78d235af02cd9c59ce0aa23828392ab148ab22b355b5bbd4bbe824347e/small.webp" x="204.0" y="82.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="NOTUM"/>
       </g>
-      <text x="252.0" y="217.5" class="im-gene-label">NOTUM</text>
+      <text x="252.0" y="225.5" class="im-gene-label">NOTUM</text>
     </g>
     <g class="im-node" data-id="WNT3A" data-kind="gene" data-label="WNT3A" data-tone-color="#a85a14" data-chapter="3" data-tip="WNT3A — Palmitoleated canonical ligand that clamps FZD8 and LRP6 together to nucleate cytosolic destruction-complex arrest.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/0f/0f69b3452aeb5683a1c90e03f2db833319cb3bcc7033aa5103960c590bcf9b91/small.webp" x="670.0" y="74.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="WNT3A"/>
+        <image href="https://img.brinedew.bio/portraits/v1/0f/0f69b3452aeb5683a1c90e03f2db833319cb3bcc7033aa5103960c590bcf9b91/small.webp" x="670.0" y="82.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="WNT3A"/>
       </g>
-      <text x="718.0" y="217.5" class="im-gene-label">WNT3A</text>
+      <text x="718.0" y="225.5" class="im-gene-label">WNT3A</text>
     </g>
     <g class="im-node" data-id="WNT5A" data-kind="gene" data-label="WNT5A" data-tone-color="#235387" data-chapter="6" data-tip="WNT5A — Palmitoleated non-canonical ligand that engages ROR2 and FZD8 to drive planar polarity and Ca²⁺ while excluding LRP6.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/c7/c7ca81459b19eeff4b3486ff8562c455f8c7c700890c10150473cfaddfea0c33/small.webp" x="978.0" y="74.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="WNT5A"/>
+        <image href="https://img.brinedew.bio/portraits/v1/c7/c7ca81459b19eeff4b3486ff8562c455f8c7c700890c10150473cfaddfea0c33/small.webp" x="978.0" y="82.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="WNT5A"/>
       </g>
-      <text x="1026.0" y="217.5" class="im-gene-label">WNT5A</text>
+      <text x="1026.0" y="225.5" class="im-gene-label">WNT5A</text>
     </g>
     <g class="im-node" data-id="LGR5" data-kind="gene" data-label="LGR5" data-tone-color="#8a4b0f" data-chapter="4" data-tip="LGR5 — Seven-pass stem-cell marker receptor that captures niche RSPO3 to drive ternary internalization and clearance of RNF43.">
       <g class="im-portrait-wrap">

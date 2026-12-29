@@ -140,16 +140,16 @@
       <path class="im-edge-path" d="M 882 554.9 L 841.8 554.9 L 657.3 554.9 Q 627.3 554.9 627.3 524.9 L 627.3 328 Q 627.3 298 597.3 298 L 466 298 Q 436 298 433.6 327.9 L 430.1 373.1 Q 427.7 403 397.7 403 L 386 403" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="LFNG" data-to="NOTCH1" data-kind="activate" data-tip="LFNG adds sugars to NOTCH1 in the Golgi, boosting DLL1-driven cleavage.">
-      <path class="im-edge-hit" d="M 690 384 L 667.3 384 Q 637.3 384 637.3 354 L 637.3 318 Q 637.3 288 607.3 288 L 382.1 288 Q 371.8 288 371.8 298.3 L 371.8 310" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 690 384 L 667.3 384 Q 637.3 384 637.3 354 L 637.3 318 Q 637.3 288 607.3 288 L 382.1 288 Q 371.8 288 371.8 298.3 L 371.8 310" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 690 345.9 L 665.1 345.9 Q 637.3 345.9 637.3 318.1 L 637.3 315.8 Q 637.3 288 609.5 288 L 382.1 288 Q 371.8 288 371.8 298.3 L 371.8 310" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 690 345.9 L 665.1 345.9 Q 637.3 345.9 637.3 318.1 L 637.3 315.8 Q 637.3 288 609.5 288 L 382.1 288 Q 371.8 288 371.8 298.3 L 371.8 310" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="LFNG" data-to="JAG1" data-kind="inhibit" data-tip="LFNG glycosylation suppresses productive activation of NOTCH1 by JAG1.">
       <path class="im-edge-hit" d="M 690 326.9 L 677.3 326.9 Q 647.3 326.9 647.3 296.9 L 647.3 228.7 Q 647.3 213.1 631.7 213.1 L 620 213.1" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 690 326.9 L 677.3 326.9 Q 647.3 326.9 647.3 296.9 L 647.3 228.7 Q 647.3 213.1 631.7 213.1 L 620 213.1" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="JAG1" data-to="NOTCH1" data-kind="activate" data-tip="JAG1 also engages and pulls NOTCH1 across the cell-cell gap.">
-      <path class="im-edge-hit" d="M 517.1 230 L 517.1 240.2 Q 517.1 270.2 487.1 271.7 L 377.9 277 Q 357.6 278 357.6 298.3 L 357.6 310" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 517.1 230 L 517.1 240.2 Q 517.1 270.2 487.1 271.7 L 377.9 277 Q 357.6 278 357.6 298.3 L 357.6 310" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 517.1 230 L 517.1 240.2 Q 517.1 256 501.3 256 L 387.6 256 Q 357.6 256 357.6 286 L 357.6 310" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 517.1 230 L 517.1 240.2 Q 517.1 256 501.3 256 L 387.6 256 Q 357.6 256 357.6 286 L 357.6 310" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
   </g>
   <g class="im-node-layer">

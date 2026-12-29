@@ -201,8 +201,8 @@
       <path class="im-edge-path" d="M 567 956 L 430 956" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDKN1A" data-to="molecule-senescent_sasp" data-kind="activate" data-tip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP.">
-      <path class="im-edge-hit" d="M 678 956 L 688.2 956 Q 702 956 702 969.8 L 702 981 Q 702 1004 725 1004 L 741.3 1004 Q 756.6 1004 756.6 988.7 L 756.6 977" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 678 956 L 688.2 956 Q 702 956 702 969.8 L 702 981 Q 702 1004 725 1004 L 741.3 1004 Q 756.6 1004 756.6 988.7 L 756.6 977" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+      <path class="im-edge-hit" d="M 678 988 L 756.6 988 L 756.6 977" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 678 988 L 756.6 988 L 756.6 977" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
   </g>
   <g class="im-node-layer">

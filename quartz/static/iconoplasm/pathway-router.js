@@ -542,7 +542,7 @@ export function resolvePorts(nodes, rawEdges) {
     const x1 = Math.min(fn.x + fn.w / 2, tn.x + tn.w / 2)
     const x2 = Math.max(fn.x + fn.w / 2, tn.x + tn.w / 2)
     const y1 = Math.min(fn.y + fn.h / 2, tn.y + tn.h / 2)
-    const y2 = Math.max(fn.y + fn.w / 2, tn.y + tn.h / 2)
+    const y2 = Math.max(fn.y + fn.h / 2, tn.y + tn.h / 2)
     for (const o of nodes) {
       if (o.id === fn.id || o.id === tn.id) continue
       if (horizontal) {
@@ -624,16 +624,27 @@ export function resolvePorts(nodes, rawEdges) {
         if (e.fromSide !== "bottom" && e.fromSide !== "top") e.fromSide = side
         if (e.toSide !== "bottom" && e.toSide !== "top") e.toSide = side
       } else {
-        const k1 = `${e.from}:${e.fromSide}:0.5`
-        const k2 = `${e.to}:${e.toSide}:0.5`
-        if (!lockedPins.has(k1) && !lockedPins.has(k2)) {
-          if (e.fromFrac === null) {
-            e.fromFrac = 0.5
-            lockedPins.add(k1)
-          }
-          if (e.toFrac === null) {
-            e.toFrac = 0.5
-            lockedPins.add(k2)
+        const pillSideShared = (node, side) =>
+          node.kind === "molecule" &&
+          node.h <= 48 &&
+          (side === "left" || side === "right") &&
+          resolved.filter(
+            (o) =>
+              (o.from === node.id && o.fromSide === side) ||
+              (o.to === node.id && o.toSide === side),
+          ).length >= 2
+        if (!pillSideShared(fn, e.fromSide) && !pillSideShared(tn, e.toSide)) {
+          const k1 = `${e.from}:${e.fromSide}:0.5`
+          const k2 = `${e.to}:${e.toSide}:0.5`
+          if (!lockedPins.has(k1) && !lockedPins.has(k2)) {
+            if (e.fromFrac === null) {
+              e.fromFrac = 0.5
+              lockedPins.add(k1)
+            }
+            if (e.toFrac === null) {
+              e.toFrac = 0.5
+              lockedPins.add(k2)
+            }
           }
         }
       }
@@ -770,11 +781,17 @@ export function resolvePorts(nodes, rawEdges) {
       const bx = otherB.x + otherB.w / 2
       const by = otherB.y + otherB.h / 2
       if (horizontal) {
-        if (ax < ncx && bx < ncx && Math.abs(ay - by) > 60) {
-          return Math.abs(ay - ncy) - Math.abs(by - ncy)
+        if (ax < ncx && bx < ncx) {
+          if (Math.abs(ay - by) > 60) return Math.abs(ay - ncy) - Math.abs(by - ncy)
+          if (Math.abs(ay - ncy) <= 60 && Math.abs(by - ncy) <= 60 && Math.abs(ax - bx) > 40) {
+            return bx - ax
+          }
         }
-        if (ax > ncx && bx > ncx && Math.abs(ay - by) > 60) {
-          return Math.abs(by - ncy) - Math.abs(ay - ncy)
+        if (ax > ncx && bx > ncx) {
+          if (Math.abs(ay - by) > 60) return Math.abs(by - ncy) - Math.abs(ay - ncy)
+          if (Math.abs(ay - ncy) <= 60 && Math.abs(by - ncy) <= 60 && Math.abs(ax - bx) > 40) {
+            return bx - ax
+          }
         }
         return ax - bx || a.edge._idx - b.edge._idx
       }
@@ -816,7 +833,7 @@ export function resolvePorts(nodes, rawEdges) {
       )
       candidates = outer.length ? outer : [0.05, 0.95]
     } else if (isPillSide) {
-      candidates = [0.22, 0.78, 0.36, 0.64, 0.5]
+      candidates = [0.32, 0.68, 0.22, 0.78, 0.5]
     } else if (isPillHoriz) {
       // Keep top/bottom pins on the flat roof of stadium molecule pills (not gauges/genes).
       const rad = Math.min(node.h / 2, node.w / 2)
@@ -836,7 +853,15 @@ export function resolvePorts(nodes, rawEdges) {
     if (validSlots.length >= missing.length) {
       const targets = missing.map((it) => {
         const other = byId.get(it.role === "from" ? it.edge.to : it.edge.from)
-        return horizontal ? other.x + other.w / 2 : other.y + other.h / 2
+        const otherSide = it.role === "from" ? it.edge.toSide : it.edge.fromSide
+        if (horizontal) {
+          if (otherSide === "left") return other.x
+          if (otherSide === "right") return other.x + other.w
+          return other.x + other.w / 2
+        }
+        if (otherSide === "top") return other.y
+        if (otherSide === "bottom") return other.y + other.h
+        return other.y + other.h / 2
       })
       let bestCost = Infinity
       let bestPick = null
@@ -889,6 +914,63 @@ export function resolvePorts(nodes, rawEdges) {
       usedPos.push(best.c * span)
     }
   }
+  // Uncross reciprocal / parallel L-nested edge pairs sharing the same two nodes
+  // on perpendicular faces (e.g. SMO->GRK2 right->top and GRK2->SMO top->right)
+  // so outer-pairs-with-outer and inner-pairs-with-inner.
+  const isHorizSide = (s) => s === "top" || s === "bottom"
+  const pairPinCoord = (edge, role) => {
+    const node = byId.get(role === "from" ? edge.from : edge.to)
+    const side = role === "from" ? edge.fromSide : edge.toSide
+    const frac = role === "from" ? edge.fromFrac : edge.toFrac
+    const h = isHorizSide(side)
+    return (h ? node.x : node.y) + frac * (h ? node.w : node.h)
+  }
+  const roleOn = (edge, nid) => (edge.from === nid ? "from" : edge.to === nid ? "to" : null)
+  const sideOf = (edge, role) => (role === "from" ? edge.fromSide : edge.toSide)
+  const setFrac = (edge, role, frac) => {
+    if (role === "from") edge.fromFrac = frac
+    else edge.toFrac = frac
+  }
+  const getFrac = (edge, role) => (role === "from" ? edge.fromFrac : edge.toFrac)
+  for (let i = 0; i < resolved.length; i++) {
+    for (let j = i + 1; j < resolved.length; j++) {
+      const A = resolved[i]
+      const B = resolved[j]
+      if (!((A.from === B.from && A.to === B.to) || (A.from === B.to && A.to === B.from))) continue
+      const uId = A.from
+      const vId = A.to
+      const rAu = roleOn(A, uId)
+      const rAv = roleOn(A, vId)
+      const rBu = roleOn(B, uId)
+      const rBv = roleOn(B, vId)
+      const sAu = sideOf(A, rAu)
+      const sBu = sideOf(B, rBu)
+      const sAv = sideOf(A, rAv)
+      const sBv = sideOf(B, rBv)
+      if (sAu !== sBu || sAv !== sBv) continue
+      if (isHorizSide(sAu) === isHorizSide(sAv)) continue
+      // Normalize so VNode owns the vertical face (left/right) and HNode owns the horizontal face (top/bottom).
+      const [vnId, hnId, rAvn, rBvn, rAhn, rBhn] = isHorizSide(sAv)
+        ? [uId, vId, rAu, rBu, rAv, rBv]
+        : [vId, uId, rAv, rBv, rAu, rBu]
+      const vn = byId.get(vnId)
+      const hn = byId.get(hnId)
+      const dx = hn.x + hn.w / 2 >= vn.x + vn.w / 2 ? 1 : -1
+      const dy = hn.y + hn.h / 2 >= vn.y + vn.h / 2 ? 1 : -1
+      const ya = pairPinCoord(A, rAvn)
+      const yb = pairPinCoord(B, rBvn)
+      const xa = pairPinCoord(A, rAhn)
+      const xb = pairPinCoord(B, rBhn)
+      if (Math.abs(ya - yb) < 0.5 || Math.abs(xa - xb) < 0.5) continue
+      // Nested (crossing-free) iff outer-y (-dy) matches outer-x (+dx).
+      if ((ya - yb) * -dy * (xa - xb) * dx < 0) {
+        const fA = getFrac(A, rAvn)
+        const fB = getFrac(B, rBvn)
+        setFrac(A, rAvn, fB)
+        setFrac(B, rBvn, fA)
+      }
+    }
+  }
   // Snap opposite-facing unobstructed pairs whose pins fall within <= 42px
   // onto one shared exact coordinate so libavoid draws dead-straight lines
   // instead of < 38px S-jogs (including 0.5px center mismatches).
@@ -907,6 +989,12 @@ export function resolvePorts(nodes, rawEdges) {
     if (node.kind === "molecule" && horizontal) {
       const rad = Math.min(node.h / 2, node.w / 2)
       const pad = Math.min(span / 2 - 1, rad + 1)
+      return [[base + pad, base + span - pad]]
+    }
+    if (node.kind === "molecule" && !horizontal) {
+      const rad = Math.min(node.h / 2, node.w / 2)
+      const maxDy = Math.sqrt(Math.max(0, (rad + 8.0) ** 2 - (rad + 6) ** 2))
+      const pad = Math.max(6, span / 2 - maxDy)
       return [[base + pad, base + span - pad]]
     }
     return [[base + 6, base + span - 6]]
@@ -1413,7 +1501,7 @@ export function routeStudioDocument(
       x1: box.x1 - 2,
       y1: box.y1 - 2,
       x2: box.x2 + 2,
-      y2: box.y2 + 2,
+      y2: box.y2 + 6,
     })
   }
   const nodeObstacles = []
@@ -2001,6 +2089,66 @@ export function routeStudioDocument(
     }
   }
 
+  // Keep horizontal interior segments off double-dashed membrane divider lines
+  // (edges may still cross membranes vertically, just not ride inside the bilayer).
+  const membraneBands = (workDoc.nodes || [])
+    .filter((n) => n.type === "compartment" && n.shape === "membrane")
+    .map((n) => {
+      const midY = Number(n.y) + Number(n.height) / 2
+      return { y1: midY - 8, y2: midY + 8, midY }
+    })
+  const inMembraneBand = (y) => membraneBands.some((b) => y >= b.y1 && y <= b.y2)
+  for (const rec of routes) {
+    if (rec.rawPts.length < 4) continue
+    for (let i = 1; i <= rec.rawPts.length - 3; i++) {
+      const a = rec.rawPts[i]
+      const b = rec.rawPts[i + 1]
+      if (Math.abs(a[1] - b[1]) >= 0.8 || Math.abs(a[0] - b[0]) < 24) continue
+      const band = membraneBands.find((mb) => a[1] >= mb.y1 && a[1] <= mb.y2)
+      if (!band) continue
+      const targetsY = [
+        band.midY - 14,
+        band.midY + 14,
+        band.midY - 18,
+        band.midY + 18,
+        band.midY - 22,
+        band.midY + 22,
+        band.midY - 26,
+        band.midY + 26,
+      ]
+      for (const ty of targetsY) {
+        if (inMembraneBand(ty)) continue
+        const cand = rec.rawPts.map((p) => [p[0], p[1]])
+        cand[i][1] = round1(ty)
+        cand[i + 1][1] = round1(ty)
+        const dPrev = Math.hypot(cand[i][0] - cand[i - 1][0], cand[i][1] - cand[i - 1][1])
+        const dNext = Math.hypot(cand[i + 2][0] - cand[i + 1][0], cand[i + 2][1] - cand[i + 1][1])
+        if (i === 1 && dPrev < 10.5) continue
+        if (i === cand.length - 3 && dNext < 11.5) continue
+        if (dPrev < 2 || dNext < 2) continue
+        if (ty < 6 || ty > docHeight - 6) continue
+        if (
+          labelObstacles.some((lbl) =>
+            segHitsRect(cand[i][0], cand[i][1], cand[i + 1][0], cand[i + 1][1], lbl),
+          )
+        ) {
+          continue
+        }
+        if (
+          segClearAll(cand[i - 1], cand[i], rec.e.from, false) &&
+          segClearAll(cand[i], cand[i + 1], rec.e.id, true) &&
+          segClearAll(cand[i + 1], cand[i + 2], rec.e.to, false) &&
+          !hasSegHeadHit(cand, rec.e.id) &&
+          !hasSegOverlap(cand, rec.e.id) &&
+          !hasSegNodePortCross(cand, rec)
+        ) {
+          rec.rawPts = simplifyOrth(cand)
+          break
+        }
+      }
+    }
+  }
+
   // Collapse avoidable short S-jogs (< 38px) by sliding the start/end pin along
   // its safe face interval when unobstructed and >= 13.5px from sibling pins.
   const safeRangeFor = (node, side) => {
@@ -2018,6 +2166,12 @@ export function routeStudioDocument(
     if (node.kind === "molecule" && horiz) {
       const rad = Math.min(node.h / 2, node.w / 2)
       const pad = Math.min(span / 2 - 1, rad + 1)
+      return [[base + pad, base + span - pad]]
+    }
+    if (node.kind === "molecule" && !horiz) {
+      const rad = Math.min(node.h / 2, node.w / 2)
+      const maxDy = Math.sqrt(Math.max(0, (rad + 8.0) ** 2 - (rad + 6) ** 2))
+      const pad = Math.max(6, span / 2 - maxDy)
       return [[base + pad, base + span - pad]]
     }
     return [[base + 6, base + span - 6]]
