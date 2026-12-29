@@ -2202,8 +2202,8 @@
     touch-action: pan-y;
   }
 
-  /* Quiet editorial dropdowns (harmonized hairline ink, no glowing outlines) */
-  .markdown-preview-view select,
+  /* Quiet editorial dropdowns (wiki prose & Vega bindings only; never app UIs) */
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select,
   .vega-chart .vega-bind select {
     appearance: none;
     box-sizing: border-box;
@@ -2225,7 +2225,7 @@
   }
 
   @supports not (appearance: base-select) {
-    .markdown-preview-view select,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select,
     .vega-chart .vega-bind select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4d43' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -2233,40 +2233,46 @@
       background-size: 0.9rem 0.9rem;
     }
 
-    :root[saved-theme="dark"] .markdown-preview-view select,
+    :root[saved-theme="dark"]
+      body[data-slug^="wiki/"]
+      .markdown-preview-view.markdown-rendered
+      select,
     :root[saved-theme="dark"] .vega-chart .vega-bind select,
-    :root[data-theme="dark"] .markdown-preview-view select,
+    :root[data-theme="dark"]
+      body[data-slug^="wiki/"]
+      .markdown-preview-view.markdown-rendered
+      select,
     :root[data-theme="dark"] .vega-chart .vega-bind select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc5ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     }
   }
 
-  .markdown-preview-view select:hover:not(:disabled),
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select:hover:not(:disabled),
   .vega-chart .vega-bind select:hover:not(:disabled),
-  .markdown-preview-view select:open,
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select:open,
   .vega-chart .vega-bind select:open {
     border-color: color-mix(in srgb, var(--darkgray) 42%, var(--ui-border));
     background-color: color-mix(in srgb, var(--ui-bg) 38%, var(--light) 62%);
   }
 
-  .markdown-preview-view select:focus,
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select:focus,
   .vega-chart .vega-bind select:focus {
     outline: none;
   }
 
-  .markdown-preview-view select:focus-visible,
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select:focus-visible,
   .vega-chart .vega-bind select:focus-visible {
     outline: none;
     border-color: var(--darkgray);
   }
 
-  .markdown-preview-view select:disabled,
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select:disabled,
   .vega-chart .vega-bind select:disabled {
     opacity: 0.55;
     cursor: default;
   }
 
-  .markdown-preview-view select option,
+  body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option,
   .vega-chart .vega-bind select option {
     background-color: var(--light);
     color: var(--dark);
@@ -2274,7 +2280,7 @@
   }
 
   @supports (appearance: base-select) {
-    .markdown-preview-view select,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select,
     .vega-chart .vega-bind select {
       appearance: base-select;
       align-items: center;
@@ -2284,7 +2290,7 @@
       background-image: none;
     }
 
-    .markdown-preview-view select::picker-icon,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select::picker-icon,
     .vega-chart .vega-bind select::picker-icon {
       content: "";
       flex: none;
@@ -2298,12 +2304,12 @@
       transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .markdown-preview-view select:open::picker-icon,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select:open::picker-icon,
     .vega-chart .vega-bind select:open::picker-icon {
       transform: rotate(180deg);
     }
 
-    .markdown-preview-view select::picker(select),
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select::picker(select),
     .vega-chart .vega-bind select::picker(select) {
       appearance: base-select;
       margin-block: 0.25rem;
@@ -2318,14 +2324,20 @@
       box-shadow: 0 6px 18px color-mix(in srgb, var(--dark) 8%, transparent);
     }
 
-    :root[saved-theme="dark"] .markdown-preview-view select::picker(select),
+    :root[saved-theme="dark"]
+      body[data-slug^="wiki/"]
+      .markdown-preview-view.markdown-rendered
+      select::picker(select),
     :root[saved-theme="dark"] .vega-chart .vega-bind select::picker(select),
-    :root[data-theme="dark"] .markdown-preview-view select::picker(select),
+    :root[data-theme="dark"]
+      body[data-slug^="wiki/"]
+      .markdown-preview-view.markdown-rendered
+      select::picker(select),
     :root[data-theme="dark"] .vega-chart .vega-bind select::picker(select) {
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
 
-    .markdown-preview-view select option,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option,
     .vega-chart .vega-bind select option {
       padding: 0.4rem 0.72rem;
       border-radius: 0;
@@ -2337,26 +2349,26 @@
       transition: background-color 120ms ease;
     }
 
-    .markdown-preview-view select option::checkmark,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option::checkmark,
     .vega-chart .vega-bind select option::checkmark {
       display: none;
     }
 
-    .markdown-preview-view select option:focus,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option:focus,
     .vega-chart .vega-bind select option:focus {
       outline: none;
     }
 
-    .markdown-preview-view select option:checked,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option:checked,
     .vega-chart .vega-bind select option:checked {
       background-color: color-mix(in srgb, var(--ui-bg) 78%, var(--lightgray) 22%);
       color: var(--dark);
       font-weight: 500;
     }
 
-    .markdown-preview-view select option:hover,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option:hover,
     .vega-chart .vega-bind select option:hover,
-    .markdown-preview-view select option:focus-visible,
+    body[data-slug^="wiki/"] .markdown-preview-view.markdown-rendered select option:focus-visible,
     .vega-chart .vega-bind select option:focus-visible {
       outline: none;
       background-color: color-mix(in srgb, var(--lightgray) 48%, var(--light) 52%);
