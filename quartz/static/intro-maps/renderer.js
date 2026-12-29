@@ -120,7 +120,8 @@
           var labelText = g.getAttribute("data-label") || id
           var hg = el("g", { class: "im-hgnc-box" }, g)
           el("rect", { x: x, y: y, width: w, height: h, rx: 4, fill: "#ffffff" }, hg)
-          var fontSize = Math.max(12, Math.min(16, Math.round(w * 0.145)))
+          var maxByWidth = (w * 0.9) / Math.max(1, labelText.length * 0.66)
+          var fontSize = Math.max(14, Math.min(24, Math.round(Math.min(w * 0.2175, maxByWidth))))
           var ht = el(
             "text",
             {
@@ -398,7 +399,7 @@
     var mapId = (params.get("map") || "").replace(/[^a-z0-9-]/gi, "").toLowerCase()
     if (!mapId) return
     var wrap = document.getElementById("im-canvas-wrap")
-    window.__introMapReady = fetch("/static/intro-maps/maps/" + mapId + ".svg?v=3")
+    window.__introMapReady = fetch("/static/intro-maps/maps/" + mapId + ".svg?v=4")
       .then(function (r) {
         if (!r.ok) throw new Error("Failed to load SVG map: " + mapId)
         return r.text()

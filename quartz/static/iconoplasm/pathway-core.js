@@ -2,11 +2,12 @@
 // UI + WebMCP agents) and Node tooling. Operates directly on standard Studio v5
 // diagram documents (`diagram-document.js`) — no parallel file format.
 import {
+  PATHWAY_TYPE_SCALE,
   approxLabelWidth,
   enclosingFaction,
   hasSWobble,
   segHitsRect,
-} from "./pathway-router.js?v=02d4f833ea97ac4f"
+} from "./pathway-router.js?v=69f60bced4b90ca7"
 
 // Maps tone-color hexes (node) -> accepted matching faction edge stroke hexes.
 export const TONE_TO_STROKES = new Map([
@@ -222,20 +223,26 @@ export function lintStudioDocument(doc) {
   // Structural & gene caption obstacle boxes for edge collision audits
   const captionBoxes = genes.map((g) => {
     const sym = g.symbol || g.label || g.id
-    const lw = Math.min(Number(g.width), Math.max(24, sym.length * 7.4))
+    const lw = Math.min(
+      Number(g.width),
+      Math.max(24, sym.length * (PATHWAY_TYPE_SCALE.geneCharWidth - 0.3)),
+    )
     const cx = Number(g.x) + Number(g.width) / 2
     return {
       id: sym,
       x1: cx - lw / 2,
       y1: Number(g.y) + Number(g.height) + 4,
       x2: cx + lw / 2,
-      y2: Number(g.y) + Number(g.height) + 18,
+      y2: Number(g.y) + Number(g.height) + 4 + PATHWAY_TYPE_SCALE.geneLabelHeight,
     }
   })
   const structLabelBoxes = []
   for (const h of headers) {
-    const fs = Number(h.font_size) || 11
-    const w = approxLabelWidth(h.text, fs, 0.8)
+    const fs = Math.max(
+      PATHWAY_TYPE_SCALE.compLabel,
+      Number(h.font_size) || PATHWAY_TYPE_SCALE.compLabel,
+    )
+    const w = approxLabelWidth(h.text, fs, PATHWAY_TYPE_SCALE.compLetterSpacing)
     const x1 =
       h.align === "right"
         ? Number(h.x) + Number(h.width || 220) - w
@@ -245,16 +252,16 @@ export function lintStudioDocument(doc) {
     structLabelBoxes.push({
       text: String(h.text).trim(),
       x1,
-      y1: Number(h.y),
+      y1: Number(h.y) + PATHWAY_TYPE_SCALE.compLabelY - PATHWAY_TYPE_SCALE.compCapHeight,
       x2: x1 + w,
-      y2: Number(h.y) + fs + 2,
+      y2: Number(h.y) + PATHWAY_TYPE_SCALE.compLabelY + 2,
     })
   }
   for (const f of factions) {
     if (!f.label) continue
     const isCol = Number(f.height) >= height * 0.65
-    const fs = isCol ? 13 : 12.5
-    const w = approxLabelWidth(f.label, fs, isCol ? 0.9 : 0.1)
+    const fs = isCol ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel
+    const w = approxLabelWidth(f.label, fs, isCol ? PATHWAY_TYPE_SCALE.colLetterSpacing : 0.1)
     const align = f.label_align || "left"
     const x1 =
       align === "right"
@@ -262,12 +269,14 @@ export function lintStudioDocument(doc) {
         : align === "center"
           ? Number(f.x) + Number(f.width) / 2 - w / 2
           : Number(f.x) + 14
+    const baseY =
+      Number(f.y) + (isCol ? PATHWAY_TYPE_SCALE.colLabelY : PATHWAY_TYPE_SCALE.terrLabelY)
     structLabelBoxes.push({
       text: String(f.label).trim(),
       x1,
-      y1: Number(f.y) + 6,
+      y1: baseY - fs * 0.85,
       x2: x1 + w,
-      y2: Number(f.y) + 6 + fs + 2,
+      y2: baseY + 2,
     })
   }
 

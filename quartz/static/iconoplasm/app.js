@@ -13780,7 +13780,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   var diagramStudioRenders = 0
   function loadDiagramStudio() {
     if (!diagramStudioPromise) {
-      diagramStudioPromise = import("./diagram-studio.js?v=210fcfa48ae89b58").then(
+      diagramStudioPromise = import("./diagram-studio.js?v=04951dab9650bdcf").then(
         function (module) {
           diagramStudio = module
           return module

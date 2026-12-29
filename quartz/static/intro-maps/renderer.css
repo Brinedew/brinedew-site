@@ -288,16 +288,16 @@ html.im-hgnc .im-hgnc-box {
   display: block !important;
 }
 
-/* Subtle structural labels inside SVG */
+/* Subtle structural labels inside SVG (1.5x, matches PATHWAY_TYPE_SCALE) */
 .im-col-label {
-  font-size: 12.5px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .im-comp-label {
-  font-size: 10.5px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -305,32 +305,32 @@ html.im-hgnc .im-hgnc-box {
 }
 
 .im-terr-label {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .im-gene-label {
-  font-size: 13.5px;
+  font-size: 20px;
   font-weight: 800;
   fill: #0f172a;
   text-anchor: middle;
 }
 
 .im-concept-label {
-  font-size: 13px;
+  font-size: 19.5px;
   font-weight: 700;
   text-anchor: middle;
 }
 
 .im-edge-label {
-  font-size: 10.5px;
+  font-size: 16px;
   font-weight: 700;
   fill: #475569;
   text-anchor: middle;
 }
 
 .im-hgnc-text {
-  font-size: 14px;
+  font-size: 21px;
   font-weight: 800;
   fill: #0f172a;
   text-anchor: middle;

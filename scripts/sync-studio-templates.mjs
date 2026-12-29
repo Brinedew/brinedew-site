@@ -15,7 +15,10 @@ import {
   createDiagramDocument,
   normalizeGeneSymbol,
 } from "../quartz/static/iconoplasm/diagram-document.js"
-import { routeStudioDocument } from "../quartz/static/iconoplasm/pathway-router.js"
+import {
+  PATHWAY_TYPE_SCALE,
+  routeStudioDocument,
+} from "../quartz/static/iconoplasm/pathway-router.js"
 import { buildIntroMapFromStudioDocument } from "./build-intro-map.mjs"
 import {
   ICONOPLASM_BLOT_HEIGHT,
@@ -560,7 +563,7 @@ function renderClassicPreviewSvg(doc, routeRes) {
       )
       if (n.label) {
         out.push(
-          `<text x="${lx}" y="${n.y + 24}" fill="${col}" font-size="13" font-weight="700" letter-spacing="0.06em" text-anchor="${anchor}">${esc(n.label.toUpperCase())}</text>`,
+          `<text x="${lx}" y="${n.y + PATHWAY_TYPE_SCALE.colLabelY}" fill="${col}" font-size="${PATHWAY_TYPE_SCALE.colLabel}" font-weight="700" letter-spacing="0.08em" text-anchor="${anchor}">${esc(n.label.toUpperCase())}</text>`,
         )
       }
     } else if (n.shape === "membrane") {
@@ -579,7 +582,7 @@ function renderClassicPreviewSvg(doc, routeRes) {
     } else if (n.shape === "nucleus") {
       out.push(
         `<ellipse cx="${n.x + n.width / 2}" cy="${n.y + n.height / 2}" rx="${n.width / 2}" ry="${n.height / 2}" fill="rgba(27,114,105,0.07)" stroke="rgba(27,114,105,0.5)" stroke-width="1.5"/>`,
-        `<text x="${n.x + n.width / 2}" y="${n.y + n.height - 14}" fill="#1b7269" font-size="13" font-weight="700" text-anchor="middle">${esc((n.label || "NUCLEUS").toUpperCase())}</text>`,
+        `<text x="${n.x + n.width / 2}" y="${n.y + n.height - 14}" fill="#1b7269" font-size="${PATHWAY_TYPE_SCALE.colLabel}" font-weight="700" text-anchor="middle">${esc((n.label || "NUCLEUS").toUpperCase())}</text>`,
       )
     }
   }
@@ -587,7 +590,7 @@ function renderClassicPreviewSvg(doc, routeRes) {
   for (const n of doc.nodes) {
     if (n.type !== "text") continue
     out.push(
-      `<text x="${n.x}" y="${n.y + 12}" fill="${n.color || "#64748b"}" font-size="${n.font_size || 11}" font-weight="${n.bold ? 700 : 400}" letter-spacing="0.07em">${esc(n.text)}</text>`,
+      `<text x="${n.x}" y="${n.y + PATHWAY_TYPE_SCALE.compLabelY}" fill="${n.color || "#64748b"}" font-size="${Math.max(PATHWAY_TYPE_SCALE.compLabel, n.font_size || PATHWAY_TYPE_SCALE.compLabel)}" font-weight="${n.bold ? 700 : 400}" letter-spacing="0.08em">${esc(n.text)}</text>`,
     )
   }
 
@@ -615,7 +618,7 @@ function renderClassicPreviewSvg(doc, routeRes) {
       const lx = (ax + bx) / 2
       const ly = e.label_position === "below" ? (ay + by) / 2 + 16 : (ay + by) / 2 - 8
       out.push(
-        `<text x="${lx}" y="${ly}" fill="${stroke}" font-size="11.5" font-weight="600" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">${esc(e.label)}</text>`,
+        `<text x="${lx}" y="${ly}" fill="${stroke}" font-size="${PATHWAY_TYPE_SCALE.edgeLabel}" font-weight="600" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke">${esc(e.label)}</text>`,
       )
     }
   }
@@ -627,7 +630,7 @@ function renderClassicPreviewSvg(doc, routeRes) {
     const col = n.color || "#334155"
     out.push(
       `<rect x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" rx="${Math.min(18, n.height / 2)}" fill="${fill}"/>`,
-      `<text x="${n.x + n.width / 2}" y="${n.y + n.height / 2 + 4.5}" fill="${col}" font-size="${n.font_size || 13}" font-weight="700" text-anchor="middle">${esc(n.label)}</text>`,
+      `<text x="${n.x + n.width / 2}" y="${n.y + n.height / 2 + PATHWAY_TYPE_SCALE.conceptLabelOffsetY}" fill="${col}" font-size="${Math.max(PATHWAY_TYPE_SCALE.conceptLabel, n.font_size || PATHWAY_TYPE_SCALE.conceptLabel)}" font-weight="700" text-anchor="middle">${esc(n.label)}</text>`,
     )
   }
 
@@ -649,9 +652,9 @@ function renderClassicPreviewSvg(doc, routeRes) {
       ticks,
       `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 38}" stroke="#20120b" stroke-width="2.6" stroke-linecap="round"/>`,
       `<circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff" stroke="#20120b" stroke-width="2"/>`,
-      `<text x="${cx - 56}" y="${cy + 46}" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">${esc(n.low_label || "LOW")}</text>`,
-      `<text x="${cx + 56}" y="${cy + 46}" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">${esc(n.high_label || "HIGH")}</text>`,
-      `<text x="${cx}" y="${n.y + n.height - 16}" fill="#20120b" font-size="18" font-weight="700" text-anchor="middle">${esc(n.label)}</text>`,
+      `<text x="${cx - 56}" y="${cy + 48}" fill="#64748b" font-size="${PATHWAY_TYPE_SCALE.gaugeTickLabel}" font-weight="700" text-anchor="middle">${esc(n.low_label || "LOW")}</text>`,
+      `<text x="${cx + 56}" y="${cy + 48}" fill="#64748b" font-size="${PATHWAY_TYPE_SCALE.gaugeTickLabel}" font-weight="700" text-anchor="middle">${esc(n.high_label || "HIGH")}</text>`,
+      `<text x="${cx}" y="${n.y + n.height - 14}" fill="#20120b" font-size="${PATHWAY_TYPE_SCALE.gaugeLabel}" font-weight="700" text-anchor="middle">${esc(n.label)}</text>`,
     )
   }
 
@@ -661,7 +664,7 @@ function renderClassicPreviewSvg(doc, routeRes) {
     out.push(
       `<clipPath id="clip-${esc(n.id)}"><rect x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" rx="4"/></clipPath>`,
       `<image href="${esc(imgUrl)}" x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-${esc(n.id)})"/>`,
-      `<text x="${n.x + n.width / 2}" y="${n.y + n.height + 16}" fill="#0f172a" font-size="13.5" font-weight="800" text-anchor="middle">${esc(n.symbol)}</text>`,
+      `<text x="${n.x + n.width / 2}" y="${n.y + n.height + PATHWAY_TYPE_SCALE.geneLabelOffsetY}" fill="#0f172a" font-size="${PATHWAY_TYPE_SCALE.geneLabel}" font-weight="800" text-anchor="middle">${esc(n.symbol)}</text>`,
     )
   }
 
@@ -677,11 +680,11 @@ async function renderSvgToWebp(page, svgText, viewW, viewH, outPath) {
     `<!doctype html><html><head><style>
       html,body{margin:0;padding:0;background:#fff;overflow:hidden}
       svg{display:block;width:${THUMB_WIDTH}px;height:${targetH}px}
-      .im-col-label{font:800 12.5px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-      .im-comp-label{font:700 10.5px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
-      .im-terr-label{font:700 12px system-ui,sans-serif}
-      .im-gene-label{font:800 13.5px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}
-      .im-concept-label{font:700 13px system-ui,sans-serif;text-anchor:middle}
+      .im-col-label{font:800 ${PATHWAY_TYPE_SCALE.colLabel}px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+      .im-comp-label{font:700 ${PATHWAY_TYPE_SCALE.compLabel}px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+      .im-terr-label{font:700 ${PATHWAY_TYPE_SCALE.terrLabel}px system-ui,sans-serif}
+      .im-gene-label{font:800 ${PATHWAY_TYPE_SCALE.geneLabel}px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}
+      .im-concept-label{font:700 ${PATHWAY_TYPE_SCALE.conceptLabel}px system-ui,sans-serif;text-anchor:middle}
       .im-edge-hit,.im-hgnc-box{display:none}
       .im-edge-path{fill:none;opacity:.92;stroke-linecap:round;stroke-linejoin:round}
       .im-edge-halo{fill:none}

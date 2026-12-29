@@ -234,11 +234,11 @@
       "id": "molecule-bipolar-tension",
       "type": "molecule",
       "label": "Bipolar tension",
-      "x": 688,
-      "y": 210,
-      "width": 136,
-      "height": 36,
-      "font_size": 13,
+      "x": 671,
+      "y": 209,
+      "width": 170,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#d3f0e6",
       "label_align": "",
@@ -674,11 +674,11 @@
       "id": "molecule-anaphase-split",
       "type": "molecule",
       "label": "Sister separation",
-      "x": 672,
+      "x": 651,
       "y": 1008,
-      "width": 146,
+      "width": 188,
       "height": 38,
-      "font_size": 13,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#d3f0e6",
       "label_align": "",
@@ -689,11 +689,11 @@
       "id": "molecule-g1-exit",
       "type": "molecule",
       "label": "Mitotic exit (G1)",
-      "x": 940,
+      "x": 926,
       "y": 1008,
-      "width": 148,
+      "width": 177,
       "height": 38,
-      "font_size": 13,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#d3f0e6",
       "label_align": "",
@@ -719,7 +719,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -754,7 +754,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -789,12 +789,12 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 84,
+        "dx": 5.5,
         "dy": 146
       },
       "target_anchor": {
@@ -803,7 +803,7 @@
       },
       "vertices": [
         {
-          "x": 768,
+          "x": 689.5,
           "y": 876
         },
         {
@@ -833,19 +833,28 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 111.8,
+        "dx": 132.8,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 783.8,
+          "y": 900
+        },
+        {
+          "x": 783.8,
+          "y": 980
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Opening centromeric cohesin lets opposing spindle tension pull all sister chromatids to opposite poles simultaneously."
@@ -868,7 +877,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -912,7 +921,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -947,7 +956,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -977,22 +986,22 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 21,
-        "dy": 146
+        "dx": -6,
+        "dy": 126
       },
       "vertices": [
         {
@@ -1008,8 +1017,12 @@
           "y": 866
         },
         {
-          "x": 705,
+          "x": 654,
           "y": 866
+        },
+        {
+          "x": 654,
+          "y": 808
         }
       ],
       "evidence": {
@@ -1034,7 +1047,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1064,22 +1077,22 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 5.3,
-        "dy": 146
+        "dx": -6,
+        "dy": 108
       },
       "vertices": [
         {
@@ -1087,8 +1100,12 @@
           "y": 856
         },
         {
-          "x": 689.3,
+          "x": 642,
           "y": 856
+        },
+        {
+          "x": 642,
+          "y": 790
         }
       ],
       "evidence": {
@@ -1113,7 +1130,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1161,7 +1178,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1205,7 +1222,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1240,7 +1257,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1284,7 +1301,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1332,12 +1349,12 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 49,
+        "dx": 66,
         "dy": -6
       },
       "target_anchor": {
@@ -1376,12 +1393,12 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 29.9,
+        "dx": 46.9,
         "dy": -6
       },
       "target_anchor": {
@@ -1420,7 +1437,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1455,7 +1472,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1490,7 +1507,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1534,7 +1551,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1569,7 +1586,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1604,7 +1621,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1639,7 +1656,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1691,7 +1708,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1735,7 +1752,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1770,7 +1787,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1779,7 +1796,7 @@
         "dy": 146
       },
       "target_anchor": {
-        "dx": 115.4,
+        "dx": 129.9,
         "dy": -6
       },
       "vertices": [
@@ -1814,7 +1831,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1849,7 +1866,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1893,7 +1910,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1937,7 +1954,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1946,7 +1963,7 @@
         "dy": 128.8
       },
       "target_anchor": {
-        "dx": 154,
+        "dx": 183,
         "dy": 8.4
       },
       "vertices": [

@@ -9,14 +9,15 @@ import {
 } from "./diagram-document.js?v=6bebf5bfb03a67ae"
 import {
   DEFAULT_FILLET_RADII,
+  PATHWAY_TYPE_SCALE,
   buildCrossingHalos,
   enclosingFaction,
   factionBgRects,
   layoutStudioLabels,
   routeStudioDocument,
   toRoundedPath,
-} from "./pathway-router.js?v=02d4f833ea97ac4f"
-import { matchesFactionColour } from "./pathway-core.js?v=e5a4b2b339948b95"
+} from "./pathway-router.js?v=69f60bced4b90ca7"
+import { matchesFactionColour } from "./pathway-core.js?v=faab64beb4b0f75f"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href
@@ -911,8 +912,16 @@ function geneAttrs(node, style = "portrait", ink = INK, toneColor = "") {
   const isBlot = style === "blot"
   const isHgnc = style === "hgnc"
   const imgUrl = isBlot ? blotUrl || portraitUrl : portraitUrl || blotUrl
-  const fontSize = Math.max(12, Math.min(16, Math.round(node.width * 0.145)))
-  const captionSize = Math.max(11, Math.min(13.5, Math.round(node.width * 0.118)))
+  const maxByWidth =
+    (node.width * 0.9) / Math.max(1, String(node.label || node.symbol || "").length * 0.66)
+  const fontSize = Math.max(
+    14,
+    Math.min(
+      PATHWAY_TYPE_SCALE.hgncMax,
+      Math.round(Math.min(node.width * PATHWAY_TYPE_SCALE.hgncRatio, maxByWidth)),
+    ),
+  )
+  const captionSize = PATHWAY_TYPE_SCALE.geneLabel
   return {
     body: { fill: isBlot ? "#2a1d15" : "transparent", stroke: "none" },
     fallback: {
@@ -955,7 +964,11 @@ function compartmentAttrs(node) {
   const attrs = {
     label: {
       text: isFaction ? String(node.label || "") : String(node.label || "").toUpperCase(),
-      letterSpacing: isFaction ? (isTallColumn ? 0.9 : 0.1) : 1.3,
+      letterSpacing: isFaction
+        ? isTallColumn
+          ? PATHWAY_TYPE_SCALE.colLetterSpacing
+          : 0.1
+        : PATHWAY_TYPE_SCALE.compLetterSpacing,
       fontWeight: isFaction ? 700 : 600,
     },
   }
@@ -970,7 +983,7 @@ function compartmentAttrs(node) {
             refX: "100%",
             refX2: -14,
             refY: isTallColumn ? 8 : 5,
-            fontSize: isTallColumn ? 13 : 12,
+            fontSize: isTallColumn ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel,
           }
         : align === "center"
           ? {
@@ -979,7 +992,7 @@ function compartmentAttrs(node) {
               refX: "50%",
               refX2: 0,
               refY: isTallColumn ? 8 : 5,
-              fontSize: isTallColumn ? 13 : 12,
+              fontSize: isTallColumn ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel,
             }
           : {
               textAnchor: "start",
@@ -987,7 +1000,7 @@ function compartmentAttrs(node) {
               refX: 14,
               refX2: 0,
               refY: isTallColumn ? 8 : 5,
-              fontSize: isTallColumn ? 13 : 12,
+              fontSize: isTallColumn ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel,
             }
     attrs.body = { stroke: "none", fill: node.fill || tint(colour, 0.08) }
     Object.assign(attrs.label, labelPos, textFill(colour))

@@ -16,6 +16,7 @@ import process from "node:process"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import {
   HALO_PARAMS,
+  PATHWAY_TYPE_SCALE,
   enclosingFaction,
   layoutStudioLabels,
   routeStudioDocument,
@@ -162,20 +163,31 @@ export async function buildIntroMapFromStudioDocument(
   const renderWash = (n, cls, rx, padX, labelY) => {
     const stroke = n.color || "#64748b"
     const fill = n.fill || mixWithWhite(stroke, cls === "im-col-label" ? 0.06 : 0.12)
-    const align = n.label_align || "left"
-    const lx =
-      align === "right"
-        ? Number(n.x) + Number(n.width) - padX
-        : align === "center"
-          ? Number(n.x) + Number(n.width) / 2
-          : Number(n.x) + padX
-    const override = n.label_override ? ' data-label-override="true"' : ""
-    return `    <rect x="${Math.round(n.x)}" y="${Math.round(n.y)}" width="${Math.round(n.width)}" height="${Math.round(n.height)}" rx="${rx}" fill="${fill}"/>
-    ${n.label ? `<text${override} x="${lx}" y="${Number(n.y) + labelY}" class="${cls}" fill="${stroke}" text-anchor="${anchorFor(align)}">${esc(n.label)}</text>` : ""}`
+    return {
+      rect: `    <rect x="${Math.round(n.x)}" y="${Math.round(n.y)}" width="${Math.round(n.width)}" height="${Math.round(n.height)}" rx="${rx}" fill="${fill}"/>`,
+      label: n.label
+        ? `    <text${n.label_override ? ' data-label-override="true"' : ""} x="${
+            (n.label_align || "left") === "right"
+              ? Number(n.x) + Number(n.width) - padX
+              : (n.label_align || "left") === "center"
+                ? Number(n.x) + Number(n.width) / 2
+                : Number(n.x) + padX
+          }" y="${Number(n.y) + labelY}" class="${cls}" fill="${stroke}" stroke="${fill}" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="${anchorFor(n.label_align || "left")}">${esc(n.label)}</text>`
+        : "",
+    }
   }
 
-  const bgEls = columns.map((c) => renderWash(c, "im-col-label", 12, 14, 23)).join("\n")
-  const terrEls = territories.map((t) => renderWash(t, "im-terr-label", 10, 12, 17)).join("\n")
+  const colRendered = columns.map((c) =>
+    renderWash(c, "im-col-label", 12, 14, PATHWAY_TYPE_SCALE.colLabelY),
+  )
+  const terrRendered = territories.map((t) =>
+    renderWash(t, "im-terr-label", 10, 12, PATHWAY_TYPE_SCALE.terrLabelY),
+  )
+  const bgEls = colRendered.map((r) => r.rect).join("\n")
+  const terrEls = terrRendered.map((r) => r.rect).join("\n")
+  const topLabelEls = [...colRendered.map((r) => r.label), ...terrRendered.map((r) => r.label)]
+    .filter(Boolean)
+    .join("\n")
 
   const dividerEls = dividers
     .map((d) => {
@@ -202,7 +214,7 @@ export async function buildIntroMapFromStudioDocument(
           : align === "center"
             ? Math.round(Number(h.x) + Number(h.width || 220) / 2)
             : Math.round(Number(h.x))
-      return `    <text${override} x="${lx}" y="${Math.round(Number(h.y) + 12)}" class="im-comp-label" text-anchor="${anchorFor(align)}">${esc(String(h.text).trim())}</text>`
+      return `    <text${override} x="${lx}" y="${Math.round(Number(h.y) + PATHWAY_TYPE_SCALE.compLabelY)}" class="im-comp-label" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="${anchorFor(align)}">${esc(String(h.text).trim())}</text>`
     })
     .join("\n")
 
@@ -214,7 +226,7 @@ export async function buildIntroMapFromStudioDocument(
         const sym = n.symbol || n.id
         const href = portraits.get(sym.toUpperCase()) || n.asset?.portrait_url
         const cx = (Number(n.x) + Number(n.width) / 2).toFixed(1)
-        const ly = (Number(n.y) + Number(n.height) + 15.5).toFixed(1)
+        const ly = (Number(n.y) + Number(n.height) + PATHWAY_TYPE_SCALE.geneLabelOffsetY).toFixed(1)
         const tone = enclosingFaction(n, factions)?.color || "#0f5e59"
         return `    <g class="im-node" data-id="${esc(sym)}" data-kind="gene" data-label="${esc(n.label || sym)}" data-tone-color="${tone}" data-chapter="${Number(n.step) || 1}" data-tip="${esc(n.note || sym)}">
       <g class="im-portrait-wrap">
@@ -224,7 +236,11 @@ export async function buildIntroMapFromStudioDocument(
     </g>`
       }
       const cx = (Number(n.x) + Number(n.width) / 2).toFixed(1)
-      const cy = (Number(n.y) + Number(n.height) / 2 + 4.5).toFixed(1)
+      const cy = (
+        Number(n.y) +
+        Number(n.height) / 2 +
+        PATHWAY_TYPE_SCALE.conceptLabelOffsetY
+      ).toFixed(1)
       return `    <g class="im-node" data-id="${esc(n.id)}" data-kind="concept" data-label="${esc(n.label || n.id)}" data-chapter="${Number(n.step) || 1}" data-tip="${esc(n.note || n.label || n.id)}">
       <rect x="${Number(n.x).toFixed(1)}" y="${Number(n.y).toFixed(1)}" width="${Number(n.width)}" height="${Number(n.height)}" rx="${(Number(n.height) / 2).toFixed(1)}" fill="${n.fill || mixWithWhite(n.color || "#64748b", 0.14)}"/>
       <text x="${cx}" y="${cy}" class="im-concept-label" fill="${n.color || "#334155"}">${esc(n.label || n.id)}</text>
@@ -235,11 +251,11 @@ export async function buildIntroMapFromStudioDocument(
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}" data-title="${esc(title)}" data-max-chapter="${maxChapter}">
   <style>
     text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    .im-col-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    .im-comp-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
-    .im-terr-label{font-size:12px;font-weight:700}
-    .im-gene-label{font-size:13.5px;font-weight:800;fill:#0f172a;text-anchor:middle}
-    .im-concept-label{font-size:13px;font-weight:700;text-anchor:middle}
+    .im-col-label{font-size:${PATHWAY_TYPE_SCALE.colLabel}px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:${PATHWAY_TYPE_SCALE.compLabel}px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:${PATHWAY_TYPE_SCALE.terrLabel}px;font-weight:700}
+    .im-gene-label{font-size:${PATHWAY_TYPE_SCALE.geneLabel}px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:${PATHWAY_TYPE_SCALE.conceptLabel}px;font-weight:700;text-anchor:middle}
   </style>
   <defs>
 ${markerDefs}
@@ -255,8 +271,11 @@ ${terrEls}
 ${dividerEls}
   </g>
   <g class="im-edge-layer">
-${compEls}
 ${edgeEls.join("\n")}
+  </g>
+  <g class="im-label-layer">
+${topLabelEls}
+${compEls}
   </g>
   <g class="im-node-layer">
 ${nodeEls}

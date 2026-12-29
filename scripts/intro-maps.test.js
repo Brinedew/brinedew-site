@@ -182,7 +182,7 @@ test("all 11 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/verti
         const w = Number(attr(imgTag, "width"))
         const h = Number(attr(imgTag, "height"))
         // Arrows MUST attach directly to the portrait rectangle (NEVER to the subscript name ink or an empty shelf below!)
-        const approxInkW = Math.min(w, Math.max(24, label.length * 7.6))
+        const approxInkW = Math.min(w, Math.max(24, label.length * 11.3))
         nodeRects.set(id, {
           x,
           y,
@@ -198,7 +198,7 @@ test("all 11 bespoke pathway SVGs preserve uncropped 3:4 portraits, square/verti
           x: x + w / 2 - approxInkW / 2 - 2,
           y: y + h + 3,
           w: approxInkW + 4,
-          h: 15,
+          h: 22,
         })
       }
     }

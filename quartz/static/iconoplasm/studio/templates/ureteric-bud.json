@@ -26,8 +26,8 @@
       "height": 1408,
       "color": "#0f766e",
       "fill": "#f3faf8",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-col-2",
@@ -135,7 +135,7 @@
       "y": 39,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -151,7 +151,7 @@
       "y": 292,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -167,7 +167,7 @@
       "y": 315,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -183,7 +183,7 @@
       "y": 748,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -199,7 +199,7 @@
       "y": 779,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -215,7 +215,7 @@
       "y": 1212,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -231,7 +231,7 @@
       "y": 1235,
       "width": 220,
       "height": 28,
-      "font_size": 11,
+      "font_size": 16,
       "align": "left",
       "color": "#64748b",
       "bold": true,
@@ -943,11 +943,11 @@
       "id": "molecule-node-kinase-relay",
       "type": "molecule",
       "label": "Kinase relay",
-      "x": 318,
-      "y": 988,
-      "width": 116,
-      "height": 32,
-      "font_size": 13,
+      "x": 304,
+      "y": 985,
+      "width": 145,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#dcf1ec",
       "label_align": "",
@@ -958,11 +958,11 @@
       "id": "molecule-node-bud-genes",
       "type": "molecule",
       "label": "Bud genes",
-      "x": 322,
-      "y": 1114,
-      "width": 108,
-      "height": 32,
-      "font_size": 13,
+      "x": 314,
+      "y": 1111,
+      "width": 124,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#dcf1ec",
       "label_align": "",
@@ -973,11 +973,11 @@
       "id": "molecule-node-bud-stalk",
       "type": "molecule",
       "label": "Bud stalk",
-      "x": 322,
-      "y": 1181,
-      "width": 108,
-      "height": 30,
-      "font_size": 13,
+      "x": 318,
+      "y": 1177,
+      "width": 116,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#1e4976",
       "fill": "#d9e7f8",
       "label_align": "",
@@ -988,11 +988,11 @@
       "id": "molecule-node-cap-relay",
       "type": "molecule",
       "label": "Cap relay",
-      "x": 324,
-      "y": 321,
-      "width": 104,
-      "height": 30,
-      "font_size": 13,
+      "x": 318,
+      "y": 317,
+      "width": 117,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#dcf1ec",
       "label_align": "",
@@ -1003,11 +1003,11 @@
       "id": "molecule-node-nephron-genes",
       "type": "molecule",
       "label": "Nephron genes",
-      "x": 893,
-      "y": 106,
-      "width": 130,
-      "height": 32,
-      "font_size": 13,
+      "x": 876,
+      "y": 103,
+      "width": 165,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#9a3412",
       "fill": "#f7dfd8",
       "label_align": "",
@@ -1018,11 +1018,11 @@
       "id": "molecule-node-nephron-fold",
       "type": "molecule",
       "label": "Nephron fold",
-      "x": 791,
-      "y": 632,
-      "width": 122,
-      "height": 32,
-      "font_size": 13,
+      "x": 779,
+      "y": 629,
+      "width": 147,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#9a3412",
       "fill": "#f7dfd8",
       "label_align": "",
@@ -1033,11 +1033,11 @@
       "id": "molecule-node-wnt-sensor",
       "type": "molecule",
       "label": "Wnt sensor",
-      "x": 932,
-      "y": 673,
-      "width": 104,
-      "height": 30,
-      "font_size": 13,
+      "x": 919,
+      "y": 669,
+      "width": 131,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#9a3412",
       "fill": "#f7dfd8",
       "label_align": "",
@@ -1048,11 +1048,11 @@
       "id": "molecule-node-anterior-border",
       "type": "molecule",
       "label": "Anterior border",
-      "x": 560,
-      "y": 250,
-      "width": 132,
-      "height": 32,
-      "font_size": 13,
+      "x": 542,
+      "y": 247,
+      "width": 169,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#9a3412",
       "fill": "#f7dfd8",
       "label_align": "",
@@ -1063,11 +1063,11 @@
       "id": "molecule-node-cord-separation",
       "type": "molecule",
       "label": "Cord separation",
-      "x": 717,
-      "y": 401,
-      "width": 130,
-      "height": 30,
-      "font_size": 13,
+      "x": 695,
+      "y": 397,
+      "width": 175,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#9a3412",
       "fill": "#f7dfd8",
       "label_align": "",
@@ -1078,11 +1078,11 @@
       "id": "molecule-node-gdnf-enhancer",
       "type": "molecule",
       "label": "GDNF enhancer",
-      "x": 153,
-      "y": 250,
-      "width": 134,
-      "height": 32,
-      "font_size": 13,
+      "x": 135,
+      "y": 247,
+      "width": 171,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#0f5e59",
       "fill": "#dcf1ec",
       "label_align": "",
@@ -1093,11 +1093,11 @@
       "id": "molecule-node-lumen-fusion",
       "type": "molecule",
       "label": "Lumen fusion",
-      "x": 562,
-      "y": 1313,
-      "width": 120,
-      "height": 34,
-      "font_size": 13,
+      "x": 545,
+      "y": 1311,
+      "width": 155,
+      "height": 38,
+      "font_size": 19.5,
       "color": "#1e4976",
       "fill": "#d9e7f8",
       "label_align": "",
@@ -1123,7 +1123,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1175,12 +1175,12 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 54,
+        "dx": 62,
         "dy": -6
       },
       "target_anchor": {
@@ -1190,19 +1190,27 @@
       "vertices": [
         {
           "x": 376,
-          "y": 1089.6
+          "y": 1085.6
         },
         {
-          "x": 475,
-          "y": 1089.6
+          "x": 496,
+          "y": 1085.6
         },
         {
-          "x": 475,
-          "y": 799
+          "x": 496,
+          "y": 986
+        },
+        {
+          "x": 659,
+          "y": 986
+        },
+        {
+          "x": 659,
+          "y": 796
         },
         {
           "x": 376,
-          "y": 799
+          "y": 796
         }
       ],
       "evidence": {
@@ -1227,13 +1235,13 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 114,
-        "dy": 7
+        "dx": 130,
+        "dy": 8.4
       },
       "target_anchor": {
         "dx": 85.5,
@@ -1241,11 +1249,19 @@
       },
       "vertices": [
         {
-          "x": 461,
-          "y": 1121
+          "x": 508.8,
+          "y": 1119.4
         },
         {
-          "x": 461,
+          "x": 508.8,
+          "y": 998
+        },
+        {
+          "x": 673,
+          "y": 998
+        },
+        {
+          "x": 673,
           "y": 768
         },
         {
@@ -1275,26 +1291,22 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 85.5,
+        "dx": 4.5,
         "dy": 126
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 7
+        "dy": 19
       },
       "vertices": [
         {
-          "x": 122.5,
-          "y": 222.2
-        },
-        {
-          "x": 122.5,
-          "y": 257
+          "x": 41.5,
+          "y": 266
         }
       ],
       "evidence": {
@@ -1319,7 +1331,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1328,7 +1340,7 @@
         "dy": 126
       },
       "target_anchor": {
-        "dx": 42.8,
+        "dx": 61.3,
         "dy": -6
       },
       "vertices": [],
@@ -1354,26 +1366,22 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 4.5,
+        "dx": 85.5,
         "dy": 126
       },
       "target_anchor": {
-        "dx": 140,
-        "dy": 7
+        "dx": 177,
+        "dy": 19
       },
       "vertices": [
         {
-          "x": 317.5,
-          "y": 222.2
-        },
-        {
-          "x": 317.5,
-          "y": 257
+          "x": 398.5,
+          "y": 266
         }
       ],
       "evidence": {
@@ -1398,13 +1406,13 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 67,
-        "dy": 38
+        "dx": 85.5,
+        "dy": 44
       },
       "target_anchor": {
         "dx": 45,
@@ -1433,7 +1441,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1477,7 +1485,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1512,7 +1520,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1547,7 +1555,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1556,7 +1564,7 @@
         "dy": 126
       },
       "target_anchor": {
-        "dx": 37.6,
+        "dx": 52.1,
         "dy": -6
       },
       "vertices": [],
@@ -1582,7 +1590,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1626,13 +1634,13 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 25.5,
-        "dy": 38
+        "dx": 40,
+        "dy": 44
       },
       "target_anchor": {
         "dx": 82.8,
@@ -1670,7 +1678,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1714,7 +1722,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1723,7 +1731,7 @@
         "dy": 110.4
       },
       "target_anchor": {
-        "dx": 122,
+        "dx": 151,
         "dy": 7
       },
       "vertices": [
@@ -1758,7 +1766,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1767,7 +1775,7 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 110,
+        "dx": 123,
         "dy": 23.4
       },
       "vertices": [
@@ -1806,7 +1814,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1850,7 +1858,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1859,8 +1867,8 @@
         "dy": -6
       },
       "target_anchor": {
-        "dx": 52,
-        "dy": 36
+        "dx": 58.5,
+        "dy": 44
       },
       "vertices": [],
       "evidence": {
@@ -1885,7 +1893,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1929,7 +1937,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -1964,7 +1972,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2007,47 +2015,43 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "bottom",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 110.4
+        "dx": 4.5,
+        "dy": 126
       },
       "target_anchor": {
         "dx": 96,
-        "dy": 26.4
+        "dy": 60
       },
       "vertices": [
         {
-          "x": 674,
-          "y": 926.4
+          "x": 703.5,
+          "y": 1012
         },
         {
-          "x": 674,
-          "y": 1001
+          "x": 524,
+          "y": 1012
         },
         {
-          "x": 509.5,
-          "y": 1001
+          "x": 524,
+          "y": 1163
         },
         {
-          "x": 509.5,
-          "y": 1163.5
+          "x": 293.5,
+          "y": 1163
         },
         {
-          "x": 298.5,
-          "y": 1163.5
-        },
-        {
-          "x": 298.5,
-          "y": 1296.4
+          "x": 293.5,
+          "y": 1330
         }
       ],
       "evidence": {
@@ -2072,7 +2076,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2116,7 +2120,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2160,7 +2164,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2195,7 +2199,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2204,7 +2208,7 @@
         "dy": 126
       },
       "target_anchor": {
-        "dx": 38,
+        "dx": 56.5,
         "dy": -6
       },
       "vertices": [],
@@ -2230,7 +2234,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2239,7 +2243,7 @@
         "dy": 27
       },
       "target_anchor": {
-        "dx": 28.6,
+        "dx": 46.1,
         "dy": -6
       },
       "vertices": [
@@ -2268,30 +2272,25 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "bottom",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 25
+        "dx": 15,
+        "dy": 44
       },
       "target_anchor": {
-        "dx": 69,
+        "dx": 84,
         "dy": -6
       },
-      "vertices": [
-        {
-          "x": 876,
-          "y": 131
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Switched-on Nephron genes drive transcription and secretion of autocrine WNT4."
@@ -2314,7 +2313,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2323,7 +2322,7 @@
         "dy": 126
       },
       "target_anchor": {
-        "dx": 36.8,
+        "dx": 49.3,
         "dy": -6
       },
       "vertices": [],
@@ -2349,7 +2348,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2358,7 +2357,7 @@
         "dy": 126
       },
       "target_anchor": {
-        "dx": 24,
+        "dx": 37.5,
         "dy": -6
       },
       "vertices": [],
@@ -2384,13 +2383,13 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 52,
-        "dy": 36
+        "dx": 65.5,
+        "dy": 44
       },
       "target_anchor": {
         "dx": 45,
@@ -2419,13 +2418,13 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 78.1,
-        "dy": 38
+        "dx": 90.6,
+        "dy": 44
       },
       "target_anchor": {
         "dx": -6,
@@ -2475,7 +2474,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2519,7 +2518,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2554,7 +2553,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2598,7 +2597,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2607,7 +2606,7 @@
         "dy": 126
       },
       "target_anchor": {
-        "dx": 35.8,
+        "dx": 53.3,
         "dy": -6
       },
       "vertices": [],
@@ -2633,7 +2632,7 @@
       "head_size": 8,
       "opacity": 1,
       "label_position": "above",
-      "label_size": 14,
+      "label_size": 21,
       "label_background": true,
       "end": "",
       "manual_route": false,
@@ -2642,8 +2641,8 @@
         "dy": 7.5
       },
       "target_anchor": {
-        "dx": 84.2,
-        "dy": 36
+        "dx": 88.2,
+        "dy": 44
       },
       "vertices": [
         {

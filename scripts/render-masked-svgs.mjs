@@ -5,6 +5,7 @@ import { createRequire } from "node:module"
 import { createServer } from "node:http"
 import { readFileSync, statSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { PATHWAY_TYPE_SCALE } from "../quartz/static/iconoplasm/pathway-router.js"
 
 const require = createRequire(path.join(process.cwd(), "package.json"))
 const { chromium } = require("playwright-core")
@@ -46,10 +47,10 @@ const STANDALONE_SVG_CSS = `
 svg { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
 .im-edge-halo { fill: none; }
 .im-edge-path { fill: none; opacity: 0.9; stroke-linecap: round; stroke-linejoin: round; }
-.im-col-label { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-.im-comp-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: #64748b; }
-.im-terr-label { font-size: 12.5px; font-weight: 700; }
-.im-concept-label { font-size: 13.5px; font-weight: 700; text-anchor: middle; }
+.im-col-label { font-size: ${PATHWAY_TYPE_SCALE.colLabel}px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.im-comp-label { font-size: ${PATHWAY_TYPE_SCALE.compLabel}px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: #64748b; }
+.im-terr-label { font-size: ${PATHWAY_TYPE_SCALE.terrLabel}px; font-weight: 700; }
+.im-concept-label { font-size: ${PATHWAY_TYPE_SCALE.conceptLabel}px; font-weight: 700; text-anchor: middle; }
 .im-hgnc-text { font-weight: 800; text-anchor: middle; }
 `.trim()
 

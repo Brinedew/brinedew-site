@@ -19,6 +19,7 @@ import process from "node:process"
 import { fileURLToPath } from "node:url"
 import { TONE_TO_STROKES } from "../quartz/static/iconoplasm/pathway-core.js"
 import {
+  PATHWAY_TYPE_SCALE,
   flattenSvgPath,
   hasSWobble,
   segHitsRect as routerSegHitsRect,
@@ -143,9 +144,17 @@ function textBoxFromTag(tag, text) {
   const y = Number(attr(tag, "y") || 0)
   const cls = attr(tag, "class")
   const anchor = attr(tag, "text-anchor") || "start"
-  const fsPx = cls.includes("im-col-label") ? 13 : cls.includes("im-comp-label") ? 11 : 12.5
-  const ls = cls.includes("im-col-label") || cls.includes("im-comp-label") ? 0.9 : 0
-  const w = Math.max(20, text.length * (fsPx * 0.56 + ls))
+  const fsPx = cls.includes("im-col-label")
+    ? PATHWAY_TYPE_SCALE.colLabel
+    : cls.includes("im-comp-label")
+      ? PATHWAY_TYPE_SCALE.compLabel
+      : PATHWAY_TYPE_SCALE.terrLabel
+  const ls = cls.includes("im-col-label")
+    ? PATHWAY_TYPE_SCALE.colLetterSpacing
+    : cls.includes("im-comp-label")
+      ? PATHWAY_TYPE_SCALE.compLetterSpacing
+      : 0
+  const w = Math.max(24, text.length * (fsPx * 0.56 + ls))
   const left = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x
   return { x: left, y: y - fsPx * 0.85, w, h: fsPx * 1.05, text, cls, rawY: y }
 }

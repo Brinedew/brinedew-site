@@ -41,9 +41,37 @@ export const HALO_PARAMS = Object.freeze({
   halfSpan: 7.0,
 })
 
+// Single source of truth for pathway map typography (1.5x bump over original
+// 12.5/10.5/12/13.5/13/10.5/14 px defaults), shared by Studio, SVG builder,
+// masked wiki renderer, linter, and test geometry checks.
+export const PATHWAY_TYPE_SCALE = Object.freeze({
+  colLabel: 19,
+  colLetterSpacing: 1.52,
+  colLabelY: 26,
+  compLabel: 16,
+  compLetterSpacing: 1.28,
+  compLabelY: 14,
+  compCapHeight: 11.4,
+  terrLabel: 18,
+  terrLabelY: 21,
+  geneLabel: 20,
+  geneCharWidth: 11.3,
+  geneLabelOffsetY: 20,
+  geneLabelHeight: 22,
+  conceptLabel: 19.5,
+  conceptLabelOffsetY: 6.8,
+  edgeLabel: 16,
+  hgncDefault: 21,
+  hgncMin: 18,
+  hgncMax: 24,
+  hgncRatio: 0.2175,
+  gaugeLabel: 27,
+  gaugeTickLabel: 16.5,
+})
+
 const round1 = (v) => Math.round(v * 10) / 10
 
-export function approxLabelWidth(text, fontSize = 12.5, letterSpacing = 0) {
+export function approxLabelWidth(text, fontSize = PATHWAY_TYPE_SCALE.terrLabel, letterSpacing = 0) {
   let units = 0
   for (const ch of String(text || "")) {
     if ("iljtI1!|.,:;' ".includes(ch)) units += 0.34
@@ -278,8 +306,8 @@ function labelSlotBlockers(box, nodeBoxes, placedBoxes, docWidth) {
 
 function buildFactionLabelBox(n, align, docHeight) {
   const isColumn = Number(n.height) >= docHeight * 0.65
-  const fontSize = isColumn ? 13 : 12.5
-  const letterSpacing = isColumn ? 0.9 : 0.1
+  const fontSize = isColumn ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel
+  const letterSpacing = isColumn ? PATHWAY_TYPE_SCALE.colLetterSpacing : 0.1
   const w = approxLabelWidth(n.label, fontSize, letterSpacing)
   const x =
     align === "right"
@@ -287,13 +315,16 @@ function buildFactionLabelBox(n, align, docHeight) {
       : align === "center"
         ? Number(n.x) + Number(n.width) / 2 - w / 2
         : Number(n.x) + 14
-  const y = Number(n.y) + 5
+  const y = Number(n.y) + (isColumn ? 7 : 4)
   return { x1: x - 4, y1: y - 1, x2: x + w + 4, y2: y + fontSize + 1, w }
 }
 
 function buildTextLabelBox(n, x, align) {
-  const fs = Number(n.font_size) || 11
-  const w = approxLabelWidth(n.text, fs, 0.8)
+  const fs = Math.max(
+    PATHWAY_TYPE_SCALE.compLabel,
+    Number(n.font_size) || PATHWAY_TYPE_SCALE.compLabel,
+  )
+  const w = approxLabelWidth(n.text, fs, PATHWAY_TYPE_SCALE.compLetterSpacing)
   const boxW = Math.max(Number(n.width) || 220, w + 12)
   const x1 = align === "right" ? x + boxW - w : align === "center" ? x + (boxW - w) / 2 : x
   return { x1: x1 - 4, y1: Number(n.y) - 2, x2: x1 + w + 4, y2: Number(n.y) + fs + 6, w, boxW }
@@ -316,9 +347,14 @@ export function layoutStudioLabels(doc) {
     nodeBoxes.push({ x1: x - 2, y1: y - 2, x2: x + w + 2, y2: y + h + 2 })
     if (n.type === "gene") {
       const sym = n.symbol || n.label || n.id
-      const lw = Math.min(w, Math.max(24, sym.length * 7.6)) + 4
+      const lw = Math.min(w, Math.max(24, sym.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 4
       const cx = x + w / 2
-      nodeBoxes.push({ x1: cx - lw / 2, y1: y + h + 2, x2: cx + lw / 2, y2: y + h + 18 })
+      nodeBoxes.push({
+        x1: cx - lw / 2,
+        y1: y + h + 2,
+        x2: cx + lw / 2,
+        y2: y + h + 2 + PATHWAY_TYPE_SCALE.geneLabelHeight,
+      })
     }
   }
 
@@ -393,14 +429,16 @@ export function layoutStudioLabels(doc) {
     if (members.length) {
       members.forEach((m) => used.add(m.id))
       // Snap paired headers symmetrically around the divider's optical edges.
-      // Uppercase 10.5px labels have ~7.5px cap-height; baseline is rendered at h.y + 12.
+      const baseOff = PATHWAY_TYPE_SCALE.compLabelY
+      const capH = PATHWAY_TYPE_SCALE.compCapHeight
       const midY = (d.y1 + d.y2) / 2
       const halfThick = d.isDouble ? 2 : 0.7
       const gap = 6
       for (const m of members) {
-        const isAbove = Number(m.y) + 12 < midY
-        const targetY = isAbove ? midY - halfThick - gap - 12 : midY + halfThick + gap + 7.5 - 12
-        const band = { x1: 14, y1: targetY - 2, x2: docWidth - 14, y2: targetY + 17 }
+        const isAbove = Number(m.y) + baseOff < midY
+        const targetY = isAbove
+          ? midY - halfThick - gap - baseOff
+          : midY + halfThick + gap + capH - baseOff
         if (Math.abs(Number(m.y) - targetY) > 0.5) {
           m._symY = targetY
         }
@@ -761,7 +799,11 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
               // Never cut through a gene's own caption sitting just below its bottom edge.
               for (const gn of [fn, tn]) {
                 if (gn.kind !== "gene") continue
-                const lw = Math.min(gn.w, Math.max(24, String(gn.label || "").length * 7.6)) + 10
+                const lw =
+                  Math.min(
+                    gn.w,
+                    Math.max(24, String(gn.label || "").length * PATHWAY_TYPE_SCALE.geneCharWidth),
+                  ) + 10
                 const cx = gn.x + gn.w / 2
                 if (x >= cx - lw / 2 - 2 && x <= cx + lw / 2 + 2) {
                   if (y1 <= gn.y + gn.h + 20 && y2 >= gn.y + gn.h + 2) return true
@@ -919,7 +961,10 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     let candidates
     if (avoidCaption) {
       const lbl = String(node.label || node.id)
-      const capHalf = Math.min(span / 2, Math.max(12, lbl.length * 3.8 + 4))
+      const capHalf = Math.min(
+        span / 2,
+        Math.max(12, lbl.length * (PATHWAY_TYPE_SCALE.geneCharWidth / 2) + 0.5),
+      )
       const safeL = (span / 2 - capHalf - 5) / span
       const safeR = (span / 2 + capHalf + 5) / span
       const outer = [0.05, 0.95, 0.08, 0.92, 0.14, 0.86, 0.2, 0.8].filter(
@@ -990,10 +1035,14 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     for (const it of missing) {
       if (it.role === "from" ? it.edge.fromFrac !== null : it.edge.toFrac !== null) continue
       const grid = avoidCaption
-        ? [0.05, 0.95, 0.22, 0.78, 0.36, 0.64, 0.5]
+        ? [0.05, 0.95, 0.08, 0.92, 0.14, 0.86]
         : [0.08, 0.24, 0.4, 0.56, 0.72, 0.88]
       const spaced = grid.filter((c) => usedPos.every((u) => Math.abs(c * span - u) >= 13.5))
-      const pool = spaced.length ? spaced : [0.04, 0.96, 0.22, 0.78, 0.5]
+      const pool = spaced.length
+        ? spaced
+        : avoidCaption
+          ? [0.05, 0.95, 0.08, 0.92]
+          : [0.04, 0.96, 0.22, 0.78, 0.5]
       const best = pool.reduce(
         (acc, c) => {
           const minD = usedPos.length
@@ -1105,7 +1154,10 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     const base = horizontal ? node.x : node.y
     if (node.kind === "gene" && side === "bottom") {
       const lbl = String(node.label || node.id)
-      const capHalf = Math.min(span / 2, Math.max(12, lbl.length * 3.8 + 4))
+      const capHalf = Math.min(
+        span / 2,
+        Math.max(12, lbl.length * (PATHWAY_TYPE_SCALE.geneCharWidth / 2) + 0.5),
+      )
       return [
         [base + 4, base + span / 2 - capHalf - 5],
         [base + span / 2 + capHalf + 5, base + span - 4],
@@ -1646,7 +1698,7 @@ export function routeStudioDocument(
       y2: n.y + n.h + 8,
     })
     if (n.kind === "gene") {
-      const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 8
+      const lw = Math.min(n.w, Math.max(24, n.label.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 8
       const cx = n.x + n.w / 2
       // Dedicated owner so skipOwners([fromId]) never disables collision checks on a gene's own caption.
       captionObstacles.push({
@@ -1654,7 +1706,7 @@ export function routeStudioDocument(
         x1: cx - lw / 2 - 2,
         y1: n.y + n.h + 2,
         x2: cx + lw / 2 + 2,
-        y2: n.y + n.h + 20,
+        y2: n.y + n.h + 2 + PATHWAY_TYPE_SCALE.geneLabelHeight,
       })
     }
   }
@@ -1721,7 +1773,7 @@ export function routeStudioDocument(
   for (const n of actors) {
     shapes.set(n.id, router.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
     if (n.kind === "gene") {
-      const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 10
+      const lw = Math.min(n.w, Math.max(24, n.label.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 10
       router.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
     }
   }
@@ -1863,7 +1915,8 @@ export function routeStudioDocument(
       for (const n of actors) {
         s2.set(n.id, r2.addShape({ x: n.x - 4, y: n.y - 4, width: n.w + 8, height: n.h + 8 }))
         if (n.kind === "gene") {
-          const lw = Math.min(n.w, Math.max(24, n.label.length * 7.6)) + 8
+          const lw =
+            Math.min(n.w, Math.max(24, n.label.length * PATHWAY_TYPE_SCALE.geneCharWidth)) + 8
           r2.addShape({ x: n.x + n.w / 2 - lw / 2, y: n.y + n.h + 2, width: lw, height: 18 })
         }
       }
@@ -2450,7 +2503,10 @@ export function routeStudioDocument(
     const base = horiz ? node.x : node.y
     if (node.kind === "gene" && side === "bottom") {
       const lbl = String(node.label || node.id)
-      const capHalf = Math.min(span / 2, Math.max(12, lbl.length * 3.8 + 4))
+      const capHalf = Math.min(
+        span / 2,
+        Math.max(12, lbl.length * (PATHWAY_TYPE_SCALE.geneCharWidth / 2) + 0.5),
+      )
       return [
         [base + 4, base + span / 2 - capHalf - 5],
         [base + span / 2 + capHalf + 5, base + span - 4],
