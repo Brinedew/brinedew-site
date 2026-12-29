@@ -11,6 +11,8 @@ import popoverScript from "../../components/scripts/popover.inline"
 // @ts-ignore
 import glossaryTooltipsScript from "../../components/scripts/glossaryTooltips.inline"
 // @ts-ignore
+import tableScrollScript from "../../components/scripts/tableScroll.inline"
+// @ts-ignore
 import draftGateScript from "../../components/scripts/draftGate.inline"
 // @ts-ignore
 import vegaChartsScript from "../../components/scripts/vegaCharts.inline"
@@ -117,6 +119,9 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 
   // inline jargon glossary cards + Glossary page live filter
   componentResources.afterDOMLoaded.push(glossaryTooltipsScript)
+
+  // sticky leftmost column indicators + keyboard scroll region for overflowing tables
+  componentResources.afterDOMLoaded.push(tableScrollScript)
 
   // Config values are written into the generated scripts as JSON string literals (`<` escaped),
   // never spliced into code or nested string templates (#2571).

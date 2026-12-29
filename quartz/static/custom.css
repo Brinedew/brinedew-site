@@ -16,6 +16,26 @@
   :root[saved-theme="dark"] article img[src$="-diagram.png"] {
     filter: invert(0.88) hue-rotate(180deg) brightness(1.08) contrast(1.04);
   }
+  /* Soften stark white-paper journal figures in dark mode without altering colors */
+  :root[saved-theme="dark"] article img[src*="lineage-salvador2019-"],
+  :root[saved-theme="dark"] article img[src*="lineage-choi2022-typewriter-fig"],
+  :root[saved-theme="dark"] article img[src*="lineage-scherer2025-epiclone-fig"],
+  :root[saved-theme="dark"] article img[src*="antler-headgear2026-"],
+  :root[saved-theme="dark"] article img[src*="esc-gupta2020-"],
+  :root[saved-theme="dark"] article img[src*="esc-tahmasebi2018-"],
+  :root[saved-theme="dark"] article img[src*="esc-vanderweijden2021-"],
+  :root[saved-theme="dark"] article img[src*="esc-zatzman2022-"] {
+    filter: brightness(0.86) contrast(1.06);
+    border-radius: 6px;
+  }
+  :root[saved-theme="dark"] article img[src*="repcredit-cagan2022-"],
+  :root[saved-theme="dark"] article img[src*="repcredit-robinson2021-"] {
+    background: #f3f0e8;
+    padding: 10px;
+    border-radius: 8px;
+    filter: brightness(0.9) contrast(1.04);
+    box-sizing: border-box;
+  }
 
   /* Right sidebar: account above table of contents — keep at top, before CSS nesting blocks */
   .right.sidebar .brd-sidebar-stack {
@@ -2144,11 +2164,28 @@
     gap: 0.2rem 0.5rem;
   }
 
-  .vega-chart .vega-bind-name {
-    grid-area: name;
+  .vega-chart .vega-bindings:not(:has(input[type="range"])) .vega-bind label:has(select) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem 0.75rem;
   }
 
-  .vega-chart .vega-bind label > span:last-child {
+  .vega-chart .vega-bindings:has(input[type="range"]) .vega-bind label:has(select) select {
+    grid-area: range;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 0.15rem;
+  }
+
+  .vega-chart .vega-bind-name {
+    grid-area: name;
+    color: var(--darkgray);
+  }
+
+  .vega-chart .vega-bind label:has(input[type="range"]) > span:last-child {
     grid-area: value;
     font-variant-numeric: tabular-nums;
     color: var(--dark);
@@ -2163,6 +2200,229 @@
     accent-color: var(--accent);
     cursor: pointer;
     touch-action: pan-y;
+  }
+
+  /* Quiet editorial dropdowns (harmonized hairline ink, no glowing outlines) */
+  .markdown-preview-view select,
+  .vega-chart .vega-bind select {
+    appearance: none;
+    box-sizing: border-box;
+    min-height: 2.15rem;
+    max-width: 100%;
+    padding: 0.32rem 2.1rem 0.32rem 0.72rem;
+    border: 1px solid var(--ui-border);
+    border-radius: 5px;
+    background-color: var(--light);
+    color: var(--dark);
+    font-family: var(--bodyFont);
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+    transition:
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @supports not (appearance: base-select) {
+    .markdown-preview-view select,
+    .vega-chart .vega-bind select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4d43' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.6rem center;
+      background-size: 0.9rem 0.9rem;
+    }
+
+    :root[saved-theme="dark"] .markdown-preview-view select,
+    :root[saved-theme="dark"] .vega-chart .vega-bind select,
+    :root[data-theme="dark"] .markdown-preview-view select,
+    :root[data-theme="dark"] .vega-chart .vega-bind select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc5ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+  }
+
+  .markdown-preview-view select:hover:not(:disabled),
+  .vega-chart .vega-bind select:hover:not(:disabled),
+  .markdown-preview-view select:open,
+  .vega-chart .vega-bind select:open {
+    border-color: color-mix(in srgb, var(--darkgray) 42%, var(--ui-border));
+    background-color: color-mix(in srgb, var(--ui-bg) 38%, var(--light) 62%);
+  }
+
+  .markdown-preview-view select:focus,
+  .vega-chart .vega-bind select:focus {
+    outline: none;
+  }
+
+  .markdown-preview-view select:focus-visible,
+  .vega-chart .vega-bind select:focus-visible {
+    outline: none;
+    border-color: var(--darkgray);
+  }
+
+  .markdown-preview-view select:disabled,
+  .vega-chart .vega-bind select:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .markdown-preview-view select option,
+  .vega-chart .vega-bind select option {
+    background-color: var(--light);
+    color: var(--dark);
+    font-family: var(--bodyFont);
+  }
+
+  @supports (appearance: base-select) {
+    .markdown-preview-view select,
+    .vega-chart .vega-bind select {
+      appearance: base-select;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.34rem 0.72rem;
+      background-image: none;
+    }
+
+    .markdown-preview-view select::picker-icon,
+    .vega-chart .vega-bind select::picker-icon {
+      content: "";
+      flex: none;
+      width: 0.9rem;
+      height: 0.9rem;
+      background-color: var(--darkgray);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .markdown-preview-view select:open::picker-icon,
+    .vega-chart .vega-bind select:open::picker-icon {
+      transform: rotate(180deg);
+    }
+
+    .markdown-preview-view select::picker(select),
+    .vega-chart .vega-bind select::picker(select) {
+      appearance: base-select;
+      margin-block: 0.25rem;
+      padding: 0.25rem 0;
+      min-width: anchor-size(width);
+      border: 1px solid var(--ui-border);
+      border-radius: 5px;
+      background-color: var(--light);
+      color: var(--dark);
+      font-family: var(--bodyFont);
+      font-size: 0.94rem;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--dark) 8%, transparent);
+    }
+
+    :root[saved-theme="dark"] .markdown-preview-view select::picker(select),
+    :root[saved-theme="dark"] .vega-chart .vega-bind select::picker(select),
+    :root[data-theme="dark"] .markdown-preview-view select::picker(select),
+    :root[data-theme="dark"] .vega-chart .vega-bind select::picker(select) {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .markdown-preview-view select option,
+    .vega-chart .vega-bind select option {
+      padding: 0.4rem 0.72rem;
+      border-radius: 0;
+      outline: none;
+      background-color: transparent;
+      color: var(--dark);
+      font-weight: 450;
+      line-height: 1.35;
+      transition: background-color 120ms ease;
+    }
+
+    .markdown-preview-view select option::checkmark,
+    .vega-chart .vega-bind select option::checkmark {
+      display: none;
+    }
+
+    .markdown-preview-view select option:focus,
+    .vega-chart .vega-bind select option:focus {
+      outline: none;
+    }
+
+    .markdown-preview-view select option:checked,
+    .vega-chart .vega-bind select option:checked {
+      background-color: color-mix(in srgb, var(--ui-bg) 78%, var(--lightgray) 22%);
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .markdown-preview-view select option:hover,
+    .vega-chart .vega-bind select option:hover,
+    .markdown-preview-view select option:focus-visible,
+    .vega-chart .vega-bind select option:focus-visible {
+      outline: none;
+      background-color: color-mix(in srgb, var(--lightgray) 48%, var(--light) 52%);
+      color: var(--dark);
+    }
+  }
+
+  /* Sticky leftmost column on horizontally scrollable article tables */
+  .table-container {
+    --table-sticky-bg: var(--light);
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .table-container:focus-visible {
+    outline: 1.5px solid var(--darkgray);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  .table-container > table {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table-container > table :is(th, td):first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: var(--table-sticky-bg);
+    background-clip: padding-box;
+  }
+
+  .table-container > table thead th:first-child:not([colspan]) {
+    z-index: 3;
+  }
+
+  @media (max-width: 640px) {
+    .table-container > table :is(th, td):first-child:not([colspan]) {
+      max-width: 9.5rem;
+      overflow-wrap: break-word;
+    }
+  }
+
+  .table-container.is-scrollable > table :is(th, td):first-child:not([colspan]) {
+    border-right: 1px solid color-mix(in srgb, var(--ui-border) 82%, transparent);
+  }
+
+  .table-container.is-scrollable.is-scrolled-x > table :is(th, td):first-child:not([colspan]) {
+    border-right-color: color-mix(in srgb, var(--darkgray) 32%, var(--ui-border));
+    box-shadow: 6px 0 10px -7px color-mix(in srgb, var(--dark) 22%, transparent);
+  }
+
+  :root[saved-theme="dark"]
+    .table-container.is-scrollable.is-scrolled-x
+    > table
+    :is(th, td):first-child:not([colspan]),
+  :root[data-theme="dark"]
+    .table-container.is-scrollable.is-scrolled-x
+    > table
+    :is(th, td):first-child:not([colspan]) {
+    box-shadow: 8px 0 14px -7px rgba(0, 0, 0, 0.58);
   }
 }
 

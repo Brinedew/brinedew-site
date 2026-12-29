@@ -116,7 +116,6 @@
 
 .site-settings-radio:focus-visible + .site-settings-segment-label,
 .site-settings-input:focus,
-.site-settings-select:focus,
 .site-settings-inline-btn:focus-visible,
 .site-settings-sidebar-btn:focus-visible,
 .site-settings-sidebar-nav a:focus-visible {
@@ -160,6 +159,124 @@
   background: var(--light);
   border: 1px solid var(--ui-border);
   border-radius: 6px;
+}
+
+.site-settings-select {
+  appearance: none;
+  padding-right: 2.2rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+@supports not (appearance: base-select) {
+  .site-settings-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4d43' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.72rem center;
+    background-size: 0.92rem 0.92rem;
+  }
+
+  :root[saved-theme="dark"] .site-settings-select,
+  :root[data-theme="dark"] .site-settings-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc5ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  }
+}
+
+.site-settings-select:hover:not(:disabled),
+.site-settings-select:open {
+  border-color: color-mix(in srgb, var(--darkgray) 42%, var(--ui-border));
+  background-color: color-mix(in srgb, var(--ui-bg) 38%, var(--light) 62%);
+}
+
+.site-settings-select:focus {
+  outline: none;
+}
+
+.site-settings-select:focus-visible {
+  outline: none;
+  border-color: var(--darkgray);
+}
+
+.site-settings-select option {
+  background: var(--light);
+  color: var(--dark);
+}
+
+@supports (appearance: base-select) {
+  .site-settings-select {
+    appearance: base-select;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.52rem 0.75rem;
+    background-image: none;
+  }
+
+  .site-settings-select::picker-icon {
+    content: "";
+    flex: none;
+    width: 0.92rem;
+    height: 0.92rem;
+    background-color: var(--darkgray);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-settings-select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  .site-settings-select::picker(select) {
+    appearance: base-select;
+    margin-block: 0.25rem;
+    padding: 0.25rem 0;
+    min-width: anchor-size(width);
+    border: 1px solid var(--ui-border);
+    border-radius: 6px;
+    background: var(--light);
+    color: var(--dark);
+    font: inherit;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--dark) 8%, transparent);
+  }
+
+  :root[saved-theme="dark"] .site-settings-select::picker(select),
+  :root[data-theme="dark"] .site-settings-select::picker(select) {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  }
+
+  .site-settings-select option {
+    padding: 0.44rem 0.75rem;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+    transition: background-color 120ms ease;
+  }
+
+  .site-settings-select option::checkmark {
+    display: none;
+  }
+
+  .site-settings-select option:focus {
+    outline: none;
+  }
+
+  .site-settings-select option:checked {
+    background: color-mix(in srgb, var(--ui-bg) 78%, var(--lightgray) 22%);
+    font-weight: 500;
+  }
+
+  .site-settings-select option:hover,
+  .site-settings-select option:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--lightgray) 48%, var(--light) 52%);
+    color: var(--dark);
+  }
 }
 
 .site-settings-textarea {
