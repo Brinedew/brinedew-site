@@ -41,13 +41,13 @@
   </defs>
   <g class="im-bg-layer">
     <rect x="14" y="14" width="992" height="274" rx="12" fill="#f3f7fd"/>
-    <text x="28" y="37" class="im-col-label" fill="#235387" text-anchor="start">LICENSING · G1</text>
+    <text data-label-override="true" x="992" y="37" class="im-col-label" fill="#235387" text-anchor="end">LICENSING · G1</text>
     <rect x="14" y="314" width="992" height="526" rx="12" fill="#fdf8f0"/>
     <text data-label-override="true" x="510" y="337" class="im-col-label" fill="#a85a14" text-anchor="middle">FIRING &amp; LOCKOUT · S–M</text>
     <rect x="14" y="866" width="992" height="248" rx="12" fill="#f2faf4"/>
     <text data-label-override="true" x="992" y="889" class="im-col-label" fill="#15803d" text-anchor="end">MITOTIC RESET</text>
     <rect x="14" y="1140" width="992" height="226" rx="12" fill="#fdf5f3"/>
-    <text x="28" y="1163" class="im-col-label" fill="#b8432b" text-anchor="start">SPINDLE BRAKE · M</text>
+    <text data-label-override="true" x="992" y="1163" class="im-col-label" fill="#b8432b" text-anchor="end">SPINDLE BRAKE · M</text>
   </g>
   <g class="im-terr-layer">
     <rect x="46" y="50" width="160" height="214" rx="10" fill="#e4eefb"/>
