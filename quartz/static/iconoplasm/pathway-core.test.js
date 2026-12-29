@@ -148,7 +148,7 @@ test("diagram-document preserves manual_route, pinned anchors, and fractional ve
   assert.deepEqual(cleared.edges[0].vertices, [])
 })
 
-test("layoutStudioLabels uses outer-symmetric columns, divider pairs, label_override, and ignores arrows", () => {
+test("layoutStudioLabels centers tall columns, pairs divider labels, honors label_override, and ignores arrows", () => {
   let doc = createDiagramDocument({ title: "Label test", width: 1080, height: 1200 })
   doc = addCompartmentNode(doc, {
     id: "col-l",
@@ -227,7 +227,7 @@ test("layoutStudioLabels uses outer-symmetric columns, divider pairs, label_over
     asset: fakeAsset("BMP2"),
   }).document
   // Deliberately route an edge straight through the left column header slot;
-  // labels take strict priority over arrows so Left arm must stay left.
+  // labels take strict priority over arrows so Left arm stays centered.
   doc = connectGeneNodes(doc, {
     id: "e1",
     from: "g1",
@@ -240,8 +240,8 @@ test("layoutStudioLabels uses outer-symmetric columns, divider pairs, label_over
 
   const res = layoutStudioLabels(doc)
   const byId = new Map(res.document.nodes.map((n) => [n.id, n]))
-  assert.equal(byId.get("col-l").label_align, "left")
-  assert.equal(byId.get("col-r").label_align, "right")
+  assert.equal(byId.get("col-l").label_align, "center")
+  assert.equal(byId.get("col-r").label_align, "center")
   assert.equal(byId.get("col-m").label_align, "center")
   assert.equal(byId.get("h1").x, 28)
   assert.equal(byId.get("h2").x, 28)
