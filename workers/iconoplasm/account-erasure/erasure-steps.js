@@ -423,6 +423,18 @@ export const ERASURE_STEPS = Object.freeze(
       covers: ["icono_caretaker_save_throttle.account_id"],
     },
     {
+      // Personal UI preferences (e.g. intro map icon style) have no public value; delete on erase.
+      id: "user_preferences",
+      database: "iconoplasm",
+      table: "brinedew_user_preferences",
+      action: "delete",
+      key: ["account_id"],
+      where: "account_id = ?",
+      whereBinds: [A],
+      weight: 2,
+      covers: ["brinedew_user_preferences.account_id"],
+    },
+    {
       // A caretaker was notified of this person's public comment: the comment stays, so does the
       // delivery, under the anonymous label.
       id: "caretaker_comment_author_names",

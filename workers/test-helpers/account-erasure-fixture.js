@@ -500,6 +500,18 @@ export async function seedWorld() {
     last_save_at: "2026-11-11T12:01:00.000Z",
   })
 
+  // Personal UI preferences are private account state; erasure deletes only the erased account.
+  insert(iconoplasm, "brinedew_user_preferences", {
+    account_id: erasedAccount,
+    intro_map_icon_style: "iconoplasm",
+    updated_at: 1796000000000,
+  })
+  insert(iconoplasm, "brinedew_user_preferences", {
+    account_id: otherAccount,
+    intro_map_icon_style: "hgnc",
+    updated_at: 1796000000000,
+  })
+
   // Published portraits: two by the erased person, one by the other person, one by the workstation.
   seedAsset(iconoplasm, "TP53", ASSET.alice, ERASED_USER, "ALICETESTNAME-1")
   seedAsset(iconoplasm, "TP53", ASSET.bob, OTHER_USER)

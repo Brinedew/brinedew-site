@@ -226,6 +226,18 @@ test("a verified erasure removes the person, keeps the content and leaves everyo
       )
       continue
     }
+    if (step.id === "user_preferences") {
+      assert.equal(
+        rows(
+          world.iconoplasm,
+          "SELECT 1 FROM brinedew_user_preferences WHERE account_id = ?",
+          accountId,
+        ).length,
+        1,
+        "the erased account's opaque ID is seeded in its personal preferences row",
+      )
+      continue
+    }
     assert.ok(
       seeded.includes(`${database}.${step.table}`),
       `the seed has no row of the erased person in ${database}.${step.table}`,
@@ -301,6 +313,14 @@ test("a verified erasure removes the person, keeps the content and leaves everyo
     ).map((row) => row.account_id),
     [world.otherAccount],
     "erasure deletes only the former caretaker's private save timestamp",
+  )
+  assert.deepEqual(
+    rows(
+      world.iconoplasm,
+      "SELECT account_id FROM brinedew_user_preferences ORDER BY account_id",
+    ).map((row) => row.account_id),
+    [world.otherAccount],
+    "erasure deletes only the erased account's personal UI preferences",
   )
 
   // 2. The account: erased under its anonymous label, no provider link, no users row, no

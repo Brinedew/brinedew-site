@@ -51,7 +51,11 @@
     } catch (e) {}
     try {
       var host = String(location.hostname || "").toLowerCase()
-      var base = ICON_STYLE_COOKIE_KEY + "=" + encodeURIComponent(next) + "; Path=/; SameSite=Lax; Max-Age=31536000"
+      var base =
+        ICON_STYLE_COOKIE_KEY +
+        "=" +
+        encodeURIComponent(next) +
+        "; Path=/; SameSite=Lax; Max-Age=31536000"
       document.cookie = base
       if (host === "brinedew.bio" || host.endsWith(".brinedew.bio")) {
         document.cookie = base + "; Domain=.brinedew.bio"
@@ -342,11 +346,7 @@
     var initCh = params.get("chapter")
     var initHgncParam = params.get("hgnc")
     var initHgnc =
-      initHgncParam === "1"
-        ? true
-        : initHgncParam === "0"
-          ? false
-          : readSavedIconStyle() === "hgnc"
+      initHgncParam === "1" ? true : initHgncParam === "0" ? false : readSavedIconStyle() === "hgnc"
     applyChapter(initCh ? Number(initCh) : maxChapter, {
       instant: true,
       hgnc: initHgnc,
