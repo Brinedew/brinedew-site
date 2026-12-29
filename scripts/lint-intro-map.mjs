@@ -453,6 +453,41 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
   }
 
+  // Check adjacent unblocked reciprocal pairs use anti-parallel straight arrows (never U-loops)
+  const pairSeen = new Set()
+  for (let i = 0; i < edges.length; i++) {
+    for (let j = i + 1; j < edges.length; j++) {
+      const a = edges[i]
+      const b = edges[j]
+      if (a.from !== b.to || a.to !== b.from) continue
+      const pk = a.from < a.to ? `${a.from}|${a.to}` : `${a.to}|${a.from}`
+      if (pairSeen.has(pk)) continue
+      pairSeen.add(pk)
+      const nA = nodeById.get(a.from)
+      const nB = nodeById.get(a.to)
+      if (!nA || !nB) continue
+      const hAligned = Math.abs(nA.y + nA.h / 2 - (nB.y + nB.h / 2)) < 4
+      const vAligned = Math.abs(nA.x + nA.w / 2 - (nB.x + nB.w / 2)) < 4
+      if (!hAligned && !vAligned) continue
+      const x1 = Math.min(nA.x + nA.w / 2, nB.x + nB.w / 2)
+      const x2 = Math.max(nA.x + nA.w / 2, nB.x + nB.w / 2)
+      const y1 = Math.min(nA.y + nA.h / 2, nB.y + nB.h / 2)
+      const y2 = Math.max(nA.y + nA.h / 2, nB.y + nB.h / 2)
+      const blocked = nodes.some((o) => {
+        if (o.id === nA.id || o.id === nB.id) return false
+        return hAligned
+          ? o.x + o.w > x1 && o.x < x2 && o.y < y2 + 4 && o.y + o.h > y1 - 4
+          : o.y + o.h > y1 && o.y < y2 && o.x < x2 + 4 && o.x + o.w > x1 - 4
+      })
+      if (blocked) continue
+      if (a.bends > 0 || b.bends > 0) {
+        warnings.push(
+          `Reciprocal pair ${a.from} <-> ${a.to} bends instead of two straight anti-parallel arrows (bends=${a.bends}/${b.bends})`,
+        )
+      }
+    }
+  }
+
   // Wire crossings + halo check
   let crossings = 0
   for (let i = 0; i < edges.length; i++) {

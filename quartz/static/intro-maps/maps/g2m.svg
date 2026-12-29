@@ -191,8 +191,8 @@
       <path class="im-edge-path" d="M 317 1014 L 370 1014" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="MDM2" data-to="TP53" data-kind="inhibit" data-tip="Constitutive MDM2 ubiquitinates TP53 for proteasomal degradation, holding unstressed baseline near zero.">
-      <path class="im-edge-hit" d="M 381.3 1090 L 381.3 1108 Q 381.3 1138 351.3 1138 L 335.8 1138 Q 305.8 1138 305.8 1108 L 305.8 1090" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 381.3 1090 L 381.3 1108 Q 381.3 1138 351.3 1138 L 335.8 1138 Q 305.8 1138 305.8 1108 L 305.8 1090" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-hit" d="M 370 1033.6 L 317 1033.6" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 370 1033.6 L 317 1033.6" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
   </g>
   <g class="im-node-layer">

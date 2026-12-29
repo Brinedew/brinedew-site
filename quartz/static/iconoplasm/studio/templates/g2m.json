@@ -1928,8 +1928,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
-      "target_side": "bottom",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1939,23 +1939,14 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 5.3,
-        "dy": 146
+        "dx": -6,
+        "dy": 89.6
       },
       "target_anchor": {
-        "dx": 99.8,
-        "dy": 146
+        "dx": 111,
+        "dy": 89.6
       },
-      "vertices": [
-        {
-          "x": 381.3,
-          "y": 1138
-        },
-        {
-          "x": 305.8,
-          "y": 1138
-        }
-      ],
+      "vertices": [],
       "evidence": {
         "reference": "",
         "note": "Constitutive MDM2 ubiquitinates TP53 for proteasomal degradation, holding unstressed baseline near zero."

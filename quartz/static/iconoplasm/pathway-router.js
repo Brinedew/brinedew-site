@@ -526,18 +526,23 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
       const tn = byId.get(edge.to)
       if (!fn || !tn) return null
       const [autoFrom, autoTo] = chooseFacingSides(fn, tn)
+      const manualRoute = edge.manualRoute === true
+      const rawFrom = edge.fromSide && edge.fromSide !== "any" ? edge.fromSide : autoFrom
+      const rawTo = edge.toSide && edge.toSide !== "any" ? edge.toSide : autoTo
       return {
         ...edge,
         _idx: idx,
-        fromSide: edge.fromSide && edge.fromSide !== "any" ? edge.fromSide : autoFrom,
-        toSide: edge.toSide && edge.toSide !== "any" ? edge.toSide : autoTo,
+        manualRoute,
+        fromSide: rawFrom,
+        toSide: rawTo,
         fromFrac: edge.fromFrac ?? null,
         toFrac: edge.toFrac ?? null,
       }
     })
     .filter(Boolean)
 
-  const lockedPins = new Set()
+  // General rule: any adjacent, unblocked reciprocal pair (A -> B and B -> A)
+  // uses facing straight sides (two anti-parallel arrows) instead of a U-loop.
   const hasBlockerBetween = (fn, tn, horizontal) => {
     const x1 = Math.min(fn.x + fn.w / 2, tn.x + tn.w / 2)
     const x2 = Math.max(fn.x + fn.w / 2, tn.x + tn.w / 2)
@@ -553,7 +558,65 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
     }
     return false
   }
+  const edgePairBuckets = new Map()
   for (const e of resolved) {
+    const key = e.from < e.to ? `${e.from}|${e.to}` : `${e.to}|${e.from}`
+    if (!edgePairBuckets.has(key)) edgePairBuckets.set(key, [])
+    edgePairBuckets.get(key).push(e)
+  }
+  for (const bucket of edgePairBuckets.values()) {
+    if (bucket.length < 2) continue
+    const dirs = new Set(bucket.map((e) => e.from))
+    if (dirs.size < 2 || bucket.some((e) => e.manualRoute)) continue
+    const nA = byId.get(bucket[0].from)
+    const nB = byId.get(bucket[0].to)
+    if (!nA || !nB) continue
+    const hAligned = Math.abs(nA.y + nA.h / 2 - (nB.y + nB.h / 2)) < 4
+    const vAligned = Math.abs(nA.x + nA.w / 2 - (nB.x + nB.w / 2)) < 4
+    if (hAligned && !hasBlockerBetween(nA, nB, true)) {
+      const capA = Math.max(1, Math.floor((nA.h - 8) / 14) + 1)
+      const capB = Math.max(1, Math.floor((nB.h - 8) / 14) + 1)
+      if (capA >= bucket.length && capB >= bucket.length) {
+        for (const e of bucket) {
+          const fn = byId.get(e.from)
+          const tn = byId.get(e.to)
+          const wantFrom = fn.x < tn.x ? "right" : "left"
+          const wantTo = fn.x < tn.x ? "left" : "right"
+          if (e.fromSide !== wantFrom) {
+            e.fromSide = wantFrom
+            e.fromFrac = null
+          }
+          if (e.toSide !== wantTo) {
+            e.toSide = wantTo
+            e.toFrac = null
+          }
+        }
+      }
+    } else if (vAligned && !hasBlockerBetween(nA, nB, false)) {
+      const capA = Math.max(1, Math.floor((nA.w - 8) / 14) + 1)
+      const capB = Math.max(1, Math.floor((nB.w - 8) / 14) + 1)
+      if (capA >= bucket.length && capB >= bucket.length) {
+        for (const e of bucket) {
+          const fn = byId.get(e.from)
+          const tn = byId.get(e.to)
+          const wantFrom = fn.y < tn.y ? "bottom" : "top"
+          const wantTo = fn.y < tn.y ? "top" : "bottom"
+          if (e.fromSide !== wantFrom) {
+            e.fromSide = wantFrom
+            e.fromFrac = null
+          }
+          if (e.toSide !== wantTo) {
+            e.toSide = wantTo
+            e.toFrac = null
+          }
+        }
+      }
+    }
+  }
+
+  const lockedPins = new Set()
+  for (const e of resolved) {
+    if (e.manualRoute) continue
     const fn = byId.get(e.from)
     const tn = byId.get(e.to)
     const horizOpposite =
@@ -766,6 +829,7 @@ export function resolvePorts(nodes, rawEdges, labelObstacles = []) {
       return db - da
     })
     for (const it of sorted.slice(0, items.length - cap)) {
+      if (it.edge.manualRoute) continue
       const other = byId.get(it.role === "from" ? it.edge.to : it.edge.from)
       const alt = horizontal
         ? other.x + other.w / 2 >= node.x + node.w / 2
@@ -1596,13 +1660,41 @@ export function routeStudioDocument(
   }
   const allObstacles = [...nodeObstacles, ...captionObstacles, ...labelObstacles]
 
+  const clampFrac = (v) => Math.max(0.05, Math.min(0.95, Number.isFinite(v) ? v : 0.5))
+  const manualVertexFrac = (node, side, pt) => {
+    if (!node || !pt) return 0.5
+    if (side === "left" || side === "right") return clampFrac((Number(pt.y) - node.y) / node.h)
+    return clampFrac((Number(pt.x) - node.x) / node.w)
+  }
   const resolved = resolvePorts(
     actors,
-    (workDoc.edges || []).map((e) => ({
-      ...e,
-      fromSide: e.source_side || "",
-      toSide: e.target_side || "",
-    })),
+    (workDoc.edges || []).map((e) => {
+      const isManual =
+        e.manual_route === true &&
+        Array.isArray(e.vertices) &&
+        e.vertices.length > 0 &&
+        !skipped.has(e.id)
+      const fn = byId.get(e.from)
+      const tn = byId.get(e.to)
+      const autoPair = fn && tn ? chooseFacingSides(fn, tn) : ["right", "left"]
+      const fromSide = e.source_side && e.source_side !== "any" ? e.source_side : autoPair[0]
+      const toSide = e.target_side && e.target_side !== "any" ? e.target_side : autoPair[1]
+      if (isManual) {
+        return {
+          ...e,
+          manualRoute: true,
+          fromSide,
+          toSide,
+          fromFrac: manualVertexFrac(fn, fromSide, e.vertices[0]),
+          toFrac: manualVertexFrac(tn, toSide, e.vertices[e.vertices.length - 1]),
+        }
+      }
+      return {
+        ...e,
+        fromSide: e.source_side || "",
+        toSide: e.target_side || "",
+      }
+    }),
     labelObstacles,
   )
 
@@ -1686,6 +1778,7 @@ export function routeStudioDocument(
 
   const pinCount = new Map()
   const routes = []
+  const manualRoutes = []
   for (const e of resolved) {
     if (skipped.has(e.id)) continue
     const fn = byId.get(e.from)
@@ -1693,6 +1786,15 @@ export function routeStudioDocument(
     if (!fn || !tn) continue
     const p1 = pinOn(fn, e.fromSide, e.fromFrac)
     const p2 = pinOn(tn, e.toSide, e.toFrac)
+    if (e.manualRoute) {
+      const rawPts = simplifyOrth([
+        [p1.sx, p1.sy],
+        ...e.vertices.map((v) => [round1(Number(v.x)), round1(Number(v.y))]),
+        [p2.sx, p2.sy],
+      ])
+      manualRoutes.push({ e, p1, p2, pts: rawPts, rawPts, manualRoute: true })
+      continue
+    }
     const fsh = shapes.get(e.from)
     const tsh = shapes.get(e.to)
     const id1 = (pinCount.get(e.from) || 0) + 1
@@ -1814,6 +1916,9 @@ export function routeStudioDocument(
     rec.rawPts = rawPts
     if (rawPts.length >= 2) headZones.push(buildHeadZone(rec.e.id, rawPts))
   }
+  for (const rec of manualRoutes) {
+    if (rec.rawPts.length >= 2) headZones.push(buildHeadZone(rec.e.id, rec.rawPts))
+  }
 
   // Nudge interior orthogonal segments that graze another wire's arrowhead zone
   // out of the 12px arrowhead box when an obstacle- and overlap-free parallel track exists.
@@ -1833,13 +1938,14 @@ export function routeStudioDocument(
     return true
   }
   const hasSegOverlap = (pts, ownId) => {
+    const checkRoutes = manualRoutes.length ? [...routes, ...manualRoutes] : routes
     for (let i = 0; i < pts.length - 1; i++) {
       const a1 = pts[i]
       const a2 = pts[i + 1]
       const aH = Math.abs(a1[1] - a2[1]) < 0.8
       const aV = Math.abs(a1[0] - a2[0]) < 0.8
       if (!aH && !aV) continue
-      for (const other of routes) {
+      for (const other of checkRoutes) {
         if (other.e.id === ownId) continue
         const op = other.rawPts
         for (let j = 0; j < op.length - 1; j++) {
@@ -2054,11 +2160,66 @@ export function routeStudioDocument(
     }
   }
   // Nudge residual corner-on-crossing (< 9.5px) and kissing parallel segments.
+  const tryShiftInteriorAllowPortCross = (rec, i, shiftOffs) => {
+    const pts = rec.rawPts
+    const a = pts[i]
+    const b = pts[i + 1]
+    const isH = Math.abs(a[1] - b[1]) < 0.8
+    const isV = Math.abs(a[0] - b[0]) < 0.8
+    if (!isH && !isV) return false
+    for (const off of shiftOffs) {
+      const cand = pts.map((p) => [p[0], p[1]])
+      if (isH) {
+        cand[i][1] = round1(cand[i][1] + off)
+        cand[i + 1][1] = round1(cand[i + 1][1] + off)
+      } else {
+        cand[i][0] = round1(cand[i][0] + off)
+        cand[i + 1][0] = round1(cand[i + 1][0] + off)
+      }
+      const dPrev = Math.hypot(cand[i][0] - cand[i - 1][0], cand[i][1] - cand[i - 1][1])
+      const dNext = Math.hypot(cand[i + 2][0] - cand[i + 1][0], cand[i + 2][1] - cand[i + 1][1])
+      if (i === 1 && dPrev < 10.5) continue
+      if (i === cand.length - 3 && dNext < 11.5) continue
+      if (dPrev < 2 || dNext < 2) continue
+      if (
+        cand[i][0] < 4 ||
+        cand[i][0] > docWidth - 4 ||
+        cand[i][1] < Math.max(4, topWallY) ||
+        cand[i][1] > docHeight - 4 ||
+        cand[i + 1][0] < 4 ||
+        cand[i + 1][0] > docWidth - 4 ||
+        cand[i + 1][1] < Math.max(4, topWallY) ||
+        cand[i + 1][1] > docHeight - 4
+      ) {
+        continue
+      }
+      if (
+        segClearAll(cand[i - 1], cand[i], rec.e.from, false) &&
+        segClearAll(cand[i], cand[i + 1], rec.e.id, true) &&
+        segClearAll(cand[i + 1], cand[i + 2], rec.e.to, false) &&
+        !hasSegHeadHit(cand, rec.e.id) &&
+        !hasSegOverlap(cand, rec.e.id)
+      ) {
+        rec.rawPts = simplifyOrth(cand)
+        return true
+      }
+    }
+    return false
+  }
   for (const rec of routes) {
     if (rec.rawPts.length < 4) continue
     if (!hasSegOverlap(rec.rawPts, rec.e.id)) continue
+    let shifted = false
     for (let i = 1; i <= rec.rawPts.length - 3; i++) {
-      if (tryShiftInteriorSeg(rec, i, [4, -4, 7, -7, 11, -11, 15, -15, 20, -20])) break
+      if (tryShiftInteriorSeg(rec, i, [4, -4, 7, -7, 11, -11, 15, -15, 20, -20])) {
+        shifted = true
+        break
+      }
+    }
+    if (!shifted && manualRoutes.length) {
+      for (let i = 1; i <= rec.rawPts.length - 3; i++) {
+        if (tryShiftInteriorAllowPortCross(rec, i, [16, -16, 20, -20, 24, -24, 28, -28])) break
+      }
     }
   }
   // Widen cramped start/end stubs (< 26px) so corners keep smooth >= 14px fillets
@@ -2525,6 +2686,8 @@ export function routeStudioDocument(
     else if (d2 < 22) trySlidePin("from", 22)
   }
 
+  for (const rec of manualRoutes) routes.push(rec)
+
   for (const rec of routes) {
     const rawPts = rec.rawPts
     const origD = toRoundedPath(rawPts, 20, 30)
@@ -2538,11 +2701,11 @@ export function routeStudioDocument(
   const built = routes.map((rec) => {
     const rawPts = rec.rawPts
     let usePts = rawPts
-    let useR90 = DEFAULT_FILLET_RADII.radius90
+    let useR90 = rec.manualRoute ? 12 : DEFAULT_FILLET_RADII.radius90
     let useRObt = DEFAULT_FILLET_RADII.radiusObtuse
     let useD = toRoundedPath(rawPts, useR90, useRObt)
 
-    if (rawPts.length >= 3) {
+    if (!rec.manualRoute && rawPts.length >= 3) {
       const otherHeads = headZones.filter((h) => h.id !== rec.e.id)
       const obsWithHeads = [...allObstacles, ...otherHeads]
       const origQ = (toRoundedPath(rawPts, 20, 30).match(/\bQ\b/g) || []).length

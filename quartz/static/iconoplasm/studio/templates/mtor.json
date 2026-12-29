@@ -1567,23 +1567,27 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 108,
         "dy": 106.1
       },
       "target_anchor": {
-        "dx": 8.2,
+        "dx": 22.4,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 642.2,
+          "x": 686,
           "y": 258.1
         },
         {
-          "x": 726.2,
-          "y": 350.3
+          "x": 686,
+          "y": 344
+        },
+        {
+          "x": 740.4,
+          "y": 344
         }
       ],
       "evidence": {
@@ -1602,7 +1606,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "right",
       "target_side": "left",
       "jumps": "none",
       "head_size": 8,
@@ -1611,10 +1615,10 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 96.9,
-        "dy": 142
+        "dx": 108,
+        "dy": 125.1
       },
       "target_anchor": {
         "dx": -6,
@@ -1622,11 +1626,11 @@
       },
       "vertices": [
         {
-          "x": 590.9,
-          "y": 334.2
+          "x": 670,
+          "y": 277.1
         },
         {
-          "x": 670.3,
+          "x": 670,
           "y": 644.9
         }
       ],
@@ -1646,8 +1650,8 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "top",
+      "source_side": "bottom",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1655,35 +1659,35 @@
       "label_size": 14,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 108,
-        "dy": 125.1
+        "dx": 96.9,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": 22.4,
-        "dy": -6
+        "dx": -6,
+        "dy": 68
       },
       "vertices": [
         {
-          "x": 657,
-          "y": 277.1
+          "x": 590.9,
+          "y": 343
         },
         {
-          "x": 657,
-          "y": 583
+          "x": 650,
+          "y": 343
         },
         {
-          "x": 1018,
-          "y": 583
+          "x": 650,
+          "y": 1146
         },
         {
-          "x": 1018,
-          "y": 1104
+          "x": 848,
+          "y": 1146
         },
         {
-          "x": 902.4,
-          "y": 1104
+          "x": 848,
+          "y": 1230
         }
       ],
       "evidence": {
