@@ -964,4 +964,12 @@ Signal reset opens here.
     structWarns.some((w) => w.includes("sub-molecular structure") && w.includes("cut site")),
     `Expected Ch 1 sub-molecular warning, got: ${JSON.stringify(structWarns)}`,
   )
+  const bridgeWarns = findPrematureZoneReveals(
+    `## Chapter 2: First\n\nWhat keeps the duct flat—and why does halving that signal rescue missing blocker?\n\n## Chapter 3: Second\n\nAnswer here.\n`,
+    zones,
+  )
+  assert.ok(
+    bridgeWarns.some((w) => w.includes("spoiler-quiz question")),
+    `Expected spoiler-quiz bridge warning, got: ${JSON.stringify(bridgeWarns)}`,
+  )
 })

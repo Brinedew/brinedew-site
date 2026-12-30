@@ -280,6 +280,9 @@ const CH1_ZONE_TOUR_RE =
 const CH1_SUBMOLECULAR_RE =
   /\b(?:cut sites?|cleavage sites?|intracellular tails?|cytoplasmic tails?|extracellular locks?|folded locks?|transmembrane segments?|transmembrane helic?e?s?|catalytic pockets?|binding pockets?|active sites?|hydrophobic grooves?|lipid tails?|vesicle budding|phosphorylat\w*|ubiquitinat\w*|proteases?)\b/i
 
+const SPOILER_BRIDGE_RE =
+  /(?:(?:\u2014|—|--)\s*and\s+(?:why|how|what|if)\b|\btwo\s+(?:mechanical\s+)?(?:questions|puzzles)\s+(?:follow|remain|open)\b|\b(?:and\s+)?why\s+does\s+[^?]*\brescue\b)/i
+
 export function findPrematureZoneReveals(md, zones = []) {
   const warnings = []
   const uniqueZones = []
@@ -324,6 +327,18 @@ export function findPrematureZoneReveals(md, zones = []) {
       warnings.push(
         `Wiki Ch 1: describes sub-molecular structure before naming an actor ("${m[0]}") — keep Chapter 1 at the tissue, histology, embryology, or cell-behavior scale`,
       )
+    }
+    if (i + 1 < chMatches.length) {
+      const paras = rawSlice
+        .split(/\r?\n\r?\n/)
+        .map((p) => p.trim())
+        .filter((p) => p && !/^!\[\[/.test(p) && !/^#/.test(p))
+      const tail = paras[paras.length - 1] || ""
+      if (tail.includes("?") && SPOILER_BRIDGE_RE.test(tail)) {
+        warnings.push(
+          `Wiki Ch ${chNum}: closing bridge stacks a second or spoiler-quiz question ("${tail.match(SPOILER_BRIDGE_RE)[0].trim()}") — ask one earned question and save rescue/knockout payoffs until after the next chapter names its actors`,
+        )
+      }
     }
     for (const z of uniqueZones) {
       if (z.chapter > chNum && z.re.test(checkSlice)) {
