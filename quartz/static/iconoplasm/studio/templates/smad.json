@@ -3,7 +3,7 @@
   "id": "smad",
   "title": "SMAD Signaling",
   "width": 1080,
-  "height": 1374,
+  "height": 1436,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,10 +23,10 @@
       "x": 14,
       "y": 14,
       "width": 342,
-      "height": 1346,
+      "height": 1408,
       "color": "#0f766e",
       "fill": "#f3faf8",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -37,10 +37,10 @@
       "x": 372,
       "y": 14,
       "width": 336,
-      "height": 1346,
+      "height": 1408,
       "color": "#9a3412",
       "fill": "#fdf5f3",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -51,7 +51,7 @@
       "x": 752,
       "y": 14,
       "width": 314,
-      "height": 1346,
+      "height": 1408,
       "color": "#1e4976",
       "fill": "#f3f7fd",
       "label_align": "center",
@@ -91,13 +91,13 @@
       "shape": "faction",
       "label": "Arrest receptor",
       "x": 24,
-      "y": 294,
+      "y": 328,
       "width": 322,
-      "height": 400,
+      "height": 428,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "right",
-      "label_override": true
+      "label_override": false
     },
     {
       "id": "comp-terr-7",
@@ -105,13 +105,13 @@
       "shape": "faction",
       "label": "Receptor brake",
       "x": 384,
-      "y": 294,
+      "y": 328,
       "width": 312,
-      "height": 400,
+      "height": 428,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "right",
-      "label_override": true
+      "label_override": false
     },
     {
       "id": "comp-terr-8",
@@ -119,13 +119,13 @@
       "shape": "faction",
       "label": "Pattern receptor",
       "x": 762,
-      "y": 294,
+      "y": 328,
       "width": 294,
       "height": 190,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "right",
-      "label_override": true
+      "label_override": false
     },
     {
       "id": "comp-terr-9",
@@ -133,7 +133,7 @@
       "shape": "faction",
       "label": "Arrest messenger",
       "x": 24,
-      "y": 706,
+      "y": 768,
       "width": 322,
       "height": 200,
       "color": "#0f5e59",
@@ -147,13 +147,13 @@
       "shape": "faction",
       "label": "Shared partner",
       "x": 384,
-      "y": 706,
+      "y": 768,
       "width": 312,
       "height": 200,
       "color": "#334155",
       "fill": "#eef2f7",
-      "label_align": "right",
-      "label_override": true
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-11",
@@ -161,13 +161,13 @@
       "shape": "faction",
       "label": "Pattern messenger",
       "x": 762,
-      "y": 706,
+      "y": 768,
       "width": 294,
       "height": 200,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "right",
-      "label_override": true
+      "label_align": "left",
+      "label_override": false
     },
     {
       "id": "comp-terr-12",
@@ -175,7 +175,7 @@
       "shape": "faction",
       "label": "Arrest genes",
       "x": 24,
-      "y": 942,
+      "y": 1004,
       "width": 322,
       "height": 406,
       "color": "#0f5e59",
@@ -189,7 +189,7 @@
       "shape": "faction",
       "label": "Nuclear reset",
       "x": 384,
-      "y": 942,
+      "y": 1004,
       "width": 312,
       "height": 194,
       "color": "#9a3412",
@@ -203,7 +203,7 @@
       "shape": "faction",
       "label": "Nuclear cofactors",
       "x": 384,
-      "y": 1148,
+      "y": 1210,
       "width": 312,
       "height": 200,
       "color": "#9a3412",
@@ -217,7 +217,7 @@
       "shape": "faction",
       "label": "Pattern genes",
       "x": 762,
-      "y": 942,
+      "y": 1004,
       "width": 294,
       "height": 406,
       "color": "#1e4976",
@@ -245,7 +245,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 495,
+      "y": 529,
       "width": 1052,
       "height": 24,
       "color": "#cbd5e1",
@@ -259,7 +259,7 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 911,
+      "y": 973,
       "width": 1052,
       "height": 24,
       "color": "#cbd5e1",
@@ -306,7 +306,7 @@
       "x": 28,
       "y": 283.4,
       "width": 220,
-      "height": 28,
+      "height": 62,
       "font_size": 16,
       "align": "left",
       "color": "#64748b",
@@ -320,7 +320,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 482,
+      "y": 516,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -336,9 +336,9 @@
       "type": "text",
       "text": "ENDOSOMES & CYTOSOL",
       "x": 28,
-      "y": 515.4,
+      "y": 549.4,
       "width": 220,
-      "height": 28,
+      "height": 56,
       "font_size": 16,
       "align": "left",
       "color": "#64748b",
@@ -351,12 +351,12 @@
       "id": "text-comp-6",
       "type": "text",
       "text": "ENDOSOMES & CYTOSOL",
-      "x": 832,
-      "y": 898,
+      "x": 28,
+      "y": 960,
       "width": 220,
       "height": 28,
       "font_size": 16,
-      "align": "right",
+      "align": "left",
       "color": "#64748b",
       "bold": true,
       "italic": false,
@@ -367,12 +367,12 @@
       "id": "text-comp-7",
       "type": "text",
       "text": "NUCLEUS",
-      "x": 832,
-      "y": 931.4,
+      "x": 28,
+      "y": 993.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
-      "align": "right",
+      "align": "left",
       "color": "#64748b",
       "bold": true,
       "italic": false,
@@ -485,7 +485,7 @@
       "symbol": "TGFBR2",
       "label": "TGFBR2",
       "x": 38,
-      "y": 322,
+      "y": 356,
       "width": 102,
       "height": 136,
       "step": 2,
@@ -510,7 +510,7 @@
       "symbol": "TGFBR1",
       "label": "TGFBR1",
       "x": 228,
-      "y": 322,
+      "y": 356,
       "width": 102,
       "height": 136,
       "step": 2,
@@ -535,7 +535,7 @@
       "symbol": "SMAD7",
       "label": "SMAD7",
       "x": 402,
-      "y": 322,
+      "y": 356,
       "width": 102,
       "height": 136,
       "step": 5,
@@ -560,7 +560,7 @@
       "symbol": "SMURF1",
       "label": "SMURF1",
       "x": 576,
-      "y": 322,
+      "y": 356,
       "width": 102,
       "height": 136,
       "step": 5,
@@ -585,7 +585,7 @@
       "symbol": "BMPR1A",
       "label": "BMPR1A",
       "x": 780,
-      "y": 322,
+      "y": 356,
       "width": 102,
       "height": 136,
       "step": 2,
@@ -610,7 +610,7 @@
       "symbol": "BMPR2",
       "label": "BMPR2",
       "x": 940,
-      "y": 322,
+      "y": 356,
       "width": 102,
       "height": 136,
       "step": 2,
@@ -635,7 +635,7 @@
       "symbol": "ZFYVE9",
       "label": "ZFYVE9",
       "x": 228,
-      "y": 532,
+      "y": 594,
       "width": 102,
       "height": 136,
       "step": 7,
@@ -660,7 +660,7 @@
       "symbol": "FKBP1A",
       "label": "FKBP1A",
       "x": 489,
-      "y": 532,
+      "y": 594,
       "width": 102,
       "height": 136,
       "step": 7,
@@ -685,7 +685,7 @@
       "symbol": "SMAD3",
       "label": "SMAD3",
       "x": 228,
-      "y": 734,
+      "y": 796,
       "width": 102,
       "height": 136,
       "step": 3,
@@ -710,7 +710,7 @@
       "symbol": "SMAD4",
       "label": "SMAD4",
       "x": 489,
-      "y": 734,
+      "y": 796,
       "width": 102,
       "height": 136,
       "step": 3,
@@ -735,7 +735,7 @@
       "symbol": "SMAD1",
       "label": "SMAD1",
       "x": 780,
-      "y": 734,
+      "y": 796,
       "width": 102,
       "height": 136,
       "step": 3,
@@ -760,7 +760,7 @@
       "symbol": "SMAD6",
       "label": "SMAD6",
       "x": 940,
-      "y": 734,
+      "y": 796,
       "width": 102,
       "height": 136,
       "step": 7,
@@ -784,7 +784,7 @@
       "type": "molecule",
       "label": "Arrest genes",
       "x": 111,
-      "y": 1018,
+      "y": 1080,
       "width": 147,
       "height": 38,
       "font_size": 19.5,
@@ -800,7 +800,7 @@
       "symbol": "PPM1A",
       "label": "PPM1A",
       "x": 398,
-      "y": 968,
+      "y": 1030,
       "width": 102,
       "height": 136,
       "step": 4,
@@ -825,7 +825,7 @@
       "symbol": "CDK8",
       "label": "CDK8",
       "x": 580,
-      "y": 968,
+      "y": 1030,
       "width": 102,
       "height": 136,
       "step": 4,
@@ -849,7 +849,7 @@
       "type": "molecule",
       "label": "Pattern genes",
       "x": 852,
-      "y": 1018,
+      "y": 1080,
       "width": 184,
       "height": 38,
       "font_size": 19.5,
@@ -865,7 +865,7 @@
       "symbol": "CDKN1A",
       "label": "CDKN1A",
       "x": 119,
-      "y": 1178,
+      "y": 1240,
       "width": 102,
       "height": 136,
       "step": 6,
@@ -890,7 +890,7 @@
       "symbol": "EP300",
       "label": "EP300",
       "x": 398,
-      "y": 1178,
+      "y": 1240,
       "width": 102,
       "height": 136,
       "step": 8,
@@ -915,7 +915,7 @@
       "symbol": "SKI",
       "label": "SKI",
       "x": 580,
-      "y": 1178,
+      "y": 1240,
       "width": 102,
       "height": 136,
       "step": 8,
@@ -940,7 +940,7 @@
       "symbol": "ID1",
       "label": "ID1",
       "x": 859,
-      "y": 1178,
+      "y": 1240,
       "width": 102,
       "height": 136,
       "step": 6,
@@ -993,15 +993,15 @@
       "vertices": [
         {
           "x": 21,
-          "y": 1026.4
+          "y": 1088.4
         },
         {
           "x": 21,
-          "y": 287
+          "y": 314
         },
         {
           "x": 410.2,
-          "y": 287
+          "y": 314
         }
       ],
       "evidence": {
@@ -1041,19 +1041,19 @@
       "vertices": [
         {
           "x": 1074,
-          "y": 1047.6
+          "y": 1109.6
         },
         {
           "x": 1074,
-          "y": 520
+          "y": 576
         },
         {
           "x": 528,
-          "y": 520
+          "y": 576
         },
         {
           "x": 528,
-          "y": 448
+          "y": 482
         }
       ],
       "evidence": {
@@ -1163,11 +1163,11 @@
       "vertices": [
         {
           "x": 1064,
-          "y": 1027.5
+          "y": 1089.5
         },
         {
           "x": 1064,
-          "y": 854
+          "y": 916
         }
       ],
       "evidence": {
@@ -1277,11 +1277,11 @@
       "vertices": [
         {
           "x": 175,
-          "y": 447.1
+          "y": 481.1
         },
         {
           "x": 175,
-          "y": 744.9
+          "y": 806.9
         }
       ],
       "evidence": {
@@ -1321,11 +1321,11 @@
       "vertices": [
         {
           "x": 754,
-          "y": 449.8
+          "y": 483.8
         },
         {
           "x": 754,
-          "y": 748
+          "y": 810
         }
       ],
       "evidence": {
@@ -1435,11 +1435,11 @@
       "vertices": [
         {
           "x": 233.1,
-          "y": 920
+          "y": 982
         },
         {
           "x": 233.1,
-          "y": 960
+          "y": 1022
         }
       ],
       "evidence": {
@@ -1514,11 +1514,11 @@
       "vertices": [
         {
           "x": 356,
-          "y": 979
+          "y": 1041
         },
         {
           "x": 356,
-          "y": 858
+          "y": 920
         }
       ],
       "evidence": {
@@ -1558,15 +1558,15 @@
       "vertices": [
         {
           "x": 491.8,
-          "y": 933
+          "y": 995
         },
         {
           "x": 685.5,
-          "y": 933
+          "y": 995
         },
         {
           "x": 685.5,
-          "y": 840.1
+          "y": 902.1
         }
       ],
       "evidence": {
@@ -1606,15 +1606,15 @@
       "vertices": [
         {
           "x": 588.2,
-          "y": 909
+          "y": 971
         },
         {
           "x": 409.5,
-          "y": 909
+          "y": 971
         },
         {
           "x": 409.5,
-          "y": 840.1
+          "y": 902.1
         }
       ],
       "evidence": {
@@ -1654,11 +1654,11 @@
       "vertices": [
         {
           "x": 742,
-          "y": 979
+          "y": 1041
         },
         {
           "x": 742,
-          "y": 856
+          "y": 918
         }
       ],
       "evidence": {
@@ -1741,7 +1741,7 @@
         },
         {
           "x": 729,
-          "y": 332.9
+          "y": 366.9
         }
       ],
       "evidence": {
@@ -1830,7 +1830,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
+      "source_side": "top",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -1841,29 +1841,25 @@
       "end": "",
       "manual_route": true,
       "source_anchor": {
-        "dx": -6,
-        "dy": 49
+        "dx": 12,
+        "dy": -6
       },
       "target_anchor": {
         "dx": 108,
-        "dy": 49
+        "dy": 42
       },
       "vertices": [
         {
-          "x": 540,
-          "y": 371
-        },
-        {
-          "x": 540,
-          "y": 266
+          "x": 588,
+          "y": 334
         },
         {
           "x": 366,
-          "y": 266
+          "y": 334
         },
         {
           "x": 366,
-          "y": 371
+          "y": 398
         }
       ],
       "evidence": {
@@ -1907,7 +1903,7 @@
         },
         {
           "x": 134.9,
-          "y": 290
+          "y": 324
         }
       ],
       "evidence": {
@@ -1951,7 +1947,7 @@
         },
         {
           "x": 786.1,
-          "y": 290
+          "y": 324
         }
       ],
       "evidence": {
@@ -1991,11 +1987,11 @@
       "vertices": [
         {
           "x": 442.8,
-          "y": 542.9
+          "y": 604.9
         },
         {
           "x": 366,
-          "y": 447.1
+          "y": 481.1
         }
       ],
       "evidence": {
@@ -2035,11 +2031,11 @@
       "vertices": [
         {
           "x": 637.2,
-          "y": 542.9
+          "y": 604.9
         },
         {
           "x": 732.3,
-          "y": 428.1
+          "y": 462.1
         }
       ],
       "evidence": {
@@ -2079,11 +2075,11 @@
       "vertices": [
         {
           "x": 233.1,
-          "y": 500
+          "y": 534
         },
         {
           "x": 233.1,
-          "y": 486
+          "y": 520
         }
       ],
       "evidence": {
@@ -2123,11 +2119,11 @@
       "vertices": [
         {
           "x": 323.9,
-          "y": 690
+          "y": 752
         },
         {
           "x": 323.9,
-          "y": 710
+          "y": 772
         }
       ],
       "evidence": {
@@ -2167,11 +2163,11 @@
       "vertices": [
         {
           "x": 911,
-          "y": 744.9
+          "y": 806.9
         },
         {
           "x": 911,
-          "y": 447.1
+          "y": 481.1
         }
       ],
       "evidence": {
@@ -2316,7 +2312,7 @@
       "vertices": [
         {
           "x": 324.9,
-          "y": 1188.9
+          "y": 1250.9
         }
       ],
       "evidence": {
@@ -2356,15 +2352,15 @@
       "vertices": [
         {
           "x": 785,
-          "y": 1136
+          "y": 1198
         },
         {
           "x": 540,
-          "y": 1136
+          "y": 1198
         },
         {
           "x": 540,
-          "y": 1200
+          "y": 1262
         }
       ],
       "evidence": {
@@ -2404,11 +2400,11 @@
       "vertices": [
         {
           "x": 314.9,
-          "y": 1207.9
+          "y": 1269.9
         },
         {
           "x": 314.9,
-          "y": 1047.6
+          "y": 1109.6
         }
       ],
       "evidence": {
@@ -2448,15 +2444,15 @@
       "vertices": [
         {
           "x": 565,
-          "y": 1227
+          "y": 1289
         },
         {
           "x": 565,
-          "y": 1150
+          "y": 1212
         },
         {
           "x": 892.5,
-          "y": 1150
+          "y": 1212
         }
       ],
       "evidence": {
@@ -2496,11 +2492,11 @@
       "vertices": [
         {
           "x": 699,
-          "y": 1189
+          "y": 1251
         },
         {
           "x": 699,
-          "y": 859.1
+          "y": 921.1
         }
       ],
       "evidence": {

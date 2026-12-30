@@ -521,6 +521,32 @@ export function layoutStudioLabels(doc) {
     return cands
   }
 
+  const allGroupHeaders = groups.flat()
+  const sharedCands = headerCands(allGroupHeaders)
+  let sharedChosen = sharedCands[0]
+  let bestScore = Infinity
+  for (let i = 0; i < sharedCands.length; i++) {
+    const c = sharedCands[i]
+    let blockerCount = 0
+    for (const h of allGroupHeaders) {
+      const hx = c.align === "right" ? Math.max(0, docWidth - 28 - (Number(h.width) || 220)) : c.x
+      blockerCount += labelSlotBlockers(
+        buildTextLabelBox(h, hx, c.align),
+        nodeBoxes,
+        placedBoxes,
+        docWidth,
+      ).length
+    }
+    if (blockerCount === 0) {
+      sharedChosen = { ...c, fallback: i > 0 }
+      bestScore = 0
+      break
+    }
+    if (blockerCount < bestScore) {
+      bestScore = blockerCount
+      sharedChosen = { ...c, fallback: i > 0 }
+    }
+  }
   for (const group of groups) {
     for (const h of group) {
       if (typeof h._symY === "number") {
@@ -528,58 +554,70 @@ export function layoutStudioLabels(doc) {
         delete h._symY
       }
     }
-    const cands = headerCands(group)
-    let chosen = null
-    for (let i = 0; i < cands.length; i++) {
-      const c = cands[i]
-      if (
-        group.every(
-          (h) =>
-            labelSlotBlockers(buildTextLabelBox(h, c.x, c.align), nodeBoxes, placedBoxes, docWidth)
-              .length === 0,
-        )
-      ) {
-        chosen = { ...c, fallback: i > 0 }
-        break
+    if (sharedChosen.fallback) fallbacks += group.length
+    for (const h of group) {
+      const hx =
+        sharedChosen.align === "right"
+          ? Math.max(0, docWidth - 28 - (Number(h.width) || 220))
+          : sharedChosen.x
+      if (Math.abs(Number(h.x) - hx) > 0.5 || (h.align || "left") !== sharedChosen.align) {
+        h.x = hx
+        h.align = sharedChosen.align
+        moved += 1
       }
-    }
-    if (chosen) {
-      if (chosen.fallback) fallbacks += group.length
-      for (const h of group) {
-        if (Math.abs(Number(h.x) - chosen.x) > 0.5 || (h.align || "left") !== chosen.align) {
-          h.x = chosen.x
-          h.align = chosen.align
-          moved += 1
-        }
-        placedBoxes.push(buildTextLabelBox(h, h.x, h.align))
-      }
-    } else {
-      for (const h of group) {
-        placedBoxes.push(buildTextLabelBox(h, Number(h.x), h.align || "left"))
-      }
+      placedBoxes.push(buildTextLabelBox(h, h.x, h.align))
     }
   }
 
-  // 3. Sub-region washes / territories: top-left default, fallback right -> center.
+  // 3. Sub-region washes / territories: left default, pick slot with zero node blockers
+  //    and fewest wire crossings (never flip right just to cross extra arrows).
+  const nodeById = new Map(nodes.map((n) => [n.id, n]))
+  const edgeSegs = []
+  for (const e of doc?.edges || []) {
+    const src = nodeById.get(e.from)
+    const dst = nodeById.get(e.to)
+    if (!src || !dst) continue
+    const pts = [
+      {
+        x: Number(src.x) + Number(e.source_anchor?.dx ?? Number(src.width) / 2),
+        y: Number(src.y) + Number(e.source_anchor?.dy ?? Number(src.height) / 2),
+      },
+      ...(Array.isArray(e.vertices)
+        ? e.vertices.map((v) => ({ x: Number(v.x), y: Number(v.y) }))
+        : []),
+      {
+        x: Number(dst.x) + Number(e.target_anchor?.dx ?? Number(dst.width) / 2),
+        y: Number(dst.y) + Number(e.target_anchor?.dy ?? Number(dst.height) / 2),
+      },
+    ]
+    for (let i = 0; i < pts.length - 1; i++) {
+      if (Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y) > 2) {
+        edgeSegs.push([pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y])
+      }
+    }
+  }
   const territories = factions.filter(
     (n) => !n.label_override && Number(n.height) < docHeight * 0.65,
   )
   for (const n of territories) {
     const order = ["left", "right", "center"]
-    let chosen = order[0]
-    for (let i = 0; i < order.length; i++) {
-      const box = buildFactionLabelBox(n, order[i], docHeight)
-      if (labelSlotBlockers(box, nodeBoxes, placedBoxes, docWidth).length === 0) {
-        chosen = order[i]
-        if (i > 0) fallbacks += 1
-        break
-      }
-    }
+    const scored = order.map((align, idx) => {
+      const box = buildFactionLabelBox(n, align, docHeight)
+      const blockers = labelSlotBlockers(box, nodeBoxes, placedBoxes, docWidth).length
+      const edgeHits = edgeSegs.filter((s) => segHitsRect(s[0], s[1], s[2], s[3], box)).length
+      return { align, idx, blockers, edgeHits, box }
+    })
+    scored.sort(
+      (a, b) => (a.blockers > 0) - (b.blockers > 0) || a.edgeHits - b.edgeHits || a.idx - b.idx,
+    )
+    const best = scored[0]
+    const chosen = best.align
+    if (best.idx > 0) fallbacks += 1
     if ((n.label_align || "left") !== chosen) {
       n.label_align = chosen
       moved += 1
     }
-    placedBoxes.push(buildFactionLabelBox(n, chosen, docHeight))
+    placedBoxes.push(best.box)
   }
 
   return { document: { ...doc, nodes }, moved, fallbacks, locked }

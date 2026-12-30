@@ -74,8 +74,8 @@
       <path class="im-edge-path" d="M 156 678 L 166.2 678 Q 174 678 174 670.2 L 174 125 Q 174 113 186 113 L 200 113" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-bar-b4651e)"/>
     </g>
     <g class="im-edge" data-from="molecule-amino_acids" data-to="RRAGA" data-kind="activate" data-tip="Abundant local amino acids load RRAGA with GTP on the outer lysosomal membrane.">
-      <path class="im-edge-hit" d="M 100.3 138 L 100.3 152" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 100.3 138 L 100.3 152" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+      <path class="im-edge-hit" d="M 97.5 138 L 97.5 152" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 97.5 138 L 97.5 152" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="RRAGA" data-to="RPTOR" data-kind="activate" data-tip="GTP-bound RRAGA physically recruits RPTOR to dock MTOR onto the lysosomal surface.">
       <path class="im-edge-hit" d="M 54.1 300 L 54.1 406" fill="none" stroke="transparent" stroke-width="18"/>
@@ -401,8 +401,8 @@
       <text x="1095.0" y="1134.0" class="im-gene-label">TP53</text>
     </g>
     <g class="im-node" data-id="molecule-amino_acids" data-kind="concept" data-label="Amino acids" data-chapter="2" data-tip="Local lysosomal and cytosolic amino acid reserves required to load RRAGA with GTP before growth can launch.">
-      <rect x="28.0" y="94.0" width="143" height="38" rx="19.0" fill="#f3e2c3"/>
-      <text x="99.5" y="119.8" class="im-concept-label" fill="#8a4b0f">Amino acids</text>
+      <rect x="28.0" y="94.0" width="132" height="38" rx="19.0" fill="#f3e2c3"/>
+      <text x="94.0" y="119.8" class="im-concept-label" fill="#8a4b0f">Amino acids</text>
     </g>
     <g class="im-node" data-id="molecule-receptor_coupling" data-kind="concept" data-label="Receptor" data-chapter="3" data-tip="Insulin and growth-factor receptor adaptors translating systemic permission to PIK3CA while receiving RPS6KB1 damped feedback.">
       <rect x="206.0" y="94.0" width="110" height="38" rx="19.0" fill="#f3e2c3"/>

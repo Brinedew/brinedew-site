@@ -71,6 +71,33 @@ function segHitsRect(x1, y1, x2, y2, r) {
   })
 }
 
+function segOverlapLen(x1, y1, x2, y2, r) {
+  let t0 = 0
+  let t1 = 1
+  const dx = x2 - x1
+  const dy = y2 - y1
+  for (const [p, q] of [
+    [-dx, x1 - r.x],
+    [dx, r.x + r.w - x1],
+    [-dy, y1 - r.y],
+    [dy, r.y + r.h - y1],
+  ]) {
+    if (Math.abs(p) < 1e-9) {
+      if (q < 0) return 0
+    } else {
+      const t = q / p
+      if (p < 0) {
+        if (t > t1) return 0
+        if (t > t0) t0 = t
+      } else {
+        if (t < t0) return 0
+        if (t < t1) t1 = t
+      }
+    }
+  }
+  return Math.max(0, t1 - t0) * Math.hypot(dx, dy)
+}
+
 function parseCorners(d) {
   const pts = []
   for (const cm of String(d || "").matchAll(/([MLQ])\s*([-\d.,\s]+)/g)) {
@@ -404,6 +431,22 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
   }
 
+  // Enforce uniform horizontal alignment across ALL compartment divider labels on the map
+  if (compLabels.length > 1) {
+    const refEdge = (c) =>
+      c.anchor === "end" ? c.x + c.w : c.anchor === "middle" ? c.x + c.w / 2 : c.x
+    const ref = compLabels[0]
+    const rx = refEdge(ref)
+    for (const c of compLabels.slice(1)) {
+      const cx = refEdge(c)
+      if (c.anchor !== ref.anchor || Math.abs(cx - rx) > 2) {
+        errors.push(
+          `Non-uniform compartment label alignment ("${c.text}" ${c.anchor}@${cx.toFixed(0)} vs "${ref.text}" ${ref.anchor}@${rx.toFixed(0)})`,
+        )
+      }
+    }
+  }
+
   // Parse edges + halos
   const edges = []
   const halos = []
@@ -412,6 +455,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     const body = m[2]
     const from = attr(open, "data-from")
     const to = attr(open, "data-to")
+    const kind = attr(open, "data-kind")
     const tip = attr(open, "data-tip")
     if (!tip || tip.length < 12) errors.push(`Edge ${from}->${to}: missing or short data-tip`)
     const pathTag = (body.match(/<path class="im-edge-path"[^>]*>/i) || [""])[0]
@@ -419,7 +463,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     const stroke = attr(pathTag, "stroke").toLowerCase()
     const { pts, segs } = flattenPath(d)
     const bends = countBends(d)
-    edges.push({ id: `${from}->${to}`, from, to, stroke, d, pts, segs, bends })
+    edges.push({ id: `${from}->${to}`, from, to, kind, stroke, d, pts, segs, bends })
     for (const hm of body.matchAll(/<path class="im-edge-halo"[^>]*d="([^"]+)"/gi)) {
       const hp = flattenPath(hm[1])
       if (hp.pts.length >= 2) {
@@ -476,8 +520,53 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
       }
       for (const lb of labelBoxes) {
         if (segHitsRect(seg[0], seg[1], seg[2], seg[3], lb)) {
-          warnings.push(`Edge ${e.id} overlaps label "${lb.text}"`)
+          const isComp = lb.cls.includes("im-comp-label")
+          const horizRun = Math.abs(seg[3] - seg[1]) < 4
+          const ovLen = segOverlapLen(seg[0], seg[1], seg[2], seg[3], lb)
+          if (isComp && ((horizRun && ovLen >= 14) || ovLen >= 22)) {
+            errors.push(
+              `Edge ${e.id} runs across/obscures compartment label "${lb.text}" (${ovLen.toFixed(0)}px)`,
+            )
+          } else {
+            warnings.push(`Edge ${e.id} overlaps label "${lb.text}"`)
+          }
           break
+        }
+      }
+    }
+    // Check unnecessary extra membrane crossings and wrong-side exits
+    const srcNode = nodeById.get(e.from)
+    const dstNode = nodeById.get(e.to)
+    if (srcNode && dstNode && e.pts.length >= 2) {
+      if (logicalDividers.length) {
+        const srcBand = logicalDividers.filter((d) => srcNode.y + srcNode.h / 2 > d.y).length
+        const dstBand = logicalDividers.filter((d) => dstNode.y + dstNode.h / 2 > d.y).length
+        const expected = Math.abs(srcBand - dstBand)
+        let memCross = 0
+        for (const seg of e.segs) {
+          for (const d of logicalDividers) {
+            if ((seg[1] < d.y && seg[3] > d.y) || (seg[1] > d.y && seg[3] < d.y)) memCross++
+          }
+        }
+        if (memCross > expected) {
+          warnings.push(`Edge ${e.id} crosses membranes ${memCross}x (expected ${expected})`)
+        }
+      }
+      const s0 = e.pts[0]
+      const s1 = e.pts[1]
+      const sdx = s1[0] - s0[0]
+      const sdy = s1[1] - s0[1]
+      if (Math.abs(sdx) >= Math.abs(sdy)) {
+        if (sdx < -4 && dstNode.x > srcNode.x + srcNode.w + 10) {
+          warnings.push(`Edge ${e.id} exits left toward a target fully to its right`)
+        } else if (sdx > 4 && dstNode.x + dstNode.w < srcNode.x - 10) {
+          warnings.push(`Edge ${e.id} exits right toward a target fully to its left`)
+        }
+      } else {
+        if (sdy < -4 && dstNode.y > srcNode.y + srcNode.h + 10) {
+          warnings.push(`Edge ${e.id} exits top toward a target fully below`)
+        } else if (sdy > 4 && dstNode.y + dstNode.h < srcNode.y - 10) {
+          warnings.push(`Edge ${e.id} exits bottom toward a target fully above`)
         }
       }
     }
@@ -523,6 +612,28 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
     if (hasSWobble(parseCorners(e.d))) {
       warnings.push(`Edge ${e.id} contains a short S-wobble (<68px opposite turns)`)
+    }
+  }
+
+  // Check semantic faction misfit: gene whose incoming edges all come from other factions
+  // and whose outgoing edges into its own faction are exclusively inhibitions (e.g., SMAD1/SUFU).
+  for (const n of nodes) {
+    if (n.kind !== "gene" || !n.tone) continue
+    const inc = edges.filter((e) => e.to === n.id)
+    const out = edges.filter((e) => e.from === n.id)
+    const inFromSame = inc.filter((e) => nodeById.get(e.from)?.tone === n.tone)
+    const inFromOther = inc.filter((e) => {
+      const ft = nodeById.get(e.from)?.tone
+      return ft && ft !== n.tone
+    })
+    const outSame = out.filter((e) => nodeById.get(e.to)?.tone === n.tone)
+    if (inFromOther.length > 0 && inFromSame.length === 0 && outSame.length > 0) {
+      const allOutSameInhib = outSame.every((e) => e.kind === "inhibit")
+      if (allOutSameInhib) {
+        warnings.push(
+          `Gene ${n.id} sits in faction ${n.tone} but is driven from another faction and only inhibits its own`,
+        )
+      }
     }
   }
 

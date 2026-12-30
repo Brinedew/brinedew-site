@@ -185,7 +185,7 @@
     <text x="265" y="40" class="im-col-label" fill="#235387" text-anchor="middle">HOLD IN G2</text>
     <text x="788" y="40" class="im-col-label" fill="#a85a14" text-anchor="middle">COMMIT TO MITOSIS</text>
     <text x="40" y="75" class="im-terr-label" fill="#1e4976" text-anchor="start">Cytoplasmic lock</text>
-    <text data-label-override="true" x="1020" y="75" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Centrosome fuse</text>
+    <text x="556" y="75" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Centrosome fuse</text>
     <text x="40" y="351" class="im-terr-label" fill="#1e4976" text-anchor="start">Nuclear lock</text>
     <text data-label-override="true" x="556" y="351" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Entry primers</text>
     <text x="40" y="593" class="im-terr-label" fill="#1e4976" text-anchor="start">Fast DNA checkpoint</text>

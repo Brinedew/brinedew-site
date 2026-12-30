@@ -133,15 +133,15 @@
       <path class="im-edge-path" d="M 565 470 L 540 470 Q 528 470 528 482 L 528 570 Q 528 582 516 582 L 376 582 Q 364 582 364 594 L 364 668 Q 364 680 352 680 L 328 680" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="LMNA" data-to="PCNA" data-kind="activate" data-tip="Mature LMNA leaves PCNA free to load onto replicating DNA forks.">
-      <path class="im-edge-hit" d="M 391 434.5 L 352 434.5 Q 340 434.5 340 446.5 L 340 511 Q 340 523 328 523 L 172 523 Q 160 523 160 535 L 160 820 Q 160 832 148 832 L 110 832 Q 98 832 98 844 L 98 874" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 391 434.5 L 352 434.5 Q 340 434.5 340 446.5 L 340 511 Q 340 523 328 523 L 172 523 Q 160 523 160 535 L 160 820 Q 160 832 148 832 L 110 832 Q 98 832 98 844 L 98 874" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 391 434.5 L 352 434.5 Q 340 434.5 340 446.5 L 340 502 Q 340 514 328 514 L 200 514 Q 188 514 188 526 L 188 912 Q 188 924 176 924 L 154 924" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 391 434.5 L 352 434.5 Q 340 434.5 340 446.5 L 340 502 Q 340 514 328 514 L 200 514 Q 188 514 188 526 L 188 912 Q 188 924 176 924 L 154 924" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="LMNA" data-to="TP53BP1" data-kind="activate" data-tip="Soluble mature LMNA binds and stabilizes TP53BP1 in the nucleoplasm.">
-      <path class="im-edge-hit" d="M 391 471.4 L 380.8 471.4 Q 374 471.4 374 478.2 L 374 790 Q 374 802 362 802 L 208 802 Q 196 802 196 814 L 196 898.7 Q 196 908 205.3 908 L 217 908" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-hit" d="M 391 471.4 L 380.8 471.4 Q 374 471.4 374 478.2 L 374 790 Q 374 802 362 802 L 214 802 Q 202 802 202 814 L 202 904.7 Q 202 908 205.3 908 L 217 908" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 374 687 L 374 701" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 374.7 785 L 373.1 799" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 374 575.1 L 374 589.1" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 391 471.4 L 380.8 471.4 Q 374 471.4 374 478.2 L 374 790 Q 374 802 362 802 L 208 802 Q 196 802 196 814 L 196 898.7 Q 196 908 205.3 908 L 217 908" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-path" d="M 391 471.4 L 380.8 471.4 Q 374 471.4 374 478.2 L 374 790 Q 374 802 362 802 L 214 802 Q 202 802 202 814 L 202 904.7 Q 202 908 205.3 908 L 217 908" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
   </g>
   <g class="im-label-layer">
@@ -150,7 +150,7 @@
     <text x="198" y="87" class="im-terr-label" fill="#0f5e59" text-anchor="start">Shell assembly</text>
     <text x="38" y="317" class="im-terr-label" fill="#0f5e59" text-anchor="start">Lineage dock</text>
     <text x="198" y="607" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Chromatin tether</text>
-    <text x="38" y="847" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">DNA repair</text>
+    <text x="38" y="847" class="im-terr-label" fill="#0f5e59" text-anchor="start">DNA repair</text>
     <text x="752" y="87" class="im-terr-label" fill="#9a3412" text-anchor="start">Force bridge</text>
     <text x="752" y="847" class="im-terr-label" fill="#9a3412" text-anchor="start">Damage brake</text>
     <text x="28" y="57" class="im-comp-label" text-anchor="start">CYTOPLASM</text>

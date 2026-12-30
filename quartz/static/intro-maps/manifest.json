@@ -94,7 +94,7 @@
     "svg": "intro-hedgehog-map-v2.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1428,
+    "height": 1456,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 2
@@ -104,7 +104,7 @@
     "svg": "intro-hedgehog-map-v3.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1428,
+    "height": 1456,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 3
@@ -114,7 +114,7 @@
     "svg": "intro-hedgehog-map-v4.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1428,
+    "height": 1456,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 4
@@ -124,7 +124,7 @@
     "svg": "intro-hedgehog-map-v5.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1428,
+    "height": 1456,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 5
@@ -134,7 +134,7 @@
     "svg": "intro-hedgehog-map-v6.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1428,
+    "height": 1456,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 6
@@ -144,7 +144,7 @@
     "svg": "intro-hedgehog-map-v7.svg",
     "map": "hedgehog",
     "width": 1040,
-    "height": 1428,
+    "height": 1456,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=hedgehog",
     "chapter": 7
@@ -444,7 +444,7 @@
     "svg": "intro-smad-map-v2.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 2
@@ -454,7 +454,7 @@
     "svg": "intro-smad-map-v3.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 3
@@ -464,7 +464,7 @@
     "svg": "intro-smad-map-v4.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 4
@@ -474,7 +474,7 @@
     "svg": "intro-smad-map-v5.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 5
@@ -484,7 +484,7 @@
     "svg": "intro-smad-map-v6.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 6
@@ -494,7 +494,7 @@
     "svg": "intro-smad-map-v7.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 7
@@ -504,7 +504,7 @@
     "svg": "intro-smad-map-v8.svg",
     "map": "smad",
     "width": 1080,
-    "height": 1374,
+    "height": 1436,
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=smad",
     "chapter": 8

@@ -152,7 +152,7 @@
       "height": 432,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left",
+      "label_align": "right",
       "label_override": false
     },
     {
@@ -821,7 +821,7 @@
       "label": "Amino acids",
       "x": 28,
       "y": 94,
-      "width": 143,
+      "width": 132,
       "height": 38,
       "font_size": 19.5,
       "color": "#8a4b0f",

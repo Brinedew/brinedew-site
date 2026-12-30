@@ -26,7 +26,7 @@
       "height": 1070,
       "color": "#0f766e",
       "fill": "#f3faf8",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -1106,7 +1106,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "left",
-      "target_side": "top",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1120,8 +1120,8 @@
         "dy": 84.5
       },
       "target_anchor": {
-        "dx": 49,
-        "dy": -6
+        "dx": 105,
+        "dy": 44
       },
       "vertices": [
         {
@@ -1130,19 +1130,15 @@
         },
         {
           "x": 340,
-          "y": 523
+          "y": 514
         },
         {
-          "x": 160,
-          "y": 523
+          "x": 188,
+          "y": 514
         },
         {
-          "x": 160,
-          "y": 832
-        },
-        {
-          "x": 98,
-          "y": 832
+          "x": 188,
+          "y": 924
         }
       ],
       "evidence": {
@@ -1189,11 +1185,11 @@
           "y": 802
         },
         {
-          "x": 196,
+          "x": 202,
           "y": 802
         },
         {
-          "x": 196,
+          "x": 202,
           "y": 908
         }
       ],
