@@ -277,6 +277,9 @@ export function findUnmotivatedGeneIntros(md, geneSymbols) {
 const CH1_ZONE_TOUR_RE =
   /(?:^###\s+Walking the circuit\b|\b(?:\d+|four|five|six|seven|eight|nine|ten)[- ]module\s+(?:layout|overview|map|circuit)\b|\bmodule\s+layout\b)/im
 
+const CH1_SUBMOLECULAR_RE =
+  /\b(?:cut sites?|cleavage sites?|intracellular tails?|cytoplasmic tails?|extracellular locks?|folded locks?|transmembrane segments?|transmembrane helic?e?s?|catalytic pockets?|binding pockets?|active sites?|hydrophobic grooves?|lipid tails?|vesicle budding|phosphorylat\w*|ubiquitinat\w*|proteases?)\b/i
+
 export function findPrematureZoneReveals(md, zones = []) {
   const warnings = []
   const uniqueZones = []
@@ -312,6 +315,12 @@ export function findPrematureZoneReveals(md, zones = []) {
     if (chNum === 1 && CH1_ZONE_TOUR_RE.test(checkSlice)) {
       warnings.push(
         `Wiki Ch 1: contains module-tour / org-chart framing ("${checkSlice.match(CH1_ZONE_TOUR_RE)[0].trim()}") — keep Chapter 1 as factions, inputs, and outputs around a closed black box`,
+      )
+    }
+    if (chNum === 1 && CH1_SUBMOLECULAR_RE.test(checkSlice)) {
+      const m = checkSlice.match(CH1_SUBMOLECULAR_RE)
+      warnings.push(
+        `Wiki Ch 1: describes sub-molecular structure before naming an actor ("${m[0]}") — keep Chapter 1 at the tissue, histology, embryology, or cell-behavior scale`,
       )
     }
     for (const z of uniqueZones) {

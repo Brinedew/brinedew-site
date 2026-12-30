@@ -956,4 +956,12 @@ Signal reset opens here.
     !warns.some((w) => w.includes("Wiki Ch 3") || w.includes("Wiki Ch 5")),
     `Earned zones in Ch 3/5 should not warn, got: ${JSON.stringify(warns)}`,
   )
+  const structWarns = findPrematureZoneReveals(
+    `## Chapter 1: Tissue\n\nIts first cut site sits inside a folded lock.\n`,
+    zones,
+  )
+  assert.ok(
+    structWarns.some((w) => w.includes("sub-molecular structure") && w.includes("cut site")),
+    `Expected Ch 1 sub-molecular warning, got: ${JSON.stringify(structWarns)}`,
+  )
 })
