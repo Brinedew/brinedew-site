@@ -1,0 +1,284 @@
+{
+  "article": "Somatic mutation theory of aging",
+  "slug": "somatic-mutation-theory-of-aging",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "Time-traveling citation [^szilard1959] on line 258 attributes the mathematical critique of Gavrilov & Gavrilova (2001) to Leo Szilard (died 1964) instead of Steinsaltz & Evans (2004, Theor. Popul. Biol. 65:319-337) and [^gavrilov2001].",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Inverted citation [^vermulst2007] in the Lead (line 18; blurred again at line 42) cites a paper titled 'Mitochondrial point mutations do not limit the natural lifespan of mice' (Polg+/mut 758 d vs. 864 d WT, P = 0.875) as support for 'mitochondrial DNA collapse', conflating heterozygous tolerance with homozygous Polgmut/mut (423 d) organelle threshold failure.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Figure 1 default fCrit = 0.25 puts threshold crossings at 53.8-76.4 yr rather than matching the prose's ages 70-90 claim (which requires Szilard's f* = 1/6 ~ 0.167 at n = 2.5); Figure 2 legend erroneously reads 'Haploid (1 hit/pair)' and silently switches from per-cell hit rate tau to per-chromosome hit rate j without stating linear DNA-content scaling; Section 2 also omits the 24.1% birthday-paradox collision probability at n = 4, m = 23, X-chromosome hemizygosity/inactivation, and DNA repair/stem-cell replacement.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Table 1 (line 229) fabricates a Frankenstein '150-1,446 SBS/yr' range by dropping lower bounds (58 for POLD1 D316N/L474P, 92 for MUTYH MAP), splicing 150 from one POLD1 allele onto the extreme colibactin-confounded 16-year-old outlier PD44890 (1,446 modeled / 33,350 raw median SBS), and omitting the 46-49 SBS/yr wild-type colon crypt baseline.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S0",
+      "summary": "Wiki-laundered '15 to 20 percent acceleration' statistic (line 231) is absent from Robinson et al. (2021) and Goldsby et al. (2002) and was copied sideways from sibling B draft Hypermutator paradox.md.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S0",
+      "summary": "Mangled Maynard Smith (1959) sign prediction (line 28 & Table 1) omits the core sign-reversal falsifier: Szilard's recessive-fault model predicts inbred (homozygous) animals live longer than outbred lines, whereas inbred Drosophila and mice live markedly shorter (prompting Szilard's ad hoc 'weaklings' reply, critiqued in Maynard Smith 1962).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S0",
+      "summary": "Severe under-scoping and conceptual mis-framing for a vital_level: 2 umbrella theory (1,406 prose words): equates somatic mutation theory of aging with Szilard's 1959 recessive cell-killing model and omits modern dominant/clonal/non-cell-autonomous regimes (CHIP DNMT3A/TET2/ASXL1, mLOY Sano et al. 2022, NOTCH1 esophageal remodeling Martincorena et al. 2018, single-neuron scWGS Lodato et al. 2018 & Luquette et al. 2022, Hydra non-aging rates Sahm et al. 2024, single-gene POLD1 proofreading vs. MDPL Weedon et al. 2013, and updated XP-C vs. Cockayne nuance Yurchenko et al. 2020).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Dolle et al. (1997) oversimplification: brain mutant frequency rose from birth to 4-6 months before plateauing, while large genome rearrangements specifically stayed low and flat with age.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Clark & Rubin (1961) Habrobracon interpretation omits Rasch, Cassidy & King (1977) showing adult somatic endopolyploidy/dosage compensation in haploid males, which complicates extrapolating acute X-ray survival differentials to spontaneous post-mitotic aging.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Single-source Wolf (2021) house slant (cited three times, including as the Lead's consensus verdict instead of neutral reviews such as Schumacher et al. 2021 or Vijg & Dong 2020) and internal wiki navel-gazing in Table 1 ('Motivates [[Hypermutator paradox]]').",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Section 2 qualitatively waves at gene-level vs. chromosome-level target size instead of showing the 3-line Fermi calculation (~2,000 essential diploid genes / 20,000 coding genes: 4 hits/cell gives 0.002% cell loss; 40 total knockouts gives 0.20%, three orders of magnitude below Szilard's 83% threshold).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "Lead radiation analogy (line 20) omits Strehler's (1959) objection (already present in the page's own wolf2021-p3-b2 excerpt) that ionizing radiation kills dividing cells rather than mimicking post-mitotic aging, while Leslie Orgel's distinct protein error catastrophe receives three appearances across the page.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "Bullet-catalog prose craft (7/7 bold-lead body bullets, with the entire final section written as 4 bullets) and cramped 5-column Table 1 layout (630 px container forcing 4-5 line telegraphic wraps and draft phrasing such as 'low X-rays', 'High colon rates cause progeria', and 'Both lived 62 d median unirradiated').",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D14",
+      "severity": "S1",
+      "summary": "Zero visible empirical body figures (all 6 primary-source PNGs sit inside collapsed > [!info]- drawers with renderedW: 0), plus unfinished Vega chart polish: missing Figure 1/Figure 2 numbering and prose callouts, unlabelled f* and j = 0.2 dashed guide lines, and captions that verbatim-repeat chart titles.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D15",
+      "severity": "S1",
+      "summary": "Missing first-mention definitions for acronyms/terms (SNVs, mtDNA, SBS/yr, DNA polymerase proofreading), missing wikilink to [[apoptosis|apoptosis]] at first mention, and Polg+/mut fold-excess claims not anchored to which wild-type comparator (aged vs. young baseline RMC) is used.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Umbrella scope and modern synthesis vs. neighbor delegation",
+      "decision": "Retain the full historical Szilard hit-model analysis and add a synthesis section on modern somatic mosaicism and lesion-driven aging (CHIP, mLOY, NOTCH1 esophageal clones, single-neuron scWGS, Hydra comparative rates, POLD1 proofreading vs. MDPL, and updated XP-C vs. Cockayne nuance) directly inside this vital_level: 2 article.",
+      "rejected_alternative": "Keep the article as a narrow 1959 historical sketch and delegate modern somatic-mutation aging biology to sibling stubs.",
+      "rationale": "Sibling pages (Somatic mutation supply, tumor-suppressor-theory-of-aging, Hypermutator paradox) are stubs or B-class drafts lacking mLOY, Luquette 2022, and CHIP-as-aging synthesis, and a vital_level: 2 umbrella theory must synthesize modern regimes in prose even when neighbors expand.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Nucleotide excision repair (XP vs. Cockayne) characterization",
+      "decision": "Do not claim Cockayne syndrome has no mutation elevation or that XP causes minimal systemic aging; state that both show ~2.3x-2.5x elevated single-neuron SNVs (Lodato et al. 2018), XP-C internal tumors show ~25x mutation rates and >100x MDS/AML risk (Yurchenko et al. 2020), and Cockayne's low observed skin cancer rate is confounded by early childhood mortality (~12 yr) and sun avoidance.",
+      "rejected_alternative": "Adopt Alex's simplified Rosetta Stone binary claiming Cockayne produces progeria without elevated mutations/cancer and XP produces cancer without systemic aging.",
+      "rationale": "Single-neuron scWGS and leukemia sequencing establish elevated somatic mutation burdens in both disorders, making the simplified textbook binary empirically outdated.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Valid evolutionary counterexamples, baseline tier, and Cagan 2022 species count",
+      "decision": "Classify the current draft as solid B-class needing MAJOR_REVISION (not below B); cite Hydra somatic mutation rates (Sahm et al. 2024) and monozygotic twin timing rather than budding yeast, honeybee castes, or C. elegans daf-2 as somatic-mutation counterexamples; retain '15 mammal species' for Cagan et al. (2022) lifespan regression with a parenthetical noting the 16th sequenced species (harbour porpoise) lacked a known sample age.",
+      "rejected_alternative": "Demote baseline below B, cite yeast/honeybee/daf-2 as counterexamples to somatic mutation theory, or replace '15 mammal species' with '16' in the regression claim.",
+      "rationale": "Yeast lacks a soma, honeybee castes and daf-2 test clock plasticity rather than SMT itself, and Cagan et al.'s lifespan regression literally includes 15 of 16 sequenced species.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Szilard model default parameters and Figure 2 ploidy assumptions",
+      "decision": "Set Figure 1 default critical surviving fraction to Szilard's adopted species constant f* = 1/6 (~0.167) at tau = 6 yr, n = 2.5 (noting Section 9.3's modal-age analytical approximation rather than claiming f(80.5, 2.5, 6) = 1/6 exact equality); in Figure 2, label haploid curves '1 hit/chromosome' and state explicitly that hit rate j is held constant per chromosome (scaling linearly with DNA content), unlike Figure 1's constant per-cell rate tau.",
+      "rejected_alternative": "Keep fCrit = 0.25 with 'ages 70 and 90' prose, claim exact numerical equality f(80.5, 2.5, 6) = 1/6, or retain 'Haploid (1 hit/pair)'.",
+      "rationale": "Fixes mathematical consistency with Szilard (1959) Section 9.3 and eliminates the biological contradiction of calling haploid chromosomes 'pairs' while leaving ploidy-scaling assumptions implicit.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Stylistic threshold on 'That [noun]...' sentence openers",
+      "decision": "Reduce density/monotony of 'That [noun]...' sentence openers where clunky (currently 3.6/1k words vs. 2.2/1k in local GA exemplar), without imposing a zero-tolerance ban.",
+      "rejected_alternative": "Enforce a zero-tolerance ban on all 'That [noun]...' sentence openers.",
+      "rationale": "Local GA benchmark Saturating-removal model of senescence uses 6 such openers (2.2/1k words); the issue is local monotony, not a categorical ban.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "mode": "judge",
+      "article_sha256": "6e20b96837edf927391d1331eada3e405c1c6ac8ea633c51a336862b85b30d8e",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 7,
+      "s1_count": 8,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/somatic-mutation-theory-of-aging/2026-12-30-GA-major-revision.md"
+    }
+  ],
+  "skill_feedback_history": [
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "Concept or theory",
+      "source_critic": "both",
+      "target_skill_file": "macro.md",
+      "defect_pattern": "Delegating core umbrella-page synthesis to linked sibling pages that are thin stubs or drafts lacking that material.",
+      "proposed_rule": "Never delegate a subject's core modern mechanisms or literature to sibling [[wikilinks]] without inspecting those target pages first; an umbrella (vital_level: 1-2) concept or theory page must synthesize its major post-foundational regimes in prose and never outsource essential coverage to stubs or unpromoted drafts."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Copying an unverified numeric estimate or sensitivity bound sideways from a sibling wiki draft onto primary-paper citations (wiki rumor-laundering).",
+      "proposed_rule": "Never copy a statistic, percentage bound, or calculated range sideways from another content/wiki/ draft and attach primary-study footnotes unless the opened passage of the cited primary paper itself states or derives that number."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Splicing measurements from distinct cohorts, genotypes, or confounded outliers into one synthetic min-max range while omitting the wild-type baseline.",
+      "proposed_rule": "Never splice rates from different cohorts, alleles, or confounded outliers into a single synthetic min-max range, and always report the wild-type or control baseline rate alongside elevated mutant rates."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "Model",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Interactive model-chart default slider parameters contradicting worked benchmark values in adjacent prose, or comparative curves silently changing which unit a rate parameter is held constant over.",
+      "proposed_rule": "For interactive model figures, verify numerically that default slider/parameter values reproduce the benchmark crossings or regimes stated in adjacent prose, and state explicitly whenever a comparative curve shifts the unit held constant (such as per-cell versus per-chromosome hit rate) or violates an independence assumption at higher fault counts."
+    }
+  ]
+}

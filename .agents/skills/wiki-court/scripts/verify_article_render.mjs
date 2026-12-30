@@ -488,9 +488,16 @@ async function main() {
         ),
       ]
       const vegaCount = document.querySelectorAll(".vega-embed").length
-      const nonVegaImgCount = document.querySelectorAll(
-        "article img, article figure:not(.vega-figure):not([data-rehype-pretty-code-figure]) svg, article object[type='image/svg+xml']",
+      const nonVegaEls = [
+        ...document.querySelectorAll(
+          "article img, article figure:not(.vega-figure):not([data-rehype-pretty-code-figure]) svg, article object[type='image/svg+xml']",
+        ),
+      ]
+      const nonVegaImgCount = nonVegaEls.length
+      const collapsedDrawerImgCount = nonVegaEls.filter((el) =>
+        Boolean(el.closest(".callout.is-collapsed")),
       ).length
+      const visibleBodyNonVegaImgCount = nonVegaImgCount - collapsedDrawerImgCount
       const tableMetrics = [...document.querySelectorAll("article table")].map((t, idx) => {
         const container = t.closest(".table-container") || t.parentElement
         return {
@@ -533,6 +540,8 @@ async function main() {
         escapedHtmlTags,
         vegaCount,
         nonVegaImgCount,
+        visibleBodyNonVegaImgCount,
+        collapsedDrawerImgCount,
         tableCount: tableMetrics.length,
         tableMetrics,
         hScroll,
