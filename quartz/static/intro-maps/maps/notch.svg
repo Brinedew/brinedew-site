@@ -151,8 +151,8 @@
     </g>
   </g>
   <g class="im-label-layer">
-    <text x="357" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">SIGNALING</text>
-    <text x="900" y="40" class="im-col-label" fill="#b8432b" text-anchor="middle">BRAKES &amp; RESET</text>
+    <text x="357" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">NOTCH ON</text>
+    <text x="900" y="40" class="im-col-label" fill="#b8432b" text-anchor="middle">NOTCH OFF</text>
     <text data-terr-id="comp-terr-3" data-chapter="2" x="678" y="81" class="im-terr-label" fill="#0f5e59" text-anchor="end">Ligand pull</text>
     <text data-terr-id="comp-terr-4" data-chapter="3" x="678" y="327" class="im-terr-label" fill="#0f5e59" text-anchor="end">Cleavage gate</text>
     <text data-terr-id="comp-terr-5" data-chapter="6" x="738" y="327" class="im-terr-label" fill="#9a3412" text-anchor="start">Surface brake</text>
