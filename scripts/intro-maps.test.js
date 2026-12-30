@@ -5,7 +5,7 @@ import test from "node:test"
 import { fileURLToPath } from "node:url"
 import vm from "node:vm"
 import { approxGeneLabelWidth } from "../quartz/static/iconoplasm/pathway-router.js"
-import { findUnmotivatedGeneIntros } from "./lint-intro-map.mjs"
+import { findPrematureZoneReveals, findUnmotivatedGeneIntros } from "./lint-intro-map.mjs"
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url))
 const STATIC_DIR = path.join(ROOT, "quartz", "static", "intro-maps")
@@ -901,5 +901,59 @@ Introduces **GENE1**, then **GENE2**, then **GENE3**, then **GENE4** with zero v
   assert.ok(
     !warns.some((w) => w.includes("Ch 3")),
     `Recap of already-seen genes should not warn, got: ${JSON.stringify(warns)}`,
+  )
+})
+
+test("findPrematureZoneReveals warns on Ch 1 module tours and early zone names while allowing earned chapters", () => {
+  const zones = [
+    { label: "Ligand pull", chapter: 2 },
+    { label: "Cleavage gate", chapter: 3 },
+    { label: "Signal reset", chapter: 5 },
+  ]
+  const leaky = `
+## Chapter 1: Overview
+
+### Walking the circuit
+
+The map connects Ligand pull to Cleavage gate.
+
+![[intro-x-ch1-svg2.svg|Overview showing Signal reset.]]
+
+## Chapter 2: Pulling
+
+Ligand pull opens here. Next up sits Cleavage gate.
+
+## Chapter 3: Cutting
+
+Cleavage gate opens here.
+
+## Chapter 5: Turning off
+
+Signal reset opens here.
+`
+  const warns = findPrematureZoneReveals(leaky, zones)
+  assert.ok(
+    warns.some((w) => w.includes("module-tour") && w.includes("Walking the circuit")),
+    `Expected module-tour warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    warns.some((w) => w.includes("Wiki Ch 1") && w.includes('"Ligand pull"')),
+    `Expected Ch 1 Ligand pull warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    warns.some((w) => w.includes("Wiki Ch 1") && w.includes('"Signal reset"')),
+    `Expected Ch 1 caption Signal reset warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    warns.some((w) => w.includes("Wiki Ch 2") && w.includes('"Cleavage gate"')),
+    `Expected Ch 2 Cleavage gate warning, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    !warns.some((w) => w.includes("Wiki Ch 2") && w.includes('"Ligand pull"')),
+    `Earned Ligand pull in Ch 2 should not warn, got: ${JSON.stringify(warns)}`,
+  )
+  assert.ok(
+    !warns.some((w) => w.includes("Wiki Ch 3") || w.includes("Wiki Ch 5")),
+    `Earned zones in Ch 3/5 should not warn, got: ${JSON.stringify(warns)}`,
   )
 })

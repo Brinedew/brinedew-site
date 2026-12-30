@@ -6,10 +6,11 @@
 //           and unmapped drive-by genes in matching wiki prose (incl. Ch 1).
 //   Warnings: originating-faction arrow color mismatch, high-bend edges (>= 3),
 //             shallow crossings (< 35 deg), label hits, unpaired dividers,
-//             coverage between 18% and 20%, and wiki prose jargon-dump cues
+//             coverage between 18% and 20%, wiki prose jargon-dump cues
 //             (first mention of a mapped gene opening its sentence, an opening
 //             cast-list preview introducing unmotivated genes, or >= 4 newly
-//             introduced mapped genes with no inline SVG break between them).
+//             introduced mapped genes with no inline SVG break between them),
+//             and premature functional-zone reveals or Chapter 1 org-chart tours.
 //
 // Usage:
 //   node ./scripts/lint-intro-map.mjs [--all] [--strict] [--json] [--wiki <file>] [mapId ...]
@@ -273,6 +274,57 @@ export function findUnmotivatedGeneIntros(md, geneSymbols) {
   return warnings
 }
 
+const CH1_ZONE_TOUR_RE =
+  /(?:^###\s+Walking the circuit\b|\b(?:\d+|four|five|six|seven|eight|nine|ten)[- ]module\s+(?:layout|overview|map|circuit)\b|\bmodule\s+layout\b)/im
+
+export function findPrematureZoneReveals(md, zones = []) {
+  const warnings = []
+  const uniqueZones = []
+  const seenLabels = new Set()
+  for (const z of zones) {
+    const label = String(z?.label || "").trim()
+    const chapter = Number(z?.chapter || 0)
+    if (!label || chapter < 2) continue
+    const key = label.toLowerCase()
+    if (seenLabels.has(key)) continue
+    seenLabels.add(key)
+    uniqueZones.push({
+      label,
+      chapter,
+      re: new RegExp(`\\b${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"),
+    })
+  }
+
+  const chMatches = [...md.matchAll(/^##\s+Chapter\s+(\d+)\b.*$/gm)]
+  for (let i = 0; i < chMatches.length; i++) {
+    const chNum = Number(chMatches[i][1])
+    const start = chMatches[i].index + chMatches[i][0].length
+    const seeAlsoIdx = md.indexOf("\n## See also", start)
+    const end =
+      i + 1 < chMatches.length
+        ? chMatches[i + 1].index
+        : seeAlsoIdx > start
+          ? seeAlsoIdx
+          : md.length
+    const rawSlice = md.slice(start, end)
+    // Strip attachment filenames inside ![[file.svg|caption]] while keeping captions/alt text.
+    const checkSlice = rawSlice.replace(/!\[\[[^\]|]+\|?([^\]]*)\]\]/g, (_, alt) => alt || "")
+    if (chNum === 1 && CH1_ZONE_TOUR_RE.test(checkSlice)) {
+      warnings.push(
+        `Wiki Ch 1: contains module-tour / org-chart framing ("${checkSlice.match(CH1_ZONE_TOUR_RE)[0].trim()}") — keep Chapter 1 as factions, inputs, and outputs around a closed black box`,
+      )
+    }
+    for (const z of uniqueZones) {
+      if (z.chapter > chNum && z.re.test(checkSlice)) {
+        warnings.push(
+          `Wiki Ch ${chNum}: names functional zone "${z.label}" before it opens on the map (Ch ${z.chapter}) — keep unopened groupings closed until their chapter`,
+        )
+      }
+    }
+  }
+  return warnings
+}
+
 export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}) {
   const filePath = path.join(mapsDir, `${mapId}.svg`)
   const raw = fs.readFileSync(filePath, "utf8")
@@ -337,6 +389,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
   // Parse structural labels & dividers
   const labelBoxes = []
   const compLabels = []
+  const terrZones = []
   for (const m of raw.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
     const open = `<text${m[1]}>`
     const cls = attr(open, "class")
@@ -351,6 +404,10 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     const box = textBoxFromTag(open, text)
     labelBoxes.push(box)
     if (cls.includes("im-comp-label")) compLabels.push(box)
+    if (cls.includes("im-terr-label")) {
+      const ch = Number(attr(open, "data-chapter") || 0)
+      if (ch > 0) terrZones.push({ label: text, chapter: ch })
+    }
   }
 
   const memRects = [
@@ -724,6 +781,7 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
       }
     }
     warnings.push(...findUnmotivatedGeneIntros(md, [...geneChapters.keys()]))
+    warnings.push(...findPrematureZoneReveals(md, terrZones))
   }
 
   return {

@@ -62,6 +62,7 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Cleavage gate",
+      "step": 3,
       "x": 24,
       "y": 306,
       "width": 666,

@@ -102,6 +102,9 @@
     var nodesById = new Map()
     var nodeList = Array.from(svg.querySelectorAll(".im-node[data-id]"))
     var edgeList = Array.from(svg.querySelectorAll(".im-edge[data-from][data-to]"))
+    var terrList = Array.from(
+      svg.querySelectorAll(".im-terr-rect[data-chapter], .im-terr-label[data-chapter]"),
+    )
 
     // Ensure every gene node has a clean borderless HGNC fallback box matching its exact portrait rect
     nodeList.forEach(function (g) {
@@ -297,6 +300,15 @@
           (newNodes.has(f) || newNodes.has(t) || (minCh > 0 && Math.floor(minCh) === Math.floor(n)))
         eg.classList.toggle("im-hidden", !vis)
         eg.classList.toggle("im-settled", vis && !isNew && !allBright)
+      })
+
+      terrList.forEach(function (te) {
+        var tCh = Number(te.getAttribute("data-chapter") || "1")
+        var vis = allBright || tCh <= n
+        te.classList.toggle("im-hidden", !vis)
+        if (te.classList.contains("im-terr-label")) {
+          te.classList.toggle("im-terr-settled", vis && !allBright && tCh < Math.floor(n))
+        }
       })
 
       clearHover()

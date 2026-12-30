@@ -235,7 +235,7 @@ export async function buildIntroMapFromStudioDocument(
       ? ` stroke="${haloColor}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"`
       : ""
 
-  const renderWash = (n, cls, rx, padX, labelY) => {
+  const renderWash = (n, cls, rx, padX, labelY, extraAttrs = "") => {
     const stroke = n.color || "#64748b"
     const fill = n.fill || mixWithWhite(stroke, cls === "im-col-label" ? 0.06 : 0.12)
     const align = n.label_align || "left"
@@ -249,10 +249,11 @@ export async function buildIntroMapFromStudioDocument(
     const fsPx = cls === "im-col-label" ? PATHWAY_TYPE_SCALE.colLabel : PATHWAY_TYPE_SCALE.terrLabel
     const lw = Math.max(24, String(n.label || "").length * (fsPx * 0.62))
     const bx = align === "right" ? lx - lw : align === "center" ? lx - lw / 2 : lx
+    const rectCls = cls === "im-terr-label" ? ` class="im-terr-rect"` : ""
     return {
-      rect: `    <rect x="${Math.round(n.x)}" y="${Math.round(n.y)}" width="${Math.round(n.width)}" height="${Math.round(n.height)}" rx="${rx}" fill="${fill}"/>`,
+      rect: `    <rect${rectCls}${extraAttrs} x="${Math.round(n.x)}" y="${Math.round(n.y)}" width="${Math.round(n.width)}" height="${Math.round(n.height)}" rx="${rx}" fill="${fill}"/>`,
       label: n.label
-        ? `    <text${n.label_override ? ' data-label-override="true"' : ""} x="${lx}" y="${ly}" class="${cls}" fill="${stroke}"${strokeHaloAttr(bx, ly - fsPx * 0.85, lw, fsPx, fill, 4)} text-anchor="${anchorFor(align)}">${esc(n.label)}</text>`
+        ? `    <text${extraAttrs}${n.label_override ? ' data-label-override="true"' : ""} x="${lx}" y="${ly}" class="${cls}" fill="${stroke}"${strokeHaloAttr(bx, ly - fsPx * 0.85, lw, fsPx, fill, 4)} text-anchor="${anchorFor(align)}">${esc(n.label)}</text>`
         : "",
     }
   }
@@ -260,9 +261,14 @@ export async function buildIntroMapFromStudioDocument(
   const colRendered = columns.map((c) =>
     renderWash(c, "im-col-label", 12, 14, PATHWAY_TYPE_SCALE.colLabelY),
   )
-  const terrRendered = territories.map((t) =>
-    renderWash(t, "im-terr-label", 10, 12, PATHWAY_TYPE_SCALE.terrLabelY),
-  )
+  const terrRendered = territories.map((t) => {
+    const enclosed = actors.filter((a) => enclosingFaction(a, territories)?.id === t.id)
+    const terrChapter =
+      Number(t.step) ||
+      (enclosed.length ? Math.min(...enclosed.map((a) => Number(a.step) || 1)) : 1)
+    const attrs = ` data-terr-id="${esc(t.id)}" data-chapter="${terrChapter}"`
+    return renderWash(t, "im-terr-label", 10, 12, PATHWAY_TYPE_SCALE.terrLabelY, attrs)
+  })
   const bgEls = colRendered.map((r) => r.rect).join("\n")
   const terrEls = terrRendered.map((r) => r.rect).join("\n")
   const topLabelEls = [...colRendered.map((r) => r.label), ...terrRendered.map((r) => r.label)]

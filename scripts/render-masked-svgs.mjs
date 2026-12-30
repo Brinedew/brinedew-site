@@ -36,9 +36,12 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r))
 const origin = `http://127.0.0.1:${server.address().port}`
 
 const manifest = JSON.parse(readFileSync("quartz/static/intro-maps/manifest.json", "utf8"))
+const mapArgIdx = process.argv.indexOf("--map")
+const onlyMap = mapArgIdx >= 0 ? process.argv[mapArgIdx + 1] : null
 const byMap = new Map()
 for (const entry of Object.values(manifest)) {
   if (!entry.map) continue
+  if (onlyMap && entry.map !== onlyMap) continue
   if (!byMap.has(entry.map)) byMap.set(entry.map, [])
   byMap.get(entry.map).push(entry)
 }
@@ -99,7 +102,11 @@ for (const [fam, entries] of byMap.entries()) {
             toRemove.push(ce)
             continue
           }
-          if (le.classList.contains("im-node") || le.classList.contains("im-edge")) {
+          if (
+            le.classList.contains("im-node") ||
+            le.classList.contains("im-edge") ||
+            le.classList.contains("im-terr-label")
+          ) {
             const op = parseFloat(getComputedStyle(le).opacity)
             if (op < 0.99) ce.setAttribute("opacity", op.toFixed(2))
             else ce.removeAttribute("opacity")

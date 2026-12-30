@@ -198,18 +198,24 @@ html.is-stage svg.im-svg {
 
 /* SVG element transitions and progressive chapter masking */
 .im-node,
-.im-edge {
+.im-edge,
+.im-terr-rect,
+.im-terr-label {
   transition: opacity 240ms ease;
 }
 
 html.im-instant .im-node,
-html.im-instant .im-edge {
+html.im-instant .im-edge,
+html.im-instant .im-terr-rect,
+html.im-instant .im-terr-label {
   transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .im-node,
-  .im-edge {
+  .im-edge,
+  .im-terr-rect,
+  .im-terr-label {
     transition: none !important;
   }
 }
@@ -229,6 +235,10 @@ html.im-instant .im-edge {
 
 html.im-focus .im-settled {
   opacity: 0.38;
+}
+
+html.im-focus .im-terr-label.im-terr-settled {
+  opacity: 0.55;
 }
 
 html.im-focus .im-settled:hover,
