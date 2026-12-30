@@ -90,7 +90,7 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 432,
+      "y": 433,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -106,7 +106,7 @@
       "type": "text",
       "text": "CILIUM MEMBRANE",
       "x": 28,
-      "y": 455,
+      "y": 466.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -153,8 +153,8 @@
       "id": "text-comp-6",
       "type": "text",
       "text": "CILIUM & CYTOPLASM",
-      "x": 28,
-      "y": 1226,
+      "x": 22,
+      "y": 1222,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -169,8 +169,8 @@
       "id": "text-comp-7",
       "type": "text",
       "text": "NUCLEUS",
-      "x": 28,
-      "y": 1248,
+      "x": 22,
+      "y": 1255.4,
       "width": 220,
       "height": 28,
       "font_size": 16,
@@ -1061,7 +1061,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
+      "source_side": "bottom",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -1070,27 +1070,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 105,
-        "dy": 121.4
+        "dx": 94,
+        "dy": 138
       },
       "target_anchor": {
-        "dx": 63.4,
+        "dx": 58,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 869,
-          "y": 609.4
+          "x": 811,
+          "y": 640
         },
         {
-          "x": 869,
-          "y": 649
-        },
-        {
-          "x": 816.4,
-          "y": 649
+          "x": 811,
+          "y": 675
         }
       ],
       "evidence": {

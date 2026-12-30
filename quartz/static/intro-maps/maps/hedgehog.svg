@@ -79,17 +79,14 @@
       <path class="im-edge-hit" d="M 228 565.4 L 176 565.4" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 228 565.4 L 176 565.4" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-    <g class="im-edge" data-from="GPR161" data-to="GNAS" data-kind="activate" data-tip="Constitutively active GPR161 directly engages and activates GNAS.">
-      <path class="im-edge-hit" d="M 822 609.4 L 851 609.4 Q 870 609.4 870 628.4 L 870 630 Q 870 649 851 649 L 842.1 649 Q 816.4 649 816.4 674.7 L 816.4 690" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 822 609.4 L 851 609.4 Q 870 609.4 870 628.4 L 870 630 Q 870 649 851 649 L 842.1 649 Q 816.4 649 816.4 674.7 L 816.4 690" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
-    </g>
     <g class="im-edge" data-from="GNAS" data-to="ADCY6" data-kind="activate" data-tip="Activated GNAS binds and stimulates ciliary membrane enzyme ADCY6.">
-      <path class="im-edge-hit" d="M 858 706.6 L 873.3 706.6 Q 892 706.6 892 687.9 L 892 667.7 L 892 626" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 858 706.6 L 873.3 706.6 Q 892 706.6 892 687.9 L 892 667.7 L 892 626" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 858 706.6 L 868.2 706.6 Q 892 706.6 892 682.8 L 892 626" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 858 706.6 L 868.2 706.6 Q 892 706.6 892 682.8 L 892 626" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="molecule-camp" data-to="PRKACA" data-kind="activate" data-tip="Elevated ciliary cAMP binds PKA regulatory subunits, releasing active PRKACA.">
-      <path class="im-edge-hit" d="M 953.5 787 L 953.5 825 Q 953.5 855 923.5 855 L 891.5 855 Q 861.5 855 861.5 885 L 861.5 1020 Q 861.5 1050 831.5 1050 L 726.5 1050 Q 696.5 1050 696.5 1020 L 696.5 809 Q 696.5 779 666.5 779 L 652 779" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 953.5 787 L 953.5 825 Q 953.5 855 923.5 855 L 891.5 855 Q 861.5 855 861.5 885 L 861.5 1020 Q 861.5 1050 831.5 1050 L 726.5 1050 Q 696.5 1050 696.5 1020 L 696.5 809 Q 696.5 779 666.5 779 L 652 779" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+      <path class="im-edge-hit" d="M 953.5 787 L 953.5 805 Q 953.5 835 923.5 835 L 912 835 Q 882 835 882 805 L 882 703 Q 882 673 852 673 L 729.5 673 Q 699.5 673 699.5 703 L 699.5 749 Q 699.5 779 669.5 779 L 652 779" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 882 710.6 L 882 696.6" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 953.5 787 L 953.5 805 Q 953.5 835 923.5 835 L 912 835 Q 882 835 882 805 L 882 703 Q 882 673 852 673 L 729.5 673 Q 699.5 673 699.5 703 L 699.5 749 Q 699.5 779 669.5 779 L 652 779" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="GRK2" data-to="GPR161" data-kind="inhibit" data-tip="GRK2 phosphorylates GPR161's cytoplasmic tail inside the cilium, tagging it for removal.">
       <path class="im-edge-hit" d="M 290.1 712 L 290.1 701.8 Q 290.1 671.8 320.1 671.5 L 646.5 668.3 Q 676.5 668 676.5 638 L 676.5 613.8 Q 676.5 591 699.3 591 L 711 591" fill="none" stroke="transparent" stroke-width="18"/>
@@ -102,8 +99,8 @@
       <path class="im-edge-path" d="M 446.1 726 L 446.1 715.8 Q 446.1 696 465.9 696 L 652.5 696 Q 682.5 696 682.5 666 L 682.5 626.2 Q 682.5 609.4 699.3 609.4 L 711 609.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PRKACA" data-to="GLI3" data-kind="activate" data-tip="PRKACA places initial priming phosphates on GLI3.">
-      <path class="im-edge-hit" d="M 652 871.4 L 662.2 871.4 Q 688 871.4 688 897.2 L 688 924 Q 688 948 664 948 L 662.1 948 Q 638.1 948 638.1 972 L 638.1 990" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 652 871.4 L 662.2 871.4 Q 688 871.4 688 897.2 L 688 924 Q 688 948 664 948 L 662.1 948 Q 638.1 948 638.1 972 L 638.1 990" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 652 871.4 L 670 871.4 Q 700 871.4 700 901.4 L 700 918.3 Q 700 948 670.3 948 L 667.8 948 Q 638.1 948 638.1 977.7 L 638.1 990" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 652 871.4 L 670 871.4 Q 700 871.4 700 901.4 L 700 918.3 Q 700 948 670.3 948 L 667.8 948 Q 638.1 948 638.1 977.7 L 638.1 990" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="SUFU" data-to="GLI2" data-kind="inhibit" data-tip="SUFU clamps intact GLI2 outside the nucleus, blocking premature target activation.">
       <path class="im-edge-hit" d="M 371 1062 L 284 1062" fill="none" stroke="transparent" stroke-width="18"/>
@@ -111,12 +108,11 @@
     </g>
     <g class="im-edge" data-from="CSNK1A1" data-to="GLI3" data-kind="activate" data-tip="CSNK1A1 extends PRKACA's priming phosphates along GLI3.">
       <path class="im-edge-hit" d="M 731 1005 L 652 1005" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 703.5 1005 L 689.5 1005" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 731 1005 L 652 1005" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="GSK3B" data-to="GLI3" data-kind="activate" data-tip="GSK3B fills in spaced phosphorylation sites on primed GLI3.">
-      <path class="im-edge-hit" d="M 892 1020 L 892 1030.2 Q 892 1060 862.2 1060 L 693.7 1060 L 652 1060" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 892 1020 L 892 1030.2 Q 892 1060 862.2 1060 L 693.7 1060 L 652 1060" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
+      <path class="im-edge-hit" d="M 892 1020 L 892 1030.2 Q 892 1050 872.2 1050 L 693.7 1050 L 652 1050" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 892 1020 L 892 1030.2 Q 892 1050 872.2 1050 L 693.7 1050 L 652 1050" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="BTRC" data-to="GLI3" data-kind="activate" data-tip="BTRC binds hyperphosphorylated GLI3 and adds ubiquitin chains for partial proteolysis.">
       <path class="im-edge-hit" d="M 809 1106 L 652 1106" fill="none" stroke="transparent" stroke-width="18"/>
@@ -153,6 +149,11 @@
     <g class="im-edge" data-from="GAS1" data-to="PTCH1" data-kind="inhibit" data-tip="GAS1 transiently binds PTCH1 to hand off lipidated SHH directly into PTCH1, shutting down sterol export.">
       <path class="im-edge-hit" d="M 482 369.4 L 492.2 369.4 Q 522.2 369.4 534.8 396.6 L 542.3 413.1 Q 554.9 440.3 554.9 470.3 L 554.9 482" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 482 369.4 L 492.2 369.4 Q 522.2 369.4 534.8 396.6 L 542.3 413.1 Q 554.9 440.3 554.9 470.3 L 554.9 482" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="GPR161" data-to="GNAS" data-kind="activate" data-tip="Constitutively active GPR161 directly engages and activates GNAS.">
+      <path class="im-edge-hit" d="M 811 626 L 811 690" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 811 666 L 811 680" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 811 626 L 811 690" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
     </g>
     <g class="im-edge" data-from="ADCY6" data-to="molecule-camp" data-kind="activate" data-tip="ADCY6 converts ATP into local ciliary cAMP.">
       <path class="im-edge-hit" d="M 981 626 L 981 737" fill="none" stroke="transparent" stroke-width="18"/>

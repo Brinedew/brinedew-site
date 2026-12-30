@@ -3,7 +3,7 @@
   "id": "wnt",
   "title": "Wnt Signaling",
   "width": 1380,
-  "height": 1584,
+  "height": 1656,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 434,
-      "height": 1556,
+      "height": 1628,
       "color": "#b8432b",
       "fill": "#fdf5f3",
       "label_align": "center",
@@ -37,7 +37,7 @@
       "x": 460,
       "y": 14,
       "width": 456,
-      "height": 1556,
+      "height": 1628,
       "color": "#a85a14",
       "fill": "#fdf8f0",
       "label_align": "center",
@@ -51,7 +51,7 @@
       "x": 1072,
       "y": 14,
       "width": 294,
-      "height": 1556,
+      "height": 1628,
       "color": "#235387",
       "fill": "#f3f7fd",
       "label_align": "center",
@@ -91,9 +91,9 @@
       "shape": "faction",
       "label": "Clearance",
       "x": 296,
-      "y": 532,
+      "y": 556,
       "width": 140,
-      "height": 224,
+      "height": 248,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -105,9 +105,9 @@
       "shape": "faction",
       "label": "Destruction complex",
       "x": 24,
-      "y": 800,
+      "y": 858,
       "width": 412,
-      "height": 468,
+      "height": 458,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -119,9 +119,9 @@
       "shape": "faction",
       "label": "Feedback & lock",
       "x": 24,
-      "y": 1310,
+      "y": 1402,
       "width": 412,
-      "height": 242,
+      "height": 222,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -135,7 +135,7 @@
       "x": 468,
       "y": 308,
       "width": 124,
-      "height": 426,
+      "height": 450,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "center",
@@ -147,9 +147,9 @@
       "shape": "faction",
       "label": "Co-receptor",
       "x": 610,
-      "y": 532,
+      "y": 556,
       "width": 294,
-      "height": 224,
+      "height": 248,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "right",
@@ -161,7 +161,7 @@
       "shape": "faction",
       "label": "Effector",
       "x": 580,
-      "y": 1046,
+      "y": 1094,
       "width": 190,
       "height": 222,
       "color": "#8a4b0f",
@@ -175,7 +175,7 @@
       "shape": "faction",
       "label": "Nuclear switch",
       "x": 468,
-      "y": 1310,
+      "y": 1382,
       "width": 436,
       "height": 242,
       "color": "#8a4b0f",
@@ -189,9 +189,9 @@
       "shape": "faction",
       "label": "Shared hub",
       "x": 928,
-      "y": 532,
+      "y": 556,
       "width": 132,
-      "height": 472,
+      "height": 496,
       "color": "#334155",
       "fill": "#ebeff4",
       "label_align": "center",
@@ -203,7 +203,7 @@
       "shape": "faction",
       "label": "Planar polarity",
       "x": 1080,
-      "y": 814,
+      "y": 862,
       "width": 276,
       "height": 194,
       "color": "#1e4976",
@@ -217,7 +217,7 @@
       "shape": "faction",
       "label": "Calcium release",
       "x": 1080,
-      "y": 1046,
+      "y": 1094,
       "width": 276,
       "height": 222,
       "color": "#1e4976",
@@ -245,7 +245,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 520,
+      "y": 544,
       "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
@@ -259,7 +259,7 @@
       "shape": "membrane",
       "label": "Plasma membrane",
       "x": 14,
-      "y": 768,
+      "y": 816,
       "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
@@ -273,7 +273,7 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 1276,
+      "y": 1348,
       "width": 1352,
       "height": 24,
       "color": "#cbd5e1",
@@ -334,9 +334,9 @@
       "type": "text",
       "text": "EXTRACELLULAR",
       "x": 28,
-      "y": 507,
+      "y": 531,
       "width": 240,
-      "height": 28,
+      "height": 52,
       "font_size": 16,
       "align": "left",
       "color": "#64748b",
@@ -350,7 +350,7 @@
       "type": "text",
       "text": "PLASMA MEMBRANE",
       "x": 28,
-      "y": 540,
+      "y": 564,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -365,12 +365,12 @@
       "id": "text-comp-4",
       "type": "text",
       "text": "PLASMA MEMBRANE",
-      "x": 1112,
-      "y": 755,
+      "x": 28,
+      "y": 803,
       "width": 240,
       "height": 28,
       "font_size": 16,
-      "align": "right",
+      "align": "left",
       "color": "#64748b",
       "bold": true,
       "italic": false,
@@ -381,12 +381,12 @@
       "id": "text-comp-5",
       "type": "text",
       "text": "CYTOSOL",
-      "x": 1112,
-      "y": 788,
+      "x": 28,
+      "y": 836,
       "width": 240,
       "height": 28,
       "font_size": 16,
-      "align": "right",
+      "align": "left",
       "color": "#64748b",
       "bold": true,
       "italic": false,
@@ -397,12 +397,12 @@
       "id": "text-comp-6",
       "type": "text",
       "text": "CYTOSOL",
-      "x": 1112,
-      "y": 1263,
+      "x": 28,
+      "y": 1335,
       "width": 240,
       "height": 28,
       "font_size": 16,
-      "align": "right",
+      "align": "left",
       "color": "#64748b",
       "bold": true,
       "italic": false,
@@ -413,12 +413,12 @@
       "id": "text-comp-7",
       "type": "text",
       "text": "NUCLEUS",
-      "x": 1112,
-      "y": 1296.4,
+      "x": 28,
+      "y": 1368.4,
       "width": 240,
       "height": 28,
       "font_size": 16,
-      "align": "right",
+      "align": "left",
       "color": "#64748b",
       "bold": true,
       "italic": false,
@@ -631,7 +631,7 @@
       "symbol": "RNF43",
       "label": "RNF43",
       "x": 316,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -656,7 +656,7 @@
       "symbol": "LGR5",
       "label": "LGR5",
       "x": 478,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 4,
@@ -681,7 +681,7 @@
       "symbol": "LRP6",
       "label": "LRP6",
       "x": 622,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -706,7 +706,7 @@
       "symbol": "CSNK1G1",
       "label": "CSNK1G1",
       "x": 784,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -731,7 +731,7 @@
       "symbol": "FZD8",
       "label": "FZD8",
       "x": 940,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -756,7 +756,7 @@
       "symbol": "ROR2",
       "label": "ROR2",
       "x": 1090,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -781,7 +781,7 @@
       "symbol": "VANGL2",
       "label": "VANGL2",
       "x": 1242,
-      "y": 582,
+      "y": 606,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -806,7 +806,7 @@
       "symbol": "APC",
       "label": "APC",
       "x": 32,
-      "y": 836,
+      "y": 884,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -831,7 +831,7 @@
       "symbol": "AXIN1",
       "label": "AXIN1",
       "x": 174,
-      "y": 836,
+      "y": 884,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -856,7 +856,7 @@
       "symbol": "DVL2",
       "label": "DVL2",
       "x": 940,
-      "y": 844,
+      "y": 892,
       "width": 105,
       "height": 140,
       "step": 3,
@@ -881,7 +881,7 @@
       "symbol": "RHOA",
       "label": "RHOA",
       "x": 1242,
-      "y": 844,
+      "y": 892,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -906,7 +906,7 @@
       "symbol": "CSNK1A1",
       "label": "CSNK1A1",
       "x": 32,
-      "y": 1080,
+      "y": 1128,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -931,7 +931,7 @@
       "symbol": "GSK3B",
       "label": "GSK3B",
       "x": 174,
-      "y": 1080,
+      "y": 1128,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -956,7 +956,7 @@
       "symbol": "BTRC",
       "label": "BTRC",
       "x": 316,
-      "y": 1080,
+      "y": 1128,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -981,7 +981,7 @@
       "symbol": "CTNNB1",
       "label": "CTNNB1",
       "x": 622,
-      "y": 1080,
+      "y": 1128,
       "width": 105,
       "height": 140,
       "step": 2,
@@ -1006,7 +1006,7 @@
       "symbol": "CAMK2A",
       "label": "CAMK2A",
       "x": 1242,
-      "y": 1080,
+      "y": 1128,
       "width": 105,
       "height": 140,
       "step": 6,
@@ -1031,7 +1031,7 @@
       "symbol": "AXIN2",
       "label": "AXIN2",
       "x": 174,
-      "y": 1364,
+      "y": 1436,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -1056,7 +1056,7 @@
       "symbol": "TLE1",
       "label": "TLE1",
       "x": 316,
-      "y": 1364,
+      "y": 1436,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -1081,7 +1081,7 @@
       "symbol": "TCF7L2",
       "label": "TCF7L2",
       "x": 478,
-      "y": 1364,
+      "y": 1436,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -1106,7 +1106,7 @@
       "symbol": "BCL9",
       "label": "BCL9",
       "x": 622,
-      "y": 1364,
+      "y": 1436,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -1131,7 +1131,7 @@
       "symbol": "EP300",
       "label": "EP300",
       "x": 784,
-      "y": 1364,
+      "y": 1436,
       "width": 105,
       "height": 140,
       "step": 5,
@@ -1155,7 +1155,7 @@
       "type": "molecule",
       "label": "Formin bridge",
       "x": 1069,
-      "y": 888,
+      "y": 936,
       "width": 148,
       "height": 38,
       "font_size": 19.5,
@@ -1170,7 +1170,7 @@
       "type": "molecule",
       "label": "Ca²⁺",
       "x": 1260,
-      "y": 1015,
+      "y": 1063,
       "width": 69,
       "height": 38,
       "font_size": 19.5,
@@ -1185,7 +1185,7 @@
       "type": "molecule",
       "label": "Kinase relay",
       "x": 1069,
-      "y": 1130,
+      "y": 1178,
       "width": 145,
       "height": 38,
       "font_size": 19.5,
@@ -1352,11 +1352,11 @@
       "vertices": [
         {
           "x": 1095.3,
-          "y": 760
+          "y": 808
         },
         {
           "x": 721.8,
-          "y": 760
+          "y": 808
         }
       ],
       "evidence": {
@@ -1431,11 +1431,11 @@
       "vertices": [
         {
           "x": 179.3,
-          "y": 1028
+          "y": 1076
         },
         {
           "x": 128.6,
-          "y": 1028
+          "y": 1076
         }
       ],
       "evidence": {
@@ -1475,11 +1475,11 @@
       "vertices": [
         {
           "x": 273.8,
-          "y": 1028
+          "y": 1076
         },
         {
           "x": 226.5,
-          "y": 1028
+          "y": 1076
         }
       ],
       "evidence": {
@@ -1558,7 +1558,7 @@
         },
         {
           "x": 449.5,
-          "y": 593.2
+          "y": 617.2
         }
       ],
       "evidence": {
@@ -1633,11 +1633,11 @@
       "vertices": [
         {
           "x": 131.8,
-          "y": 514
+          "y": 516
         },
         {
           "x": 630.4,
-          "y": 514
+          "y": 516
         }
       ],
       "evidence": {
@@ -1813,7 +1813,7 @@
         },
         {
           "x": 718.6,
-          "y": 534.3
+          "y": 558.3
         }
       ],
       "evidence": {
@@ -2003,11 +2003,11 @@
       "vertices": [
         {
           "x": 592.5,
-          "y": 710.8
+          "y": 734.8
         },
         {
           "x": 592.5,
-          "y": 847.2
+          "y": 895.2
         }
       ],
       "evidence": {
@@ -2047,11 +2047,11 @@
       "vertices": [
         {
           "x": 627.3,
-          "y": 1050
+          "y": 1098
         },
         {
           "x": 270.6,
-          "y": 1050
+          "y": 1098
         }
       ],
       "evidence": {
@@ -2126,15 +2126,15 @@
       "vertices": [
         {
           "x": 415.8,
-          "y": 768.2
+          "y": 816.2
         },
         {
           "x": 898.5,
-          "y": 794
+          "y": 842
         },
         {
           "x": 898.5,
-          "y": 710.8
+          "y": 734.8
         }
       ],
       "evidence": {
@@ -2279,15 +2279,15 @@
       "vertices": [
         {
           "x": 165.5,
-          "y": 964.8
+          "y": 1012.8
         },
         {
           "x": 165.5,
-          "y": 1040
+          "y": 1088
         },
         {
           "x": 324.4,
-          "y": 1040
+          "y": 1088
         }
       ],
       "evidence": {
@@ -2397,11 +2397,11 @@
       "vertices": [
         {
           "x": 1204.5,
-          "y": 710.8
+          "y": 734.8
         },
         {
           "x": 1204.5,
-          "y": 855.2
+          "y": 903.2
         }
       ],
       "evidence": {
@@ -2499,7 +2499,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -2511,15 +2511,15 @@
       "vertices": [
         {
           "x": 1189.8,
-          "y": 789
+          "y": 846
         },
         {
           "x": 1363,
-          "y": 789
+          "y": 846
         },
         {
           "x": 1363,
-          "y": 1040.8
+          "y": 1088.8
         }
       ],
       "evidence": {
@@ -2547,7 +2547,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -2559,15 +2559,15 @@
       "vertices": [
         {
           "x": 1039.8,
-          "y": 813
+          "y": 861
         },
         {
           "x": 1357,
-          "y": 813
+          "y": 861
         },
         {
           "x": 1357,
-          "y": 1023.4
+          "y": 1071.4
         }
       ],
       "evidence": {
@@ -2712,19 +2712,19 @@
       "vertices": [
         {
           "x": 1100.9,
-          "y": 1214.2
+          "y": 1262.2
         },
         {
           "x": 1100.9,
-          "y": 1472
+          "y": 1544
         },
         {
           "x": 1004.9,
-          "y": 1565
+          "y": 1637
         },
         {
           "x": 577.8,
-          "y": 1551.7
+          "y": 1623.7
         }
       ],
       "evidence": {
@@ -2764,11 +2764,11 @@
       "vertices": [
         {
           "x": 575.8,
-          "y": 1189.2
+          "y": 1237.2
         },
         {
           "x": 412.6,
-          "y": 1316.3
+          "y": 1388.3
         }
       ],
       "evidence": {
@@ -2808,11 +2808,11 @@
       "vertices": [
         {
           "x": 575.8,
-          "y": 1208.8
+          "y": 1256.8
         },
         {
           "x": 574.6,
-          "y": 1316.3
+          "y": 1388.3
         }
       ],
       "evidence": {
@@ -2852,15 +2852,15 @@
       "vertices": [
         {
           "x": 773,
-          "y": 1208.8
+          "y": 1256.8
         },
         {
           "x": 773,
-          "y": 1301
+          "y": 1373
         },
         {
           "x": 718.6,
-          "y": 1301
+          "y": 1373
         }
       ],
       "evidence": {
@@ -2900,7 +2900,7 @@
       "vertices": [
         {
           "x": 792.4,
-          "y": 1189.2
+          "y": 1237.2
         }
       ],
       "evidence": {
@@ -2975,11 +2975,11 @@
       "vertices": [
         {
           "x": 483.3,
-          "y": 1568
+          "y": 1640
         },
         {
           "x": 273.8,
-          "y": 1568
+          "y": 1640
         }
       ],
       "evidence": {
@@ -3054,23 +3054,23 @@
       "vertices": [
         {
           "x": 431.8,
-          "y": 1375.2
+          "y": 1447.2
         },
         {
           "x": 429.5,
-          "y": 1274
+          "y": 1346
         },
         {
           "x": 22,
-          "y": 1274
+          "y": 1346
         },
         {
           "x": 22,
-          "y": 710.8
+          "y": 734.8
         },
         {
           "x": 268.3,
-          "y": 710.8
+          "y": 734.8
         }
       ],
       "evidence": {

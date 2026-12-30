@@ -160,8 +160,8 @@
       <path class="im-edge-path" d="M 934 156 L 888 156" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="SMAD3" data-to="EP300" data-kind="activate" data-tip="DNA-bound SMAD3 recruits EP300 to acetylate histones and open chromatin.">
-      <path class="im-edge-hit" d="M 324.9 876 L 324.9 1158.9 Q 324.9 1188.9 354.9 1188.9 L 392 1188.9" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 324.9 876 L 324.9 1158.9 Q 324.9 1188.9 354.9 1188.9 L 392 1188.9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 324.9 876 L 324.9 886.2 Q 324.9 916.2 327.7 946.1 L 347.5 1159 Q 350.3 1188.9 380.3 1188.9 L 392 1188.9" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 324.9 876 L 324.9 886.2 Q 324.9 916.2 327.7 946.1 L 347.5 1159 Q 350.3 1188.9 380.3 1188.9 L 392 1188.9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="EP300" data-to="molecule-arrest-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Arrest genes.">
       <path class="im-edge-hit" d="M 392 1207.9 L 344.9 1207.9 Q 314.9 1207.9 314.9 1177.9 L 314.9 1077.6 Q 314.9 1047.6 284.9 1047.6 L 264 1047.6" fill="none" stroke="transparent" stroke-width="18"/>
@@ -236,7 +236,7 @@
     <text x="36" y="727" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Arrest messenger</text>
     <text data-label-override="true" x="684" y="727" class="im-terr-label" fill="#334155" text-anchor="end">Shared partner</text>
     <text data-label-override="true" x="1044" y="727" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Pattern messenger</text>
-    <text x="334" y="963" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Arrest genes</text>
+    <text data-label-override="true" x="36" y="963" class="im-terr-label" fill="#0f5e59" text-anchor="start">Arrest genes</text>
     <text x="396" y="963" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Nuclear reset</text>
     <text x="396" y="1169" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Nuclear cofactors</text>
     <text data-label-override="true" x="774" y="963" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Pattern genes</text>
@@ -245,8 +245,8 @@
     <text x="28" y="297" class="im-comp-label" stroke="#f3faf8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">PLASMA MEMBRANE</text>
     <text x="28" y="496" class="im-comp-label" stroke="#e3f3ef" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">PLASMA MEMBRANE</text>
     <text x="28" y="529" class="im-comp-label" stroke="#e3f3ef" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">ENDOSOMES &amp; CYTOSOL</text>
-    <text x="28" y="912" class="im-comp-label" stroke="#f3faf8" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="start">ENDOSOMES &amp; CYTOSOL</text>
-    <text x="28" y="945" class="im-comp-label" text-anchor="start">NUCLEUS</text>
+    <text x="1052" y="912" class="im-comp-label" stroke="#f3f7fd" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" text-anchor="end">ENDOSOMES &amp; CYTOSOL</text>
+    <text x="1052" y="945" class="im-comp-label" text-anchor="end">NUCLEUS</text>
   </g>
   <g class="im-node-layer">
     <g class="im-node" data-id="TGFB1" data-kind="gene" data-label="TGFB1" data-tone-color="#0f5e59" data-chapter="6" data-tip="TGFB1: Latent homodimer freed locally by tension or proteases to bind TGFBR2 and halt division.">
