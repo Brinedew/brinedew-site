@@ -44,7 +44,8 @@
   <g class="im-terr-layer">
     <rect x="28" y="66" width="142" height="254" rx="10" fill="#f8ecd7"/>
     <rect x="180" y="66" width="424" height="254" rx="10" fill="#f8ecd7"/>
-    <rect x="708" y="66" width="464" height="254" rx="10" fill="#e4eefb"/>
+    <rect x="708" y="66" width="156" height="254" rx="10" fill="#e4eefb"/>
+    <rect x="882" y="66" width="290" height="254" rx="10" fill="#e4eefb"/>
     <rect x="28" y="342" width="576" height="240" rx="10" fill="#f8ecd7"/>
     <rect x="708" y="342" width="464" height="240" rx="10" fill="#e4eefb"/>
     <rect x="28" y="618" width="576" height="274" rx="10" fill="#f8ecd7"/>
@@ -244,7 +245,8 @@
     <text x="941" y="40" class="im-col-label" fill="#235387" text-anchor="middle">TUMOR SUPPRESSION</text>
     <text x="40" y="87" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Nutrient input</text>
     <text x="192" y="87" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Growth input</text>
-    <text data-label-override="true" x="720" y="87" class="im-terr-label" fill="#1e4976" text-anchor="start">Stress input</text>
+    <text data-label-override="true" x="720" y="87" class="im-terr-label" fill="#1e4976" text-anchor="start">Basal brake</text>
+    <text data-label-override="true" x="894" y="87" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Stress input</text>
     <text data-label-override="true" x="316" y="363" class="im-terr-label" fill="#8a4b0f" text-anchor="middle">Growth integrator</text>
     <text data-label-override="true" x="1160" y="363" class="im-terr-label" fill="#1e4976" text-anchor="end">Clamp</text>
     <text x="40" y="639" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Biomass arm</text>

@@ -26,7 +26,7 @@
       "height": 1162,
       "color": "#235387",
       "fill": "#f3f7fd",
-      "label_align": "left",
+      "label_align": "center",
       "label_override": false
     },
     {
@@ -163,7 +163,7 @@
       "x": 714,
       "y": 1010,
       "width": 274,
-      "height": 180,
+      "height": 248,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "right",
@@ -719,6 +719,21 @@
       "label_align": "",
       "step": 1,
       "note": "Double-strand breaks or lesions on chromatin that trigger rapid and durable G1/S arrest."
+    },
+    {
+      "id": "molecule-dna-replication",
+      "type": "molecule",
+      "label": "DNA replication",
+      "x": 822,
+      "y": 1216,
+      "width": 162,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#8a4b0f",
+      "fill": "#f3e2c3",
+      "label_align": "",
+      "step": 5,
+      "note": "DNA replication: Activated CDC45–MCM2 helicases unwind licensed origins to launch S phase."
     }
   ],
   "edges": [
@@ -1088,7 +1103,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 102,
         "dy": 117.8
@@ -1204,11 +1219,11 @@
         },
         {
           "x": 700,
-          "y": 1204
+          "y": 1226
         },
         {
           "x": 293.2,
-          "y": 1204
+          "y": 1226
         }
       ],
       "evidence": {
@@ -1284,7 +1299,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 61.4,
         "dy": -6
@@ -1332,7 +1347,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 88.3,
         "dy": -6
@@ -1836,7 +1851,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 91.2,
         "dy": 134
@@ -1858,6 +1873,41 @@
       "evidence": {
         "reference": "",
         "note": "Licensed MCM2 rings combine with CDC45 to form active unwinding helicases."
+      }
+    },
+    {
+      "id": "edge-g1s-cdc45-rep",
+      "type": "relationship",
+      "from": "gene-cdc45",
+      "to": "molecule-dna-replication",
+      "kind": "activation",
+      "label": "",
+      "color": "#c25934",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 88,
+        "dy": 134
+      },
+      "target_anchor": {
+        "dx": 142,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "CDC45 assembled onto MCM2 via phosphorylated TICRR fires bidirectional DNA replication."
       }
     }
   ]

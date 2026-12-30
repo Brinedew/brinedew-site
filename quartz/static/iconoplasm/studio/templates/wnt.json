@@ -3,7 +3,7 @@
   "id": "wnt",
   "title": "Wnt Signaling",
   "width": 1380,
-  "height": 1656,
+  "height": 1712,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 434,
-      "height": 1628,
+      "height": 1684,
       "color": "#b8432b",
       "fill": "#fdf5f3",
       "label_align": "center",
@@ -37,7 +37,7 @@
       "x": 460,
       "y": 14,
       "width": 456,
-      "height": 1628,
+      "height": 1684,
       "color": "#a85a14",
       "fill": "#fdf8f0",
       "label_align": "center",
@@ -51,7 +51,7 @@
       "x": 1072,
       "y": 14,
       "width": 294,
-      "height": 1628,
+      "height": 1684,
       "color": "#235387",
       "fill": "#f3f7fd",
       "label_align": "center",
@@ -121,7 +121,7 @@
       "x": 24,
       "y": 1402,
       "width": 412,
-      "height": 222,
+      "height": 278,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -166,7 +166,7 @@
       "height": 222,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
-      "label_align": "left",
+      "label_align": "right",
       "label_override": false
     },
     {
@@ -177,7 +177,7 @@
       "x": 468,
       "y": 1382,
       "width": 436,
-      "height": 242,
+      "height": 298,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "right",
@@ -1184,7 +1184,7 @@
       "id": "molecule-kinase-relay",
       "type": "molecule",
       "label": "Kinase relay",
-      "x": 1069,
+      "x": 1053,
       "y": 1178,
       "width": 145,
       "height": 38,
@@ -1194,6 +1194,36 @@
       "label_align": "",
       "step": 6,
       "note": "Kinase relay (TAK1–NLK) — calcium-activated phosphorylation cascade that suppresses both CTNNB1 stability and TCF7L2 DNA binding."
+    },
+    {
+      "id": "molecule-stemness-genes",
+      "type": "molecule",
+      "label": "Stemness genes",
+      "x": 620,
+      "y": 1644,
+      "width": 160,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#8a4b0f",
+      "fill": "#f3e2c3",
+      "label_align": "",
+      "step": 5,
+      "note": "Stemness genes: Canonical targets opened by TCF7L2–CTNNB1–BCL9–EP300 complexes to sustain stem-cell renewal."
+    },
+    {
+      "id": "molecule-cell-polarity",
+      "type": "molecule",
+      "label": "Cell polarity",
+      "x": 1184,
+      "y": 1368,
+      "width": 152,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#1e4976",
+      "fill": "#d9e7f8",
+      "label_align": "",
+      "step": 6,
+      "note": "Cell polarity: RHOA-driven actomyosin tension orients convergent extension and polarized cell movement."
     }
   ],
   "edges": [
@@ -3076,6 +3106,165 @@
       "evidence": {
         "reference": "",
         "note": "Nuclear TCF7L2 induces RNF43 expression, tightening membrane FZD8 clearance to restrict stem-cell niche width."
+      }
+    },
+    {
+      "id": "edge-wnt-tcf-stem",
+      "type": "relationship",
+      "from": "gene-tcf7l2",
+      "to": "molecule-stemness-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 111,
+        "dy": 126
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 19
+      },
+      "vertices": [
+        {
+          "x": 600,
+          "y": 1562
+        },
+        {
+          "x": 600,
+          "y": 1663
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CTNNB1-bound TCF7L2 drives canonical stemness target transcription once TLE1 is evicted."
+      }
+    },
+    {
+      "id": "edge-wnt-bcl9-stem",
+      "type": "relationship",
+      "from": "gene-bcl9",
+      "to": "molecule-stemness-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 12,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 14,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "BCL9 tethers chromatin readers to CTNNB1–TCF7L2 enhancers to sustain stemness transcription."
+      }
+    },
+    {
+      "id": "edge-wnt-ep300-stem",
+      "type": "relationship",
+      "from": "gene-ep300",
+      "to": "molecule-stemness-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#b3741b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 16,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 166,
+        "dy": 19
+      },
+      "vertices": [
+        {
+          "x": 800,
+          "y": 1663
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "EP300 acetylates histones at CTNNB1–TCF7L2 enhancers to open chromatin for stemness targets."
+      }
+    },
+    {
+      "id": "edge-wnt-rhoa-pol",
+      "type": "relationship",
+      "from": "gene-rhoa",
+      "to": "molecule-cell-polarity",
+      "kind": "activation",
+      "label": "",
+      "color": "#2858a8",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 118
+      },
+      "target_anchor": {
+        "dx": 38,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 1222,
+          "y": 1010
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Activated RHOA remodels actomyosin tension to orient planar cell polarity and tissue motility."
       }
     }
   ]

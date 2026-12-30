@@ -3,7 +3,7 @@
   "id": "smad",
   "title": "SMAD Signaling",
   "width": 1080,
-  "height": 1436,
+  "height": 1504,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 342,
-      "height": 1408,
+      "height": 1476,
       "color": "#0f766e",
       "fill": "#f3faf8",
       "label_align": "center",
@@ -37,7 +37,7 @@
       "x": 372,
       "y": 14,
       "width": 336,
-      "height": 1408,
+      "height": 1476,
       "color": "#9a3412",
       "fill": "#fdf5f3",
       "label_align": "center",
@@ -51,7 +51,7 @@
       "x": 752,
       "y": 14,
       "width": 314,
-      "height": 1408,
+      "height": 1476,
       "color": "#1e4976",
       "fill": "#f3f7fd",
       "label_align": "center",
@@ -177,7 +177,7 @@
       "x": 24,
       "y": 1004,
       "width": 322,
-      "height": 406,
+      "height": 474,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -219,7 +219,7 @@
       "x": 762,
       "y": 1004,
       "width": 294,
-      "height": 406,
+      "height": 474,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
@@ -958,6 +958,36 @@
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "usage_url": "https://iconoplasm.brinedew.bio/license"
       }
+    },
+    {
+      "id": "molecule-g1-arrest",
+      "type": "molecule",
+      "label": "G1 arrest",
+      "x": 108,
+      "y": 1436,
+      "width": 126,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#0f5e59",
+      "fill": "#d5ebe6",
+      "label_align": "",
+      "step": 6,
+      "note": "G1 arrest: CDKN1A inhibits nuclear CDKs required for S-phase entry, halting cell division in G1."
+    },
+    {
+      "id": "molecule-stay-progenitor",
+      "type": "molecule",
+      "label": "Stay progenitor",
+      "x": 822,
+      "y": 1436,
+      "width": 174,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#1e4976",
+      "fill": "#d9e7f8",
+      "label_align": "",
+      "step": 6,
+      "note": "Stay progenitor: ID1 sequesters differentiation factors so cells stay receptive to BMP patterning cues."
     }
   ],
   "edges": [
@@ -2502,6 +2532,85 @@
       "evidence": {
         "reference": "",
         "note": "SKI binds SMAD4 to block EP300 recruitment and strip histone acetyl marks."
+      }
+    },
+    {
+      "id": "edge-smad-cdkn1a-arrest",
+      "type": "relationship",
+      "from": "gene-cdkn1a",
+      "to": "molecule-g1-arrest",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 120
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 19
+      },
+      "vertices": [
+        {
+          "x": 82,
+          "y": 1360
+        },
+        {
+          "x": 82,
+          "y": 1455
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CDKN1A binds and inhibits S-phase cyclin-dependent kinases to halt the cycle in G1."
+      }
+    },
+    {
+      "id": "edge-smad-id1-prog",
+      "type": "relationship",
+      "from": "gene-id1",
+      "to": "molecule-stay-progenitor",
+      "kind": "activation",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 10,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 47,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "ID1 blocks differentiation transcription factors so progenitors delay maturation."
       }
     }
   ]

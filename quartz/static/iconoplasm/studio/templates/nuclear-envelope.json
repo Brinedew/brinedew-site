@@ -3,7 +3,7 @@
   "id": "nuclear-envelope",
   "title": "Nuclear Envelope & Progeria",
   "width": 1040,
-  "height": 1098,
+  "height": 1112,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -23,7 +23,7 @@
       "x": 14,
       "y": 14,
       "width": 696,
-      "height": 1070,
+      "height": 1084,
       "color": "#0f766e",
       "fill": "#f3faf8",
       "label_align": "center",
@@ -37,7 +37,7 @@
       "x": 724,
       "y": 14,
       "width": 302,
-      "height": 1070,
+      "height": 1084,
       "color": "#b8432b",
       "fill": "#fdf5f3",
       "label_align": "right",
@@ -91,7 +91,7 @@
       "shape": "faction",
       "label": "DNA repair",
       "x": 26,
-      "y": 826,
+      "y": 802,
       "width": 504,
       "height": 222,
       "color": "#0f5e59",
@@ -119,9 +119,9 @@
       "shape": "faction",
       "label": "Damage brake",
       "x": 740,
-      "y": 826,
+      "y": 802,
       "width": 270,
-      "height": 222,
+      "height": 264,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -516,7 +516,7 @@
       "symbol": "PCNA",
       "label": "PCNA",
       "x": 49,
-      "y": 880,
+      "y": 856,
       "width": 99,
       "height": 132,
       "step": 4,
@@ -541,7 +541,7 @@
       "symbol": "TP53BP1",
       "label": "TP53BP1",
       "x": 223,
-      "y": 880,
+      "y": 856,
       "width": 99,
       "height": 132,
       "step": 4,
@@ -566,7 +566,7 @@
       "symbol": "SIRT6",
       "label": "SIRT6",
       "x": 397,
-      "y": 880,
+      "y": 856,
       "width": 99,
       "height": 132,
       "step": 6,
@@ -591,7 +591,7 @@
       "symbol": "ATM",
       "label": "ATM",
       "x": 747,
-      "y": 880,
+      "y": 856,
       "width": 99,
       "height": 132,
       "step": 4,
@@ -616,7 +616,7 @@
       "symbol": "TP53",
       "label": "TP53",
       "x": 901,
-      "y": 880,
+      "y": 856,
       "width": 99,
       "height": 132,
       "step": 4,
@@ -640,7 +640,7 @@
       "type": "molecule",
       "label": "DNA breaks",
       "x": 552,
-      "y": 927,
+      "y": 903,
       "width": 136,
       "height": 38,
       "font_size": 19.5,
@@ -649,6 +649,51 @@
       "label_align": "",
       "step": 1,
       "note": "Unrepaired double-strand DNA breaks accumulate when chromatin remodeling, rupture sealing, or fork repair fails."
+    },
+    {
+      "id": "molecule-mech-pull",
+      "type": "molecule",
+      "label": "Mechanical pull",
+      "x": 604,
+      "y": 157,
+      "width": 170,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#9a3412",
+      "fill": "#f7dfd8",
+      "label_align": "",
+      "step": 5,
+      "note": "Mechanical pull: Cytoplasmic cytoskeletal tension transmitted into the nuclear rim via SYNE1 and SUN1."
+    },
+    {
+      "id": "molecule-fat-lineage",
+      "type": "molecule",
+      "label": "Fat lineage",
+      "x": 34,
+      "y": 628,
+      "width": 132,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#0f5e59",
+      "fill": "#d5ebe6",
+      "label_align": "",
+      "step": 5,
+      "note": "Fat lineage: SREBF1 drives lipid-metabolism genes for adipocyte maturation when properly docked by LMNA."
+    },
+    {
+      "id": "molecule-growth-arrest",
+      "type": "molecule",
+      "label": "Growth arrest",
+      "x": 862,
+      "y": 1044,
+      "width": 146,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#9a3412",
+      "fill": "#f7dfd8",
+      "label_align": "",
+      "step": 4,
+      "note": "Growth arrest: Chronic TP53 activation halts dividing stem and progenitor cells, driving systemic progeria."
     }
   ],
   "edges": [
@@ -1086,7 +1131,7 @@
         },
         {
           "x": 581.9,
-          "y": 879.3
+          "y": 855.3
         }
       ],
       "evidence": {
@@ -1138,7 +1183,7 @@
         },
         {
           "x": 188,
-          "y": 924
+          "y": 900
         }
       ],
       "evidence": {
@@ -1190,7 +1235,7 @@
         },
         {
           "x": 202,
-          "y": 908
+          "y": 884
         }
       ],
       "evidence": {
@@ -1230,19 +1275,19 @@
       "vertices": [
         {
           "x": 185.5,
-          "y": 964.5
+          "y": 940.5
         },
         {
           "x": 185.5,
-          "y": 1058
+          "y": 1034
         },
         {
           "x": 601,
-          "y": 1058
+          "y": 1034
         },
         {
           "x": 601,
-          "y": 1012.7
+          "y": 988.7
         }
       ],
       "evidence": {
@@ -1282,19 +1327,19 @@
       "vertices": [
         {
           "x": 359.5,
-          "y": 964.5
+          "y": 940.5
         },
         {
           "x": 359.5,
-          "y": 1048
+          "y": 1024
         },
         {
           "x": 581.9,
-          "y": 1048
+          "y": 1024
         },
         {
           "x": 581.9,
-          "y": 1012.7
+          "y": 988.7
         }
       ],
       "evidence": {
@@ -1579,7 +1624,7 @@
         },
         {
           "x": 518,
-          "y": 890.6
+          "y": 866.6
         }
       ],
       "evidence": {
@@ -1620,6 +1665,111 @@
       "evidence": {
         "reference": "",
         "note": "Activated SIRT6 loads directly onto DNA breaks, opening local chromatin to clear double-strand lesions."
+      }
+    },
+    {
+      "id": "edge-ne-pull-syne1",
+      "type": "relationship",
+      "from": "molecule-mech-pull",
+      "to": "gene-syne1",
+      "kind": "activation",
+      "label": "",
+      "color": "#c25934",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 176,
+        "dy": 19
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 66
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Cytoskeletal forces act directly on SYNE1 at the outer nuclear membrane to pull against the lamina."
+      }
+    },
+    {
+      "id": "edge-ne-srebf1-fat",
+      "type": "relationship",
+      "from": "gene-srebf1",
+      "to": "molecule-fat-lineage",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 8,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 23,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "LMNA-docked SREBF1 regulates adipogenic gene programs for fat depot maintenance."
+      }
+    },
+    {
+      "id": "edge-ne-tp53-arrest",
+      "type": "relationship",
+      "from": "gene-tp53",
+      "to": "molecule-growth-arrest",
+      "kind": "activation",
+      "label": "",
+      "color": "#c25934",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 90,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 129,
+        "dy": -6
+      },
+      "vertices": [],
+      "evidence": {
+        "reference": "",
+        "note": "Persistent ATM-TP53 signaling locks progenitors into permanent growth arrest and senescence."
       }
     }
   ]

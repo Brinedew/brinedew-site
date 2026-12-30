@@ -2,7 +2,7 @@
   "schema_version": 5,
   "id": "ureteric-bud",
   "title": "Ureteric Bud Development",
-  "width": 1060,
+  "width": 1086,
   "height": 1478,
   "background": "white",
   "node_style": "portrait",
@@ -36,7 +36,7 @@
       "label": "RESTRAINT & NEPHRON",
       "x": 538,
       "y": 14,
-      "width": 508,
+      "width": 534,
       "height": 1450,
       "color": "#b8432b",
       "fill": "#fdf5f3",
@@ -82,7 +82,7 @@
       "height": 196,
       "color": "#9a3412",
       "fill": "#fae8e3",
-      "label_align": "left",
+      "label_align": "right",
       "label_override": false
     },
     {
@@ -92,7 +92,7 @@
       "label": "Nuclear envelope",
       "x": 14,
       "y": 301,
-      "width": 1032,
+      "width": 1058,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -106,7 +106,7 @@
       "label": "Plasma membrane",
       "x": 14,
       "y": 784,
-      "width": 1032,
+      "width": 1058,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -120,7 +120,7 @@
       "label": "Nuclear envelope",
       "x": 14,
       "y": 1263,
-      "width": 1032,
+      "width": 1058,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -1103,6 +1103,21 @@
       "label_align": "",
       "step": 9,
       "note": "Lumen fusion: Adhesion-driven epithelial joining that opens a continuous drain from nephron to stalk."
+    },
+    {
+      "id": "molecule-node-proximal-fate",
+      "type": "molecule",
+      "label": "Proximal fate",
+      "x": 862,
+      "y": 1246,
+      "width": 152,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#8f2e3b",
+      "fill": "#f7dfe3",
+      "label_align": "",
+      "step": 9,
+      "note": "Proximal fate: NOTCH2 signaling specifies proximal tubule and glomerular segments opposite the LHX1 distal neck."
     }
   ],
   "edges": [
@@ -2667,6 +2682,90 @@
       "evidence": {
         "reference": "",
         "note": "Epithelial CDH1 zippering fuses the distal nephron lumen directly into the Bud stalk."
+      }
+    },
+    {
+      "id": "edge-ub-ctnnb1-nephron",
+      "type": "relationship",
+      "from": "gene-ctnnb1",
+      "to": "molecule-node-nephron-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#c44d5b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 96,
+        "dy": 60
+      },
+      "target_anchor": {
+        "dx": 171,
+        "dy": 19
+      },
+      "vertices": [
+        {
+          "x": 1064,
+          "y": 904
+        },
+        {
+          "x": 1064,
+          "y": 122
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Nuclear CTNNB1 accumulates under WNT9B to overcome SIX2 repression and activate Nephron genes."
+      }
+    },
+    {
+      "id": "edge-ub-notch2-proximal",
+      "type": "relationship",
+      "from": "gene-notch2",
+      "to": "molecule-node-proximal-fate",
+      "kind": "activation",
+      "label": "",
+      "color": "#c44d5b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 110
+      },
+      "target_anchor": {
+        "dx": 30,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 892,
+          "y": 1188
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Activated NOTCH2 specifies proximal tubule and glomerular fate inside the renal vesicle."
       }
     }
   ]
