@@ -1,0 +1,286 @@
+{
+  "article": "Hydra",
+  "slug": "hydra",
+  "target_class": "GA",
+  "round_count": 1,
+  "open_defects": [
+    {
+      "id": "D1",
+      "severity": "S0",
+      "summary": "False primary-source claim in taxonomy table and prose that Schaible et al. (2015) cohort P1 started/hatched solely from fertilized eggs; PNAS reports P1 (n = 120) combined only 22 egg-derived polyps with 98 polyps raised from first-generation buds (81.7% buds).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D2",
+      "severity": "S0",
+      "summary": "Misattributed '1,400-year' projection (comes from Jones et al. 2014, Nature, not Schaible et al. 2015) and mangled lifespan range: 493.6 yr (q = 0.00605/yr) and 3,373.8 yr (q = 0.00089/yr) are pooled-subset projections (10 cohorts excluding R4/R5 vs. R4+R5), whereas individual cohorts span 240.6 yr (P1) to 3,569.6 yr (R4) and pooling all 12 gives q = 0.00496/yr (602.2 yr to 5% survival).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D3",
+      "severity": "S0",
+      "summary": "Ontological clock collapse and inconsistent panel clocks: leads by benchmarking a 5–10-day-maturing polyp against a human Gompertz slope (b = 0.085/yr) in raw calendar years (298–596 maturation times, contradicting the inbound [[Non-technical language in longevity]] link discipline) and switches clocks between Figure 2 panels (intrinsic-only lab deaths vs. all-cause US age-41 mortality; discarding the 35-year genet-age contrast between P1 and R1–R9 in the power panel). Keep calendar-time power only as a clearly labeled secondary diagnostic paired with maturation-time scaling.",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D4",
+      "severity": "S0",
+      "summary": "Title/scope mismatch ('Hydra' vs. 'Aging in Hydra') and omitted genus bearings: rename/re-scope to 'Aging in Hydra' (with alias/inbound-link updates) and add a concise 3–4 sentence taxon-context paragraph plus taxonomy-table row naming Hydra viridissima (~280–300 Mb symbiotic clade), Ethel Browne (1909), and Gierer–Meinhardt (1972).",
+      "remedy_level": "structural",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D5",
+      "severity": "S1",
+      "summary": "Outdated primary taxonomy (Hydra magnipapillata, Pelmatohydra robusta) and backwards commentary claiming secondary summaries mix them up when they use accepted WoRMS/molecular names (Hydra vulgaris Pallas, 1766; Hydra robusta). Use accepted binomials with legacy paper names in parentheses while preserving strain IDs (strain 105, AEP, ARG45a).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D6",
+      "severity": "S1",
+      "summary": "Ambiguous left-truncation accounting for cohort R1*: clarify that 3,891,682 Hydra-days and 53 natural deaths are already post-truncation totals excluding R1's discarded first 400 days (leaving 423,251 days and 4 deaths from R1, vs. >3.9 million raw tracking days).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D7",
+      "severity": "S1",
+      "summary": "Omitted exact Schaible et al. (2015) Table 2 quarter-to-quarter asexual fertility stability numbers (80%, 76%, and 89% constant budding across Q1:Q2, Q2:Q3, and Q3:Q4, with 12%, 22%, and 7% increasing vs. 8%, 2%, and 4% decreasing).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D8",
+      "severity": "S1",
+      "summary": "Asymmetric methodological scrutiny on Sahm et al. (2024): cites only the 1.3–3.5% thermal-lysis artifact fraction while omitting MDA coverage asymmetry (one E-cell at 14.89% mapped reads vs. 69–80% in I-cells), 19% homozygous single-cell calls (580–22,000x above chance), 69.9% overlap with whole-animal-vs-reference calls, and allelic dropout (ADO) inflation risk when filtering I-cells against lower-coverage E-cells.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D9",
+      "severity": "S1",
+      "summary": "Missing primary experimental citations and unverified Domazet-Lošo et al. (2014) values: omit Stepanskyy et al. (2026) (primary experiment reanalyzed by Dujon et al. 2026) and Bridge et al. (2010) (single ancestral FoxO); pull Domazet-Lošo et al. (2014) PDF/SI directly before retaining four unverified values (8.1 vs. 18.2 days, 2.99x less likely, odds ratio 39.85) and state baseline egg-laying percentages if retained.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D10",
+      "severity": "S1",
+      "summary": "Mechanistic omissions in tumor etiology, autophagy, and genome maintenance: integrate Rathje et al. (2020) (Turneriella + Pseudomonas microbiome requirement in lab H. oligactis tumors) alongside Boutry et al. (2023)/Tissot et al. (2024) (bacteriome-independent Montaud Lake tumors); add Tomczyk et al. (2020) (impaired epithelial dynamic autophagy flux in Ho_CS H. oligactis and WIPI2-knockdown aging in H. vulgaris); and briefly cover somatic PIWI–piRNA silencing (Sturm 2017; Teefy 2020) and single-lamin architecture (Klimovich 2018).",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D11",
+      "severity": "S1",
+      "summary": "Orthology/paralogy wikilink corruption: piping Hydra single-copy ancestral FoxO directly to human [[foxo3-foxo3-o43524]] (FOXO3, UniProt O43524) and Wnt3 to human [[wnt3a-wnt3a-p56704]] (WNT3A, UniProt P56704), neither of which covers Hydra or cnidarian orthologs.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D12",
+      "severity": "S1",
+      "summary": "Unencyclopedic AI-draft prose artifacts, unattributed in-house reanalysis, and strawman framing: remove first-person meta-commentary ('Direct reading of the primary studies', 'In our reproducible reanalysis' without a linked supplementary script), leaked verification note in [^dujon2026], 56 inline backtick spans in prose/tables, the 241-word 'Asexual senescence' bullet dump, negative-parallelism ('rather than') slop, and the 'Tiny cell counts do not explain Hydra longevity' Peto's-paradox strawman.",
+      "remedy_level": "section",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D13",
+      "severity": "S1",
+      "summary": "Figure 1 (lead photo) lacks 'Figure 1.' numbering (body jumps to Figure 2), is unidentified to species directly above a species-identity warning, and sits inside a harsh black rectangle on cream parchment; replace with a species-identified asset-gate-approved photo or label species uncertainty and soften framing.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D14",
+      "severity": "S1",
+      "summary": "Figure 2 (Vega-Lite mortality/power chart) visual and labeling bugs: replace pasted plain-text legend over P1's plot area with a real Vega-Lite legend (disclosing that 0.00605 excludes R4/R5 and matching sienna #c86d3b), clean 'Species / strain' tooltip copy, fix mobile clipping of '80% power: b ≈ 0.23/yr (MRDT 3.0 yr)', cite exact SSA 2023 table plus q_x vs. -ln(1-q_x), and add maturation-time scaling translation (300–600x and 110–220x).",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D15",
+      "severity": "S1",
+      "summary": "Figure 3 (Vega-Lite mutation-rate chart) visual and labeling bugs: apply deterministic horizontal xOffset jitter so all 3 Hydra E-cell and 3 I-cell dots are visible, anchor bar-mean labels consistently inside/beside bars rather than floating above outlier dots, format ticks/labels with superscripts (× 10⁻⁹) instead of 2.66e-9/0.0e+0, add Milholland et al. (2017) uncertainty intervals or 'mean only reported' markers, and note E-cell coverage asymmetry in caption.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    },
+    {
+      "id": "D16",
+      "severity": "S1",
+      "summary": "Taxonomy table formatting defects: 'Key citations' column takes ~18% width for compact refs and squeezes 'Aging pattern observed' into tall ~22-character wrapped columns, and cohort IDs (P1, P2, P3) render as monospace code pills.",
+      "remedy_level": "surgical",
+      "first_round": 1,
+      "last_round": 1,
+      "rounds_open": 1,
+      "escalated": false,
+      "circuit_breaker": false
+    }
+  ],
+  "settled_decisions": [
+    {
+      "id": "ADR1",
+      "round": 1,
+      "topic": "Page title and biological scope (longevity focus vs. general zoology)",
+      "decision": "Rename and re-scope the article to 'Aging in Hydra' rather than expanding into a 6,000-word general zoology entry (skipping nematocyst discharge mechanics, nerve-net electrophysiology, and prey capture), while adding one concise 3–4 sentence taxon-context paragraph naming Hydra viridissima (~280–300 Mb genome vs. ~1 Gb brown hydras), Ethel Browne (1909), and Gierer–Meinhardt (1972).",
+      "rejected_alternative": "Expanding Hydra into a full general zoology encyclopedia entry (Alex's demand) or keeping the unqualified title 'Hydra' with zero green-hydra/developmental context.",
+      "rationale": "Brinedew is an aging and longevity encyclopedia; renaming to 'Aging in Hydra' eliminates the title-scope mismatch without bloating the page, while the brief taxon-context paragraph gives essential genus bearings.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR2",
+      "round": 1,
+      "topic": "Role of calendar-time Gompertz power analysis vs. maturation-time scaling",
+      "decision": "Retain the reproducible calendar-year stratified conditional likelihood-ratio power curve (SE = 0.081/yr; 18.1% power at b = 0.085/yr and 79.9% at b = 0.23/yr per hydra-schaible-power.csv) as a clearly labeled secondary diagnostic (third-person voice, linked script), paired explicitly with Hydra's 5–10-day maturation-time scaling (b = 0.085/yr equals 298–596 maturation times).",
+      "rejected_alternative": "Deleting the calendar-year power reanalysis outright (Alex's SSA rounding and SE-fragility objections) or leading the article with raw calendar-year human slope comparisons.",
+      "rationale": "Judge verified that SSA 2023 instantaneous hazards (-ln(1 - q_x)) match us-life-table-2023.csv to 5 decimal places and linear risk-set attrition shifts SE(b) only from 0.0810 to 0.0813/yr; transparent reproducible checks are welcome on Brinedew when scaled and linked properly.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR3",
+      "round": 1,
+      "topic": "Species nomenclature and laboratory strain traceability",
+      "decision": "Use accepted WoRMS/molecular taxonomy (Hydra vulgaris Pallas, 1766; Hydra robusta; Hydra oligactis; Hydra viridissima) as primary species names with legacy paper binomials in parentheses (H. magnipapillata; Pelmatohydra robusta), while preserving exact strain identifiers (strain 105, AEP, ARG45a, Ho_CS, Montaud Lake).",
+      "rejected_alternative": "Dropping strain traceability or keeping legacy binomials as primary while claiming secondary summaries mix them up.",
+      "rationale": "Secondary summaries using H. vulgaris and H. robusta follow accepted synonymy/taxonomy, while Advocate correctly showed that strain 105, AEP, and ARG45a differ biologically in collection history, sex, and lab ration.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR4",
+      "round": 1,
+      "topic": "Ploidy normalization in cross-species somatic mutation rate comparisons",
+      "decision": "Keep the monoallelic diploid-SNVs-per-haploid-reference-base normalization against Cagan et al. (2022) (~3.93e-6/bp/yr in Hydra I-cells and ~4.25e-7/bp/yr in E-cells vs. 1.57e-8/bp/yr in human colon crypts), paired with an explicit single-cell allelic dropout (ADO) and coverage-asymmetry caveat.",
+      "rejected_alternative": "Rejecting the Cagan et al. (2022) comparison or introducing a 2x diploid-genome denominator mismatch.",
+      "rationale": "Judge confirmed Advocate's monoallelic normalization matches Cagan et al. (2022) (47.1 / 3 Gb and 796.4 / 2.7 Gb) cleanly without a 2x ploidy error, though 14.89% E-cell mapping still requires explicit ADO qualification.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    },
+    {
+      "id": "ADR5",
+      "round": 1,
+      "topic": "Tumor etiology across Hydra oligactis lineages",
+      "decision": "Present both empirically demonstrated H. oligactis tumor etiologies side by side in 2–3 sentences: microbiota-dependent tumorigenesis (Turneriella spirochete + commensal Pseudomonas, Rathje et al. 2020) in Kiel/St. Petersburg lab lineages versus vertically transmissible, bacteriome-independent tumors (Boutry et al. 2023; Tissot et al. 2024) in wild-derived Montaud Lake polyps.",
+      "rejected_alternative": "Treating Hydra neoplasia as uniformly cell-intrinsic/spontaneous or uniformly microbiome-driven.",
+      "rationale": "Both findings are verified in distinct H. oligactis populations and neither generalizes across the whole species.",
+      "status": "active",
+      "superseded_in_round": null,
+      "superseded_reason": null
+    }
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "mode": "judge",
+      "article_sha256": "0a8aa3d61c53e716130565a3d2a5e863c59d54603c59d64221ede3be2465bb7c",
+      "verdict": "MAJOR_REVISION",
+      "s0_count": 4,
+      "s1_count": 12,
+      "s2_count": 0,
+      "escalated_ids": [],
+      "circuit_breaker_ids": [],
+      "adr_conflict_ids": [],
+      "ruling_file": ".agents/wiki-court-rulings/hydra/2026-12-30-GA-major-revision.md"
+    }
+  ],
+  "skill_feedback_history": [
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Cross-species aging-rate or Gompertz-slope comparisons benchmark rapidly maturing organisms against human slopes purely in raw calendar years and switch mortality denominators or time origins (intrinsic-only lab deaths vs. all-cause wild/human mortality, or ramet age vs. genet age) across panels of one figure.",
+      "proposed_rule": "When comparing senescence or Gompertz slopes across species with different maturation times, pair any calendar-year axis with a maturation-scaled or life-expectancy-scaled reference, and keep the mortality denominator (all-cause vs. intrinsic-only) and age origin (ramet vs. genet) consistent across all panels of a figure—labeling any unavoidable shift explicitly in both the chart legend and caption."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "both",
+      "target_skill_file": "meso.md",
+      "defect_pattern": "Organism articles treat legacy paper binomials as primary names and dismiss accepted taxonomic synonyms as secondary errors, or drop laboratory strain IDs when updating to accepted names.",
+      "proposed_rule": "Use currently accepted taxonomic binomials (verified against WoRMS, NCBI Taxonomy, or ITIS) as primary species names, keep legacy binomials used in cited primary studies in parentheses, and retain exact strain or isolate identifiers whenever strains differ in collection history, sex, or phenotype."
+    },
+    {
+      "round": 1,
+      "date": "2026-12-30",
+      "archetype": "All",
+      "source_critic": "judge",
+      "target_skill_file": "macro.md",
+      "defect_pattern": "Pre-bilaterian or invertebrate single-copy ancestral genes (such as cnidarian FoxO or Wnt3) are silently piped directly to derived vertebrate paralog pages (such as human FOXO3 or WNT3A) that do not mention the non-vertebrate clade.",
+      "proposed_rule": "Never pipe an ancestral or pre-duplication gene directly to a derived vertebrate paralog page (such as linking invertebrate FoxO to human FOXO3) unless the target page explicitly covers the ortholog family; instead leave the ancestral gene unlinked and name the vertebrate paralog link in a parenthetical orthology note."
+    }
+  ]
+}
