@@ -1,17 +1,25 @@
 // Typed exporter that renders Brinedew's unified Iconoplasm Studio pathway maps
-// straight into Anki's collection.media as crisp WebPs with fresh Iconoplasm portraits.
+// into Anki via AnkiMCP (store_media_file + AnkiWeb sync) with fresh portraits.
 //
 // Zero spin-off layout/routing engine: every map flows through
 //   fetchPublishedSmallPortraits() -> buildIntroMapFromStudioDocument() -> sharp raster + portrait composite
 // so Anki always matches the Website wiki & Iconoplasm Studio.
 //
+// Never writes directly into collection.media behind Anki's back (raw writes
+// leave collection.media.db2 stale at dirty=0 so AnkiWeb/mobile never update).
+//
 // Usage:
-//   pnpm run sync:anki-maps                        # fetch fresh portraits, rebuild unified SVGs, export WebPs to Anki
+//   pnpm run sync:anki-maps                        # fetch portraits, rebuild SVGs, store via AnkiMCP, sync AnkiWeb
 //   node ./scripts/sync-anki-maps.mjs --skip-build # rasterize existing maps/*.svg without re-running libavoid
-//   node ./scripts/sync-anki-maps.mjs --out-dir X  # export WebPs to directory X instead of Anki collection.media
+//   node ./scripts/sync-anki-maps.mjs --force      # re-upload selected maps even if bytes match collection.media
+//   node ./scripts/sync-anki-maps.mjs --no-sync    # store into local Anki media DB without calling AnkiWeb sync
+//   node ./scripts/sync-anki-maps.mjs --out-dir X  # export WebPs to staging dir X (skips AnkiMCP & AnkiWeb)
 //   node ./scripts/sync-anki-maps.mjs --only wnt,hedgehog
+import { Client } from "@modelcontextprotocol/sdk/client/index.js"
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import crypto from "node:crypto"
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import process from "node:process"
 import { fileURLToPath } from "node:url"
@@ -48,6 +56,8 @@ export const ANKI_PATHWAY_MAPS = Object.freeze([
   }),
 ])
 
+const ANKI_MCP_ADDON_ID = "124672614"
+
 export function defaultAnkiMediaDir() {
   if (process.env.ANKI_MEDIA_DIR) return process.env.ANKI_MEDIA_DIR
   const appData = process.env.APPDATA
@@ -58,6 +68,179 @@ export function defaultAnkiMediaDir() {
   throw new Error(
     "Could not locate Anki collection.media directory. Pass --media-dir <path> or set ANKI_MEDIA_DIR.",
   )
+}
+
+export function resolveAnkiMcpConfig({ env = process.env, readFile = fs.readFileSync } = {}) {
+  if (env.ANKI_MCP_URL) {
+    return {
+      url: env.ANKI_MCP_URL,
+      apiKey: env.ANKI_MCP_API_KEY || "",
+      source: "env",
+    }
+  }
+  const appData = env.APPDATA
+  if (appData) {
+    const cfgPath = path.join(appData, "Anki2", "addons21", ANKI_MCP_ADDON_ID, "config.json")
+    try {
+      const cfg = JSON.parse(readFile(cfgPath, "utf8"))
+      if (cfg.http_enabled === false) {
+        throw new Error(
+          `Anki MCP Server HTTP transport is disabled in ${cfgPath}. Enable http_enabled or pass --out-dir.`,
+        )
+      }
+      const host = cfg.http_host || "127.0.0.1"
+      const port = cfg.http_port || 3141
+      const cleanPath = cfg.http_path ? `/${String(cfg.http_path).replace(/^\/+|\/+$/g, "")}/` : "/"
+      return {
+        url: `http://${host}:${port}${cleanPath}`,
+        apiKey: env.ANKI_MCP_API_KEY || cfg.http_api_key || "",
+        source: cfgPath,
+      }
+    } catch (err) {
+      if (err?.code !== "ENOENT") throw err
+    }
+  }
+  return {
+    url: "http://127.0.0.1:3141/",
+    apiKey: env.ANKI_MCP_API_KEY || "",
+    source: "default",
+  }
+}
+
+function parseMcpToolPayload(result, toolName) {
+  const textPart = Array.isArray(result?.content)
+    ? result.content.find((item) => item?.type === "text" && typeof item.text === "string")?.text
+    : null
+  if (result?.isError) {
+    throw new Error(`AnkiMCP ${toolName} failed: ${textPart || JSON.stringify(result)}`)
+  }
+  if (result?.structuredContent && typeof result.structuredContent === "object") {
+    return result.structuredContent
+  }
+  if (textPart) {
+    try {
+      return JSON.parse(textPart)
+    } catch {
+      return { message: textPart }
+    }
+  }
+  return {}
+}
+
+async function defaultConnectAnkiMcp(config) {
+  const headers = config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : undefined
+  const transport = new StreamableHTTPClientTransport(new URL(config.url), {
+    requestInit: headers ? { headers } : undefined,
+  })
+  const client = new Client({ name: "brinedew-sync-anki-maps", version: "1.0.0" })
+  try {
+    await client.connect(transport)
+  } catch (err) {
+    throw new Error(
+      `AnkiMCP is unreachable at ${config.url} (${err?.message || err}). ` +
+        `Open Anki Desktop with the Anki MCP Server add-on enabled, or pass --out-dir <path> to export without syncing.`,
+    )
+  }
+  return {
+    async callTool(name, args = {}) {
+      const result = await client.callTool({ name, arguments: args })
+      return parseMcpToolPayload(result, name)
+    },
+    async close() {
+      await client.close().catch(() => {})
+      await transport.close().catch(() => {})
+    },
+  }
+}
+
+export async function syncMediaViaAnkiMcp({
+  files = [],
+  shouldSync = true,
+  config = resolveAnkiMcpConfig(),
+  connectClient = defaultConnectAnkiMcp,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  pollIntervalMs = 750,
+  maxPollMs = 60_000,
+} = {}) {
+  if (files.length === 0 && !shouldSync) {
+    return { stored: [], syncResult: null }
+  }
+
+  const stageDir =
+    files.length > 0 ? fs.mkdtempSync(path.join(os.tmpdir(), "brinedew-anki-maps-")) : null
+  const session = await connectClient(config)
+  const stored = []
+
+  try {
+    for (const file of files) {
+      const stagedPath = path.join(stageDir, file.mediaFile)
+      fs.writeFileSync(stagedPath, file.webp)
+      const res = await session.callTool("store_media_file", {
+        filename: file.mediaFile,
+        path: stagedPath,
+      })
+      const actualFilename = res?.details?.actual_filename || res?.filename
+      if (actualFilename && actualFilename !== file.mediaFile) {
+        throw new Error(
+          `AnkiMCP store_media_file renamed "${file.mediaFile}" to "${actualFilename}" instead of replacing it.`,
+        )
+      }
+      stored.push({
+        mediaFile: file.mediaFile,
+        size: res?.size ?? file.webp.length,
+        filepath: res?.filepath || null,
+      })
+    }
+
+    let syncResult = null
+    if (shouldSync) {
+      let snapshot = await session.callTool("sync", {})
+      const jobId = snapshot?.job_id
+      if (!jobId) {
+        throw new Error(`AnkiMCP sync() did not return a job_id: ${JSON.stringify(snapshot)}`)
+      }
+      const deadline = Date.now() + maxPollMs
+      while (snapshot.status === "running") {
+        if (Date.now() >= deadline) {
+          throw new Error(`AnkiWeb sync job ${jobId} timed out after ${maxPollMs}ms`)
+        }
+        await sleep(pollIntervalMs)
+        snapshot = await session.callTool("sync", { job_id: jobId })
+      }
+      if (snapshot.status === "conflict") {
+        await session.callTool("sync", { job_id: jobId, resolve: "cancel" }).catch(() => {})
+        const dirs = Array.isArray(snapshot.legal_directions)
+          ? snapshot.legal_directions.join(", ")
+          : "unknown"
+        throw new Error(
+          `AnkiWeb sync hit a full-sync conflict (${snapshot.required || "unspecified"}; options: ${dirs}). ` +
+            `Cancelled automatically — resolve it directly in Anki Desktop.`,
+        )
+      }
+      if (snapshot.status !== "success") {
+        const err = snapshot.error || {}
+        const detail = [err.code, err.message, err.hint].filter(Boolean).join(" — ")
+        throw new Error(
+          `AnkiWeb sync ended with status "${snapshot.status}"${detail ? `: ${detail}` : ""}`,
+        )
+      }
+      if (snapshot.result?.media_error) {
+        throw new Error(
+          `AnkiWeb collection synced, but media sync failed: ${JSON.stringify(snapshot.result.media_error)}`,
+        )
+      }
+      syncResult = {
+        status: snapshot.status,
+        outcome: snapshot.result?.outcome || "unknown",
+        mediaError: null,
+      }
+    }
+
+    return { stored, syncResult }
+  } finally {
+    await session.close()
+    if (stageDir) fs.rmSync(stageDir, { recursive: true, force: true })
+  }
 }
 
 async function fetchAsPngBuffer(url, cache) {
@@ -151,12 +334,22 @@ export async function syncAnkiMaps({
   only = null,
   skipBuild = false,
   outDir = null,
+  mediaDir = null,
+  force = false,
+  syncWeb = true,
   scale = 1.5,
   quality = 86,
   strict = true,
+  mcpConfig = null,
+  connectClient = defaultConnectAnkiMcp,
 } = {}) {
-  const destDir = outDir ? path.resolve(outDir) : defaultAnkiMediaDir()
-  fs.mkdirSync(destDir, { recursive: true })
+  const isOfflineExport = Boolean(outDir)
+  const destDir = isOfflineExport
+    ? path.resolve(outDir)
+    : mediaDir
+      ? path.resolve(mediaDir)
+      : defaultAnkiMediaDir()
+  if (isOfflineExport) fs.mkdirSync(destDir, { recursive: true })
 
   const selected = only?.length
     ? ANKI_PATHWAY_MAPS.filter((m) => only.includes(m.mapId))
@@ -166,6 +359,7 @@ export async function syncAnkiMaps({
   const portraitsMap = skipBuild ? null : await fetchPublishedSmallPortraits()
   const portraitCache = new Map()
   const report = []
+  const toUpload = []
 
   for (const entry of selected) {
     const svgPath = path.join(MAPS_DIR, `${entry.mapId}.svg`)
@@ -194,7 +388,14 @@ export async function syncAnkiMaps({
       ? crypto.createHash("sha256").update(fs.readFileSync(destPath)).digest("hex")
       : null
     const changed = prevHash !== rendered.sha256
-    if (changed) fs.writeFileSync(destPath, rendered.webp)
+    const shouldWrite = changed || (!isOfflineExport && force)
+    if (shouldWrite) {
+      if (isOfflineExport) {
+        fs.writeFileSync(destPath, rendered.webp)
+      } else {
+        toUpload.push({ mediaFile: entry.mediaFile, webp: rendered.webp })
+      }
+    }
     report.push({
       mapId: entry.mapId,
       mediaFile: entry.mediaFile,
@@ -204,16 +405,48 @@ export async function syncAnkiMaps({
       height: rendered.height,
       kb: Math.round(rendered.webp.length / 1024),
       sha12: rendered.sha256.slice(0, 12),
-      status: prevHash === null ? "created" : changed ? "updated" : "unchanged",
+      status:
+        prevHash === null
+          ? isOfflineExport
+            ? "created"
+            : "queued-new"
+          : shouldWrite
+            ? isOfflineExport
+              ? "updated"
+              : changed
+                ? "queued"
+                : "forced"
+            : "unchanged",
     })
   }
-  return { destDir, report }
+
+  let syncResult = null
+  if (!isOfflineExport) {
+    const mcp = await syncMediaViaAnkiMcp({
+      files: toUpload,
+      shouldSync: syncWeb,
+      config: mcpConfig || resolveAnkiMcpConfig(),
+      connectClient,
+    })
+    syncResult = mcp.syncResult
+    const storedNames = new Set(mcp.stored.map((s) => s.mediaFile))
+    for (const r of report) {
+      if (storedNames.has(r.mediaFile)) {
+        r.status =
+          r.status === "queued-new" ? "created" : r.status === "forced" ? "re-stored" : "updated"
+      }
+    }
+  }
+
+  return { destDir, mode: isOfflineExport ? "offline" : "ankimcp", report, syncResult }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2)
   const skipBuild = argv.includes("--skip-build")
   const noStrict = argv.includes("--no-strict")
+  const force = argv.includes("--force")
+  const noSync = argv.includes("--no-sync")
   const getOpt = (flag) => {
     const i = argv.indexOf(flag)
     return i >= 0 && argv[i + 1] ? argv[i + 1] : null
@@ -225,22 +458,38 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         .map((s) => s.trim())
         .filter(Boolean)
     : null
-  const outDir = getOpt("--out-dir") || getOpt("--media-dir")
+  const outDir = getOpt("--out-dir")
+  const mediaDir = getOpt("--media-dir")
   const scale = Number(getOpt("--scale") || 1.5)
   const quality = Number(getOpt("--quality") || 86)
 
-  const { destDir, report } = await syncAnkiMaps({
+  const { destDir, mode, report, syncResult } = await syncAnkiMaps({
     only,
     skipBuild,
     outDir,
+    mediaDir,
+    force,
+    syncWeb: !noSync,
     scale,
     quality,
     strict: !noStrict,
   })
-  console.log(`\nsync-anki-maps -> ${destDir}`)
+  console.log(`\nsync-anki-maps (${mode}) -> ${destDir}`)
   for (const r of report) {
     console.log(
       `  [${r.status.padEnd(9)}] ${r.mediaFile.padEnd(28)} ${r.width}x${r.height} portraits=${r.portraits} ${r.kb}KB sha256:${r.sha12}`,
+    )
+  }
+  if (mode === "offline") {
+    console.log("  offline export only; Anki collection.media.db2 and AnkiWeb were not touched.")
+  } else if (syncResult) {
+    console.log(`  AnkiWeb sync: ${syncResult.status} (${syncResult.outcome}, media_error=null)`)
+  } else {
+    console.log("  AnkiWeb sync skipped (--no-sync); run Sync in Anki to push to mobile.")
+  }
+  if (mode === "ankimcp" && report.some((r) => r.status === "unchanged")) {
+    console.log(
+      "  note: unchanged files matched disk bytes; pass --force to re-store them in Anki's media DB.",
     )
   }
 }
