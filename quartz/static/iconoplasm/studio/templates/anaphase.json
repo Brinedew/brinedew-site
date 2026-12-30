@@ -76,6 +76,7 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Diffusible brake",
+      "step": 5,
       "x": 26,
       "y": 382,
       "width": 586,

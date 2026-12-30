@@ -90,6 +90,7 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Entry primers",
+      "step": 3,
       "x": 544,
       "y": 330,
       "width": 488,

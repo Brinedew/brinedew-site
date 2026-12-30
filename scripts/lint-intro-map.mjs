@@ -294,7 +294,9 @@ export function findPrematureZoneReveals(md, zones = []) {
     uniqueZones.push({
       label,
       chapter,
-      re: new RegExp(`\\b${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"),
+      // Case-sensitive match so ordinary lowercase biology terms ("cell death", "recycling", "firing")
+      // do not false-positive when they are not being invoked as a named territory module.
+      re: new RegExp(`\\b${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`),
     })
   }
 
