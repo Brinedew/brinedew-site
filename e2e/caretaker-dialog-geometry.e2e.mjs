@@ -192,7 +192,7 @@ function measure() {
     bodyContentWidth,
     tagPaneFill: bodyContentWidth && paneRect ? paneRect.width / bodyContentWidth : 0,
     tagCategories: tagScroll ? tagScroll.querySelectorAll(".icono-caretaker-tag-row").length : 0,
-    tagScrollOverflowX: tagScroll ? tagScroll.scrollWidth - tagScroll.clientWidth : 0,
+    tagListSidewaysOverflow: tagScroll ? tagScroll.scrollWidth - tagScroll.clientWidth : 0,
     tagScrollOverflowY: tagScroll ? tagScroll.scrollHeight - tagScroll.clientHeight : 0,
     tagScrollInsideBody: tagScroll && bodyRect ? scrollRect.bottom <= bodyRect.bottom + 1 : false,
     titleCloseOverlap:
@@ -429,8 +429,8 @@ test("the caretaker dialog fits, uses the UI fonts and never clips its buttons",
         )
         assert.equal(m.tagCategories, 12, `${where}: all 12 tag categories render`)
         assert.ok(
-          m.tagScrollOverflowX <= 1,
-          `${where}: the tag list overflows sideways by ${m.tagScrollOverflowX}px`,
+          m.tagListSidewaysOverflow <= 1,
+          `${where}: the tag list overflows sideways by ${m.tagListSidewaysOverflow}px`,
         )
         if (name === "desktop") {
           // Desktop uses the fixed frame with the tag list scrolling inside the
