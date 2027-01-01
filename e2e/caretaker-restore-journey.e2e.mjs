@@ -206,6 +206,11 @@ test("after a bad handover, the previous caretaker's Tags are one row away and c
     // One move: select Ada's last version, edit from it, let autosave run.
     await page.click('[data-icono-caretaker-version="ada_2"]')
     await page.click("[data-icono-caretaker-fork]")
+    await page.waitForFunction(
+      (expected) => document.querySelector("[data-icono-caretaker-tags]")?.value === expected,
+      ADA_TAGS,
+      { timeout: 10_000 },
+    )
     assert.equal(await page.locator("[data-icono-caretaker-tags]").inputValue(), ADA_TAGS)
     assert.equal(await page.locator("[data-icono-caretaker-prose]").count(), 0)
     await page.waitForFunction(
@@ -261,6 +266,11 @@ test("a caretaker restores an older look's Tags and the newer one stays in Histo
     await page.click('[data-icono-caretaker-version="revision_1"]')
     await page.screenshot({ path: path.join(OUT, "caretaker-restore-1-history.png") })
     await page.click("[data-icono-caretaker-fork]")
+    await page.waitForFunction(
+      (expected) => document.querySelector("[data-icono-caretaker-tags]")?.value === expected,
+      OLD_TAGS,
+      { timeout: 10_000 },
+    )
     const editor = page.locator("[data-icono-caretaker-tags]")
     assert.equal(await editor.inputValue(), OLD_TAGS, "1: the old Tags are in the editor")
 
