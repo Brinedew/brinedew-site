@@ -33,22 +33,22 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
 }
 
-function revision(number, body) {
+function revision(number) {
   return {
     manifestation_revision_id: `revision_${number}`,
     revision_number: number,
     event_sequence: number,
     created_at: `2026-09-0${number}T10:00:00.000Z`,
     lifecycle: "active",
-    body_available: true,
-    body,
+    fields: { archetype: [`tag of version ${number}`] },
+    derivative: { manifestation_derivative_id: `revision_${number}`, body_available: true },
   }
 }
 
 function dossier(revisionCount, candidateSources) {
   const revisions = []
   for (let number = revisionCount; number >= 1; number -= 1) {
-    revisions.push(revision(number, `Prose of version ${number}`))
+    revisions.push(revision(number))
   }
   return {
     gene: { gene_id: "gene_sox11", symbol: "SOX11" },
@@ -155,7 +155,7 @@ test("a viewer who is not a caretaker gets no links", () => {
   assert.equal(gene.querySelectorAll("[data-icono-candidate-source]").length, 0)
 })
 
-test("clicking the link opens History on that exact version, with its own prose", async () => {
+test("clicking the link opens History on that exact version and its Tags", async () => {
   const document = page()
   const host = document.getElementById("host")
   const gene = document.getElementById("gene")
@@ -192,10 +192,9 @@ test("clicking the link opens History on that exact version, with its own prose"
       .getAttribute("data-icono-caretaker-version"),
     "revision_1",
   )
-  assert.match(
-    host.querySelector("[data-icono-caretaker-preview]").textContent,
-    /Version 1[\s\S]*Prose of version 1/,
-  )
+  const preview = host.querySelector("[data-icono-caretaker-preview]").textContent
+  assert.match(preview, /Version 1/)
+  assert.equal(preview.includes("Prose of version"), false, "prose never shows in History")
 })
 
 test("a version on an older History page is loaded before it is shown", async () => {

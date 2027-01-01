@@ -116,7 +116,6 @@ test("B-1037 every daily limit is a number only in the one budget policy", () =>
   // states its cost against the policy's free-plan numbers in its own comment.
   const productRules = new Map([
     ["workers/iconoplasm/votes/vote-guards.js", "VOTE_PERSON_DAILY_LIMIT"],
-    ["workers/iconoplasm/caretaker/taggerizer.js", "TAGGERIZER_DAILY_LIMIT"],
   ])
   const named =
     /(?:\b(?:const|let|var)\s+|\$)([A-Za-z_]\w*)\s*=\s*(?:Object\.freeze\(\s*)?\(?\s*[1-9]/g

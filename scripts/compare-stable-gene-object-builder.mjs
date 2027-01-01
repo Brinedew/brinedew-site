@@ -61,10 +61,6 @@ export function inputsFromGeneObject(geneObject) {
   const supervoted = (geneObject.portrait_candidates || []).find(
     (candidate) => candidate.caretaker_supervote,
   )
-  const manifestation = geneObject.canonical_manifestation
-    ? { ...geneObject.canonical_manifestation }
-    : (geneObject.canonical_manifestation ?? null)
-  if (manifestation) delete manifestation.accepted_tags_derivative
   return {
     content: {
       symbol: geneObject.symbol,
@@ -91,7 +87,6 @@ export function inputsFromGeneObject(geneObject) {
         : null,
       pin: null,
       previous_winner: geneObject.portrait?.asset_sha256 || null,
-      manifestation,
       caretaker: geneObject.caretaker ?? null,
       vote_version: geneObject.vote_version ?? null,
     },
@@ -129,8 +124,9 @@ export function compareGeneObject(geneObject) {
   // read". Leaked private tags are dropped on purpose (B-859).
   if (!("vote_version" in expected)) expected.vote_version = null
   if (!("caretaker" in expected)) expected.caretaker = null
-  if (expected.canonical_manifestation)
-    delete expected.canonical_manifestation.accepted_tags_derivative
+  // B-1397: gene objects no longer carry prose; published objects that predate
+  // the cutover still do until their gene is rebuilt.
+  delete expected.canonical_manifestation
   return {
     symbol: geneObject.symbol,
     winner_matches: (elected.portrait?.asset_sha256 || null) === liveWinner,

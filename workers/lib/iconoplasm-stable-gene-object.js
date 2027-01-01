@@ -249,22 +249,6 @@ function winnerPortrait(candidate) {
   }
 }
 
-// The gene's text as readers may see it (workers/lib/iconoplasm-gene-text.js):
-// an allowlist, so the Tags the caretaker panel promises to keep private (B-859)
-// can't reach the gene object whatever the fact reader hands over. The text itself only
-// when readers are meant to see it.
-function publicManifestation(record) {
-  if (!record || typeof record !== "object") return null
-  const visible = record.public_page_visible === true
-  return {
-    gene_id: record.gene_id ?? null,
-    manifestation_revision_id: record.manifestation_revision_id ?? null,
-    body_sha256: record.body_sha256 ?? null,
-    public_page_visible: visible,
-    prose: visible ? (record.prose ?? null) : null,
-  }
-}
-
 // The gene's caretaker as the gene page's toolbar shows them, the same three
 // fields the /caretakers directory publishes: Discord name, Discord's own
 // picture address (no Worker request per face) and the day they started.
@@ -308,7 +292,6 @@ function activeSupervote(facts) {
  *            supervote: { asset_sha256, direction } | null,
  *            pin: asset_sha256 | null,
  *            previous_winner: asset_sha256 readers see now | null,
- *            manifestation: public text record | null,
  *            caretaker: { username, avatar_url, since } | null,
  *            vote_version: integer | null }
  */
@@ -354,7 +337,6 @@ export function buildStableGeneObject(
     portrait: winnerPortrait(pool.find((candidate) => candidate.is_current) || null),
     portrait_candidates: pool,
     candidate_count: pool.length,
-    canonical_manifestation: publicManifestation(facts?.manifestation),
     caretaker: publicCaretaker(facts?.caretaker),
     resolved_from: "published_card_catalog_bulk",
     stable_object_version: STABLE_GENE_OBJECT_VERSION,

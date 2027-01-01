@@ -112,23 +112,23 @@ test("a gene with no portrait yet gets the missing-portrait gene object", () => 
   assert.equal(geneObject.full_name, "MFNG O-fucosylpeptide 3-beta-N-acetylglucosaminyltransferase")
 })
 
-test("private text fields and hidden prose never reach the gene object", () => {
+test("private tags and prose never reach the gene object (B-859, B-1397)", () => {
   const { content, facts } = inputsFromGeneObject(fixture("WEE1"))
-  const manifestation = {
-    ...fixture("WEE1").canonical_manifestation,
-    accepted_tags_derivative: { tags_text: "checkpoint_guardian" },
-    prose: "Hidden draft",
-    public_page_visible: false,
-  }
-  const hidden = buildStableGeneObject(content, { ...facts, manifestation }, { now: at })
-  assert.doesNotMatch(JSON.stringify(hidden), /checkpoint_guardian|Hidden draft/)
-  const shown = buildStableGeneObject(
+  const geneObject = buildStableGeneObject(
     content,
-    { ...facts, manifestation: { ...manifestation, public_page_visible: true } },
+    {
+      ...facts,
+      manifestation: {
+        ...fixture("WEE1").canonical_manifestation,
+        accepted_tags_derivative: { tags_text: "checkpoint_guardian" },
+        prose: "Hidden draft",
+        public_page_visible: true,
+      },
+    },
     { now: at },
   )
-  assert.equal(shown.canonical_manifestation.prose, "Hidden draft")
-  assert.doesNotMatch(JSON.stringify(shown), /checkpoint_guardian/)
+  assert.equal("canonical_manifestation" in geneObject, false)
+  assert.doesNotMatch(JSON.stringify(geneObject), /checkpoint_guardian|Hidden draft/)
 })
 
 test("a missing number stays missing instead of becoming 0", () => {

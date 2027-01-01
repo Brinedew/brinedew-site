@@ -113,7 +113,6 @@ import { createIconoplasmGenerationExecutorHandler } from "./iconoplasm-generati
 import { claimValidatedGenerationRequests } from "./iconoplasm-generation-claim.js"
 import { noteRequestRoute } from "./lib/the-only-request-record.js"
 import { noteReportedError } from "./lib/the-only-error-reporter.js"
-import { readPublicGeneText } from "./lib/iconoplasm-gene-text.js"
 import {
   CARETAKER_SUPERVOTES_SQL,
   caretakerSupervoteOfGeneSql,
@@ -10967,7 +10966,6 @@ function publicSchemaDoc() {
         "primary_tissue",
         "popularity_score",
         "essence",
-        "canonical_manifestation",
         "portrait",
         "portrait_candidates",
         "media",
@@ -14905,12 +14903,6 @@ const GENE_OBJECT_ESSENCE_COLUMNS = [
   "family_feature",
 ]
 
-// B-1065: the gene's text from the plain table, one D1 read; a factory prose
-// readers see is read from Bunny (B-1156).
-async function readPublicManifestationFact(env, symbol) {
-  return readPublicGeneText(env, env.ICONOPLASM_DB, symbol)
-}
-
 function geneObjectPortraitContent(row) {
   return {
     asset_sha256: normalizeSha256(row.asset_sha256 || ""),
@@ -14951,7 +14943,7 @@ async function readGeneCaretakerFact(env, role) {
   }
 }
 
-async function readGeneObjectInputs(env, symbol, { readManifestation } = {}) {
+async function readGeneObjectInputs(env, symbol) {
   const db = env?.ICONOPLASM_DB
   if (!db) throw new Error("ICONOPLASM_DB binding missing")
   const [catalog, essence, portraits, votes, caretaker, state, version] = await db.batch([
@@ -15029,7 +15021,6 @@ async function readGeneObjectInputs(env, symbol, { readManifestation } = {}) {
       pin: Number(stateRow?.admin_override || 0) > 0 ? currentAsset : null,
       previous_winner: currentAsset,
       vote_version: Math.max(0, Number(version?.results?.[0]?.version || 0) || 0),
-      manifestation: await (readManifestation || readPublicManifestationFact)(env, symbol),
       caretaker: await readGeneCaretakerFact(env, supervoteRow),
     },
   }
@@ -15067,7 +15058,7 @@ const STABLE_GENE_OBJECT_MAX_PASSES = 3
 export async function publishIconoplasmGeneStableObject(
   env,
   symbolValue,
-  { portraitAssetSha256 = null, objects = null, readManifestation = null } = {},
+  { portraitAssetSha256 = null, objects = null } = {},
 ) {
   const symbol = normalizeSymbol(symbolValue)
   if (!symbol) throw new Error("A symbol is required to publish a gene")
@@ -15078,7 +15069,7 @@ export async function publishIconoplasmGeneStableObject(
   let geneObject
   let stable
   for (let pass = 1; ; pass += 1) {
-    const inputs = await readGeneObjectInputs(env, symbol, { readManifestation })
+    const inputs = await readGeneObjectInputs(env, symbol)
     if (!inputs) return await withdrawIconoplasmGeneStableObject(db, store, symbol)
     const { content, facts } = inputs
     if (selected) facts.pin = selected
@@ -16136,8 +16127,8 @@ async function handlePublicMedia(request, env, symbol) {
 // no delta chain, no D1 lookup of the published gene object. The result keeps the
 // {kind, version, payload} shape the handlers already consume:
 //   available   -> payload is the projected gene record (symbol, portrait,
-//                  canonical_manifestation, blot when the publisher recorded
-//                  one, ...) and version is the object's published_at.
+//                  blot when the publisher recorded one, ...) and version is
+//                  the object's published_at.
 //   missing     -> Bunny has no object for the symbol (404).
 //   unavailable -> storage failed, the body was unparsable, or the object
 //                  names another symbol; callers answer 503 no-store.

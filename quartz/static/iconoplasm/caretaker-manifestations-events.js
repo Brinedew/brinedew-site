@@ -1,10 +1,11 @@
-import { revisionById } from "./caretaker-manifestations-model.js?v=33b4aba39043ff4f"
-import { historyPreviewMarkup } from "./caretaker-manifestations-view.js?v=4ba4eb7d3c6897ed"
+import { revisionById } from "./caretaker-manifestations-model.js?v=3ff9ba0138db8b20"
+import { historyPreviewMarkup } from "./caretaker-manifestations-view.js?v=9bc977916ff2bc4b"
 
 export function createCaretakerManifestationEventWiring({
   clearDraft,
   confirmAction,
   escapeHtml,
+  forkFromRevision,
   loadOlderHistory,
   mounted,
   mutate,
@@ -13,12 +14,8 @@ export function createCaretakerManifestationEventWiring({
   retrySave,
   scheduleAutosave,
   saveDraft,
-  keepReview,
-  undoReview,
-  taggerize,
   setStatus,
   showBasis,
-  updateCount,
   wiredHosts,
 } = {}) {
   function wire(host) {
@@ -40,17 +37,11 @@ export function createCaretakerManifestationEventWiring({
         }
         return
       }
-      const prose = event.target.closest?.("[data-icono-caretaker-prose]")
       const tags = event.target.closest?.("[data-icono-caretaker-tags]")
-      if (!prose && !tags) return
+      if (!tags) return
       const form = event.target.closest("[data-icono-caretaker-editor]")
-      const proseControl = form?.querySelector("[data-icono-caretaker-prose]")
       const tagsControl = form?.querySelector("[data-icono-caretaker-tags]")
-      if (proseControl) updateCount(proseControl)
-      saveDraft(state, {
-        prose: String(proseControl?.value || ""),
-        tags: String(tagsControl?.value || ""),
-      })
+      saveDraft(state, { tags: String(tagsControl?.value || "") })
       scheduleAutosave(state)
     })
     host.addEventListener("click", function (event) {
@@ -60,19 +51,6 @@ export function createCaretakerManifestationEventWiring({
       if (!target) return
       if (target.hasAttribute("data-icono-caretaker-retry-save")) {
         void retrySave(state)
-        return
-      }
-      const direction = target.getAttribute("data-icono-caretaker-taggerize")
-      if (direction) {
-        void taggerize(state, direction)
-        return
-      }
-      if (target.hasAttribute("data-icono-caretaker-review-keep")) {
-        keepReview(state)
-        return
-      }
-      if (target.hasAttribute("data-icono-caretaker-review-undo")) {
-        undoReview(state)
         return
       }
       if (target.hasAttribute("data-icono-caretaker-retry-tags")) {
@@ -108,20 +86,7 @@ export function createCaretakerManifestationEventWiring({
       }
       const forkRevisionId = target.getAttribute("data-icono-caretaker-fork")
       if (forkRevisionId) {
-        const selected = revisionById(state.dossier, forkRevisionId)
-        const textarea = state.host.querySelector("[data-icono-caretaker-prose]")
-        if (!selected || !textarea) return
-        state.basedOnRevisionId = forkRevisionId
-        state.host.querySelector('[data-icono-caretaker-tab="manifestation"]')?.click()
-        textarea.value = String(selected.revision.body || "")
-        saveDraft(state, {
-          prose: textarea.value,
-          tags: String(state.host.querySelector("[data-icono-caretaker-tags]")?.value || ""),
-        })
-        updateCount(textarea)
-        showBasis(state)
-        textarea.focus()
-        scheduleAutosave(state)
+        void forkFromRevision(state, forkRevisionId)
         return
       }
       if (target.hasAttribute("data-icono-caretaker-history-more")) {
@@ -178,39 +143,9 @@ export function createCaretakerManifestationEventWiring({
             expected_head_version: state.dossier.head.head_version,
             expected_canonical_revision_id: state.dossier.head.canonical_revision_id || null,
           },
-          {
-            success: "Caretaker role ended.",
-            refreshPublic: true,
-          },
+          { success: "Caretaker role ended." },
         ).catch(function () {})
       }
-    })
-    host.addEventListener("change", function (event) {
-      const state = mounted.get(host)
-      const control = event.target.closest?.("[data-icono-caretaker-visibility]")
-      if (!state || !control) return
-      // B-1106: the text the gene uses now, whoever wrote it.
-      const currentId = state.dossier.head?.manifestation_id
-      if (!currentId) return
-      const current = (state.dossier.manifestations || []).find(
-        (item) => item.manifestation_id === currentId,
-      )
-      void mutate(
-        state,
-        `/manifestations/${encodeURIComponent(currentId)}/page-visibility`,
-        {
-          visible: control.checked,
-          expected_assignment_version: Number(state.dossier.assignment?.assignment_version || 0),
-          expected_manifestation_version: Number(current?.row_version || 0),
-          expected_gene_revision: Number(state.dossier.head.gene_revision || 0),
-        },
-        {
-          success: control.checked
-            ? "Manifestation text is visible on the gene page."
-            : "Manifestation text is hidden from the gene page.",
-          refreshPublic: true,
-        },
-      ).catch(function () {})
     })
   }
   return wire

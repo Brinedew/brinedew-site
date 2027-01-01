@@ -5,7 +5,7 @@
 //
 // Each gene is settled by comparing its state at the start and the end of the
 // day, never by replaying every event: a caretaker who hops genes all day shows
-// once, on the gene held at midnight; autosaved lore is one change; a portrait
+// once, on the gene held at midnight; a portrait
 // that wins and loses again the same day is no update.
 //
 // Cost: two id seeks per event table (about 20 one-row reads each), then only
@@ -190,27 +190,6 @@ async function newCaretakers(db, day, end) {
   })
 }
 
-// Lore readers can see at the end of the day that changed during it: the
-// caretaker version the gene uses, shown on the gene page, written that day.
-async function newLore(db, day, end) {
-  return rows(
-    await db
-      .prepare(
-        `SELECT v.gene_symbol, v.account_id, v.text, v.created_at
-           FROM icono_caretaker_text_versions v
-           JOIN icono_gene_texts t ON t.gene_symbol = v.gene_symbol AND t.chosen_caretaker_version_id = v.version_id
-          WHERE v.created_at >= ? AND v.created_at < ? AND v.readers_see = 1 AND v.withdrawn_at IS NULL
-          ORDER BY v.created_at DESC`,
-      )
-      .bind(day, end)
-      .all(),
-  ).map((row) => ({
-    symbol: row.gene_symbol,
-    account_id: row.account_id,
-    text: firstParagraph(row.text, 700),
-  }))
-}
-
 async function newComments(db, day) {
   const range = await dayIdRange(db, "icono_gene_comments", day)
   return rows(
@@ -242,16 +221,15 @@ export async function readDailyDigest({ iconoplasmDb, accountDb, day }) {
       .bind(range.from, range.to)
       .all(),
   )
-  const [updates, candidates, caretakers, lore, comments] = await Promise.all([
+  const [updates, candidates, caretakers, comments] = await Promise.all([
     canonicalUpdates(iconoplasmDb, events),
     newCandidates(iconoplasmDb, range),
     newCaretakers(iconoplasmDb, day, end),
-    newLore(iconoplasmDb, day, end),
     newComments(iconoplasmDb, day),
   ])
   const profiles = await readAccountProfiles(
     accountDb,
-    [...caretakers, ...lore].map((x) => x.account_id),
+    caretakers.map((x) => x.account_id),
   )
   const person = (accountId) => {
     const profile = profiles.get(accountId)
@@ -261,7 +239,6 @@ export async function readDailyDigest({ iconoplasmDb, accountDb, day }) {
     day,
     updates,
     caretakers: caretakers.map(({ account_id, ...c }) => ({ ...c, ...person(account_id) })),
-    lore: lore.map(({ account_id, ...l }) => ({ ...l, ...person(account_id) })),
     comments,
     candidates,
   }

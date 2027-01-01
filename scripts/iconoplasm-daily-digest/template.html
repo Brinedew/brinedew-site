@@ -205,30 +205,6 @@
         flex: 0 0 auto;
       }
 
-      /* Lore */
-      .entry {
-        display: grid;
-        grid-template-columns: var(--blot, 200px) 1fr;
-        gap: 20px;
-        padding: 16px 0;
-        border-bottom: 1px solid var(--rule);
-      }
-      .entry:last-child {
-        border-bottom: 0;
-      }
-      .entry .line {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .entry .line .sym {
-        margin-right: auto;
-      }
-      .entry p {
-        font: 400 var(--t, 21px)/1.45 "Special Elite";
-      }
-
       /* New candidates. Every gene is a group on one shared grid, so every
          portrait is the same size. A group takes as many columns as it shows
          portraits; when it holds more than it shows, its last spot is a deck. */
@@ -366,42 +342,6 @@
                 .join("") +
               `</div>` +
               more(rest, "new caretakers")
-            )
-          },
-        },
-        {
-          key: "lore",
-          items: d.lore,
-          title: "Lore",
-          levels: [
-            { max: 6, blot: 200, lines: 8, t: 21 },
-            { max: 20, blot: 120, lines: 4, t: 19 },
-            { max: 60, blot: 72, lines: 2, t: 17 },
-            { max: 150, mode: "chips", cols: 8 },
-          ],
-          render(l, items, rest) {
-            if (l.mode === "chips")
-              return (
-                `<div class="grid" style="--cols:${l.cols};--gap:14px">` +
-                items
-                  .map(
-                    (e) =>
-                      `<div class="single"><img class="frame" src="${blot(e.symbol)}">` +
-                      `<b style="display:flex;gap:5px;align-items:center"><img class="avatar" style="--a:18px" src="${e.who.avatar}">${e.symbol}</b></div>`,
-                  )
-                  .join("") +
-                `</div>` +
-                more(rest, "genes with new lore")
-              )
-            return (
-              items
-                .map(
-                  (e) =>
-                    `<div class="entry" style="--blot:${l.blot}px"><img class="frame" src="${blot(e.symbol)}"><div>` +
-                    `<div class="line"><span class="sym" style="--s:${l.blot > 150 ? 28 : 22}px">${e.symbol}</span><img class="avatar" style="--a:${l.blot > 150 ? 34 : 26}px" src="${e.who.avatar}"><span class="who" style="--w:${l.blot > 150 ? 18 : 15}px">${esc(e.who.name)}</span></div>` +
-                    `<p class="clamp" style="--lines:${l.lines};--t:${l.t}px">${esc(e.text)}</p></div></div>`,
-                )
-                .join("") + more(rest, "genes with new lore")
             )
           },
         },
@@ -544,8 +484,7 @@
       window.replaceBrokenAvatars = () => {
         for (const img of document.querySelectorAll("img.avatar")) {
           if (img.naturalWidth) continue
-          const who =
-            img.closest(".row, .chip, .entry, .single")?.querySelector(".who")?.textContent || "?"
+          const who = img.closest(".row, .chip, .single")?.querySelector(".who")?.textContent || "?"
           const el = document.createElement("span")
           el.className = "initial"
           el.style.cssText = `${img.getAttribute("style") || ""};width:var(--a,40px);height:var(--a,40px)`

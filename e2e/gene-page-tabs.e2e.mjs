@@ -1,51 +1,38 @@
-// B-1101: a gene's sections sit under the lead card as tabs. Overview is the
+// B-1397: a gene's sections sit under the lead card as tabs. Overview is the
 // page as it was, each section cut to a slice that leads into its own tab
-// (owner, 2026-10-17: "A compressed slice from other tabs"); Lore, Comments and
-// Candidates each show one section whole. TP53 is the heaviest real case: 71
-// candidates and 2,150 characters of text.
+// (owner, 2026-10-17: "A compressed slice from other tabs"); Comments and
+// Candidates each show one section whole. The Vignette (prose) tab is gone: the
+// page carries tags and portraits, no prose. TP53 is the heaviest real case:
+// 71 candidates and 5 comments.
 //
 // Ways this can fail, written before the check:
 // 1. The tabs never render, so the page stacks every section at full length.
 // 2. Overview is not the default, or loses a section's slice.
-// 3. Lore is not cut in Overview, or Read more is missing or opens nothing.
+// 3. A Vignette tab or prose section still renders, even from an old gene object
+//    that still carries canonical_manifestation.
 // 4. Overview shows every comment instead of the newest three, See all is
 //    missing, or the Comments tab has no count.
-// 5. A tab with nothing behind it shows: a Lore tab on a gene whose lore
-//    readers can't see.
-// 6. The Candidates tab keeps the carousel (Embla's transform on the track)
+// 5. The Candidates tab keeps the carousel (Embla's transform on the track)
 //    instead of a grid, or its tiles are too narrow for their footers.
-// 7. Back in Overview the strip doesn't come back as a carousel.
-// 8. The address caretaker notifications use (#gene-comments) doesn't open
+// 6. Back in Overview the strip doesn't come back as a carousel.
+// 7. The address caretaker notifications use (#gene-comments) doesn't open
 //    Comments, or leaves it off screen while the lead card fills in.
-// 9. Left and Right on a tab don't move between tabs.
-// 10. The tab row or the grid scrolls the page sideways on a phone.
+// 8. Left and Right on a tab don't move between tabs.
+// 9. The tab row or the grid scrolls the page sideways on a phone.
 //
 // What is real: the built site, TP53's published payload and candidates, Embla,
-// Chrome. Mocked: the signed-in /api/* answers, five comments, and TP53's text
-// marked public (readers can't see it in production yet), added to the
-// published payload as it loads. Screenshots land in artifacts/e2e.
+// Chrome. Mocked: the signed-in /api/* answers and five comments. Screenshots
+// land in artifacts/e2e.
 // E2E scope: quartz shared/ content/apps/ scripts/prepare-iconoplasm-edge-assets.mjs !quartz/static/geneguessr/ !quartz/static/iconoplasm/admin !quartz/static/iconoplasm/caretaker-admin !workers/iconoplasm-admin !workers/iconoplasm-caretaker-admin
 import assert from "node:assert/strict"
 import { mkdirSync } from "node:fs"
 import path from "node:path"
 import test from "node:test"
 
-import {
-  HOST,
-  OUT,
-  VIEWPORTS,
-  fulfillWithoutLore,
-  launchChrome,
-  routeProduction,
-  startSite,
-} from "./harness.mjs"
+import { HOST, OUT, VIEWPORTS, launchChrome, routeProduction, startSite } from "./harness.mjs"
 
 const SYMBOL = "TP53"
 const TABS = "[data-icono-gene-tabs]"
-const LORE =
-  "A regal sovereign and final arbiter sits in heavy deliberation, weighing every damaged cell that comes before her. ".repeat(
-    12,
-  )
 const COMMENTS = Array.from({ length: 5 }, (_, i) => ({
   id: i + 1,
   username: `reader${i + 1}`,
@@ -53,36 +40,9 @@ const COMMENTS = Array.from({ length: 5 }, (_, i) => ({
   created_at: new Date(Date.UTC(2026, 9, 17 - i)).toISOString(),
 }))
 
-// Runs in the page before any script: TP53's text arrives marked public.
-function publishLore(lore) {
-  let reader
-  Object.defineProperty(window, "IconoplasmPublicationReader", {
-    configurable: true,
-    get() {
-      return reader
-    },
-    set(value) {
-      const gene = value.gene.bind(value)
-      value.gene = (key, options) =>
-        gene(key, options).then((payload) => {
-          if (payload && payload.symbol === "TP53") {
-            payload.canonical_manifestation = {
-              ...payload.canonical_manifestation,
-              public_page_visible: true,
-              prose: lore,
-            }
-          }
-          return payload
-        })
-      reader = value
-    },
-  })
-}
-
 function readTabs() {
   const tabs = document.querySelector("[data-icono-gene-tabs]")
   const shown = (el) => !!el && el.checkVisibility()
-  const body = tabs.querySelector(".icono-public-manifestation__body")
   const grid = tabs.querySelector("[data-icono-candidate-strip] .icono-candidate-grid")
   const list = tabs.querySelector("[data-icono-gene-tablist]")
   const footers = [...tabs.querySelectorAll(".icono-candidate-footer")].filter(shown)
@@ -101,7 +61,7 @@ function readTabs() {
     links: [...tabs.querySelectorAll("[data-icono-gene-more]")]
       .filter(shown)
       .map((link) => link.getAttribute("data-icono-gene-more")),
-    loreClipped: body ? body.scrollHeight > body.clientHeight + 1 : null,
+    proseSections: tabs.querySelectorAll(".icono-public-manifestation").length,
     commentsShown: [...tabs.querySelectorAll(".icono-suggest-item")].filter(shown).length,
     stripReady: tabs
       .querySelector("[data-icono-candidate-strip]")
@@ -115,7 +75,7 @@ function readTabs() {
   }
 }
 
-test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", async (t) => {
+test("gene page tabs: Overview slices lead into Comments and Candidates, with no Vignette tab (B-1397)", async (t) => {
   const browser = await launchChrome(t)
   if (!browser) return
   const { server, origin } = await startSite()
@@ -128,7 +88,6 @@ test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", 
           ? { comments: COMMENTS }
           : undefined,
       )
-      await context.addInitScript(publishLore, LORE)
       const page = await context.newPage()
       const state = () => page.evaluate(readTabs)
       const open = async (selector) => {
@@ -148,19 +107,19 @@ test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", 
       const overview = await state()
       assert.deepEqual(
         overview.tabs.map((tab) => tab.id),
-        ["overview", "lore", "comments", "candidates"],
+        ["overview", "comments", "candidates"],
         `${name}: tabs`,
       )
       assert.equal(overview.selected, "overview", `${name}: Overview opens first`)
-      assert.deepEqual(overview.parts, ["lore", "comments", "candidates"], `${name}: slices`)
-      // 3, 4: each slice is cut and says so.
-      assert.equal(overview.loreClipped, true, `${name}: lore is cut in Overview`)
+      assert.deepEqual(overview.parts, ["comments", "candidates"], `${name}: slices`)
+      assert.equal(overview.proseSections, 0, `${name}: no prose section`)
+      // 4: the comments slice is cut and says so.
       assert.equal(overview.commentsShown, 3, `${name}: the newest three comments`)
       // The strip holds every candidate, so it gets no "See all" under it.
-      assert.deepEqual(overview.links, ["lore", "comments"], `${name}: slice links`)
+      assert.deepEqual(overview.links, ["comments"], `${name}: slice links`)
       assert.equal(overview.tabs.find((tab) => tab.id === "comments").count, "5")
       assert.equal(overview.tabs.find((tab) => tab.id === "candidates").count, "71")
-      // 10
+      // 9
       assert.ok(
         overview.tablistSpill <= 0,
         `${name}: tab row fits (${overview.tablistSpill} px over)`,
@@ -168,20 +127,12 @@ test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", 
       assert.ok(overview.pageSpill <= 0, `${name}: no sideways page scroll`)
       await page.screenshot({ path: path.join(OUT, `gene-tabs-overview-${name}.png`) })
 
-      // 3: Read more opens the whole lore.
-      const lore = await open('[data-icono-gene-more="lore"]')
-      assert.equal(lore.selected, "lore", `${name}: Read more opens Lore`)
-      assert.equal(lore.hash, "#lore")
-      assert.deepEqual(lore.parts, ["lore"])
-      assert.equal(lore.loreClipped, false, `${name}: the Lore tab shows all of it`)
-      assert.ok(lore.tablistTop >= 0, `${name}: the tab row is on screen after Read more`)
-
       // 4: the Comments tab shows every comment.
       const comments = await open('[data-icono-gene-tab="comments"]')
       assert.equal(comments.commentsShown, 5, `${name}: every comment in its tab`)
       assert.deepEqual(comments.links, [], `${name}: no slice links outside Overview`)
 
-      // 6: the Candidates tab is a grid, with room for every footer.
+      // 5: the Candidates tab is a grid, with room for every footer.
       const candidates = await open('[data-icono-gene-tab="candidates"]')
       assert.equal(candidates.gridDisplay, "grid", `${name}: Candidates is a grid`)
       assert.equal(candidates.stripReady, false, `${name}: Embla stands down`)
@@ -190,7 +141,7 @@ test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", 
       assert.ok(candidates.pageSpill <= 0, `${name}: the grid stays inside the page`)
       await page.screenshot({ path: path.join(OUT, `gene-tabs-candidates-${name}.png`) })
 
-      // 7: back in Overview the strip is a carousel again.
+      // 6: back in Overview the strip is a carousel again.
       await page.click('[data-icono-gene-tab="overview"]')
       await page.waitForSelector(`${TABS} [data-icono-candidate-strip].is-strip-ready`, {
         timeout: 10_000,
@@ -199,17 +150,17 @@ test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", 
       assert.equal(back.hash, "", `${name}: Overview has no address of its own`)
       assert.equal(back.gridDisplay, "flex", `${name}: the strip is a row again`)
 
-      // 9: Left and Right move between tabs and open them.
+      // 8: Left and Right move between tabs and open them.
       await page.focus('[data-icono-gene-tab="overview"]')
       await page.keyboard.press("ArrowRight")
       const right = await state()
-      assert.equal(right.selected, "lore")
-      assert.equal(right.focused, "lore")
+      assert.equal(right.selected, "comments")
+      assert.equal(right.focused, "comments")
       await page.keyboard.press("ArrowLeft")
       await page.keyboard.press("ArrowLeft")
       assert.equal((await state()).selected, "candidates", `${name}: Left wraps to the last tab`)
 
-      // 8: a notification link opens Comments, on screen.
+      // 7: a notification link opens Comments, on screen.
       // A new query makes this a fresh load, not an in-page jump to a hash.
       await page.goto(`${HOST}/gene/${SYMBOL}?from=notification#gene-comments`)
       await page.waitForSelector(`${TABS} .icono-suggest-item`, { timeout: 30_000 })
@@ -223,19 +174,33 @@ test("gene page tabs: Overview slices lead into Lore, Comments and Candidates", 
       await context.close()
     }
 
-    // 5: TP53 with its lore hidden from readers: no Lore tab.
+    // 3: a cached gene object that still carries old prose renders no Vignette tab.
     const context = await browser.newContext({ viewport: { width: 1280, height: 860 } })
     await routeProduction(context, origin)
-    await context.route(`**/genes/v3/${SYMBOL}.json`, (route) => fulfillWithoutLore(route))
+    await context.route(`**/genes/v3/${SYMBOL}.json`, async (route) => {
+      const response = await route.fetch()
+      const gene = await response.json()
+      gene.canonical_manifestation = {
+        gene_id: "gene_tp53",
+        manifestation_revision_id: "revision_old",
+        body_sha256: "a".repeat(64),
+        public_page_visible: true,
+        prose: "Old prose that readers used to see.",
+      }
+      await route.fulfill({ response, json: gene })
+    })
     const page = await context.newPage()
     await page.goto(`${HOST}/gene/${SYMBOL}`)
     await page.waitForSelector(`${TABS} [data-icono-gene-tab]`, { timeout: 30_000 })
-    const plain = await page.evaluate(readTabs)
+    assert.equal(await page.locator("#lore").count(), 0, "no #lore anchor")
+    const legacy = await page.evaluate(readTabs)
     assert.deepEqual(
-      plain.tabs.map((tab) => tab.id),
+      legacy.tabs.map((tab) => tab.id),
       ["overview", "comments", "candidates"],
-      "no Lore tab while readers can't see the lore",
+      "no Vignette tab, even from an old cached object",
     )
+    assert.equal(legacy.proseSections, 0)
+    assert.equal(await page.getByText("Old prose that readers used to see.").count(), 0)
     await context.close()
   } finally {
     await browser.close()

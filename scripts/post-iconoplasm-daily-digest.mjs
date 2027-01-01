@@ -30,8 +30,8 @@ const TEMPLATE_DIR = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   "iconoplasm-daily-digest",
 )
-// The template's densest level shows at most this many items in a section (lore:
-// 150 chips), so no gene past it needs a name or a blot.
+// The template's densest level shows at most 150 items in a section (the lore
+// grid used to), so no gene past it needs a name or a blot.
 const SHOWN_PER_SECTION = 150
 const MAX_WEBP_HEIGHT = 16_383
 const MAX_WEBP_BYTES = 10_000_000
@@ -121,7 +121,6 @@ export async function digestPage(day, lookUp = lookUpGene) {
   const shown = [
     ...first(day.updates),
     ...first(day.caretakers),
-    ...first(day.lore),
     ...first(day.comments),
     ...first(day.candidates),
   ]
@@ -146,7 +145,6 @@ export async function digestPage(day, lookUp = lookUpGene) {
       to: won(u.symbol, u.to_sha),
     })),
     caretakers: day.caretakers.map((c) => ({ symbol: c.symbol, who: who(c), from: c.from_symbol })),
-    lore: day.lore.map((l) => ({ symbol: l.symbol, who: who(l), text: l.text })),
     comments: day.comments.map((c) => ({ symbol: c.symbol, who: who(c), text: c.text })),
     // A new candidate that became the canonical portrait the same day comes
     // first, so it matches its pair under Canonical portrait updates.
@@ -172,7 +170,6 @@ export function discordText(page) {
   const groups = [
     ["Canonical portrait updates", page.updates.map((u) => u.symbol)],
     ["New caretakers", page.caretakers.map((c) => c.symbol)],
-    ["Lore", page.lore.map((l) => l.symbol)],
     ["Comments", page.comments.map((c) => c.symbol)],
     ["New candidates", page.candidates.map((c) => c.symbol)],
   ]

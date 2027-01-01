@@ -1,10 +1,7 @@
 import {
-  MAX_PROSE_CODE_POINTS,
   allRevisions,
-  codePointLength,
-  manifestationWordDiff,
   ownManifestation,
-} from "./caretaker-manifestations-model.js?v=33b4aba39043ff4f"
+} from "./caretaker-manifestations-model.js?v=3ff9ba0138db8b20"
 import { dialogMarkup } from "./dialog.js?v=a5c98f9ed0ae3eb6"
 import { IMAGE_ORIGIN } from "./portrait-delivery.js?v=df8daed0d00d6780"
 
@@ -14,77 +11,6 @@ import { IMAGE_ORIGIN } from "./portrait-delivery.js?v=df8daed0d00d6780"
 // made the tag editor unreachable for caretakers with saved fields.
 function escapeAttributeValue(escapeHtml, value) {
   return String(escapeHtml(value)).replaceAll('"', "&quot;")
-}
-
-export function diffMarkup(before, after, escapeHtml) {
-  if (String(before || "") === String(after || "")) {
-    return '<p class="icono-caretaker-diff__unchanged">This version matches the canonical text.</p>'
-  }
-  return manifestationWordDiff(before, after)
-    .map(function (part) {
-      const text = escapeHtml(part.text)
-      if (part.kind === "removed") return `<del>${text}</del>`
-      if (part.kind === "added") return `<ins>${text}</ins>`
-      return text
-    })
-    .join("")
-}
-
-function tagLines(fields) {
-  return Object.entries(fields || {}).flatMap(function ([category, tags]) {
-    return Array.isArray(tags)
-      ? tags.map(function (tag) {
-          return `${category}: ${tag}`
-        })
-      : []
-  })
-}
-
-// Owner, 2026-10-05: after an Auto button the caretaker saw "Unsaved changes" and a
-// 4,000-character box that looked the same; nothing said what had changed. The
-// suggestion now shows as a diff where the text is, with VS Code's two choices for
-// an AI edit (chatEditingEditorActions.ts: "Keep" / "Undo"). Nothing is saved
-// until Keep.
-export function suggestionReviewMarkup(review, escapeHtml) {
-  let changes = ""
-  let added = 0
-  let removed = 0
-  if (review.kind === "prose") {
-    changes =
-      review.before === review.after
-        ? escapeHtml(review.after)
-        : diffMarkup(review.before, review.after, escapeHtml)
-    ;({ added, removed } = wordDelta(review.before, review.after))
-  } else {
-    const before = new Set(tagLines(review.before))
-    const after = new Set(tagLines(review.after))
-    const gone = [...before].filter((line) => !after.has(line))
-    const fresh = [...after].filter((line) => !before.has(line))
-    added = fresh.length
-    removed = gone.length
-    changes = gone
-      .map((line) => `<del>${escapeHtml(line)}</del>`)
-      .concat(fresh.map((line) => `<ins>${escapeHtml(line)}</ins>`))
-      .join("\n")
-  }
-  return (
-    '<div class="icono-caretaker-review" data-icono-caretaker-review="' +
-    escapeHtml(review.kind) +
-    '">' +
-    '<div class="icono-caretaker-preview__text icono-caretaker-review__changes" tabindex="0">' +
-    changes +
-    "</div>" +
-    '<div class="icono-caretaker-editor__meta">' +
-    '<span class="icono-caretaker-timeline__delta"><span class="icono-caretaker-delta-add">+' +
-    added +
-    '</span> <span class="icono-caretaker-delta-remove">−' +
-    removed +
-    "</span></span>" +
-    '<span class="icono-actions">' +
-    '<button type="button" class="icono-button icono-button--primary" data-icono-caretaker-review-keep>Keep</button>' +
-    '<button type="button" class="icono-button" data-icono-caretaker-review-undo>Undo</button>' +
-    "</span></div></div>"
-  )
 }
 
 function provenanceMarkup(revision, escapeHtml) {
@@ -119,17 +45,6 @@ function statusMarkup(message, tone, escapeHtml) {
 // timeline (when, who, what changed) beside a preview that shows the selected
 // version as a diff against the one before it; the full text of every version is
 // never dumped in a column. Stopping as caretaker lives in Settings > Danger zone.
-
-function wordDelta(before, after) {
-  let added = 0
-  let removed = 0
-  for (const part of manifestationWordDiff(before, after)) {
-    const words = String(part.text).trim().split(/\s+/).filter(Boolean).length
-    if (part.kind === "added") added += words
-    else if (part.kind === "removed") removed += words
-  }
-  return { added, removed }
-}
 
 // The author's name, as on every Wikipedia revision ("You" for the viewer). The
 // seed row is already titled "Original", so it carries no second label.
@@ -169,8 +84,8 @@ export function versionLabelForRevision(dossier, revisionId) {
   return item ? versionTitle(item, revisions) : ""
 }
 
-function versionBodyAvailable(revision) {
-  return revision?.body_available !== false && revision?.lifecycle !== "purged"
+function hasTags(revision) {
+  return Boolean(revision?.derivative?.manifestation_derivative_id)
 }
 
 function defaultSelectedRevisionId(dossier, revisions) {
@@ -224,14 +139,6 @@ function tagChanges(item, previous) {
   }
 }
 
-function textChanged(item, previous) {
-  return (
-    Boolean(previous) &&
-    versionBodyAvailable(previous.revision) &&
-    String(previous.revision.body || "") !== String(item.revision?.body || "")
-  )
-}
-
 // B-724: the portraits each saved version made, from the dossier's receipts.
 function portraitsBySource(dossier) {
   const bySource = new Map()
@@ -273,27 +180,18 @@ function portraitStripMarkup(shas, escapeHtml) {
 }
 
 function deltaMarkup(item, previous, escapeHtml) {
-  const revision = item.revision || {}
-  if (!versionBodyAvailable(revision)) {
-    return '<span class="icono-caretaker-timeline__delta">Text removed</span>'
-  }
   if (!previous) return ""
   const { added, removed } = tagChanges(item, previous)
-  const edited = textChanged(item, previous)
-  if (!added.length && !removed.length && !edited) return ""
+  if (!added.length && !removed.length) return ""
   return (
     '<span class="icono-caretaker-timeline__delta">' +
-    (added.length || removed.length
-      ? '<span aria-label="' +
-        escapeHtml(`${added.length} tags added, ${removed.length} removed`) +
-        '"><span class="icono-caretaker-delta-add">+' +
-        added.length +
-        '</span> <span class="icono-caretaker-delta-remove">−' +
-        removed.length +
-        "</span></span>"
-      : "") +
-    (edited ? '<span class="icono-caretaker-timeline__text-change">Text edited</span>' : "") +
-    "</span>"
+    '<span aria-label="' +
+    escapeHtml(`${added.length} tags added, ${removed.length} removed`) +
+    '"><span class="icono-caretaker-delta-add">+' +
+    added.length +
+    '</span> <span class="icono-caretaker-delta-remove">−' +
+    removed.length +
+    "</span></span></span>"
   )
 }
 
@@ -416,31 +314,23 @@ export function historyPreviewMarkup(dossier, selectedId, escapeHtml) {
   const revision = item.revision || {}
   const manifestation = item.manifestation || {}
   const canonical = selectedId === dossier.head.canonical_revision_id
-  const available = versionBodyAvailable(revision)
-  const canFork = dossier.viewer.can_edit && revision.lifecycle === "active" && available
-  let text = ""
-  if (!available) {
-    text =
-      '<p class="icono-caretaker-preview__empty">This version’s text was removed under the retention policy.</p>'
-  } else if (!previous) {
-    text =
-      '<p class="icono-caretaker-preview__text">' + escapeHtml(String(revision.body || "")) + "</p>"
-  } else if (textChanged(item, previous)) {
-    text =
-      '<p class="icono-caretaker-preview__text">' +
-      diffMarkup(previous.revision.body, revision.body, escapeHtml) +
-      "</p>"
-  }
+  const canFork = dossier.viewer.can_edit && revision.lifecycle === "active" && hasTags(revision)
   // B-874: no "Make public". Saving makes a version the image source; going back
-  // to an older one is "Edit from here", which saves it as the newest version.
-  // B-872: when a version can't be edited, the button greys out instead of vanishing.
+  // to an older one is "Edit from here", which loads its Tags and saves them as
+  // the newest version. B-872: when a version can't be edited, the button greys
+  // out instead of vanishing.
   const actions = !dossier.viewer.can_edit
     ? ""
     : canFork
       ? '<button type="button" class="icono-button" data-icono-caretaker-fork="' +
         escapeHtml(selectedId) +
         '">Edit from here</button>'
-      : greyButton("This version's text is no longer available", "Edit from here")
+      : greyButton(
+          revision.lifecycle !== "active"
+            ? "This version was withdrawn"
+            : "This version has no Tags to edit",
+          "Edit from here",
+        )
   return (
     '<section class="icono-caretaker-preview" data-icono-caretaker-preview aria-live="polite">' +
     '<header class="icono-caretaker-preview__header"><h3>' +
@@ -459,7 +349,6 @@ export function historyPreviewMarkup(dossier, selectedId, escapeHtml) {
     "</p></header>" +
     '<div class="icono-caretaker-preview__body">' +
     (previous ? tagChipsMarkup(item, previous, escapeHtml) : "") +
-    text +
     portraitGridMarkup(
       portraitsBySource(dossier).get(selectedId) || [],
       dossier.gene.symbol,
@@ -499,15 +388,6 @@ export function historyMarkup(dossier, selectedId, escapeHtml) {
     historyPreviewMarkup(dossier, selectedId, escapeHtml) +
     "</div>"
   )
-}
-
-function canonicalRevisionBody(dossier) {
-  const canonicalId = String(dossier?.head?.canonical_revision_id || "")
-  if (!canonicalId) return ""
-  const found = allRevisions(dossier).find(function (item) {
-    return item.revision?.manifestation_revision_id === canonicalId
-  })
-  return String(found?.revision?.body || "")
 }
 
 export function renderCaretakerManifestationPanel(dossier, escapeHtml, options = {}) {
@@ -585,7 +465,7 @@ export function renderCaretakerManifestationPanel(dossier, escapeHtml, options =
 
   body +=
     '<div class="icono-caretaker-tabs" role="tablist" aria-label="Caretaker sections">' +
-    '<button type="button" role="tab" aria-selected="true" aria-controls="icono-caretaker-tab-manifestation" id="icono-caretaker-tab-button-manifestation" data-icono-caretaker-tab="manifestation">Manifestation</button>' +
+    '<button type="button" role="tab" aria-selected="true" aria-controls="icono-caretaker-tab-manifestation" id="icono-caretaker-tab-button-manifestation" data-icono-caretaker-tab="manifestation">Tags</button>' +
     '<button type="button" role="tab" aria-selected="false" aria-controls="icono-caretaker-tab-history" id="icono-caretaker-tab-button-history" data-icono-caretaker-tab="history" tabindex="-1">History</button>' +
     '<button type="button" role="tab" aria-selected="false" aria-controls="icono-caretaker-tab-settings" id="icono-caretaker-tab-button-settings" data-icono-caretaker-tab="settings" tabindex="-1">Settings</button>' +
     "</div>"
@@ -594,40 +474,16 @@ export function renderCaretakerManifestationPanel(dossier, escapeHtml, options =
     '<div class="icono-caretaker-tabpanel" role="tabpanel" id="icono-caretaker-tab-manifestation" aria-labelledby="icono-caretaker-tab-button-manifestation" data-icono-caretaker-tabpanel="manifestation">'
 
   if (canWrite) {
-    const currentBody = String(own?.head_body || canonicalRevisionBody(dossier) || "")
     const currentTags = String(dossier?.prefill_tags_text ?? own?.head_tags ?? "")
     const tagsUnavailable =
       own?.tags_body_unavailable === true || dossier.tags_body_unavailable === true
-    const helper = dossier.taggerizer_enabled === true && !tagsUnavailable
     body +=
       (tagsUnavailable
         ? '<div class="icono-caretaker-callout" data-tone="error"><p>Saved Tags could not be loaded. Editing is paused so they cannot be replaced by blank text. Any unsent draft on this device remains preserved.</p><button type="button" class="icono-button" data-icono-caretaker-retry-tags>Retry loading saved Tags</button></div>'
         : "") +
       '<form class="icono-caretaker-editor" data-icono-caretaker-editor>' +
-      '<section class="icono-caretaker-pane icono-caretaker-pane--prose">' +
-      '<label class="icono-caretaker-pane__label" for="icono-caretaker-prose">Vignette</label>' +
-      '<textarea id="icono-caretaker-prose" rows="8" maxlength="' +
-      MAX_PROSE_CODE_POINTS +
-      '" data-icono-caretaker-prose autofocus' +
-      (tagsUnavailable ? " disabled data-icono-caretaker-disabled" : "") +
-      ">" +
-      esc(currentBody) +
-      "</textarea>" +
-      '<div class="icono-caretaker-editor__meta"><span data-icono-caretaker-count>' +
-      codePointLength(currentBody).toLocaleString() +
-      " / " +
-      MAX_PROSE_CODE_POINTS.toLocaleString() +
-      "</span>" +
-      (helper
-        ? '<button type="button" class="icono-button" data-icono-caretaker-taggerize="tags_from_prose">Auto-extract tags from vignette</button>'
-        : "") +
-      "</div>" +
-      "</section>" +
       '<section class="icono-caretaker-pane icono-caretaker-pane--tags">' +
-      '<div class="icono-caretaker-pane__label icono-caretaker-tags-heading">Generation tags</div><div class="icono-caretaker-tag-scroll" data-icono-caretaker-tag-categories></div>' +
-      (helper
-        ? '<div class="icono-caretaker-editor__meta"><button type="button" class="icono-button" data-icono-caretaker-taggerize="prose_from_tags">Auto-correct vignette from tags</button></div>'
-        : "") +
+      '<div class="icono-caretaker-pane__label icono-caretaker-tags-heading">Tags</div><div class="icono-caretaker-tag-scroll" data-icono-caretaker-tag-categories></div>' +
       '<textarea id="icono-caretaker-tags" class="icono-caretaker-tags-source" data-icono-caretaker-tags aria-hidden="true" tabindex="-1"' +
       (tagsUnavailable ? " disabled data-icono-caretaker-disabled" : "") +
       ' data-fields-json="' +
@@ -660,21 +516,6 @@ export function renderCaretakerManifestationPanel(dossier, escapeHtml, options =
     '<div class="icono-caretaker-tabpanel" role="tabpanel" id="icono-caretaker-tab-settings" aria-labelledby="icono-caretaker-tab-button-settings" data-icono-caretaker-tabpanel="settings" hidden>'
 
   body += '<div class="icono-caretaker-settings">'
-  if (editable) {
-    // B-1106: the switch shows or hides the text the gene uses now, which for
-    // a new caretaker is the original text or the previous caretaker's.
-    const visible = dossier.head?.public_page_visible === true
-    body +=
-      '<section class="icono-settings-group" aria-label="Gene page">' +
-      '<div class="icono-setting-row"><div class="icono-setting-row__text">' +
-      '<h4 id="icono-caretaker-visibility-title">Show on the gene page</h4>' +
-      "<p>Readers see your vignette under the card. Tags always stay private.</p></div>" +
-      '<label class="icono-caretaker-switch"><input type="checkbox" role="switch" aria-labelledby="icono-caretaker-visibility-title" data-icono-caretaker-visibility' +
-      (visible ? " checked" : "") +
-      (dossier.head?.manifestation_id ? "" : " disabled") +
-      '><span aria-hidden="true"></span></label></div>' +
-      "</section>"
-  }
   const leave =
     editable && assignment
       ? '<details class="icono-setting-row icono-caretaker-leave"><summary><span class="icono-setting-row__text"><h4>Stop being caretaker</h4>' +

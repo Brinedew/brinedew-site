@@ -421,7 +421,6 @@ if (!extensionOnly) {
     "iconoplasm/caretaker-manifestations-view.js",
     "iconoplasm/caretaker-manifestations-events.js",
     "iconoplasm/caretaker-manifestations-controller.js",
-    "iconoplasm/caretaker-manifestations.js",
   ])
   await syncStaticImportVersions(staticRoot, "iconoplasm/caretaker-manifestations-view.js", [
     "iconoplasm/caretaker-manifestations-events.js",

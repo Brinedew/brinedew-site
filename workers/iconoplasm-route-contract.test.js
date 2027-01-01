@@ -39,11 +39,7 @@ const PATTERN_EXAMPLES = Object.freeze({
   caretaker_gene_claim: "/api/iconoplasm/caretaker/genes/TP53/claim",
   caretaker_derivative_body:
     "/api/iconoplasm/caretaker/genes/TP53/derivatives/derivative_0001/body",
-  caretaker_revision_create: "/api/iconoplasm/caretaker/genes/TP53/revisions",
   caretaker_save_with_tags: "/api/iconoplasm/caretaker/genes/TP53/saves",
-  caretaker_taggerize: "/api/iconoplasm/caretaker/genes/TP53/taggerize",
-  caretaker_manifestation_page_visibility:
-    "/api/iconoplasm/caretaker/genes/TP53/manifestations/manifestation_0001/page-visibility",
   caretaker_assignment_action:
     "/api/iconoplasm/caretaker/genes/TP53/assignments/assignment_0001/accept",
   caretaker_supervote: "/api/iconoplasm/caretaker/genes/TP53/supervote",

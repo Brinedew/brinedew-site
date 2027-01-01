@@ -1,7 +1,7 @@
 // B-1065 B2b: the gene page's caretaker role routes, on the roles table of the
 // main database (caretaker-roles.js): whether this account can become the
 // gene's caretaker, claiming or switching to it, accepting or declining an
-// offer, leaving, and the Make Tags helper. The JSON is the one the gene page
+// offer, and leaving. The JSON is the one the gene page
 // already speaks (quartz/static/iconoplasm/caretaker-*.js). B-1137 adds asking a
 // gene's caretaker for the gene: sending, accepting, rejecting and withdrawing a
 // request (caretaker-gene-requests.js).
@@ -19,19 +19,11 @@ import {
   safeErrorResponse,
 } from "./caretaker/manifestation-authority-http-security.js"
 import {
-  TAGGERIZER_MESSAGES,
-  TaggerizerError,
-  admitTaggerizerCall,
-  readTaggerizerInput,
-  runTaggerizer,
-  taggerizerDisabled,
-} from "./caretaker/taggerizer.js"
-import {
   createGeneRequest,
   decideGeneRequest,
   readGenePageCaretaking,
 } from "./caretaker-gene-requests.js"
-import { changeOwnRole, claimGene, requireSteward, rolesDb } from "./caretaker-roles.js"
+import { changeOwnRole, claimGene, rolesDb } from "./caretaker-roles.js"
 
 const GENE = "/api/iconoplasm/caretaker/genes/:gene"
 const boundedText = (max) => z.string().check(z.maxLength(max))
@@ -186,40 +178,5 @@ export function registerCaretakerRoleRoutes(app, { caretakerSession, settleGene 
       if (notify) deliverSoon(c)
       return jsonResponse(result)
     }),
-  )
-
-  // B-995: a suggestion only. The same caretaker check as a save; then the kill
-  // switch, the input, the caretaker's daily count (one D1 upsert) and one AI call.
-  app.post(`${GENE}/taggerize`, (c) =>
-    mutation(
-      c,
-      async ({ accountId, body, db }) => {
-        await requireSteward(db, param(c, "gene"), accountId)
-        try {
-          if (taggerizerDisabled(c.env))
-            throw new TaggerizerError("TAGGERIZER_DISABLED", TAGGERIZER_MESSAGES.disabled, 503)
-          const input = readTaggerizerInput(body)
-          const stamp = now()
-          await admitTaggerizerCall(db, accountId, stamp)
-          return jsonResponse({
-            ok: true,
-            suggestion: await runTaggerizer(c.env, input, Date.parse(stamp)),
-          })
-        } catch (error) {
-          if (!(error instanceof TaggerizerError)) throw error
-          const retry = error.extra?.retryAfterSeconds
-          return jsonResponse(
-            {
-              ok: false,
-              error: { code: error.code, message: error.message },
-              ...(retry ? { retry_after_seconds: retry } : {}),
-            },
-            error.status,
-            retry ? { "Retry-After": String(retry) } : {},
-          )
-        }
-      },
-      96 * 1024,
-    ),
   )
 }

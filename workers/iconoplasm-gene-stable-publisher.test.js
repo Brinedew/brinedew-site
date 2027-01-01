@@ -26,7 +26,6 @@ import { accountsDatabase, iconoplasmDatabase } from "./test-helpers/account-era
 // (failure mode 11).
 const A = "a".repeat(64)
 const B = "b".repeat(64)
-const noText = async () => null
 
 function geneDatabase() {
   const db = iconoplasmDatabase()
@@ -83,7 +82,6 @@ test("a gene's first portrait is its winner at once, and the election reaches D1
   const objects = recordingStore()
   const result = await publishIconoplasmGeneStableObject({ ICONOPLASM_DB: db }, "tp53", {
     objects,
-    readManifestation: noText,
   })
   const geneObject = objects.written.at(-1).value
   assert.equal(objects.written.at(-1).key, "genes/v3/TP53.json")
@@ -121,7 +119,6 @@ test("a pin beats the election and the election leaves the pinned state alone", 
   const objects = recordingStore()
   await publishIconoplasmGeneStableObject({ ICONOPLASM_DB: db }, "TP53", {
     objects,
-    readManifestation: noText,
   })
   const geneObject = objects.written.at(-1).value
   assert.equal(geneObject.portrait.asset_sha256, A, "the older, pinned portrait shows")
@@ -143,12 +140,11 @@ test("a gene with no canonical text and no portrait still gets its gene object",
   const objects = recordingStore()
   const result = await publishIconoplasmGeneStableObject({ ICONOPLASM_DB: db }, "TP53", {
     objects,
-    readManifestation: noText,
   })
   const geneObject = objects.written.at(-1).value
   assert.equal(result.withdrawn, false)
   assert.equal(geneObject.portrait.status, "missing")
-  assert.equal(geneObject.canonical_manifestation, null)
+  assert.equal("canonical_manifestation" in geneObject, false)
   assert.equal(winnerOf(db), null, "no winner, nothing projected")
 })
 
@@ -170,7 +166,6 @@ test("a gene the catalogue no longer carries loses its page; a listed gene keeps
 
   const removed = await publishIconoplasmGeneStableObject(env, "adgre4p", {
     objects,
-    readManifestation: noText,
   })
   assert.deepEqual(removed, {
     symbol: "ADGRE4P",
@@ -183,7 +178,6 @@ test("a gene the catalogue no longer carries loses its page; a listed gene keeps
 
   const listed = await publishIconoplasmGeneStableObject(env, "TP53", {
     objects,
-    readManifestation: noText,
   })
   assert.equal(listed.withdrawn, false)
   assert.equal(objects.written.at(-1).key, "genes/v3/TP53.json")
@@ -202,7 +196,6 @@ test("a gene's inputs are one D1 call", async () => {
   const before = db.calls
   await publishIconoplasmGeneStableObject({ ICONOPLASM_DB: db }, "TP53", {
     objects: recordingStore(),
-    readManifestation: noText,
   })
   // The inputs batch, the vote-version recheck, the route membership.
   assert.equal(db.calls - before, 3)
@@ -233,7 +226,6 @@ async function caretakerOf(status) {
   const objects = recordingStore()
   await publishIconoplasmGeneStableObject({ ICONOPLASM_DB: db, DB: accounts }, "TP53", {
     objects,
-    readManifestation: noText,
   })
   return objects.written.at(-1).value.caretaker
 }

@@ -3,24 +3,18 @@ import {
   mountCaretakerTagEditor,
   readTagFields,
 } from "./caretaker-tag-editor.js?v=2a125dbb7104eb8e"
-import { createCaretakerManifestationEventWiring } from "./caretaker-manifestations-events.js?v=ae8bb30ce9efa3d7"
+import { createCaretakerManifestationEventWiring } from "./caretaker-manifestations-events.js?v=aa43dc043a216c32"
 import {
-  MAX_PROSE_CODE_POINTS,
   allRevisions,
-  codePointLength,
   commandId,
   defaultDraftStorage,
   normalizedDossier,
   normalizedSymbol,
   ownManifestation,
-  proseValidationError,
   revisionById,
-} from "./caretaker-manifestations-model.js?v=33b4aba39043ff4f"
+} from "./caretaker-manifestations-model.js?v=3ff9ba0138db8b20"
 import { openDialog } from "./dialog.js?v=a5c98f9ed0ae3eb6"
-import {
-  renderCaretakerManifestationPanel,
-  suggestionReviewMarkup,
-} from "./caretaker-manifestations-view.js?v=4ba4eb7d3c6897ed"
+import { renderCaretakerManifestationPanel } from "./caretaker-manifestations-view.js?v=9bc977916ff2bc4b"
 
 export function createCaretakerManifestationPanel({
   fetchJSON,
@@ -29,7 +23,6 @@ export function createCaretakerManifestationPanel({
     return globalThis.confirm ? globalThis.confirm(message) : false
   },
   storage = defaultDraftStorage(),
-  onCanonicalChanged = function () {},
   onDossierChanged = function () {},
   loginUrl = "",
 } = {}) {
@@ -46,21 +39,17 @@ export function createCaretakerManifestationPanel({
     return `iconoplasm.caretakerDraft.v2:${state.dossier.assignment?.caretaker_assignment_id || "none"}`
   }
 
-  function saveDraft(state, prose) {
+  function saveDraft(state, draft) {
     try {
-      const value =
-        prose && typeof prose === "object"
-          ? {
-              prose: String(prose.prose || ""),
-              tags: String(prose.tags || ""),
-              fieldsJson:
-                prose.fieldsJson ||
-                readTagFields(state.host.querySelector("[data-icono-caretaker-tags]")),
-            }
-          : { prose: String(prose || ""), tags: "" }
+      const value = {
+        tags: String(draft?.tags || ""),
+        fieldsJson:
+          draft?.fieldsJson ||
+          readTagFields(state.host.querySelector("[data-icono-caretaker-tags]")),
+      }
       storage?.setItem(draftKey(state), JSON.stringify(value))
     } catch (_error) {
-      // A storage-disabled browser still keeps the mounted textarea intact.
+      // A storage-disabled browser still keeps the mounted editor intact.
     }
   }
 
@@ -76,15 +65,11 @@ export function createCaretakerManifestationPanel({
       if (!raw) return null
       try {
         const parsed = JSON.parse(raw)
-        if (parsed && typeof parsed === "object") {
-          return {
-            prose: String(parsed.prose || ""),
-            tags: String(parsed.tags || ""),
-            fieldsJson: parsed.fieldsJson,
-          }
+        if (parsed && typeof parsed === "object" && typeof parsed.tags === "string") {
+          return { tags: parsed.tags, fieldsJson: parsed.fieldsJson }
         }
       } catch (_error) {}
-      return { prose: raw, tags: "" }
+      return null
     } catch (_error) {
       return null
     }
@@ -104,11 +89,8 @@ export function createCaretakerManifestationPanel({
     state.host.querySelectorAll("button, textarea, input").forEach(function (control) {
       // B-874: an autosave never greys out the editor, the tabs or Close. Closing
       // mid-save is safe: the save finishes in the background and the draft is local.
-      // The Auto buttons do grey out: taggerize() refuses mid-save, and its refusal
-      // used to be a status line below the fold, so the click looked ignored (B-995).
       const editing =
         state.autosaving &&
-        !control.hasAttribute("data-icono-caretaker-taggerize") &&
         control.closest(
           "[data-icono-caretaker-editor], [data-icono-caretaker-tab], [data-icono-dialog-close]",
         )
@@ -126,8 +108,8 @@ export function createCaretakerManifestationPanel({
     if (existingForm) {
       const next = state.host.ownerDocument.createElement("div")
       next.innerHTML = markup
-      const nextProse = next.querySelector("[data-icono-caretaker-prose]")
-      if (nextProse && !nextProse.disabled) {
+      const nextTags = next.querySelector("[data-icono-caretaker-tags]")
+      if (nextTags && !nextTags.disabled) {
         // Detaching an open dialog steals focus and fires blur on a half-written tag.
         // Keep the complete editing subtree attached while refreshing other sections.
         for (const tab of ["history", "settings"]) {
@@ -135,7 +117,6 @@ export function createCaretakerManifestationPanel({
           const replacement = next.querySelector(selector)
           if (replacement) state.host.querySelector(selector)?.replaceWith(replacement)
         }
-        updateCount(existingForm.querySelector("[data-icono-caretaker-prose]"))
         if (state.basedOnRevisionId) showBasis(state)
         activateTab(state, state.activeTab || "manifestation")
         return
@@ -143,33 +124,21 @@ export function createCaretakerManifestationPanel({
     }
     const draft = preserveDraft
       ? {
-          prose: String(state.host.querySelector("[data-icono-caretaker-prose]")?.value || ""),
           tags: String(state.host.querySelector("[data-icono-caretaker-tags]")?.value || ""),
           fieldsJson: readTagFields(state.host.querySelector("[data-icono-caretaker-tags]")),
         }
       : null
     state.host.innerHTML = markup
-    const textarea = state.host.querySelector("[data-icono-caretaker-prose]")
     const tags = state.host.querySelector("[data-icono-caretaker-tags]")
     const restored = draft || restoreDraft(state)
-    if (textarea && restored) {
-      textarea.value = restored.prose
-      textarea.dispatchEvent(new Event("input", { bubbles: true }))
-    }
     if (tags && restored) {
       tags.value = restored.tags
       if (restored.fieldsJson) tags.dataset.fieldsJson = JSON.stringify(restored.fieldsJson)
       tags.dispatchEvent(new Event("input", { bubbles: true }))
     }
-    if (!textarea && restored?.prose) mountLocalDraftRecovery(state, restored.prose)
-    if (textarea) updateCount(textarea)
     mountCaretakerTagEditor(state.host.querySelector("[data-icono-caretaker-editor]"))
     if (state.basedOnRevisionId) showBasis(state)
     activateTab(state, state.activeTab || "manifestation")
-    // A full redraw drops an open review; nothing was applied, so forget it.
-    if (state.review && !state.host.querySelector("[data-icono-caretaker-review]")) {
-      state.review = null
-    }
     const dialog = state.host.querySelector("[data-icono-caretaker-dialog]")
     if (wasOpen) openDialog(dialog)
   }
@@ -189,48 +158,14 @@ export function createCaretakerManifestationPanel({
     })
   }
 
-  function mountLocalDraftRecovery(state, prose) {
-    const document = state.host.ownerDocument
-    const panel = state.host.querySelector(".icono-caretaker-panel")
-    const insertionPoint = state.host.querySelector(
-      ".icono-caretaker-lineages, .icono-caretaker-versions",
-    )
-    if (!document || !panel || !prose) return
-    const section = document.createElement("section")
-    section.className = "icono-caretaker-draft-recovery"
-    section.setAttribute("aria-labelledby", "icono-caretaker-draft-recovery-title")
-    section.innerHTML =
-      '<h3 id="icono-caretaker-draft-recovery-title">Unsaved draft on this device</h3>' +
-      "<p>This text has not been sent to Iconoplasm. It remains readable through a suspension or role change so you can copy it before removing it.</p>"
-    const textarea = document.createElement("textarea")
-    textarea.readOnly = true
-    textarea.rows = 6
-    textarea.value = String(prose)
-    textarea.setAttribute("aria-label", "Unsaved caretaker draft")
-    section.appendChild(textarea)
-    const remove = document.createElement("button")
-    remove.type = "button"
-    remove.className = "icono-button icono-button--danger"
-    remove.setAttribute("data-icono-caretaker-remove-draft", "")
-    remove.textContent = "Remove draft from this device"
-    section.appendChild(remove)
-    panel.insertBefore(section, insertionPoint || null)
-  }
-
   function showBasis(state) {
     const target = state.host.querySelector("[data-icono-caretaker-basis]")
     if (!target) return
     const item = revisionById(state.dossier, state.basedOnRevisionId)
     target.hidden = !item
     target.textContent = item
-      ? `Starting from version ${item.revision.revision_number || ""}. Saving creates a new version in this manifestation's history.`
+      ? `Starting from version ${item.revision.revision_number || ""}. Saving creates a new version in this history.`
       : ""
-  }
-
-  function updateCount(textarea) {
-    const count = textarea.closest("form")?.querySelector("[data-icono-caretaker-count]")
-    if (count)
-      count.textContent = `${codePointLength(textarea.value).toLocaleString()} / ${MAX_PROSE_CODE_POINTS.toLocaleString()}`
   }
 
   function request(state, suffix, init) {
@@ -377,47 +312,11 @@ export function createCaretakerManifestationPanel({
     }
   }
 
-  function refreshPublicManifestation(state, result) {
-    const canonicalRevisionId = String(state.dossier?.head?.canonical_revision_id || "")
-    const canonicalManifestation = state.dossier?.manifestations?.find(function (manifestation) {
-      return manifestation?.revisions?.some(function (revision) {
-        return revision.manifestation_revision_id === canonicalRevisionId
-      })
-    })
-    const expectation = Object.freeze({
-      canonicalRevisionId,
-      publicPageVisible: canonicalManifestation?.public_page_visible === true,
-    })
-    function refreshIfStillMounted() {
-      const current = mounted.get(state.host)
-      if (!current || current.symbol !== state.symbol) return null
-      return onCanonicalChanged(state.symbol, expectation)
-    }
-    const retryDelays = [0, 1_000, 3_000, 7_000, 15_000]
-    function attempt(index) {
-      const run = function () {
-        void Promise.resolve()
-          .then(refreshIfStillMounted)
-          .then(function (matchesPublishedState) {
-            if (matchesPublishedState !== false || index + 1 >= retryDelays.length) return
-            attempt(index + 1)
-          })
-          .catch(function () {
-            if (index + 1 < retryDelays.length) attempt(index + 1)
-          })
-      }
-      const delay = retryDelays[index]
-      if (delay > 0) globalThis.setTimeout(run, delay)
-      else run()
-    }
-    attempt(0)
-  }
-
   async function mutate(
     state,
     suffix,
     body,
-    { method = "POST", success, preserveDraft = false, refreshPublic = false } = {},
+    { method = "POST", success, preserveDraft = false } = {},
   ) {
     if (state.busy) return null
     const bodyJson = JSON.stringify(body)
@@ -452,8 +351,6 @@ export function createCaretakerManifestationPanel({
       } catch (error) {
         reloadError = error
       }
-      if (refreshPublic && result?.public_text_changed !== false)
-        refreshPublicManifestation(state, result)
       if (reloadError) {
         setStatus(
           state,
@@ -462,15 +359,7 @@ export function createCaretakerManifestationPanel({
         )
         return result
       }
-      if (success)
-        setStatus(
-          state,
-          success +
-            (result?.projection_pending
-              ? " The public gene view is catching up to the accepted authority event."
-              : ""),
-          result?.projection_pending ? "warn" : "success",
-        )
+      if (success) setStatus(state, success, "success")
       return result
     } catch (error) {
       const status = Number(error?.status || 0)
@@ -479,7 +368,7 @@ export function createCaretakerManifestationPanel({
         await reload(state, { preserveDraft: true }).catch(function () {})
         setStatus(
           state,
-          "The gene changed in another tab. Your text is safe; review the newest version and save again.",
+          "The gene changed in another tab. Your Tags are safe; review the newest version and save again.",
           "warn",
         )
       } else {
@@ -561,22 +450,13 @@ export function createCaretakerManifestationPanel({
   async function autosave(state) {
     if (state.autosaving) return
     if (state.busy) return scheduleAutosave(state)
-    const proseControl = state.host.querySelector("[data-icono-caretaker-prose]")
     const tagsControl = state.host.querySelector("[data-icono-caretaker-tags]")
-    if (!proseControl || !tagsControl) return
+    if (!tagsControl) return
     const snapshot = state.autosaveJob?.snapshot || {
       fieldsJson: readTagFields(tagsControl),
-      prose: String(proseControl.value || "")
-        .normalize("NFC")
-        .replace(/\r\n?/g, "\n"),
       tags: String(tagsControl.value || "")
         .normalize("NFC")
         .replace(/\r\n?/g, "\n"),
-    }
-    const validation = proseValidationError(snapshot.prose)
-    if (validation) {
-      autosaveIndicator(state, "failed")
-      return setStatus(state, validation, "error")
     }
     if (
       new TextEncoder().encode(snapshot.tags + JSON.stringify(snapshot.fieldsJson)).byteLength >
@@ -585,18 +465,11 @@ export function createCaretakerManifestationPanel({
       autosaveIndicator(state, "failed")
       return setStatus(state, "Keep Tags below 32 KiB.", "error")
     }
-    if (
-      !snapshot.tags.trim() &&
-      JSON.stringify(snapshot.fieldsJson) !== tagsControl.dataset.initialFieldsJson
-    ) {
+    if (!snapshot.tags.trim()) {
       autosaveIndicator(state, "failed")
-      return setStatus(
-        state,
-        "At least one generation tag is required to save tag changes.",
-        "error",
-      )
+      return setStatus(state, "At least one generation tag is required to save.", "error")
     }
-    const fingerprint = JSON.stringify([snapshot.prose, snapshot.tags, snapshot.fieldsJson])
+    const fingerprint = JSON.stringify([snapshot.tags, snapshot.fieldsJson])
     if (fingerprint === state.lastSavedFingerprint) {
       autosaveIndicator(state, "saved")
       return
@@ -610,57 +483,38 @@ export function createCaretakerManifestationPanel({
     const job = (state.autosaveJob ||= { snapshot })
     try {
       const own = ownManifestation(state.dossier)
-      const lineage = {
-        prose: snapshot.prose,
-        expected_assignment_version: Number(state.dossier.assignment?.assignment_version || 0),
-        expected_manifestation_version: Number(own?.row_version || 0),
-        based_on_revision_id: state.basedOnRevisionId || null,
-        // B-1160: the working copy holds a day of editing in the caretaker's time zone.
-        utc_offset_minutes: -new Date().getTimezoneOffset(),
-      }
-      let savedResult = null
-      if (snapshot.tags.trim()) {
-        // B-859 step 3: prose, Tags and "draw new images from this" in one command.
-        // B-874: the saved version is what new images are drawn from; there is no
-        // second "Use my version" step.
-        const head = state.dossier.head
-        const saved = (job.saved ||= await mutate(
-          state,
-          "/saves",
-          {
-            ...lineage,
-            tags_text: snapshot.tags,
-            fields_json: snapshot.fieldsJson,
-            expected_head_version: head.head_version,
-            expected_canonical_revision_id: head.canonical_revision_id || null,
-          },
-          { preserveDraft: true, refreshPublic: true },
-        ))
-        if (!saved) throw new Error("Save needs an explicit retry")
-        savedResult = saved
-      } else {
-        const revision = (job.revision ||= await mutate(state, "/revisions", lineage, {
-          preserveDraft: true,
-        }))
-        if (!revision) throw new Error("Revision save needs an explicit retry")
-        savedResult = revision
-      }
+      const head = state.dossier.head
+      // B-859/B-874: Tags and "draw new images from this" in one command; the
+      // saved version is what new images are drawn from.
+      const savedResult = (job.saved ||= await mutate(
+        state,
+        "/saves",
+        {
+          tags_text: snapshot.tags,
+          fields_json: snapshot.fieldsJson,
+          expected_assignment_version: Number(state.dossier.assignment?.assignment_version || 0),
+          expected_manifestation_version: Number(own?.row_version || 0),
+          based_on_revision_id: state.basedOnRevisionId || null,
+          // B-1160: the working copy holds a day of editing in the caretaker's time zone.
+          utc_offset_minutes: -new Date().getTimezoneOffset(),
+          expected_head_version: head.head_version,
+          expected_canonical_revision_id: head.canonical_revision_id || null,
+        },
+        { preserveDraft: true },
+      ))
+      if (!savedResult) throw new Error("Save needs an explicit retry")
       const nextSaveAt = Date.parse(savedResult?.next_save_at || "")
       if (Number.isFinite(nextSaveAt)) state.nextSaveAt = nextSaveAt
       state.lastSavedFingerprint = fingerprint
-      if (snapshot.prose !== proseBaseline(state, proseControl, tagsControl).prose) {
-        state.proseBaseline = { prose: snapshot.prose, fields: snapshot.fieldsJson, fromSave: true }
-      }
       state.autosaveJob = null
       state.autosaveRetries = 0
       state.autosaveRetryable = false
       state.basedOnRevisionId = null
       const current = {
-        prose: String(state.host.querySelector("[data-icono-caretaker-prose]")?.value || ""),
         tags: String(state.host.querySelector("[data-icono-caretaker-tags]")?.value || ""),
         fieldsJson: readTagFields(state.host.querySelector("[data-icono-caretaker-tags]")),
       }
-      if (JSON.stringify([current.prose, current.tags, current.fieldsJson]) === fingerprint) {
+      if (JSON.stringify([current.tags, current.fieldsJson]) === fingerprint) {
         clearDraft(state)
         autosaveIndicator(state, "saved")
       } else scheduleAutosave(state)
@@ -695,208 +549,37 @@ export function createCaretakerManifestationPanel({
     }
   }
 
-  // The Tags the prose was last written against. Tag-only saves don't move it:
-  // on 2026-10-05 the owner changed DCD's Tags (three autosaved versions), pressed
-  // Auto-correct, and the change list came out empty because it was taken from the
-  // last save, so the model fell back to re-reading every Tag.
-  function proseBaseline(state, proseControl, tagsControl) {
-    if (!state.proseBaseline) {
-      let fields = null
-      try {
-        fields = JSON.parse(tagsControl.dataset.initialFieldsJson || "null")
-      } catch {
-        fields = null
-      }
-      // A textarea's text content is its default value: the saved prose it opened with.
-      state.proseBaseline = { prose: String(proseControl.textContent || ""), fields }
-    }
-    return state.proseBaseline
-  }
-
-  // The version where the saved prose first appeared: walk back from the newest
-  // version while the text stays the same. Its Tags are what the prose was written
-  // against, even when the Tags were changed in an earlier session.
-  function proseOriginRevision(state, prose) {
-    const own = ownManifestation(state.dossier)
-    const mine = [...(own?.revisions || [])].sort(function (left, right) {
-      return Number(right.revision_number || 0) - Number(left.revision_number || 0)
-    })
-    let origin = null
-    for (const revision of mine) {
-      if (String(revision.body ?? "") !== prose) break
-      origin = revision
-    }
-    if (origin && origin !== mine.at(-1)) return origin
-    // Every version of mine has this text: it came from the gene's earlier text
-    // (the seed or a previous caretaker), whose Tags it was written against.
-    const earlier = allRevisions(state.dossier).find(function (item) {
-      return item.manifestation !== own && String(item.revision?.body ?? "") === prose
-    })
-    return earlier?.revision || origin
-  }
-
-  async function writtenAgainstFields(state, proseControl, tagsControl) {
-    const baseline = proseBaseline(state, proseControl, tagsControl)
-    if (baseline.fromSave || baseline.fromHistory) return baseline.fields
-    const derivative = proseOriginRevision(state, baseline.prose)?.derivative
-    if (!derivative?.manifestation_derivative_id || derivative.body_available === false) {
-      return baseline.fields
-    }
+  // B-1397: "Edit from here" loads that version's Tags into the editor and saves
+  // them as a new version based on it (the old wording of a rollback, now over
+  // Tags). Prose never enters the editor; the server inherits it from that base.
+  async function forkFromRevision(state, revisionId) {
+    if (state.busy) return null
+    const selected = revisionById(state.dossier, revisionId)
+    const derivativeId = selected?.revision?.derivative?.manifestation_derivative_id
+    const form = state.host.querySelector("[data-icono-caretaker-editor]")
+    if (!selected || !derivativeId || selected.revision.lifecycle !== "active" || !form) return null
+    setBusy(state, true)
     try {
       const material = await request(
         state,
-        `/derivatives/${encodeURIComponent(derivative.manifestation_derivative_id)}/body`,
+        `/derivatives/${encodeURIComponent(derivativeId)}/body`,
         { method: "GET" },
       )
-      const fields = material?.tags?.fields_json
-      if (fields && typeof fields === "object") {
-        state.proseBaseline = { prose: baseline.prose, fields, fromHistory: true }
-        return fields
-      }
-    } catch (_error) {
-      // The Tags the panel opened with are the next best guess.
-    }
-    return baseline.fields
-  }
-
-  function endReview(state) {
-    const review = state.host.querySelector("[data-icono-caretaker-review]")
-    review?.remove()
-    state.host.querySelectorAll("[data-icono-caretaker-review-hidden]").forEach(function (node) {
-      node.hidden = false
-      node.removeAttribute("data-icono-caretaker-review-hidden")
-    })
-    state.review = null
-  }
-
-  function startReview(state, review, anchor, hide) {
-    // Nothing is applied yet, so the save state stays "Saved" and autosave runs.
-    state.review = review
-    for (const node of hide) {
-      if (!node || node.hidden) continue
-      node.hidden = true
-      node.setAttribute("data-icono-caretaker-review-hidden", "")
-    }
-    anchor.insertAdjacentHTML("afterend", suggestionReviewMarkup(review, escapeHtml))
-    const changes = state.host.querySelector(".icono-caretaker-review__changes")
-    changes?.querySelector("ins, del")?.scrollIntoView?.({ block: "center" })
-    state.host.querySelector("[data-icono-caretaker-review-keep]")?.focus?.()
-  }
-
-  function keepReview(state) {
-    const review = state.review
-    if (!review) return
-    const proseControl = state.host.querySelector("[data-icono-caretaker-prose]")
-    const form = state.host.querySelector("[data-icono-caretaker-editor]")
-    endReview(state)
-    // The fill raises the same input event typing does: draft, then autosave.
-    if (review.kind === "prose" && proseControl) {
-      proseControl.value = review.after
-      // The prose now matches these Tags, whatever the next save turns out to be.
-      state.proseBaseline = { prose: review.after, fields: review.fields, fromSave: true }
-      proseControl.dispatchEvent(new Event("input", { bubbles: true }))
-    } else if (review.kind === "tags" && form) {
-      if (!applyCaretakerTagSuggestion(form, review.after, review.afterText)) {
+      const fields = material?.tags?.fields_json || {}
+      const tagsText = String(material?.tags?.tags_text || "")
+      state.basedOnRevisionId = revisionId
+      state.host.querySelector('[data-icono-caretaker-tab="manifestation"]')?.click()
+      if (!applyCaretakerTagSuggestion(form, fields, tagsText)) {
         setStatus(state, "The Tags editor is not ready.", "error")
+        return null
       }
-    }
-  }
-
-  function undoReview(state) {
-    if (!state.review) return
-    endReview(state)
-    scheduleAutosave(state)
-  }
-
-  // B-995: ask the server for a suggestion and show it as a diff with Keep / Undo.
-  // Nothing is saved until Keep.
-  async function taggerize(state, direction) {
-    if (state.busy || state.taggerizing) return
-    const proseControl = state.host.querySelector("[data-icono-caretaker-prose]")
-    const tagsControl = state.host.querySelector("[data-icono-caretaker-tags]")
-    const form = state.host.querySelector("[data-icono-caretaker-editor]")
-    // The buttons are greyed out during a save and hidden during a review; nothing
-    // changes until Keep, so no confirm is needed.
-    if (!proseControl || !tagsControl || !form || state.autosaving || state.review) return
-    const fromProse = direction === "tags_from_prose"
-    const sentProse = proseControl.value
-    const sentTags = tagsControl.value
-    const sentFields = JSON.stringify(readTagFields(tagsControl))
-    const buttons = [...state.host.querySelectorAll("[data-icono-caretaker-taggerize]")]
-    state.taggerizing = true
-    buttons.forEach(function (button) {
-      button.disabled = true
-      // A spinner on the pressed button, not a word.
-      if (button.getAttribute("data-icono-caretaker-taggerize") === direction) {
-        button.setAttribute("aria-busy", "true")
-      }
-    })
-    setStatus(state, "")
-    try {
-      const result = await request(state, "/taggerize", {
-        method: "POST",
-        body: JSON.stringify({
-          direction,
-          prose: sentProse,
-          tags_fields: JSON.parse(sentFields),
-          // The Tags this prose was written against, so the server can send the
-          // model only what the caretaker changed since.
-          previous_tags_fields: fromProse
-            ? null
-            : await writtenAgainstFields(state, proseControl, tagsControl),
-        }),
-      })
-      // Typing while it loaded means the person moved on; their text wins.
-      if (
-        proseControl.value !== sentProse ||
-        tagsControl.value !== sentTags ||
-        JSON.stringify(readTagFields(tagsControl)) !== sentFields
-      ) {
-        return
-      }
-      const suggestion = result?.suggestion
-      // The rows holding the two Auto buttons hide while a suggestion is reviewed.
-      const autoButtons = buttons.map(function (button) {
-        return button.closest(".icono-caretaker-editor__meta")
-      })
-      if (fromProse) {
-        // The chips stay as they are until Keep; the review lists what would move.
-        startReview(
-          state,
-          {
-            kind: "tags",
-            before: JSON.parse(sentFields),
-            after: suggestion?.fields_json || {},
-            afterText: suggestion?.tags_text,
-          },
-          state.host.querySelector("[data-icono-caretaker-tag-categories]"),
-          autoButtons,
-        )
-      } else {
-        startReview(
-          state,
-          {
-            kind: "prose",
-            before: sentProse,
-            after: String(suggestion?.prose || ""),
-            fields: JSON.parse(sentFields),
-          },
-          proseControl,
-          [proseControl, ...autoButtons],
-        )
-      }
+      showBasis(state)
+      return selected
     } catch (error) {
-      setStatus(
-        state,
-        String(error?.message || "The suggestion could not be made. Try again."),
-        "error",
-      )
+      setStatus(state, String(error?.message || "The version's Tags could not be loaded."), "error")
+      return null
     } finally {
-      state.taggerizing = false
-      buttons.forEach(function (button) {
-        button.disabled = false
-        button.removeAttribute("aria-busy")
-      })
+      setBusy(state, false)
     }
   }
 
@@ -904,6 +587,7 @@ export function createCaretakerManifestationPanel({
     clearDraft,
     confirmAction,
     escapeHtml,
+    forkFromRevision,
     loadOlderHistory,
     mounted,
     mutate,
@@ -913,12 +597,8 @@ export function createCaretakerManifestationPanel({
       state.autosaveFailed && state.autosaveRetryable ? retryAutosave(state) : null,
     scheduleAutosave,
     saveDraft,
-    keepReview,
-    undoReview,
     setStatus,
     showBasis,
-    taggerize,
-    updateCount,
     wiredHosts,
   })
 
@@ -1022,4 +702,4 @@ export function createCaretakerManifestationPanel({
   return Object.freeze({ mount, open, showVersion })
 }
 
-export { normalizedDossier, proseValidationError }
+export { normalizedDossier }

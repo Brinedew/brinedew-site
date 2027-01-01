@@ -11,11 +11,15 @@
 // (quartz/static/iconoplasm/caretaker-manifestations-*.js), so a line is still a
 // "manifestation" and a version a "revision" on the wire.
 //
+// B-1397: the caretaker panel edits Tags only. Prose is the workstation's
+// intermediate: a save carries no prose and inherits the base version's text
+// (based-on version, the role's newest version, or the gene's current text), so
+// every version keeps the exact prose its generation source hashes name.
+//
 // Roles (claim, accept, leave, the admin's changes) live in caretaker-roles.js.
-import { normalizeManifestationProse } from "../lib/iconoplasm-manifestation-prose.js"
 import { normalizeManifestationTags } from "../lib/iconoplasm-manifestation-tags.js"
 import { readFactoryProse } from "../lib/iconoplasm-factory-prose.js"
-import { readGeneText, readPublicGeneText } from "../lib/iconoplasm-gene-text.js"
+import { readGeneText } from "../lib/iconoplasm-gene-text.js"
 import { sha256Hex } from "../lib/iconoplasm-sha256.js"
 import { authorityError } from "./caretaker/manifestation-authority-contract.js"
 import {
@@ -31,7 +35,6 @@ import {
 } from "./caretaker/caretaker-save-cooldown.js"
 import { readCandidateSources } from "./caretaker/manifestation-candidate-sources.js"
 import { canonicalManifestationFieldsJson } from "./caretaker/manifestation-tags-payload.js"
-import { taggerizerDisabled } from "./caretaker/taggerizer.js"
 import {
   caretakerPseudonym,
   caretakerTerms,
@@ -46,7 +49,7 @@ const HISTORY_PAGE = 20
 export const FACTORY_LINE_ID = "factory"
 const OPEN_STATUSES = new Set(["pending_acceptance", "active", "suspended"])
 const COMMAND_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{7,127}$/
-// A save's JSON (prose, Tags and fields) is at most about 16 + 32 KiB.
+// A save's JSON (Tags and fields) is at most about 32 KiB.
 const SAVE_BODY_LIMIT = 96 * 1024
 
 const first = (db, sql, ...args) =>
@@ -61,17 +64,6 @@ const all = async (db, sql, ...args) =>
       .bind(...args)
       .all()
   ).results || []
-
-async function requireLine(db, gene, lineId) {
-  const line = await first(
-    db,
-    `SELECT line_id FROM icono_caretaker_text_versions WHERE line_id = ? AND gene_symbol = ? LIMIT 1`,
-    lineId,
-    gene.canonical_symbol,
-  )
-  if (!line) throw authorityError("MANIFESTATION_NOT_FOUND", "Manifestation was not found", 404)
-  return line
-}
 
 // Withdrawing takes a line's versions (or every version a caretaker role wrote)
 // out of use. When one of them was the gene's chosen text, the gene falls back to
@@ -117,14 +109,14 @@ function parseTimestampMs(raw) {
   return Date.parse(value)
 }
 
+// B-1397: versions carry Tags and fields only. The prose stays in the row as the
+// invisible generation source (see the header); it never crosses this wire.
 async function revisionView(row, viewerAccountId) {
   const hasTags = row.tags != null && String(row.tags).trim() !== ""
   return {
     manifestation_revision_id: row.version_id,
     manifestation_id: row.line_id,
     revision_number: Number(row.version),
-    body: row.text,
-    body_available: true,
     lifecycle: row.withdrawn_at ? "withdrawn" : "active",
     author_is_viewer: Boolean(row.account_id) && row.account_id === viewerAccountId,
     derivative: hasTags
@@ -194,7 +186,7 @@ function encodeCursor(row) {
     .replaceAll("/", "_")
 }
 
-const VERSION_COLUMNS = `version_id, line_id, version, account_id, text, tags, fields_json,
+const VERSION_COLUMNS = `version_id, line_id, version, account_id, tags, fields_json,
   withdrawn_at, created_at`
 
 export async function readCaretakerTextDossier(env, { geneLocator, accountId, cursor }) {
@@ -209,7 +201,7 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
     await Promise.all([
       first(
         db,
-        `SELECT text_id, version, text_sha256, tags, fields_json, readers_see, updated_at
+        `SELECT text_id, version, tags, fields_json, updated_at
          FROM icono_gene_texts WHERE gene_symbol = ?`,
         symbol,
       ),
@@ -217,7 +209,7 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
       all(
         db,
         `SELECT v.line_id, v.account_id, v.caretaker_assignment_id, v.version_id AS head_id,
-              v.readers_see, v.withdrawn_at,
+              v.withdrawn_at,
               (SELECT MIN(f.created_at) FROM icono_caretaker_text_versions f
                 WHERE f.line_id = v.line_id) AS created_at
          FROM icono_caretaker_text_versions v
@@ -283,10 +275,6 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
   const revisions = await Promise.all(shown.map((row) => revisionView(row, viewerId)))
   const pinned = await Promise.all(pinnedRows.map((row) => revisionView(row, viewerId)))
   if (factory) {
-    // B-1156: the factory's prose is on Bunny; a missing one fails the panel
-    // rather than showing an empty Original.
-    const factoryProse = await readFactoryProse(env, symbol, factory.text_sha256)
-    if (factoryProse === null) throw new Error(`Factory prose is missing for ${symbol}`)
     pinned.push(
       await revisionView(
         {
@@ -294,7 +282,6 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
           line_id: FACTORY_LINE_ID,
           version: factory.version,
           account_id: null,
-          text: factoryProse,
           tags: factory.tags,
           fields_json: factory.fields_json,
           withdrawn_at: null,
@@ -317,7 +304,6 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
       manifestation_head_revision_id: factory.text_id,
       row_version: Number(factory.version),
       non_withdrawable: true,
-      public_page_visible: Number(factory.readers_see) === 1,
       author_is_viewer: false,
       belongs_to_current_assignment: false,
       author_label: "Original manifestation",
@@ -335,7 +321,6 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
       manifestation_head_revision_id: line.head_id,
       row_version: 1,
       non_withdrawable: false,
-      public_page_visible: Number(line.readers_see) === 1,
       author_is_viewer: own,
       belongs_to_current_assignment: currentRole(line),
       author_label: authorLabel(labels, line.account_id, viewerId),
@@ -399,10 +384,6 @@ export async function readCaretakerTextDossier(env, { geneLocator, accountId, cu
       origin: current?.origin || null,
       factory_updated_since_choice: factoryUpdatedSinceChoice,
       factory_updated_at: factory?.updated_at || null,
-      // B-1106: the switch acts on the text the gene uses now, the original
-      // one included, not only on the caretaker's own writing.
-      manifestation_id: current ? current.line_id || FACTORY_LINE_ID : null,
-      public_page_visible: current?.readers_see === true,
     },
     pinned_revisions: pinned,
     manifestations,
@@ -478,31 +459,65 @@ function isConstraintError(error) {
   return /UNIQUE constraint failed|SQLITE_CONSTRAINT/i.test(String(error?.message || error))
 }
 
-export async function saveCaretakerText(env, { geneLocator, accountId, body, withTags }) {
+// B-1397: the prose of the version a Tags-only save starts from. The panel no
+// longer edits or sends prose, so the version keeps the exact text its base
+// version has (the generation source hashes and portrait requests name it):
+// "Edit from here" names its base; otherwise the role's newest version; then the
+// gene's current text (a caretaker version in D1, or the factory prose on Bunny).
+async function inheritedBaseProse(env, db, gene, latest, body) {
+  const symbol = gene.canonical_symbol
+  const currentText = async () => {
+    const current = await readGeneText(db, symbol)
+    if (!current) return null
+    if (current.origin === "caretaker") return current.text || null
+    return readFactoryProse(env, symbol, current.text_sha256)
+  }
+  const basedOn = String(body?.based_on_revision_id || "")
+  if (basedOn) {
+    if (latest && basedOn === latest.version_id && latest.text) return latest.text
+    const base = await first(
+      db,
+      `SELECT text FROM icono_caretaker_text_versions WHERE version_id = ? AND gene_symbol = ?`,
+      basedOn,
+      symbol,
+    )
+    if (base?.text) return base.text
+    const current = await readGeneText(db, symbol)
+    if (current?.text_id === basedOn) {
+      if (current.origin === "caretaker") return current.text || null
+      const factoryProse = await readFactoryProse(env, symbol, current.text_sha256)
+      if (factoryProse) return factoryProse
+    }
+  }
+  if (latest && !latest.withdrawn_at && latest.text) return latest.text
+  const prose = await currentText()
+  if (!prose) {
+    throw authorityError(
+      "FACTORY_PROSE_UNAVAILABLE",
+      "The gene's text is unavailable, so Tags cannot be saved against it.",
+      503,
+    )
+  }
+  return prose
+}
+
+export async function saveCaretakerText(env, { geneLocator, accountId, body }) {
   const db = rolesDb(env)
   const { gene, assignment } = await requireSteward(db, geneLocator, accountId)
   const commandId = readCommandId(body)
-  let prose
+  if (!String(body.tags_text || "").trim())
+    throw authorityError("TAGS_REQUIRED", "A save with Tags needs at least one tag", 400)
+  let tags
   try {
-    prose = normalizeManifestationProse(body.prose)
+    tags = normalizeManifestationTags(String(body.tags_text)).tags
   } catch (error) {
-    throw invalid("PROSE_INVALID", error)
+    throw invalid("TAGS_INVALID", error)
   }
-  let tags = null
-  let fieldsJson = null
-  if (withTags) {
-    if (!String(body.tags_text || "").trim())
-      throw authorityError("TAGS_REQUIRED", "A save with Tags needs at least one tag", 400)
-    try {
-      tags = normalizeManifestationTags(String(body.tags_text)).tags
-    } catch (error) {
-      throw invalid("TAGS_INVALID", error)
-    }
-    try {
-      fieldsJson = canonicalManifestationFieldsJson(body.fields_json ?? {})
-    } catch (error) {
-      throw invalid("FIELDS_INVALID", error)
-    }
+  let fieldsJson
+  try {
+    fieldsJson = canonicalManifestationFieldsJson(body.fields_json ?? {})
+  } catch (error) {
+    throw invalid("FIELDS_INVALID", error)
   }
   const versionId = await versionIdFor(accountId, commandId)
   // B-1190: read the cooldown before the replay so a retried save also tells the
@@ -545,26 +560,28 @@ export async function saveCaretakerText(env, { geneLocator, accountId, body, wit
   // withdrawal starts a line of its own.
   const latest = await first(
     db,
-    `SELECT version_id, line_id, tags, created_at, withdrawn_at FROM icono_caretaker_text_versions
+    `SELECT version_id, line_id, text, tags, created_at, withdrawn_at
+       FROM icono_caretaker_text_versions
       WHERE gene_symbol = ? AND caretaker_assignment_id = ?
       ORDER BY created_at DESC, version DESC LIMIT 1`,
     gene.canonical_symbol,
     assignment.caretaker_assignment_id,
   )
-  const textSha256 = await sha256Hex(prose.bytes)
+  // B-1397: a Tags-only save keeps the prose of its base version.
+  const inherited = await inheritedBaseProse(env, db, gene, latest, body)
+  const textSha256 = await sha256Hex(new TextEncoder().encode(inherited))
   // B-1160: the panel saves at every pause into the role's working copy, the
   // newest version, overwritten in place. History keeps a version only where it
   // matters, so a save starts a new one when the working copy is sealed (see
   // overwriteWorkingCopy).
-  if (latest && !latest.withdrawn_at && workingCopyOpen(latest, body, withTags, at)) {
+  if (latest && !latest.withdrawn_at && workingCopyOpen(latest, body, at)) {
     const kept = await overwriteWorkingCopy(db, {
       gene,
       versionId: latest.version_id,
-      text: prose.prose,
+      text: inherited,
       textSha256,
       tags,
       fieldsJson,
-      withTags,
     })
     if (kept)
       return {
@@ -577,21 +594,15 @@ export async function saveCaretakerText(env, { geneLocator, accountId, body, wit
       }
   }
   const lineId = latest && !latest.withdrawn_at ? latest.line_id : newLineId()
-  // B-1106: a new line starts from what readers see now, so a gene page that
-  // shows its text keeps showing it after a new caretaker's first save.
-  const firstReadersSee = (await readGeneText(db, gene.canonical_symbol))?.readers_see ? 1 : 0
   const statements = [
     // Numbered within the line in the statement itself; UNIQUE (line_id, version)
-    // makes two racing saves end with one winner. A new version keeps the line's
-    // readers-see flag.
+    // makes two racing saves end with one winner.
     db
       .prepare(
         `INSERT INTO icono_caretaker_text_versions
            (version_id, gene_symbol, line_id, version, account_id, caretaker_assignment_id,
-            text, text_sha256, tags, fields_json, readers_see, created_at)
-         SELECT ?, ?, ?, COALESCE(MAX(version), 0) + 1, ?, ?, ?, ?, ?, ?,
-                COALESCE((SELECT readers_see FROM icono_caretaker_text_versions
-                           WHERE line_id = ? ORDER BY version DESC LIMIT 1), ?), ?
+            text, text_sha256, tags, fields_json, created_at)
+         SELECT ?, ?, ?, COALESCE(MAX(version), 0) + 1, ?, ?, ?, ?, ?, ?, ?
            FROM icono_caretaker_text_versions WHERE line_id = ?`,
       )
       .bind(
@@ -600,26 +611,21 @@ export async function saveCaretakerText(env, { geneLocator, accountId, body, wit
         lineId,
         accountId,
         assignment.caretaker_assignment_id,
-        prose.prose,
+        inherited,
         textSha256,
         tags,
         fieldsJson,
-        lineId,
-        firstReadersSee,
         at,
         lineId,
       ),
+    // B-874: a save with Tags is what new images are drawn from.
+    db
+      .prepare(
+        `UPDATE icono_gene_texts SET chosen_caretaker_version_id = ?
+                  WHERE gene_symbol = ?`,
+      )
+      .bind(versionId, gene.canonical_symbol),
   ]
-  // B-874: a save with Tags is what new images are drawn from.
-  if (withTags)
-    statements.push(
-      db
-        .prepare(
-          `UPDATE icono_gene_texts SET chosen_caretaker_version_id = ?
-                    WHERE gene_symbol = ?`,
-        )
-        .bind(versionId, gene.canonical_symbol),
-    )
   await runWrite(db, statements)
   return {
     ok: true,
@@ -634,13 +640,11 @@ export async function saveCaretakerText(env, { geneLocator, accountId, body, wit
 // B-1160: is the role's newest version still its working copy? It stays open
 // through a day of editing, in the caretaker's own time zone (the panel sends its
 // UTC offset; without one, UTC). "Edit from here" on another version starts a new
-// one, so the look being replaced stays in History. A save without Tags never
-// overwrites a version with Tags: that version may be what new images are drawn
-// from. The order check is overwriteWorkingCopy's, inside its UPDATE.
-function workingCopyOpen(latest, body, withTags, at) {
+// one, so the look being replaced stays in History. The order check is
+// overwriteWorkingCopy's, inside its UPDATE.
+function workingCopyOpen(latest, body, at) {
   const basedOn = String(body?.based_on_revision_id || "")
   if (basedOn && basedOn !== latest.version_id) return false
-  if (!withTags && latest.tags != null) return false
   const offset = Number(body?.utc_offset_minutes)
   const minutes = Number.isInteger(offset) && Math.abs(offset) <= 14 * 60 ? offset : 0
   const day = (iso) => new Date(Date.parse(iso) + minutes * 60_000).toISOString().slice(0, 10)
@@ -652,11 +656,8 @@ function workingCopyOpen(latest, body, withTags, at) {
 // version N" keeps naming the exact words. The check is in the UPDATE itself, so
 // an order that lands between our read and this write still wins. Returns false
 // when the copy was frozen, and the caller saves a new version instead.
-async function overwriteWorkingCopy(
-  db,
-  { gene, versionId, text, textSha256, tags, fieldsJson, withTags },
-) {
-  const statements = [
+async function overwriteWorkingCopy(db, { gene, versionId, text, textSha256, tags, fieldsJson }) {
+  const [result] = await db.batch([
     db
       .prepare(
         `UPDATE icono_caretaker_text_versions
@@ -681,19 +682,15 @@ async function overwriteWorkingCopy(
         gene.canonical_symbol,
         versionId,
       ),
-  ]
-  // B-874: a save with Tags is what new images are drawn from. The pointer moves
-  // only if the overwrite happened.
-  if (withTags)
-    statements.push(
-      db
-        .prepare(
-          `UPDATE icono_gene_texts SET chosen_caretaker_version_id = ?
-            WHERE gene_symbol = ? AND changes() > 0`,
-        )
-        .bind(versionId, gene.canonical_symbol),
-    )
-  const [result] = await db.batch(statements)
+    // B-874: a save with Tags is what new images are drawn from. The pointer moves
+    // only if the overwrite happened.
+    db
+      .prepare(
+        `UPDATE icono_gene_texts SET chosen_caretaker_version_id = ?
+          WHERE gene_symbol = ? AND changes() > 0`,
+      )
+      .bind(versionId, gene.canonical_symbol),
+  ])
   return Number(result?.meta?.changes || 0) === 1
 }
 
@@ -710,76 +707,25 @@ async function runWrite(db, statements) {
   }
 }
 
-export async function setCaretakerLineVisibility(env, { geneLocator, accountId, lineId, body }) {
-  const db = rolesDb(env)
-  const { gene } = await requireSteward(db, geneLocator, accountId)
-  if (typeof body?.visible !== "boolean")
-    throw authorityError("VISIBLE_REQUIRED", "visible must be true or false", 400)
-  // B-1106: a new caretaker's gene still uses the original text, and that is
-  // the text the switch shows or hides.
-  if (lineId === FACTORY_LINE_ID) {
-    await runWrite(db, [
-      db
-        .prepare(`UPDATE icono_gene_texts SET readers_see = ? WHERE gene_symbol = ?`)
-        .bind(body.visible ? 1 : 0, gene.canonical_symbol),
-    ])
-    return { ok: true, manifestation_id: lineId, gene }
-  }
-  await requireLine(db, gene, lineId)
-  await runWrite(db, [
-    db
-      .prepare(`UPDATE icono_caretaker_text_versions SET readers_see = ? WHERE line_id = ?`)
-      .bind(body.visible ? 1 : 0, lineId),
-  ])
-  return { ok: true, manifestation_id: lineId, gene }
-}
-
 const GENE = "/api/iconoplasm/caretaker/genes/:gene"
 
 // The panel's routes. `caretakerSession` resolves the signed-in Brinedew account
-// (it 401s without one); `publishGene` rebuilds the gene's stable gene object.
-export function registerCaretakerTextRoutes(app, { caretakerSession, publishGene }) {
+// (it 401s without one).
+export function registerCaretakerTextRoutes(app, { caretakerSession }) {
   const session = async (c) =>
     (await requireBrowserSession(c.req.raw, c.env, caretakerSession)).accountId
-
-  // The stable gene object carries a caretaker text only while readers may see it, so it
-  // is rebuilt only when what readers see changes, not on every autosave of a
-  // hidden text. A failed rebuild tells the panel the public view is behind.
-  async function publicText(env, symbol) {
-    return readPublicGeneText(env, rolesDb(env), symbol)
-  }
   async function write(c, run) {
     try {
       requireStrictSameOriginMutation(c.req.raw)
       const accountId = await session(c)
       const parsed = await readBoundedJson(c.req.raw, SAVE_BODY_LIMIT)
       const geneLocator = decodeURIComponent(c.req.param("gene"))
-      const symbolBefore = (await resolveGene(rolesDb(c.env), geneLocator)).canonical_symbol
-      const before = await publicText(c.env, symbolBefore)
       const { gene, ...result } = await run({ geneLocator, accountId, body: parsed.value })
-      const after = await publicText(c.env, gene.canonical_symbol)
-      let pending = false
-      // Tells the panel whether readers' view changed, so it refreshes the
-      // gene page only then.
-      const changed = before?.prose !== after?.prose
-      if (changed) {
-        try {
-          await publishGene(c.env, gene.canonical_symbol)
-        } catch (error) {
-          console.error("[ICONOPLASM_CARETAKER_CARD_REPUBLISH]", gene.canonical_symbol, error)
-          pending = true
-        }
-      }
-      return jsonResponse({
-        ...result,
-        public_text_changed: changed,
-        ...(pending ? { projection_pending: true } : {}),
-      })
+      return jsonResponse(result)
     } catch (error) {
       return safeErrorResponse(error)
     }
   }
-  const line = (c) => decodeURIComponent(c.req.param("line"))
 
   app.get(GENE, async (c) => {
     try {
@@ -794,7 +740,6 @@ export function registerCaretakerTextRoutes(app, { caretakerSession, publishGene
       const sources = await readCandidateSources(c.env?.ICONOPLASM_DB, dossier.gene.symbol)
       return jsonResponse({
         ...dossier,
-        taggerizer_enabled: !taggerizerDisabled(c.env),
         ...(sources ? { candidate_sources: sources } : {}),
       })
     } catch (error) {
@@ -814,13 +759,5 @@ export function registerCaretakerTextRoutes(app, { caretakerSession, publishGene
       return safeErrorResponse(error)
     }
   })
-  app.post(`${GENE}/saves`, (c) =>
-    write(c, (input) => saveCaretakerText(c.env, { ...input, withTags: true })),
-  )
-  app.post(`${GENE}/revisions`, (c) =>
-    write(c, (input) => saveCaretakerText(c.env, { ...input, withTags: false })),
-  )
-  app.post(`${GENE}/manifestations/:line/page-visibility`, (c) =>
-    write(c, (input) => setCaretakerLineVisibility(c.env, { ...input, lineId: line(c) })),
-  )
+  app.post(`${GENE}/saves`, (c) => write(c, (input) => saveCaretakerText(c.env, input)))
 }
