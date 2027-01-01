@@ -15,8 +15,9 @@ Iconoplasm publishes two objects on Bunny:
 
 - `genes/v3/<SYMBOL>.json` is the whole published record of one gene: the
   projected record, the winning portrait, the complete candidate pool and
-  `published_at`. The record carries the shown manifestation prose and never
-  the Tags (the caretaker panel promises they stay private). It also names the
+  `published_at`. The record carries no prose (B-1397: prose is the
+  workstation's intermediate and never shown on the site) and never the Tags
+  (the caretaker panel promises they stay private). It also names the
   gene's caretaker (`caretaker`: Discord name, Discord picture and start date,
   or null) whenever the role is active or suspended, as `/caretakers` does, so
   every reader sees them at no Worker cost. One pure builder
@@ -244,7 +245,7 @@ Stale, rejected and auto-pick-ineligible candidates never win. Keep `electGeneAu
 
 ## Manifestation priority (workstation vs caretaker)
 
-When workstation prose (`icono_gene_texts`) and caretaker prose (`icono_caretaker_text_versions`) compete on a gene, authority follows caretaker activity:
+When workstation factory text (`icono_gene_texts`) and a caretaker's Tags version (`icono_caretaker_text_versions`) compete on a gene, authority follows caretaker activity. (B-1397: caretakers edit Tags only; a Tags save inherits the base version's prose and its hash, so both sides still name exact prose for generation sources.)
 
 1. **Active caretaker wins:** While a gene has an `active` assignment in `icono_caretaker_assignments` and a non-withdrawn `chosen_caretaker_version_id`, that caretaker version outranks workstation factory regenerations on both the Website (`readGeneText`) and the Workstation (`caretaker_texts` layered over `manifestations`). Portraits always bind strictly to whichever text won.
 2. **Workstation churn stays unobtrusive:** When a changed factory text lands while an active caretaker's choice stays canonical (`icono_gene_texts.updated_at > chosen_version.created_at`), `readCaretakerTexts` records `head.factory_updated_since_choice = true` as read-only metadata, and the Caretaker Panel never interrupts or displays a warning banner to active caretakers.

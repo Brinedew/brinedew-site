@@ -132,6 +132,14 @@
         "rows_written": 0,
         "requests": 1
       }
+    },
+    "iconoplasm/0160_drop_taggerizer_daily_calls.sql": {
+      "online": true,
+      "prediction": {
+        "rows_read": 0,
+        "rows_written": 0,
+        "requests": 1
+      }
     }
   }
 }

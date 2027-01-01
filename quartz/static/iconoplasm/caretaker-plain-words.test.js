@@ -14,7 +14,7 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
 }
 
-function dossier({ visible = false, state = "active" } = {}) {
+function dossier({ state = "active" } = {}) {
   return {
     gene: { gene_id: "gene_stat5a", symbol: "STAT5A" },
     viewer: { is_caretaker: true, can_edit: true, can_accept: false, suspended: false },
@@ -27,14 +27,12 @@ function dossier({ visible = false, state = "active" } = {}) {
         belongs_to_current_assignment: true,
         status: "active",
         row_version: 1,
-        public_page_visible: visible,
-        head_body: "A signal transducer.",
         revisions: [
           {
             manifestation_revision_id: "r1",
             revision_number: 1,
             lifecycle: "active",
-            body: "A signal transducer.",
+            fields: { archetype: ["signal transducer"] },
             derivative: { status: "accepted", recipe_version: "3", tags_sha256: "a".repeat(64) },
             generation_provenance: {
               origin: "generated",

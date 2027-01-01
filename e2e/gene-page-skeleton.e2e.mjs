@@ -101,7 +101,7 @@ test("the gene page skeleton holds the loaded page's boxes", async (t) => {
     const skeleton = await page.evaluate(boxes, [".icono-gene-skeleton", PARTS])
     assert.deepEqual(await page.evaluate(skeletonLeaks), [], label)
 
-    // The skeleton holds no lore box: a gene with public lore grows after it loads.
+    // The skeleton holds no prose box (B-1397 removed the Vignette tab).
     // Nor a caretaker line: on a phone it takes its own row in the toolbar, so a
     // gene with a caretaker (3 of about 19,000 on 2026-10-29) grows there by one
     // row, 1,300 px down the page, below the fold (gene-page-caretaker.e2e.mjs

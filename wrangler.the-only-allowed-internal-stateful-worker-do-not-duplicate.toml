@@ -73,11 +73,6 @@ enabled = false
 persist = true
 head_sampling_rate = 1
 
-# B-995: the caretaker editor's "Tags from prose" and "Prose from Tags" buttons.
-# Workers AI free plan: 10,000 Neurons a day (workers/iconoplasm/caretaker/taggerizer.js).
-[ai]
-binding = "AI"
-
 [[d1_databases]]
 binding = "DB"
 database_name = "geneguessr"
@@ -186,8 +181,6 @@ allowed_sender_addresses = ["noreply@brinedew.bio", "contact@brinedew.bio"]
 [vars]
 # B-832: error reporting (public ingest key; rate-limited to 300 events/hour in Sentry).
 SENTRY_DSN = "https://44c29985415416cc070584965dcd686c@o4512140355239936.ingest.us.sentry.io/4512142881259520"
-# B-995 kill switch: "1" makes the taggerizer route answer 503 and hides the editor buttons.
-ICONOPLASM_TAGGERIZER_DISABLED = "0"
 ICONOPLASM_D1_DATABASE_STORAGE_HARD_LIMIT_BYTES_DO_NOT_SET_CASUALLY = "500000000"
 ICONOPLASM_D1_DATABASE_STORAGE_TARGET_PERCENT_DO_NOT_SET_CASUALLY = "80"
 # ARCHITECTURE FENCE [IPD-001]: Bunny is the healthy-path direct portrait
@@ -345,8 +338,6 @@ destination_address = "brinedew@proton.me"
 allowed_sender_addresses = ["noreply@brinedew.bio", "contact@brinedew.bio"]
 
 [env.staging.vars]
-# B-995 kill switch: "1" makes the taggerizer route answer 503 and hides the editor buttons.
-ICONOPLASM_TAGGERIZER_DISABLED = "0"
 ICONOPLASM_D1_DATABASE_STORAGE_HARD_LIMIT_BYTES_DO_NOT_SET_CASUALLY = "500000000"
 ICONOPLASM_D1_DATABASE_STORAGE_TARGET_PERCENT_DO_NOT_SET_CASUALLY = "80"
 # ARCHITECTURE FENCE [IPD-001]: staging must exercise the same Bunny-primary,

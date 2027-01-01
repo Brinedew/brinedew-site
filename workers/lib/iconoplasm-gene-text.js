@@ -6,10 +6,12 @@ import { readFactoryProse } from "./iconoplasm-factory-prose.js"
 //
 // B-1156: a factory text comes back without its prose (`text` is null), which
 // lives on Bunny (workers/lib/iconoplasm-factory-prose.js). Most callers need only
-// its hash and Tags; the few that show or hand out the prose call withProse.
+// its hash and Tags; the callers that hand out prose for a generation request
+// call withProse.
 //
-// The answer carries the text's Tags, which stay private (B-859): the stable gene object
-// builder takes only what publicGeneText returns.
+// B-1397: prose is the workstation's intermediate, never published: the stable
+// gene object carries no text, and the caretaker panel reads Tags only. The
+// answer carries the text's Tags, which stay private (B-859).
 const GENE_TEXT_SQL = `
 SELECT t.gene_symbol, t.gene_id,
        t.text_id, t.version, t.text_sha256, t.tags, t.fields_json, t.readers_see,
@@ -118,29 +120,4 @@ export async function readGeneTextVersion(db, geneId, textId) {
     fields_json: row.fields_json ?? null,
     readers_see: Number(row.readers_see) === 1,
   })
-}
-
-// What the stable gene object may say about the text: an allowlist, so the Tags the
-// caretaker panel promises to keep private can't reach it (B-859). The text itself
-// only when readers are meant to see it. The page compares
-// `manifestation_revision_id` after a caretaker save to know the gene object caught up.
-// Pass a text that has its prose (withProse) when readers see it.
-export function publicGeneText(geneText) {
-  if (!geneText) return null
-  const visible = geneText.readers_see === true
-  return Object.freeze({
-    gene_id: geneText.gene_id,
-    manifestation_revision_id: geneText.text_id,
-    body_sha256: geneText.text_sha256,
-    public_page_visible: visible,
-    prose: visible ? geneText.text : null,
-  })
-}
-
-// The gene's public text, reading a factory prose from Bunny only when readers
-// see it (no factory text was shown on 2026-10-20, so publication almost never
-// pays that read).
-export async function readPublicGeneText(env, db, symbol) {
-  const geneText = await readGeneText(db, symbol)
-  return publicGeneText(geneText?.readers_see ? await withProse(env, geneText) : geneText)
 }

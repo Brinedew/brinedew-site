@@ -1,15 +1,17 @@
-// B-722: a caretaker can go back to an older wording without losing the newer
-// one. Real browser, real built site; only the caretaker API is a fake server
-// that keeps state like the authority does (every save is a new, immutable
-// version; the image source is a pointer).
+// B-722 / B-1397: a caretaker can roll back to an older look's Tags without losing
+// the newer one. Real browser, real built site; only the caretaker API is a fake
+// server that keeps state like the authority does (every save of another look is
+// a new version; the image source is a pointer). B-1397: the panel edits Tags
+// only; prose stays the workstation's intermediate and never enters the editor.
 //
 // Ways the journey could fail, each asserted below:
-// 1. "Edit from here" does not put the old text in the editor;
+// 1. "Edit from here" does not load the old Tags in the editor;
 // 2. the autosave does not create a new version (nothing saved), or overwrites
 //    the newer version instead of appending;
 // 3. the new version does not record which version it started from;
-// 4. the image source does not move to the restored text;
-// 5. afterwards History loses the newer wording, or cannot show it.
+// 4. the image source does not move to the restored Tags;
+// 5. afterwards History loses the newer Tags, or cannot show them;
+// 6. the panel never sends or edits prose.
 //
 // Needs `pnpm run build` (public-iconoplasm-edge) and an installed Chrome.
 // Screenshots and the request log land in artifacts/e2e/.
@@ -21,19 +23,28 @@ import test from "node:test"
 
 import { HOST, OUT, launchChrome, routeProduction, startSite } from "./harness.mjs"
 
-const OLD = "A guardian who stops damaged cells."
-const NEWER = "A guardian in a lab coat who shouts at damaged cells."
+const OLD_TAGS = "plain coat"
+const OLD_FIELDS = { outfit: ["plain coat"] }
+const NEWER_TAGS = "lab coat, shouting"
+const NEWER_FIELDS = { outfit: ["lab coat"], action: ["shouting"] }
+const ADA_TAGS = "lab coat, guardian stance"
+const ADA_FIELDS = { outfit: ["lab coat"], pose: ["guardian stance"] }
 const DAY = 24 * 60 * 60 * 1000
 
-function savedVersion(id, sequence, msAgo, body) {
+function savedVersion(id, sequence, msAgo, tagsText, fields) {
   return {
     manifestation_revision_id: id,
     revision_number: sequence,
     event_sequence: sequence,
     lifecycle: "active",
     created_at: new Date(Date.now() - msAgo).toISOString(),
-    body,
-    derivative: { status: "accepted", tags_sha256: String(sequence % 10).repeat(64) },
+    tags_text: tagsText,
+    fields,
+    derivative: {
+      manifestation_derivative_id: id,
+      status: "accepted",
+      tags_sha256: String(sequence % 10).repeat(64),
+    },
   }
 }
 
@@ -42,8 +53,8 @@ function savedVersion(id, sequence, msAgo, body) {
 // (B-860) but did not write.
 function fakeAuthority({
   revisions = [
-    savedVersion("revision_2", 2, DAY, NEWER),
-    savedVersion("revision_1", 1, 2 * DAY, OLD),
+    savedVersion("revision_2", 2, DAY, NEWER_TAGS, NEWER_FIELDS),
+    savedVersion("revision_1", 1, 2 * DAY, OLD_TAGS, OLD_FIELDS),
   ],
   predecessor = null,
   canonical = revisions[0].manifestation_revision_id,
@@ -52,6 +63,12 @@ function fakeAuthority({
     head: { head_version: 4, gene_revision: 9, canonical_revision_id: canonical },
     posts: [],
   }
+  const tagsById = new Map(
+    [...revisions, ...(predecessor?.revisions || [])].map((item) => [
+      item.manifestation_revision_id,
+      item,
+    ]),
+  )
   let sequence = Math.max(
     ...[...revisions, ...(predecessor?.revisions || [])].map((item) => item.event_sequence),
   )
@@ -64,9 +81,6 @@ function fakeAuthority({
     status: "active",
     row_version: revisions.length,
     manifestation_head_revision_id: revisions[0].manifestation_revision_id,
-    head_body: revisions[0].body,
-    head_tags: "lab coat",
-    head_fields: { outfit: ["lab coat"] },
     revisions: revisions.map((revision) => ({ ...revision })),
   })
   function dossier() {
@@ -85,74 +99,59 @@ function fakeAuthority({
   function handle(pathname, request) {
     const base = "/api/iconoplasm/caretaker/genes/TP53"
     if (!pathname.startsWith(base)) return pathname.startsWith("/api/iconoplasm/") ? {} : undefined
-    if (request.method() === "GET") return pathname === base ? dossier() : {}
+    if (request.method() === "GET") {
+      const derivative = pathname.match(/\/derivatives\/([^/]+)\/body$/)
+      if (derivative) {
+        const row = tagsById.get(decodeURIComponent(derivative[1]))
+        return row ? { tags: { tags_text: row.tags_text, fields_json: row.fields } } : {}
+      }
+      return pathname === base ? dossier() : {}
+    }
     const suffix = pathname.slice(base.length)
     const body = JSON.parse(request.postData() || "{}")
     state.posts.push({ suffix, body })
-    // B-859 step 3: a save with Tags is one command: the revision, its Tags,
-    // the Tags head and the canonical selection.
+    // B-859/B-874: a save with Tags is one command: the version, its Tags and
+    // the image source. B-1397: it carries no prose.
     if (suffix === "/saves") {
       const number = revisions.length + 1
       sequence++
-      revisions.unshift({
-        manifestation_revision_id: `revision_${number}`,
+      const id = `revision_${number}`
+      const version = {
+        manifestation_revision_id: id,
         revision_number: number,
         event_sequence: sequence,
         lifecycle: "active",
         created_at: new Date().toISOString(),
-        body: body.prose,
+        tags_text: body.tags_text,
+        fields: body.fields_json,
         based_on_revision_id: body.based_on_revision_id,
-        derivative: { status: "accepted", tags_sha256: "c".repeat(64) },
-      })
-      state.head.canonical_revision_id = `revision_${number}`
+        derivative: {
+          manifestation_derivative_id: id,
+          status: "accepted",
+          tags_sha256: "c".repeat(64),
+        },
+      }
+      revisions.unshift(version)
+      tagsById.set(id, version)
+      state.head.canonical_revision_id = id
       state.head.head_version++
       return {
         manifestation_id: "manifestation_current",
-        manifestation_revision_id: `revision_${number}`,
-        manifestation_derivative_id: `derivative_revision_${number}`,
-        canonical_revision_id: `revision_${number}`,
+        manifestation_revision_id: id,
+        manifestation_derivative_id: id,
+        canonical_revision_id: id,
       }
-    }
-    if (suffix === "/revisions") {
-      const number = revisions.length + 1
-      sequence++
-      revisions.unshift({
-        manifestation_revision_id: `revision_${number}`,
-        revision_number: number,
-        event_sequence: sequence,
-        lifecycle: "active",
-        created_at: new Date().toISOString(),
-        body: body.prose,
-        based_on_revision_id: body.based_on_revision_id,
-      })
-      return {
-        manifestation_id: "manifestation_current",
-        manifestation_revision_id: `revision_${number}`,
-      }
-    }
-    const tags = suffix.match(/^\/revisions\/([^/]+)\/tags-derivatives$/)
-    if (tags) {
-      const revision = revisions.find((item) => item.manifestation_revision_id === tags[1])
-      revision.derivative = { status: "accepted", tags_sha256: "c".repeat(64) }
-      return { manifestation_derivative_id: `derivative_${tags[1]}`, derivative_head_version: 0 }
-    }
-    if (/^\/revisions\/[^/]+\/tags-derivative-head$/.test(suffix)) return { ok: true }
-    if (suffix === "/canonical-selections") {
-      state.head.canonical_revision_id = body.manifestation_revision_id
-      state.head.head_version++
-      return { ok: true }
     }
     return { ok: true }
   }
   return { handle, state, revisions }
 }
 
-// B-860, B-874 and B-1160: the nightmare handover. Ada cared for TP53 for weeks; Bob
-// took over and in ten minutes of autosaves replaced her text. Bob (or the next
-// caretaker) must be able to see where Ada's work ends, bring it back in one
-// move, and still manage Ada's lineage, which he did not write.
-const ADA = "A guardian who halts the cell cycle when DNA breaks."
-test("after a bad handover, the previous caretaker's text is one row away and comes back in one move", async (t) => {
+// B-860, B-874 and B-1160: the nightmare handover. Ada cared for TP53 for weeks;
+// Bob took over and replaced her Tags. Bob (or the next caretaker) must be able
+// to see where Ada's work ends, bring it back in one move, and still manage
+// Ada's lineage, which he did not write.
+test("after a bad handover, the previous caretaker's Tags are one row away and come back in one move", async (t) => {
   const browser = await launchChrome(t)
   if (!browser) return
   const { server, origin } = await startSite()
@@ -160,9 +159,12 @@ test("after a bad handover, the previous caretaker's text is one row away and co
   const minute = 60 * 1000
   const authority = fakeAuthority({
     revisions: [
-      savedVersion("bob_3", 5, 50 * minute, "lol gene go brr brr"),
-      savedVersion("bob_2", 4, 55 * minute, "lol gene go brr"),
-      savedVersion("bob_1", 3, 60 * minute, "lol gene"),
+      savedVersion("bob_3", 5, 50 * minute, "lab coat, shouting, fist raised", {
+        outfit: ["lab coat"],
+        action: ["shouting", "fist raised"],
+      }),
+      savedVersion("bob_2", 4, 55 * minute, "lab coat, shouting", NEWER_FIELDS),
+      savedVersion("bob_1", 3, 60 * minute, "lab coat", { outfit: ["lab coat"] }),
     ],
     predecessor: {
       manifestation_id: "manifestation_ada",
@@ -173,8 +175,8 @@ test("after a bad handover, the previous caretaker's text is one row away and co
       status: "active",
       row_version: 2,
       revisions: [
-        savedVersion("ada_2", 2, 3 * DAY, ADA),
-        savedVersion("ada_1", 1, 3 * DAY + 5 * minute, "A guardian who halts the cell cycle."),
+        savedVersion("ada_2", 2, 3 * DAY, ADA_TAGS, ADA_FIELDS),
+        savedVersion("ada_1", 1, 3 * DAY + 5 * minute, "plain coat", OLD_FIELDS),
       ],
     },
   })
@@ -204,7 +206,8 @@ test("after a bad handover, the previous caretaker's text is one row away and co
     // One move: select Ada's last version, edit from it, let autosave run.
     await page.click('[data-icono-caretaker-version="ada_2"]')
     await page.click("[data-icono-caretaker-fork]")
-    assert.equal(await page.locator("[data-icono-caretaker-prose]").inputValue(), ADA)
+    assert.equal(await page.locator("[data-icono-caretaker-tags]").inputValue(), ADA_TAGS)
+    assert.equal(await page.locator("[data-icono-caretaker-prose]").count(), 0)
     await page.waitForFunction(
       () =>
         document.querySelector("[data-icono-caretaker-autosave-state]")?.dataset.state === "saved",
@@ -212,8 +215,9 @@ test("after a bad handover, the previous caretaker's text is one row away and co
       { timeout: 20_000 },
     )
     const saved = authority.state.posts.find((post) => post.suffix === "/saves").body
-    assert.equal(saved.prose, ADA, "Ada's text is saved as the newest version")
+    assert.equal(saved.tags_text, ADA_TAGS, "Ada's Tags are saved as the newest version")
     assert.equal(saved.based_on_revision_id, "ada_2", "and records that it came from Ada's")
+    assert.equal("prose" in saved, false, "the panel never sends prose")
     assert.equal(authority.state.head.canonical_revision_id, "revision_4", "images use it")
 
     // Bob's run is still in History, and Ada's lineage is still Bob's to manage.
@@ -239,7 +243,7 @@ test("after a bad handover, the previous caretaker's text is one row away and co
   }
 })
 
-test("a caretaker restores an older wording and the newer one stays in History", async (t) => {
+test("a caretaker restores an older look's Tags and the newer one stays in History", async (t) => {
   const browser = await launchChrome(t)
   if (!browser) return
   const { server, origin } = await startSite()
@@ -252,34 +256,35 @@ test("a caretaker restores an older wording and the newer one stays in History",
     await page.goto(`${HOST}/gene/TP53?caretaker=open`)
     await page.waitForSelector(".icono-caretaker-dialog[open]", { timeout: 30_000 })
 
-    // Pick the old wording in History and edit from it.
+    // Pick the old look in History and edit from it.
     await page.click('[data-icono-caretaker-tab="history"]')
     await page.click('[data-icono-caretaker-version="revision_1"]')
     await page.screenshot({ path: path.join(OUT, "caretaker-restore-1-history.png") })
     await page.click("[data-icono-caretaker-fork]")
-    const editor = page.locator("[data-icono-caretaker-prose]")
-    assert.equal(await editor.inputValue(), OLD, "1: the old text is in the editor")
+    const editor = page.locator("[data-icono-caretaker-tags]")
+    assert.equal(await editor.inputValue(), OLD_TAGS, "1: the old Tags are in the editor")
 
-    // Autosave runs after 1.1 s of quiet: one authority call (B-859), then Saved.
+    // Autosave runs after 1.1 s of quiet: one authority call, then Saved.
     await page.waitForFunction(
       () =>
         document.querySelector("[data-icono-caretaker-autosave-state]")?.dataset.state === "saved",
       null,
       { timeout: 20_000 },
     )
-    const suffixes = authority.state.posts.map((post) => post.suffix.replace(/revision_\d+/, "R"))
+    const suffixes = authority.state.posts.map((post) => post.suffix)
     assert.deepEqual(suffixes, ["/saves"], "2: one save appends one version")
     const saved = authority.state.posts[0].body
-    assert.equal(saved.prose, OLD, "2: the saved text is the old wording")
+    assert.equal(saved.tags_text, OLD_TAGS, "2: the saved Tags are the old look")
+    assert.equal("prose" in saved, false, "6: prose never reaches the editor or the save")
     assert.equal(saved.based_on_revision_id, "revision_1", "3: it records where it started")
     assert.equal(authority.revisions.length, 3, "2: appended, nothing overwritten")
     assert.equal(
       authority.state.head.canonical_revision_id,
       "revision_3",
-      "4: new images are drawn from the restored text",
+      "4: new images are drawn from the restored Tags",
     )
 
-    // History still holds the newer wording, readable in the preview.
+    // History still holds the newer look, readable as tag chips in the preview.
     await page.click('[data-icono-caretaker-tab="history"]')
     const rows = await page.$$eval("[data-icono-caretaker-version]", (items) =>
       items.map((item) => item.getAttribute("data-icono-caretaker-version")),
@@ -289,7 +294,8 @@ test("a caretaker restores an older wording and the newer one stays in History",
     }
     await page.click('[data-icono-caretaker-version="revision_2"]')
     const preview = await page.textContent("[data-icono-caretaker-preview]")
-    assert.equal(preview.includes("shouts at damaged cells"), true, "5: the newer wording reads")
+    assert.equal(preview.includes("shouting"), true, "5: the newer Tags still read")
+    assert.equal(preview.includes("prose"), false, "6: no prose in History")
     await page.screenshot({ path: path.join(OUT, "caretaker-restore-2-after.png") })
     await context.close()
   } finally {

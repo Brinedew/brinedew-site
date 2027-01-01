@@ -14,13 +14,34 @@ keeps the hash, the length in characters (the caretaker admin shows it beside a 
 Tags (B-1156: the prose was 72 MiB of the 500 MB D1). The gene's text is the
 chosen caretaker version unless it was withdrawn, and the factory text otherwise
 (`readGeneText`); the workstation reads it back through `GET /api/iconoplasm/admin/texts`.
-Claiming a gene, offers and tenure still run on the older caretaker commands until B-1065's B2b
-moves them into the main database.
+
+## Caretakers edit Tags; prose is the workstation's intermediate (B-1397)
+
+- The caretaker panel shows and edits **Tags only**: the Tag chip editor, Tag history with
+  added/removed chips, portraits and "Made from version N". There is no prose editor, no
+  character count, no Auto buttons, no "Show on the gene page" switch and no prose diff.
+- Prose remains the workstation's intermediate: the factory text's prose is written by the
+  workstation and stored on Bunny exactly as before (`writeFactoryGeneText`, `readGeneText`,
+  `withProse`), because every generation request validates and hands out the exact source
+  prose (`workers/lib/iconoplasm-generation-provenance.js`). It is never shown on the site.
+- A caretaker save (`POST .../saves`) carries Tags and fields only. It inherits the prose of
+  its base version — the named `based_on_revision_id` ("Edit from here"), else the role's
+  newest version, else the gene's current text (a caretaker version in D1 or the factory
+  prose on Bunny) — and records that prose's `text_sha256`, so version rows stay valid
+  generation sources. The dossier and save responses never return prose (`revisionView` has
+  no `body`), and the retired prose-only `/revisions` route and `/page-visibility` route
+  are gone.
+- The public gene page has no Vignette section, and the stable gene object carries no
+  `canonical_manifestation`. Tags are never published; the caretaker's editor reads them
+  through an authenticated route. The daily digest has no lore section.
+- The old on-site taggerizer (Workers AI "Auto-extract tags from prose" / "Auto-correct
+  prose from tags") was removed with the editor buttons, its daily call counter table and
+  the Worker's `[ai]` binding.
 
 ## The caretaker stewards the gene; the writer owns nothing
 
-- No one owns a manifestation. The active caretaker of a gene may edit, show or hide, withdraw,
-  restore any line on it, whoever wrote it. History names each version's writer.
+- No one owns a manifestation. The active caretaker of a gene may edit, withdraw, restore
+  any line on it, whoever wrote it. History names each version's writer.
 - A former caretaker has no say over text they left, and a stranger has none: both are refused
   and nothing changes. Leaving always keeps what was written.
 - Any active Brinedew account signed in through Discord may claim an available gene (server
@@ -39,18 +60,18 @@ moves them into the main database.
   ordered from it (an order, a receipt or an in-site job names it), on the first save of a new day
   in the caretaker's own time zone (the panel sends `utc_offset_minutes`), on "Edit from here"
   from another version (`based_on_revision_id`), and when another caretaker takes over (each role
-  has its own line). A save without Tags never overwrites a version with Tags. The order check is
+  has its own line). The order check is
   inside the overwrite's own UPDATE, so an order that lands mid-save still wins and "Made from
-  version N" always names the exact words. Caretakers curate chip by chip (144 of 160 follow-up
+  version N" always names the exact Tags. Caretakers curate chip by chip (144 of 160 follow-up
   saves on 2026-10-20 changed only Tags), so a version per pause was noise: CTCF had 31, three of
   which made portraits. Migration 0142 folded the old versions the same way.
 - Versions of a line are numbered 1, 2, 3 and so on. Writing after a withdrawal starts a new line.
 - History shows one row per version: when, who, how many tags it added and removed against the
-  row below, whether the text changed, and the portraits drawn from it. Selecting a row shows
-  the tag changes as chips, the text diff, every portrait (opened in the gene page's viewer) and
-  "Edit from here". The Original sits at the bottom.
-- A save with Tags becomes the version new images are drawn from. A prose-only save is kept in
-  History but changes nothing else.
+  row below, and the portraits drawn from it. Selecting a row shows the tag changes as chips,
+  every portrait (opened in the gene page's viewer) and "Edit from here", which loads that
+  version's Tags into the editor and saves them as a new version based on it. The Original sits
+  at the bottom.
+- A save with Tags becomes the version new images are drawn from.
 - Withdrawing a line hides all its versions. The gene falls back to the newest tagged version
   still standing, then to the factory text. Restoring brings back the versions withdrawn with the
   line's newest one and makes the line's newest tagged version the gene's text again. Withdrawal
@@ -58,19 +79,14 @@ moves them into the main database.
   runs the account erase command in `docs/ICONOPLASM_OPERATIONS.md`; erasure and an
   administrator's "end and withdraw" withdraw that tenure's lines in the same batch.
 - The factory line cannot be withdrawn and is the last fallback.
-- Prose shows under the gene card only while its line is shown on the page (hidden by default)
-  and renders as text under CSP, never as markup. The stable gene object is rebuilt only when the prose readers
-  see changes; if that rebuild fails, the reply says `projection_pending` and the next publish
-  catches up. Tags are never published; the caretaker's editor reads them through an
-  authenticated route.
 
 ## Retries save once; the actor comes from the session
 
 - A command ID is an idempotency key: the version ID is derived from the account and the command
   ID, so a retried autosave returns the version it already saved instead of saving twice.
 - Two saves racing on one line both read the next number; the database's unique (line, version)
-  key lets one in and answers the other `409 TEXT_VERSION_CONFLICT`. The panel keeps the text and
-  the retry saves it again, so the later save wins.
+  key lets one in and answers the other `409 TEXT_VERSION_CONFLICT`. The panel keeps the Tags and
+  the retry saves them again, so the later save wins.
 - A user command takes its actor from the authenticated session; an actor ID in a body is ignored.
   A cross-site or non-JSON mutation is refused before parsing, and a body is at most 96 KiB. Only
   the gene's active caretaker may write; a past caretaker and a stranger get `404`, and a
@@ -87,28 +103,13 @@ moves them into the main database.
   (`manifestations` table), where its description batches still write; each finished text goes to
   the Website through the route below.
 - Factory text changes only through the workstation's `PUT /api/iconoplasm/admin/texts`; a
-  caretaker's prose changes only through their own save (B-831, B-949).
+  caretaker's Tags change only through their own save (B-831, B-949).
 
 ## The size limit
 
-Prose is at most 10,000 code points and 16 KiB, checked the same way in the browser and on the
+Factory prose is at most 10,000 code points and 16 KiB, checked the same way in the browser and on the
 Website (`workers/lib/iconoplasm-manifestation-prose.js`). 99.9% of the original texts fit
-(measured on `prompts.db`, B-977).
-
-## The Tags helper only suggests
-
-The editor's "Auto-extract tags from prose" and "Auto-correct prose from tags" buttons call
-`POST /api/iconoplasm/caretaker/genes/<gene>/taggerize`
-(`workers/iconoplasm/caretaker/taggerizer.js`). The route answers with a suggestion and
-saves nothing; the editor fills it in, marks it unsaved and waits for the caretaker's
-Save, which is the ordinary save with Tags. For prose, the
-editor also sends the Tags last saved with it; the model is told only what changed and
-returns find/replace edits, which the route applies, so text no edit touches stays
-exactly as the caretaker wrote it. Only the gene's
-active caretaker may call it. It runs Cloudflare Workers AI (`AI` binding, model id in
-the module header) on the free plan's 10,000 Neurons a day, so each caretaker gets 30
-calls per UTC day (`icono_taggerizer_daily_calls`, one upsert per call) and
-`ICONOPLASM_TAGGERIZER_DISABLED = "1"` switches the route off and hides the buttons.
+(measured on `prompts.db`, B-977). Caretaker saves carry Tags and fields only (at most 32 KiB).
 
 ## Images use exact sources, and releases are proven in a browser
 

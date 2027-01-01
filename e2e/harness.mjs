@@ -153,18 +153,13 @@ export async function routeProduction(
 
 // Runs in the page: every visible button inside `root`, with its box, font,
 // rendered line count and computed colours.
-// A caretaker can show or hide a gene's lore at any moment, so a test that
-// expects no lore pins it hidden instead of trusting today's live object
-// (2026-10-21: TP53's caretaker turned its lore on and two tests went red).
-// `fields` overrides more of the object, e.g. `{ caretaker: null }`.
+// B-1397: the public gene object carries no prose any more (the gene page has no
+// lore box). Kept as the shared fixture hook for tests that override a field on
+// the live object, e.g. `{ caretaker: null }`.
 export async function fulfillWithoutLore(route, fields = {}) {
   const response = await route.fetch()
   const gene = await response.json()
-  gene.canonical_manifestation = {
-    ...gene.canonical_manifestation,
-    public_page_visible: false,
-    prose: null,
-  }
+  delete gene.canonical_manifestation
   await route.fulfill({ response, json: { ...gene, ...fields } })
 }
 

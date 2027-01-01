@@ -345,9 +345,9 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       document.head.appendChild(stylesheet)
     }
     caretakerPanelPromise = Promise.all([
-      import("./caretaker-manifestations.js?v=e8e7a34a98b9ed17"),
+      import("./caretaker-manifestations.js?v=7d39a343c2939901"),
       import("./caretaker-supervote.js?v=dbf04f8b3796f4cc"),
-      import("./caretaker-candidate-sources.js?v=be6568d10ad24e87"),
+      import("./caretaker-candidate-sources.js?v=b0a2a1f23fe5b963"),
     ]).then(function (modules) {
       var candidateSourceLinks = modules[2].createCandidateSourceLinks()
       var supervoteControls = modules[1].createCaretakerSupervoteControls({
@@ -361,32 +361,6 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         fetchJSON: fetchAuthedJSON,
         escapeHtml: esc,
         loginUrl: voteLoginUrl(),
-        onCanonicalChanged: function (symbol, expectation) {
-          invalidateGeneDetail(symbol)
-          markGeneOriginFresh(symbol)
-          // The caretaker who just changed the text reads it from the origin:
-          // Bunny's edge would show the old text for up to a minute.
-          var fresh = { forceFresh: true, fromOrigin: true }
-          return fetchGeneDetail(symbol, fresh).then(function (gene) {
-            var route = getRoute()
-            var content = document.getElementById("icono-gene-content")
-            if (
-              route.page !== "gene" ||
-              normalizedSymbol(route.symbol) !== normalizedSymbol(symbol) ||
-              !content
-            ) {
-              return
-            }
-            reconcilePublicManifestationSection(content, gene)
-            var canonical = gene && gene.canonical_manifestation
-            return !!(
-              expectation &&
-              String((canonical && canonical.manifestation_revision_id) || "") ===
-                expectation.canonicalRevisionId &&
-              (canonical?.public_page_visible === true) === expectation.publicPageVisible
-            )
-          })
-        },
         onDossierChanged: function (detail) {
           var viewerIsCaretaker = detail.dossier?.viewer?.is_caretaker === true
           iconoSidebarState.caretaker = viewerIsCaretaker
@@ -562,7 +536,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   }
 
   // B-1104: what a switch leaves on the old gene and what it undoes there. Each
-  // line answers one fear a switching caretaker has: their lore, their supervote,
+  // line answers one fear a switching caretaker has: their Tags, their supervote,
   // editing, the way back. The words began as Echo's ("Wikipedia utility page"
   // voice, 17 Oct 2026), were read for misreadings, then merged and trimmed so the
   // dialog fits a 375 x 548 phone screen without a scroll bar. B-1137: with no
@@ -581,11 +555,11 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       "</h3><ul>" +
       item(
         from +
-          " keeps showing your vignette unless a new caretaker of " +
+          " keeps the Tags you saved unless a new caretaker of " +
           from +
           " saves their own. Every version stays in " +
           from +
-          "'s vignette history.",
+          "'s history.",
       ) +
       item("You can become " + from + "'s caretaker again later, if nobody else has taken it.") +
       "</ul></section>" +
@@ -606,8 +580,8 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
       item(
         "You can no longer edit " +
           from +
-          "'s vignette." +
-          (to ? " You can now edit " + to + "'s vignette." : ""),
+          "'s Tags." +
+          (to ? " You can now edit " + to + "'s Tags." : ""),
       ) +
       "</ul></section>" +
       "</div>"
@@ -615,7 +589,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
   }
 
   var CARETAKER_CAPABILITIES_MARKUP =
-    '<div class="icono-caretaker-capabilities"><p>For their chosen gene, caretakers can:</p><ul><li>Write and revise gene character design (&quot;manifestation&quot;) as prose and tags</li><li>Rollback to an earlier manifestation version</li><li>Show or hide manifestation prose on the gene page.</li><li>Long-press the vote button to assign a 10x supervote to a single candidate image.</li><li>Get contacted on Discord by other caretakers</li></ul></div>'
+    '<div class="icono-caretaker-capabilities"><p>For their chosen gene, caretakers can:</p><ul><li>Edit the gene’s character Tags, the traits every portrait is drawn from</li><li>Roll back to an earlier saved version of the Tags</li><li>Long-press the vote button to assign a 10x supervote to a single candidate image.</li><li>Get contacted on Discord by other caretakers</li></ul></div>'
 
   function caretakerTermsMarkup(terms, checked) {
     return (
@@ -12453,75 +12427,20 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     }
   }
 
-  // Caretakers break paragraphs with one newline. Each becomes a block line
-  // inside the one <p>, so the Overview's four-line clamp still holds.
-  function loreParagraphs(prose) {
-    return prose
-      .split(/\n+/)
-      .filter(function (part) {
-        return part.trim()
-      })
-      .map(function (part) {
-        return '<span class="icono-public-manifestation__para">' + esc(part) + "</span>"
-      })
-      .join("")
-  }
-
-  function publicManifestationMarkup(g) {
-    var publicManifestation = g && g.canonical_manifestation
-    if (
-      !publicManifestation ||
-      publicManifestation.public_page_visible !== true ||
-      !String(publicManifestation.prose || "").trim()
-    ) {
-      return ""
-    }
-    return (
-      '<section class="icono-public-manifestation" aria-labelledby="icono-public-manifestation-title">' +
-      '<h2 id="icono-public-manifestation-title">Vignette</h2>' +
-      '<p class="icono-public-manifestation__body">' +
-      loreParagraphs(String(publicManifestation.prose)) +
-      "</p></section>"
-    )
-  }
-
-  function reconcilePublicManifestationSection(container, g) {
-    if (!container) return
-    var current = container.querySelector(".icono-public-manifestation")
-    var markup = publicManifestationMarkup(g)
-    if (!markup) {
-      if (current) current.remove()
-      syncGeneTabs(container)
-      return
-    }
-    var template = document.createElement("template")
-    template.innerHTML = markup
-    var replacement = template.content.firstElementChild
-    if (!replacement) return
-    if (current) current.replaceWith(replacement)
-    else {
-      var part = container.querySelector('[data-icono-gene-part="lore"]')
-      if (part) part.insertBefore(replacement, part.firstChild)
-    }
-    syncGeneTabs(container)
-  }
-
   // B-1101: the gene's sections sit under the lead card as tabs. Overview is the
   // page as it was, each section cut to a slice that ends in a way into its own
   // tab, the way a GitHub or Reddit profile's Overview shows a little of each
   // tab (owner, 2026-10-17: "A compressed slice from other tabs"). A tab shows
-  // only when its section has something in it, like GitHub hiding a
-  // repository's Wiki tab while the wiki is off.
+  // only when its section has something in it. B-1397: prose is the workstation's
+  // intermediate now, so the Vignette tab is gone; the page has no prose section.
   var GENE_TABS = [
     { id: "overview", label: "Overview" },
-    { id: "lore", label: "Vignette" },
     { id: "comments", label: "Comments" },
     { id: "candidates", label: "Candidates" },
   ]
   // #gene-comments is the address caretaker notifications link to.
   var GENE_TAB_HASHES = {
     "#overview": "overview",
-    "#lore": "lore",
     "#comments": "comments",
     "#gene-comments": "comments",
     "#candidates": "candidates",
@@ -12533,7 +12452,6 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     if (id === "overview" || id === "comments") return true
     var part = tabs.querySelector('[data-icono-gene-part="' + id + '"]')
     if (!part) return false
-    if (id === "lore") return !!part.querySelector(".icono-public-manifestation")
     return !!part.querySelector("[data-icono-candidate-strip], [data-icono-candidates-retry]")
   }
 
@@ -12541,15 +12459,10 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     return Array.prototype.slice.call(tabs.querySelectorAll("[data-icono-gene-tab]"))
   }
 
-  // The "Read more" and "See all" links under the lore and comments slices
-  // show only when the slice actually leaves something out.
+  // The "See all" link under the comments slice shows only when the slice
+  // actually leaves a comment out.
   function syncGeneSliceLinks(tabs) {
     var overview = tabs.getAttribute("data-icono-gene-selected") === "overview"
-    var lore = tabs.querySelector('[data-icono-gene-more="lore"]')
-    if (lore) {
-      var body = tabs.querySelector(".icono-public-manifestation__body")
-      lore.hidden = !overview || !body || body.scrollHeight <= body.clientHeight + 1
-    }
     var comments = tabs.querySelector('[data-icono-gene-more="comments"]')
     if (comments) {
       var n = tabs.querySelectorAll("[data-icono-suggest-list] > .icono-suggest-item").length
@@ -12697,12 +12610,6 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
         updateHash: true,
       })
     })
-    // The lore clamp depends on the reading face, which can arrive late.
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        if (tabs.isConnected) syncGeneSliceLinks(tabs)
-      })
-    }
   }
 
   function genePartMarkup(id, inner, moreLabel) {
@@ -12730,15 +12637,14 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
 
     html += '<div class="icono-caretaker-island" data-icono-caretaker-island hidden></div>'
 
-    // Order (owner, 2026-10-17): lore, then the conversation about this gene,
-    // then the pile of other candidates; the Discord invite closes the page.
+    // Order (owner, 2026-10-17): the conversation about this gene, then the
+    // pile of other candidates; the Discord invite closes the page.
     html +=
       '<div class="icono-gene-tabs" data-icono-gene-tabs>' +
       '<div class="icono-gene-tablist" role="tablist" aria-label="' +
       esc(normalizedSymbol(g.symbol) || g.symbol || "") +
       '" data-icono-gene-tablist></div>' +
       '<div class="icono-gene-tabpanel" id="icono-gene-tabpanel" role="tabpanel" data-icono-gene-tabpanel>' +
-      genePartMarkup("lore", publicManifestationMarkup(g), "Read more") +
       genePartMarkup(
         "comments",
         "<div data-icono-suggest-island>" + buildSuggestSectionMarkup(g.symbol) + "</div>",

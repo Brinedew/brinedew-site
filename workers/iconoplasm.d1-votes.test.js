@@ -253,7 +253,6 @@ function seedGene(db, symbol, { fullName = symbol, color = null } = {}) {
 
 // The publisher's canonical text reader, for genes with no text (the manifestation
 // authority has its own tests).
-const noText = async () => null
 const upvotesOf = (geneObject) => geneObject.portrait_candidates[0]?.image_upvotes ?? 0
 
 function seedPublished(db, symbol, asset, { override = 0 } = {}) {
@@ -926,7 +925,6 @@ test("11: a vote that lands while its gene's object is written is republished on
   await vote(db, "TP53", sha("a"), "u1", 1)
   const quiet = await publishIconoplasmGeneStableObject(env, "TP53", {
     objects,
-    readManifestation: noText,
   })
   assert.deepEqual(
     written.map((object) => [upvotesOf(object), object.vote_version]),
@@ -941,11 +939,10 @@ test("11: a vote that lands while its gene's object is written is republished on
   await vote(db, "TP53", sha("a"), "u2", 1)
   interleave = async () => {
     await vote(db, "TP53", sha("a"), "u3", 1)
-    await publishIconoplasmGeneStableObject(env, "TP53", { objects, readManifestation: noText })
+    await publishIconoplasmGeneStableObject(env, "TP53", { objects })
   }
   const result = await publishIconoplasmGeneStableObject(env, "TP53", {
     objects,
-    readManifestation: noText,
   })
   assert.deepEqual(
     written.map((object) => [upvotesOf(object), object.vote_version]),
@@ -993,7 +990,7 @@ test("11: the republish rechecks after every write, at most three passes", async
   }
   const landVote = (userId) => async () => {
     await vote(db, "TP53", sha("a"), userId, 1)
-    await publishIconoplasmGeneStableObject(env, "TP53", { objects, readManifestation: noText })
+    await publishIconoplasmGeneStableObject(env, "TP53", { objects })
   }
 
   // Two votes land in two different PUT windows: the second one is only seen
@@ -1004,7 +1001,6 @@ test("11: the republish rechecks after every write, at most three passes", async
   interleaves.push(landVote("u3"), landVote("u4"))
   const result = await publishIconoplasmGeneStableObject(env, "TP53", {
     objects,
-    readManifestation: noText,
   })
   assert.deepEqual(
     written,
@@ -1029,7 +1025,6 @@ test("11: the republish rechecks after every write, at most three passes", async
   for (const userId of ["u5", "u6", "u7", "u8", "u9"]) interleaves.push(landVote(userId))
   const stormy = await publishIconoplasmGeneStableObject(env, "TP53", {
     objects,
-    readManifestation: noText,
   })
   assert.equal(ownWrites, 3, "three passes, never a fourth")
   assert.equal(stormy.republished_after_vote, true)

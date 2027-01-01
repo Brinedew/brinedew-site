@@ -678,7 +678,7 @@ export function createIconoplasmApp({
   )
 
   // B-1065: the caretaker panel and role routes, on the main database.
-  registerCaretakerTextRoutes(app, { caretakerSession, publishGene })
+  registerCaretakerTextRoutes(app, { caretakerSession })
   registerCaretakerRoleRoutes(app, { caretakerSession, settleGene })
 
   assertEveryAdminRoutePriced(app, {

@@ -34,7 +34,11 @@ function look(id, hours, body, fields) {
     created_at: new Date(BASE + hours * 3_600_000).toISOString(),
     body,
     fields,
-    derivative: { status: "accepted", tags_sha256: String(sequence).padStart(64, "0") },
+    derivative: {
+      manifestation_derivative_id: id,
+      status: "accepted",
+      tags_sha256: String(sequence).padStart(64, "0"),
+    },
   }
 }
 
@@ -135,6 +139,7 @@ function history(dossier, options = {}) {
       inLightbox:
         preview?.querySelector("[data-icono-lightbox] [data-icono-pswp]") !== null &&
         preview?.querySelector("[data-icono-lightbox]") !== null,
+      canFork: preview?.querySelector("[data-icono-caretaker-fork]") !== null,
     },
   }
 }
@@ -151,19 +156,21 @@ test("History lists one row per look, newest first, with the Original at the bot
   assert.equal(view.rows[0].text.includes("Caretaker 957F16BE"), true, view.rows[0].text)
 })
 
-test("each row counts the tags it added and removed against the look below it", () => {
+test("each row counts the tags it added and removed against the look below it (B-1397: no prose marks)", () => {
   const view = history(ctcf())
   // v31 against v27: +1 (metal handles), −0; the tag that moved category is no change.
   assert.equal(view.rows[0].text.includes("+1"), true, view.rows[0].text)
   assert.equal(view.rows[0].text.includes("−0"), true, view.rows[0].text)
-  assert.equal(view.rows[0].text.includes("Text edited"), true, view.rows[0].text)
-  // v27 against v12: +2 −0, tags only.
+  // v27 against v12: +2 −0.
   assert.equal(view.rows[1].text.includes("+2"), true, view.rows[1].text)
-  assert.equal(view.rows[1].text.includes("Text edited"), false, view.rows[1].text)
-  // v12 against the Original: +2 −2 and a rewrite.
+  // v12 against the Original: +2 −2.
   assert.equal(view.rows[2].text.includes("+2"), true, view.rows[2].text)
   assert.equal(view.rows[2].text.includes("−2"), true, view.rows[2].text)
-  assert.equal(view.rows[2].text.includes("Text edited"), true, view.rows[2].text)
+  // Tags are the only thing a look counts; prose never appears in History.
+  for (const row of view.rows) {
+    assert.equal(row.text.includes("Text edited"), false, row.text)
+    assert.equal(row.text.includes("Text removed"), false, row.text)
+  }
 })
 
 test("each row shows the first four portraits drawn from it and how many more", () => {
@@ -182,7 +189,8 @@ test("selecting a look shows its tag changes as chips and every portrait, openab
   assert.deepEqual(view.preview.added, ["bookshelves with metal handles"])
   assert.deepEqual(view.preview.removed, [])
   assert.equal(view.preview.text.includes("changes since version 2"), true, view.preview.text)
-  assert.equal(view.preview.text.includes("It never lets go."), true, "the text diff shows")
+  assert.equal(view.preview.text.includes("It never lets go."), false, "prose never shows")
+  assert.equal(view.preview.text.includes(TEXT), false, "prose never shows")
   assert.equal(view.preview.portraits.length, 20)
   assert.equal(
     view.preview.portraits[0],
@@ -211,12 +219,14 @@ test("a handover keeps the previous caretaker's last look as its own row", () =>
   assert.equal(view.preview.text.includes("Edit from here"), true)
 })
 
-test("a withdrawn caretaker's looks say they were withdrawn", () => {
+test("a withdrawn caretaker's looks say they were withdrawn and cannot be forked", () => {
   const d = ctcf()
   d.manifestations[0].status = "withdrawn"
-  const view = history(d)
+  d.manifestations[0].revisions[0].lifecycle = "withdrawn"
+  const view = history(d, { selectedRevisionId: "v31" })
   assert.equal(view.rows[0].text.includes("Withdrawn"), true, view.rows[0].text)
   assert.equal(view.rows.at(-1).text.includes("Withdrawn"), false)
+  assert.equal(view.preview.canFork, false, "a withdrawn version cannot be forked")
 })
 
 test("clicking a row in the live modal shows that look", async () => {

@@ -71,13 +71,6 @@ function tp53GeneObject({ includeNewCandidate }) {
     api_version: "v1",
     candidate_count: candidates.length,
     canonical_key: "symbol",
-    canonical_manifestation: {
-      body_sha256: "d".repeat(64),
-      gene_id: "gene_tp53",
-      manifestation_revision_id: "rev_1",
-      prose: null,
-      public_page_visible: false,
-    },
     canonical_symbol: "TP53",
     caretaker: null,
     color: "#3b5b76",

@@ -58,7 +58,6 @@ function harness({
     publishGene: (env, symbol) => {
       if (failOn === symbol) throw new Error("Bunny Storage PUT failed (503)")
       return publishIconoplasmGeneStableObject(env, symbol, {
-        readManifestation: async () => null,
         objects: {
           async writeStable(key, value) {
             geneObjects.set(key, value)

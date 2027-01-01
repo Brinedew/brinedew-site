@@ -1,17 +1,6 @@
-import "./vendor/diff.min.js?v=b51a9d2885f2c090"
-
-// Same limit as workers/lib/iconoplasm-manifestation-prose.js; the rules behind it are in
-// docs/CARETAKER_MANIFESTATION_AUTHORITY.md.
-export const MAX_PROSE_CODE_POINTS = 10000
-export const MAX_PROSE_BYTES = 16 * 1024
-
-export function codePointLength(value) {
-  return Array.from(String(value || "")).length
-}
-
-function utf8Length(value) {
-  return new TextEncoder().encode(String(value || "")).byteLength
-}
+// B-1397: the caretaker panel edits Tags only. Prose is the workstation's
+// intermediate and never crosses this wire, so the model carries no text, no
+// diff and no helper switch.
 
 export function commandId() {
   if (globalThis.crypto?.randomUUID) {
@@ -88,16 +77,8 @@ export function normalizedDossier(payload, symbol) {
       manifestation.revisions.push({ ...revision, pinned: true })
     },
   )
-  manifestations.forEach(function restorePinnedHeadBody(manifestation) {
-    const headRevision = manifestation.revisions.find(function findHead(revision) {
-      return revision.manifestation_revision_id === manifestation.manifestation_head_revision_id
-    })
-    if (headRevision) manifestation.head_body = String(headRevision.body || "")
-  })
   return {
     enabled: source.enabled !== false,
-    // B-995: the server switches the Tags helper off (kill switch, or no AI binding).
-    taggerizer_enabled: source.taggerizer_enabled === true,
     gene: {
       gene_id: String(source.gene?.gene_id || ""),
       symbol: normalizedSymbol(source.gene?.symbol || symbol),
@@ -121,8 +102,6 @@ export function normalizedDossier(payload, symbol) {
       origin: String(head.origin || ""),
       factory_updated_since_choice: head.factory_updated_since_choice === true,
       factory_updated_at: String(head.factory_updated_at || ""),
-      manifestation_id: String(head.manifestation_id || ""),
-      public_page_visible: head.public_page_visible === true,
     },
     manifestations,
     // B-724: which saved version made each candidate image (bound images only).
@@ -141,23 +120,6 @@ export function normalizedDossier(payload, symbol) {
       total_count: Math.max(0, Number(source.history?.total_count || 0) || 0),
     },
   }
-}
-
-export function proseValidationError(prose) {
-  const text = String(prose || "")
-    .normalize("NFC")
-    .replace(/\r\n?/g, "\n")
-  if (!text.trim()) return "Write a manifestation before saving."
-  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(text)) {
-    return "The manifestation contains an unsupported control character."
-  }
-  if (codePointLength(text) > MAX_PROSE_CODE_POINTS) {
-    return `Keep the manifestation to ${MAX_PROSE_CODE_POINTS.toLocaleString()} characters or fewer.`
-  }
-  if (utf8Length(text) > MAX_PROSE_BYTES) {
-    return "The manifestation is over the 16 KiB storage limit."
-  }
-  return ""
 }
 
 export function ownManifestation(dossier) {
@@ -200,24 +162,4 @@ export function revisionById(dossier, revisionId) {
   return allRevisions(dossier).find(function (item) {
     return item.revision?.manifestation_revision_id === revisionId
   })
-}
-
-// History diffs come from jsdiff's diffWords (npm `diff` 9.0.0, BSD-3, see
-// vendor/diff.LICENSE.txt), the Myers word diff most JavaScript diff views use.
-// Its browser build sets globalThis.Diff. The homemade LCS it replaced gave up
-// above 160,000 token pairs, about two 700-word texts, and fell back to striking
-// out the whole text: every full-length manifestation showed one mega diff.
-// Whitespace is ignored when matching words; the "same" parts keep the newer
-// text's spacing, so the preview reads like the version being shown.
-export function manifestationWordDiff(beforeValue, afterValue) {
-  return globalThis.Diff.diffWords(String(beforeValue || ""), String(afterValue || ""))
-    .map(function (part) {
-      return {
-        kind: part.added ? "added" : part.removed ? "removed" : "same",
-        text: part.value,
-      }
-    })
-    .filter(function (part) {
-      return part.text
-    })
 }

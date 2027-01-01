@@ -27,10 +27,8 @@ Sections appear only when they have something in them, in this order:
    it is an update too (mistake 30). Winners with votes come first, then the rest by symbol.
 2. **New caretakers.** The person first: Discord avatar and name, the gene they now look after,
    and a handwritten teal "moved from X" when they switched genes.
-3. **Lore.** The gene's blot, the caretaker's avatar and name, and the first lines of the text.
-   Only lore switched to "Show on the gene page" at the end of the day appears. Hidden drafts never do.
-4. **Comments.** Avatar, name, "on SYMBOL", the comment's first lines, and the gene's blot.
-5. **New candidates.** A member wants to know which genes got new candidates and what they look
+3. **Comments.** Avatar, name, "on SYMBOL", the comment's first lines, and the gene's blot.
+4. **New candidates.** A member wants to know which genes got new candidates and what they look
    like, not every portrait; the gene page has the rest. So each gene shows at most three new
    portraits, and two genes share a row, labelled with the symbol and full name. When a gene
    has more, its third spot is a deck: the face portrait with up to two more behind it and an
@@ -41,8 +39,10 @@ Everything is settled by comparing each gene at 00:00 UTC with 24:00 UTC, not by
 events:
 
 - a caretaker who hops genes all day appears once, on the gene they hold at midnight;
-- autosaved lore counts as one change;
 - a vote flipped back and forth counts as nothing.
+
+B-1397 removed the Lore section: the site shows Tags and portraits only, and caretaker prose
+stays the workstation's intermediate.
 
 Voters and creators of candidates are never named, because the site doesn't name them.
 
@@ -78,7 +78,6 @@ Measured on 2026-10-21 for every section:
 At 100× the strip shows:
 
 - 76 of 700 canonical portrait updates;
-- 76 of 400 lore texts, as blot and avatar only;
 - 20 of 600 comments, one line each;
 - 286 of 10,400 genes with new candidates.
 
@@ -198,8 +197,8 @@ list. 16–20 are the ones the owner left for the agent to find.
   `workers/discord-integration-switches.js`). While it is off, the post route refuses and the
   job draws nothing.
 
-Ordering when a section is capped: canonical portrait updates by the new winner's score, lore
-and comments newest first, candidates by most new portraits. A dry run (`--dry-run`, or the
+Ordering when a section is capped: canonical portrait updates by the new winner's score,
+comments newest first, candidates by most new portraits. A dry run (`--dry-run`, or the
 workflow's manual run) also keeps the site's day as `iconoplasm-<day>-day.json`, so a strip can
 be redrawn from real data. The design mock and its load test
 at five sizes stay in `artifacts/daily-digest-mock/` (ignored by git).

@@ -1,9 +1,9 @@
 // B-733: the daily digest's day, read from the real migration schema with the
 // cases the rules allow (docs/ICONOPLASM_DAILY_DIGEST.md, mistake 3): a
 // caretaker hopping genes, a takeover by the newest of a tie (an update like
-// any other), a vote flipped back, autosaved and hidden lore, a deleted
-// comment, rows either side of midnight. Its cost must not grow with older
-// history.
+// any other), a vote flipped back, a deleted comment, rows either side of
+// midnight. Its cost must not grow with older history. B-1397: caretaker prose
+// is no longer shown on the site, so the digest has no lore section.
 import assert from "node:assert/strict"
 import { readFileSync, readdirSync } from "node:fs"
 import { createRequire } from "node:module"
@@ -183,11 +183,9 @@ test(
           ["SOX11", null, "sox", "https://cdn.discordapp.com/avatars/d2/x.png"],
         ],
       )
-      // Autosaves are one change; hidden and withdrawn lore never shows.
-      assert.deepEqual(
-        digest.lore.map((l) => [l.symbol, l.username, l.text]),
-        [["LARP1", "loweren", "The final words."]],
-      )
+      // B-1397: the digest has no lore section; caretaker prose stays private.
+      assert.equal("lore" in digest, false)
+      assert.equal(JSON.stringify(digest).includes("final words"), false)
       assert.deepEqual(
         digest.comments.map((c) => [c.symbol, c.username, c.avatar, c.text]),
         [["GENEA", "ana", "https://cdn.discordapp.com/avatars/1/a.png", "First line"]],
