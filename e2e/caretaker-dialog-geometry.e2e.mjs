@@ -156,6 +156,8 @@ function measure() {
         top: r.top,
         bottom: r.bottom,
         icon: el === close,
+        // Tag chip labels are content: a long tag name may wrap on a phone.
+        tagChip: Boolean(el.closest(".icono-caretaker-tag")),
       }
     })
   const t = rect(title)
@@ -406,10 +408,12 @@ test("the caretaker dialog fits, uses the UI fonts and never clips its buttons",
           if (!button.icon) {
             assert.match(button.font, /IBM Plex Mono/, `${where}: "${button.text}" font`)
           }
-          assert.ok(
-            button.lines <= 1,
-            `${where}: "${button.text}" wraps onto ${button.lines} lines`,
-          )
+          if (!button.icon && !button.tagChip) {
+            assert.ok(
+              button.lines <= 1,
+              `${where}: "${button.text}" wraps onto ${button.lines} lines`,
+            )
+          }
         }
         assert.doesNotMatch(String(m.titleFont), /Crimson/, `${where}: title in blog serif`)
         assert.equal(m.titleCloseOverlap, false, `${where}: title overlaps Close`)
