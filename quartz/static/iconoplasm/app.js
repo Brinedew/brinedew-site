@@ -329,7 +329,7 @@ var initialSharedSettingsPromise = Promise.resolve(readIconoplasmSettings())
     var stylesheets = [
       {
         id: "icono-caretaker-manifestations-styles",
-        href: new URL("./caretaker-manifestations.css?v=3fc0956e9db82c7e", import.meta.url).href,
+        href: new URL("./caretaker-manifestations.css?v=966e115fe2748edc", import.meta.url).href,
       },
       {
         id: "icono-caretaker-supervote-styles",

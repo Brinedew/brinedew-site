@@ -8,12 +8,12 @@
 }
 
 /* B-835: one fixed frame. Header, tabs and footer never move; the body scrolls,
-   and on wide screens the manifestation tab gives each pane its own scroll so
-   the dialog itself never scrolls. B-849: the frame (header, close button,
-   body, footer, radius, scrim) is the shared .icono-dialog in styles.css; this
-   file only adds what the caretaker record holds. Fonts: IBM Plex Mono for
-   everything here, the caretaker's prose included; the card faces (Special
-   Elite, Delicious Handrawn, League Spartan) stay on the cards. */
+   and on wide screens the Tags tab fills the body and only its tag list scrolls
+   when the categories overflow, so the dialog itself never scrolls. B-1398: the
+   editor is one full-width column since prose left the panel (B-1397). B-849: the
+   frame (header, close button, body, footer, radius, scrim) is the shared
+   .icono-dialog in styles.css; this file only adds what the caretaker record
+   holds. Fonts: IBM Plex Mono for everything here. */
 .icono-caretaker-panel {
   display: flex;
   flex: 1;
@@ -97,8 +97,7 @@
 }
 
 .icono-caretaker-editor,
-.icono-caretaker-invitation,
-.icono-caretaker-draft-recovery {
+.icono-caretaker-invitation {
   display: grid;
   gap: 0.7rem;
   margin: 0.9rem 0 1rem;
@@ -108,9 +107,11 @@
   background: color-mix(in srgb, var(--ui-bg) 93%, var(--light) 7%);
 }
 
+/* B-1398: one pane, full modal width. The old 1.1fr / 1fr two-pane grid put the
+   Tags pane in the first column after prose left the panel, leaving half the
+   dialog empty and forcing its tags into a half-width scrolling column. */
 .icono-caretaker-editor {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   border: 0;
@@ -130,10 +131,6 @@
   font: 600 0.7rem/1.2 var(--icono-action-font);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.icono-caretaker-pane--prose textarea {
-  min-height: 16rem;
 }
 
 @media (min-width: 62.01rem) {
@@ -156,12 +153,6 @@
     align-items: stretch;
   }
 
-  .icono-caretaker-editor .icono-caretaker-pane--prose textarea {
-    flex: 1;
-    min-height: 0;
-    resize: none;
-  }
-
   .icono-caretaker-tag-scroll {
     flex: 1;
     min-height: 0;
@@ -172,24 +163,15 @@
   }
 }
 
-@media (max-width: 62rem) {
-  .icono-caretaker-editor {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* One scroll on narrow screens: the prose grows with its text inside the body. */
-  .icono-caretaker-editor .icono-caretaker-pane--prose textarea {
-    field-sizing: content;
-    resize: none;
-  }
-}
-
+/* B-1398: full-width rows hold a full TP53-sized tag set (835 characters) in the
+   fixed dialog without scrolling at desktop 1280x860; the 0.35rem row padding
+   and 0.15rem chip padding replace the taller half-width column spacing. */
 .icono-caretaker-tag-row {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 0.7rem;
   align-items: start;
-  padding: 0.55rem 0;
+  padding: 0.35rem 0;
   border-bottom: 1px solid var(--ui-border);
 }
 .icono-caretaker-tag-category {
@@ -203,7 +185,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 .icono-caretaker-tag {
@@ -218,7 +200,7 @@
   background: transparent;
   color: var(--dark);
   font: 0.8rem/1.4 var(--icono-action-font);
-  padding: 0.25rem 0.4rem;
+  padding: 0.15rem 0.4rem;
   cursor: pointer;
 }
 .icono-caretaker-tag button:first-child {
@@ -258,29 +240,6 @@
 }
 .icono-caretaker-tags-source {
   display: none;
-}
-
-.icono-caretaker-draft-recovery h3 {
-  margin: 0;
-  font: 700 0.92rem/1.2 var(--icono-action-font);
-}
-
-.icono-caretaker-draft-recovery p {
-  margin: 0;
-  color: var(--darkgray);
-  line-height: 1.42;
-}
-
-.icono-caretaker-draft-recovery textarea {
-  box-sizing: border-box;
-  width: 100%;
-  resize: vertical;
-  padding: 0.75rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--icono-radius-md);
-  background: color-mix(in srgb, var(--light) 72%, var(--ui-bg) 28%);
-  color: var(--dark);
-  font: 0.9rem/1.65 var(--icono-action-font);
 }
 
 .icono-caretaker-invitation__hash {
@@ -751,48 +710,6 @@ del.icono-caretaker-tag-chip {
   color: var(--icono-reject);
 }
 
-/* A suggestion under review takes the prose box's place (or sits under the Tags):
-   the History diff styles, an accent outline, then +/− and Keep / Undo. */
-.icono-caretaker-review {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  min-height: 0;
-}
-
-.icono-caretaker-pane--prose .icono-caretaker-review {
-  flex: 1;
-}
-
-.icono-caretaker-review__changes {
-  flex: 1;
-  min-height: 6rem;
-  max-height: 100%;
-  overflow: auto;
-  padding: 0.8rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--icono-radius-md);
-  background: var(--light);
-  color: var(--dark);
-}
-
-.icono-caretaker-pane--tags .icono-caretaker-review__changes {
-  flex: none;
-  max-height: 12rem;
-}
-
-.icono-caretaker-preview__text ins {
-  background: color-mix(in srgb, oklch(62% 0.13 150) 22%, transparent);
-  color: inherit;
-  text-decoration: none;
-}
-
-.icono-caretaker-preview__text del {
-  background: color-mix(in srgb, var(--icono-reject) 18%, transparent);
-  color: inherit;
-  text-decoration-thickness: 1px;
-}
-
 .icono-caretaker-preview {
   display: flex;
   flex-direction: column;
@@ -814,18 +731,6 @@ del.icono-caretaker-tag-chip {
 
 .icono-caretaker-preview__body {
   min-height: 0;
-}
-
-.icono-caretaker-preview__text {
-  margin: 0;
-  font: 0.88rem / 1.65 var(--icono-action-font);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.icono-caretaker-preview__empty {
-  margin: 0;
-  color: var(--darkgray);
 }
 
 .icono-caretaker-preview__actions {

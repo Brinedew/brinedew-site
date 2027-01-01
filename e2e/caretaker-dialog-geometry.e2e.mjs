@@ -11,6 +11,9 @@
 // 5. the title renders in the blog serif;
 // 6. the title and the Close button overlap;
 // 7. a button label wraps onto a second line.
+// B-1398: the Tags pane must fill the modal width (no dead right column from the
+// retired two-pane editor grid), render all 12 categories, never scroll sideways,
+// and fit without a vertical scroll at desktop 1280x860 for a full tag set.
 // The sidebar's caretaker film, before it, is checked for:
 // 8. painting part by part: ladder bands with no film behind them, the
 //    portrait or the marker hand arriving after the rest, or the panel
@@ -26,6 +29,58 @@ import test from "node:test"
 
 import { HOST, OUT, VIEWPORTS, launchChrome, routeProduction, startSite } from "./harness.mjs"
 
+// TP53's live 12-category tag set (835 characters, 49 tags), the exact set in
+// the B-1398 owner screenshot, so the geometry test measures the real height.
+const TAG_FIELDS = {
+  archetype: ["female_sovereign", "final_arbiter", "dark_fantasy_ruler", "war_weary_ruler"],
+  body: ["black_skin"],
+  face: [
+    "aristocratic_face",
+    "sharp_bone_structure",
+    "facial_scars",
+    "glowing_ember_red_eyes",
+    "tired_eyes",
+  ],
+  hair: ["long_hair", "sleek_hair", "obsidian_hair", "midnight_black_hair", "swept_back_hair"],
+  outfit: [
+    "napoleonic_hussar_dress_uniform",
+    "braided_frogging",
+    "gold_fringed_epaulets",
+    "striped_military_trousers",
+    "black_cavalry_boots",
+    "black_gloves",
+  ],
+  accessories: ["crown", "medals", "duty_belt", "unsheathed_saber", "scabbards"],
+  fantastical: ["dark_fantasy_realm", "doomsday_judgment", "dying_world", "oppressive_aura"],
+  action: [
+    "seated",
+    "reclining",
+    "deliberating",
+    "looking_down",
+    "resting_saber_on_lap",
+    "weighing_fate",
+  ],
+  pose: [
+    "weary_regal_dominance",
+    "cold_weary_gravity",
+    "quiet_fateful_contemplation",
+    "intimidating_presence",
+    "chiaroscuro_lighting",
+    "shadowy_atmosphere",
+  ],
+  signature: [
+    "vallary_crown",
+    "shearwater_black_skin",
+    "doomsday_judge",
+    "hussar_sovereign",
+    "crooked_crown",
+    "surrendered_sabers",
+  ],
+  background: [],
+  composition: [],
+}
+const TAGS_TEXT = Object.values(TAG_FIELDS).flat().join(", ")
+
 const DOSSIER = {
   gene: { gene_id: "gene_tp53", symbol: "TP53" },
   viewer: { is_caretaker: true, can_edit: true, can_accept: false, suspended: false },
@@ -39,7 +94,7 @@ const DOSSIER = {
     head_version: 4,
     gene_revision: 9,
     canonical_selection_id: "selection_4",
-    canonical_revision_id: "revision_1",
+    canonical_revision_id: "revision_2",
   },
   manifestations: [
     {
@@ -49,19 +104,21 @@ const DOSSIER = {
       can_withdraw: true,
       status: "active",
       row_version: 2,
-      head_body: "A guardian in a lab coat who stops damaged cells from dividing.",
+      manifestation_head_revision_id: "revision_2",
       revisions: [
         {
           manifestation_revision_id: "revision_2",
           revision_number: 2,
           lifecycle: "active",
-          body: "A guardian in a lab coat who stops damaged cells from dividing.",
+          fields: TAG_FIELDS,
+          derivative: { manifestation_derivative_id: "revision_2", body_available: true },
         },
         {
           manifestation_revision_id: "revision_1",
           revision_number: 1,
           lifecycle: "active",
-          body: "A guardian who stops damaged cells.",
+          fields: { archetype: ["guardian"], outfit: ["lab coat"] },
+          derivative: { manifestation_derivative_id: "revision_1", body_available: true },
         },
       ],
     },
@@ -99,10 +156,26 @@ function measure() {
         top: r.top,
         bottom: r.bottom,
         icon: el === close,
+        // Tag chip labels are content: a long tag name may wrap on a phone.
+        tagChip: Boolean(el.closest(".icono-caretaker-tag")),
       }
     })
   const t = rect(title)
   const c = rect(close)
+  // B-1398: the Tags pane fills the modal body width, not the old grid's first
+  // 1.1fr column. Measure against the body's content box (inside its gutters).
+  const body = document.querySelector(".icono-caretaker-dialog .icono-dialog__body")
+  const tagsPane = document.querySelector(
+    '[data-icono-caretaker-tabpanel="manifestation"] .icono-caretaker-pane--tags',
+  )
+  const tagScroll = document.querySelector(".icono-caretaker-tag-scroll")
+  const bodyStyle = body ? getComputedStyle(body) : null
+  const bodyRect = rect(body)
+  const paneRect = rect(tagsPane)
+  const scrollRect = rect(tagScroll)
+  const bodyContentWidth = bodyRect
+    ? bodyRect.width - parseFloat(bodyStyle.paddingLeft) - parseFloat(bodyStyle.paddingRight)
+    : 0
   return {
     viewport: innerWidth,
     theme: document.documentElement.getAttribute("saved-theme"),
@@ -117,6 +190,13 @@ function measure() {
       const tags = document.querySelector(".icono-caretaker-tag-scroll")
       return tags ? getComputedStyle(tags).overflowX : "hidden"
     })(),
+    tagPaneWidth: paneRect ? paneRect.width : 0,
+    bodyContentWidth,
+    tagPaneFill: bodyContentWidth && paneRect ? paneRect.width / bodyContentWidth : 0,
+    tagCategories: tagScroll ? tagScroll.querySelectorAll(".icono-caretaker-tag-row").length : 0,
+    tagListSidewaysOverflow: tagScroll ? tagScroll.scrollWidth - tagScroll.clientWidth : 0,
+    tagScrollOverflowY: tagScroll ? tagScroll.scrollHeight - tagScroll.clientHeight : 0,
+    tagScrollInsideBody: tagScroll && bodyRect ? scrollRect.bottom <= bodyRect.bottom + 1 : false,
     titleCloseOverlap:
       t && c
         ? !(t.right <= c.left || c.right <= t.left || t.bottom <= c.top || c.bottom <= t.top)
@@ -302,13 +382,14 @@ test("the caretaker dialog fits, uses the UI fonts and never clips its buttons",
       for (const theme of ["light", "dark"]) {
         const context = await browser.newContext({ viewport: { width, height } })
         await context.addInitScript((value) => localStorage.setItem("theme", value), theme)
-        await routeProduction(context, origin, (pathname, request) =>
-          pathname.startsWith("/api/iconoplasm/caretaker/")
-            ? request.method() === "GET"
-              ? DOSSIER
-              : { ok: true }
-            : undefined,
-        )
+        await routeProduction(context, origin, (pathname, request) => {
+          if (!pathname.startsWith("/api/iconoplasm/caretaker/")) return undefined
+          if (request.method() !== "GET") return { ok: true }
+          if (/\/derivatives\/[^/]+\/body$/.test(pathname)) {
+            return { tags: { tags_text: TAGS_TEXT, fields_json: TAG_FIELDS } }
+          }
+          return DOSSIER
+        })
         const page = await context.newPage()
         await page.goto(`${HOST}/gene/TP53?caretaker=open`)
         await page.waitForSelector(".icono-caretaker-dialog[open]", { timeout: 30_000 })
@@ -327,10 +408,12 @@ test("the caretaker dialog fits, uses the UI fonts and never clips its buttons",
           if (!button.icon) {
             assert.match(button.font, /IBM Plex Mono/, `${where}: "${button.text}" font`)
           }
-          assert.ok(
-            button.lines <= 1,
-            `${where}: "${button.text}" wraps onto ${button.lines} lines`,
-          )
+          if (!button.icon && !button.tagChip) {
+            assert.ok(
+              button.lines <= 1,
+              `${where}: "${button.text}" wraps onto ${button.lines} lines`,
+            )
+          }
         }
         assert.doesNotMatch(String(m.titleFont), /Crimson/, `${where}: title in blog serif`)
         assert.equal(m.titleCloseOverlap, false, `${where}: title overlaps Close`)
@@ -342,6 +425,30 @@ test("the caretaker dialog fits, uses the UI fonts and never clips its buttons",
           true,
           `${where}: the tag panel scrolls sideways (${m.tagScrollOverflowX})`,
         )
+        // B-1398: the Tags pane fills the modal body width at every size — no
+        // dead right column from the old two-pane grid — and all 12 categories render.
+        assert.ok(
+          m.tagPaneFill >= 0.98,
+          `${where}: Tags pane fills ${(m.tagPaneFill * 100).toFixed(1)}% of the body width (${m.tagPaneWidth} of ${m.bodyContentWidth}px)`,
+        )
+        assert.equal(m.tagCategories, 12, `${where}: all 12 tag categories render`)
+        assert.ok(
+          m.tagListSidewaysOverflow <= 1,
+          `${where}: the tag list overflows sideways by ${m.tagListSidewaysOverflow}px`,
+        )
+        if (name === "desktop") {
+          // Desktop uses the fixed frame with the tag list scrolling inside the
+          // body only when it overflows; TP53's 835-character tag set fits whole.
+          assert.equal(
+            m.tagScrollInsideBody,
+            true,
+            `${where}: the tag list scroll area extends past the dialog body`,
+          )
+          assert.ok(
+            m.tagScrollOverflowY <= 1,
+            `${where}: a full tag set scrolls vertically on desktop by ${m.tagScrollOverflowY}px`,
+          )
+        }
         await context.close()
       }
     }
