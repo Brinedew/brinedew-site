@@ -544,9 +544,10 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     const pathTag = (body.match(/<path class="im-edge-path"[^>]*>/i) || [""])[0]
     const d = attr(pathTag, "d")
     const stroke = attr(pathTag, "stroke").toLowerCase()
+    const dashed = Boolean(attr(pathTag, "stroke-dasharray"))
     const { pts, segs } = flattenPath(d)
     const bends = countBends(d)
-    edges.push({ id: `${from}->${to}`, from, to, kind, stroke, d, pts, segs, bends })
+    edges.push({ id: `${from}->${to}`, from, to, kind, stroke, dashed, tip, d, pts, segs, bends })
     for (const hm of body.matchAll(/<path class="im-edge-halo"[^>]*d="([^"]+)"/gi)) {
       const hp = flattenPath(hm[1])
       if (hp.pts.length >= 2) {
@@ -854,6 +855,17 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     warnings.push(
       `Sub-territory "${label}" wraps ${detail}${pillNote} — remove the box or group with partners under a real biological complex/pathway name`,
     )
+  }
+
+  // Check consistent solid (direct physical/PTM/binding) vs dashed (transcriptional/indirect) style
+  const TX_EDGE_RE =
+    /\b(?:transcribes?|transcribing|drives?\s+(?:canonical\s+\w+\s+)?transcription|induces?\s+(?:transcription|expression)|produces?\s+(?:the\s+)?\w+.*\btranscription|binds?\s+.*\benhancers?\s+to\s+activate\s+transcription|switches?\s+.*\bto\s+active\s+transcription)\b/i
+  for (const e of edges) {
+    if (!e.dashed && e.kind === "activate" && TX_EDGE_RE.test(e.tip || "")) {
+      warnings.push(
+        `Edge ${e.id} describes transcription/expression but is drawn solid — use pattern="dashed" for transcriptional or multi-step indirect routes`,
+      )
+    }
   }
 
   // Check long backtracking detours and unnecessary traversal through unrelated faction columns.

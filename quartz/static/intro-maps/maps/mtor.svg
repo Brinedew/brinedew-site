@@ -58,9 +58,17 @@
       <path class="im-edge-hit" d="M 194.7 1282 L 194.7 1322.2 L 194.7 1337.7 Q 194.7 1352 209 1352 L 1041.6 1352 Q 1055.2 1352 1055.2 1338.4 L 1055.2 1323.7 L 1055.2 1282" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 194.7 1282 L 194.7 1322.2 L 194.7 1337.7 Q 194.7 1352 209 1352 L 1041.6 1352 Q 1055.2 1352 1055.2 1338.4 L 1055.2 1323.7 L 1055.2 1282" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
     </g>
-    <g class="im-edge" data-from="MTOR" data-to="RICTOR" data-kind="activate" data-tip="MTOR pairs with RICTOR to assemble the rapamycin-resistant mTORC2 complex.">
-      <path class="im-edge-hit" d="M 289.8 406 L 289.8 395.8 Q 289.8 388 297.6 388 L 495.9 388 Q 502.2 388 502.2 394.3 L 502.2 406" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 289.8 406 L 289.8 395.8 Q 289.8 388 297.6 388 L 495.9 388 Q 502.2 388 502.2 394.3 L 502.2 406" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    <g class="im-edge" data-from="TFEB" data-to="molecule-lysosome_genes" data-kind="activate" data-tip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery.">
+      <path class="im-edge-hit" d="M 970.5 802 L 970.5 948" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 970.5 802 L 970.5 948" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="E2F1" data-to="molecule-dna_replication" data-kind="activate" data-tip="Free E2F1 transcribes S-phase polymerases and nucleotide enzymes, committing the cell to genome copying.">
+      <path class="im-edge-hit" d="M 350 1256.5 L 239 1256.5" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 350 1256.5 L 239 1256.5" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CDKN1A" data-to="molecule-senescent_sasp" data-kind="activate" data-tip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP.">
+      <path class="im-edge-hit" d="M 826 1045.5 L 870 1045.5" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 826 1045.5 L 870 1045.5" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="RPS6KB1" data-to="molecule-receptor_coupling" data-kind="inhibit" data-tip="Damped negative feedback: RPS6KB1 phosphorylates receptor adaptors to cap runaway growth amplification.">
       <path class="im-edge-hit" d="M 156 678 L 166.2 678 Q 174 678 174 670.2 L 174 125 Q 174 113 186 113 L 200 113" fill="none" stroke="transparent" stroke-width="18"/>
@@ -69,6 +77,26 @@
     <g class="im-edge" data-from="EIF4E" data-to="molecule-senescent_sasp" data-kind="activate" data-tip="Sustained cap-dependent translation during cell-cycle arrest converts reversible pause into tissue-aging inflammatory SASP.">
       <path class="im-edge-hit" d="M 366 802 L 366 884 Q 366 896 378 896 L 836 896 Q 848 896 848 908 L 848 990 Q 848 1002 860 1002 L 893.7 1002 Q 900 1002 900 1008.3 L 900 1020" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 366 802 L 366 884 Q 366 896 378 896 L 836 896 Q 848 896 848 908 L 848 990 Q 848 1002 860 1002 L 893.7 1002 Q 900 1002 900 1008.3 L 900 1020" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="RPS6KB1" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold.">
+      <path class="im-edge-hit" d="M 156 787.8 L 166.2 787.8 Q 172 787.8 172 793.6 L 172 1022" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 156 787.8 L 166.2 787.8 Q 172 787.8 172 793.6 L 172 1022" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="EIF4E" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression.">
+      <path class="im-edge-hit" d="M 270 780 L 208 780 Q 196 780 196 792 L 196 1022" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 270 780 L 208 780 Q 196 780 196 792 L 196 1022" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages.">
+      <path class="im-edge-hit" d="M 1038 1084 L 826 1084" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1038 1084 L 826 1084" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="FOXO1" data-to="CDKN1A" data-kind="activate" data-tip="Nuclear FOXO1 transcribes CDKN1A and stress-defense genes to pause division when survival cues drop.">
+      <path class="im-edge-hit" d="M 916 1182 L 916 1116 Q 916 1104 904 1104 L 826 1104" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 916 1182 L 916 1116 Q 916 1104 904 1104 L 826 1104" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="MTOR" data-to="RICTOR" data-kind="activate" data-tip="MTOR pairs with RICTOR to assemble the rapamycin-resistant mTORC2 complex.">
+      <path class="im-edge-hit" d="M 289.8 406 L 289.8 395.8 Q 289.8 388 297.6 388 L 495.9 388 Q 502.2 388 502.2 394.3 L 502.2 406" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 289.8 406 L 289.8 395.8 Q 289.8 388 297.6 388 L 495.9 388 Q 502.2 388 502.2 394.3 L 502.2 406" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
     <g class="im-edge" data-from="molecule-amino_acids" data-to="RRAGA" data-kind="activate" data-tip="Abundant local amino acids load RRAGA with GTP on the outer lysosomal membrane.">
       <path class="im-edge-hit" d="M 97.5 138 L 97.5 152" fill="none" stroke="transparent" stroke-width="18"/>
@@ -131,10 +159,6 @@
       <path class="im-edge-hit" d="M 1085.5 802 L 1085.5 835" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1085.5 802 L 1085.5 835" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
-    <g class="im-edge" data-from="TFEB" data-to="molecule-lysosome_genes" data-kind="activate" data-tip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery.">
-      <path class="im-edge-hit" d="M 963.3 802 L 963.3 948" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 963.3 802 L 963.3 948" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
-    </g>
     <g class="im-edge" data-from="molecule-g1_biomass" data-to="CDK4" data-kind="activate" data-tip="Accumulated D-type cyclins and G1 mass assemble and activate nuclear CDK4 complexes.">
       <path class="im-edge-hit" d="M 223 1046.5 L 350 1046.5" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 223 1046.5 L 350 1046.5" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
@@ -143,17 +167,9 @@
       <path class="im-edge-hit" d="M 712 1256 L 464 1256" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 712 1256 L 464 1256" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-    <g class="im-edge" data-from="E2F1" data-to="molecule-dna_replication" data-kind="activate" data-tip="Free E2F1 transcribes S-phase polymerases and nucleotide enzymes, committing the cell to genome copying.">
-      <path class="im-edge-hit" d="M 350 1256.5 L 239 1256.5" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 350 1256.5 L 239 1256.5" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
-    </g>
     <g class="im-edge" data-from="CDKN1A" data-to="CDK4" data-kind="inhibit" data-tip="CDKN1A binds and inhibits CDK4, locking RB1 active and shutting the cell cycle down.">
       <path class="im-edge-hit" d="M 712 1046 L 464 1046" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 712 1046 L 464 1046" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
-    </g>
-    <g class="im-edge" data-from="CDKN1A" data-to="molecule-senescent_sasp" data-kind="activate" data-tip="Sustained CDKN1A arrest provides the locked-cycle half that, paired with active EIF4E, locks in senescent SASP.">
-      <path class="im-edge-hit" d="M 826 1045.5 L 870 1045.5" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 826 1045.5 L 870 1045.5" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="PIK3CA" data-to="molecule-pip2_pip3" data-kind="activate" data-tip="PIK3CA phosphorylates membrane PIP2 into active PIP3 to establish a local recruitment patch.">
       <path class="im-edge-hit" d="M 304 178 L 314.2 178 Q 322 178 322 170.2 L 322 117.3 Q 322 113 326.3 113 L 338 113" fill="none" stroke="transparent" stroke-width="18"/>
@@ -218,14 +234,6 @@
       <path class="im-edge-halo" d="M 643 590 L 657 590" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 304 508 L 322 508 Q 334 508 334 520 L 334 578 Q 334 590 346 590 L 1106 590 Q 1118 590 1118 602 L 1118 654" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
     </g>
-    <g class="im-edge" data-from="RPS6KB1" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Ribosome biogenesis and protein synthesis expand cell mass toward the G1 division threshold.">
-      <path class="im-edge-hit" d="M 156 787.8 L 166.2 787.8 Q 172 787.8 172 793.6 L 172 1022" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 156 787.8 L 166.2 787.8 Q 172 787.8 172 793.6 L 172 1022" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
-    </g>
-    <g class="im-edge" data-from="EIF4E" data-to="molecule-g1_biomass" data-kind="activate" data-tip="Cap-dependent translation of D-type cyclins and growth effectors drives G1 progression.">
-      <path class="im-edge-hit" d="M 270 780 L 208 780 Q 196 780 196 792 L 196 1022" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 270 780 L 208 780 Q 196 780 196 792 L 196 1022" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
-    </g>
     <g class="im-edge" data-from="CDK4" data-to="RB1" data-kind="inhibit" data-tip="Active CDK4 phosphorylates RB1, dismantling its pocket-domain clamp over E2F1.">
       <path class="im-edge-hit" d="M 464 1103 L 572 1103 Q 584 1103 584 1115 L 584 1187 Q 584 1199 596 1199 L 712 1199" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 464 1103 L 572 1103 Q 584 1103 584 1115 L 584 1187 Q 584 1199 596 1199 L 712 1199" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
@@ -233,14 +241,6 @@
     <g class="im-edge" data-from="molecule-dna_lesions" data-to="TP53" data-kind="activate" data-tip="DNA double-strand breaks and replication stress stabilize and activate nuclear TP53.">
       <path class="im-edge-hit" d="M 1157.5 1232 L 1157.5 1221.8 Q 1157.5 1194 1161 1166.4 L 1171 1088.2 Q 1172 1080 1163.7 1080 L 1152 1080" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1157.5 1232 L 1157.5 1221.8 Q 1157.5 1194 1161 1166.4 L 1171 1088.2 Q 1172 1080 1163.7 1080 L 1152 1080" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
-    </g>
-    <g class="im-edge" data-from="TP53" data-to="CDKN1A" data-kind="activate" data-tip="Active TP53 directly transcribes CDKN1A (p21) to halt division in damaged lineages.">
-      <path class="im-edge-hit" d="M 1038 1084 L 826 1084" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 1038 1084 L 826 1084" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
-    </g>
-    <g class="im-edge" data-from="FOXO1" data-to="CDKN1A" data-kind="activate" data-tip="Nuclear FOXO1 transcribes CDKN1A and stress-defense genes to pause division when survival cues drop.">
-      <path class="im-edge-hit" d="M 916 1182 L 916 1116 Q 916 1104 904 1104 L 826 1104" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 916 1182 L 916 1116 Q 916 1104 904 1104 L 826 1104" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
   </g>
   <g class="im-label-layer">
@@ -251,7 +251,7 @@
     <text data-terr-id="comp-terr-7" data-chapter="2" data-label-override="true" x="720" y="363" class="im-terr-label" fill="#1e4976" text-anchor="start">TSC complex</text>
     <text data-terr-id="comp-terr-8" data-chapter="4" x="414" y="639" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Translation &amp; S6K</text>
     <text data-terr-id="comp-terr-10" data-chapter="5" x="592" y="965" class="im-terr-label" fill="#8a4b0f" text-anchor="end">G1/S transition</text>
-    <text data-terr-id="comp-terr-11" data-chapter="5" x="1160" y="965" class="im-terr-label" fill="#1e4976" text-anchor="end">Cell-cycle arrest</text>
+    <text data-terr-id="comp-terr-11" data-chapter="5" x="1160" y="965" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Cell-cycle arrest</text>
     <text data-terr-id="comp-terr-9b" data-chapter="4" data-label-override="true" x="1061" y="639" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">Catabolism</text>
     <text x="28" y="913" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
     <text x="28" y="946" class="im-comp-label" text-anchor="start">NUCLEUS</text>
@@ -425,9 +425,9 @@
       <rect x="1056.0" y="841.0" width="118" height="38" rx="19.0" fill="#d9e7f8"/>
       <text x="1115.0" y="866.8" class="im-concept-label" fill="#1e4976">Autophagy</text>
     </g>
-    <g class="im-node" data-id="molecule-lysosome_genes" data-kind="concept" data-label="Lysosomes" data-chapter="4" data-tip="Nuclear transcriptional suite driven by dephosphorylated TFEB to expand lysosomal and hydrolytic recycling capacity.">
-      <rect x="865.0" y="954.0" width="134" height="38" rx="19.0" fill="#d9e7f8"/>
-      <text x="932.0" y="979.8" class="im-concept-label" fill="#1e4976">Lysosomes</text>
+    <g class="im-node" data-id="molecule-lysosome_genes" data-kind="concept" data-label="Lysosome genes" data-chapter="4" data-tip="Nuclear transcriptional suite driven by dephosphorylated TFEB to expand lysosomal and hydrolytic recycling capacity.">
+      <rect x="856.0" y="954.0" width="170" height="38" rx="19.0" fill="#d9e7f8"/>
+      <text x="941.0" y="979.8" class="im-concept-label" fill="#1e4976">Lysosome genes</text>
     </g>
     <g class="im-node" data-id="molecule-g1_biomass" data-kind="concept" data-label="G1 biomass" data-chapter="5" data-tip="Accumulated ribosomes, proteins, and D-type cyclins supplying the biosynthetic threshold required to activate CDK4.">
       <rect x="85.0" y="1028.0" width="132" height="38" rx="19.0" fill="#f3e2c3"/>
