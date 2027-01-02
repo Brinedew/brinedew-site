@@ -477,14 +477,251 @@ def prep_chain_depth(token) -> int:
     return best
 
 
+# Strict discourse/causal/logical connectors used to detect overcompressed
+# fact-fact-fact cadence (noun-glossing "which" is intentionally omitted so a
+# clipped stack of bare assertions cannot hide behind a single relative tag).
+DISCOURSE_CONNECTORS = {
+    "because", "since", "although", "though", "while", "whereas", "unless",
+    "until", "once", "before", "after", "when", "whenever", "if", "whether",
+    "so", "yet", "but", "however", "therefore", "thus", "hence", "consequently",
+    "instead", "otherwise", "meanwhile", "nonetheless", "nevertheless",
+}
+
+
+def extract_narrative_paragraphs(path: Path) -> list[tuple[str, int, str]]:
+    """Extract (section_heading, start_line, clean_text) for body prose paragraphs only.
+
+    Excludes headings, tables, callouts, images, code/math blocks, bullet/numbered
+    lists, and hatnotes so compact summary lists never masquerade as staccato prose.
+    """
+    raw_lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    in_fm = in_code = in_math = False
+    sec = "Lead"
+    paras: list[tuple[str, int, str]] = []
+    cur: list[str] = []
+    cur_line = 1
+
+    def _flush() -> None:
+        nonlocal cur
+        if cur:
+            paras.append((sec, cur_line, " ".join(cur)))
+            cur = []
+
+    for idx, line in enumerate(raw_lines, 1):
+        if idx == 1 and line.strip() == "---":
+            in_fm = True
+            continue
+        if in_fm:
+            if line.strip() == "---":
+                in_fm = False
+            continue
+        if re.match(r"^##\s+(?:See also|References|Related|Notes|External links)\b", line, re.I):
+            break
+        hm = re.match(r"^##\s+(.+?)\s*$", line)
+        if hm:
+            _flush()
+            sec = re.sub(r"[*_`]", "", hm.group(1)).strip()
+            continue
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            _flush()
+            in_code = not in_code
+            continue
+        if stripped == "$$":
+            _flush()
+            in_math = not in_math
+            continue
+        if in_code or in_math or re.match(r"^\s*(?:[>|#]|\[\^|!\[\[|---+$)", line):
+            _flush()
+            continue
+        if re.match(r"^\s*(?:[-*]|\d+\.)\s+", line) or re.match(
+            r"^\*(?:For |Part of |Main article:|Further information:)", stripped, re.I
+        ):
+            _flush()
+            continue
+        if not stripped:
+            _flush()
+            continue
+        clean = re.sub(r"\[\^[^\]]+\]", "", line)
+        clean = re.sub(r"\[\[(?:[^\]|]+\|)?([^\]]+)\]\]", r"\1", clean)
+        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", clean)
+        clean = re.sub(r"https?://\S+|\$\$[\s\S]*?\$\$|\$[^$]+\$", "", clean)
+        clean = re.sub(r"[*_`]", "", clean).strip()
+        if clean:
+            if not cur:
+                cur_line = idx
+            cur.append(clean)
+    _flush()
+    return paras
+
+
+def find_fact_cadence_findings(nlp, rel: str, path: Path) -> tuple[dict, list[dict]]:
+    """Detect overcompressed fact-fact-fact cadence in narrative prose (incl. Intro pages).
+
+    Calibrated on all 12 `Introduction to *.md` pages (clean 11: avg 21.5-27.4w,
+    SD 7.8-14.1, bare18 12-26%, max run 1-3; condemned `sirtuins` draft: avg 16.2w,
+    SD 6.4, bare18 46%, 5 clipped chapters) and 127 prose wiki pages (0 false
+    positives on GA `saturating-removal-model-of-senescence.md`).
+    """
+    paras = extract_narrative_paragraphs(path)
+    all_sents: list[tuple[str, int, int, bool, str]] = []
+    by_sec: dict[str, list[tuple[str, int, int, bool, str]]] = {}
+
+    for sec, pln, ptxt in paras:
+        if len(ptxt.split()) < 6:
+            continue
+        doc = nlp(ptxt)
+        for sent in doc.sents:
+            st = sent.text.strip()
+            if st.endswith("?"):
+                continue
+            toks = [t for t in sent if not t.is_space and not t.is_punct]
+            if len(toks) < 4:
+                continue
+            lows = {t.text.lower() for t in toks}
+            has_dc = (
+                bool(lows & DISCOURSE_CONNECTORS)
+                or any(t.dep_ in ("mark", "advcl") for t in toks)
+                or any(t.text in (";", "—") for t in sent)
+            )
+            is_bare18 = len(toks) <= 18 and not has_dc
+            rec = (sec, pln, len(toks), is_bare18, st)
+            all_sents.append(rec)
+            by_sec.setdefault(sec, []).append(rec)
+
+    if not all_sents:
+        return {}, []
+
+    lens = [r[2] for r in all_sents]
+    avg = round(sum(lens) / len(lens), 1)
+    if len(lens) > 1:
+        sd = round((sum((x - avg) ** 2 for x in lens) / (len(lens) - 1)) ** 0.5, 1)
+    else:
+        sd = 0.0
+    bare_count = sum(1 for r in all_sents if r[3])
+    bare_ratio = round(bare_count / len(all_sents), 3)
+
+    findings: list[dict] = []
+    max_run_all = 0
+    for sec, ss in by_sec.items():
+        cur_run = 0
+        run_start_line = ss[0][1]
+        run_reported = False
+        sec_max_run = 0
+        for r in ss:
+            if r[3]:
+                if cur_run == 0:
+                    run_start_line = r[1]
+                cur_run += 1
+                sec_max_run = max(sec_max_run, cur_run)
+                max_run_all = max(max_run_all, cur_run)
+            else:
+                if cur_run >= 5 and not run_reported:
+                    findings.append(
+                        {
+                            "file": rel,
+                            "line": run_start_line,
+                            "severity": "warning",
+                            "rule": "stylometry-staccato-run",
+                            "message": (
+                                f"Section '{sec}' stacks {cur_run} consecutive short declarative sentences (<=18 words) "
+                                f"with no causal, contrastive, or temporal connector. Join related beats with the real "
+                                f"relation (`because`, `so`, `when`, `while`, `whereas`, `until`, `yet`) or unpack the "
+                                f"missing mechanism instead of padding with filler adverbs."
+                            ),
+                        }
+                    )
+                    run_reported = True
+                cur_run = 0
+        if cur_run >= 5 and not run_reported:
+            findings.append(
+                {
+                    "file": rel,
+                    "line": run_start_line,
+                    "severity": "warning",
+                    "rule": "stylometry-staccato-run",
+                    "message": (
+                        f"Section '{sec}' stacks {cur_run} consecutive short declarative sentences (<=18 words) "
+                        f"with no causal, contrastive, or temporal connector. Join related beats with the real "
+                        f"relation (`because`, `so`, `when`, `while`, `whereas`, `until`, `yet`) or unpack the "
+                        f"missing mechanism instead of padding with filler adverbs."
+                    ),
+                }
+            )
+        if len(ss) >= 6:
+            s_avg = round(sum(r[2] for r in ss) / len(ss), 1)
+            s_bare = sum(1 for r in ss if r[3]) / len(ss)
+            if s_avg < 16.5 and s_bare >= 0.50:
+                findings.append(
+                    {
+                        "file": rel,
+                        "line": ss[0][1],
+                        "severity": "warning",
+                        "rule": "stylometry-staccato-section",
+                        "message": (
+                            f"Section '{sec}' reads like overcompressed fact cards (mean {s_avg} words/sentence, "
+                            f"{round(100 * s_bare)}% bare <=18-word declaratives with no causal/contrastive link; "
+                            f"clean prose chapters sit around 21-27 words and 12-26% bare). Give each mechanism "
+                            f"room to connect why one step causes or constrains the next."
+                        ),
+                    }
+                )
+
+    if len(all_sents) >= 12:
+        if avg < 16.5 and bare_ratio >= 0.45 and sd < 7.0:
+            findings.append(
+                {
+                    "file": rel,
+                    "line": 1,
+                    "severity": "error",
+                    "rule": "stylometry-fact-cadence",
+                    "message": (
+                        f"Severe overcompressed fact-fact-fact cadence across body prose (mean {avg} words/sentence, "
+                        f"SD={sd}, {round(100 * bare_ratio)}% bare <=18-word declaratives with no discourse connector; "
+                        f"Wikipedia FAs: 18.9-22.9w, SD 9.0-11.0; clean Intro pages: 21.5-27.4w, SD 7.8-14.1, 12-26% bare). "
+                        f"Unpack clipped actor dossiers into connected causal sentences; never insert filler adverbs or stub fragments."
+                    ),
+                }
+            )
+        elif avg < 17.5 and bare_ratio >= 0.42:
+            findings.append(
+                {
+                    "file": rel,
+                    "line": 1,
+                    "severity": "warning",
+                    "rule": "stylometry-fact-cadence",
+                    "message": (
+                        f"Overcompressed fact-fact-fact cadence across body prose (mean {avg} words/sentence, "
+                        f"SD={sd}, {round(100 * bare_ratio)}% bare <=18-word declaratives with no discourse connector; "
+                        f"Wikipedia FAs: 18.9-22.9w, SD 9.0-11.0; clean Intro pages: 21.5-27.4w, SD 7.8-14.1, 12-26% bare). "
+                        f"Combine clipped fact cards with their real causal, contrastive, or temporal hinges."
+                    ),
+                }
+            )
+
+    cadence_metrics = {
+        "prose_avg_sent_len": avg,
+        "prose_sd_sent_len": sd,
+        "bare18_ratio": bare_ratio,
+        "max_staccato_run": max_run_all,
+    }
+    return cadence_metrics, findings
+
+
 def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
     try:
         rel = str(path.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
     except ValueError:
         rel = path.name
     article_cls = _article_class(path)
-    if path.name in SKIP_FILES or article_cls in ("NA", "STUB", "INTRO", "FI"):
+    if path.name in SKIP_FILES or article_cls in ("NA", "STUB", "FI"):
         return {"file": rel, "class": article_cls, "skipped": True}, []
+    if article_cls == "INTRO":
+        # Intro scrollytelling pages skip legacy FA stylometry rules (which were
+        # calibrated on encyclopedic articles and misfire on valid Intro pages),
+        # but MUST run the fact-fact-fact cadence guard.
+        cadence_metrics, cadence_findings = find_fact_cadence_findings(nlp, rel, path)
+        return {"file": rel, "class": article_cls, **cadence_metrics}, cadence_findings
 
     # List mode: List/FL articles carry their prose in table cells, so cells
     # join the ordinary prose lines and additionally get cell-specific rules
@@ -1110,6 +1347,11 @@ def analyze_file(nlp, path: Path) -> tuple[dict, list[dict]]:
                     "message": f"Passive-voice density is {pass_1k}/1k tokens (posts baseline: 6.0; warn: 15.0, block: 20.0).",
                 }
             )
+
+    if not is_list_mode:
+        cadence_metrics, cadence_findings = find_fact_cadence_findings(nlp, rel, path)
+        metrics.update(cadence_metrics)
+        findings.extend(cadence_findings)
 
     return metrics, findings
 
