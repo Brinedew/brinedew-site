@@ -44,24 +44,10 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-3",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Nutrient input",
-      "x": 28,
-      "y": 66,
-      "width": 142,
-      "height": 254,
-      "color": "#8a4b0f",
-      "fill": "#f8ecd7",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
       "id": "comp-terr-4",
       "type": "compartment",
       "shape": "faction",
-      "label": "Growth input",
+      "label": "PI3K–AKT axis",
       "x": 180,
       "y": 66,
       "width": 424,
@@ -72,38 +58,10 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-5b",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Basal brake",
-      "x": 708,
-      "y": 66,
-      "width": 156,
-      "height": 254,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": true
-    },
-    {
-      "id": "comp-terr-5",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Stress input",
-      "x": 882,
-      "y": 66,
-      "width": 290,
-      "height": 254,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": true
-    },
-    {
       "id": "comp-terr-6",
       "type": "compartment",
       "shape": "faction",
-      "label": "Growth integrator",
+      "label": "mTORC1 / mTORC2",
       "x": 28,
       "y": 342,
       "width": 576,
@@ -117,21 +75,21 @@
       "id": "comp-terr-7",
       "type": "compartment",
       "shape": "faction",
-      "label": "Clamp",
+      "label": "TSC complex",
       "x": 708,
       "y": 342,
       "width": 464,
       "height": 240,
       "color": "#1e4976",
       "fill": "#e4eefb",
-      "label_align": "right",
+      "label_align": "left",
       "label_override": true
     },
     {
       "id": "comp-terr-8",
       "type": "compartment",
       "shape": "faction",
-      "label": "Biomass arm",
+      "label": "Translation & S6K",
       "x": 28,
       "y": 618,
       "width": 398,
@@ -142,24 +100,10 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-9",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Cell death",
-      "x": 824,
-      "y": 618,
-      "width": 114,
-      "height": 274,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": true
-    },
-    {
       "id": "comp-terr-10",
       "type": "compartment",
       "shape": "faction",
-      "label": "Cycle entry",
+      "label": "G1/S transition",
       "x": 28,
       "y": 944,
       "width": 576,
@@ -173,7 +117,7 @@
       "id": "comp-terr-11",
       "type": "compartment",
       "shape": "faction",
-      "label": "Arrest lock",
+      "label": "Cell-cycle arrest",
       "step": 5,
       "x": 708,
       "y": 944,
@@ -999,7 +943,7 @@
       "id": "comp-terr-9b",
       "type": "compartment",
       "shape": "faction",
-      "label": "Recycling",
+      "label": "Catabolism",
       "x": 946,
       "y": 618,
       "width": 230,
@@ -1008,21 +952,6 @@
       "fill": "#e4eefb",
       "label_align": "center",
       "label_override": true
-    },
-    {
-      "id": "comp-terr-eif4ebp1",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Cap brake",
-      "x": 706,
-      "y": 618,
-      "width": 110,
-      "height": 274,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": true,
-      "step": 4
     }
   ],
   "edges": [
@@ -1081,8 +1010,8 @@
       "width": 1.8,
       "pattern": "dashed",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "bottom",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1090,31 +1019,31 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 108,
-        "dy": 125.1
+        "dx": 90,
+        "dy": 142
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 8.4
+        "dx": 24,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 410,
-          "y": 785.1
+          "x": 366,
+          "y": 896
         },
         {
-          "x": 410,
-          "y": 910
+          "x": 848,
+          "y": 896
         },
         {
-          "x": 842.5,
-          "y": 910
+          "x": 848,
+          "y": 1002
         },
         {
-          "x": 842.5,
-          "y": 1034.4
+          "x": 900,
+          "y": 1002
         }
       ],
       "evidence": {
@@ -1722,7 +1651,7 @@
         "dy": 142
       },
       "target_anchor": {
-        "dx": 20,
+        "dx": 10,
         "dy": -6
       },
       "vertices": [
@@ -1739,7 +1668,7 @@
           "y": 1166
         },
         {
-          "x": 900,
+          "x": 890,
           "y": 1166
         }
       ],
@@ -1895,27 +1824,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 108,
-        "dy": 125.1
+        "dy": 125
       },
       "target_anchor": {
-        "dx": 93.8,
+        "dx": 96,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 1192,
-          "y": 283.1
+          "x": 1164,
+          "y": 283
         },
         {
-          "x": 1192,
-          "y": 481
-        },
-        {
-          "x": 1137.8,
-          "y": 481
+          "x": 1164,
+          "y": 480
         }
       ],
       "evidence": {
@@ -2057,7 +1982,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 5.1,
         "dy": 142
@@ -2069,10 +1994,6 @@
       "vertices": [
         {
           "x": 201.1,
-          "y": 594.2
-        },
-        {
-          "x": 197.7,
           "y": 709
         }
       ],
@@ -2243,7 +2164,7 @@
         "dy": 106
       },
       "target_anchor": {
-        "dx": 22,
+        "dx": 50,
         "dy": -6
       },
       "vertices": [
@@ -2256,7 +2177,7 @@
           "y": 590
         },
         {
-          "x": 1106,
+          "x": 1118,
           "y": 590
         }
       ],
@@ -2320,7 +2241,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "top",
       "jumps": "none",
       "head_size": 8,
@@ -2329,23 +2250,19 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 5.1,
-        "dy": 142
+        "dx": -6,
+        "dy": 120
       },
       "target_anchor": {
-        "dx": 103,
+        "dx": 111,
         "dy": -6
       },
       "vertices": [
         {
-          "x": 281.1,
-          "y": 842.2
-        },
-        {
-          "x": 188,
-          "y": 980.3
+          "x": 196,
+          "y": 780
         }
       ],
       "evidence": {
@@ -2513,23 +2430,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 108,
-        "dy": 125.1
+        "dy": 125
       },
       "target_anchor": {
         "dx": -6,
-        "dy": 10.9
+        "dy": 11
       },
       "vertices": [
         {
-          "x": 504.2,
-          "y": 1103.1
+          "x": 584,
+          "y": 1103
         },
         {
-          "x": 670.3,
-          "y": 1198.9
+          "x": 584,
+          "y": 1199
         }
       ],
       "evidence": {
@@ -2662,7 +2579,7 @@
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "bottom",
+      "source_side": "left",
       "target_side": "right",
       "jumps": "none",
       "head_size": 8,
@@ -2671,27 +2588,19 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 5.1,
-        "dy": 142
+        "dx": -6,
+        "dy": 106
       },
       "target_anchor": {
         "dx": 108,
-        "dy": 106.1
+        "dy": 106
       },
       "vertices": [
         {
-          "x": 1049.1,
-          "y": 1160
-        },
-        {
           "x": 932,
-          "y": 1160
-        },
-        {
-          "x": 932,
-          "y": 1084.1
+          "y": 1084
         }
       ],
       "evidence": {
@@ -2719,23 +2628,19 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 36.7,
+        "dx": 36,
         "dy": -6
       },
       "target_anchor": {
         "dx": 108,
-        "dy": 125.1
+        "dy": 126
       },
       "vertices": [
         {
-          "x": 916.7,
-          "y": 1141.8
-        },
-        {
-          "x": 867.7,
-          "y": 1103.1
+          "x": 916,
+          "y": 1104
         }
       ],
       "evidence": {

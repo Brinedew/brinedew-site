@@ -808,6 +808,54 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
   }
 
+  // Check singleton sub-territories (boxes wrapping 0-1 genes, especially paired with concept pills)
+  const terrLabelById = new Map()
+  for (const m of raw.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const open = `<text${m[1]}>`
+    if (!attr(open, "class").includes("im-terr-label")) continue
+    const tid = attr(open, "data-terr-id")
+    if (tid) terrLabelById.set(tid, unesc(m[2].replace(/<[^>]+>/g, "").trim()))
+  }
+  const terrRects = []
+  for (const m of raw.matchAll(/<rect\b([^>]*)>/g)) {
+    const open = `<rect${m[1]}>`
+    if (!attr(open, "class").includes("im-terr-rect")) continue
+    terrRects.push({
+      id: attr(open, "data-terr-id"),
+      x: Number(attr(open, "x")),
+      y: Number(attr(open, "y")),
+      w: Number(attr(open, "width")),
+      h: Number(attr(open, "height")),
+    })
+  }
+  for (const tr of terrRects) {
+    const insideGenes = nodes.filter(
+      (n) =>
+        n.kind === "gene" &&
+        n.x + n.w / 2 >= tr.x &&
+        n.x + n.w / 2 <= tr.x + tr.w &&
+        n.y + n.h / 2 >= tr.y &&
+        n.y + n.h / 2 <= tr.y + tr.h,
+    )
+    if (insideGenes.length > 1) continue
+    const insidePills = nodes.filter(
+      (n) =>
+        n.kind !== "gene" &&
+        n.x + n.w / 2 >= tr.x &&
+        n.x + n.w / 2 <= tr.x + tr.w &&
+        n.y + n.h / 2 >= tr.y &&
+        n.y + n.h / 2 <= tr.y + tr.h,
+    )
+    const label = terrLabelById.get(tr.id) || tr.id
+    const detail = insideGenes.length === 1 ? `only gene ${insideGenes[0].id}` : `0 genes`
+    const pillNote = insidePills.length
+      ? ` alongside pill(s) [${insidePills.map((p) => p.label || p.id).join(", ")}] (synonym risk)`
+      : ""
+    warnings.push(
+      `Sub-territory "${label}" wraps ${detail}${pillNote} — remove the box or group with partners under a real biological complex/pathway name`,
+    )
+  }
+
   // Check long backtracking detours and unnecessary traversal through unrelated faction columns.
   for (const e of edges) {
     const srcNode = nodeById.get(e.from)
