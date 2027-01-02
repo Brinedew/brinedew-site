@@ -1,0 +1,410 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1560" role="img" aria-label="Polycomb and Trithorax" data-title="Polycomb and Trithorax" data-max-chapter="7">
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .im-col-label{font-size:19px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .im-comp-label{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#64748b}
+    .im-terr-label{font-size:18px;font-weight:700}
+    .im-gene-label{font-size:20px;font-weight:800;fill:#0f172a;text-anchor:middle}
+    .im-concept-label{font-size:19.5px;font-weight:700;text-anchor:middle}
+  </style>
+  <defs>
+    <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#0f766e"/></marker>
+    <marker id="im-bar-0f766e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-6d28d9" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="im-bar-6d28d9" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#6d28d9" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <marker id="im-arr-b4651e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#b4651e"/></marker>
+    <marker id="im-bar-b4651e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#b4651e" stroke-width="2.4" stroke-linecap="round"/></marker>
+    <clipPath id="im-clip-0"><rect x="92.0" y="102.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-1"><rect x="352.0" y="102.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-2"><rect x="92.0" y="338.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-3"><rect x="352.0" y="338.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-4"><rect x="92.0" y="624.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-5"><rect x="352.0" y="624.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-6"><rect x="92.0" y="850.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-7"><rect x="352.0" y="850.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-8"><rect x="92.0" y="1130.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-9"><rect x="92.0" y="1332.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-10"><rect x="352.0" y="1332.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-11"><rect x="848.0" y="102.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-12"><rect x="1108.0" y="102.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-13"><rect x="848.0" y="338.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-14"><rect x="1108.0" y="338.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-15"><rect x="848.0" y="624.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-16"><rect x="1108.0" y="624.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-17"><rect x="848.0" y="850.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-18"><rect x="1108.0" y="850.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-19"><rect x="848.0" y="1130.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-20"><rect x="848.0" y="1332.0" width="120" height="160" rx="3"/></clipPath>
+    <clipPath id="im-clip-21"><rect x="1108.0" y="1230.0" width="120" height="160" rx="3"/></clipPath>
+  </defs>
+  <g class="im-bg-layer">
+    <rect x="14" y="14" width="496" height="1532" rx="12" fill="#f6f3fd"/>
+    <rect x="538" y="14" width="244" height="1532" rx="12" fill="#fdf8f0"/>
+    <rect x="810" y="14" width="496" height="1532" rx="12" fill="#f3faf8"/>
+  </g>
+  <g class="im-terr-layer">
+    <rect class="im-terr-rect" data-terr-id="comp-terr-vprc1" data-chapter="2" x="74" y="62" width="428" height="484" rx="10" fill="#ebe4fc"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-prc2" data-chapter="3" x="74" y="584" width="428" height="470" rx="10" fill="#ebe4fc"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-cprc1" data-chapter="4" x="74" y="1094" width="428" height="438" rx="10" fill="#ebe4fc"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-compass" data-chapter="5" x="818" y="62" width="428" height="484" rx="10" fill="#e3f3ef"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-erasure" data-chapter="6" x="818" y="584" width="428" height="470" rx="10" fill="#e3f3ef"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-baf" data-chapter="7" x="818" y="1094" width="428" height="438" rx="10" fill="#e3f3ef"/>
+  </g>
+  <g class="im-divider-layer">
+
+  </g>
+  <g class="im-edge-layer">
+    <g class="im-edge" data-from="mol-transcription" data-to="mol-h2bk120ub1" data-kind="activate" data-tip="Active transcription recruits the H2B ubiquitination machinery (RNF20–RNF40) to deposit H2BK120ub1.">
+      <path class="im-edge-hit" d="M 750 1412 L 760.2 1412 Q 768 1412 768 1404.2 L 768 512 Q 768 500 756 500 L 704 500 Q 692 500 692 488 L 692 468" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 750 1412 L 760.2 1412 Q 768 1412 768 1404.2 L 768 512 Q 768 500 756 500 L 704 500 Q 692 500 692 488 L 692 468" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="mol-cpg" data-to="KDM2B" data-kind="activate" data-tip="Unmethylated CpG islands directly recruit KDM2B via its ZF-CxxC domain.">
+      <path class="im-edge-hit" d="M 580 182 L 478 182" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 580 182 L 478 182" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="KDM2B" data-to="PCGF1" data-kind="activate" data-tip="KDM2B binds PCGF1 to link variant PRC1 directly onto unmethylated CpG DNA.">
+      <path class="im-edge-hit" d="M 346 182 L 218 182" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 346 182 L 218 182" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="PCGF1" data-to="RNF2" data-kind="activate" data-tip="PCGF1 forms an obligate RING heterodimer with RNF2 that stabilizes the E3 ubiquitin ligase.">
+      <path class="im-edge-hit" d="M 98 268 L 98 332" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 98 268 L 98 332" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="RYBP" data-to="RNF2" data-kind="activate" data-tip="RYBP binds the RNF2 RAWUL domain and strongly stimulates RNF2 ubiquitin ligase catalysis.">
+      <path class="im-edge-hit" d="M 346 418 L 218 418" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 346 418 L 218 418" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="JARID2" data-to="SUZ12" data-kind="activate" data-tip="JARID2 binds the SUZ12 scaffold to tether PRC2 onto H2AK119ub1-marked chromatin.">
+      <path class="im-edge-hit" d="M 98 790 L 98 844" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 98 790 L 98 844" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="SUZ12" data-to="EZH2" data-kind="activate" data-tip="SUZ12 holds EZH2 in its catalytically active conformation inside PRC2.">
+      <path class="im-edge-hit" d="M 218 930 L 346 930" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 218 930 L 346 930" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="EED" data-to="EZH2" data-kind="activate" data-tip="H3K27me3-bound EED allosterically stimulates EZH2 methyltransferase activity on adjacent nucleosomes.">
+      <path class="im-edge-hit" d="M 358 790 L 358 844" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 358 790 L 358 844" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="BMI1" data-to="PHC1" data-kind="activate" data-tip="BMI1 links the CBX2–RNF2 canonical PRC1 core directly to the polymerizing subunit PHC1.">
+      <path class="im-edge-hit" d="M 218 1412 L 346 1412" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 218 1412 L 346 1412" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="PHC1" data-to="mol-transcription" data-kind="inhibit" data-tip="PHC1-driven chromatin compaction physically excludes RNA polymerase from silent promoters.">
+      <path class="im-edge-hit" d="M 478 1412 L 570 1412" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 478 1412 L 570 1412" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="mol-cpg" data-to="KMT2A" data-kind="activate" data-tip="Unmethylated CpG islands directly recruit KMT2A via its ZF-CxxC domain.">
+      <path class="im-edge-hit" d="M 740 182 L 842 182" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 740 182 L 842 182" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="RBBP5" data-to="WDR5" data-kind="activate" data-tip="RBBP5 binds WDR5 directly inside the core WRAD subcomplex.">
+      <path class="im-edge-hit" d="M 1114 332 L 1114 268" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1114 332 L 1114 268" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="WDR5" data-to="KMT2A" data-kind="activate" data-tip="WDR5 bridges RBBP5 and ASH2L to the KMT2A methyltransferase.">
+      <path class="im-edge-hit" d="M 1102 182 L 974 182" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1102 182 L 974 182" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="RBBP5" data-to="ASH2L" data-kind="activate" data-tip="RBBP5 binds ASH2L to position it at transcribed promoter nucleosomes.">
+      <path class="im-edge-hit" d="M 1102 418 L 974 418" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1102 418 L 974 418" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ASH2L" data-to="KMT2A" data-kind="activate" data-tip="ASH2L stabilizes the KMT2A catalytic pocket for full H3K4 trimethylation.">
+      <path class="im-edge-hit" d="M 854 332 L 854 268" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 854 332 L 854 268" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ASXL1" data-to="BAP1" data-kind="activate" data-tip="ASXL1 binds and activates the BAP1 deubiquitinase in the PR-DUB complex.">
+      <path class="im-edge-hit" d="M 1102 704 L 974 704" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1102 704 L 974 704" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="KDM6A" data-to="EP300" data-kind="activate" data-tip="KDM6A recruits EP300 directly to freshly demethylated H3K27.">
+      <path class="im-edge-hit" d="M 1102 930 L 974 930" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1102 930 L 974 930" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="EP300" data-to="mol-h3k27ac" data-kind="activate" data-tip="EP300 acetylates unmodified H3K27 to deposit activating H3K27ac.">
+      <path class="im-edge-hit" d="M 842 930 L 734 930" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 775 930 L 761 930" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 842 930 L 734 930" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h3k27ac" data-to="EZH2" data-kind="inhibit" data-tip="H3K27ac occupies lysine 27 and chemically blocks EZH2 from remethylating it.">
+      <path class="im-edge-hit" d="M 586 930 L 478 930" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 586 930 L 478 930" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="mol-octamer" data-to="mol-transcription" data-kind="inhibit" data-tip="A promoter-covering histone octamer physically occludes RNA polymerase until evicted.">
+      <path class="im-edge-hit" d="M 660 1288 L 660 1387" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 660 1288 L 660 1387" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="RNF2" data-to="mol-h2ak119ub1" data-kind="activate" data-tip="RNF2 attaches a single ubiquitin to histone H2A lysine 119, depositing H2AK119ub1.">
+      <path class="im-edge-hit" d="M 198 504 L 198 546 Q 198 558 210 558 L 572 558" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 198 504 L 198 546 Q 198 558 210 558 L 572 558" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h2ak119ub1" data-to="RYBP" data-kind="activate" data-tip="Existing H2AK119ub1 binds RYBP directly to retain variant PRC1 at seeded nucleosomes.">
+      <path class="im-edge-hit" d="M 608 542 L 608 531.8 Q 608 530 606.2 530 L 508 530 Q 496 530 496 518 L 496 424.3 Q 496 418 489.7 418 L 478 418" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 608 542 L 608 531.8 Q 608 530 606.2 530 L 508 530 Q 496 530 496 518 L 496 424.3 Q 496 418 489.7 418 L 478 418" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h2ak119ub1" data-to="JARID2" data-kind="activate" data-tip="H2AK119ub1 recruits JARID2 via its ubiquitin-interaction motif to seed PRC2 at silent promoters.">
+      <path class="im-edge-hit" d="M 572 576 L 164 576 Q 152 576 152 588 L 152 618" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 572 576 L 164 576 Q 152 576 152 588 L 152 618" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="EZH2" data-to="mol-h3k27me3" data-kind="activate" data-tip="EZH2 trimethylates lysine 27 of histone H3 to deposit the spreading H3K27me3 mark.">
+      <path class="im-edge-hit" d="M 478 868 L 596 868 Q 608 868 608 856 L 608 842" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 478 868 L 596 868 Q 608 868 608 856 L 608 842" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h3k27me3" data-to="EED" data-kind="activate" data-tip="Existing H3K27me3 docks into the aromatic cage of EED to sustain spreading after DNA replication.">
+      <path class="im-edge-hit" d="M 620 792 L 620 716 Q 620 704 608 704 L 478 704" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 620 792 L 620 716 Q 620 704 608 704 L 478 704" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h3k27me3" data-to="CBX2" data-kind="activate" data-tip="H3K27me3 recruits CBX2 via its chromodomain to initiate local chromatin folding.">
+      <path class="im-edge-hit" d="M 654 842 L 654 878 Q 654 890 642 890 L 536 890 Q 524 890 524 902 L 524 1198 Q 524 1210 512 1210 L 218 1210" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 524 923 L 524 937" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 654 842 L 654 878 Q 654 890 642 890 L 536 890 Q 524 890 524 902 L 524 1198 Q 524 1210 512 1210 L 218 1210" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="CBX2" data-to="RNF2" data-kind="activate" data-tip="CBX2 binds the RNF2 RAWUL domain in canonical PRC1, mutually exclusively with RYBP.">
+      <path class="im-edge-hit" d="M 86 1210 L 56 1210 Q 44 1210 44 1198 L 44 430 Q 44 418 56 418 L 86 418" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 86 1210 L 56 1210 Q 44 1210 44 1198 L 44 430 Q 44 418 56 418 L 86 418" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="RNF2" data-to="BMI1" data-kind="activate" data-tip="RNF2 forms an obligate canonical PRC1 RING heterodimer with BMI1 (PCGF4).">
+      <path class="im-edge-hit" d="M 86 374 L 38 374 Q 26 374 26 386 L 26 1400 Q 26 1412 38 1412 L 86 1412" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 86 374 L 38 374 Q 26 374 26 386 L 26 1400 Q 26 1412 38 1412 L 86 1412" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="PHC1" data-to="PHC1" data-kind="activate" data-tip="PHC1 SAM domains polymerize head-to-tail to cluster distant H3K27me3 domains into compacted Polycomb bodies.">
+      <path class="im-edge-hit" d="M 384 1326 L 384 1298 Q 384 1286 396 1286 L 428 1286 Q 440 1286 440 1298 L 440 1326" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 384 1326 L 384 1298 Q 384 1286 396 1286 L 428 1286 Q 440 1286 440 1298 L 440 1326" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-6d28d9)"/>
+    </g>
+    <g class="im-edge" data-from="mol-transcription" data-to="EZH2" data-kind="inhibit" data-tip="Nascent RNA emerging from active transcription binds EZH2 directly, inhibiting catalysis and displacing PRC2.">
+      <path class="im-edge-hit" d="M 602 1387 L 602 1368 Q 602 1356 590 1356 L 564 1356 Q 552 1356 552 1344 L 552 994 Q 552 982 540 982 L 478 982" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 531 982 L 517 982" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 602 1387 L 602 1368 Q 602 1356 590 1356 L 564 1356 Q 552 1356 552 1344 L 552 994 Q 552 982 540 982 L 478 982" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="KMT2A" data-to="mol-h3k4me3" data-kind="activate" data-tip="KMT2A trimethylates lysine 4 of histone H3 to deposit activating H3K4me3 at promoters.">
+      <path class="im-edge-hit" d="M 842 232 L 826 232 Q 814 232 814 244 L 814 281 Q 814 293 802 293 L 734 293" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 842 232 L 826 232 Q 814 232 814 244 L 814 281 Q 814 293 802 293 L 734 293" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h3k4me3" data-to="EZH2" data-kind="inhibit" data-tip="H3K4me3 directly inhibits EZH2 catalysis allosterically on the same histone H3 tail.">
+      <path class="im-edge-hit" d="M 586 293 L 564 293 Q 552 293 552 305 L 552 805 Q 552 817 540 817 L 464 817 Q 452 817 452 829 L 452 844" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 552 551 L 552 565" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 552 523 L 552 537" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 552 569 L 552 583" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 552 697 L 552 711" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 586 293 L 564 293 Q 552 293 552 305 L 552 805 Q 552 817 540 817 L 464 817 Q 452 817 452 829 L 452 844" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="mol-h2bk120ub1" data-to="RBBP5" data-kind="activate" data-tip="H2BK120ub1 directly binds RBBP5 to anchor COMPASS selectively at transcribed nucleosomes.">
+      <path class="im-edge-hit" d="M 748 443 L 786 443 Q 798 443 798 455 L 798 522 Q 798 534 810 534 L 1110 534 Q 1122 534 1122 522 L 1122 504" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 748 443 L 786 443 Q 798 443 798 455 L 798 522 Q 798 534 810 534 L 1110 534 Q 1122 534 1122 522 L 1122 504" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="BAP1" data-to="mol-h2ak119ub1" data-kind="inhibit" data-tip="BAP1 cleaves ubiquitin from H2AK119ub1, erasing the initial variant PRC1 seed mark.">
+      <path class="im-edge-hit" d="M 842 704 L 826 704 Q 814 704 814 692 L 814 579 Q 814 567 802 567 L 748 567" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 775 567 L 761 567" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 842 704 L 826 704 Q 814 704 814 692 L 814 579 Q 814 567 802 567 L 748 567" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="KDM6A" data-to="mol-h3k27me3" data-kind="inhibit" data-tip="KDM6A demethylates H3K27me3 to clear the spreading Polycomb repressive mark.">
+      <path class="im-edge-hit" d="M 1168 844 L 1168 833.8 Q 1168 822 1156.2 822 L 740 822" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 775 822 L 761 822" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 1168 844 L 1168 833.8 Q 1168 822 1156.2 822 L 740 822" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="SMARCA4" data-to="mol-octamer" data-kind="inhibit" data-tip="SMARCA4 hydrolyzes ATP to slide or evict promoter histone octamers.">
+      <path class="im-edge-hit" d="M 842 1210 L 826 1210 Q 814 1210 814 1222 L 814 1242 Q 814 1254 802 1254 L 734 1254" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 775 1254 L 761 1254" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 842 1210 L 826 1210 Q 814 1210 814 1222 L 814 1242 Q 814 1254 802 1254 L 734 1254" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="SMARCA4" data-to="RNF2" data-kind="inhibit" data-tip="SMARCA4 binds RNF2 and uses ATP hydrolysis to evict PRC1 complexes directly from chromatin.">
+      <path class="im-edge-hit" d="M 908 1124 L 908 1086 Q 908 1074 896 1074 L 74 1074 Q 62 1074 62 1062 L 62 480 Q 62 468 74 468 L 86 468" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 775 1074 L 761 1074" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 531 1074 L 517 1074" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 559 1074 L 545 1074" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 908 1124 L 908 1086 Q 908 1074 896 1074 L 74 1074 Q 62 1074 62 1062 L 62 480 Q 62 468 74 468 L 86 468" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="SMARCB1" data-to="mol-octamer" data-kind="activate" data-tip="SMARCB1 grips the acidic patch on the bottom face of the histone octamer for bilateral remodeling.">
+      <path class="im-edge-hit" d="M 842 1412 L 826 1412 Q 814 1412 814 1400 L 814 1284 Q 814 1272 802 1272 L 734 1272" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 775 1272 L 761 1272" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 842 1412 L 826 1412 Q 814 1412 814 1400 L 814 1284 Q 814 1272 802 1272 L 734 1272" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ARID1A" data-to="SMARCB1" data-kind="activate" data-tip="ARID1A scaffolds SMARCB1 into the rigid canonical BAF remodeling core.">
+      <path class="im-edge-hit" d="M 1102 1350 L 1056 1350 Q 1044 1350 1044 1362 L 1044 1400 Q 1044 1412 1032 1412 L 974 1412" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1102 1350 L 1056 1350 Q 1044 1350 1044 1362 L 1044 1400 Q 1044 1412 1032 1412 L 974 1412" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ARID1A" data-to="SMARCA4" data-kind="activate" data-tip="ARID1A connects SMARCA4 to SMARCB1 across the nucleosome.">
+      <path class="im-edge-hit" d="M 1102 1270 L 1056 1270 Q 1044 1270 1044 1258 L 1044 1222 Q 1044 1210 1032 1210 L 974 1210" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1102 1270 L 1056 1270 Q 1044 1270 1044 1258 L 1044 1222 Q 1044 1210 1032 1210 L 974 1210" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+  </g>
+  <g class="im-label-layer">
+    <text x="262" y="40" class="im-col-label" fill="#5b21b6" text-anchor="middle">POLYCOMB — SILENT STATE</text>
+    <text x="660" y="40" class="im-col-label" fill="#8a4b0f" text-anchor="middle">SHARED CHROMATIN</text>
+    <text x="1058" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">TRITHORAX — ACTIVE STATE</text>
+    <text data-terr-id="comp-terr-vprc1" data-chapter="2" x="86" y="83" class="im-terr-label" fill="#5b21b6" text-anchor="start">Variant PRC1</text>
+    <text data-terr-id="comp-terr-prc2" data-chapter="3" x="86" y="605" class="im-terr-label" fill="#5b21b6" text-anchor="start">PRC2</text>
+    <text data-terr-id="comp-terr-cprc1" data-chapter="4" x="86" y="1115" class="im-terr-label" fill="#5b21b6" text-anchor="start">Canonical PRC1</text>
+    <text data-terr-id="comp-terr-compass" data-chapter="5" x="830" y="83" class="im-terr-label" fill="#0f5e59" text-anchor="start">COMPASS</text>
+    <text data-terr-id="comp-terr-erasure" data-chapter="6" x="830" y="605" class="im-terr-label" fill="#0f5e59" text-anchor="start">Mark clearing</text>
+    <text data-terr-id="comp-terr-baf" data-chapter="7" x="1234" y="1115" class="im-terr-label" fill="#0f5e59" text-anchor="end">BAF complex</text>
+
+  </g>
+  <g class="im-node-layer">
+    <g class="im-node" data-id="mol-cpg" data-kind="concept" data-label="CpG island" data-chapter="2" data-tip="Unmethylated CpG-rich promoter DNA shared by both silent and active developmental genes.">
+      <rect x="586.0" y="163.0" width="148" height="38" rx="19.0" fill="#fef3c7"/>
+      <text x="660.0" y="188.8" class="im-concept-label" fill="#8a4b0f">CpG island</text>
+    </g>
+    <g class="im-node" data-id="mol-h3k4me3" data-kind="concept" data-label="H3K4me3" data-chapter="5" data-tip="Activating promoter mark deposited by KMT2A that directly inhibits EZH2 catalysis on the same H3 tail.">
+      <rect x="592.0" y="274.0" width="136" height="38" rx="19.0" fill="#d1fae5"/>
+      <text x="660.0" y="299.8" class="im-concept-label" fill="#0f5e59">H3K4me3</text>
+    </g>
+    <g class="im-node" data-id="mol-h2bk120ub1" data-kind="concept" data-label="H2BK120ub1" data-chapter="5" data-tip="Transcription-coupled histone H2B ubiquitin mark that binds RBBP5 to anchor COMPASS at active promoters.">
+      <rect x="578.0" y="424.0" width="164" height="38" rx="19.0" fill="#d1fae5"/>
+      <text x="660.0" y="449.8" class="im-concept-label" fill="#0f5e59">H2BK120ub1</text>
+    </g>
+    <g class="im-node" data-id="mol-h2ak119ub1" data-kind="concept" data-label="H2AK119ub1" data-chapter="2" data-tip="Initial Polycomb repressive mark deposited by RNF2 that recruits RYBP and JARID2.">
+      <rect x="578.0" y="548.0" width="164" height="38" rx="19.0" fill="#ede9fe"/>
+      <text x="660.0" y="573.8" class="im-concept-label" fill="#5b21b6">H2AK119ub1</text>
+    </g>
+    <g class="im-node" data-id="mol-h3k27me3" data-kind="concept" data-label="H3K27me3" data-chapter="3" data-tip="Spreading Polycomb repressive mark deposited by EZH2 that recruits EED for copying and CBX2 for compaction.">
+      <rect x="586.0" y="798.0" width="148" height="38" rx="19.0" fill="#ede9fe"/>
+      <text x="660.0" y="823.8" class="im-concept-label" fill="#5b21b6">H3K27me3</text>
+    </g>
+    <g class="im-node" data-id="mol-h3k27ac" data-kind="concept" data-label="H3K27ac" data-chapter="6" data-tip="Activating acetyl mark deposited by EP300 on lysine 27 that chemically blocks EZH2 methylation.">
+      <rect x="592.0" y="911.0" width="136" height="38" rx="19.0" fill="#d1fae5"/>
+      <text x="660.0" y="936.8" class="im-concept-label" fill="#0f5e59">H3K27ac</text>
+    </g>
+    <g class="im-node" data-id="mol-octamer" data-kind="concept" data-label="Octamer" data-chapter="7" data-tip="Histone octamer core that physically covers promoter DNA until slid or evicted by the BAF complex.">
+      <rect x="592.0" y="1244.0" width="136" height="38" rx="19.0" fill="#fef3c7"/>
+      <text x="660.0" y="1269.8" class="im-concept-label" fill="#8a4b0f">Octamer</text>
+    </g>
+    <g class="im-node" data-id="mol-transcription" data-kind="concept" data-label="Transcription" data-chapter="4" data-tip="Active RNA synthesis that promotes H2BK120ub1 deposition and generates nascent RNA that inhibits EZH2.">
+      <rect x="576.0" y="1393.0" width="168" height="38" rx="19.0" fill="#fef3c7"/>
+      <text x="660.0" y="1418.8" class="im-concept-label" fill="#8a4b0f">Transcription</text>
+    </g>
+    <g class="im-node" data-id="PCGF1" data-kind="gene" data-label="PCGF1" data-tone-color="#5b21b6" data-chapter="2" data-tip="PCGF1: variant PRC1 scaffold bridging KDM2B to RNF2 and forming a stabilizing RING heterodimer with RNF2.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/ca/ca6315944f0c43a0c5abfa734e763d8fc8cfa22fb338df53752404ebf7bb4990/small.webp" x="92.0" y="102.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-0)" data-gene="PCGF1"/>
+      </g>
+      <text x="152.0" y="282.0" class="im-gene-label">PCGF1</text>
+    </g>
+    <g class="im-node" data-id="KDM2B" data-kind="gene" data-label="KDM2B" data-tone-color="#5b21b6" data-chapter="2" data-tip="KDM2B: ZF-CxxC DNA binder that recognizes unmethylated CpG islands directly to anchor variant PRC1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/0f/0f71a5622803b1c7618f015bf4c91cd2a48eec2eed17e10fa727dd8161cd4ddf/small.webp" x="352.0" y="102.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="KDM2B"/>
+      </g>
+      <text x="412.0" y="282.0" class="im-gene-label">KDM2B</text>
+    </g>
+    <g class="im-node" data-id="RNF2" data-kind="gene" data-label="RNF2" data-tone-color="#5b21b6" data-chapter="2" data-tip="RNF2 (RING1B): catalytic PRC1 E3 ubiquitin ligase that deposits H2AK119ub1 and is directly evicted by SMARCA4.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/ac/ac4357336d5828046e356091cb0dd93fe5b6254ffa3913b9e4ec79dddec61edf/small.webp" x="92.0" y="338.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-2)" data-gene="RNF2"/>
+      </g>
+      <text x="152.0" y="518.0" class="im-gene-label">RNF2</text>
+    </g>
+    <g class="im-node" data-id="RYBP" data-kind="gene" data-label="RYBP" data-tone-color="#5b21b6" data-chapter="2" data-tip="RYBP: reads existing H2AK119ub1 and stimulates RNF2 catalytic activity in variant PRC1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/a4/a433862a60afaaf0e48e831049bd6962847a0f0f6680f1acc81289a37b68180c/small.webp" x="352.0" y="338.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-3)" data-gene="RYBP"/>
+      </g>
+      <text x="412.0" y="518.0" class="im-gene-label">RYBP</text>
+    </g>
+    <g class="im-node" data-id="JARID2" data-kind="gene" data-label="JARID2" data-tone-color="#5b21b6" data-chapter="3" data-tip="JARID2: ubiquitin-binding PRC2 subunit that reads H2AK119ub1 and docks onto SUZ12 to seed PRC2 at silent promoters.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f4/f42a17aa81097ac809e808d0373098b492678bcaa4f1e22cf09c01102987631c/small.webp" x="92.0" y="624.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-4)" data-gene="JARID2"/>
+      </g>
+      <text x="152.0" y="804.0" class="im-gene-label">JARID2</text>
+    </g>
+    <g class="im-node" data-id="EED" data-kind="gene" data-label="EED" data-tone-color="#5b21b6" data-chapter="3" data-tip="EED: WD40 reader subunit of PRC2 that binds existing H3K27me3 and allosterically stimulates EZH2 catalysis.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/71/7130d9f75d3fd0f2277a59cbfbf5a64887892b1c62d81cd08f20f3a224049e40/small.webp" x="352.0" y="624.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-5)" data-gene="EED"/>
+      </g>
+      <text x="412.0" y="804.0" class="im-gene-label">EED</text>
+    </g>
+    <g class="im-node" data-id="SUZ12" data-kind="gene" data-label="SUZ12" data-tone-color="#5b21b6" data-chapter="3" data-tip="SUZ12: core structural scaffold of PRC2 linking JARID2 to EZH2 and stabilizing EZH2 in its active conformation.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/07/077966233c319f706d3ee399dbaecf3bc6201aee7f7e55b174f95b59ec27f22a/small.webp" x="92.0" y="850.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="SUZ12"/>
+      </g>
+      <text x="152.0" y="1030.0" class="im-gene-label">SUZ12</text>
+    </g>
+    <g class="im-node" data-id="EZH2" data-kind="gene" data-label="EZH2" data-tone-color="#5b21b6" data-chapter="3" data-tip="EZH2: catalytic methyltransferase of PRC2 that deposits the spreading repressive H3K27me3 mark.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/02/026fa202104a0a5190d6d3a382bc98749f6af1a773fae4db42c7d98eb80a7f76/small.webp" x="352.0" y="850.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="EZH2"/>
+      </g>
+      <text x="412.0" y="1030.0" class="im-gene-label">EZH2</text>
+    </g>
+    <g class="im-node" data-id="CBX2" data-kind="gene" data-label="CBX2" data-tone-color="#5b21b6" data-chapter="4" data-tip="CBX2: canonical PRC1 reader that binds H3K27me3, compacts local nucleosomes, and binds RNF2 mutually exclusively with RYBP.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/0d/0de54f006cb48dcffa43668cee43df126631cb93aa701eec74f791b26469dc36/small.webp" x="92.0" y="1130.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-8)" data-gene="CBX2"/>
+      </g>
+      <text x="152.0" y="1310.0" class="im-gene-label">CBX2</text>
+    </g>
+    <g class="im-node" data-id="BMI1" data-kind="gene" data-label="BMI1" data-tone-color="#5b21b6" data-chapter="4" data-tip="BMI1 (PCGF4): canonical PRC1 partner that heterodimerizes with RNF2 and recruits PHC1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/06/0612cdbac3c7e4e17a3bd42ce51e27fc9386074d07af26621f4360f4cd60eb9e/small.webp" x="92.0" y="1332.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="BMI1"/>
+      </g>
+      <text x="152.0" y="1512.0" class="im-gene-label">BMI1</text>
+    </g>
+    <g class="im-node" data-id="PHC1" data-kind="gene" data-label="PHC1" data-tone-color="#5b21b6" data-chapter="4" data-tip="PHC1: SAM-domain subunit that self-polymerizes head-to-tail to cluster H3K27me3 domains and exclude RNA polymerase.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/38/3821d5e9addd2feb5cf079993a7afa0e7f5c268584e5d8a8bd1b00fcfa383d77/small.webp" x="352.0" y="1332.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="PHC1"/>
+      </g>
+      <text x="412.0" y="1512.0" class="im-gene-label">PHC1</text>
+    </g>
+    <g class="im-node" data-id="KMT2A" data-kind="gene" data-label="KMT2A" data-tone-color="#0f5e59" data-chapter="5" data-tip="KMT2A (MLL1): ZF-CxxC methyltransferase that binds unmethylated CpG islands and deposits activating H3K4me3.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/98/984a65e2628c222f152c3acdfa31df696ad5fa1bfd2b8f705b6c634a232b9d86/small.webp" x="848.0" y="102.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-11)" data-gene="KMT2A"/>
+      </g>
+      <text x="908.0" y="282.0" class="im-gene-label">KMT2A</text>
+    </g>
+    <g class="im-node" data-id="WDR5" data-kind="gene" data-label="WDR5" data-tone-color="#0f5e59" data-chapter="5" data-tip="WDR5: core COMPASS scaffold bridging RBBP5 and ASH2L to the KMT2A methyltransferase.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/b1/b1179deb5a8fa74d557a178c530c39b7b7f07708bd2ba51650b709be85879008/small.webp" x="1108.0" y="102.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-12)" data-gene="WDR5"/>
+      </g>
+      <text x="1168.0" y="282.0" class="im-gene-label">WDR5</text>
+    </g>
+    <g class="im-node" data-id="ASH2L" data-kind="gene" data-label="ASH2L" data-tone-color="#0f5e59" data-chapter="5" data-tip="ASH2L: COMPASS subunit that stabilizes the KMT2A catalytic pocket for full H3K4 trimethylation.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/14/14159e7f9db15289d12f0a12e2dd8e9e7fa062abecd9bea3844605c2a053b3d9/small.webp" x="848.0" y="338.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-13)" data-gene="ASH2L"/>
+      </g>
+      <text x="908.0" y="518.0" class="im-gene-label">ASH2L</text>
+    </g>
+    <g class="im-node" data-id="RBBP5" data-kind="gene" data-label="RBBP5" data-tone-color="#0f5e59" data-chapter="5" data-tip="RBBP5: COMPASS reader that binds H2BK120ub1 on transcribed nucleosomes and anchors WDR5 and ASH2L.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/bc/bc53946c8184183f3d362575c7ca7cd495d785e2121548608b2197b3d9df0b71/small.webp" x="1108.0" y="338.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-14)" data-gene="RBBP5"/>
+      </g>
+      <text x="1168.0" y="518.0" class="im-gene-label">RBBP5</text>
+    </g>
+    <g class="im-node" data-id="BAP1" data-kind="gene" data-label="BAP1" data-tone-color="#0f5e59" data-chapter="6" data-tip="BAP1: catalytic PR-DUB deubiquitinase that cleaves ubiquitin from H2AK119ub1.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/a6/a6b88563455bd1209ce7e66a79713fceffaedcf6d2f573ebd64f24649e88700f/small.webp" x="848.0" y="624.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-15)" data-gene="BAP1"/>
+      </g>
+      <text x="908.0" y="804.0" class="im-gene-label">BAP1</text>
+    </g>
+    <g class="im-node" data-id="ASXL1" data-kind="gene" data-label="ASXL1" data-tone-color="#0f5e59" data-chapter="6" data-tip="ASXL1: PR-DUB cofactor that binds and stimulates BAP1 ubiquitin cleavage on chromatin.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/f1/f10f03e4d62c083219ada9202e740c1e9f4e5c9ff8fa8b4774b12abb16cf24dc/small.webp" x="1108.0" y="624.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="ASXL1"/>
+      </g>
+      <text x="1168.0" y="804.0" class="im-gene-label">ASXL1</text>
+    </g>
+    <g class="im-node" data-id="EP300" data-kind="gene" data-label="EP300" data-tone-color="#0f5e59" data-chapter="6" data-tip="EP300 (p300): histone acetyltransferase recruited by KDM6A to deposit activating H3K27ac on cleared lysine 27.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/e3/e3c55793dcd06275c49b8ce0122d1199a9cd0e58b4c46f9b21f7e27385104dea/small.webp" x="848.0" y="850.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-17)" data-gene="EP300"/>
+      </g>
+      <text x="908.0" y="1030.0" class="im-gene-label">EP300</text>
+    </g>
+    <g class="im-node" data-id="KDM6A" data-kind="gene" data-label="KDM6A" data-tone-color="#0f5e59" data-chapter="6" data-tip="KDM6A (UTX): JmjC histone demethylase that clears H3K27me3 and recruits EP300 to acetylate H3K27.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/9d/9d4fa9c63d2f2337e24b1a8f8de9b3dde36dc5414e05e8a21c88e705936a5236/small.webp" x="1108.0" y="850.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-18)" data-gene="KDM6A"/>
+      </g>
+      <text x="1168.0" y="1030.0" class="im-gene-label">KDM6A</text>
+    </g>
+    <g class="im-node" data-id="SMARCA4" data-kind="gene" data-label="SMARCA4" data-tone-color="#0f5e59" data-chapter="7" data-tip="SMARCA4 (BRG1): ATPase motor of the BAF complex that slides or evicts histone octamers and directly evicts RNF2.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/35/35671a99580ab51881ea972ef419892b72e6ed73f0064220992427da94f1d022/small.webp" x="848.0" y="1130.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-19)" data-gene="SMARCA4"/>
+      </g>
+      <text x="908.0" y="1310.0" class="im-gene-label">SMARCA4</text>
+    </g>
+    <g class="im-node" data-id="SMARCB1" data-kind="gene" data-label="SMARCB1" data-tone-color="#0f5e59" data-chapter="7" data-tip="SMARCB1 (BAF47): BAF base subunit that grips the nucleosome acidic patch on the bottom face of the histone octamer.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/e8/e84b6853fbb84a4e14ada79f9fa861fd9de7faf40726c71dc72330b51b2d572c/small.webp" x="848.0" y="1332.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-20)" data-gene="SMARCB1"/>
+      </g>
+      <text x="908.0" y="1512.0" class="im-gene-label">SMARCB1</text>
+    </g>
+    <g class="im-node" data-id="ARID1A" data-kind="gene" data-label="ARID1A" data-tone-color="#0f5e59" data-chapter="7" data-tip="ARID1A: canonical BAF core scaffold bridging SMARCA4 and SMARCB1 across the nucleosome.">
+      <g class="im-portrait-wrap">
+        <image href="https://img.brinedew.bio/portraits/v1/36/3685803d8e177cfd66aa27669083acdccb03f04bc7c068fb90ed0ea448ac1c1f/small.webp" x="1108.0" y="1230.0" width="120" height="160" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-21)" data-gene="ARID1A"/>
+      </g>
+      <text x="1168.0" y="1410.0" class="im-gene-label">ARID1A</text>
+    </g>
+  </g>
+</svg>

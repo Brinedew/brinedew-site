@@ -1,0 +1,1292 @@
+{
+  "schema_version": 5,
+  "id": "polycomb-trithorax",
+  "title": "Polycomb and Trithorax",
+  "width": 1320,
+  "height": 1560,
+  "background": "white",
+  "node_style": "portrait",
+  "smart_route": true,
+  "lines": {
+    "routing": "orthogonal",
+    "source_side": "any",
+    "target_side": "any",
+    "spread": true,
+    "tbar": "square"
+  },
+  "nodes": [
+    {
+      "id": "comp-col-1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "POLYCOMB — SILENT STATE",
+      "x": 14,
+      "y": 14,
+      "width": 496,
+      "height": 1532,
+      "color": "#5b21b6",
+      "fill": "#f6f3fd",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-col-2",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "SHARED CHROMATIN",
+      "x": 538,
+      "y": 14,
+      "width": 244,
+      "height": 1532,
+      "color": "#8a4b0f",
+      "fill": "#fdf8f0",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-col-3",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "TRITHORAX — ACTIVE STATE",
+      "x": 810,
+      "y": 14,
+      "width": 496,
+      "height": 1532,
+      "color": "#0f766e",
+      "fill": "#f3faf8",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-vprc1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Variant PRC1",
+      "step": 2,
+      "x": 74,
+      "y": 62,
+      "width": 428,
+      "height": 484,
+      "color": "#5b21b6",
+      "fill": "#ebe4fc",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-prc2",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "PRC2",
+      "step": 3,
+      "x": 74,
+      "y": 584,
+      "width": 428,
+      "height": 470,
+      "color": "#5b21b6",
+      "fill": "#ebe4fc",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-cprc1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Canonical PRC1",
+      "step": 4,
+      "x": 74,
+      "y": 1094,
+      "width": 428,
+      "height": 438,
+      "color": "#5b21b6",
+      "fill": "#ebe4fc",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-compass",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "COMPASS",
+      "step": 5,
+      "x": 818,
+      "y": 62,
+      "width": 428,
+      "height": 484,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-erasure",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Mark clearing",
+      "step": 6,
+      "x": 818,
+      "y": 584,
+      "width": 428,
+      "height": 470,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-baf",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "BAF complex",
+      "step": 7,
+      "x": 818,
+      "y": 1094,
+      "width": 428,
+      "height": 438,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "left",
+      "label_override": false
+    },
+    {
+      "id": "mol-cpg",
+      "type": "molecule",
+      "label": "CpG island",
+      "x": 586,
+      "y": 163,
+      "width": 148,
+      "height": 38,
+      "step": 2,
+      "color": "#8a4b0f",
+      "fill": "#fef3c7",
+      "note": "Unmethylated CpG-rich promoter DNA shared by both silent and active developmental genes."
+    },
+    {
+      "id": "mol-h3k4me3",
+      "type": "molecule",
+      "label": "H3K4me3",
+      "x": 592,
+      "y": 274,
+      "width": 136,
+      "height": 38,
+      "step": 5,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Activating promoter mark deposited by KMT2A that directly inhibits EZH2 catalysis on the same H3 tail."
+    },
+    {
+      "id": "mol-h2bk120ub1",
+      "type": "molecule",
+      "label": "H2BK120ub1",
+      "x": 578,
+      "y": 424,
+      "width": 164,
+      "height": 38,
+      "step": 5,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Transcription-coupled histone H2B ubiquitin mark that binds RBBP5 to anchor COMPASS at active promoters."
+    },
+    {
+      "id": "mol-h2ak119ub1",
+      "type": "molecule",
+      "label": "H2AK119ub1",
+      "x": 578,
+      "y": 548,
+      "width": 164,
+      "height": 38,
+      "step": 2,
+      "color": "#5b21b6",
+      "fill": "#ede9fe",
+      "note": "Initial Polycomb repressive mark deposited by RNF2 that recruits RYBP and JARID2."
+    },
+    {
+      "id": "mol-h3k27me3",
+      "type": "molecule",
+      "label": "H3K27me3",
+      "x": 586,
+      "y": 798,
+      "width": 148,
+      "height": 38,
+      "step": 3,
+      "color": "#5b21b6",
+      "fill": "#ede9fe",
+      "note": "Spreading Polycomb repressive mark deposited by EZH2 that recruits EED for copying and CBX2 for compaction."
+    },
+    {
+      "id": "mol-h3k27ac",
+      "type": "molecule",
+      "label": "H3K27ac",
+      "x": 592,
+      "y": 911,
+      "width": 136,
+      "height": 38,
+      "step": 6,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Activating acetyl mark deposited by EP300 on lysine 27 that chemically blocks EZH2 methylation."
+    },
+    {
+      "id": "mol-octamer",
+      "type": "molecule",
+      "label": "Octamer",
+      "x": 592,
+      "y": 1244,
+      "width": 136,
+      "height": 38,
+      "step": 7,
+      "color": "#8a4b0f",
+      "fill": "#fef3c7",
+      "note": "Histone octamer core that physically covers promoter DNA until slid or evicted by the BAF complex."
+    },
+    {
+      "id": "mol-transcription",
+      "type": "molecule",
+      "label": "Transcription",
+      "x": 576,
+      "y": 1393,
+      "width": 168,
+      "height": 38,
+      "step": 4,
+      "color": "#8a4b0f",
+      "fill": "#fef3c7",
+      "note": "Active RNA synthesis that promotes H2BK120ub1 deposition and generates nascent RNA that inhibits EZH2."
+    },
+    {
+      "id": "gene-pcgf1",
+      "type": "gene",
+      "symbol": "PCGF1",
+      "label": "PCGF1",
+      "x": 92,
+      "y": 102,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "PCGF1: variant PRC1 scaffold bridging KDM2B to RNF2 and forming a stabilizing RING heterodimer with RNF2.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PCGF1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/ca/ca6315944f0c43a0c5abfa734e763d8fc8cfa22fb338df53752404ebf7bb4990/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-kdm2b",
+      "type": "gene",
+      "symbol": "KDM2B",
+      "label": "KDM2B",
+      "x": 352,
+      "y": 102,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "KDM2B: ZF-CxxC DNA binder that recognizes unmethylated CpG islands directly to anchor variant PRC1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "KDM2B",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/0f/0f71a5622803b1c7618f015bf4c91cd2a48eec2eed17e10fa727dd8161cd4ddf/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-rnf2",
+      "type": "gene",
+      "symbol": "RNF2",
+      "label": "RNF2",
+      "x": 92,
+      "y": 338,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "RNF2 (RING1B): catalytic PRC1 E3 ubiquitin ligase that deposits H2AK119ub1 and is directly evicted by SMARCA4.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RNF2",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/ac/ac4357336d5828046e356091cb0dd93fe5b6254ffa3913b9e4ec79dddec61edf/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-rybp",
+      "type": "gene",
+      "symbol": "RYBP",
+      "label": "RYBP",
+      "x": 352,
+      "y": 338,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "RYBP: reads existing H2AK119ub1 and stimulates RNF2 catalytic activity in variant PRC1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RYBP",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/a4/a433862a60afaaf0e48e831049bd6962847a0f0f6680f1acc81289a37b68180c/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-jarid2",
+      "type": "gene",
+      "symbol": "JARID2",
+      "label": "JARID2",
+      "x": 92,
+      "y": 624,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "JARID2: ubiquitin-binding PRC2 subunit that reads H2AK119ub1 and docks onto SUZ12 to seed PRC2 at silent promoters.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "JARID2",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/f4/f42a17aa81097ac809e808d0373098b492678bcaa4f1e22cf09c01102987631c/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-eed",
+      "type": "gene",
+      "symbol": "EED",
+      "label": "EED",
+      "x": 352,
+      "y": 624,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "EED: WD40 reader subunit of PRC2 that binds existing H3K27me3 and allosterically stimulates EZH2 catalysis.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "EED",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/71/7130d9f75d3fd0f2277a59cbfbf5a64887892b1c62d81cd08f20f3a224049e40/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-suz12",
+      "type": "gene",
+      "symbol": "SUZ12",
+      "label": "SUZ12",
+      "x": 92,
+      "y": 850,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "SUZ12: core structural scaffold of PRC2 linking JARID2 to EZH2 and stabilizing EZH2 in its active conformation.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SUZ12",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/07/077966233c319f706d3ee399dbaecf3bc6201aee7f7e55b174f95b59ec27f22a/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-ezh2",
+      "type": "gene",
+      "symbol": "EZH2",
+      "label": "EZH2",
+      "x": 352,
+      "y": 850,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "EZH2: catalytic methyltransferase of PRC2 that deposits the spreading repressive H3K27me3 mark.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "EZH2",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/02/026fa202104a0a5190d6d3a382bc98749f6af1a773fae4db42c7d98eb80a7f76/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-cbx2",
+      "type": "gene",
+      "symbol": "CBX2",
+      "label": "CBX2",
+      "x": 92,
+      "y": 1130,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "CBX2: canonical PRC1 reader that binds H3K27me3, compacts local nucleosomes, and binds RNF2 mutually exclusively with RYBP.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "CBX2",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/0d/0de54f006cb48dcffa43668cee43df126631cb93aa701eec74f791b26469dc36/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-bmi1",
+      "type": "gene",
+      "symbol": "BMI1",
+      "label": "BMI1",
+      "x": 92,
+      "y": 1332,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "BMI1 (PCGF4): canonical PRC1 partner that heterodimerizes with RNF2 and recruits PHC1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BMI1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/06/0612cdbac3c7e4e17a3bd42ce51e27fc9386074d07af26621f4360f4cd60eb9e/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-phc1",
+      "type": "gene",
+      "symbol": "PHC1",
+      "label": "PHC1",
+      "x": 352,
+      "y": 1332,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "PHC1: SAM-domain subunit that self-polymerizes head-to-tail to cluster H3K27me3 domains and exclude RNA polymerase.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PHC1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/38/3821d5e9addd2feb5cf079993a7afa0e7f5c268584e5d8a8bd1b00fcfa383d77/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-kmt2a",
+      "type": "gene",
+      "symbol": "KMT2A",
+      "label": "KMT2A",
+      "x": 848,
+      "y": 102,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "KMT2A (MLL1): ZF-CxxC methyltransferase that binds unmethylated CpG islands and deposits activating H3K4me3.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "KMT2A",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/98/984a65e2628c222f152c3acdfa31df696ad5fa1bfd2b8f705b6c634a232b9d86/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-wdr5",
+      "type": "gene",
+      "symbol": "WDR5",
+      "label": "WDR5",
+      "x": 1108,
+      "y": 102,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "WDR5: core COMPASS scaffold bridging RBBP5 and ASH2L to the KMT2A methyltransferase.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "WDR5",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/b1/b1179deb5a8fa74d557a178c530c39b7b7f07708bd2ba51650b709be85879008/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-ash2l",
+      "type": "gene",
+      "symbol": "ASH2L",
+      "label": "ASH2L",
+      "x": 848,
+      "y": 338,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "ASH2L: COMPASS subunit that stabilizes the KMT2A catalytic pocket for full H3K4 trimethylation.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ASH2L",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/14/14159e7f9db15289d12f0a12e2dd8e9e7fa062abecd9bea3844605c2a053b3d9/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-rbbp5",
+      "type": "gene",
+      "symbol": "RBBP5",
+      "label": "RBBP5",
+      "x": 1108,
+      "y": 338,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "RBBP5: COMPASS reader that binds H2BK120ub1 on transcribed nucleosomes and anchors WDR5 and ASH2L.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "RBBP5",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/bc/bc53946c8184183f3d362575c7ca7cd495d785e2121548608b2197b3d9df0b71/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-bap1",
+      "type": "gene",
+      "symbol": "BAP1",
+      "label": "BAP1",
+      "x": 848,
+      "y": 624,
+      "width": 120,
+      "height": 160,
+      "step": 6,
+      "note": "BAP1: catalytic PR-DUB deubiquitinase that cleaves ubiquitin from H2AK119ub1.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "BAP1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/a6/a6b88563455bd1209ce7e66a79713fceffaedcf6d2f573ebd64f24649e88700f/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-asxl1",
+      "type": "gene",
+      "symbol": "ASXL1",
+      "label": "ASXL1",
+      "x": 1108,
+      "y": 624,
+      "width": 120,
+      "height": 160,
+      "step": 6,
+      "note": "ASXL1: PR-DUB cofactor that binds and stimulates BAP1 ubiquitin cleavage on chromatin.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ASXL1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/f1/f10f03e4d62c083219ada9202e740c1e9f4e5c9ff8fa8b4774b12abb16cf24dc/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-ep300",
+      "type": "gene",
+      "symbol": "EP300",
+      "label": "EP300",
+      "x": 848,
+      "y": 850,
+      "width": 120,
+      "height": 160,
+      "step": 6,
+      "note": "EP300 (p300): histone acetyltransferase recruited by KDM6A to deposit activating H3K27ac on cleared lysine 27.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "EP300",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/e3/e3c55793dcd06275c49b8ce0122d1199a9cd0e58b4c46f9b21f7e27385104dea/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-kdm6a",
+      "type": "gene",
+      "symbol": "KDM6A",
+      "label": "KDM6A",
+      "x": 1108,
+      "y": 850,
+      "width": 120,
+      "height": 160,
+      "step": 6,
+      "note": "KDM6A (UTX): JmjC histone demethylase that clears H3K27me3 and recruits EP300 to acetylate H3K27.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "KDM6A",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/9d/9d4fa9c63d2f2337e24b1a8f8de9b3dde36dc5414e05e8a21c88e705936a5236/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-smarca4",
+      "type": "gene",
+      "symbol": "SMARCA4",
+      "label": "SMARCA4",
+      "x": 848,
+      "y": 1130,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "SMARCA4 (BRG1): ATPase motor of the BAF complex that slides or evicts histone octamers and directly evicts RNF2.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SMARCA4",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/35/35671a99580ab51881ea972ef419892b72e6ed73f0064220992427da94f1d022/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-smarcb1",
+      "type": "gene",
+      "symbol": "SMARCB1",
+      "label": "SMARCB1",
+      "x": 848,
+      "y": 1332,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "SMARCB1 (BAF47): BAF base subunit that grips the nucleosome acidic patch on the bottom face of the histone octamer.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "SMARCB1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/e8/e84b6853fbb84a4e14ada979f9fa861fd9de7faf40726c71dc72330b51b2d572c/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "id": "gene-arid1a",
+      "type": "gene",
+      "symbol": "ARID1A",
+      "label": "ARID1A",
+      "x": 1108,
+      "y": 1230,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "ARID1A: canonical BAF core scaffold bridging SMARCA4 and SMARCB1 across the nucleosome.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "ARID1A",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/36/3685803d8e177cfd66aa27669083acdccb03f04bc7c068fb90ed0ea448ac1c1f/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-cpg-kdm2b",
+      "from": "mol-cpg",
+      "to": "gene-kdm2b",
+      "kind": "activation",
+      "color": "#b4651e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "Unmethylated CpG islands directly recruit KDM2B via its ZF-CxxC domain."
+      }
+    },
+    {
+      "id": "e-kdm2b-pcgf1",
+      "from": "gene-kdm2b",
+      "to": "gene-pcgf1",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "KDM2B binds PCGF1 to link variant PRC1 directly onto unmethylated CpG DNA."
+      }
+    },
+    {
+      "id": "e-pcgf1-rnf2",
+      "from": "gene-pcgf1",
+      "to": "gene-rnf2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "bottom",
+      "target_side": "top",
+      "evidence": {
+        "note": "PCGF1 forms an obligate RING heterodimer with RNF2 that stabilizes the E3 ubiquitin ligase."
+      }
+    },
+    {
+      "id": "e-rnf2-h2ak119ub1",
+      "from": "gene-rnf2",
+      "to": "mol-h2ak119ub1",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "left",
+      "vertices": [{ "x": 198, "y": 558 }],
+      "evidence": {
+        "note": "RNF2 attaches a single ubiquitin to histone H2A lysine 119, depositing H2AK119ub1."
+      }
+    },
+    {
+      "id": "e-h2ak119ub1-rybp",
+      "from": "mol-h2ak119ub1",
+      "to": "gene-rybp",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "right",
+      "vertices": [
+        { "x": 608, "y": 530 },
+        { "x": 496, "y": 530 },
+        { "x": 496, "y": 418 }
+      ],
+      "evidence": {
+        "note": "Existing H2AK119ub1 binds RYBP directly to retain variant PRC1 at seeded nucleosomes."
+      }
+    },
+    {
+      "id": "e-rybp-rnf2",
+      "from": "gene-rybp",
+      "to": "gene-rnf2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "RYBP binds the RNF2 RAWUL domain and strongly stimulates RNF2 ubiquitin ligase catalysis."
+      }
+    },
+    {
+      "id": "e-h2ak119ub1-jarid2",
+      "from": "mol-h2ak119ub1",
+      "to": "gene-jarid2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "top",
+      "vertices": [{ "x": 152, "y": 576 }],
+      "evidence": {
+        "note": "H2AK119ub1 recruits JARID2 via its ubiquitin-interaction motif to seed PRC2 at silent promoters."
+      }
+    },
+    {
+      "id": "e-jarid2-suz12",
+      "from": "gene-jarid2",
+      "to": "gene-suz12",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "bottom",
+      "target_side": "top",
+      "evidence": {
+        "note": "JARID2 binds the SUZ12 scaffold to tether PRC2 onto H2AK119ub1-marked chromatin."
+      }
+    },
+    {
+      "id": "e-suz12-ezh2",
+      "from": "gene-suz12",
+      "to": "gene-ezh2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "right",
+      "target_side": "left",
+      "evidence": {
+        "note": "SUZ12 holds EZH2 in its catalytically active conformation inside PRC2."
+      }
+    },
+    {
+      "id": "e-ezh2-h3k27me3",
+      "from": "gene-ezh2",
+      "to": "mol-h3k27me3",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "right",
+      "target_side": "bottom",
+      "vertices": [{ "x": 608, "y": 868 }],
+      "evidence": {
+        "note": "EZH2 trimethylates lysine 27 of histone H3 to deposit the spreading H3K27me3 mark."
+      }
+    },
+    {
+      "id": "e-h3k27me3-eed",
+      "from": "mol-h3k27me3",
+      "to": "gene-eed",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "right",
+      "vertices": [{ "x": 620, "y": 704 }],
+      "evidence": {
+        "note": "Existing H3K27me3 docks into the aromatic cage of EED to sustain spreading after DNA replication."
+      }
+    },
+    {
+      "id": "e-eed-ezh2",
+      "from": "gene-eed",
+      "to": "gene-ezh2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "bottom",
+      "target_side": "top",
+      "evidence": {
+        "note": "H3K27me3-bound EED allosterically stimulates EZH2 methyltransferase activity on adjacent nucleosomes."
+      }
+    },
+    {
+      "id": "e-h3k27me3-cbx2",
+      "from": "mol-h3k27me3",
+      "to": "gene-cbx2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "right",
+      "vertices": [
+        { "x": 654, "y": 890 },
+        { "x": 524, "y": 890 },
+        { "x": 524, "y": 1210 }
+      ],
+      "evidence": {
+        "note": "H3K27me3 recruits CBX2 via its chromodomain to initiate local chromatin folding."
+      }
+    },
+    {
+      "id": "e-cbx2-rnf2",
+      "from": "gene-cbx2",
+      "to": "gene-rnf2",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "left",
+      "vertices": [
+        { "x": 44, "y": 1210 },
+        { "x": 44, "y": 418 }
+      ],
+      "evidence": {
+        "note": "CBX2 binds the RNF2 RAWUL domain in canonical PRC1, mutually exclusively with RYBP."
+      }
+    },
+    {
+      "id": "e-rnf2-bmi1",
+      "from": "gene-rnf2",
+      "to": "gene-bmi1",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "left",
+      "vertices": [
+        { "x": 26, "y": 374 },
+        { "x": 26, "y": 1412 }
+      ],
+      "evidence": {
+        "note": "RNF2 forms an obligate canonical PRC1 RING heterodimer with BMI1 (PCGF4)."
+      }
+    },
+    {
+      "id": "e-bmi1-phc1",
+      "from": "gene-bmi1",
+      "to": "gene-phc1",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "right",
+      "target_side": "left",
+      "evidence": {
+        "note": "BMI1 links the CBX2–RNF2 canonical PRC1 core directly to the polymerizing subunit PHC1."
+      }
+    },
+    {
+      "id": "e-phc1-phc1",
+      "from": "gene-phc1",
+      "to": "gene-phc1",
+      "kind": "activation",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        { "x": 384, "y": 1286 },
+        { "x": 440, "y": 1286 }
+      ],
+      "evidence": {
+        "note": "PHC1 SAM domains polymerize head-to-tail to cluster distant H3K27me3 domains into compacted Polycomb bodies."
+      }
+    },
+    {
+      "id": "e-phc1-transcription",
+      "from": "gene-phc1",
+      "to": "mol-transcription",
+      "kind": "inhibition",
+      "color": "#6d28d9",
+      "pattern": "solid",
+      "source_side": "right",
+      "target_side": "left",
+      "evidence": {
+        "note": "PHC1-driven chromatin compaction physically excludes RNA polymerase from silent promoters."
+      }
+    },
+    {
+      "id": "e-transcription-ezh2",
+      "from": "mol-transcription",
+      "to": "gene-ezh2",
+      "kind": "inhibition",
+      "color": "#b4651e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "right",
+      "vertices": [
+        { "x": 602, "y": 1356 },
+        { "x": 552, "y": 1356 },
+        { "x": 552, "y": 982 }
+      ],
+      "evidence": {
+        "note": "Nascent RNA emerging from active transcription binds EZH2 directly, inhibiting catalysis and displacing PRC2."
+      }
+    },
+    {
+      "id": "e-cpg-kmt2a",
+      "from": "mol-cpg",
+      "to": "gene-kmt2a",
+      "kind": "activation",
+      "color": "#b4651e",
+      "pattern": "solid",
+      "source_side": "right",
+      "target_side": "left",
+      "evidence": {
+        "note": "Unmethylated CpG islands directly recruit KMT2A via its ZF-CxxC domain."
+      }
+    },
+    {
+      "id": "e-kmt2a-h3k4me3",
+      "from": "gene-kmt2a",
+      "to": "mol-h3k4me3",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        { "x": 814, "y": 232 },
+        { "x": 814, "y": 293 }
+      ],
+      "evidence": {
+        "note": "KMT2A trimethylates lysine 4 of histone H3 to deposit activating H3K4me3 at promoters."
+      }
+    },
+    {
+      "id": "e-h3k4me3-ezh2",
+      "from": "mol-h3k4me3",
+      "to": "gene-ezh2",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "top",
+      "vertices": [
+        { "x": 552, "y": 293 },
+        { "x": 552, "y": 817 },
+        { "x": 452, "y": 817 }
+      ],
+      "evidence": {
+        "note": "H3K4me3 directly inhibits EZH2 catalysis allosterically on the same histone H3 tail."
+      }
+    },
+    {
+      "id": "e-transcription-h2bk120ub1",
+      "from": "mol-transcription",
+      "to": "mol-h2bk120ub1",
+      "kind": "activation",
+      "color": "#b4651e",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "right",
+      "target_side": "bottom",
+      "vertices": [
+        { "x": 768, "y": 1412 },
+        { "x": 768, "y": 500 },
+        { "x": 692, "y": 500 }
+      ],
+      "evidence": {
+        "note": "Active transcription recruits the H2B ubiquitination machinery (RNF20–RNF40) to deposit H2BK120ub1."
+      }
+    },
+    {
+      "id": "e-h2bk120ub1-rbbp5",
+      "from": "mol-h2bk120ub1",
+      "to": "gene-rbbp5",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "right",
+      "target_side": "bottom",
+      "vertices": [
+        { "x": 798, "y": 443 },
+        { "x": 798, "y": 534 },
+        { "x": 1122, "y": 534 }
+      ],
+      "evidence": {
+        "note": "H2BK120ub1 directly binds RBBP5 to anchor COMPASS selectively at transcribed nucleosomes."
+      }
+    },
+    {
+      "id": "e-rbbp5-wdr5",
+      "from": "gene-rbbp5",
+      "to": "gene-wdr5",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "top",
+      "target_side": "bottom",
+      "evidence": {
+        "note": "RBBP5 binds WDR5 directly inside the core WRAD subcomplex."
+      }
+    },
+    {
+      "id": "e-wdr5-kmt2a",
+      "from": "gene-wdr5",
+      "to": "gene-kmt2a",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "WDR5 bridges RBBP5 and ASH2L to the KMT2A methyltransferase."
+      }
+    },
+    {
+      "id": "e-rbbp5-ash2l",
+      "from": "gene-rbbp5",
+      "to": "gene-ash2l",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "RBBP5 binds ASH2L to position it at transcribed promoter nucleosomes."
+      }
+    },
+    {
+      "id": "e-ash2l-kmt2a",
+      "from": "gene-ash2l",
+      "to": "gene-kmt2a",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "top",
+      "target_side": "bottom",
+      "evidence": {
+        "note": "ASH2L stabilizes the KMT2A catalytic pocket for full H3K4 trimethylation."
+      }
+    },
+    {
+      "id": "e-asxl1-bap1",
+      "from": "gene-asxl1",
+      "to": "gene-bap1",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "ASXL1 binds and activates the BAP1 deubiquitinase in the PR-DUB complex."
+      }
+    },
+    {
+      "id": "e-bap1-h2ak119ub1",
+      "from": "gene-bap1",
+      "to": "mol-h2ak119ub1",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        { "x": 814, "y": 704 },
+        { "x": 814, "y": 567 }
+      ],
+      "evidence": {
+        "note": "BAP1 cleaves ubiquitin from H2AK119ub1, erasing the initial variant PRC1 seed mark."
+      }
+    },
+    {
+      "id": "e-kdm6a-h3k27me3",
+      "from": "gene-kdm6a",
+      "to": "mol-h3k27me3",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "right",
+      "vertices": [{ "x": 1168, "y": 822 }],
+      "evidence": {
+        "note": "KDM6A demethylates H3K27me3 to clear the spreading Polycomb repressive mark."
+      }
+    },
+    {
+      "id": "e-kdm6a-ep300",
+      "from": "gene-kdm6a",
+      "to": "gene-ep300",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "KDM6A recruits EP300 directly to freshly demethylated H3K27."
+      }
+    },
+    {
+      "id": "e-ep300-h3k27ac",
+      "from": "gene-ep300",
+      "to": "mol-h3k27ac",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "EP300 acetylates unmodified H3K27 to deposit activating H3K27ac."
+      }
+    },
+    {
+      "id": "e-h3k27ac-ezh2",
+      "from": "mol-h3k27ac",
+      "to": "gene-ezh2",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "source_side": "left",
+      "target_side": "right",
+      "evidence": {
+        "note": "H3K27ac occupies lysine 27 and chemically blocks EZH2 from remethylating it."
+      }
+    },
+    {
+      "id": "e-smarca4-octamer",
+      "from": "gene-smarca4",
+      "to": "mol-octamer",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        { "x": 814, "y": 1210 },
+        { "x": 814, "y": 1254 }
+      ],
+      "evidence": {
+        "note": "SMARCA4 hydrolyzes ATP to slide or evict promoter histone octamers."
+      }
+    },
+    {
+      "id": "e-octamer-transcription",
+      "from": "mol-octamer",
+      "to": "mol-transcription",
+      "kind": "inhibition",
+      "color": "#b4651e",
+      "pattern": "solid",
+      "source_side": "bottom",
+      "target_side": "top",
+      "evidence": {
+        "note": "A promoter-covering histone octamer physically occludes RNA polymerase until evicted."
+      }
+    },
+    {
+      "id": "e-smarca4-rnf2",
+      "from": "gene-smarca4",
+      "to": "gene-rnf2",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "left",
+      "vertices": [
+        { "x": 908, "y": 1074 },
+        { "x": 62, "y": 1074 },
+        { "x": 62, "y": 468 }
+      ],
+      "evidence": {
+        "note": "SMARCA4 binds RNF2 and uses ATP hydrolysis to evict PRC1 complexes directly from chromatin."
+      }
+    },
+    {
+      "id": "e-smarcb1-octamer",
+      "from": "gene-smarcb1",
+      "to": "mol-octamer",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        { "x": 814, "y": 1412 },
+        { "x": 814, "y": 1272 }
+      ],
+      "evidence": {
+        "note": "SMARCB1 grips the acidic patch on the bottom face of the histone octamer for bilateral remodeling."
+      }
+    },
+    {
+      "id": "e-arid1a-smarcb1",
+      "from": "gene-arid1a",
+      "to": "gene-smarcb1",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        { "x": 1044, "y": 1350 },
+        { "x": 1044, "y": 1412 }
+      ],
+      "evidence": {
+        "note": "ARID1A scaffolds SMARCB1 into the rigid canonical BAF remodeling core."
+      }
+    },
+    {
+      "id": "e-arid1a-smarca4",
+      "from": "gene-arid1a",
+      "to": "gene-smarca4",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        { "x": 1044, "y": 1270 },
+        { "x": 1044, "y": 1210 }
+      ],
+      "evidence": {
+        "note": "ARID1A connects SMARCA4 to SMARCB1 across the nucleosome."
+      }
+    }
+  ]
+}

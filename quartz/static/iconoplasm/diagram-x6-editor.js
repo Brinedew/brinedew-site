@@ -17,7 +17,7 @@ import {
   routeStudioDocument,
   toRoundedPath,
 } from "./pathway-router.js?v=b7860a27d150d90a"
-import { matchesFactionColour } from "./pathway-core.js?v=286c519221837476"
+import { matchesFactionColour } from "./pathway-core.js?v=5f232be15c99edbf"
 
 const X6_RUNTIME_URL = "./generated/x6-runtime.js?v=c9928004bc8e7440"
 const LIBAVOID_JS_URL = new URL("./generated/libavoid.js", import.meta.url).href

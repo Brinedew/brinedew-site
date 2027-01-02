@@ -698,5 +698,65 @@
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=sirtuins",
     "chapter": 10
+  },
+  "intro-polycomb-trithorax-map-v2.svg": {
+    "title": "Polycomb and Trithorax",
+    "svg": "intro-polycomb-trithorax-map-v2.svg",
+    "map": "polycomb-trithorax",
+    "width": 1320,
+    "height": 1560,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=polycomb-trithorax",
+    "chapter": 2
+  },
+  "intro-polycomb-trithorax-map-v3.svg": {
+    "title": "Polycomb and Trithorax",
+    "svg": "intro-polycomb-trithorax-map-v3.svg",
+    "map": "polycomb-trithorax",
+    "width": 1320,
+    "height": 1560,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=polycomb-trithorax",
+    "chapter": 3
+  },
+  "intro-polycomb-trithorax-map-v4.svg": {
+    "title": "Polycomb and Trithorax",
+    "svg": "intro-polycomb-trithorax-map-v4.svg",
+    "map": "polycomb-trithorax",
+    "width": 1320,
+    "height": 1560,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=polycomb-trithorax",
+    "chapter": 4
+  },
+  "intro-polycomb-trithorax-map-v5.svg": {
+    "title": "Polycomb and Trithorax",
+    "svg": "intro-polycomb-trithorax-map-v5.svg",
+    "map": "polycomb-trithorax",
+    "width": 1320,
+    "height": 1560,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=polycomb-trithorax",
+    "chapter": 5
+  },
+  "intro-polycomb-trithorax-map-v6.svg": {
+    "title": "Polycomb and Trithorax",
+    "svg": "intro-polycomb-trithorax-map-v6.svg",
+    "map": "polycomb-trithorax",
+    "width": 1320,
+    "height": 1560,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=polycomb-trithorax",
+    "chapter": 6
+  },
+  "intro-polycomb-trithorax-map-v7.svg": {
+    "title": "Polycomb and Trithorax",
+    "svg": "intro-polycomb-trithorax-map-v7.svg",
+    "map": "polycomb-trithorax",
+    "width": 1320,
+    "height": 1560,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=polycomb-trithorax",
+    "chapter": 7
   }
 }
