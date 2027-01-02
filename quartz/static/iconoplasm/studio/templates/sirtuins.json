@@ -2,8 +2,8 @@
   "schema_version": 5,
   "id": "sirtuins",
   "title": "Sirtuins",
-  "width": 1400,
-  "height": 1660,
+  "width": 1480,
+  "height": 1616,
   "background": "white",
   "node_style": "portrait",
   "smart_route": true,
@@ -22,8 +22,8 @@
       "label": "CATABOLIC SURVIVAL",
       "x": 14,
       "y": 14,
-      "width": 534,
-      "height": 1632,
+      "width": 650,
+      "height": 1588,
       "color": "#0f766e",
       "fill": "#f3faf8",
       "label_align": "center",
@@ -34,10 +34,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "ANABOLIC GROWTH",
-      "x": 708,
+      "x": 824,
       "y": 14,
-      "width": 320,
-      "height": 1632,
+      "width": 300,
+      "height": 1588,
       "color": "#b8432b",
       "fill": "#fdf5f3",
       "label_align": "center",
@@ -48,10 +48,10 @@
       "type": "compartment",
       "shape": "faction",
       "label": "DAMAGE ARREST",
-      "x": 1066,
+      "x": 1162,
       "y": 14,
-      "width": 320,
-      "height": 1632,
+      "width": 304,
+      "height": 1588,
       "color": "#9f1239",
       "fill": "#fdf2f4",
       "label_align": "center",
@@ -65,8 +65,8 @@
       "step": 2,
       "x": 24,
       "y": 62,
-      "width": 514,
-      "height": 472,
+      "width": 630,
+      "height": 486,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -78,10 +78,10 @@
       "shape": "faction",
       "label": "Growth targets",
       "step": 2,
-      "x": 718,
+      "x": 834,
       "y": 62,
-      "width": 300,
-      "height": 472,
+      "width": 280,
+      "height": 486,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -93,10 +93,10 @@
       "shape": "faction",
       "label": "Damage switch",
       "step": 7,
-      "x": 1076,
+      "x": 1172,
       "y": 62,
-      "width": 300,
-      "height": 472,
+      "width": 284,
+      "height": 486,
       "color": "#881337",
       "fill": "#f9dde2",
       "label_align": "right",
@@ -109,9 +109,9 @@
       "label": "Cytosolic redox",
       "step": 4,
       "x": 24,
-      "y": 610,
-      "width": 514,
-      "height": 458,
+      "y": 616,
+      "width": 630,
+      "height": 438,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -123,10 +123,10 @@
       "shape": "faction",
       "label": "Growth hub",
       "step": 9,
-      "x": 718,
-      "y": 610,
-      "width": 300,
-      "height": 458,
+      "x": 834,
+      "y": 616,
+      "width": 280,
+      "height": 438,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -139,9 +139,9 @@
       "label": "Matrix repair",
       "step": 5,
       "x": 24,
-      "y": 1140,
-      "width": 514,
-      "height": 492,
+      "y": 1126,
+      "width": 630,
+      "height": 462,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -153,10 +153,10 @@
       "shape": "faction",
       "label": "Acyl overflow",
       "step": 5,
-      "x": 718,
-      "y": 1140,
-      "width": 300,
-      "height": 492,
+      "x": 834,
+      "y": 1126,
+      "width": 280,
+      "height": 462,
       "color": "#9a3412",
       "fill": "#fae8e3",
       "label_align": "left",
@@ -168,10 +168,10 @@
       "shape": "faction",
       "label": "Metabolic brake",
       "step": 8,
-      "x": 1076,
-      "y": 1140,
-      "width": 300,
-      "height": 492,
+      "x": 1172,
+      "y": 1126,
+      "width": 284,
+      "height": 462,
       "color": "#881337",
       "fill": "#f9dde2",
       "label_align": "left",
@@ -183,8 +183,8 @@
       "shape": "membrane",
       "label": "Nuclear envelope",
       "x": 14,
-      "y": 562,
-      "width": 1372,
+      "y": 572,
+      "width": 1452,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -197,8 +197,8 @@
       "shape": "membrane",
       "label": "Mitochondrial double membrane",
       "x": 14,
-      "y": 1092,
-      "width": 1372,
+      "y": 1078,
+      "width": 1452,
       "height": 24,
       "color": "#cbd5e1",
       "fill": "",
@@ -210,7 +210,7 @@
       "type": "text",
       "text": "NUCLEUS",
       "x": 28,
-      "y": 549,
+      "y": 559,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -226,7 +226,7 @@
       "type": "text",
       "text": "CYTOSOL",
       "x": 28,
-      "y": 582.4,
+      "y": 592.4,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -242,7 +242,7 @@
       "type": "text",
       "text": "CYTOSOL",
       "x": 28,
-      "y": 1079,
+      "y": 1065,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -258,7 +258,7 @@
       "type": "text",
       "text": "MITOCHONDRIA",
       "x": 28,
-      "y": 1112.4,
+      "y": 1098.4,
       "width": 240,
       "height": 28,
       "font_size": 16,
@@ -273,8 +273,8 @@
       "id": "mol-nam",
       "type": "molecule",
       "label": "Nicotinamide",
-      "x": 28,
-      "y": 944,
+      "x": 38,
+      "y": 926,
       "width": 152,
       "height": 36,
       "step": 9,
@@ -286,8 +286,8 @@
       "id": "mol-nad",
       "type": "molecule",
       "label": "NAD+",
-      "x": 562,
-      "y": 944,
+      "x": 678,
+      "y": 926,
       "width": 132,
       "height": 36,
       "step": 2,
@@ -299,8 +299,8 @@
       "id": "mol-accoa",
       "type": "molecule",
       "label": "Acetyl-CoA",
-      "x": 794,
-      "y": 1246,
+      "x": 900,
+      "y": 1224,
       "width": 148,
       "height": 40,
       "step": 5,
@@ -312,8 +312,8 @@
       "id": "mol-succcoa",
       "type": "molecule",
       "label": "Succinyl-CoA",
-      "x": 790,
-      "y": 1362,
+      "x": 896,
+      "y": 1336,
       "width": 156,
       "height": 40,
       "step": 6,
@@ -326,10 +326,10 @@
       "type": "gene",
       "symbol": "FOXO3",
       "label": "FOXO3",
-      "x": 24,
+      "x": 34,
       "y": 96,
-      "width": 114,
-      "height": 152,
+      "width": 117,
+      "height": 156,
       "step": 2,
       "note": "FOXO3: transcription factor deacetylated by SIRT1 to favor antioxidant defense and cell-cycle arrest over apoptosis.",
       "asset": {
@@ -345,10 +345,10 @@
       "type": "gene",
       "symbol": "SIRT7",
       "label": "SIRT7",
-      "x": 204,
+      "x": 214,
       "y": 96,
-      "width": 114,
-      "height": 152,
+      "width": 117,
+      "height": 156,
       "step": 3,
       "note": "SIRT7: nuclear H3K18ac deacetylase recruited by MYC to ribosomal protein promoters to silence ribosome synthesis and relieve ER stress.",
       "asset": {
@@ -364,10 +364,10 @@
       "type": "gene",
       "symbol": "SIRT6",
       "label": "SIRT6",
-      "x": 414,
+      "x": 368,
       "y": 96,
-      "width": 114,
-      "height": 152,
+      "width": 117,
+      "height": 156,
       "step": 3,
       "note": "SIRT6: chromatin-bound sirtuin that represses HIF1A glycolytic genes via H3K9 deacetylation and mono-ADP-ribosylates PARP1 at DNA breaks.",
       "asset": {
@@ -383,10 +383,10 @@
       "type": "gene",
       "symbol": "PPARGC1A",
       "label": "PPARGC1A",
-      "x": 24,
-      "y": 360,
-      "width": 114,
-      "height": 152,
+      "x": 34,
+      "y": 366,
+      "width": 117,
+      "height": 156,
       "step": 2,
       "note": "PPARGC1A: transcriptional coactivator driving mitochondrial biogenesis and fatty-acid oxidation after PRKAA2 priming and SIRT1 deacetylation.",
       "asset": {
@@ -402,10 +402,10 @@
       "type": "gene",
       "symbol": "SIRT1",
       "label": "SIRT1",
-      "x": 204,
-      "y": 360,
-      "width": 114,
-      "height": 152,
+      "x": 214,
+      "y": 366,
+      "width": 117,
+      "height": 156,
       "step": 2,
       "note": "SIRT1: nuclear NAD+-dependent deacetylase that activates PPARGC1A, FOXO3, and STK11 while dampening RELA and TP53.",
       "asset": {
@@ -421,10 +421,10 @@
       "type": "gene",
       "symbol": "STK11",
       "label": "STK11",
-      "x": 414,
-      "y": 360,
-      "width": 114,
-      "height": 152,
+      "x": 368,
+      "y": 366,
+      "width": 117,
+      "height": 156,
       "step": 10,
       "note": "STK11 (LKB1): upstream kinase deacetylated by SIRT1 to move into the cytosol, bind STRAD, and phosphorylate PRKAA2.",
       "asset": {
@@ -436,14 +436,33 @@
       }
     },
     {
+      "id": "gene-parp1",
+      "type": "gene",
+      "symbol": "PARP1",
+      "label": "PARP1",
+      "x": 528,
+      "y": 366,
+      "width": 117,
+      "height": 156,
+      "step": 7,
+      "note": "PARP1: high-affinity NAD+ consumer recruited to DNA breaks to build ADP-ribose repair chains; activated by SIRT6 and blocked by CCAR2 when NAD+ drops.",
+      "asset": {
+        "type": "gene_blot",
+        "symbol": "PARP1",
+        "portrait_url": "https://img.brinedew.bio/portraits/v1/7b/7b5032225395d289a37da3166623b37a51769e973d98d94eee8fd4ed25d7a83e/small.webp",
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
       "id": "gene-hif1a",
       "type": "gene",
       "symbol": "HIF1A",
       "label": "HIF1A",
-      "x": 728,
+      "x": 844,
       "y": 96,
-      "width": 114,
-      "height": 152,
+      "width": 117,
+      "height": 156,
       "step": 3,
       "note": "HIF1A: transcription factor driving glucose uptake and glycolysis; silenced when SIRT6 compacts local promoter chromatin.",
       "asset": {
@@ -459,10 +478,10 @@
       "type": "gene",
       "symbol": "MYC",
       "label": "MYC",
-      "x": 894,
+      "x": 990,
       "y": 96,
-      "width": 114,
-      "height": 152,
+      "width": 117,
+      "height": 156,
       "step": 3,
       "note": "MYC: growth transcription factor driving ribosome synthesis; stabilized SIRT7 represses MYC targets during ER stress.",
       "asset": {
@@ -478,10 +497,10 @@
       "type": "gene",
       "symbol": "RELA",
       "label": "RELA",
-      "x": 728,
-      "y": 360,
-      "width": 114,
-      "height": 152,
+      "x": 844,
+      "y": 366,
+      "width": 117,
+      "height": 156,
       "step": 2,
       "note": "RELA (NF-kB p65): inflammatory transcription factor inhibited when SIRT1 removes its activating lysine acetyl mark.",
       "asset": {
@@ -493,35 +512,16 @@
       }
     },
     {
-      "id": "gene-parp1",
-      "type": "gene",
-      "symbol": "PARP1",
-      "label": "PARP1",
-      "x": 1090,
-      "y": 96,
-      "width": 114,
-      "height": 152,
-      "step": 7,
-      "note": "PARP1: high-affinity NAD+ consumer recruited to DNA breaks to build poly(ADP-ribose) repair chains.",
-      "asset": {
-        "type": "gene_blot",
-        "symbol": "PARP1",
-        "portrait_url": "https://img.brinedew.bio/portraits/v1/7b/7b5032225395d289a37da3166623b37a51769e973d98d94eee8fd4ed25d7a83e/small.webp",
-        "width": 768,
-        "height": 1024
-      }
-    },
-    {
       "id": "gene-atm",
       "type": "gene",
       "symbol": "ATM",
       "label": "ATM",
-      "x": 1252,
+      "x": 1184,
       "y": 96,
-      "width": 114,
-      "height": 152,
+      "width": 117,
+      "height": 156,
       "step": 7,
-      "note": "ATM: DNA double-strand break kinase that phosphorylates CCAR2 at Thr454 to strengthen inhibition of SIRT1.",
+      "note": "ATM: DNA double-strand break kinase that phosphorylates CCAR2 to strengthen inhibition of SIRT1.",
       "asset": {
         "type": "gene_blot",
         "symbol": "ATM",
@@ -535,10 +535,10 @@
       "type": "gene",
       "symbol": "CCAR2",
       "label": "CCAR2",
-      "x": 1090,
-      "y": 360,
-      "width": 114,
-      "height": 152,
+      "x": 1184,
+      "y": 366,
+      "width": 117,
+      "height": 156,
       "step": 7,
       "note": "CCAR2 (DBC1): inhibitory scaffold that blocks SIRT1 after ATM phosphorylation and inhibits PARP1 when NAD+ falls.",
       "asset": {
@@ -554,10 +554,10 @@
       "type": "gene",
       "symbol": "TP53",
       "label": "TP53",
-      "x": 1252,
-      "y": 360,
-      "width": 114,
-      "height": 152,
+      "x": 1330,
+      "y": 366,
+      "width": 117,
+      "height": 156,
       "step": 7,
       "note": "TP53: tumor suppressor requiring acetylation to drive pro-apoptotic transcription during severe DNA damage.",
       "asset": {
@@ -573,10 +573,10 @@
       "type": "gene",
       "symbol": "G6PD",
       "label": "G6PD",
-      "x": 24,
-      "y": 656,
-      "width": 114,
-      "height": 152,
+      "x": 34,
+      "y": 646,
+      "width": 117,
+      "height": 156,
       "step": 4,
       "note": "G6PD: rate-limiting pentose phosphate enzyme generating cytosolic NADPH once SIRT2 restores its active dimer.",
       "asset": {
@@ -592,12 +592,12 @@
       "type": "gene",
       "symbol": "SIRT2",
       "label": "SIRT2",
-      "x": 204,
-      "y": 656,
-      "width": 114,
-      "height": 152,
+      "x": 214,
+      "y": 646,
+      "width": 117,
+      "height": 156,
       "step": 4,
-      "note": "SIRT2: cytosolic NAD+-dependent deacetylase that removes inhibitory K403 acetylation from G6PD during oxidative stress.",
+      "note": "SIRT2: cytosolic NAD+-dependent deacetylase that removes inhibitory acetylation from G6PD during oxidative stress.",
       "asset": {
         "type": "gene_blot",
         "symbol": "SIRT2",
@@ -611,10 +611,10 @@
       "type": "gene",
       "symbol": "PRKAA2",
       "label": "PRKAA2",
-      "x": 414,
-      "y": 656,
-      "width": 114,
-      "height": 152,
+      "x": 368,
+      "y": 646,
+      "width": 117,
+      "height": 156,
       "step": 10,
       "note": "PRKAA2 (AMPKalpha2): energy-sensing kinase activated by STK11 that primes PPARGC1A and inhibits RPTOR to suppress mTORC1.",
       "asset": {
@@ -630,10 +630,10 @@
       "type": "gene",
       "symbol": "NAMPT",
       "label": "NAMPT",
-      "x": 414,
-      "y": 886,
-      "width": 114,
-      "height": 152,
+      "x": 528,
+      "y": 866,
+      "width": 117,
+      "height": 156,
       "step": 9,
       "note": "NAMPT: rate-limiting NAD+ salvage enzyme converting free nicotinamide into NMN for rapid NAD+ regeneration.",
       "asset": {
@@ -649,10 +649,10 @@
       "type": "gene",
       "symbol": "RPTOR",
       "label": "RPTOR",
-      "x": 728,
-      "y": 656,
-      "width": 114,
-      "height": 152,
+      "x": 844,
+      "y": 646,
+      "width": 117,
+      "height": 156,
       "step": 10,
       "note": "RPTOR: regulatory scaffold of mTORC1 that recruits anabolic substrates to MTOR; phosphorylated and inhibited by PRKAA2.",
       "asset": {
@@ -668,10 +668,10 @@
       "type": "gene",
       "symbol": "MTOR",
       "label": "MTOR",
-      "x": 894,
-      "y": 656,
-      "width": 114,
-      "height": 152,
+      "x": 990,
+      "y": 646,
+      "width": 117,
+      "height": 156,
       "step": 10,
       "note": "MTOR: master growth kinase driving biosynthesis and directly phosphorylating PRKAA2 to stabilize the anabolic growth state.",
       "asset": {
@@ -687,12 +687,12 @@
       "type": "gene",
       "symbol": "CD38",
       "label": "CD38",
-      "x": 728,
-      "y": 886,
-      "width": 114,
-      "height": 152,
+      "x": 844,
+      "y": 866,
+      "width": 117,
+      "height": 156,
       "step": 9,
-      "note": "CD38: transmembrane NADase ectoenzyme (cell surface and organelle membranes) that rises with aging and degrades NAD+ and NMN.",
+      "note": "CD38: transmembrane NADase ectoenzyme that rises with aging and degrades NAD+ and NMN.",
       "asset": {
         "type": "gene_blot",
         "symbol": "CD38",
@@ -706,10 +706,10 @@
       "type": "gene",
       "symbol": "SIRT3",
       "label": "SIRT3",
-      "x": 24,
-      "y": 1190,
-      "width": 114,
-      "height": 152,
+      "x": 34,
+      "y": 1166,
+      "width": 117,
+      "height": 156,
       "step": 5,
       "note": "SIRT3: major matrix NAD+-dependent deacetylase clearing spontaneous acetyl marks from ACADVL and SOD2.",
       "asset": {
@@ -725,10 +725,10 @@
       "type": "gene",
       "symbol": "ACADVL",
       "label": "ACADVL",
-      "x": 204,
-      "y": 1190,
-      "width": 114,
-      "height": 152,
+      "x": 214,
+      "y": 1166,
+      "width": 117,
+      "height": 156,
       "step": 5,
       "note": "ACADVL (VLCAD): inner-membrane enzyme initiating very long-chain fatty-acid oxidation when deacylated to bind cardiolipin.",
       "asset": {
@@ -744,10 +744,10 @@
       "type": "gene",
       "symbol": "SOD2",
       "label": "SOD2",
-      "x": 414,
-      "y": 1190,
-      "width": 114,
-      "height": 152,
+      "x": 368,
+      "y": 1166,
+      "width": 117,
+      "height": 156,
       "step": 5,
       "note": "SOD2 (MnSOD): mitochondrial superoxide dismutase reactivated by SIRT3 deacetylation to clear superoxide.",
       "asset": {
@@ -763,10 +763,10 @@
       "type": "gene",
       "symbol": "SIRT5",
       "label": "SIRT5",
-      "x": 24,
-      "y": 1420,
-      "width": 114,
-      "height": 152,
+      "x": 34,
+      "y": 1388,
+      "width": 117,
+      "height": 156,
       "step": 6,
       "note": "SIRT5: matrix desuccinylase with a positively charged pocket specialized for removing negatively charged succinyl tags from IDH2.",
       "asset": {
@@ -782,10 +782,10 @@
       "type": "gene",
       "symbol": "IDH2",
       "label": "IDH2",
-      "x": 204,
-      "y": 1420,
-      "width": 114,
-      "height": 152,
+      "x": 214,
+      "y": 1388,
+      "width": 117,
+      "height": 156,
       "step": 6,
       "note": "IDH2: mitochondrial isocitrate dehydrogenase producing NADPH for glutathione reduction after SIRT5 desuccinylation.",
       "asset": {
@@ -801,10 +801,10 @@
       "type": "gene",
       "symbol": "DLAT",
       "label": "DLAT",
-      "x": 414,
-      "y": 1420,
-      "width": 114,
-      "height": 152,
+      "x": 368,
+      "y": 1388,
+      "width": 117,
+      "height": 156,
       "step": 8,
       "note": "DLAT: E2 subunit of pyruvate dehydrogenase requiring its lipoyl cofactor to feed pyruvate into the citric acid cycle.",
       "asset": {
@@ -820,10 +820,10 @@
       "type": "gene",
       "symbol": "SIRT4",
       "label": "SIRT4",
-      "x": 1090,
-      "y": 1420,
-      "width": 114,
-      "height": 152,
+      "x": 1184,
+      "y": 1388,
+      "width": 117,
+      "height": 156,
       "step": 8,
       "note": "SIRT4: mitochondrial lipoamidase that strips lipoyl cofactors from DLAT to brake pyruvate entry into the citric acid cycle.",
       "asset": {
@@ -870,7 +870,7 @@
       "color": "#0f766e",
       "pattern": "solid",
       "evidence": {
-        "note": "SIRT2 deacetylates G6PD at K403, restoring active dimerization and cytosolic NADPH production."
+        "note": "SIRT2 deacetylates G6PD, restoring active dimerization and cytosolic NADPH production."
       }
     },
     {
@@ -892,7 +892,7 @@
       "color": "#0f766e",
       "pattern": "solid",
       "evidence": {
-        "note": "SIRT3 deacetylates SOD2, restoring the positive active-site rim that clears superoxide."
+        "note": "SIRT3 deacetylates SOD2, restoring superoxide clearance inside the mitochondrial matrix."
       }
     },
     {
@@ -907,6 +907,30 @@
       }
     },
     {
+      "id": "e-sirt6-parp1",
+      "from": "gene-sirt6",
+      "to": "gene-parp1",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 380,
+          "y": 340
+        },
+        {
+          "x": 560,
+          "y": 340
+        }
+      ],
+      "evidence": {
+        "note": "At double-strand breaks, SIRT6 mono-ADP-ribosylates PARP1 to accelerate repair chains."
+      }
+    },
+    {
       "id": "e-sirt6-hif1a",
       "from": "gene-sirt6",
       "to": "gene-hif1a",
@@ -915,7 +939,9 @@
       "pattern": "solid",
       "evidence": {
         "note": "SIRT6 deacetylates histone H3K9 at glycolytic promoters to block HIF1A-driven glycolysis."
-      }
+      },
+      "source_side": "right",
+      "target_side": "left"
     },
     {
       "id": "e-sirt7-myc",
@@ -929,12 +955,12 @@
       "target_side": "top",
       "vertices": [
         {
-          "x": 261,
-          "y": 54
+          "x": 272,
+          "y": 52
         },
         {
-          "x": 951,
-          "y": 54
+          "x": 1048,
+          "y": 52
         }
       ],
       "evidence": {
@@ -948,6 +974,19 @@
       "kind": "inhibition",
       "color": "#0f766e",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 310,
+          "y": 326
+        },
+        {
+          "x": 874,
+          "y": 326
+        }
+      ],
       "evidence": {
         "note": "SIRT1 deacetylates RELA, blocking coactivator recruitment and suppressing inflammatory transcription."
       }
@@ -960,34 +999,21 @@
       "color": "#0f766e",
       "pattern": "solid",
       "manual_route": true,
-      "source_side": "top",
-      "target_side": "top",
+      "source_side": "bottom",
+      "target_side": "bottom",
       "vertices": [
         {
-          "x": 250,
-          "y": 298
+          "x": 319,
+          "y": 558
         },
         {
-          "x": 1309,
-          "y": 298
+          "x": 1435,
+          "y": 558
         }
       ],
       "evidence": {
         "note": "SIRT1 deacetylates TP53 to restrain pro-apoptotic transcription under mild stress."
       }
-    },
-    {
-      "id": "e-sirt6-parp1",
-      "from": "gene-sirt6",
-      "to": "gene-parp1",
-      "kind": "activation",
-      "color": "#0f766e",
-      "pattern": "solid",
-      "evidence": {
-        "note": "At double-strand breaks, SIRT6 mono-ADP-ribosylates PARP1 at K521 to accelerate repair chains."
-      },
-      "source_side": "bottom",
-      "target_side": "left"
     },
     {
       "id": "e-ccar2-sirt1",
@@ -1001,20 +1027,48 @@
       "target_side": "top",
       "vertices": [
         {
-          "x": 1068,
-          "y": 392
+          "x": 1146,
+          "y": 398
         },
         {
-          "x": 1068,
-          "y": 328
+          "x": 1146,
+          "y": 302
         },
         {
-          "x": 286,
-          "y": 328
+          "x": 284,
+          "y": 302
         }
       ],
       "evidence": {
         "note": "CCAR2 binds the catalytic domain of SIRT1 to block TP53 deacetylation during severe DNA damage."
+      }
+    },
+    {
+      "id": "e-ccar2-parp1",
+      "from": "gene-ccar2",
+      "to": "gene-parp1",
+      "kind": "inhibition",
+      "color": "#9f1239",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 1132,
+          "y": 428
+        },
+        {
+          "x": 1132,
+          "y": 314
+        },
+        {
+          "x": 616,
+          "y": 314
+        }
+      ],
+      "evidence": {
+        "note": "When NAD+ drops, CCAR2 binds and inhibits PARP1, impairing DNA double-strand break repair."
       }
     },
     {
@@ -1025,19 +1079,10 @@
       "color": "#9f1239",
       "pattern": "solid",
       "evidence": {
-        "note": "At double-strand breaks, ATM phosphorylates CCAR2 at Thr454 to strengthen inhibition of SIRT1."
-      }
-    },
-    {
-      "id": "e-ccar2-parp1",
-      "from": "gene-ccar2",
-      "to": "gene-parp1",
-      "kind": "inhibition",
-      "color": "#9f1239",
-      "pattern": "solid",
-      "evidence": {
-        "note": "When NAD+ drops, CCAR2 binds and inhibits PARP1, impairing DNA double-strand break repair."
-      }
+        "note": "At double-strand breaks, ATM phosphorylates CCAR2 to strengthen inhibition of SIRT1."
+      },
+      "source_side": "bottom",
+      "target_side": "top"
     },
     {
       "id": "e-sirt4-dlat",
@@ -1136,16 +1181,16 @@
       "target_side": "top",
       "vertices": [
         {
-          "x": 172,
-          "y": 470
+          "x": 176,
+          "y": 472
         },
         {
-          "x": 172,
-          "y": 870
+          "x": 176,
+          "y": 850
         },
         {
           "x": 84,
-          "y": 870
+          "y": 850
         }
       ],
       "evidence": {
@@ -1164,15 +1209,15 @@
       "target_side": "left",
       "vertices": [
         {
-          "x": 128,
-          "y": 888
+          "x": 136,
+          "y": 866
         },
         {
-          "x": 182,
-          "y": 888
+          "x": 192,
+          "y": 866
         },
         {
-          "x": 182,
+          "x": 192,
           "y": 500
         }
       ],
@@ -1192,12 +1237,12 @@
       "target_side": "bottom",
       "vertices": [
         {
-          "x": 572,
-          "y": 867
+          "x": 692,
+          "y": 844
         },
         {
-          "x": 312,
-          "y": 867
+          "x": 319,
+          "y": 844
         }
       ],
       "evidence": {
@@ -1216,20 +1261,12 @@
       "target_side": "bottom",
       "vertices": [
         {
-          "x": 594,
-          "y": 858
+          "x": 712,
+          "y": 604
         },
         {
-          "x": 366,
-          "y": 858
-        },
-        {
-          "x": 366,
-          "y": 562
-        },
-        {
-          "x": 312,
-          "y": 562
+          "x": 226,
+          "y": 604
         }
       ],
       "evidence": {
@@ -1237,35 +1274,23 @@
       }
     },
     {
-      "id": "e-nad-sirt7",
+      "id": "e-nad-parp1",
       "from": "mol-nad",
-      "to": "gene-sirt7",
+      "to": "gene-parp1",
       "kind": "activation",
       "color": "#0e7490",
       "pattern": "solid",
       "manual_route": true,
       "source_side": "top",
-      "target_side": "bottom",
+      "target_side": "right",
       "vertices": [
         {
-          "x": 615,
-          "y": 850
-        },
-        {
-          "x": 1021,
-          "y": 850
-        },
-        {
-          "x": 1021,
-          "y": 318
-        },
-        {
-          "x": 312,
-          "y": 318
+          "x": 732,
+          "y": 444
         }
       ],
       "evidence": {
-        "note": "Nuclear NAD+ fuels SIRT7 to compact chromatin at ribosomal protein gene promoters."
+        "note": "PARP1 binds NAD+ with high affinity at DNA breaks and rapidly depletes nuclear NAD+."
       }
     },
     {
@@ -1280,20 +1305,12 @@
       "target_side": "bottom",
       "vertices": [
         {
-          "x": 636,
-          "y": 858
+          "x": 772,
+          "y": 278
         },
         {
-          "x": 1035,
-          "y": 858
-        },
-        {
-          "x": 1035,
-          "y": 308
-        },
-        {
-          "x": 420,
-          "y": 308
+          "x": 473,
+          "y": 278
         }
       ],
       "evidence": {
@@ -1301,9 +1318,9 @@
       }
     },
     {
-      "id": "e-nad-parp1",
+      "id": "e-nad-sirt7",
       "from": "mol-nad",
-      "to": "gene-parp1",
+      "to": "gene-sirt7",
       "kind": "activation",
       "color": "#0e7490",
       "pattern": "solid",
@@ -1312,24 +1329,16 @@
       "target_side": "bottom",
       "vertices": [
         {
-          "x": 657,
-          "y": 866
+          "x": 752,
+          "y": 290
         },
         {
-          "x": 1051,
-          "y": 866
-        },
-        {
-          "x": 1051,
-          "y": 313
-        },
-        {
-          "x": 1096,
-          "y": 313
+          "x": 319,
+          "y": 290
         }
       ],
       "evidence": {
-        "note": "PARP1 binds NAD+ with high affinity at DNA breaks and rapidly depletes nuclear NAD+."
+        "note": "Nuclear NAD+ fuels SIRT7 to compact chromatin at ribosomal protein gene promoters."
       }
     },
     {
@@ -1344,12 +1353,12 @@
       "target_side": "bottom",
       "vertices": [
         {
-          "x": 678,
-          "y": 874
+          "x": 794,
+          "y": 604
         },
         {
-          "x": 1096,
-          "y": 874
+          "x": 1196,
+          "y": 604
         }
       ],
       "evidence": {
@@ -1413,7 +1422,7 @@
       "color": "#0f766e",
       "pattern": "solid",
       "evidence": {
-        "note": "STK11 phosphorylates PRKAA2 (AMPKalpha2) on Thr172 to activate the cellular energy sensor."
+        "note": "STK11 phosphorylates PRKAA2 (AMPKalpha2) to activate the cellular energy sensor."
       },
       "source_side": "bottom",
       "target_side": "top"
@@ -1427,19 +1436,19 @@
       "pattern": "solid",
       "manual_route": true,
       "source_side": "top",
-      "target_side": "right",
+      "target_side": "left",
       "vertices": [
         {
-          "x": 426,
-          "y": 598
+          "x": 400,
+          "y": 620
         },
         {
-          "x": 160,
-          "y": 598
+          "x": 14,
+          "y": 620
         },
         {
-          "x": 160,
-          "y": 499
+          "x": 14,
+          "y": 444
         }
       ],
       "evidence": {
@@ -1476,7 +1485,7 @@
       "color": "#c25934",
       "pattern": "solid",
       "evidence": {
-        "note": "Active mTORC1 directly phosphorylates PRKAA2 (Ser345) to suppress AMPK activation and stabilize growth."
+        "note": "Active mTORC1 directly phosphorylates PRKAA2 to suppress AMPK activation and stabilize growth."
       }
     }
   ]

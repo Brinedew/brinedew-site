@@ -8,6 +8,7 @@ export const ROUTING_PARAMS = Object.freeze({
   segmentPenalty: 120,
   anglePenalty: 25,
   crossingPenalty: 400,
+  reverseDirectionPenalty: 200,
   enableStringPull: true,
   enableOuterChamfer45: true,
   chamferMinLeg: 72,
@@ -1925,6 +1926,10 @@ export function routeStudioDocument(
   router.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
   router.setRoutingParameter(Avoid.RoutingParameter.anglePenalty, ROUTING_PARAMS.anglePenalty)
   router.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
+  router.setRoutingParameter(
+    Avoid.RoutingParameter.reverseDirectionPenalty,
+    ROUTING_PARAMS.reverseDirectionPenalty,
+  )
   router.setRoutingParameter(Avoid.RoutingParameter.fixedSharedPathPenalty, 300)
   router.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalSegmentsConnectedToShapes, false)
   router.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalTouchingColinearSegments, true)
@@ -2049,6 +2054,10 @@ export function routeStudioDocument(
       r2.setRoutingParameter(Avoid.RoutingParameter.segmentPenalty, ROUTING_PARAMS.segmentPenalty)
       r2.setRoutingParameter(Avoid.RoutingParameter.anglePenalty, ROUTING_PARAMS.anglePenalty)
       r2.setRoutingParameter(Avoid.RoutingParameter.crossingPenalty, ROUTING_PARAMS.crossingPenalty)
+      r2.setRoutingParameter(
+        Avoid.RoutingParameter.reverseDirectionPenalty,
+        ROUTING_PARAMS.reverseDirectionPenalty,
+      )
       r2.setRoutingParameter(Avoid.RoutingParameter.fixedSharedPathPenalty, 300)
       r2.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalSegmentsConnectedToShapes, false)
       r2.setRoutingOption(Avoid.RoutingOption.nudgeOrthogonalTouchingColinearSegments, true)

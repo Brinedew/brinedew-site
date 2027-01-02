@@ -8,7 +8,7 @@ import {
   enclosingFaction,
   hasSWobble,
   segHitsRect,
-} from "./pathway-router.js?v=71e17b40f32b4b65"
+} from "./pathway-router.js?v=b7860a27d150d90a"
 
 // Maps tone-color hexes (node) -> accepted matching faction edge stroke hexes.
 export const TONE_TO_STROKES = new Map([

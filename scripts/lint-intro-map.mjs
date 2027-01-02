@@ -698,8 +698,28 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
   }
 
-  // Check semantic faction misfit: gene whose incoming edges all come from other factions
-  // and whose outgoing edges into its own faction are exclusively inhibitions (e.g., SMAD1/SUFU).
+  // Parse macro faction columns from the background layer for detour / enemy-space checks.
+  const bgLayer = (raw.match(/<g class="im-bg-layer">([\s\S]*?)<\/g>/i) || [])[1] || ""
+  const macroCols = [
+    ...bgLayer.matchAll(
+      /<rect\b[^>]*x="([-\d.]+)"[^>]*y="([-\d.]+)"[^>]*width="([-\d.]+)"[^>]*height="([-\d.]+)"/gi,
+    ),
+  ].map((m, idx) => ({
+    idx,
+    x: Number(m[1]),
+    y: Number(m[2]),
+    w: Number(m[3]),
+    h: Number(m[4]),
+  }))
+  const colOfPoint = (px, py) =>
+    macroCols.findIndex((c) => px >= c.x && px <= c.x + c.w && py >= c.y && py <= c.y + c.h)
+
+  // Check semantic faction misfit:
+  //   1. Legacy check: driven exclusively from another faction and only inhibits its own.
+  //   2. Polarity check: same-faction gene activations and cross-faction gene inhibitions
+  //      support a node's column assignment; cross-faction activations and same-faction
+  //      inhibitions contradict it (catches cases like PARP1 sitting in red DAMAGE ARREST
+  //      with SIRT6 activating it and CCAR2 inhibiting it).
   for (const n of nodes) {
     if (n.kind !== "gene" || !n.tone) continue
     const inc = edges.filter((e) => e.to === n.id)
@@ -717,6 +737,75 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
           `Gene ${n.id} sits in faction ${n.tone} but is driven from another faction and only inhibits its own`,
         )
       }
+    }
+    let support = 0
+    let contra = 0
+    const contraLabels = []
+    for (const e of [...inc, ...out]) {
+      const otherId = e.from === n.id ? e.to : e.from
+      const other = nodeById.get(otherId)
+      if (!other || other.kind !== "gene" || !other.tone) continue
+      const sameFaction = other.tone === n.tone
+      const isInhib = e.kind === "inhibit"
+      if ((sameFaction && !isInhib) || (!sameFaction && isInhib)) support++
+      else {
+        contra++
+        contraLabels.push(`${e.from}${isInhib ? "-|" : "->"}${e.to}`)
+      }
+    }
+    if (contra >= 2 && support === 0) {
+      errors.push(
+        `Gene ${n.id} sits in the wrong faction (${n.tone}): ${contra} contradicting gene edge(s) and 0 supporting (${contraLabels.join(", ")})`,
+      )
+    } else if (contra > support) {
+      warnings.push(
+        `Gene ${n.id} faction ${n.tone} looks inverted (${contra} contradicting vs ${support} supporting: ${contraLabels.join(", ")})`,
+      )
+    }
+  }
+
+  // Check long backtracking detours and unnecessary traversal through unrelated faction columns.
+  for (const e of edges) {
+    const srcNode = nodeById.get(e.from)
+    const dstNode = nodeById.get(e.to)
+    if (!srcNode || !dstNode || !e.segs.length) continue
+    const len = e.segs.reduce((sum, s) => sum + Math.hypot(s[2] - s[0], s[3] - s[1]), 0)
+    const p0 = [e.segs[0][0], e.segs[0][1]]
+    const p1 = [e.segs[e.segs.length - 1][2], e.segs[e.segs.length - 1][3]]
+    const man = Math.abs(p1[0] - p0[0]) + Math.abs(p1[1] - p0[1])
+    const minX = Math.min(p0[0], p1[0])
+    const maxX = Math.max(p0[0], p1[0])
+    let btX = 0
+    for (const s of e.segs) {
+      if (Math.abs(s[2] - s[0]) > Math.abs(s[3] - s[1])) {
+        const s0 = Math.min(s[0], s[2])
+        const s1 = Math.max(s[0], s[2])
+        const inside = Math.max(0, Math.min(s1, maxX) - Math.max(s0, minX))
+        btX += Math.max(0, Math.abs(s[2] - s[0]) - inside)
+      }
+    }
+    const fc = colOfPoint(srcNode.x + srcNode.w / 2, srcNode.y + srcNode.h / 2)
+    const tc = colOfPoint(dstNode.x + dstNode.w / 2, dstNode.y + dstNode.h / 2)
+    let enemyVert = 0
+    let enemyTot = 0
+    for (const s of e.segs) {
+      const mx = (s[0] + s[2]) / 2
+      const my = (s[1] + s[3]) / 2
+      const mc = colOfPoint(mx, my)
+      if (mc >= 0 && mc !== fc && mc !== tc) {
+        const sl = Math.hypot(s[2] - s[0], s[3] - s[1])
+        enemyTot += sl
+        if (Math.abs(s[3] - s[1]) > Math.abs(s[2] - s[0])) enemyVert += sl
+      }
+    }
+    if (btX >= 250 && enemyTot >= 250) {
+      errors.push(
+        `Edge ${e.id} makes an egregious detour through unrelated faction space (${Math.round(btX)}px horizontal backtrack, ${Math.round(enemyTot)}px inside third-party column, ${(len / Math.max(1, man)).toFixed(2)}x Manhattan)`,
+      )
+    } else if ((man >= 200 && len / man > 1.5 && len - man > 250) || enemyVert >= 200) {
+      warnings.push(
+        `Edge ${e.id} takes a detour (${(len / Math.max(1, man)).toFixed(2)}x Manhattan, ${Math.round(btX)}px backtrack, ${Math.round(enemyVert)}px vertical inside third-party column)`,
+      )
     }
   }
 
