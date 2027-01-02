@@ -1636,11 +1636,11 @@
         },
         {
           "x": 686,
-          "y": 330
+          "y": 380
         },
         {
           "x": 740,
-          "y": 330
+          "y": 380
         }
       ],
       "evidence": {
@@ -1728,11 +1728,11 @@
       "vertices": [
         {
           "x": 589.9,
-          "y": 332
+          "y": 380
         },
         {
           "x": 650,
-          "y": 332
+          "y": 380
         },
         {
           "x": 650,
@@ -1803,31 +1803,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 125.1
+        "dy": 125
       },
       "target_anchor": {
         "dx": 108,
-        "dy": 10.9
+        "dy": 12
       },
       "vertices": [
         {
-          "x": 997.8,
-          "y": 283.1
+          "x": 872,
+          "y": 283
         },
         {
-          "x": 923,
-          "y": 283.1
-        },
-        {
-          "x": 869.1,
-          "y": 336.1
-        },
-        {
-          "x": 867.7,
-          "y": 422.9
+          "x": 872,
+          "y": 424
         }
       ],
       "evidence": {
@@ -1847,7 +1839,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "left",
-      "target_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1861,25 +1853,21 @@
         "dy": 94
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 24
+        "dx": 88,
+        "dy": -6
       },
       "vertices": [
         {
-          "x": 984,
+          "x": 852,
           "y": 252
         },
         {
-          "x": 984,
-          "y": 52
+          "x": 852,
+          "y": 330
         },
         {
-          "x": 22,
-          "y": 52
-        },
-        {
-          "x": 22,
-          "y": 436
+          "x": 136,
+          "y": 330
         }
       ],
       "evidence": {
