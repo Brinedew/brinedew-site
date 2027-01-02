@@ -8,8 +8,6 @@
     .im-concept-label{font-size:19.5px;font-weight:700;text-anchor:middle}
   </style>
   <defs>
-    <marker id="im-arr-0e7490" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#0e7490"/></marker>
-    <marker id="im-bar-0e7490" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round"/></marker>
     <marker id="im-arr-0f766e" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#0f766e"/></marker>
     <marker id="im-bar-0f766e" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="5.0" markerHeight="7.6" orient="auto"><line x1="5" y1="1.2" x2="5" y2="12.8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/></marker>
     <marker id="im-arr-475569" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1.2 L 9.0 5 L 0 8.8 z" fill="#475569"/></marker>
@@ -139,19 +137,19 @@
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT3" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT3 to strip spontaneous acetyl marks from matrix enzymes.">
       <path class="im-edge-hit" d="M 707 1038 L 707 1122 Q 707 1152 677 1152 L 208.3 1152 Q 181 1152 181 1179.3 L 181 1199.5 Q 181 1208.8 171.7 1208.8 L 160 1208.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 707 1038 L 707 1122 Q 707 1152 677 1152 L 208.3 1152 Q 181 1152 181 1179.3 L 181 1199.5 Q 181 1208.8 171.7 1208.8 L 160 1208.8" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 707 1038 L 707 1122 Q 707 1152 677 1152 L 208.3 1152 Q 181 1152 181 1179.3 L 181 1199.5 Q 181 1208.8 171.7 1208.8 L 160 1208.8" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT5" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT5 to remove negatively charged succinyl marks.">
       <path class="im-edge-hit" d="M 725.5 1038 L 725.5 1128 Q 725.5 1158 695.5 1158 L 267.6 1158 Q 235 1158 212 1181 L 210 1183 Q 187 1206 187 1238.6 L 187 1415.5 Q 187 1430.8 171.7 1430.8 L 160 1430.8" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 187 1269 L 187 1283" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 187 1385 L 187 1399" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 725.5 1038 L 725.5 1128 Q 725.5 1158 695.5 1158 L 267.6 1158 Q 235 1158 212 1181 L 210 1183 Q 187 1206 187 1238.6 L 187 1415.5 Q 187 1430.8 171.7 1430.8 L 160 1430.8" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 725.5 1038 L 725.5 1128 Q 725.5 1158 695.5 1158 L 267.6 1158 Q 235 1158 212 1181 L 210 1183 Q 187 1206 187 1238.6 L 187 1415.5 Q 187 1430.8 171.7 1430.8 L 160 1430.8" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT4" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT4 to cleave lipoyl cofactors from DLAT.">
       <path class="im-edge-hit" d="M 781 1038 L 781 1078.2 L 781 1168 Q 781 1198 811 1198 L 1088 1198 Q 1118 1198 1120.4 1227.9 L 1133.9 1400.9 Q 1136.3 1430.8 1166.3 1430.8 L 1178 1430.8" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 781 1159 L 781 1173" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 925.6 1198 L 939.6 1198" stroke="#fae8e3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 781 1038 L 781 1078.2 L 781 1168 Q 781 1198 811 1198 L 1088 1198 Q 1118 1198 1120.4 1227.9 L 1133.9 1400.9 Q 1136.3 1430.8 1166.3 1430.8 L 1178 1430.8" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 781 1038 L 781 1078.2 L 781 1168 Q 781 1198 811 1198 L 1088 1198 Q 1118 1198 1120.4 1227.9 L 1133.9 1400.9 Q 1136.3 1430.8 1166.3 1430.8 L 1178 1430.8" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="SIRT1" data-to="STK11" data-kind="activate" data-tip="SIRT1 deacetylates STK11 (LKB1), promoting cytosolic export, STRAD binding, and kinase activation.">
       <path class="im-edge-hit" d="M 340 476 L 362 476" fill="none" stroke="transparent" stroke-width="18"/>
@@ -206,7 +204,7 @@
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="CD38" data-kind="activate" data-tip="NAD+ (and extracellular NMN) serves as the substrate hydrolyzed by CD38.">
       <path class="im-edge-hit" d="M 816 1004 L 838 1004" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 816 1004 L 838 1004" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 816 1004 L 838 1004" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="CD38" data-to="mol-nad" data-kind="inhibit" data-tip="CD38 rises with aging and chronically drains tissue NAD+ and NMN.">
       <path class="im-edge-hit" d="M 838 1024 L 816 1024" fill="none" stroke="transparent" stroke-width="18"/>
@@ -219,20 +217,20 @@
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT2" data-kind="activate" data-tip="Cytosolic NAD+ fuels SIRT2 to deacetylate G6PD during oxidative stress.">
       <path class="im-edge-hit" d="M 692 990 L 692 924 Q 692 912 680 912 L 332 912 Q 320 912 320 900 L 320 862" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 692 990 L 692 924 Q 692 912 680 912 L 332 912 Q 320 912 320 900 L 320 862" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 692 990 L 692 924 Q 692 912 680 912 L 332 912 Q 320 912 320 900 L 320 862" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT1" data-kind="activate" data-tip="Nuclear NAD+ supplies SIRT1, whose Km puts its activity inside the range of nuclear NAD+ swings.">
       <path class="im-edge-hit" d="M 712 990 L 712 662 Q 712 650 700 650 L 238 650 Q 226 650 226 638 L 226 562" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 489 650 L 475 650" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 712 783 L 712 769" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 712 990 L 712 662 Q 712 650 700 650 L 238 650 Q 226 650 226 638 L 226 562" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 712 990 L 712 662 Q 712 650 700 650 L 238 650 Q 226 650 226 638 L 226 562" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="PARP1" data-kind="activate" data-tip="PARP1 binds NAD+ with high affinity at DNA breaks and rapidly depletes nuclear NAD+.">
       <path class="im-edge-hit" d="M 732 990 L 732 488 Q 732 476 720 476 L 654 476" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 732 783 L 732 769" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 732 593 L 732 579" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 732 609 L 732 595" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 732 990 L 732 488 Q 732 476 720 476 L 654 476" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 732 990 L 732 488 Q 732 476 720 476 L 654 476" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT7" data-kind="activate" data-tip="Nuclear NAD+ fuels SIRT7 to compact chromatin at ribosomal protein gene promoters.">
       <path class="im-edge-hit" d="M 752 990 L 752 310 Q 752 298 740 298 L 332 298 Q 320 298 320 286 L 320 262" fill="none" stroke="transparent" stroke-width="18"/>
@@ -242,7 +240,7 @@
       <path class="im-edge-halo" d="M 752 609 L 752 595" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 752 349 L 752 335" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 752 365 L 752 351" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 752 990 L 752 310 Q 752 298 740 298 L 332 298 Q 320 298 320 286 L 320 262" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 752 990 L 752 310 Q 752 298 740 298 L 332 298 Q 320 298 320 286 L 320 262" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="SIRT6" data-kind="activate" data-tip="SIRT6 binds NAD+ tightly even at low concentrations, staying active during DNA damage.">
       <path class="im-edge-hit" d="M 772 990 L 772 294 Q 772 282 760 282 L 482.3 282 Q 474 282 474 273.7 L 474 262" fill="none" stroke="transparent" stroke-width="18"/>
@@ -251,13 +249,13 @@
       <path class="im-edge-halo" d="M 772 609 L 772 595" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 772 349 L 772 335" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 772 365 L 772 351" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 772 990 L 772 294 Q 772 282 760 282 L 482.3 282 Q 474 282 474 273.7 L 474 262" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0e7490)"/>
+      <path class="im-edge-path" d="M 772 990 L 772 294 Q 772 282 760 282 L 482.3 282 Q 474 282 474 273.7 L 474 262" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="mol-nad" data-to="CCAR2" data-kind="inhibit" data-tip="High NAD+ binds the Nudix homology domain of CCAR2, displacing CCAR2 from PARP1.">
       <path class="im-edge-hit" d="M 794 990 L 794 662 Q 794 650 806 650 L 1184 650 Q 1196 650 1196 638 L 1196 562" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 794 783 L 794 769" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 1196 609 L 1196 595" stroke="#fdf2f4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 794 990 L 794 662 Q 794 650 806 650 L 1184 650 Q 1196 650 1196 638 L 1196 562" fill="none" stroke="#0e7490" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0e7490)"/>
+      <path class="im-edge-path" d="M 794 990 L 794 662 Q 794 650 806 650 L 1184 650 Q 1196 650 1196 638 L 1196 562" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-475569)"/>
     </g>
     <g class="im-edge" data-from="PRKAA2" data-to="PPARGC1A" data-kind="activate" data-tip="PRKAA2 primes PPARGC1A and raises NAD+ to enhance SIRT1-driven mitochondrial biogenesis.">
       <path class="im-edge-hit" d="M 400 690 L 400 679.8 Q 400 668 388.2 668 L 26 668 Q 14 668 14 656 L 14 478.3 Q 14 476 16.3 476 L 28 476" fill="none" stroke="transparent" stroke-width="18"/>
@@ -298,8 +296,8 @@
       <text x="208.0" y="1020.8" class="im-concept-label" fill="#475569">Nicotinamide</text>
     </g>
     <g class="im-node" data-id="mol-nad" data-kind="concept" data-label="NAD+" data-chapter="2" data-tip="NAD+: shared metabolic cofactor fueling sirtuins in every compartment and PARP1 at DNA double-strand breaks.">
-      <rect x="678.0" y="996.0" width="132" height="36" rx="18.0" fill="#cffafe"/>
-      <text x="744.0" y="1020.8" class="im-concept-label" fill="#0e7490">NAD+</text>
+      <rect x="678.0" y="996.0" width="132" height="36" rx="18.0" fill="#e2e8f0"/>
+      <text x="744.0" y="1020.8" class="im-concept-label" fill="#475569">NAD+</text>
     </g>
     <g class="im-node" data-id="mol-accoa" data-kind="concept" data-label="Acetyl-CoA" data-chapter="5" data-tip="Acetyl-CoA: abundant reactive thioester that spontaneously acetylates unprotonated lysines in the alkaline matrix.">
       <rect x="900.0" y="1256.0" width="148" height="40" rx="20.0" fill="#ffedd5"/>
