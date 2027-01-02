@@ -70,6 +70,14 @@
       <path class="im-edge-hit" d="M 192 990 L 192 530.3 Q 192 526 196.3 526 L 208 526" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 192 990 L 192 530.3 Q 192 526 196.3 526 L 208 526" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-bar-475569)"/>
     </g>
+    <g class="im-edge" data-from="mol-dna-breaks" data-to="mol-sirt4-mrna" data-kind="activate" data-tip="DNA damage stabilizes SIRT4 mRNA through its 3′ UTR and miR-15/16, though the upstream nuclear sensor remains unresolved (Jeong et al. 2013; Won et al. 2026).">
+      <path class="im-edge-hit" d="M 1360 200 L 1360 228 Q 1360 240 1348 240 L 1328 240 Q 1316 240 1316 252 L 1316 948 Q 1316 960 1304 960 L 1282 960 Q 1270 960 1270 972 L 1270 990" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1360 200 L 1360 228 Q 1360 240 1348 240 L 1328 240 Q 1316 240 1316 252 L 1316 948 Q 1316 960 1304 960 L 1282 960 Q 1270 960 1270 972 L 1270 990" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-475569)"/>
+    </g>
+    <g class="im-edge" data-from="MTOR" data-to="mol-sirt4-mrna" data-kind="inhibit" data-tip="Active mTORC1 destabilizes CREB2/ATF4 to transcriptionally repress SIRT4; shutting mTORC1 off relieves that repression (Csibi et al. 2013, Cell).">
+      <path class="im-edge-hit" d="M 1116 830 L 1130 830 Q 1142 830 1142 842 L 1142 1002 Q 1142 1014 1154 1014 L 1176 1014" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1116 830 L 1130 830 Q 1142 830 1142 842 L 1142 1002 Q 1142 1014 1154 1014 L 1176 1014" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-bar-c25934)"/>
+    </g>
     <g class="im-edge" data-from="mol-dna-breaks" data-to="ATM" data-kind="activate" data-tip="Double-strand DNA breaks recruit and activate the ATM damage-sensing kinase.">
       <path class="im-edge-hit" d="M 1328 176 L 1310 176" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1328 176 L 1310 176" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
@@ -186,6 +194,7 @@
     </g>
     <g class="im-edge" data-from="SIRT1" data-to="TP53" data-kind="inhibit" data-tip="SIRT1 deacetylates TP53 to restrain pro-apoptotic transcription under mild stress.">
       <path class="im-edge-hit" d="M 308 562 L 308 590 Q 308 602 320 602 L 1332 602 Q 1344 602 1344 590 L 1344 562" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 1309 602 L 1323 602" stroke="#fdf2f4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 475 602 L 489 602" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 308 562 L 308 590 Q 308 602 320 602 L 1332 602 Q 1344 602 1344 590 L 1344 562" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
@@ -268,6 +277,10 @@
       <path class="im-edge-halo" d="M 801 888 L 787 888" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 1094 862 L 1094 876 Q 1094 888 1082 888 L 494 888 Q 482 888 482 876 L 482 862" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
+    <g class="im-edge" data-from="mol-sirt4-mrna" data-to="SIRT4" data-kind="activate" data-tip="Cytosolic translation of SIRT4 mRNA produces the SIRT4 enzyme, which carries a mitochondrial targeting sequence for import into the matrix.">
+      <path class="im-edge-hit" d="M 1244 1038 L 1244 1412" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1244 1038 L 1244 1412" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-9f1239)"/>
+    </g>
   </g>
   <g class="im-label-layer">
     <text x="339" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">CATABOLIC SURVIVAL</text>
@@ -280,7 +293,7 @@
     <text data-terr-id="comp-terr-cyto-ana" data-chapter="9" x="846" y="689" class="im-terr-label" fill="#9a3412" text-anchor="start">Growth hub</text>
     <text data-terr-id="comp-terr-mito-cat" data-chapter="5" x="36" y="1187" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Matrix repair</text>
     <text data-terr-id="comp-terr-mito-ana" data-chapter="5" x="1102" y="1187" class="im-terr-label" fill="#9a3412" text-anchor="end">Acyl overflow</text>
-    <text data-terr-id="comp-terr-mito-dmg" data-chapter="8" x="1184" y="1187" class="im-terr-label" fill="#881337" text-anchor="start">Metabolic brake</text>
+    <text data-terr-id="comp-terr-mito-dmg" data-chapter="8" data-label-override="true" x="1444" y="1187" class="im-terr-label" fill="#881337" text-anchor="end">Metabolic brake</text>
     <text x="28" y="619" class="im-comp-label" text-anchor="start">NUCLEUS</text>
     <text x="28" y="652" class="im-comp-label" text-anchor="start">CYTOSOL</text>
     <text x="28" y="1127" class="im-comp-label" text-anchor="start">CYTOSOL</text>
@@ -314,6 +327,10 @@
     <g class="im-node" data-id="mol-apoptosis" data-kind="concept" data-label="Apoptosis" data-chapter="7" data-tip="Acetylated TP53 induces programmed cell death when severe DNA breaks cannot be repaired.">
       <rect x="1328.0" y="756.0" width="122" height="36" rx="18.0" fill="#ffe4e6"/>
       <text x="1389.0" y="780.8" class="im-concept-label" fill="#881337">Apoptosis</text>
+    </g>
+    <g class="im-node" data-id="mol-sirt4-mrna" data-kind="concept" data-label="SIRT4 mRNA" data-chapter="8" data-tip="SIRT4 mRNA: nuclear transcript stabilized after DNA damage (3′ UTR / miR-15/16) and repressed by mTORC1 via CREB2/ATF4, then translated in the cytosol and imported into mitochondria.">
+      <rect x="1182.0" y="996.0" width="124" height="36" rx="18.0" fill="#ffe4e6"/>
+      <text x="1244.0" y="1020.8" class="im-concept-label" fill="#881337">SIRT4 mRNA</text>
     </g>
     <g class="im-node" data-id="mol-tca" data-kind="concept" data-label="TCA cycle" data-chapter="8" data-tip="Lipoylated DLAT feeds pyruvate-derived carbon into the citric acid cycle until SIRT4 strips its lipoyl cofactor.">
       <rect x="520.0" y="1436.0" width="122" height="36" rx="18.0" fill="#d1fae5"/>

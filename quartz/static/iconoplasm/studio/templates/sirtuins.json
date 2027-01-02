@@ -174,8 +174,8 @@
       "height": 462,
       "color": "#881337",
       "fill": "#f9dde2",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "right",
+      "label_override": true
     },
     {
       "id": "comp-div-nuc",
@@ -359,6 +359,19 @@
       "color": "#881337",
       "fill": "#ffe4e6",
       "note": "Acetylated TP53 induces programmed cell death when severe DNA breaks cannot be repaired."
+    },
+    {
+      "id": "mol-sirt4-mrna",
+      "type": "molecule",
+      "label": "SIRT4 mRNA",
+      "x": 1182,
+      "y": 996,
+      "width": 124,
+      "height": 36,
+      "step": 8,
+      "color": "#881337",
+      "fill": "#ffe4e6",
+      "note": "SIRT4 mRNA: nuclear transcript stabilized after DNA damage (3′ UTR / miR-15/16) and repressed by mTORC1 via CREB2/ATF4, then translated in the cytosol and imported into mitochondria."
     },
     {
       "id": "mol-tca",
@@ -1614,6 +1627,82 @@
       ],
       "evidence": {
         "note": "Active mTORC1 directly phosphorylates PRKAA2 to suppress AMPK activation and stabilize growth."
+      }
+    },
+    {
+      "id": "e-breaks-sirt4-mrna",
+      "from": "mol-dna-breaks",
+      "to": "mol-sirt4-mrna",
+      "kind": "activation",
+      "color": "#475569",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 1360,
+          "y": 240
+        },
+        {
+          "x": 1316,
+          "y": 240
+        },
+        {
+          "x": 1316,
+          "y": 960
+        },
+        {
+          "x": 1270,
+          "y": 960
+        }
+      ],
+      "evidence": {
+        "note": "DNA damage stabilizes SIRT4 mRNA through its 3′ UTR and miR-15/16, though the upstream nuclear sensor remains unresolved (Jeong et al. 2013; Won et al. 2026)."
+      }
+    },
+    {
+      "id": "e-mtor-sirt4-mrna",
+      "from": "gene-mtor",
+      "to": "mol-sirt4-mrna",
+      "kind": "inhibition",
+      "color": "#c25934",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "right",
+      "target_side": "left",
+      "vertices": [
+        {
+          "x": 1142,
+          "y": 830
+        },
+        {
+          "x": 1142,
+          "y": 1014
+        }
+      ],
+      "evidence": {
+        "note": "Active mTORC1 destabilizes CREB2/ATF4 to transcriptionally repress SIRT4; shutting mTORC1 off relieves that repression (Csibi et al. 2013, Cell)."
+      }
+    },
+    {
+      "id": "e-sirt4-mrna-sirt4",
+      "from": "mol-sirt4-mrna",
+      "to": "gene-sirt4",
+      "kind": "activation",
+      "color": "#9f1239",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 1244,
+          "y": 1220
+        }
+      ],
+      "evidence": {
+        "note": "Cytosolic translation of SIRT4 mRNA produces the SIRT4 enzyme, which carries a mitochondrial targeting sequence for import into the matrix."
       }
     }
   ]
