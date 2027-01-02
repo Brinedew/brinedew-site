@@ -148,36 +148,6 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-mito-ana",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Acyl overflow",
-      "step": 5,
-      "x": 834,
-      "y": 1166,
-      "width": 280,
-      "height": 462,
-      "color": "#9a3412",
-      "fill": "#fae8e3",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
-      "id": "comp-terr-mito-dmg",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Metabolic brake",
-      "step": 8,
-      "x": 1172,
-      "y": 1166,
-      "width": 284,
-      "height": 462,
-      "color": "#881337",
-      "fill": "#f9dde2",
-      "label_align": "right",
-      "label_override": true
-    },
-    {
       "id": "comp-div-nuc",
       "type": "compartment",
       "shape": "membrane",
@@ -920,7 +890,7 @@
       "to": "mol-inflam",
       "kind": "activation",
       "color": "#c25934",
-      "pattern": "solid",
+      "pattern": "dashed",
       "evidence": {
         "note": "Active RELA drives transcription of inflammatory cytokines and stress-response genes."
       },
@@ -1339,7 +1309,7 @@
       "to": "gene-sirt1",
       "kind": "inhibition",
       "color": "#475569",
-      "pattern": "dashed",
+      "pattern": "solid",
       "manual_route": true,
       "source_side": "top",
       "target_side": "left",

@@ -86,20 +86,6 @@
       "label_override": true
     },
     {
-      "id": "comp-terr-5",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Clearance",
-      "x": 296,
-      "y": 556,
-      "width": 140,
-      "height": 248,
-      "color": "#9a3412",
-      "fill": "#fae8e3",
-      "label_align": "left",
-      "label_override": true
-    },
-    {
       "id": "comp-terr-6",
       "type": "compartment",
       "shape": "faction",
@@ -156,20 +142,6 @@
       "label_override": true
     },
     {
-      "id": "comp-terr-10",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Effector",
-      "x": 580,
-      "y": 1094,
-      "width": 190,
-      "height": 222,
-      "color": "#8a4b0f",
-      "fill": "#f8ecd7",
-      "label_align": "right",
-      "label_override": false
-    },
-    {
       "id": "comp-terr-11",
       "type": "compartment",
       "shape": "faction",
@@ -196,34 +168,6 @@
       "fill": "#ebeff4",
       "label_align": "center",
       "label_override": true
-    },
-    {
-      "id": "comp-terr-13",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Planar polarity",
-      "x": 1080,
-      "y": 862,
-      "width": 276,
-      "height": 194,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "right",
-      "label_override": true
-    },
-    {
-      "id": "comp-terr-14",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Calcium release",
-      "x": 1080,
-      "y": 1094,
-      "width": 276,
-      "height": 222,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
     },
     {
       "id": "comp-div-14",
@@ -1359,7 +1303,7 @@
       "label": "",
       "color": "#2858a8",
       "width": 1.8,
-      "pattern": "dashed",
+      "pattern": "",
       "routing": "",
       "source_side": "bottom",
       "target_side": "bottom",
@@ -1403,7 +1347,7 @@
       "label": "",
       "color": "#a63d40",
       "width": 1.8,
-      "pattern": "dashed",
+      "pattern": "",
       "routing": "",
       "source_side": "right",
       "target_side": "left",
@@ -1438,7 +1382,7 @@
       "label": "",
       "color": "#a63d40",
       "width": 1.8,
-      "pattern": "dashed",
+      "pattern": "",
       "routing": "",
       "source_side": "bottom",
       "target_side": "top",
@@ -1482,7 +1426,7 @@
       "label": "",
       "color": "#a63d40",
       "width": 1.8,
-      "pattern": "dashed",
+      "pattern": "",
       "routing": "",
       "source_side": "bottom",
       "target_side": "top",
@@ -2730,7 +2674,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 31.9,
         "dy": 44
@@ -2741,20 +2685,12 @@
       },
       "vertices": [
         {
-          "x": 1100.9,
-          "y": 1262.2
+          "x": 1085,
+          "y": 1692
         },
         {
-          "x": 1100.9,
-          "y": 1544
-        },
-        {
-          "x": 1004.9,
-          "y": 1637
-        },
-        {
-          "x": 577.8,
-          "y": 1623.7
+          "x": 578,
+          "y": 1692
         }
       ],
       "evidence": {
@@ -2982,7 +2918,7 @@
       "label": "",
       "color": "#b3741b",
       "width": 1.8,
-      "pattern": "",
+      "pattern": "dashed",
       "routing": "",
       "source_side": "bottom",
       "target_side": "bottom",
@@ -3061,7 +2997,7 @@
       "label": "",
       "color": "#b3741b",
       "width": 1.8,
-      "pattern": "",
+      "pattern": "dashed",
       "routing": "",
       "source_side": "left",
       "target_side": "left",

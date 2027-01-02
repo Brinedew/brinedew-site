@@ -72,34 +72,6 @@
       "label_override": true
     },
     {
-      "id": "comp-terr-5",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "G1 sweeper",
-      "x": 46,
-      "y": 50,
-      "width": 160,
-      "height": 214,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
-      "id": "comp-terr-6",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Origin dock",
-      "x": 220,
-      "y": 50,
-      "width": 160,
-      "height": 214,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
       "id": "comp-terr-7",
       "type": "compartment",
       "shape": "faction",
@@ -114,20 +86,6 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-8",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Unwinding ring",
-      "x": 776,
-      "y": 50,
-      "width": 198,
-      "height": 214,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "right",
-      "label_override": true
-    },
-    {
       "id": "comp-terr-9",
       "type": "compartment",
       "shape": "faction",
@@ -139,20 +97,6 @@
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "right",
-      "label_override": true
-    },
-    {
-      "id": "comp-terr-10",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Loader cage",
-      "x": 590,
-      "y": 350,
-      "width": 172,
-      "height": 212,
-      "color": "#8a4b0f",
-      "fill": "#f8ecd7",
-      "label_align": "left",
       "label_override": true
     },
     {

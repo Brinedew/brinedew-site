@@ -62,15 +62,9 @@
       <path class="im-edge-hit" d="M 217 1107.6 L 472 1107.6 Q 484 1107.6 484 1095.6 L 484 966.4 Q 484 954.4 496 954.4 L 553 954.4" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 217 1107.6 L 472 1107.6 Q 484 1107.6 484 1095.6 L 484 966.4 Q 484 954.4 496 954.4 L 553 954.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
     </g>
-    <g class="im-edge" data-from="molecule-node-bud-genes" data-to="RET" data-kind="activate" data-tip="Active Bud genes boost RET transcription inside tip cells to drive bifurcation.">
-      <path class="im-edge-hit" d="M 376 1133 L 376 1122.8 Q 376 1120 378.8 1120 L 484 1120 Q 496 1120 496 1108 L 496 830 Q 496 818 484 818 L 384.3 818 Q 376 818 376 826.3 L 376 838" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 496 961.4 L 496 947.4" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 376 1133 L 376 1122.8 Q 376 1120 378.8 1120 L 484 1120 Q 496 1120 496 1108 L 496 830 Q 496 818 484 818 L 384.3 818 Q 376 818 376 826.3 L 376 838" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
-    </g>
-    <g class="im-edge" data-from="molecule-node-bud-genes" data-to="WNT11" data-kind="activate" data-tip="Bud genes turn on WNT11 in the advancing tip to sustain the mesenchyme cap.">
-      <path class="im-edge-hit" d="M 444 1147 L 496 1147 Q 508 1147 508 1135 L 508 768 Q 508 756 496 756 L 408 756 Q 396 756 396 744 L 396 702 Q 396 690 384 690 L 372 690" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 508 961.4 L 508 947.4" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 444 1147 L 496 1147 Q 508 1147 508 1135 L 508 768 Q 508 756 496 756 L 408 756 Q 396 756 396 744 L 396 702 Q 396 690 384 690 L 372 690" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+    <g class="im-edge" data-from="LHX1" data-to="JAG1" data-kind="activate" data-tip="LHX1 drives transcription of the membrane-bound Notch ligand JAG1 in the medial vesicle zone.">
+      <path class="im-edge-hit" d="M 836.5 1306 L 836.5 1204" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 836.5 1306 L 836.5 1204" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="PAX2" data-to="molecule-node-gdnf-enhancer" data-kind="activate" data-tip="PAX2 marks the kidney-lineage strip and binds the GDNF enhancer.">
       <path class="im-edge-hit" d="M 179 188 L 179 241" fill="none" stroke="transparent" stroke-width="18"/>
@@ -148,6 +142,16 @@
       <path class="im-edge-hit" d="M 514 1361.4 L 503.8 1361.4 Q 473.8 1361.4 453.4 1339.4 L 428.9 1312.7 Q 408.5 1290.7 408.5 1260.7 L 408.5 1249" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 514 1361.4 L 503.8 1361.4 Q 473.8 1361.4 453.4 1339.4 L 428.9 1312.7 Q 408.5 1290.7 408.5 1260.7 L 408.5 1249" fill="none" stroke="#2858a8" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-2858a8)"/>
     </g>
+    <g class="im-edge" data-from="molecule-node-bud-genes" data-to="RET" data-kind="activate" data-tip="Active Bud genes boost RET transcription inside tip cells to drive bifurcation.">
+      <path class="im-edge-hit" d="M 376 1133 L 376 1122.8 Q 376 1120 378.8 1120 L 484 1120 Q 496 1120 496 1108 L 496 830 Q 496 818 484 818 L 384.3 818 Q 376 818 376 826.3 L 376 838" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 496 961.4 L 496 947.4" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 376 1133 L 376 1122.8 Q 376 1120 378.8 1120 L 484 1120 Q 496 1120 496 1108 L 496 830 Q 496 818 484 818 L 384.3 818 Q 376 818 376 826.3 L 376 838" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-node-bud-genes" data-to="WNT11" data-kind="activate" data-tip="Bud genes turn on WNT11 in the advancing tip to sustain the mesenchyme cap.">
+      <path class="im-edge-hit" d="M 444 1147 L 496 1147 Q 508 1147 508 1135 L 508 768 Q 508 756 496 756 L 408 756 Q 396 756 396 744 L 396 702 Q 396 690 384 690 L 372 690" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 508 961.4 L 508 947.4" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 444 1147 L 496 1147 Q 508 1147 508 1135 L 508 768 Q 508 756 496 756 L 408 756 Q 396 756 396 744 L 396 702 Q 396 690 384 690 L 372 690" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
     <g class="im-edge" data-from="HOXA11" data-to="molecule-node-gdnf-enhancer" data-kind="activate" data-tip="HOXA11 marks the posterior axial band and docks on the GDNF enhancer.">
       <path class="im-edge-hit" d="M 31 160 L 20.8 160 Q 10 160 10 170.8 L 10 254 Q 10 266 22 266 L 129 266" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 31 160 L 20.8 160 Q 10 160 10 170.8 L 10 254 Q 10 266 22 266 L 129 266" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
@@ -197,10 +201,6 @@
     <g class="im-edge" data-from="molecule-node-nephron-fold" data-to="LHX1" data-kind="activate" data-tip="Local WNT9B gradient across the Nephron fold induces LHX1 at the distal pole closest to the stalk.">
       <path class="im-edge-hit" d="M 811 673 L 811 1018 Q 811 1030 823 1030 L 1022 1030 Q 1034 1030 1034 1042 L 1034 1360 Q 1034 1372 1022 1372 L 928 1372" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 811 673 L 811 1018 Q 811 1030 823 1030 L 1022 1030 Q 1034 1030 1034 1042 L 1034 1360 Q 1034 1372 1022 1372 L 928 1372" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
-    </g>
-    <g class="im-edge" data-from="LHX1" data-to="JAG1" data-kind="activate" data-tip="LHX1 drives transcription of the membrane-bound Notch ligand JAG1 in the medial vesicle zone.">
-      <path class="im-edge-hit" d="M 836.5 1306 L 836.5 1204" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 836.5 1306 L 836.5 1204" fill="none" stroke="#c44d5b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c44d5b)"/>
     </g>
     <g class="im-edge" data-from="LHX1" data-to="CDH1" data-kind="activate" data-tip="LHX1 upregulates epithelial cadherin CDH1 at the distal tip to drive adhesion-mediated Lumen fusion.">
       <path class="im-edge-hit" d="M 826 1412 L 815.8 1412 Q 812 1412 812 1408.2 L 812 1256 Q 812 1244 800 1244 L 674 1244 Q 662 1244 662 1232 L 662 1204" fill="none" stroke="transparent" stroke-width="18"/>

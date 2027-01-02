@@ -1317,7 +1317,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 18.8,
         "dy": 146
@@ -1804,7 +1804,7 @@
       "label": "",
       "color": "#26507d",
       "width": 1.8,
-      "pattern": "",
+      "pattern": "dashed",
       "routing": "",
       "source_side": "left",
       "target_side": "left",
@@ -1904,7 +1904,7 @@
       "label": "",
       "color": "#26507d",
       "width": 1.8,
-      "pattern": "",
+      "pattern": "dashed",
       "routing": "",
       "source_side": "right",
       "target_side": "left",

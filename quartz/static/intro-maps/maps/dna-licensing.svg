@@ -46,12 +46,8 @@
     <rect x="14" y="1140" width="1016" height="226" rx="12" fill="#fdf5f3"/>
   </g>
   <g class="im-terr-layer">
-    <rect class="im-terr-rect" data-terr-id="comp-terr-5" data-chapter="3" x="46" y="50" width="160" height="214" rx="10" fill="#e4eefb"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-6" data-chapter="2" x="220" y="50" width="160" height="214" rx="10" fill="#e4eefb"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-7" data-chapter="2" x="394" y="50" width="368" height="214" rx="10" fill="#e4eefb"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-8" data-chapter="2" x="776" y="50" width="198" height="214" rx="10" fill="#e4eefb"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-9" data-chapter="3" x="46" y="350" width="530" height="212" rx="10" fill="#f8ecd7"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-10" data-chapter="3" x="590" y="350" width="172" height="212" rx="10" fill="#f8ecd7"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-11" data-chapter="4" x="46" y="604" width="530" height="214" rx="10" fill="#f8ecd7"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-12" data-chapter="4" x="590" y="604" width="384" height="214" rx="10" fill="#f8ecd7"/>
   </g>
@@ -204,12 +200,8 @@
     <text data-label-override="true" x="1016" y="340" class="im-col-label" fill="#a85a14" stroke="#fdf8f0" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">FIRING &amp; LOCKOUT · S–M</text>
     <text data-label-override="true" x="1016" y="892" class="im-col-label" fill="#15803d" text-anchor="end">MITOTIC RESET</text>
     <text data-label-override="true" x="1016" y="1166" class="im-col-label" fill="#b8432b" text-anchor="end">SPINDLE BRAKE · M</text>
-    <text data-terr-id="comp-terr-5" data-chapter="3" x="58" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">G1 sweeper</text>
-    <text data-terr-id="comp-terr-6" data-chapter="2" x="232" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">Origin dock</text>
     <text data-terr-id="comp-terr-7" data-chapter="2" x="406" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">Ring loader</text>
-    <text data-terr-id="comp-terr-8" data-chapter="2" data-label-override="true" x="962" y="71" class="im-terr-label" fill="#1e4976" text-anchor="end">Unwinding ring</text>
     <text data-terr-id="comp-terr-9" data-chapter="3" data-label-override="true" x="564" y="371" class="im-terr-label" fill="#8a4b0f" text-anchor="end">S-phase engine</text>
-    <text data-terr-id="comp-terr-10" data-chapter="3" data-label-override="true" x="602" y="371" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Loader cage</text>
     <text data-terr-id="comp-terr-11" data-chapter="4" data-label-override="true" x="564" y="625" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Origin firing</text>
     <text data-terr-id="comp-terr-12" data-chapter="4" data-label-override="true" x="602" y="625" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Fork shredder</text>
 
@@ -251,13 +243,13 @@
       </g>
       <text x="126.0" y="1060.0" class="im-gene-label">PLK1</text>
     </g>
-    <g class="im-node" data-id="FZR1" data-kind="gene" data-label="FZR1" data-tone-color="#1e4976" data-chapter="3" data-tip="FZR1 — G1 APC/C adapter that clears CDC20, PLK1, GMNN, and DBF4 to reopen origin licensing after mitosis.">
+    <g class="im-node" data-id="FZR1" data-kind="gene" data-label="FZR1" data-tone-color="#235387" data-chapter="3" data-tip="FZR1 — G1 APC/C adapter that clears CDC20, PLK1, GMNN, and DBF4 to reopen origin licensing after mitosis.">
       <g class="im-portrait-wrap">
         <image href="https://img.brinedew.bio/portraits/v1/02/02685ef1adcacb066001908cf79a73454271ab59d043f91a47a09513516c22ff/small.webp" x="78.0" y="94.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-6)" data-gene="FZR1"/>
       </g>
       <text x="126.0" y="242.0" class="im-gene-label">FZR1</text>
     </g>
-    <g class="im-node" data-id="ORC1" data-kind="gene" data-label="ORC1" data-tone-color="#1e4976" data-chapter="2" data-tip="ORC1 — Lead ATPase of the origin dock that marks open chromatin in G1 and is detached by CDK2 in S phase.">
+    <g class="im-node" data-id="ORC1" data-kind="gene" data-label="ORC1" data-tone-color="#235387" data-chapter="2" data-tip="ORC1 — Lead ATPase of the origin dock that marks open chromatin in G1 and is detached by CDK2 in S phase.">
       <g class="im-portrait-wrap">
         <image href="https://img.brinedew.bio/portraits/v1/b0/b0888ce6cb335c5f5cc43f3854edb5908a1276824668bf0cbffd6e1de7840280/small.webp" x="258.0" y="94.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-7)" data-gene="ORC1"/>
       </g>
@@ -275,7 +267,7 @@
       </g>
       <text x="676.0" y="242.0" class="im-gene-label">CDT1</text>
     </g>
-    <g class="im-node" data-id="MCM2" data-kind="gene" data-label="MCM2" data-tone-color="#1e4976" data-chapter="2" data-tip="MCM2 — Gate-flanking subunit of the dormant head-to-head unwinding ring loaded in G1 and ignited by CDC7 and CDC45 in S.">
+    <g class="im-node" data-id="MCM2" data-kind="gene" data-label="MCM2" data-tone-color="#235387" data-chapter="2" data-tip="MCM2 — Gate-flanking subunit of the dormant head-to-head unwinding ring loaded in G1 and ignited by CDC7 and CDC45 in S.">
       <g class="im-portrait-wrap">
         <image href="https://img.brinedew.bio/portraits/v1/23/23abd07f41f816edbd13c56976068b73adcf23ead3263816354def796b3c6538/small.webp" x="828.0" y="94.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="MCM2"/>
       </g>
@@ -311,9 +303,9 @@
       </g>
       <text x="490.0" y="540.0" class="im-gene-label">CCNE1</text>
     </g>
-    <g class="im-node" data-id="GMNN" data-kind="gene" data-label="GMNN" data-tone-color="#8a4b0f" data-chapter="3" data-tip="GMNN — Coiled-coil dimer that sequesters soluble CDT1 from S phase until CDC20 and FZR1 clear it for daughter G1.">
+    <g class="im-node" data-id="GMNN" data-kind="gene" data-label="GMNN" data-tone-color="#a85a14" data-chapter="3" data-tip="GMNN — Coiled-coil dimer that sequesters soluble CDT1 from S phase until CDC20 and FZR1 clear it for daughter G1.">
       <g class="im-portrait-wrap">
-        <image href="https://img.brinedew.bio/portraits/v1/54/544e7f7aadc310e58fcb1d957cd36fc92ce067c0ab840a2b2d561136f7b4321f/small.webp" x="628.0" y="392.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="GMNN"/>
+        <image href="https://img.brinedew.bio/portraits/v1/ce/ce2337faca242b2abc44c3ccb08036f210f706e8474a97069e4b16af837355f6/small.webp" x="628.0" y="392.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-16)" data-gene="GMNN"/>
       </g>
       <text x="676.0" y="540.0" class="im-gene-label">GMNN</text>
     </g>

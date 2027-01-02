@@ -58,20 +58,6 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-4",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Lineage dock",
-      "x": 26,
-      "y": 296,
-      "width": 146,
-      "height": 240,
-      "color": "#0f5e59",
-      "fill": "#e3f3ef",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
       "id": "comp-terr-5",
       "type": "compartment",
       "shape": "faction",

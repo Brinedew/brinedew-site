@@ -44,20 +44,6 @@
       "label_override": false
     },
     {
-      "id": "comp-terr-3",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Gene lock",
-      "x": 318,
-      "y": 128,
-      "width": 164,
-      "height": 178,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
       "id": "comp-terr-4",
       "type": "compartment",
       "shape": "faction",
@@ -115,20 +101,6 @@
       "label_override": true
     },
     {
-      "id": "comp-terr-8",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Sweeper",
-      "x": 318,
-      "y": 778,
-      "width": 164,
-      "height": 182,
-      "color": "#1e4976",
-      "fill": "#e4eefb",
-      "label_align": "left",
-      "label_override": false
-    },
-    {
       "id": "comp-terr-9",
       "type": "compartment",
       "shape": "faction",
@@ -141,20 +113,6 @@
       "fill": "#e3f3ef",
       "label_align": "left",
       "label_override": false
-    },
-    {
-      "id": "comp-terr-12",
-      "type": "compartment",
-      "shape": "faction",
-      "label": "Loader cage",
-      "x": 530,
-      "y": 1010,
-      "width": 152,
-      "height": 180,
-      "color": "#8a4b0f",
-      "fill": "#f8ecd7",
-      "label_align": "right",
-      "label_override": true
     },
     {
       "id": "comp-terr-10",
@@ -833,31 +791,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 102,
-        "dy": 117.8
+        "dy": 118
       },
       "target_anchor": {
         "dx": 102,
-        "dy": 10.2
+        "dy": 10
       },
       "vertices": [
         {
-          "x": 750.2,
-          "y": 483.8
+          "x": 861,
+          "y": 484
         },
         {
           "x": 861,
-          "y": 483.8
-        },
-        {
-          "x": 861,
-          "y": 822.2
-        },
-        {
-          "x": 721.7,
-          "y": 822.2
+          "y": 822
         }
       ],
       "evidence": {
