@@ -1281,26 +1281,6 @@
       "target_side": "left"
     },
     {
-      "id": "e-nad-cd38",
-      "from": "mol-nad",
-      "to": "gene-cd38",
-      "kind": "activation",
-      "color": "#475569",
-      "pattern": "solid",
-      "manual_route": true,
-      "source_side": "right",
-      "target_side": "left",
-      "vertices": [
-        {
-          "x": 822,
-          "y": 1004
-        }
-      ],
-      "evidence": {
-        "note": "NAD+ (and extracellular NMN) serves as the substrate hydrolyzed by CD38."
-      }
-    },
-    {
       "id": "e-cd38-nad",
       "from": "gene-cd38",
       "to": "mol-nad",
@@ -1313,7 +1293,7 @@
       "vertices": [
         {
           "x": 822,
-          "y": 1024
+          "y": 1014
         }
       ],
       "evidence": {

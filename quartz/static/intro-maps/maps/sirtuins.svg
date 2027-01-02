@@ -202,13 +202,9 @@
       <path class="im-edge-hit" d="M 1178 1522 L 494 1522" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1178 1522 L 494 1522" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-9f1239)"/>
     </g>
-    <g class="im-edge" data-from="mol-nad" data-to="CD38" data-kind="activate" data-tip="NAD+ (and extracellular NMN) serves as the substrate hydrolyzed by CD38.">
-      <path class="im-edge-hit" d="M 816 1004 L 838 1004" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 816 1004 L 838 1004" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
-    </g>
     <g class="im-edge" data-from="CD38" data-to="mol-nad" data-kind="inhibit" data-tip="CD38 rises with aging and chronically drains tissue NAD+ and NMN.">
-      <path class="im-edge-hit" d="M 838 1024 L 816 1024" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 838 1024 L 816 1024" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
+      <path class="im-edge-hit" d="M 838 1014 L 816 1014" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 838 1014 L 816 1014" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-c25934)"/>
     </g>
     <g class="im-edge" data-from="SIRT1" data-to="mol-nam" data-kind="activate" data-tip="Deacylation by SIRT1 cleaves NAD+ and releases free nicotinamide.">
       <path class="im-edge-hit" d="M 208 492 L 188 492 Q 176 492 176 504 L 176 990" fill="none" stroke="transparent" stroke-width="18"/>
