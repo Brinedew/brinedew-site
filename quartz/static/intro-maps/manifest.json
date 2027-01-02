@@ -49,6 +49,66 @@
     "html": "/static/intro-maps/viewer.html?map=nuclear-envelope",
     "chapter": 6
   },
+  "intro-fibrosis-map-v2.svg": {
+    "title": "Fibrosis",
+    "svg": "intro-fibrosis-map-v2.svg",
+    "map": "fibrosis",
+    "width": 1320,
+    "height": 1580,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=fibrosis",
+    "chapter": 2
+  },
+  "intro-fibrosis-map-v3.svg": {
+    "title": "Fibrosis",
+    "svg": "intro-fibrosis-map-v3.svg",
+    "map": "fibrosis",
+    "width": 1320,
+    "height": 1580,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=fibrosis",
+    "chapter": 3
+  },
+  "intro-fibrosis-map-v4.svg": {
+    "title": "Fibrosis",
+    "svg": "intro-fibrosis-map-v4.svg",
+    "map": "fibrosis",
+    "width": 1320,
+    "height": 1580,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=fibrosis",
+    "chapter": 4
+  },
+  "intro-fibrosis-map-v5.svg": {
+    "title": "Fibrosis",
+    "svg": "intro-fibrosis-map-v5.svg",
+    "map": "fibrosis",
+    "width": 1320,
+    "height": 1580,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=fibrosis",
+    "chapter": 5
+  },
+  "intro-fibrosis-map-v6.svg": {
+    "title": "Fibrosis",
+    "svg": "intro-fibrosis-map-v6.svg",
+    "map": "fibrosis",
+    "width": 1320,
+    "height": 1580,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=fibrosis",
+    "chapter": 6
+  },
+  "intro-fibrosis-map-v7.svg": {
+    "title": "Fibrosis",
+    "svg": "intro-fibrosis-map-v7.svg",
+    "map": "fibrosis",
+    "width": 1320,
+    "height": 1580,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=fibrosis",
+    "chapter": 7
+  },
   "intro-g1s-map-v2.svg": {
     "title": "G1-S Checkpoint",
     "svg": "intro-g1s-map-v2.svg",

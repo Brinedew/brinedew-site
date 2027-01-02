@@ -1,0 +1,1151 @@
+{
+  "schema_version": 5,
+  "id": "fibrosis",
+  "title": "Fibrosis",
+  "width": 1320,
+  "height": 1580,
+  "background": "white",
+  "node_style": "portrait",
+  "smart_route": true,
+  "lines": {
+    "routing": "orthogonal",
+    "source_side": "any",
+    "target_side": "any",
+    "spread": true,
+    "tbar": "square"
+  },
+  "nodes": [
+    {
+      "id": "comp-col-assembly",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "SCAR ASSEMBLY",
+      "x": 14,
+      "y": 14,
+      "width": 916,
+      "height": 1552,
+      "color": "#9a3412",
+      "fill": "#fdf5f3",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-col-resolution",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "SCAR RESOLUTION",
+      "x": 948,
+      "y": 14,
+      "width": 358,
+      "height": 1552,
+      "color": "#0f766e",
+      "fill": "#f3faf8",
+      "label_align": "center",
+      "label_override": false
+    },
+    {
+      "id": "comp-terr-latent",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Latent TGF-β complex",
+      "step": 2,
+      "x": 24,
+      "y": 66,
+      "width": 300,
+      "height": 222,
+      "color": "#9a3412",
+      "fill": "#fae8e3",
+      "label_align": "left",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-matrix",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Collagen matrix",
+      "step": 3,
+      "x": 386,
+      "y": 66,
+      "width": 532,
+      "height": 222,
+      "color": "#9a3412",
+      "fill": "#fae8e3",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-relay",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "TGF-β–SMAD3 relay",
+      "step": 2,
+      "x": 24,
+      "y": 368,
+      "width": 300,
+      "height": 492,
+      "color": "#9a3412",
+      "fill": "#fae8e3",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-tension",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Actin tension loop",
+      "step": 4,
+      "x": 386,
+      "y": 368,
+      "width": 326,
+      "height": 492,
+      "color": "#9a3412",
+      "fill": "#fae8e3",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-brakes",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Cytoplasmic brakes",
+      "step": 2,
+      "x": 960,
+      "y": 632,
+      "width": 334,
+      "height": 228,
+      "color": "#0f5e59",
+      "fill": "#e3f3ef",
+      "label_align": "left",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-epigenetic",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Epigenetic silencing",
+      "step": 7,
+      "x": 24,
+      "y": 1244,
+      "width": 894,
+      "height": 264,
+      "color": "#9a3412",
+      "fill": "#fae8e3",
+      "label_align": "right",
+      "label_override": true
+    },
+    {
+      "id": "comp-div-pm",
+      "type": "compartment",
+      "shape": "membrane",
+      "label": "Plasma membrane",
+      "x": 14,
+      "y": 326,
+      "width": 1292,
+      "height": 14,
+      "color": "#cbd5e1",
+      "fill": "",
+      "label_align": "",
+      "label_override": false
+    },
+    {
+      "id": "comp-div-nuc",
+      "type": "compartment",
+      "shape": "membrane",
+      "label": "Nuclear envelope",
+      "x": 14,
+      "y": 896,
+      "width": 1292,
+      "height": 24,
+      "color": "#cbd5e1",
+      "fill": "",
+      "label_align": "",
+      "label_override": false
+    },
+    {
+      "id": "text-comp-ecm",
+      "type": "text",
+      "text": "EXTRACELLULAR MATRIX",
+      "x": 1034,
+      "y": 311,
+      "width": 260,
+      "height": 28,
+      "font_size": 16,
+      "align": "right",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": true
+    },
+    {
+      "id": "text-comp-cyto-top",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 1074,
+      "y": 338,
+      "width": 220,
+      "height": 28,
+      "font_size": 16,
+      "align": "right",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": true
+    },
+    {
+      "id": "text-comp-cyto-bot",
+      "type": "text",
+      "text": "CYTOPLASM",
+      "x": 1074,
+      "y": 883,
+      "width": 220,
+      "height": 28,
+      "font_size": 16,
+      "align": "right",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": true
+    },
+    {
+      "id": "text-comp-nuc",
+      "type": "text",
+      "text": "NUCLEUS",
+      "x": 1074,
+      "y": 916,
+      "width": 220,
+      "height": 28,
+      "font_size": 16,
+      "align": "right",
+      "color": "#64748b",
+      "bold": true,
+      "italic": false,
+      "fill": "none",
+      "label_override": true
+    },
+    {
+      "id": "gene-tgfb1",
+      "type": "gene",
+      "symbol": "TGFB1",
+      "label": "TGFB1",
+      "x": 34,
+      "y": 104,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "TGFB1: Latent profibrotic signal stored inside its propeptide straitjacket in the extracellular matrix until traction frees it."
+    },
+    {
+      "id": "gene-ltbp1",
+      "type": "gene",
+      "symbol": "LTBP1",
+      "label": "LTBP1",
+      "x": 190,
+      "y": 104,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "LTBP1: Disulfide-linked tether anchoring the latent TGFB1 propeptide shell to stiff extracellular matrix fibrils."
+    },
+    {
+      "id": "gene-col1a1",
+      "type": "gene",
+      "symbol": "COL1A1",
+      "label": "COL1A1",
+      "x": 402,
+      "y": 104,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "COL1A1: Triple-helical collagen chain assembling into dense, load-bearing extracellular scar fibrils."
+    },
+    {
+      "id": "gene-lox",
+      "type": "gene",
+      "symbol": "LOX",
+      "label": "LOX",
+      "x": 576,
+      "y": 104,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "LOX: Secreted lysyl oxidase that forms covalent cross-links between COL1A1 fibrils, stiffening the scar and blocking unwinding."
+    },
+    {
+      "id": "gene-timp1",
+      "type": "gene",
+      "symbol": "TIMP1",
+      "label": "TIMP1",
+      "x": 782,
+      "y": 104,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "TIMP1: Secreted inhibitor that plugs the catalytic cleft of MMP1 in a 1:1 complex to shield collagen from clearance."
+    },
+    {
+      "id": "gene-mmp1",
+      "type": "gene",
+      "symbol": "MMP1",
+      "label": "MMP1",
+      "x": 1044,
+      "y": 104,
+      "width": 120,
+      "height": 160,
+      "step": 3,
+      "note": "MMP1: Secreted interstitial collagenase that unwinds and cleaves intact COL1A1 triple helices during scar resolution."
+    },
+    {
+      "id": "gene-tgfbr2",
+      "type": "gene",
+      "symbol": "TGFBR2",
+      "label": "TGFBR2",
+      "x": 34,
+      "y": 398,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "TGFBR2: Constitutively active surface serine/threonine kinase that captures freed TGFB1 and recruits TGFBR1."
+    },
+    {
+      "id": "gene-tgfbr1",
+      "type": "gene",
+      "symbol": "TGFBR1",
+      "label": "TGFBR1",
+      "x": 190,
+      "y": 398,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "TGFBR1: Inducible receptor kinase phosphorylated by TGFBR2 to dock and activate SMAD3."
+    },
+    {
+      "id": "gene-itgav",
+      "type": "gene",
+      "symbol": "ITGAV",
+      "label": "ITGAV",
+      "x": 402,
+      "y": 398,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "ITGAV: Surface alpha-v integrin gripping stiff COL1A1 and pulling open the LTBP1-tethered latent TGFB1 propeptide."
+    },
+    {
+      "id": "gene-acta2",
+      "type": "gene",
+      "symbol": "ACTA2",
+      "label": "ACTA2",
+      "x": 576,
+      "y": 398,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "ACTA2: Alpha-smooth muscle actin assembling into high-force contractile stress fibers anchored to ITGAV adhesions."
+    },
+    {
+      "id": "gene-bcl2l1",
+      "type": "gene",
+      "symbol": "BCL2L1",
+      "label": "BCL2L1",
+      "x": 782,
+      "y": 398,
+      "width": 120,
+      "height": 160,
+      "step": 6,
+      "note": "BCL2L1: Anti-apoptotic mitochondrial protein (BCL-XL) that sequesters BAX to prevent stiffness-primed myofibroblasts from dying."
+    },
+    {
+      "id": "gene-bax",
+      "type": "gene",
+      "symbol": "BAX",
+      "label": "BAX",
+      "x": 1044,
+      "y": 398,
+      "width": 120,
+      "height": 160,
+      "step": 6,
+      "note": "BAX: Pro-apoptotic pore-forming protein poised on myofibroblast mitochondria to trigger self-destruction once BCL2L1 is blocked."
+    },
+    {
+      "id": "gene-smad3",
+      "type": "gene",
+      "symbol": "SMAD3",
+      "label": "SMAD3",
+      "x": 190,
+      "y": 668,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "SMAD3: Receptor-activated transcription factor that shuttles to the nucleus to induce scar genes and acute SMAD7 feedback."
+    },
+    {
+      "id": "gene-rhoa",
+      "type": "gene",
+      "symbol": "RHOA",
+      "label": "RHOA",
+      "x": 402,
+      "y": 668,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "RHOA: Small GTPase switched to its GTP-bound state beneath tense ITGAV adhesions on stiff matrix."
+    },
+    {
+      "id": "gene-rock1",
+      "type": "gene",
+      "symbol": "ROCK1",
+      "label": "ROCK1",
+      "x": 576,
+      "y": 668,
+      "width": 120,
+      "height": 160,
+      "step": 4,
+      "note": "ROCK1: RHOA-activated kinase driving actomyosin contraction along ACTA2 stress fibers and suppressing LATS1."
+    },
+    {
+      "id": "gene-yap1",
+      "type": "gene",
+      "symbol": "YAP1",
+      "label": "YAP1",
+      "x": 782,
+      "y": 668,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "YAP1: Mechanosensitive transcriptional coactivator held in the cytoplasm by LATS1 on soft tissue, entering the nucleus under tension."
+    },
+    {
+      "id": "gene-lats1",
+      "type": "gene",
+      "symbol": "LATS1",
+      "label": "LATS1",
+      "x": 972,
+      "y": 668,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "LATS1: Hippo pathway kinase that phosphorylates YAP1 in compliant tissue to keep it trapped outside the nucleus."
+    },
+    {
+      "id": "gene-smad7",
+      "type": "gene",
+      "symbol": "SMAD7",
+      "label": "SMAD7",
+      "x": 1162,
+      "y": 668,
+      "width": 120,
+      "height": 160,
+      "step": 2,
+      "note": "SMAD7: Negative-feedback brake induced by SMAD3 to block SMAD3 docking on TGFBR1 and promote receptor turnover."
+    },
+    {
+      "id": "mol-scar-genes",
+      "type": "molecule",
+      "label": "Scar genes",
+      "step": 3,
+      "x": 332,
+      "y": 1032,
+      "width": 256,
+      "height": 42,
+      "color": "#9a3412",
+      "fill": "#fae8e3",
+      "note": "Core fibrotic gene enhancers (COL1A1, LOX, TIMP1, ACTA2, BCL2L1) co-activated by nuclear SMAD3 and YAP1–TEAD1."
+    },
+    {
+      "id": "gene-tead1",
+      "type": "gene",
+      "symbol": "TEAD1",
+      "label": "TEAD1",
+      "x": 782,
+      "y": 984,
+      "width": 120,
+      "height": 160,
+      "step": 5,
+      "note": "TEAD1: DNA-bound nuclear transcription factor partnered with YAP1 to amplify scar genes and sustain DNMT1."
+    },
+    {
+      "id": "gene-dnmt1",
+      "type": "gene",
+      "symbol": "DNMT1",
+      "label": "DNMT1",
+      "x": 190,
+      "y": 1286,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "DNMT1: Maintenance DNA methyltransferase copying CpG methylation marks onto PPARG and SMAD7 promoters across cell divisions."
+    },
+    {
+      "id": "gene-mecp2",
+      "type": "gene",
+      "symbol": "MECP2",
+      "label": "MECP2",
+      "x": 484,
+      "y": 1286,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "MECP2: Methyl-CpG reader binding methylated PPARG chromatin to recruit corepressors and stimulate EZH2 expression."
+    },
+    {
+      "id": "gene-ezh2",
+      "type": "gene",
+      "symbol": "EZH2",
+      "label": "EZH2",
+      "x": 782,
+      "y": 1286,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "EZH2: PRC2 histone methyltransferase depositing repressive H3K27me3 marks across the PPARG locus to lock quiescence off."
+    },
+    {
+      "id": "gene-pparg",
+      "type": "gene",
+      "symbol": "PPARG",
+      "label": "PPARG",
+      "x": 1044,
+      "y": 1286,
+      "width": 120,
+      "height": 160,
+      "step": 7,
+      "note": "PPARG: Quiescence-enforcing nuclear receptor that directly binds SMAD3 to restrain scar genes until epigenetic silencing shuts it down."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-col1a1-ltbp1",
+      "from": "gene-col1a1",
+      "to": "gene-ltbp1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "Rigid COL1A1 matrix fibrils provide the mechanical anchor for LTBP1."
+      }
+    },
+    {
+      "id": "e-ltbp1-tgfb1",
+      "from": "gene-ltbp1",
+      "to": "gene-tgfb1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "LTBP1 covalently tethers the latent TGFB1 propeptide shell so pulling can unfold it."
+      }
+    },
+    {
+      "id": "e-lox-col1a1",
+      "from": "gene-lox",
+      "to": "gene-col1a1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "LOX catalyzes covalent lysine cross-links between adjacent COL1A1 fibrils, stiffening the scar."
+      }
+    },
+    {
+      "id": "e-mmp1-col1a1",
+      "from": "gene-mmp1",
+      "to": "gene-col1a1",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 1104,
+          "y": 50
+        },
+        {
+          "x": 462,
+          "y": 50
+        }
+      ],
+      "evidence": {
+        "note": "MMP1 unwinds and cleaves triple-helical COL1A1 fibrils during scar resolution."
+      }
+    },
+    {
+      "id": "e-timp1-mmp1",
+      "from": "gene-timp1",
+      "to": "gene-mmp1",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "TIMP1 binds the active site of MMP1 in a 1:1 complex to halt collagen breakdown."
+      }
+    },
+    {
+      "id": "e-tgfb1-tgfbr2",
+      "from": "gene-tgfb1",
+      "to": "gene-tgfbr2",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 46,
+          "y": 330
+        }
+      ],
+      "evidence": {
+        "note": "Freed active TGFB1 binds TGFBR2 at the plasma membrane."
+      }
+    },
+    {
+      "id": "e-tgfbr2-tgfbr1",
+      "from": "gene-tgfbr2",
+      "to": "gene-tgfbr1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "Ligand-bound TGFBR2 phosphorylates the regulatory domain of TGFBR1."
+      }
+    },
+    {
+      "id": "e-tgfbr1-smad3",
+      "from": "gene-tgfbr1",
+      "to": "gene-smad3",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 202,
+          "y": 616
+        }
+      ],
+      "evidence": {
+        "note": "Activated TGFBR1 phosphorylates cytoplasmic SMAD3 so it accumulates in the nucleus."
+      }
+    },
+    {
+      "id": "e-smad3-smad7",
+      "from": "gene-smad3",
+      "to": "gene-smad7",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 282,
+          "y": 614
+        },
+        {
+          "x": 1200,
+          "y": 614
+        }
+      ],
+      "evidence": {
+        "note": "SMAD3 induces transcription of its own acute negative-feedback brake, SMAD7."
+      }
+    },
+    {
+      "id": "e-smad7-tgfbr1",
+      "from": "gene-smad7",
+      "to": "gene-tgfbr1",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 1244,
+          "y": 594
+        },
+        {
+          "x": 298,
+          "y": 594
+        }
+      ],
+      "evidence": {
+        "note": "SMAD7 blocks SMAD3 docking on TGFBR1 and promotes receptor degradation."
+      }
+    },
+    {
+      "id": "e-smad3-scargenes",
+      "from": "gene-smad3",
+      "to": "mol-scar-genes",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "left",
+      "vertices": [
+        {
+          "x": 202,
+          "y": 1053
+        }
+      ],
+      "evidence": {
+        "note": "Nuclear SMAD3 binds scar-gene enhancers to initiate profibrotic transcription."
+      }
+    },
+    {
+      "id": "e-tead1-scargenes",
+      "from": "gene-tead1",
+      "to": "mol-scar-genes",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 516,
+          "y": 1110
+        }
+      ],
+      "evidence": {
+        "note": "YAP1-bound TEAD1 cooperates with SMAD3 on scar-gene enhancers to amplify output."
+      }
+    },
+    {
+      "id": "e-scargenes-col1a1",
+      "from": "mol-scar-genes",
+      "to": "gene-col1a1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 354,
+          "y": 294
+        },
+        {
+          "x": 414,
+          "y": 294
+        }
+      ],
+      "evidence": {
+        "note": "Scar genes produce procollagen alpha-1 chains secreted as COL1A1 fibrils."
+      }
+    },
+    {
+      "id": "e-scargenes-lox",
+      "from": "mol-scar-genes",
+      "to": "gene-lox",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 372,
+          "y": 310
+        },
+        {
+          "x": 588,
+          "y": 310
+        }
+      ],
+      "evidence": {
+        "note": "Scar genes produce secreted LOX to covalently cross-link extracellular collagen."
+      }
+    },
+    {
+      "id": "e-scargenes-acta2",
+      "from": "mol-scar-genes",
+      "to": "gene-acta2",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "right",
+      "vertices": [
+        {
+          "x": 528,
+          "y": 974
+        },
+        {
+          "x": 722,
+          "y": 974
+        },
+        {
+          "x": 722,
+          "y": 478
+        }
+      ],
+      "evidence": {
+        "note": "Scar genes produce contractile ACTA2 stress fibers that strengthen traction."
+      }
+    },
+    {
+      "id": "e-scargenes-timp1",
+      "from": "mol-scar-genes",
+      "to": "gene-timp1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "left",
+      "vertices": [
+        {
+          "x": 556,
+          "y": 994
+        },
+        {
+          "x": 742,
+          "y": 994
+        },
+        {
+          "x": 742,
+          "y": 184
+        }
+      ],
+      "evidence": {
+        "note": "Scar genes produce TIMP1 to shield newly deposited matrix from MMP1."
+      }
+    },
+    {
+      "id": "e-scargenes-bcl2l1",
+      "from": "mol-scar-genes",
+      "to": "gene-bcl2l1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "right",
+      "target_side": "left",
+      "vertices": [
+        {
+          "x": 762,
+          "y": 1053
+        },
+        {
+          "x": 762,
+          "y": 478
+        }
+      ],
+      "evidence": {
+        "note": "Scar genes produce mitochondrial BCL2L1 to buffer stiffness-primed myofibroblasts against death."
+      }
+    },
+    {
+      "id": "e-col1a1-itgav",
+      "from": "gene-col1a1",
+      "to": "gene-itgav",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 510,
+          "y": 332
+        }
+      ],
+      "evidence": {
+        "note": "Cross-linked COL1A1 resists cellular pulling across ITGAV focal adhesions."
+      }
+    },
+    {
+      "id": "e-itgav-tgfb1",
+      "from": "gene-itgav",
+      "to": "gene-tgfb1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 420,
+          "y": 354
+        },
+        {
+          "x": 142,
+          "y": 354
+        }
+      ],
+      "evidence": {
+        "note": "Contractile tension through ITGAV pulls open the LTBP1-anchored propeptide shell to free TGFB1."
+      }
+    },
+    {
+      "id": "e-itgav-rhoa",
+      "from": "gene-itgav",
+      "to": "gene-rhoa",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "Mechanical resistance across ITGAV adhesions promotes GTP loading onto RHOA."
+      }
+    },
+    {
+      "id": "e-rhoa-rock1",
+      "from": "gene-rhoa",
+      "to": "gene-rock1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "GTP-bound RHOA binds and activates the cytoskeletal kinase ROCK1."
+      }
+    },
+    {
+      "id": "e-rock1-acta2",
+      "from": "gene-rock1",
+      "to": "gene-acta2",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "ROCK1 activates myosin light-chain contraction along ACTA2 stress fibers."
+      }
+    },
+    {
+      "id": "e-acta2-itgav",
+      "from": "gene-acta2",
+      "to": "gene-itgav",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "Contracting ACTA2 stress fibers transmit amplified pulling force back to ITGAV."
+      }
+    },
+    {
+      "id": "e-rock1-lats1",
+      "from": "gene-rock1",
+      "to": "gene-lats1",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 684,
+          "y": 868
+        },
+        {
+          "x": 984,
+          "y": 868
+        }
+      ],
+      "evidence": {
+        "note": "High ROCK1-driven actomyosin tension suppresses LATS1 kinase activity."
+      }
+    },
+    {
+      "id": "e-lats1-yap1",
+      "from": "gene-lats1",
+      "to": "gene-yap1",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "evidence": {
+        "note": "In compliant tissue, LATS1 phosphorylates YAP1 to trap it in the cytoplasm."
+      }
+    },
+    {
+      "id": "e-yap1-tead1",
+      "from": "gene-yap1",
+      "to": "gene-tead1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 890,
+          "y": 908
+        }
+      ],
+      "evidence": {
+        "note": "Unphosphorylated YAP1 enters the nucleus and binds DNA-docked TEAD1."
+      }
+    },
+    {
+      "id": "e-bcl2l1-bax",
+      "from": "gene-bcl2l1",
+      "to": "gene-bax",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "BCL2L1 sequesters BAX at the outer mitochondrial membrane to prevent pore assembly."
+      }
+    },
+    {
+      "id": "e-pparg-smad3",
+      "from": "gene-pparg",
+      "to": "gene-smad3",
+      "kind": "inhibition",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 1132,
+          "y": 952
+        },
+        {
+          "x": 298,
+          "y": 952
+        }
+      ],
+      "evidence": {
+        "note": "In quiescent fibroblasts, PPARG binds SMAD3 directly to restrain scar-gene activation."
+      }
+    },
+    {
+      "id": "e-tead1-dnmt1",
+      "from": "gene-tead1",
+      "to": "gene-dnmt1",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 794,
+          "y": 1172
+        },
+        {
+          "x": 214,
+          "y": 1172
+        }
+      ],
+      "evidence": {
+        "note": "Sustained TEAD1 and SMAD3 signaling drives high DNMT1 expression in chronic fibrosis."
+      }
+    },
+    {
+      "id": "e-dnmt1-pparg",
+      "from": "gene-dnmt1",
+      "to": "gene-pparg",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 282,
+          "y": 1218
+        },
+        {
+          "x": 1074,
+          "y": 1218
+        }
+      ],
+      "evidence": {
+        "note": "DNMT1 copies methyl marks onto CpG sites at the PPARG promoter during replication."
+      }
+    },
+    {
+      "id": "e-dnmt1-smad7",
+      "from": "gene-dnmt1",
+      "to": "gene-smad7",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 248,
+          "y": 1196
+        },
+        {
+          "x": 1174,
+          "y": 1196
+        }
+      ],
+      "evidence": {
+        "note": "DNMT1 methylates the SMAD7 promoter, removing the acute negative-feedback brake on TGFBR1."
+      }
+    },
+    {
+      "id": "e-mecp2-pparg",
+      "from": "gene-mecp2",
+      "to": "gene-pparg",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 592,
+          "y": 1534
+        },
+        {
+          "x": 1152,
+          "y": 1534
+        }
+      ],
+      "evidence": {
+        "note": "MECP2 binds methylated CpG sites at the PPARG locus and recruits transcriptional corepressors."
+      }
+    },
+    {
+      "id": "e-mecp2-ezh2",
+      "from": "gene-mecp2",
+      "to": "gene-ezh2",
+      "kind": "activation",
+      "color": "#9a3412",
+      "pattern": "dashed",
+      "evidence": {
+        "note": "MECP2 induces expression of the histone methyltransferase EZH2."
+      }
+    },
+    {
+      "id": "e-ezh2-pparg",
+      "from": "gene-ezh2",
+      "to": "gene-pparg",
+      "kind": "inhibition",
+      "color": "#9a3412",
+      "pattern": "solid",
+      "evidence": {
+        "note": "EZH2 deposits repressive H3K27me3 marks across the PPARG gene, compacting chromatin."
+      }
+    }
+  ]
+}
