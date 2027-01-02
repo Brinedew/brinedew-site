@@ -66,8 +66,8 @@
       <path class="im-edge-path" d="M 773.5 872 L 773.5 1046" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PLK1" data-to="RAD21" data-kind="inhibit" data-tip="During prophase, PLK1 phosphorylates cohesin along chromosome arms to clear arm rings before metaphase.">
-      <path class="im-edge-hit" d="M 857.3 872 L 857.3 1147 Q 857.3 1177 827.3 1177 L 449.1 1177 Q 431.8 1177 431.8 1159.7 L 431.8 1148" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 857.3 872 L 857.3 1147 Q 857.3 1177 827.3 1177 L 449.1 1177 Q 431.8 1177 431.8 1159.7 L 431.8 1148" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 857.3 872 L 857.3 912.2 L 857.3 1046 Q 857.3 1090 826.2 1121.1 L 800.4 1146.9 Q 769.3 1178 725.3 1178 L 450.1 1178 Q 431.8 1178 431.8 1159.7 L 431.8 1148" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 857.3 872 L 857.3 912.2 L 857.3 1046 Q 857.3 1090 826.2 1121.1 L 800.4 1146.9 Q 769.3 1178 725.3 1178 L 450.1 1178 Q 431.8 1178 431.8 1159.7 L 431.8 1148" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SGO1" data-to="RAD21" data-kind="activate" data-tip="SGO1 shields centromeric RAD21 from prophase PLK1 removal so sisters stay joined strictly at the centromere.">
       <path class="im-edge-hit" d="M 482 1072 L 443 1072" fill="none" stroke="transparent" stroke-width="18"/>
@@ -82,8 +82,8 @@
       <path class="im-edge-path" d="M 165 796 L 254 796" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDK1" data-to="ESPL1" data-kind="inhibit" data-tip="Active CDK1 phosphorylates and binds ESPL1 directly, adding a second clamp alongside PTTG1.">
-      <path class="im-edge-hit" d="M 359.8 872 L 359.8 882.2 Q 359.8 901 378.6 901 L 606.3 901 Q 628.5 901 628.5 878.8 L 628.5 877 Q 628.5 854.8 650.7 854.8 L 678 854.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 359.8 872 L 359.8 882.2 Q 359.8 901 378.6 901 L 606.3 901 Q 628.5 901 628.5 878.8 L 628.5 877 Q 628.5 854.8 650.7 854.8 L 678 854.8" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
+      <path class="im-edge-hit" d="M 359.8 872 L 359.8 882.2 Q 359.8 902 379.6 902 L 605.8 902 Q 628.5 902 628.5 879.3 L 628.5 877.5 Q 628.5 854.8 651.2 854.8 L 678 854.8" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 359.8 872 L 359.8 882.2 Q 359.8 902 379.6 902 L 605.8 902 Q 628.5 902 628.5 879.3 L 628.5 877.5 Q 628.5 854.8 651.2 854.8 L 678 854.8" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="CDC20" data-to="ANAPC2" data-kind="activate" data-tip="Unleashed CDC20 docks onto primed ANAPC2 to steer the APC/C shredder onto metaphase substrates.">
       <path class="im-edge-hit" d="M 795 506 L 846 506" fill="none" stroke="transparent" stroke-width="18"/>
@@ -114,8 +114,8 @@
       <path class="im-edge-path" d="M 579 506 L 678 506" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
     <g class="im-edge" data-from="TRIP13" data-to="MAD2L1" data-kind="inhibit" data-tip="TRIP13 pulls closed MAD2L1's tail through its ATPase pore, unfolding it back to open form to free CDC20 within minutes.">
-      <path class="im-edge-hit" d="M 1049.3 306 L 1049.3 316.2 Q 1049.3 346.2 1019.4 348 L 386.5 386.5 Q 356.6 388.3 356.6 418.3 L 356.6 430" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 1049.3 306 L 1049.3 316.2 Q 1049.3 346.2 1019.4 348 L 386.5 386.5 Q 356.6 388.3 356.6 418.3 L 356.6 430" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 1049.3 306 L 1049.3 316.2 Q 1049.3 346.2 1019.4 348.2 L 381.3 391.8 Q 356.6 393.5 356.6 418.3 L 356.6 430" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1049.3 306 L 1049.3 316.2 Q 1049.3 346.2 1019.4 348.2 L 381.3 391.8 Q 356.6 393.5 356.6 418.3 L 356.6 430" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PPP2CA" data-to="SGO1" data-kind="activate" data-tip="SGO1 anchors PPP2CA at centromeres so PPP2CA continuously strips PLK1 phosphates off centromeric RAD21.">
       <path class="im-edge-hit" d="M 1049.3 872 L 1049.3 882.2 Q 1049.3 912.2 1019.4 914.9 L 614.5 951.6 Q 584.6 954.3 584.6 984.3 L 584.6 996" fill="none" stroke="transparent" stroke-width="18"/>
@@ -136,16 +136,16 @@
       <path class="im-edge-path" d="M 1038 506 L 963 506" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="CDC20" data-kind="inhibit" data-tip="APC/C–FZR1 degrades CDC20 during telophase, preventing APC/C handoff from reversing.">
-      <path class="im-edge-hit" d="M 1052.4 430 L 1052.4 419.8 Q 1052.4 413 1045.6 413 L 785.9 413 Q 780.6 413 780.6 418.3 L 780.6 430" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 1052.4 430 L 1052.4 419.8 Q 1052.4 413 1045.6 413 L 785.9 413 Q 780.6 413 780.6 418.3 L 780.6 430" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 1052.4 430 L 1052.4 412 Q 1052.4 382 1022.4 382 L 810.6 382 Q 780.6 382 780.6 412 L 780.6 430" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1052.4 430 L 1052.4 412 Q 1052.4 382 1022.4 382 L 810.6 382 Q 780.6 382 780.6 412 L 780.6 430" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="PLK1" data-kind="inhibit" data-tip="APC/C–FZR1 ubiquitinates PLK1 for degradation to extinguish mitotic kinase drive in G1.">
       <path class="im-edge-hit" d="M 1049.3 582 L 1049.3 592.2 Q 1049.3 622.2 1023.1 636.8 L 974.8 663.7 Q 948.6 678.3 948.6 708.3 L 948.6 720" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1049.3 582 L 1049.3 592.2 Q 1049.3 622.2 1023.1 636.8 L 974.8 663.7 Q 948.6 678.3 948.6 708.3 L 948.6 720" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="FZR1" data-to="molecule-g1-exit" data-kind="activate" data-tip="Sustained FZR1 activity keeps mitotic cyclins and kinases near zero to lock both daughter cells cleanly in G1.">
-      <path class="im-edge-hit" d="M 1155 564.8 L 1165.2 564.8 Q 1194 564.8 1194 593.6 L 1194 1030.4 Q 1194 1060.4 1164 1060.4 L 1109 1060.4" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 1155 564.8 L 1165.2 564.8 Q 1194 564.8 1194 593.6 L 1194 1030.4 Q 1194 1060.4 1164 1060.4 L 1109 1060.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 1155 564.8 L 1165.2 564.8 Q 1195 564.8 1195 594.6 L 1195 1030.4 Q 1195 1060.4 1165 1060.4 L 1109 1060.4" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1155 564.8 L 1165.2 564.8 Q 1195 564.8 1195 594.6 L 1195 1030.4 Q 1195 1060.4 1165 1060.4 L 1109 1060.4" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SGO2" data-to="ESPL1" data-kind="inhibit" data-tip="SGO2 (paired with closed MAD2L1) provides a backup steric lock holding ESPL1 inactive even without PTTG1.">
       <path class="im-edge-hit" d="M 148 582 L 148 592.2 Q 148 600 155.5 602 L 653.9 734.4 Q 660 736 666.3 736 L 678 736" fill="none" stroke="transparent" stroke-width="18"/>
@@ -187,10 +187,10 @@
     <text x="912" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">SPLIT &amp; EXIT MITOSIS</text>
     <text data-terr-id="comp-terr-1" data-chapter="5" data-label-override="true" x="38" y="77" class="im-terr-label" fill="#1e4976" text-anchor="start">Kinetochore alarm</text>
     <text data-terr-id="comp-terr-3" data-chapter="5" data-label-override="true" x="38" y="403" class="im-terr-label" fill="#1e4976" text-anchor="start">Diffusible brake</text>
-    <text data-terr-id="comp-terr-4" data-chapter="4" data-label-override="true" x="664" y="403" class="im-terr-label" fill="#0f5e59" text-anchor="start">APC/C shredder</text>
+    <text data-terr-id="comp-terr-4" data-chapter="4" data-label-override="true" x="664" y="403" class="im-terr-label" fill="#0f5e59" text-anchor="start">APC/C</text>
     <text data-terr-id="comp-terr-5" data-chapter="3" data-label-override="true" x="38" y="677" class="im-terr-label" fill="#1e4976" text-anchor="start">Metaphase clamps</text>
     <text data-terr-id="comp-terr-6" data-chapter="2" data-label-override="true" x="664" y="677" class="im-terr-label" fill="#0f5e59" text-anchor="start">Scissors &amp; reset</text>
-    <text data-terr-id="comp-terr-7" data-chapter="2" data-label-override="true" x="38" y="957" class="im-terr-label" fill="#1e4976" text-anchor="start">Centromere glue</text>
+    <text data-terr-id="comp-terr-7" data-chapter="2" data-label-override="true" x="38" y="957" class="im-terr-label" fill="#1e4976" text-anchor="start">Cohesin</text>
 
   </g>
   <g class="im-node-layer">
