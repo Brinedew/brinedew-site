@@ -608,5 +608,95 @@
     "interactive": true,
     "html": "/static/intro-maps/viewer.html?map=anaphase",
     "chapter": 6
+  },
+  "intro-sirtuins-map-v2.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v2.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 2
+  },
+  "intro-sirtuins-map-v3.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v3.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 3
+  },
+  "intro-sirtuins-map-v4.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v4.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 4
+  },
+  "intro-sirtuins-map-v5.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v5.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 5
+  },
+  "intro-sirtuins-map-v6.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v6.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 6
+  },
+  "intro-sirtuins-map-v7.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v7.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 7
+  },
+  "intro-sirtuins-map-v8.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v8.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 8
+  },
+  "intro-sirtuins-map-v9.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v9.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 9
+  },
+  "intro-sirtuins-map-v10.svg": {
+    "title": "Sirtuins",
+    "svg": "intro-sirtuins-map-v10.svg",
+    "map": "sirtuins",
+    "width": 1400,
+    "height": 1660,
+    "interactive": true,
+    "html": "/static/intro-maps/viewer.html?map=sirtuins",
+    "chapter": 10
   }
 }
