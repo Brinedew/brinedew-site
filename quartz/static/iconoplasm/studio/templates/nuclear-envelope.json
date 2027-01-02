@@ -680,6 +680,21 @@
       "label_align": "",
       "step": 4,
       "note": "Growth arrest: Chronic TP53 activation halts dividing stem and progenitor cells, driving systemic progeria."
+    },
+    {
+      "id": "molecule-muscle-integrity",
+      "type": "molecule",
+      "label": "Muscle integrity",
+      "x": 540,
+      "y": 818,
+      "width": 162,
+      "height": 38,
+      "font_size": 19.5,
+      "color": "#0f5e59",
+      "fill": "#d5ebe6",
+      "label_align": "",
+      "step": 3,
+      "note": "Muscle integrity: EMD braces the inner nuclear rim against contractile cytoskeletal force in heart and skeletal muscle."
     }
   ],
   "edges": [
@@ -1756,6 +1771,46 @@
       "evidence": {
         "reference": "",
         "note": "Persistent ATM-TP53 signaling locks progenitors into permanent growth arrest and senescence."
+      }
+    },
+    {
+      "id": "edge-ne-emd-muscle",
+      "type": "relationship",
+      "from": "gene-emd",
+      "to": "molecule-muscle-integrity",
+      "kind": "activation",
+      "label": "",
+      "color": "#0f766e",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "top",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 88,
+        "dy": 138
+      },
+      "target_anchor": {
+        "dx": 119,
+        "dy": -6
+      },
+      "vertices": [
+        {
+          "x": 659,
+          "y": 790
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "EMD braces the inner nuclear rim against contractile cytoskeletal force to maintain muscle integrity."
       }
     }
   ]

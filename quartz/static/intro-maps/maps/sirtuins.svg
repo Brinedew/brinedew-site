@@ -76,6 +76,26 @@
       <path class="im-edge-hit" d="M 1116 830 L 1130 830 Q 1142 830 1142 842 L 1142 1002 Q 1142 1014 1154 1014 L 1176 1014" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1116 830 L 1130 830 Q 1142 830 1142 842 L 1142 1002 Q 1142 1014 1154 1014 L 1176 1014" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-bar-c25934)"/>
     </g>
+    <g class="im-edge" data-from="FOXO3" data-to="mol-stress-defense" data-kind="activate" data-tip="Deacetylated FOXO3 induces antioxidant defense and cell-cycle arrest genes.">
+      <path class="im-edge-hit" d="M 46 262 L 46 282" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 46 262 L 46 282" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="PPARGC1A" data-to="mol-mito-bio" data-kind="activate" data-tip="Active PPARGC1A drives nuclear transcription of mitochondrial biogenesis and fatty-acid oxidation genes.">
+      <path class="im-edge-hit" d="M 94 390 L 94 374" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 94 390 L 94 374" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="HIF1A" data-to="mol-glycolysis" data-kind="activate" data-tip="HIF1A drives transcription of glucose transporters and glycolytic enzymes.">
+      <path class="im-edge-hit" d="M 862 262 L 862 288" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 862 262 L 862 288" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
+    </g>
+    <g class="im-edge" data-from="MYC" data-to="mol-ribosomes" data-kind="activate" data-tip="MYC drives transcription of ribosomal protein genes to expand translation capacity.">
+      <path class="im-edge-hit" d="M 1012 262 L 1012 288" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1012 262 L 1012 288" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
+    </g>
+    <g class="im-edge" data-from="mol-aging" data-to="CD38" data-kind="activate" data-tip="Tissue aging raises CD38 expression and NADase activity, draining cellular NAD+ and circulating NMN.">
+      <path class="im-edge-hit" d="M 990 1014 L 970 1014" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 990 1014 L 970 1014" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-c25934)"/>
+    </g>
     <g class="im-edge" data-from="mol-dna-breaks" data-to="ATM" data-kind="activate" data-tip="Double-strand DNA breaks recruit and activate the ATM damage-sensing kinase.">
       <path class="im-edge-hit" d="M 1328 176 L 1310 176" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1328 176 L 1310 176" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
@@ -88,10 +108,6 @@
       <path class="im-edge-hit" d="M 208 476 L 160 476" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 208 476 L 160 476" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-    <g class="im-edge" data-from="SIRT1" data-to="FOXO3" data-kind="activate" data-tip="SIRT1 deacetylates FOXO3 to favor antioxidant defense and cell-cycle arrest over apoptosis.">
-      <path class="im-edge-hit" d="M 223.6 390 L 223.6 379.8 Q 223.6 349.8 198 334.2 L 173.6 319.3 Q 148 303.7 148 273.7 L 148 262" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 223.6 390 L 223.6 379.8 Q 223.6 349.8 198 334.2 L 173.6 319.3 Q 148 303.7 148 273.7 L 148 262" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
-    </g>
     <g class="im-edge" data-from="SIRT2" data-to="G6PD" data-kind="activate" data-tip="SIRT2 deacetylates G6PD, restoring active dimerization and cytosolic NADPH production.">
       <path class="im-edge-hit" d="M 208 776 L 160 776" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 208 776 L 160 776" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
@@ -101,8 +117,8 @@
       <path class="im-edge-path" d="M 160 1276 L 208 1276" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SIRT3" data-to="SOD2" data-kind="activate" data-tip="SIRT3 deacetylates SOD2, restoring superoxide clearance inside the mitochondrial matrix.">
-      <path class="im-edge-hit" d="M 148 1362 L 148 1372.2 Q 148 1392 167.8 1392 L 355.7 1392 Q 374 1392 374 1373.7 L 374 1362" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 148 1362 L 148 1372.2 Q 148 1392 167.8 1392 L 355.7 1392 Q 374 1392 374 1373.7 L 374 1362" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 148 1362 L 148 1372.2 Q 148 1390 165.8 1390 L 357.7 1390 Q 374 1390 374 1373.7 L 374 1362" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 148 1362 L 148 1372.2 Q 148 1390 165.8 1390 L 357.7 1390 Q 374 1390 374 1373.7 L 374 1362" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SIRT5" data-to="IDH2" data-kind="activate" data-tip="SIRT5 desuccinylates IDH2, restoring mitochondrial NADPH generation for glutathione reduction.">
       <path class="im-edge-hit" d="M 160 1498 L 208 1498" fill="none" stroke="transparent" stroke-width="18"/>
@@ -120,14 +136,6 @@
       <path class="im-edge-hit" d="M 894 1276 L 494 1276" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 894 1276 L 494 1276" fill="none" stroke="#b8432b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b8432b)"/>
     </g>
-    <g class="im-edge" data-from="mol-accoa" data-to="ACADVL" data-kind="inhibit" data-tip="Spontaneous acetylation by matrix acetyl-CoA weakens ACADVL binding to inner-membrane cardiolipin.">
-      <path class="im-edge-hit" d="M 932.6 1250 L 932.6 1196 Q 932.6 1166 902.6 1166 L 336.7 1166 Q 324.4 1166 324.4 1178.3 L 324.4 1190" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 932.6 1250 L 932.6 1196 Q 932.6 1166 902.6 1166 L 336.7 1166 Q 324.4 1166 324.4 1178.3 L 324.4 1190" fill="none" stroke="#b8432b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b8432b)"/>
-    </g>
-    <g class="im-edge" data-from="mol-succcoa" data-to="IDH2" data-kind="inhibit" data-tip="Spontaneous succinylation by matrix succinyl-CoA attaches negatively charged groups that inhibit IDH2.">
-      <path class="im-edge-hit" d="M 890 1399.2 L 325.5 1399.2 Q 324.4 1399.2 324.4 1400.3 L 324.4 1412" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 890 1399.2 L 325.5 1399.2 Q 324.4 1399.2 324.4 1400.3 L 324.4 1412" fill="none" stroke="#b8432b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b8432b)"/>
-    </g>
     <g class="im-edge" data-from="mol-nam" data-to="NAMPT" data-kind="activate" data-tip="NAMPT captures free nicotinamide to catalyze the rate-limiting step of NAD+ salvage.">
       <path class="im-edge-hit" d="M 290 1015 L 522 1015" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 290 1015 L 522 1015" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
@@ -135,22 +143,6 @@
     <g class="im-edge" data-from="NAMPT" data-to="mol-nad" data-kind="activate" data-tip="NAMPT converts nicotinamide into NMN, which NMNAT enzymes convert directly back into NAD+.">
       <path class="im-edge-hit" d="M 654 1015 L 672 1015" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 654 1015 L 672 1015" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
-    </g>
-    <g class="im-edge" data-from="mol-nad" data-to="SIRT3" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT3 to strip spontaneous acetyl marks from matrix enzymes.">
-      <path class="im-edge-hit" d="M 707 1038 L 707 1122 Q 707 1152 677 1152 L 208.3 1152 Q 181 1152 181 1179.3 L 181 1199.5 Q 181 1208.8 171.7 1208.8 L 160 1208.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 707 1038 L 707 1122 Q 707 1152 677 1152 L 208.3 1152 Q 181 1152 181 1179.3 L 181 1199.5 Q 181 1208.8 171.7 1208.8 L 160 1208.8" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
-    </g>
-    <g class="im-edge" data-from="mol-nad" data-to="SIRT5" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT5 to remove negatively charged succinyl marks.">
-      <path class="im-edge-hit" d="M 725.5 1038 L 725.5 1128 Q 725.5 1158 695.5 1158 L 267.6 1158 Q 235 1158 212 1181 L 210 1183 Q 187 1206 187 1238.6 L 187 1415.5 Q 187 1430.8 171.7 1430.8 L 160 1430.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 187 1269 L 187 1283" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 187 1385 L 187 1399" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 725.5 1038 L 725.5 1128 Q 725.5 1158 695.5 1158 L 267.6 1158 Q 235 1158 212 1181 L 210 1183 Q 187 1206 187 1238.6 L 187 1415.5 Q 187 1430.8 171.7 1430.8 L 160 1430.8" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
-    </g>
-    <g class="im-edge" data-from="mol-nad" data-to="SIRT4" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT4 to cleave lipoyl cofactors from DLAT.">
-      <path class="im-edge-hit" d="M 781 1038 L 781 1078.2 L 781 1150 Q 781 1180 811 1180 L 1088 1180 Q 1118 1180 1120.2 1209.9 L 1134.1 1400.9 Q 1136.3 1430.8 1166.3 1430.8 L 1178 1430.8" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 781.1 1159.7 L 787.1 1172.3" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 922.5 1180 L 936.5 1180" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 781 1038 L 781 1078.2 L 781 1150 Q 781 1180 811 1180 L 1088 1180 Q 1118 1180 1120.2 1209.9 L 1134.1 1400.9 Q 1136.3 1430.8 1166.3 1430.8 L 1178 1430.8" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
     </g>
     <g class="im-edge" data-from="SIRT1" data-to="STK11" data-kind="activate" data-tip="SIRT1 deacetylates STK11 (LKB1), promoting cytosolic export, STRAD binding, and kinase activation.">
       <path class="im-edge-hit" d="M 340 476 L 362 476" fill="none" stroke="transparent" stroke-width="18"/>
@@ -171,6 +163,10 @@
     <g class="im-edge" data-from="TP53" data-to="mol-apoptosis" data-kind="activate" data-tip="Acetylated TP53 induces programmed cell death when DNA damage cannot be repaired.">
       <path class="im-edge-hit" d="M 1438 562 L 1438 750" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1438 562 L 1438 750" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-9f1239)"/>
+    </g>
+    <g class="im-edge" data-from="SIRT1" data-to="FOXO3" data-kind="activate" data-tip="SIRT1 deacetylates FOXO3 to favor antioxidant defense and cell-cycle arrest over apoptosis.">
+      <path class="im-edge-hit" d="M 208 412 L 197.8 412 Q 196 412 196 410.2 L 196 252 Q 196 240 184 240 L 160 240" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 208 412 L 197.8 412 Q 196 412 196 410.2 L 196 252 Q 196 240 184 240 L 160 240" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SIRT6" data-to="PARP1" data-kind="activate" data-tip="At double-strand breaks, SIRT6 mono-ADP-ribosylates PARP1 to accelerate repair chains.">
       <path class="im-edge-hit" d="M 380 262 L 380 360 Q 380 372 392 372 L 553.7 372 Q 560 372 560 378.3 L 560 390" fill="none" stroke="transparent" stroke-width="18"/>
@@ -203,6 +199,14 @@
     <g class="im-edge" data-from="SIRT4" data-to="DLAT" data-kind="inhibit" data-tip="SIRT4 hydrolyzes the lipoyl cofactor from DLAT, braking pyruvate entry into the citric acid cycle.">
       <path class="im-edge-hit" d="M 1178 1522 L 494 1522" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1178 1522 L 494 1522" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-9f1239)"/>
+    </g>
+    <g class="im-edge" data-from="mol-accoa" data-to="ACADVL" data-kind="inhibit" data-tip="Spontaneous acetylation by matrix acetyl-CoA weakens ACADVL binding to inner-membrane cardiolipin.">
+      <path class="im-edge-hit" d="M 962 1250 L 962 1176 Q 962 1164 950 1164 L 242 1164 Q 230 1164 230 1176 L 230 1190" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 962 1250 L 962 1176 Q 962 1164 950 1164 L 242 1164 Q 230 1164 230 1176 L 230 1190" fill="none" stroke="#b8432b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b8432b)"/>
+    </g>
+    <g class="im-edge" data-from="mol-succcoa" data-to="IDH2" data-kind="inhibit" data-tip="Spontaneous succinylation by matrix succinyl-CoA attaches negatively charged groups that inhibit IDH2.">
+      <path class="im-edge-hit" d="M 890 1396 L 278.3 1396 Q 274 1396 274 1400.3 L 274 1412" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 890 1396 L 278.3 1396 Q 274 1396 274 1400.3 L 274 1412" fill="none" stroke="#b8432b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b8432b)"/>
     </g>
     <g class="im-edge" data-from="CD38" data-to="mol-nad" data-kind="inhibit" data-tip="CD38 rises with aging and chronically drains tissue NAD+ and NMN.">
       <path class="im-edge-hit" d="M 838 1014 L 816 1014" fill="none" stroke="transparent" stroke-width="18"/>
@@ -260,6 +264,22 @@
       <path class="im-edge-halo" d="M 1196 609 L 1196 595" stroke="#fdf2f4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 794 990 L 794 662 Q 794 650 806 650 L 1184 650 Q 1196 650 1196 638 L 1196 562" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-475569)"/>
     </g>
+    <g class="im-edge" data-from="mol-nad" data-to="SIRT3" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT3 to strip spontaneous acetyl marks from matrix enzymes.">
+      <path class="im-edge-hit" d="M 704 1038 L 704 1110 Q 704 1122 692 1122 L 188 1122 Q 176 1122 176 1134 L 176 1207.7 Q 176 1212 171.7 1212 L 160 1212" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 704 1038 L 704 1110 Q 704 1122 692 1122 L 188 1122 Q 176 1122 176 1134 L 176 1207.7 Q 176 1212 171.7 1212 L 160 1212" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
+    </g>
+    <g class="im-edge" data-from="mol-nad" data-to="SIRT5" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT5 to remove negatively charged succinyl marks.">
+      <path class="im-edge-hit" d="M 728 1038 L 728 1140 Q 728 1152 716 1152 L 204 1152 Q 192 1152 192 1164 L 192 1444 Q 192 1456 180 1456 L 160 1456" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 192 1269 L 192 1283" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 192 1383 L 192 1397" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 728 1038 L 728 1140 Q 728 1152 716 1152 L 204 1152 Q 192 1152 192 1164 L 192 1444 Q 192 1456 180 1456 L 160 1456" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
+    </g>
+    <g class="im-edge" data-from="mol-nad" data-to="SIRT4" data-kind="activate" data-tip="Mitochondrial NAD+ fuels SIRT4 to cleave lipoyl cofactors from DLAT.">
+      <path class="im-edge-hit" d="M 780 1038 L 780 1166 Q 780 1178 792 1178 L 1130 1178 Q 1142 1178 1142 1190 L 1142 1432 Q 1142 1444 1154 1444 L 1178 1444" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 780 1157 L 780 1171" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 955 1178 L 969 1178" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 780 1038 L 780 1166 Q 780 1178 792 1178 L 1130 1178 Q 1142 1178 1142 1190 L 1142 1432 Q 1142 1444 1154 1444 L 1178 1444" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-475569)"/>
+    </g>
     <g class="im-edge" data-from="PRKAA2" data-to="PPARGC1A" data-kind="activate" data-tip="PRKAA2 primes PPARGC1A and raises NAD+ to enhance SIRT1-driven mitochondrial biogenesis.">
       <path class="im-edge-hit" d="M 400 690 L 400 679.8 Q 400 668 388.2 668 L 26 668 Q 14 668 14 656 L 14 478.3 Q 14 476 16.3 476 L 28 476" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 183 668 L 169 668" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
@@ -278,6 +298,29 @@
     <g class="im-edge" data-from="mol-sirt4-mrna" data-to="SIRT4" data-kind="activate" data-tip="Cytosolic translation of SIRT4 mRNA produces the SIRT4 enzyme, which carries a mitochondrial targeting sequence for import into the matrix.">
       <path class="im-edge-hit" d="M 1244 1038 L 1244 1412" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1244 1038 L 1244 1412" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-9f1239)"/>
+    </g>
+    <g class="im-edge" data-from="PARP1" data-to="mol-dna-repair" data-kind="activate" data-tip="PARP1 synthesizes poly-ADP-ribose chains at double-strand breaks to recruit repair complexes.">
+      <path class="im-edge-hit" d="M 588 390 L 588 256" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 588 349 L 588 335" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 588 305 L 588 291" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 588 289 L 588 275" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 588 390 L 588 256" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="G6PD" data-to="mol-nadph-redox" data-kind="activate" data-tip="Active dimeric G6PD catalyzes the rate-limiting step of cytosolic NADPH production.">
+      <path class="im-edge-hit" d="M 50 862 L 50 906" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 50 862 L 50 906" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="ACADVL" data-to="mol-fat-ox" data-kind="activate" data-tip="Deacylated ACADVL initiates mitochondrial beta-oxidation of very long-chain fatty acids.">
+      <path class="im-edge-hit" d="M 322 1190 L 322 1179.8 Q 322 1176 325.8 1176 L 571.7 1176 Q 580 1176 580 1184.3 L 580 1196" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 322 1190 L 322 1179.8 Q 322 1176 325.8 1176 L 571.7 1176 Q 580 1176 580 1184.3 L 580 1196" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="SOD2" data-to="mol-ros-clear" data-kind="activate" data-tip="Deacetylated SOD2 converts mitochondrial superoxide radicals into less reactive products.">
+      <path class="im-edge-hit" d="M 494 1327 L 506 1327" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 494 1327 L 506 1327" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="IDH2" data-to="mol-mito-nadph" data-kind="activate" data-tip="Desuccinylated IDH2 regenerates mitochondrial matrix NADPH to sustain reduced glutathione.">
+      <path class="im-edge-hit" d="M 324 1584 L 324 1602 Q 324 1614 336 1614 L 572.7 1614 Q 581 1614 581 1605.7 L 581 1594" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 324 1584 L 324 1602 Q 324 1614 336 1614 L 572.7 1614 Q 581 1614 581 1605.7 L 581 1594" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
   </g>
   <g class="im-label-layer">
@@ -309,8 +352,8 @@
       <text x="974.0" y="1282.8" class="im-concept-label" fill="#9a3412">Acetyl-CoA</text>
     </g>
     <g class="im-node" data-id="mol-succcoa" data-kind="concept" data-label="Succinyl-CoA" data-chapter="6" data-tip="Succinyl-CoA: citric acid cycle intermediate that spontaneously attaches negatively charged succinyl tags to matrix lysines.">
-      <rect x="896.0" y="1368.0" width="156" height="40" rx="20.0" fill="#ffedd5"/>
-      <text x="974.0" y="1394.8" class="im-concept-label" fill="#9a3412">Succinyl-CoA</text>
+      <rect x="896.0" y="1376.0" width="156" height="40" rx="20.0" fill="#ffedd5"/>
+      <text x="974.0" y="1402.8" class="im-concept-label" fill="#9a3412">Succinyl-CoA</text>
     </g>
     <g class="im-node" data-id="mol-dna-breaks" data-kind="concept" data-label="DNA breaks" data-chapter="7" data-tip="Double-strand DNA breaks activate the damage-sensing kinase ATM to override SIRT1 survival signaling.">
       <rect x="1334.0" y="158.0" width="118" height="36" rx="18.0" fill="#e2e8f0"/>
@@ -331,6 +374,46 @@
     <g class="im-node" data-id="mol-tca" data-kind="concept" data-label="TCA cycle" data-chapter="8" data-tip="Lipoylated DLAT feeds pyruvate-derived carbon into the citric acid cycle until SIRT4 strips its lipoyl cofactor.">
       <rect x="520.0" y="1436.0" width="122" height="36" rx="18.0" fill="#d1fae5"/>
       <text x="581.0" y="1460.8" class="im-concept-label" fill="#0f5e59">TCA cycle</text>
+    </g>
+    <g class="im-node" data-id="mol-stress-defense" data-kind="concept" data-label="Stress defense" data-chapter="2" data-tip="Deacetylated FOXO3 induces antioxidant defense and cell-cycle arrest genes over programmed cell death.">
+      <rect x="26.0" y="288.0" width="146" height="34" rx="17.0" fill="#d1fae5"/>
+      <text x="99.0" y="311.8" class="im-concept-label" fill="#0f5e59">Stress defense</text>
+    </g>
+    <g class="im-node" data-id="mol-mito-bio" data-kind="concept" data-label="Mito biogenesis" data-chapter="2" data-tip="Deacetylated PPARGC1A coactivates nuclear programs for mitochondrial biogenesis and fatty-acid oxidation.">
+      <rect x="24.0" y="334.0" width="158" height="34" rx="17.0" fill="#d1fae5"/>
+      <text x="103.0" y="357.8" class="im-concept-label" fill="#0f5e59">Mito biogenesis</text>
+    </g>
+    <g class="im-node" data-id="mol-dna-repair" data-kind="concept" data-label="DNA repair" data-chapter="7" data-tip="PARP1 builds poly-ADP-ribose chains at double-strand breaks to recruit DNA repair machinery.">
+      <rect x="528.0" y="214.0" width="120" height="36" rx="18.0" fill="#d1fae5"/>
+      <text x="588.0" y="238.8" class="im-concept-label" fill="#0f5e59">DNA repair</text>
+    </g>
+    <g class="im-node" data-id="mol-glycolysis" data-kind="concept" data-label="Glycolysis" data-chapter="3" data-tip="HIF1A induces glucose transporters and glycolytic enzymes until SIRT6 compacts its target promoters.">
+      <rect x="844.0" y="294.0" width="120" height="34" rx="17.0" fill="#ffedd5"/>
+      <text x="904.0" y="317.8" class="im-concept-label" fill="#9a3412">Glycolysis</text>
+    </g>
+    <g class="im-node" data-id="mol-ribosomes" data-kind="concept" data-label="Ribosomes" data-chapter="3" data-tip="MYC activates hundreds of ribosomal protein genes until SIRT7 silences those promoters under stress.">
+      <rect x="990.0" y="294.0" width="120" height="34" rx="17.0" fill="#ffedd5"/>
+      <text x="1050.0" y="317.8" class="im-concept-label" fill="#9a3412">Ribosomes</text>
+    </g>
+    <g class="im-node" data-id="mol-nadph-redox" data-kind="concept" data-label="NADPH redox" data-chapter="4" data-tip="Active dimeric G6PD drives the pentose phosphate pathway to supply immediate cytosolic NADPH.">
+      <rect x="28.0" y="912.0" width="132" height="36" rx="18.0" fill="#d1fae5"/>
+      <text x="94.0" y="936.8" class="im-concept-label" fill="#0f5e59">NADPH redox</text>
+    </g>
+    <g class="im-node" data-id="mol-fat-ox" data-kind="concept" data-label="Fat oxidation" data-chapter="5" data-tip="Deacylated ACADVL docks on cardiolipin to initiate mitochondrial beta-oxidation of very long-chain fatty acids.">
+      <rect x="514.0" y="1202.0" width="132" height="34" rx="17.0" fill="#d1fae5"/>
+      <text x="580.0" y="1225.8" class="im-concept-label" fill="#0f5e59">Fat oxidation</text>
+    </g>
+    <g class="im-node" data-id="mol-ros-clear" data-kind="concept" data-label="ROS clearance" data-chapter="5" data-tip="Deacetylated SOD2 disarms respiratory-chain superoxide radicals inside the mitochondrial matrix.">
+      <rect x="512.0" y="1310.0" width="138" height="34" rx="17.0" fill="#d1fae5"/>
+      <text x="581.0" y="1333.8" class="im-concept-label" fill="#0f5e59">ROS clearance</text>
+    </g>
+    <g class="im-node" data-id="mol-mito-nadph" data-kind="concept" data-label="Matrix NADPH" data-chapter="6" data-tip="Desuccinylated IDH2 regenerates mitochondrial NADPH to keep matrix glutathione reduced.">
+      <rect x="508.0" y="1554.0" width="144" height="34" rx="17.0" fill="#d1fae5"/>
+      <text x="580.0" y="1577.8" class="im-concept-label" fill="#0f5e59">Matrix NADPH</text>
+    </g>
+    <g class="im-node" data-id="mol-aging" data-kind="concept" data-label="Aging" data-chapter="9" data-tip="Aging raises tissue CD38 abundance and ectoenzyme activity, chronically draining NAD+ and NMN.">
+      <rect x="996.0" y="996.0" width="108" height="36" rx="18.0" fill="#ffedd5"/>
+      <text x="1050.0" y="1020.8" class="im-concept-label" fill="#9a3412">Aging</text>
     </g>
     <g class="im-node" data-id="FOXO3" data-kind="gene" data-label="FOXO3" data-tone-color="#0f5e59" data-chapter="2" data-tip="FOXO3: transcription factor deacetylated by SIRT1 to favor antioxidant defense and cell-cycle arrest over apoptosis.">
       <g class="im-portrait-wrap">

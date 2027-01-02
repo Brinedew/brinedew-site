@@ -66,13 +66,13 @@
       <path class="im-edge-path" d="M 328 694 L 391 694" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="BANF1" data-to="EMD" data-kind="activate" data-tip="BANF1 physically binds EMD alongside LEMD2 at the inner nuclear rim.">
-      <path class="im-edge-hit" d="M 317.1 766 L 317.1 797 Q 317.1 827 347.1 827 L 546 827 Q 576 827 576 797 L 576 766" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 317.1 766 L 317.1 797 Q 317.1 827 347.1 827 L 546 827 Q 576 827 576 797 L 576 766" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+      <path class="im-edge-hit" d="M 317.1 766 L 317.1 776.2 Q 317.1 791 331.9 791 L 562.7 791 Q 576 791 576 777.7 L 576 766" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 317.1 766 L 317.1 776.2 Q 317.1 791 331.9 791 L 562.7 791 Q 576 791 576 777.7 L 576 766" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="LEMD2" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="LEMD2 reseals nuclear membrane tears to keep cytoplasmic nucleases from causing DNA breaks.">
-      <path class="im-edge-hit" d="M 502 749.4 L 512.2 749.4 Q 533.5 749.4 533.5 770.7 L 533.5 817.3 Q 533.5 840.5 556.7 840.5 L 558.7 840.5 Q 581.9 840.5 581.9 863.7 L 581.9 897" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 532.6 820.4 L 537.1 833.6" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-path" d="M 502 749.4 L 512.2 749.4 Q 533.5 749.4 533.5 770.7 L 533.5 817.3 Q 533.5 840.5 556.7 840.5 L 558.7 840.5 Q 581.9 840.5 581.9 863.7 L 581.9 897" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
+      <path class="im-edge-hit" d="M 502 749.4 L 512.2 749.4 Q 531 749.4 531 768.2 L 531 841.1 Q 531 865.5 555.4 865.5 L 562.1 865.5 Q 581.9 865.5 581.9 885.3 L 581.9 897" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 531 784 L 531 798" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 502 749.4 L 512.2 749.4 Q 531 749.4 531 768.2 L 531 841.1 Q 531 865.5 555.4 865.5 L 562.1 865.5 Q 581.9 865.5 581.9 885.3 L 581.9 897" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-0f766e)"/>
     </g>
     <g class="im-edge" data-from="PCNA" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="PCNA stabilizes replication forks so they do not collapse into DNA breaks.">
       <path class="im-edge-hit" d="M 154 940.5 L 164.2 940.5 Q 185.5 940.5 185.5 961.8 L 185.5 1003 Q 185.5 1033 215.5 1033 L 579.7 1033 Q 601 1033 601 1011.7 L 601 988.7 L 601 947" fill="none" stroke="transparent" stroke-width="18"/>
@@ -110,8 +110,8 @@
     </g>
     <g class="im-edge" data-from="LMNA" data-to="SIRT6" data-kind="activate" data-tip="Wild-type mature LMNA binds and catalytically activates SIRT6; progerin binds tightly without activating it.">
       <path class="im-edge-hit" d="M 502 471.4 L 512.2 471.4 Q 517 471.4 517 476.2 L 517 863.3 Q 517 866.6 513.7 866.6 L 502 866.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-halo" d="M 517 820 L 517 834" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 517 742.7 L 517 756.7" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 517 784 L 517 798" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 517 742.8 L 517 756.8" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 502 471.4 L 512.2 471.4 Q 517 471.4 517 476.2 L 517 863.3 Q 517 866.6 513.7 866.6 L 502 866.6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
     <g class="im-edge" data-from="SIRT6" data-to="molecule-dna-breaks" data-kind="inhibit" data-tip="Activated SIRT6 loads directly onto DNA breaks, opening local chromatin to clear double-strand lesions.">
@@ -151,9 +151,13 @@
     <g class="im-edge" data-from="LMNA" data-to="TP53BP1" data-kind="activate" data-tip="Soluble mature LMNA binds and stabilizes TP53BP1 in the nucleoplasm.">
       <path class="im-edge-hit" d="M 391 471.4 L 380.8 471.4 Q 374 471.4 374 478.2 L 374 790 Q 374 802 362 802 L 214 802 Q 202 802 202 814 L 202 880.7 Q 202 884 205.3 884 L 217 884" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 374 687 L 374 701" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
-      <path class="im-edge-halo" d="M 324.4 802 L 310.4 802" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 374.2 784 L 373.7 798" stroke="#e3f3ef" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 374 575.1 L 374 589.1" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 391 471.4 L 380.8 471.4 Q 374 471.4 374 478.2 L 374 790 Q 374 802 362 802 L 214 802 Q 202 802 202 814 L 202 880.7 Q 202 884 205.3 884 L 217 884" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="EMD" data-to="molecule-muscle-integrity" data-kind="activate" data-tip="EMD braces the inner nuclear rim against contractile cytoskeletal force to maintain muscle integrity.">
+      <path class="im-edge-hit" d="M 659 766 L 659 812" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 659 766 L 659 812" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
   </g>
   <g class="im-label-layer">
@@ -282,6 +286,10 @@
     <g class="im-node" data-id="molecule-growth-arrest" data-kind="concept" data-label="Growth arrest" data-chapter="4" data-tip="Growth arrest: Chronic TP53 activation halts dividing stem and progenitor cells, driving systemic progeria.">
       <rect x="862.0" y="1044.0" width="146" height="38" rx="19.0" fill="#f7dfd8"/>
       <text x="935.0" y="1069.8" class="im-concept-label" fill="#9a3412">Growth arrest</text>
+    </g>
+    <g class="im-node" data-id="molecule-muscle-integrity" data-kind="concept" data-label="Muscle integrity" data-chapter="3" data-tip="Muscle integrity: EMD braces the inner nuclear rim against contractile cytoskeletal force in heart and skeletal muscle.">
+      <rect x="540.0" y="818.0" width="162" height="38" rx="19.0" fill="#d5ebe6"/>
+      <text x="621.0" y="843.8" class="im-concept-label" fill="#0f5e59">Muscle integrity</text>
     </g>
   </g>
 </svg>

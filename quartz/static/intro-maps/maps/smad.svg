@@ -145,10 +145,6 @@
       <path class="im-edge-hit" d="M 324.9 938 L 324.9 948.2 Q 324.9 978.2 327.7 1008.1 L 347.5 1221 Q 350.3 1250.9 380.3 1250.9 L 392 1250.9" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 324.9 938 L 324.9 948.2 Q 324.9 978.2 327.7 1008.1 L 347.5 1221 Q 350.3 1250.9 380.3 1250.9 L 392 1250.9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
-    <g class="im-edge" data-from="EP300" data-to="molecule-arrest-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Arrest genes.">
-      <path class="im-edge-hit" d="M 392 1269.9 L 344.9 1269.9 Q 314.9 1269.9 314.9 1239.9 L 314.9 1139.6 Q 314.9 1109.6 284.9 1109.6 L 264 1109.6" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 392 1269.9 L 344.9 1269.9 Q 314.9 1269.9 314.9 1239.9 L 314.9 1139.6 Q 314.9 1109.6 284.9 1109.6 L 264 1109.6" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
-    </g>
     <g class="im-edge" data-from="EP300" data-to="molecule-pattern-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Pattern genes.">
       <path class="im-edge-hit" d="M 506 1289 L 535 1289 Q 565 1289 565 1259 L 565 1242 Q 565 1212 595 1212 L 862.5 1212 Q 892.5 1212 892.5 1182 L 892.5 1124" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 506 1289 L 535 1289 Q 565 1289 565 1259 L 565 1242 Q 565 1212 595 1212 L 862.5 1212 Q 892.5 1212 892.5 1182 L 892.5 1124" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
@@ -215,6 +211,10 @@
       <path class="im-edge-hit" d="M 785.1 938 L 785 1186 Q 785 1198 773 1198 L 552 1198 Q 540 1198 540 1210 L 540 1250 Q 540 1262 528 1262 L 506 1262" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 785.1 938 L 785 1186 Q 785 1198 773 1198 L 552 1198 Q 540 1198 540 1210 L 540 1250 Q 540 1262 528 1262 L 506 1262" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
+    <g class="im-edge" data-from="EP300" data-to="molecule-arrest-genes" data-kind="activate" data-tip="EP300 acetylates histone tails to increase transcription at Arrest genes.">
+      <path class="im-edge-hit" d="M 392 1270 L 248 1270 Q 236 1270 236 1258 L 236 1124" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 392 1270 L 248 1270 Q 236 1270 236 1258 L 236 1124" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
+    </g>
     <g class="im-edge" data-from="SKI" data-to="SMAD4" data-kind="inhibit" data-tip="SKI binds SMAD4 to block EP300 recruitment and strip histone acetyl marks.">
       <path class="im-edge-hit" d="M 688 1251 L 698.2 1251 Q 699 1251 699 1250.2 L 699 933.1 Q 699 921.1 687 921.1 L 597 921.1" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 693.8 921.1 L 679.8 921.1" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
@@ -226,6 +226,20 @@
     <g class="im-edge" data-from="CDKN1A" data-to="molecule-g1-arrest" data-kind="activate" data-tip="CDKN1A binds and inhibits S-phase cyclin-dependent kinases to halt the cycle in G1.">
       <path class="im-edge-hit" d="M 113 1360 L 94 1360 Q 82 1360 82 1372 L 82 1446.7 Q 82 1455 90.3 1455 L 102 1455" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 113 1360 L 94 1360 Q 82 1360 82 1372 L 82 1446.7 Q 82 1455 90.3 1455 L 102 1455" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="SMAD4" data-to="molecule-arrest-genes" data-kind="activate" data-tip="SMAD4 traps phosphorylated SMAD3 in the nucleus and assembles the transcription complex at Arrest genes.">
+      <path class="im-edge-hit" d="M 497 938 L 497 948.2 Q 497 958 487.2 958 L 290 958 Q 278 958 278 970 L 278 1096.7 Q 278 1099 275.7 1099 L 264 1099" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 420 958 L 406 958" stroke="#fdf5f3" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 332 958 L 318 958" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 363 958 L 349 958" stroke="#f3faf8" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 497 938 L 497 948.2 Q 497 958 487.2 958 L 290 958 Q 278 958 278 970 L 278 1096.7 Q 278 1099 275.7 1099 L 264 1099" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
+    </g>
+    <g class="im-edge" data-from="SMAD4" data-to="molecule-pattern-genes" data-kind="activate" data-tip="SMAD4 traps phosphorylated SMAD1 in the nucleus and assembles the transcription complex at Pattern genes.">
+      <path class="im-edge-hit" d="M 597 884 L 708 884 Q 720 884 720 896 L 720 1087 Q 720 1099 732 1099 L 846 1099" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 720 895.1 L 720 909.1" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 720 1034 L 720 1048" stroke="#ffffff" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 778 1099 L 792 1099" stroke="#f3f7fd" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 597 884 L 708 884 Q 720 884 720 896 L 720 1087 Q 720 1099 732 1099 L 846 1099" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-64748b)"/>
     </g>
   </g>
   <g class="im-label-layer">

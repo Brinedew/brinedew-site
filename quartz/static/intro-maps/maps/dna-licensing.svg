@@ -47,14 +47,27 @@
   </g>
   <g class="im-terr-layer">
     <rect class="im-terr-rect" data-terr-id="comp-terr-7" data-chapter="2" x="394" y="50" width="368" height="214" rx="10" fill="#e4eefb"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-9" data-chapter="3" x="46" y="350" width="530" height="212" rx="10" fill="#f8ecd7"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-11" data-chapter="4" x="46" y="604" width="530" height="214" rx="10" fill="#f8ecd7"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-9" data-chapter="3" x="46" y="350" width="530" height="198" rx="10" fill="#f8ecd7"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-11" data-chapter="4" x="46" y="608" width="530" height="210" rx="10" fill="#f8ecd7"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-12" data-chapter="4" x="590" y="604" width="384" height="214" rx="10" fill="#f8ecd7"/>
   </g>
   <g class="im-divider-layer">
 
   </g>
   <g class="im-edge-layer">
+    <g class="im-edge" data-from="molecule-GROWTH_INPUT" data-to="CCNE1" data-kind="activate" data-tip="Late-G1 growth signals induce CCNE1 transcription via the G1-S checkpoint to activate CDK2.">
+      <path class="im-edge-hit" d="M 538 584 L 548.2 584 Q 560 584 560 572.2 L 560 508.3 Q 560 504 555.7 504 L 544 504" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 538 584 L 548.2 584 Q 560 584 560 572.2 L 560 508.3 Q 560 504 555.7 504 L 544 504" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="molecule-GROWTH_INPUT" data-to="FBXO5" data-kind="activate" data-tip="Late-G1 growth signals induce FBXO5 alongside CCNE1 to lock FZR1 inactive across S and G2.">
+      <path class="im-edge-hit" d="M 394 584 L 250 584 Q 238 584 238 572 L 238 516 Q 238 504 226 504 L 180 504" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 394 584 L 250 584 Q 238 584 238 572 L 238 516 Q 238 504 226 504 L 180 504" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
+    <g class="im-edge" data-from="CDK2" data-to="CDC45" data-kind="activate" data-tip="CDK2 phosphorylates firing factors that recruit CDC45 across the closed MCM2 seam to ignite origin unwinding.">
+      <path class="im-edge-hit" d="M 360 508 L 370.2 508 Q 382 508 382 519.8 L 382 644 Q 382 656 394 656 L 436 656" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 382 577 L 382 591" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-path" d="M 360 508 L 370.2 508 Q 382 508 382 519.8 L 382 644 Q 382 656 394 656 L 436 656" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
+    </g>
     <g class="im-edge" data-from="ORC1" data-to="CDC6" data-kind="activate" data-tip="ORC1 recruits CDC6 to close the C-shaped origin dock into a full collar around duplex DNA.">
       <path class="im-edge-hit" d="M 360 158 L 436 158" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 360 158 L 436 158" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
@@ -130,6 +143,7 @@
     </g>
     <g class="im-edge" data-from="FZR1" data-to="CDC20" data-kind="inhibit" data-tip="Once reactivated at mitotic exit, FZR1 ubiquitinates CDC20 for degradation to take over G1 sweeping.">
       <path class="im-edge-hit" d="M 180 212 L 206 212 Q 218 212 218 224 L 218 834 Q 218 846 230 846 L 650 846 Q 662 846 662 858 L 662 906" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 218 497 L 218 511" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 218 703 L 218 717" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 180 212 L 206 212 Q 218 212 218 224 L 218 834 Q 218 846 230 846 L 650 846 Q 662 846 662 858 L 662 906" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
@@ -139,6 +153,7 @@
     </g>
     <g class="im-edge" data-from="CDK1" data-to="FZR1" data-kind="inhibit" data-tip="Active CCNB1–CDK1 phosphorylates FZR1 to keep it off the ubiquitin ligase throughout early mitosis.">
       <path class="im-edge-hit" d="M 450 906 L 450 872 Q 450 860 438 860 L 218 860 Q 206 860 206 848 L 206 310 Q 206 298 194 298 L 178 298 Q 166 298 166 286 L 166 228" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 206 511 L 206 497" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 206 717 L 206 703" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 450.7 877 L 449.1 863" stroke="#f2faf4" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 450 906 L 450 872 Q 450 860 438 860 L 218 860 Q 206 860 206 848 L 206 310 Q 206 298 194 298 L 178 298 Q 166 298 166 286 L 166 228" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-15803d)"/>
@@ -157,6 +172,9 @@
     </g>
     <g class="im-edge" data-from="CDC7" data-to="MCM2" data-kind="activate" data-tip="Active CDC7 phosphorylates regulatory tails on loaded MCM2 rings to prime origin firing.">
       <path class="im-edge-hit" d="M 346 640 L 346 568 Q 346 556 358 556 L 560 556 Q 572 556 572 544 L 572 274 Q 572 262 584 262 L 784 262 Q 796 262 796 250 L 796 204 Q 796 192 808 192 L 822 192" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-halo" d="M 553 556 L 567 556" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 346 591 L 346 577" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
+      <path class="im-edge-halo" d="M 375 556 L 389 556" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-halo" d="M 711 262 L 725 262" stroke="#e4eefb" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 346 640 L 346 568 Q 346 556 358 556 L 560 556 Q 572 556 572 544 L 572 274 Q 572 262 584 262 L 784 262 Q 796 262 796 250 L 796 204 Q 796 192 808 192 L 822 192" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
@@ -202,7 +220,7 @@
     <text data-label-override="true" x="1016" y="1166" class="im-col-label" fill="#b8432b" text-anchor="end">SPINDLE BRAKE · M</text>
     <text data-terr-id="comp-terr-7" data-chapter="2" x="406" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">Helicase loading</text>
     <text data-terr-id="comp-terr-9" data-chapter="3" data-label-override="true" x="564" y="371" class="im-terr-label" fill="#8a4b0f" text-anchor="end">S-phase entry</text>
-    <text data-terr-id="comp-terr-11" data-chapter="4" data-label-override="true" x="564" y="625" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Origin firing</text>
+    <text data-terr-id="comp-terr-11" data-chapter="4" data-label-override="true" x="564" y="629" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Origin firing</text>
     <text data-terr-id="comp-terr-12" data-chapter="4" data-label-override="true" x="962" y="625" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">CDT1 degradation</text>
 
   </g>
@@ -346,6 +364,10 @@
     <g class="im-node" data-id="molecule-UNATTACHED_KINETOCHORE" data-kind="concept" data-label="Unattached kinetochore" data-chapter="6" data-tip="Unattached kinetochore — Exposed mitotic chromosome attachment site that continuously broadcasts the wait-anaphase stop signal.">
       <rect x="29.0" y="1233.0" width="246" height="38" rx="19.0" fill="#f7dfd8"/>
       <text x="152.0" y="1258.8" class="im-concept-label" fill="#9a3412">Unattached kinetochore</text>
+    </g>
+    <g class="im-node" data-id="molecule-GROWTH_INPUT" data-kind="concept" data-label="Growth input" data-chapter="3" data-tip="Growth input — Late-G1 mitogenic signals (traced in Introduction to the G1-S checkpoint) that trigger CCNE1 and FBXO5 transcription to end licensing.">
+      <rect x="400.0" y="566.0" width="132" height="36" rx="18.0" fill="#f3e2c3"/>
+      <text x="466.0" y="590.8" class="im-concept-label" fill="#8a4b0f">Growth input</text>
     </g>
   </g>
 </svg>

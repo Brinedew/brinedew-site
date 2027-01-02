@@ -93,7 +93,7 @@
       "x": 46,
       "y": 350,
       "width": 530,
-      "height": 212,
+      "height": 198,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "right",
@@ -105,9 +105,9 @@
       "shape": "faction",
       "label": "Origin firing",
       "x": 46,
-      "y": 604,
+      "y": 608,
       "width": 530,
-      "height": 214,
+      "height": 210,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
       "label_align": "right",
@@ -706,6 +706,21 @@
       "label_align": "",
       "step": 6,
       "note": "Unattached kinetochore — Exposed mitotic chromosome attachment site that continuously broadcasts the wait-anaphase stop signal."
+    },
+    {
+      "id": "molecule-GROWTH_INPUT",
+      "type": "molecule",
+      "label": "Growth input",
+      "x": 400,
+      "y": 566,
+      "width": 132,
+      "height": 36,
+      "font_size": 18.5,
+      "color": "#8a4b0f",
+      "fill": "#f3e2c3",
+      "label_align": "",
+      "step": 3,
+      "note": "Growth input — Late-G1 mitogenic signals (traced in Introduction to the G1-S checkpoint) that trigger CCNE1 and FBXO5 transcription to end licensing."
     }
   ],
   "edges": [
@@ -1994,6 +2009,138 @@
       "evidence": {
         "reference": "",
         "note": "The AAA+ ATPase TRIP13 continuously pries closed MAD2L1 back open so CDC20 snaps free once kinetochores attach."
+      }
+    },
+    {
+      "id": "edge-32",
+      "type": "relationship",
+      "from": "molecule-GROWTH_INPUT",
+      "to": "gene-ccne1",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 138,
+        "dy": 18
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 112
+      },
+      "vertices": [
+        {
+          "x": 560,
+          "y": 584
+        },
+        {
+          "x": 560,
+          "y": 504
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Late-G1 growth signals induce CCNE1 transcription via the G1-S checkpoint to activate CDK2."
+      }
+    },
+    {
+      "id": "edge-33",
+      "type": "relationship",
+      "from": "molecule-GROWTH_INPUT",
+      "to": "gene-fbxo5",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "left",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": -6,
+        "dy": 18
+      },
+      "target_anchor": {
+        "dx": 102,
+        "dy": 112
+      },
+      "vertices": [
+        {
+          "x": 238,
+          "y": 584
+        },
+        {
+          "x": 238,
+          "y": 504
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Late-G1 growth signals induce FBXO5 alongside CCNE1 to lock FZR1 inactive across S and G2."
+      }
+    },
+    {
+      "id": "edge-34",
+      "type": "relationship",
+      "from": "gene-cdk2",
+      "to": "gene-cdc45",
+      "kind": "activation",
+      "label": "",
+      "color": "#b4651e",
+      "width": 1.8,
+      "pattern": "dashed",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 102,
+        "dy": 116
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 10
+      },
+      "vertices": [
+        {
+          "x": 382,
+          "y": 508
+        },
+        {
+          "x": 382,
+          "y": 656
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "CDK2 phosphorylates firing factors that recruit CDC45 across the closed MCM2 seam to ignite origin unwinding."
       }
     }
   ]

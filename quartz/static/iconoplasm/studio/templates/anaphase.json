@@ -844,23 +844,23 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 5.3,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 99.8,
+        "dx": 10,
         "dy": 146
       },
       "vertices": [
         {
           "x": 857.3,
-          "y": 1177
+          "y": 1196
         },
         {
-          "x": 431.8,
-          "y": 1177
+          "x": 342,
+          "y": 1196
         }
       ],
       "evidence": {
@@ -1164,16 +1164,16 @@
     {
       "id": "edge-13",
       "type": "relationship",
-      "from": "gene-cdc20",
-      "to": "gene-anapc2",
+      "from": "gene-anapc2",
+      "to": "gene-cdc20",
       "kind": "activation",
       "label": "",
       "color": "#0f766e",
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "right",
-      "target_side": "left",
+      "source_side": "left",
+      "target_side": "right",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1183,17 +1183,17 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": 111,
+        "dx": -6,
         "dy": 70
       },
       "target_anchor": {
-        "dx": -6,
+        "dx": 111,
         "dy": 70
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "Unleashed CDC20 docks onto primed ANAPC2 to steer the APC/C shredder onto metaphase substrates."
+        "note": "CDK1-primed ANAPC2 binds unleashed CDC20 to power APC/C–CDC20 ubiquitination of metaphase substrates."
       }
     },
     {
@@ -1773,16 +1773,16 @@
     {
       "id": "edge-28",
       "type": "relationship",
-      "from": "gene-fzr1",
-      "to": "gene-anapc2",
+      "from": "gene-anapc2",
+      "to": "gene-fzr1",
       "kind": "activation",
       "label": "",
       "color": "#0f766e",
       "width": 1.8,
       "pattern": "",
       "routing": "",
-      "source_side": "left",
-      "target_side": "right",
+      "source_side": "right",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1792,17 +1792,17 @@
       "end": "",
       "manual_route": false,
       "source_anchor": {
-        "dx": -6,
+        "dx": 111,
         "dy": 70
       },
       "target_anchor": {
-        "dx": 111,
+        "dx": -6,
         "dy": 70
       },
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "Dephosphorylated FZR1 docks on ANAPC2 to run the late-mitotic and G1 ubiquitin-shredding program."
+        "note": "ANAPC2 binds dephosphorylated FZR1 to power the late-mitotic and G1 ubiquitin-shredding program."
       }
     },
     {
@@ -1935,6 +1935,50 @@
       "evidence": {
         "reference": "",
         "note": "Sustained FZR1 activity keeps mitotic cyclins and kinases near zero to lock both daughter cells cleanly in G1."
+      }
+    },
+    {
+      "id": "edge-32",
+      "type": "relationship",
+      "from": "gene-rad21",
+      "to": "molecule-anaphase-split",
+      "kind": "inhibition",
+      "label": "",
+      "color": "#26507d",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 99.8,
+        "dy": 146
+      },
+      "target_anchor": {
+        "dx": 94,
+        "dy": 44
+      },
+      "vertices": [
+        {
+          "x": 431.8,
+          "y": 1174
+        },
+        {
+          "x": 745,
+          "y": 1174
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "Intact RAD21 kleisin latches keep sister chromatids topologically locked together, preventing sister separation until ESPL1 cleaves RAD21."
       }
     }
   ]

@@ -2354,7 +2354,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "left",
-      "target_side": "right",
+      "target_side": "bottom",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2362,23 +2362,19 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
-        "dy": 29.9
+        "dy": 30
       },
       "target_anchor": {
-        "dx": 153,
-        "dy": 29.6
+        "dx": 125,
+        "dy": 44
       },
       "vertices": [
         {
-          "x": 314.9,
-          "y": 1269.9
-        },
-        {
-          "x": 314.9,
-          "y": 1109.6
+          "x": 236,
+          "y": 1270
         }
       ],
       "evidence": {
@@ -2555,6 +2551,98 @@
       "evidence": {
         "reference": "",
         "note": "ID1 blocks differentiation transcription factors so progenitors delay maturation."
+      }
+    },
+    {
+      "id": "edge-smad4-arrest-genes",
+      "type": "relationship",
+      "from": "gene-smad4",
+      "to": "molecule-arrest-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#64748b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "bottom",
+      "target_side": "right",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 8,
+        "dy": 142
+      },
+      "target_anchor": {
+        "dx": 153,
+        "dy": 19
+      },
+      "vertices": [
+        {
+          "x": 497,
+          "y": 958
+        },
+        {
+          "x": 278,
+          "y": 958
+        },
+        {
+          "x": 278,
+          "y": 1099
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "SMAD4 traps phosphorylated SMAD3 in the nucleus and assembles the transcription complex at Arrest genes."
+      }
+    },
+    {
+      "id": "edge-smad4-pattern-genes",
+      "type": "relationship",
+      "from": "gene-smad4",
+      "to": "molecule-pattern-genes",
+      "kind": "activation",
+      "label": "",
+      "color": "#64748b",
+      "width": 1.8,
+      "pattern": "",
+      "routing": "",
+      "source_side": "right",
+      "target_side": "left",
+      "jumps": "none",
+      "head_size": 8,
+      "opacity": 1,
+      "label_position": "above",
+      "label_size": 21,
+      "label_background": true,
+      "end": "",
+      "manual_route": true,
+      "source_anchor": {
+        "dx": 108,
+        "dy": 88
+      },
+      "target_anchor": {
+        "dx": -6,
+        "dy": 19
+      },
+      "vertices": [
+        {
+          "x": 720,
+          "y": 884
+        },
+        {
+          "x": 720,
+          "y": 1099
+        }
+      ],
+      "evidence": {
+        "reference": "",
+        "note": "SMAD4 traps phosphorylated SMAD1 in the nucleus and assembles the transcription complex at Pattern genes."
       }
     }
   ]

@@ -283,7 +283,7 @@
       "type": "molecule",
       "label": "Succinyl-CoA",
       "x": 896,
-      "y": 1368,
+      "y": 1376,
       "width": 156,
       "height": 40,
       "step": 6,
@@ -355,6 +355,136 @@
       "color": "#0f5e59",
       "fill": "#d1fae5",
       "note": "Lipoylated DLAT feeds pyruvate-derived carbon into the citric acid cycle until SIRT4 strips its lipoyl cofactor."
+    },
+    {
+      "id": "mol-stress-defense",
+      "type": "molecule",
+      "label": "Stress defense",
+      "x": 26,
+      "y": 288,
+      "width": 146,
+      "height": 34,
+      "step": 2,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Deacetylated FOXO3 induces antioxidant defense and cell-cycle arrest genes over programmed cell death."
+    },
+    {
+      "id": "mol-mito-bio",
+      "type": "molecule",
+      "label": "Mito biogenesis",
+      "x": 24,
+      "y": 334,
+      "width": 158,
+      "height": 34,
+      "step": 2,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Deacetylated PPARGC1A coactivates nuclear programs for mitochondrial biogenesis and fatty-acid oxidation."
+    },
+    {
+      "id": "mol-dna-repair",
+      "type": "molecule",
+      "label": "DNA repair",
+      "x": 528,
+      "y": 214,
+      "width": 120,
+      "height": 36,
+      "step": 7,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "PARP1 builds poly-ADP-ribose chains at double-strand breaks to recruit DNA repair machinery."
+    },
+    {
+      "id": "mol-glycolysis",
+      "type": "molecule",
+      "label": "Glycolysis",
+      "x": 844,
+      "y": 294,
+      "width": 120,
+      "height": 34,
+      "step": 3,
+      "color": "#9a3412",
+      "fill": "#ffedd5",
+      "note": "HIF1A induces glucose transporters and glycolytic enzymes until SIRT6 compacts its target promoters."
+    },
+    {
+      "id": "mol-ribosomes",
+      "type": "molecule",
+      "label": "Ribosomes",
+      "x": 990,
+      "y": 294,
+      "width": 120,
+      "height": 34,
+      "step": 3,
+      "color": "#9a3412",
+      "fill": "#ffedd5",
+      "note": "MYC activates hundreds of ribosomal protein genes until SIRT7 silences those promoters under stress."
+    },
+    {
+      "id": "mol-nadph-redox",
+      "type": "molecule",
+      "label": "NADPH redox",
+      "x": 28,
+      "y": 912,
+      "width": 132,
+      "height": 36,
+      "step": 4,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Active dimeric G6PD drives the pentose phosphate pathway to supply immediate cytosolic NADPH."
+    },
+    {
+      "id": "mol-fat-ox",
+      "type": "molecule",
+      "label": "Fat oxidation",
+      "x": 514,
+      "y": 1202,
+      "width": 132,
+      "height": 34,
+      "step": 5,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Deacylated ACADVL docks on cardiolipin to initiate mitochondrial beta-oxidation of very long-chain fatty acids."
+    },
+    {
+      "id": "mol-ros-clear",
+      "type": "molecule",
+      "label": "ROS clearance",
+      "x": 512,
+      "y": 1310,
+      "width": 138,
+      "height": 34,
+      "step": 5,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Deacetylated SOD2 disarms respiratory-chain superoxide radicals inside the mitochondrial matrix."
+    },
+    {
+      "id": "mol-mito-nadph",
+      "type": "molecule",
+      "label": "Matrix NADPH",
+      "x": 508,
+      "y": 1554,
+      "width": 144,
+      "height": 34,
+      "step": 6,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Desuccinylated IDH2 regenerates mitochondrial NADPH to keep matrix glutathione reduced."
+    },
+    {
+      "id": "mol-aging",
+      "type": "molecule",
+      "label": "Aging",
+      "x": 996,
+      "y": 996,
+      "width": 108,
+      "height": 36,
+      "step": 9,
+      "color": "#9a3412",
+      "fill": "#ffedd5",
+      "note": "Aging raises tissue CD38 abundance and ectoenzyme activity, chronically draining NAD+ and NMN."
     },
     {
       "id": "gene-foxo3",
@@ -950,11 +1080,22 @@
       "kind": "activation",
       "color": "#0f766e",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        {
+          "x": 196,
+          "y": 412
+        },
+        {
+          "x": 196,
+          "y": 240
+        }
+      ],
       "evidence": {
         "note": "SIRT1 deacetylates FOXO3 to favor antioxidant defense and cell-cycle arrest over apoptosis."
-      },
-      "source_side": "top",
-      "target_side": "bottom"
+      }
     },
     {
       "id": "e-sirt2-g6pd",
@@ -1220,6 +1361,19 @@
       "kind": "inhibition",
       "color": "#b8432b",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 962,
+          "y": 1164
+        },
+        {
+          "x": 230,
+          "y": 1164
+        }
+      ],
       "evidence": {
         "note": "Spontaneous acetylation by matrix acetyl-CoA weakens ACADVL binding to inner-membrane cardiolipin."
       }
@@ -1231,11 +1385,18 @@
       "kind": "inhibition",
       "color": "#b8432b",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 274,
+          "y": 1396
+        }
+      ],
       "evidence": {
         "note": "Spontaneous succinylation by matrix succinyl-CoA attaches negatively charged groups that inhibit IDH2."
-      },
-      "source_side": "left",
-      "target_side": "top"
+      }
     },
     {
       "id": "e-nam-nampt",
@@ -1470,10 +1631,26 @@
       "kind": "activation",
       "color": "#475569",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "right",
+      "vertices": [
+        {
+          "x": 704,
+          "y": 1122
+        },
+        {
+          "x": 176,
+          "y": 1122
+        },
+        {
+          "x": 176,
+          "y": 1212
+        }
+      ],
       "evidence": {
         "note": "Mitochondrial NAD+ fuels SIRT3 to strip spontaneous acetyl marks from matrix enzymes."
-      },
-      "source_side": "bottom"
+      }
     },
     {
       "id": "e-nad-sirt5",
@@ -1482,10 +1659,26 @@
       "kind": "activation",
       "color": "#475569",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "right",
+      "vertices": [
+        {
+          "x": 728,
+          "y": 1152
+        },
+        {
+          "x": 192,
+          "y": 1152
+        },
+        {
+          "x": 192,
+          "y": 1456
+        }
+      ],
       "evidence": {
         "note": "Mitochondrial NAD+ fuels SIRT5 to remove negatively charged succinyl marks."
-      },
-      "source_side": "bottom"
+      }
     },
     {
       "id": "e-nad-sirt4",
@@ -1494,10 +1687,26 @@
       "kind": "activation",
       "color": "#475569",
       "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "left",
+      "vertices": [
+        {
+          "x": 780,
+          "y": 1178
+        },
+        {
+          "x": 1142,
+          "y": 1178
+        },
+        {
+          "x": 1142,
+          "y": 1444
+        }
+      ],
       "evidence": {
         "note": "Mitochondrial NAD+ fuels SIRT4 to cleave lipoyl cofactors from DLAT."
-      },
-      "source_side": "bottom"
+      }
     },
     {
       "id": "e-sirt1-stk11",
@@ -1673,6 +1882,214 @@
       ],
       "evidence": {
         "note": "Cytosolic translation of SIRT4 mRNA produces the SIRT4 enzyme, which carries a mitochondrial targeting sequence for import into the matrix."
+      }
+    },
+    {
+      "id": "e-foxo3-stress",
+      "from": "gene-foxo3",
+      "to": "mol-stress-defense",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 46,
+          "y": 274
+        }
+      ],
+      "evidence": {
+        "note": "Deacetylated FOXO3 induces antioxidant defense and cell-cycle arrest genes."
+      }
+    },
+    {
+      "id": "e-ppargc1a-mito",
+      "from": "gene-ppargc1a",
+      "to": "mol-mito-bio",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 94,
+          "y": 382
+        }
+      ],
+      "evidence": {
+        "note": "Active PPARGC1A drives nuclear transcription of mitochondrial biogenesis and fatty-acid oxidation genes."
+      }
+    },
+    {
+      "id": "e-parp1-repair",
+      "from": "gene-parp1",
+      "to": "mol-dna-repair",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 588,
+          "y": 318
+        }
+      ],
+      "evidence": {
+        "note": "PARP1 synthesizes poly-ADP-ribose chains at double-strand breaks to recruit repair complexes."
+      }
+    },
+    {
+      "id": "e-hif1a-glyc",
+      "from": "gene-hif1a",
+      "to": "mol-glycolysis",
+      "kind": "activation",
+      "color": "#c25934",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 862,
+          "y": 276
+        }
+      ],
+      "evidence": {
+        "note": "HIF1A drives transcription of glucose transporters and glycolytic enzymes."
+      }
+    },
+    {
+      "id": "e-myc-ribo",
+      "from": "gene-myc",
+      "to": "mol-ribosomes",
+      "kind": "activation",
+      "color": "#c25934",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 1012,
+          "y": 276
+        }
+      ],
+      "evidence": {
+        "note": "MYC drives transcription of ribosomal protein genes to expand translation capacity."
+      }
+    },
+    {
+      "id": "e-g6pd-nadph",
+      "from": "gene-g6pd",
+      "to": "mol-nadph-redox",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 50,
+          "y": 884
+        }
+      ],
+      "evidence": {
+        "note": "Active dimeric G6PD catalyzes the rate-limiting step of cytosolic NADPH production."
+      }
+    },
+    {
+      "id": "e-acadvl-fatox",
+      "from": "gene-acadvl",
+      "to": "mol-fat-ox",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "top",
+      "vertices": [
+        {
+          "x": 322,
+          "y": 1176
+        },
+        {
+          "x": 580,
+          "y": 1176
+        }
+      ],
+      "evidence": {
+        "note": "Deacylated ACADVL initiates mitochondrial beta-oxidation of very long-chain fatty acids."
+      }
+    },
+    {
+      "id": "e-sod2-ros",
+      "from": "gene-sod2",
+      "to": "mol-ros-clear",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "right",
+      "target_side": "left",
+      "vertices": [
+        {
+          "x": 501,
+          "y": 1327
+        }
+      ],
+      "evidence": {
+        "note": "Deacetylated SOD2 converts mitochondrial superoxide radicals into less reactive products."
+      }
+    },
+    {
+      "id": "e-idh2-nadph",
+      "from": "gene-idh2",
+      "to": "mol-mito-nadph",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "bottom",
+      "vertices": [
+        {
+          "x": 324,
+          "y": 1614
+        },
+        {
+          "x": 581,
+          "y": 1614
+        }
+      ],
+      "evidence": {
+        "note": "Desuccinylated IDH2 regenerates mitochondrial matrix NADPH to sustain reduced glutathione."
+      }
+    },
+    {
+      "id": "e-aging-cd38",
+      "from": "mol-aging",
+      "to": "gene-cd38",
+      "kind": "activation",
+      "color": "#c25934",
+      "pattern": "dashed",
+      "manual_route": true,
+      "source_side": "left",
+      "target_side": "right",
+      "vertices": [
+        {
+          "x": 980,
+          "y": 1014
+        }
+      ],
+      "evidence": {
+        "note": "Tissue aging raises CD38 expression and NADase activity, draining cellular NAD+ and circulating NMN."
       }
     }
   ]
