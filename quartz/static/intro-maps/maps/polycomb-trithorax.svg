@@ -47,8 +47,8 @@
     <rect class="im-terr-rect" data-terr-id="comp-terr-prc2" data-chapter="3" x="74" y="584" width="428" height="470" rx="10" fill="#ebe4fc"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-cprc1" data-chapter="4" x="74" y="1094" width="428" height="438" rx="10" fill="#ebe4fc"/>
     <rect class="im-terr-rect" data-terr-id="comp-terr-compass" data-chapter="5" x="818" y="62" width="428" height="484" rx="10" fill="#e3f3ef"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-erasure" data-chapter="6" x="818" y="584" width="428" height="470" rx="10" fill="#e3f3ef"/>
-    <rect class="im-terr-rect" data-terr-id="comp-terr-baf" data-chapter="7" x="818" y="1094" width="428" height="438" rx="10" fill="#e3f3ef"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-erasure" data-chapter="6" x="818" y="584" width="428" height="462" rx="10" fill="#e3f3ef"/>
+    <rect class="im-terr-rect" data-terr-id="comp-terr-baf" data-chapter="7" x="818" y="1106" width="428" height="426" rx="10" fill="#e3f3ef"/>
   </g>
   <g class="im-divider-layer">
 
@@ -224,6 +224,14 @@
       <path class="im-edge-hit" d="M 1102 1350 L 1056 1350 Q 1044 1350 1044 1362 L 1044 1400 Q 1044 1412 1032 1412 L 974 1412" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1102 1350 L 1056 1350 Q 1044 1350 1044 1362 L 1044 1400 Q 1044 1412 1032 1412 L 974 1412" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
     </g>
+    <g class="im-edge" data-from="mol-lineage-tfs" data-to="KDM6A" data-kind="activate" data-tip="Sequence-specific lineage transcription factors recruit KDM6A to targeted Polycomb promoters and enhancers to initiate H3K27me3 erasure.">
+      <path class="im-edge-hit" d="M 1216 1050 L 1216 1016" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1216 1050 L 1216 1016" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
+    <g class="im-edge" data-from="mol-lineage-tfs" data-to="ARID1A" data-kind="activate" data-tip="Lineage transcription factors recruit the canonical BAF complex via ARID1A-containing assemblies to open target chromatin.">
+      <path class="im-edge-hit" d="M 1168 1100 L 1168 1224" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 1168 1100 L 1168 1224" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
+    </g>
     <g class="im-edge" data-from="ARID1A" data-to="SMARCA4" data-kind="activate" data-tip="ARID1A connects SMARCA4 to SMARCB1 across the nucleosome.">
       <path class="im-edge-hit" d="M 1102 1270 L 1056 1270 Q 1044 1270 1044 1258 L 1044 1222 Q 1044 1210 1032 1210 L 974 1210" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1102 1270 L 1056 1270 Q 1044 1270 1044 1258 L 1044 1222 Q 1044 1210 1032 1210 L 974 1210" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-0f766e)"/>
@@ -238,10 +246,14 @@
     <text data-terr-id="comp-terr-cprc1" data-chapter="4" x="86" y="1115" class="im-terr-label" fill="#5b21b6" text-anchor="start">Canonical PRC1</text>
     <text data-terr-id="comp-terr-compass" data-chapter="5" x="830" y="83" class="im-terr-label" fill="#0f5e59" text-anchor="start">COMPASS</text>
     <text data-terr-id="comp-terr-erasure" data-chapter="6" x="830" y="605" class="im-terr-label" fill="#0f5e59" text-anchor="start">Mark clearing</text>
-    <text data-terr-id="comp-terr-baf" data-chapter="7" x="1234" y="1115" class="im-terr-label" fill="#0f5e59" text-anchor="end">BAF complex</text>
+    <text data-terr-id="comp-terr-baf" data-chapter="7" data-label-override="true" x="1032" y="1127" class="im-terr-label" fill="#0f5e59" text-anchor="middle">BAF complex</text>
 
   </g>
   <g class="im-node-layer">
+    <g class="im-node" data-id="mol-lineage-tfs" data-kind="concept" data-label="Lineage TFs" data-chapter="6" data-tip="Sequence-specific developmental and lineage transcription factors that bind enhancers and recruit KDM6A and the BAF complex to unlock silent Polycomb genes.">
+      <rect x="1092.0" y="1056.0" width="152" height="38" rx="19.0" fill="#d1fae5"/>
+      <text x="1168.0" y="1081.8" class="im-concept-label" fill="#0f5e59">Lineage TFs</text>
+    </g>
     <g class="im-node" data-id="mol-cpg" data-kind="concept" data-label="CpG island" data-chapter="2" data-tip="Unmethylated CpG-rich promoter DNA shared by both silent and active developmental genes.">
       <rect x="586.0" y="163.0" width="148" height="38" rx="19.0" fill="#fef3c7"/>
       <text x="660.0" y="188.8" class="im-concept-label" fill="#8a4b0f">CpG island</text>

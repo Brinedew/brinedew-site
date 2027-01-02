@@ -126,7 +126,7 @@
       "x": 818,
       "y": 584,
       "width": 428,
-      "height": 470,
+      "height": 462,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
       "label_align": "left",
@@ -139,13 +139,26 @@
       "label": "BAF complex",
       "step": 7,
       "x": 818,
-      "y": 1094,
+      "y": 1106,
       "width": 428,
-      "height": 438,
+      "height": 426,
       "color": "#0f5e59",
       "fill": "#e3f3ef",
-      "label_align": "left",
-      "label_override": false
+      "label_align": "center",
+      "label_override": true
+    },
+    {
+      "id": "mol-lineage-tfs",
+      "type": "molecule",
+      "label": "Lineage TFs",
+      "x": 1092,
+      "y": 1056,
+      "width": 152,
+      "height": 38,
+      "step": 6,
+      "color": "#0f5e59",
+      "fill": "#d1fae5",
+      "note": "Sequence-specific developmental and lineage transcription factors that bind enhancers and recruit KDM6A and the BAF complex to unlock silent Polycomb genes."
     },
     {
       "id": "mol-cpg",
@@ -1268,6 +1281,36 @@
       ],
       "evidence": {
         "note": "ARID1A scaffolds SMARCB1 into the rigid canonical BAF remodeling core."
+      }
+    },
+    {
+      "id": "e-lineagetfs-kdm6a",
+      "from": "mol-lineage-tfs",
+      "to": "gene-kdm6a",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "top",
+      "target_side": "bottom",
+      "vertices": [{ "x": 1216, "y": 1044 }],
+      "evidence": {
+        "note": "Sequence-specific lineage transcription factors recruit KDM6A to targeted Polycomb promoters and enhancers to initiate H3K27me3 erasure."
+      }
+    },
+    {
+      "id": "e-lineagetfs-arid1a",
+      "from": "mol-lineage-tfs",
+      "to": "gene-arid1a",
+      "kind": "activation",
+      "color": "#0f766e",
+      "pattern": "solid",
+      "manual_route": true,
+      "source_side": "bottom",
+      "target_side": "top",
+      "vertices": [{ "x": 1168, "y": 1160 }],
+      "evidence": {
+        "note": "Lineage transcription factors recruit the canonical BAF complex via ARID1A-containing assemblies to open target chromatin."
       }
     },
     {
