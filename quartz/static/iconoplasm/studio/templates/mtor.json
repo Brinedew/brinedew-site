@@ -2349,7 +2349,7 @@
       "label": "",
       "color": "#26507d",
       "width": 1.8,
-      "pattern": "dashed",
+      "pattern": "",
       "routing": "",
       "source_side": "bottom",
       "target_side": "top",

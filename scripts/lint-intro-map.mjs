@@ -857,13 +857,29 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     )
   }
 
-  // Check consistent solid (direct physical/PTM/binding) vs dashed (transcriptional/indirect) style
+  // Check consistent solid (direct step) vs dashed (skipped intermediate step) line style.
+  // Explicit TF -> [X genes] and [X genes] -> protein links are direct steps (keep SOLID);
+  // TF -> protein shortcuts skipping the gene/mRNA step, or indirect feedback, use DASHED.
+  const GENE_PILL_RE = /\bgenes?\b|\benhancer\b/i
+  const isGenePill = (n) => n && n.kind !== "gene" && GENE_PILL_RE.test(n.label || n.id || "")
   const TX_EDGE_RE =
     /\b(?:transcribes?|transcribing|drives?\s+(?:canonical\s+\w+\s+)?transcription|induces?\s+(?:transcription|expression)|produces?\s+(?:the\s+)?\w+.*\btranscription|binds?\s+.*\benhancers?\s+to\s+activate\s+transcription|switches?\s+.*\bto\s+active\s+transcription)\b/i
   for (const e of edges) {
-    if (!e.dashed && e.kind === "activate" && TX_EDGE_RE.test(e.tip || "")) {
+    const fn = nodeById.get(e.from)
+    const tn = nodeById.get(e.to)
+    const explicitGeneStep = isGenePill(fn) || isGenePill(tn)
+    if (e.dashed && explicitGeneStep) {
       warnings.push(
-        `Edge ${e.id} describes transcription/expression but is drawn solid — use pattern="dashed" for transcriptional or multi-step indirect routes`,
+        `Edge ${e.id} touches an explicit gene/enhancer pill but is drawn dashed — keep direct TF->gene-pill and gene-pill->protein steps solid`,
+      )
+    } else if (
+      !e.dashed &&
+      !explicitGeneStep &&
+      e.kind === "activate" &&
+      TX_EDGE_RE.test(e.tip || "")
+    ) {
+      warnings.push(
+        `Edge ${e.id} skips the gene/mRNA step (transcription described directly onto a protein/outcome) but is drawn solid — use pattern="dashed"`,
       )
     }
   }

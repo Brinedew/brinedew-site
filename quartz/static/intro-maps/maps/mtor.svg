@@ -58,10 +58,6 @@
       <path class="im-edge-hit" d="M 194.7 1282 L 194.7 1322.2 L 194.7 1337.7 Q 194.7 1352 209 1352 L 1041.6 1352 Q 1055.2 1352 1055.2 1338.4 L 1055.2 1323.7 L 1055.2 1282" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 194.7 1282 L 194.7 1322.2 L 194.7 1337.7 Q 194.7 1352 209 1352 L 1041.6 1352 Q 1055.2 1352 1055.2 1338.4 L 1055.2 1323.7 L 1055.2 1282" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
     </g>
-    <g class="im-edge" data-from="TFEB" data-to="molecule-lysosome_genes" data-kind="activate" data-tip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery.">
-      <path class="im-edge-hit" d="M 970.5 802 L 970.5 948" fill="none" stroke="transparent" stroke-width="18"/>
-      <path class="im-edge-path" d="M 970.5 802 L 970.5 948" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-26507d)"/>
-    </g>
     <g class="im-edge" data-from="E2F1" data-to="molecule-dna_replication" data-kind="activate" data-tip="Free E2F1 transcribes S-phase polymerases and nucleotide enzymes, committing the cell to genome copying.">
       <path class="im-edge-hit" d="M 350 1256.5 L 239 1256.5" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 350 1256.5 L 239 1256.5" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" stroke-dasharray="5 4" marker-end="url(#im-arr-b4651e)"/>
@@ -158,6 +154,10 @@
     <g class="im-edge" data-from="ULK1" data-to="molecule-autophagy" data-kind="activate" data-tip="Active ULK1 nucleates autophagosomes to engulf defective mitochondria and protein aggregates.">
       <path class="im-edge-hit" d="M 1085.5 802 L 1085.5 835" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 1085.5 802 L 1085.5 835" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
+    </g>
+    <g class="im-edge" data-from="TFEB" data-to="molecule-lysosome_genes" data-kind="activate" data-tip="Dephosphorylated TFEB enters the nucleus to transcribe fresh lysosomal hydrolases and clearance machinery.">
+      <path class="im-edge-hit" d="M 970.5 802 L 970.5 948" fill="none" stroke="transparent" stroke-width="18"/>
+      <path class="im-edge-path" d="M 970.5 802 L 970.5 948" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
     <g class="im-edge" data-from="molecule-g1_biomass" data-to="CDK4" data-kind="activate" data-tip="Accumulated D-type cyclins and G1 mass assemble and activate nuclear CDK4 complexes.">
       <path class="im-edge-hit" d="M 223 1046.5 L 350 1046.5" fill="none" stroke="transparent" stroke-width="18"/>
