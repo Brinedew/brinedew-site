@@ -698,43 +698,64 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     }
   }
 
-  // Parse macro faction columns from the background layer for detour / enemy-space checks.
+  // Parse macro faction columns from the background layer for detour / enemy-space
+  // and polarity checks (using macro columns rather than sub-territory wash tints so
+  // nested washes like Vesicle polarity inside RESTRAINT & NEPHRON stay in one faction).
   const bgLayer = (raw.match(/<g class="im-bg-layer">([\s\S]*?)<\/g>/i) || [])[1] || ""
+  const colLabelBoxes = labelBoxes.filter((lb) => lb.cls.includes("im-col-label"))
+  const SHARED_COL_RE = /\b(?:shared|supply|neutral|bridge|hub|cofactor)\b/i
   const macroCols = [
     ...bgLayer.matchAll(
       /<rect\b[^>]*x="([-\d.]+)"[^>]*y="([-\d.]+)"[^>]*width="([-\d.]+)"[^>]*height="([-\d.]+)"/gi,
     ),
-  ].map((m, idx) => ({
-    idx,
-    x: Number(m[1]),
-    y: Number(m[2]),
-    w: Number(m[3]),
-    h: Number(m[4]),
-  }))
+  ].map((m, idx) => {
+    const x = Number(m[1])
+    const y = Number(m[2])
+    const w = Number(m[3])
+    const h = Number(m[4])
+    const lbl = colLabelBoxes.find((lb) => {
+      const cx = lb.x + lb.w / 2
+      return cx >= x && cx <= x + w
+    })
+    const labelText = lbl?.text || ""
+    return { idx, x, y, w, h, label: labelText, isShared: SHARED_COL_RE.test(labelText) }
+  })
   const colOfPoint = (px, py) =>
     macroCols.findIndex((c) => px >= c.x && px <= c.x + c.w && py >= c.y && py <= c.y + c.h)
 
   // Check semantic faction misfit:
   //   1. Legacy check: driven exclusively from another faction and only inhibits its own.
-  //   2. Polarity check: same-faction gene activations and cross-faction gene inhibitions
-  //      support a node's column assignment; cross-faction activations and same-faction
-  //      inhibitions contradict it (catches cases like PARP1 sitting in red DAMAGE ARREST
-  //      with SIRT6 activating it and CCAR2 inhibiting it).
+  //   2. Polarity check (macro-column level, skipping shared/neutral center columns):
+  //      same-faction gene activations and cross-faction gene inhibitions support a
+  //      node's column assignment; cross-faction activations and same-faction inhibitions
+  //      contradict it (catches cases like PARP1 sitting in DAMAGE ARREST or EIF4EBP1
+  //      sitting in PROLIFERATION DRIVE).
   for (const n of nodes) {
-    if (n.kind !== "gene" || !n.tone) continue
+    if (n.kind !== "gene") continue
+    const nColIdx = colOfPoint(n.x + n.w / 2, n.y + n.h / 2)
+    const nCol = nColIdx >= 0 ? macroCols[nColIdx] : null
+    if (!nCol || nCol.isShared) continue
     const inc = edges.filter((e) => e.to === n.id)
     const out = edges.filter((e) => e.from === n.id)
-    const inFromSame = inc.filter((e) => nodeById.get(e.from)?.tone === n.tone)
-    const inFromOther = inc.filter((e) => {
-      const ft = nodeById.get(e.from)?.tone
-      return ft && ft !== n.tone
+    const inFromSame = inc.filter((e) => {
+      const fn = nodeById.get(e.from)
+      return fn && colOfPoint(fn.x + fn.w / 2, fn.y + fn.h / 2) === nColIdx
     })
-    const outSame = out.filter((e) => nodeById.get(e.to)?.tone === n.tone)
+    const inFromOther = inc.filter((e) => {
+      const fn = nodeById.get(e.from)
+      if (!fn || fn.kind !== "gene") return false
+      const fi = colOfPoint(fn.x + fn.w / 2, fn.y + fn.h / 2)
+      return fi >= 0 && fi !== nColIdx && !macroCols[fi].isShared
+    })
+    const outSame = out.filter((e) => {
+      const tn = nodeById.get(e.to)
+      return tn && tn.kind === "gene" && colOfPoint(tn.x + tn.w / 2, tn.y + tn.h / 2) === nColIdx
+    })
     if (inFromOther.length > 0 && inFromSame.length === 0 && outSame.length > 0) {
       const allOutSameInhib = outSame.every((e) => e.kind === "inhibit")
       if (allOutSameInhib) {
         warnings.push(
-          `Gene ${n.id} sits in faction ${n.tone} but is driven from another faction and only inhibits its own`,
+          `Gene ${n.id} sits in faction "${nCol.label}" but is driven from another faction and only inhibits its own`,
         )
       }
     }
@@ -744,8 +765,10 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
     for (const e of [...inc, ...out]) {
       const otherId = e.from === n.id ? e.to : e.from
       const other = nodeById.get(otherId)
-      if (!other || other.kind !== "gene" || !other.tone) continue
-      const sameFaction = other.tone === n.tone
+      if (!other || other.kind !== "gene") continue
+      const oi = colOfPoint(other.x + other.w / 2, other.y + other.h / 2)
+      if (oi < 0 || macroCols[oi].isShared) continue
+      const sameFaction = oi === nColIdx
       const isInhib = e.kind === "inhibit"
       if ((sameFaction && !isInhib) || (!sameFaction && isInhib)) support++
       else {
@@ -753,13 +776,34 @@ export function lintIntroMap({ mapId, mapsDir = MAPS_DIR, wikiPath = null } = {}
         contraLabels.push(`${e.from}${isInhib ? "-|" : "->"}${e.to}`)
       }
     }
-    if (contra >= 2 && support === 0) {
+    // Induced negative-feedback self-brakes (e.g., SMAD6 induced by same-column
+    // Pattern genes and solely inhibiting same-column partners) are real biology,
+    // not misplaced opposing-faction genes. Keep them advisory (WARN), not ERROR.
+    const inducedSameColIn = inc.some((e) => {
+      if (e.kind === "inhibit") return false
+      const fn = nodeById.get(e.from)
+      if (!fn || fn.kind === "gene") return false
+      return colOfPoint(fn.x + fn.w / 2, fn.y + fn.h / 2) === nColIdx
+    })
+    const allContraAreOutgoingSameInhib =
+      contra > 0 &&
+      [...inc, ...out].every((e) => {
+        const otherId = e.from === n.id ? e.to : e.from
+        const other = nodeById.get(otherId)
+        if (!other || other.kind !== "gene") return true
+        const oi = colOfPoint(other.x + other.w / 2, other.y + other.h / 2)
+        if (oi < 0 || macroCols[oi].isShared) return true
+        const isContra = (oi === nColIdx) === (e.kind === "inhibit")
+        return !isContra || (e.from === n.id && e.kind === "inhibit" && oi === nColIdx)
+      })
+    const isInducedSelfBrake = inducedSameColIn && allContraAreOutgoingSameInhib
+    if (contra >= 2 && support === 0 && !isInducedSelfBrake) {
       errors.push(
-        `Gene ${n.id} sits in the wrong faction (${n.tone}): ${contra} contradicting gene edge(s) and 0 supporting (${contraLabels.join(", ")})`,
+        `Gene ${n.id} sits in the wrong faction ("${nCol.label}"): ${contra} contradicting gene edge(s) and 0 supporting (${contraLabels.join(", ")})`,
       )
     } else if (contra > support) {
       warnings.push(
-        `Gene ${n.id} faction ${n.tone} looks inverted (${contra} contradicting vs ${support} supporting: ${contraLabels.join(", ")})`,
+        `Gene ${n.id} faction "${nCol.label}" looks inverted (${contra} contradicting vs ${support} supporting${isInducedSelfBrake ? "; induced negative-feedback brake" : ""}: ${contraLabels.join(", ")})`,
       )
     }
   }

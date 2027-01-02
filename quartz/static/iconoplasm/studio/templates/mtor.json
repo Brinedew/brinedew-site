@@ -134,7 +134,7 @@
       "label": "Biomass arm",
       "x": 28,
       "y": 618,
-      "width": 576,
+      "width": 398,
       "height": 274,
       "color": "#8a4b0f",
       "fill": "#f8ecd7",
@@ -146,9 +146,9 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Cell death",
-      "x": 708,
+      "x": 824,
       "y": 618,
-      "width": 140,
+      "width": 114,
       "height": 274,
       "color": "#1e4976",
       "fill": "#e4eefb",
@@ -585,7 +585,7 @@
       "type": "gene",
       "symbol": "EIF4EBP1",
       "label": "EIF4EBP1",
-      "x": 442,
+      "x": 710,
       "y": 660,
       "width": 102,
       "height": 136,
@@ -610,7 +610,7 @@
       "type": "gene",
       "symbol": "BAD",
       "label": "BAD",
-      "x": 718,
+      "x": 830,
       "y": 660,
       "width": 102,
       "height": 136,
@@ -635,7 +635,7 @@
       "type": "gene",
       "symbol": "TFEB",
       "label": "TFEB",
-      "x": 880,
+      "x": 952,
       "y": 660,
       "width": 102,
       "height": 136,
@@ -660,8 +660,8 @@
       "type": "gene",
       "symbol": "ULK1",
       "label": "ULK1",
-      "x": 1044,
-      "y": 650,
+      "x": 1068,
+      "y": 660,
       "width": 102,
       "height": 136,
       "step": 4,
@@ -894,9 +894,9 @@
       "id": "molecule-apoptosis",
       "type": "molecule",
       "label": "Apoptosis",
-      "x": 709,
+      "x": 826,
       "y": 841,
-      "width": 120,
+      "width": 110,
       "height": 38,
       "font_size": 19.5,
       "color": "#1e4976",
@@ -909,9 +909,9 @@
       "id": "molecule-autophagy",
       "type": "molecule",
       "label": "Autophagy",
-      "x": 1033,
+      "x": 1056,
       "y": 841,
-      "width": 124,
+      "width": 118,
       "height": 38,
       "font_size": 19.5,
       "color": "#1e4976",
@@ -1000,14 +1000,29 @@
       "type": "compartment",
       "shape": "faction",
       "label": "Recycling",
-      "x": 862,
+      "x": 946,
       "y": 618,
-      "width": 310,
+      "width": 230,
+      "height": 274,
+      "color": "#1e4976",
+      "fill": "#e4eefb",
+      "label_align": "center",
+      "label_override": true
+    },
+    {
+      "id": "comp-terr-eif4ebp1",
+      "type": "compartment",
+      "shape": "faction",
+      "label": "Cap brake",
+      "x": 706,
+      "y": 618,
+      "width": 110,
       "height": 274,
       "color": "#1e4976",
       "fill": "#e4eefb",
       "label_align": "left",
-      "label_override": true
+      "label_override": true,
+      "step": 4
     }
   ],
   "edges": [
@@ -1645,7 +1660,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "right",
-      "target_side": "left",
+      "target_side": "top",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -1659,8 +1674,8 @@
         "dy": 104
       },
       "target_anchor": {
-        "dx": -6,
-        "dy": 10
+        "dx": 96,
+        "dy": -6
       },
       "vertices": [
         {
@@ -1669,7 +1684,11 @@
         },
         {
           "x": 668,
-          "y": 670
+          "y": 612
+        },
+        {
+          "x": 926,
+          "y": 612
         }
       ],
       "evidence": {
@@ -2086,7 +2105,7 @@
       "pattern": "",
       "routing": "",
       "source_side": "bottom",
-      "target_side": "top",
+      "target_side": "left",
       "jumps": "none",
       "head_size": 8,
       "opacity": 1,
@@ -2094,23 +2113,27 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 96.9,
         "dy": 142
       },
       "target_anchor": {
-        "dx": 8.2,
-        "dy": -6
+        "dx": -6,
+        "dy": 16
       },
       "vertices": [
         {
-          "x": 292.9,
-          "y": 613
+          "x": 292,
+          "y": 606
         },
         {
-          "x": 450.2,
-          "y": 613
+          "x": 630,
+          "y": 606
+        },
+        {
+          "x": 630,
+          "y": 676
         }
       ],
       "evidence": {
@@ -2125,7 +2148,7 @@
       "to": "gene-eif4e",
       "kind": "inhibition",
       "label": "",
-      "color": "#b4651e",
+      "color": "#26507d",
       "width": 1.8,
       "pattern": "",
       "routing": "",
@@ -2138,7 +2161,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 68
@@ -2147,7 +2170,12 @@
         "dx": 108,
         "dy": 68
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 396,
+          "y": 716
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Unphosphorylated EIF4EBP1 binds and clamps EIF4E shut to restrain proliferative and SASP translation."
@@ -2185,14 +2213,14 @@
       "vertices": [
         {
           "x": 320,
-          "y": 538
+          "y": 528
         },
         {
           "x": 320,
           "y": 598
         },
         {
-          "x": 914,
+          "x": 1003,
           "y": 598
         }
       ],
@@ -2233,14 +2261,14 @@
       "vertices": [
         {
           "x": 334,
-          "y": 518
+          "y": 508
         },
         {
           "x": 334,
           "y": 590
         },
         {
-          "x": 1066,
+          "x": 1106,
           "y": 590
         }
       ],
