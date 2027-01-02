@@ -47,7 +47,7 @@
       "id": "comp-terr-1",
       "type": "compartment",
       "shape": "faction",
-      "label": "Cytoplasmic lock",
+      "label": "Cytosolic inhibition",
       "x": 28,
       "y": 54,
       "width": 474,
@@ -61,7 +61,7 @@
       "id": "comp-terr-2",
       "type": "compartment",
       "shape": "faction",
-      "label": "Centrosome fuse",
+      "label": "Mitotic priming",
       "x": 544,
       "y": 54,
       "width": 488,
@@ -75,7 +75,7 @@
       "id": "comp-terr-3",
       "type": "compartment",
       "shape": "faction",
-      "label": "Nuclear lock",
+      "label": "Nuclear inhibition",
       "x": 28,
       "y": 330,
       "width": 474,
@@ -89,7 +89,7 @@
       "id": "comp-terr-4",
       "type": "compartment",
       "shape": "faction",
-      "label": "Entry primers",
+      "label": "CDK1 activators",
       "step": 3,
       "x": 544,
       "y": 330,
@@ -1058,7 +1058,7 @@
       ],
       "evidence": {
         "reference": "",
-        "note": "PPP2CA strips CDK1 phosphates off WEE1, keeping the nuclear lock active against small CDK1 fluctuations."
+        "note": "PPP2CA strips CDK1 phosphates off WEE1, keeping nuclear inhibition active against small CDK1 fluctuations."
       }
     },
     {
@@ -1390,7 +1390,7 @@
       ],
       "evidence": {
         "reference": "",
-        "note": "PLK1 phosphorylates CDK1-primed WEE1 to create a degradation tag that clears the nuclear lock."
+        "note": "PLK1 phosphorylates CDK1-primed WEE1 to create a degradation tag that clears nuclear inhibition."
       }
     },
     {

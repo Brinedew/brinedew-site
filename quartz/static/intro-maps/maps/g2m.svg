@@ -88,7 +88,7 @@
       <path class="im-edge-hit" d="M 738 814 L 738 1015" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 738 814 L 738 1015" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-    <g class="im-edge" data-from="PPP2CA" data-to="WEE1" data-kind="activate" data-tip="PPP2CA strips CDK1 phosphates off WEE1, keeping the nuclear lock active against small CDK1 fluctuations.">
+    <g class="im-edge" data-from="PPP2CA" data-to="WEE1" data-kind="activate" data-tip="PPP2CA strips CDK1 phosphates off WEE1, keeping nuclear inhibition active against small CDK1 fluctuations.">
       <path class="im-edge-hit" d="M 275 210.8 L 285.2 210.8 Q 315.2 210.8 331.9 235.7 L 367.7 289.4 Q 384.4 314.3 384.4 344.3 L 384.4 356" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 275 210.8 L 285.2 210.8 Q 315.2 210.8 331.9 235.7 L 367.7 289.4 Q 384.4 314.3 384.4 344.3 L 384.4 356" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-26507d)"/>
     </g>
@@ -116,7 +116,7 @@
       <path class="im-edge-hit" d="M 833.8 228 L 833.8 356" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 833.8 228 L 833.8 356" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-b4651e)"/>
     </g>
-    <g class="im-edge" data-from="PLK1" data-to="WEE1" data-kind="inhibit" data-tip="PLK1 phosphorylates CDK1-primed WEE1 to create a degradation tag that clears the nuclear lock.">
+    <g class="im-edge" data-from="PLK1" data-to="WEE1" data-kind="inhibit" data-tip="PLK1 phosphorylates CDK1-primed WEE1 to create a degradation tag that clears nuclear inhibition.">
       <path class="im-edge-hit" d="M 739.3 228 L 739.3 238.2 Q 739.3 268.2 709.9 274 L 496 315.9 Q 472.6 320.5 472.6 344.3 L 472.6 356" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 693.4 277.2 L 679.6 279.9" stroke="#fdf8f0" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 739.3 228 L 739.3 238.2 Q 739.3 268.2 709.9 274 L 496 315.9 Q 472.6 320.5 472.6 344.3 L 472.6 356" fill="none" stroke="#b4651e" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-b4651e)"/>
@@ -184,10 +184,10 @@
   <g class="im-label-layer">
     <text x="265" y="40" class="im-col-label" fill="#235387" text-anchor="middle">HOLD IN G2</text>
     <text x="788" y="40" class="im-col-label" fill="#a85a14" text-anchor="middle">COMMIT TO MITOSIS</text>
-    <text data-terr-id="comp-terr-1" data-chapter="2" x="40" y="75" class="im-terr-label" fill="#1e4976" text-anchor="start">Cytoplasmic lock</text>
-    <text data-terr-id="comp-terr-2" data-chapter="4" x="556" y="75" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Centrosome fuse</text>
-    <text data-terr-id="comp-terr-3" data-chapter="2" x="40" y="351" class="im-terr-label" fill="#1e4976" text-anchor="start">Nuclear lock</text>
-    <text data-terr-id="comp-terr-4" data-chapter="3" data-label-override="true" x="556" y="351" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Entry primers</text>
+    <text data-terr-id="comp-terr-1" data-chapter="2" x="40" y="75" class="im-terr-label" fill="#1e4976" text-anchor="start">Cytosolic inhibition</text>
+    <text data-terr-id="comp-terr-2" data-chapter="4" x="556" y="75" class="im-terr-label" fill="#8a4b0f" text-anchor="start">Mitotic priming</text>
+    <text data-terr-id="comp-terr-3" data-chapter="2" x="40" y="351" class="im-terr-label" fill="#1e4976" text-anchor="start">Nuclear inhibition</text>
+    <text data-terr-id="comp-terr-4" data-chapter="3" data-label-override="true" x="556" y="351" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">CDK1 activators</text>
     <text data-terr-id="comp-terr-5" data-chapter="5" x="40" y="593" class="im-terr-label" fill="#1e4976" text-anchor="start">Fast DNA checkpoint</text>
     <text data-terr-id="comp-terr-6" data-chapter="2" data-label-override="true" x="1020" y="593" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Mitotic switch</text>
     <text data-terr-id="comp-terr-7" data-chapter="5" x="40" y="889" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Sustained arrest</text>

@@ -288,7 +288,7 @@
     <text data-terr-id="comp-terr-nuc-ana" data-chapter="2" x="846" y="83" class="im-terr-label" fill="#9a3412" text-anchor="start">Growth targets</text>
     <text data-terr-id="comp-terr-nuc-dmg" data-chapter="7" x="1184" y="83" class="im-terr-label" fill="#881337" text-anchor="start">Damage switch</text>
     <text data-terr-id="comp-terr-cyto-cat" data-chapter="4" data-label-override="true" x="642" y="689" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Cytosolic redox</text>
-    <text data-terr-id="comp-terr-cyto-ana" data-chapter="9" x="846" y="689" class="im-terr-label" fill="#9a3412" text-anchor="start">Growth hub</text>
+    <text data-terr-id="comp-terr-cyto-ana" data-chapter="9" x="846" y="689" class="im-terr-label" fill="#9a3412" text-anchor="start">Growth signaling</text>
     <text data-terr-id="comp-terr-mito-cat" data-chapter="5" x="36" y="1187" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Matrix repair</text>
     <text x="28" y="619" class="im-comp-label" text-anchor="start">NUCLEUS</text>
     <text x="28" y="652" class="im-comp-label" text-anchor="start">CYTOSOL</text>

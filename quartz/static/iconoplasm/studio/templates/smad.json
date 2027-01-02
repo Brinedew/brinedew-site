@@ -103,7 +103,7 @@
       "id": "comp-terr-7",
       "type": "compartment",
       "shape": "faction",
-      "label": "Receptor brake",
+      "label": "Receptor inhibition",
       "x": 384,
       "y": 328,
       "width": 312,

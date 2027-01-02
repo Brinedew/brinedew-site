@@ -297,11 +297,11 @@
     <text data-terr-id="comp-terr-0" data-chapter="7" data-label-override="true" x="918" y="47" class="im-terr-label" fill="#8a4b0f" text-anchor="middle">Secretion (ER &amp; Golgi)</text>
     <text data-terr-id="comp-terr-4" data-chapter="4" data-label-override="true" x="36" y="329" class="im-terr-label" fill="#9a3412" text-anchor="start">Antagonists</text>
     <text data-terr-id="comp-terr-6" data-chapter="2" data-label-override="true" x="36" y="879" class="im-terr-label" fill="#9a3412" text-anchor="start">Destruction complex</text>
-    <text data-terr-id="comp-terr-7" data-chapter="5" data-label-override="true" x="36" y="1423" class="im-terr-label" fill="#9a3412" text-anchor="start">Feedback &amp; lock</text>
+    <text data-terr-id="comp-terr-7" data-chapter="5" data-label-override="true" x="36" y="1423" class="im-terr-label" fill="#9a3412" text-anchor="start">Repression &amp; feedback</text>
     <text data-terr-id="comp-terr-8" data-chapter="4" data-label-override="true" x="530" y="329" class="im-terr-label" fill="#8a4b0f" text-anchor="middle">Niche</text>
     <text data-terr-id="comp-terr-9" data-chapter="3" data-label-override="true" x="892" y="577" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Co-receptor</text>
-    <text data-terr-id="comp-terr-11" data-chapter="5" data-label-override="true" x="892" y="1403" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Nuclear switch</text>
-    <text data-terr-id="comp-terr-12" data-chapter="3" data-label-override="true" x="994" y="577" class="im-terr-label" fill="#334155" stroke="#ebeff4" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">Shared hub</text>
+    <text data-terr-id="comp-terr-11" data-chapter="5" data-label-override="true" x="892" y="1403" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Transcription</text>
+    <text data-terr-id="comp-terr-12" data-chapter="3" data-label-override="true" x="994" y="577" class="im-terr-label" fill="#334155" stroke="#ebeff4" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">Shared relay</text>
     <text x="28" y="58" class="im-comp-label" text-anchor="start">SENDING CELL</text>
     <text x="28" y="243" class="im-comp-label" text-anchor="start">SENDING CELL</text>
     <text x="28" y="276" class="im-comp-label" text-anchor="start">EXTRACELLULAR</text>

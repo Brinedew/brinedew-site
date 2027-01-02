@@ -235,7 +235,7 @@
     <text data-terr-id="comp-terr-4" data-chapter="6" x="36" y="83" class="im-terr-label" fill="#0f5e59" text-anchor="start">Arrest signal</text>
     <text data-terr-id="comp-terr-5" data-chapter="6" x="774" y="83" class="im-terr-label" fill="#1e4976" text-anchor="start">Pattern signal</text>
     <text data-terr-id="comp-terr-6" data-chapter="2" x="334" y="349" class="im-terr-label" fill="#0f5e59" text-anchor="end">Arrest receptor</text>
-    <text data-terr-id="comp-terr-7" data-chapter="5" x="684" y="349" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Receptor brake</text>
+    <text data-terr-id="comp-terr-7" data-chapter="5" x="684" y="349" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Receptor inhibition</text>
     <text data-terr-id="comp-terr-8" data-chapter="2" x="1044" y="349" class="im-terr-label" fill="#1e4976" text-anchor="end">Pattern receptor</text>
     <text data-terr-id="comp-terr-11" data-chapter="3" x="774" y="789" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Pattern messenger</text>
     <text data-terr-id="comp-terr-13" data-chapter="4" x="396" y="1025" class="im-terr-label" fill="#9a3412" stroke="#fae8e3" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Nuclear reset</text>

@@ -185,11 +185,11 @@
   <g class="im-label-layer">
     <text x="319" y="40" class="im-col-label" fill="#235387" text-anchor="middle">HOLD METAPHASE</text>
     <text x="912" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">SPLIT &amp; EXIT MITOSIS</text>
-    <text data-terr-id="comp-terr-1" data-chapter="5" data-label-override="true" x="38" y="77" class="im-terr-label" fill="#1e4976" text-anchor="start">Kinetochore alarm</text>
-    <text data-terr-id="comp-terr-3" data-chapter="5" data-label-override="true" x="38" y="403" class="im-terr-label" fill="#1e4976" text-anchor="start">Diffusible brake</text>
+    <text data-terr-id="comp-terr-1" data-chapter="5" data-label-override="true" x="38" y="77" class="im-terr-label" fill="#1e4976" text-anchor="start">Kinetochore sensor</text>
+    <text data-terr-id="comp-terr-3" data-chapter="5" data-label-override="true" x="38" y="403" class="im-terr-label" fill="#1e4976" text-anchor="start">APC/C inhibitor</text>
     <text data-terr-id="comp-terr-4" data-chapter="4" data-label-override="true" x="664" y="403" class="im-terr-label" fill="#0f5e59" text-anchor="start">APC/C</text>
-    <text data-terr-id="comp-terr-5" data-chapter="3" data-label-override="true" x="38" y="677" class="im-terr-label" fill="#1e4976" text-anchor="start">Metaphase clamps</text>
-    <text data-terr-id="comp-terr-6" data-chapter="2" data-label-override="true" x="664" y="677" class="im-terr-label" fill="#0f5e59" text-anchor="start">Scissors &amp; reset</text>
+    <text data-terr-id="comp-terr-5" data-chapter="3" data-label-override="true" x="38" y="677" class="im-terr-label" fill="#1e4976" stroke="#e4eefb" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Anaphase inhibitors</text>
+    <text data-terr-id="comp-terr-6" data-chapter="2" data-label-override="true" x="664" y="677" class="im-terr-label" fill="#0f5e59" text-anchor="start">Cleavage &amp; exit</text>
     <text data-terr-id="comp-terr-7" data-chapter="2" data-label-override="true" x="38" y="957" class="im-terr-label" fill="#1e4976" text-anchor="start">Cohesin</text>
 
   </g>

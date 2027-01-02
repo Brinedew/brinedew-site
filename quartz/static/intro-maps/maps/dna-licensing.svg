@@ -200,10 +200,10 @@
     <text data-label-override="true" x="1016" y="340" class="im-col-label" fill="#a85a14" stroke="#fdf8f0" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">FIRING &amp; LOCKOUT · S–M</text>
     <text data-label-override="true" x="1016" y="892" class="im-col-label" fill="#15803d" text-anchor="end">MITOTIC RESET</text>
     <text data-label-override="true" x="1016" y="1166" class="im-col-label" fill="#b8432b" text-anchor="end">SPINDLE BRAKE · M</text>
-    <text data-terr-id="comp-terr-7" data-chapter="2" x="406" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">Ring loader</text>
-    <text data-terr-id="comp-terr-9" data-chapter="3" data-label-override="true" x="564" y="371" class="im-terr-label" fill="#8a4b0f" text-anchor="end">S-phase engine</text>
+    <text data-terr-id="comp-terr-7" data-chapter="2" x="406" y="71" class="im-terr-label" fill="#1e4976" text-anchor="start">Helicase loading</text>
+    <text data-terr-id="comp-terr-9" data-chapter="3" data-label-override="true" x="564" y="371" class="im-terr-label" fill="#8a4b0f" text-anchor="end">S-phase entry</text>
     <text data-terr-id="comp-terr-11" data-chapter="4" data-label-override="true" x="564" y="625" class="im-terr-label" fill="#8a4b0f" text-anchor="end">Origin firing</text>
-    <text data-terr-id="comp-terr-12" data-chapter="4" data-label-override="true" x="602" y="625" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Fork shredder</text>
+    <text data-terr-id="comp-terr-12" data-chapter="4" data-label-override="true" x="962" y="625" class="im-terr-label" fill="#8a4b0f" stroke="#f8ecd7" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">CDT1 degradation</text>
 
   </g>
   <g class="im-node-layer">

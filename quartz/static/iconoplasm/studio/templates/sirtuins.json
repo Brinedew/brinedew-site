@@ -121,7 +121,7 @@
       "id": "comp-terr-cyto-ana",
       "type": "compartment",
       "shape": "faction",
-      "label": "Growth hub",
+      "label": "Growth signaling",
       "step": 9,
       "x": 834,
       "y": 668,

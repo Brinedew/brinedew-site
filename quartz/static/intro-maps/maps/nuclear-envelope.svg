@@ -159,11 +159,11 @@
   <g class="im-label-layer">
     <text x="362" y="40" class="im-col-label" fill="#0f766e" text-anchor="middle">RENEWAL &amp; INTEGRITY</text>
     <text data-label-override="true" x="1012" y="40" class="im-col-label" fill="#b8432b" text-anchor="end">STRAIN &amp; ARREST</text>
-    <text data-terr-id="comp-terr-3" data-chapter="2" x="198" y="87" class="im-terr-label" fill="#0f5e59" text-anchor="start">Shell assembly</text>
+    <text data-terr-id="comp-terr-3" data-chapter="2" x="198" y="87" class="im-terr-label" fill="#0f5e59" text-anchor="start">Lamin maturation</text>
     <text data-terr-id="comp-terr-5" data-chapter="3" x="198" y="607" class="im-terr-label" fill="#0f5e59" stroke="#e3f3ef" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Chromatin tether</text>
     <text data-terr-id="comp-terr-6" data-chapter="4" x="38" y="823" class="im-terr-label" fill="#0f5e59" text-anchor="start">DNA repair</text>
     <text data-terr-id="comp-terr-7" data-chapter="5" x="752" y="87" class="im-terr-label" fill="#9a3412" text-anchor="start">LINC complex</text>
-    <text data-terr-id="comp-terr-8" data-chapter="4" x="752" y="823" class="im-terr-label" fill="#9a3412" text-anchor="start">Damage brake</text>
+    <text data-terr-id="comp-terr-8" data-chapter="4" x="752" y="823" class="im-terr-label" fill="#9a3412" text-anchor="start">Damage arrest</text>
     <text x="28" y="57" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
     <text x="28" y="262" class="im-comp-label" text-anchor="start">CYTOPLASM</text>
     <text x="28" y="295" class="im-comp-label" text-anchor="start">NUCLEAR ENVELOPE</text>
