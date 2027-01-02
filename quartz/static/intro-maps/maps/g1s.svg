@@ -80,7 +80,7 @@
       <path class="im-edge-hit" d="M 454 257.8 L 498 257.8 Q 528 257.8 528 287.8 L 528 346.2 Q 528 376.2 558 376.2 L 602 376.2" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-path" d="M 454 257.8 L 498 257.8 Q 528 257.8 528 287.8 L 528 346.2 Q 528 376.2 558 376.2 L 602 376.2" fill="none" stroke="#26507d" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-bar-26507d)"/>
     </g>
-    <g class="im-edge" data-from="CCNE1" data-to="CDK2" data-kind="activate" data-tip="CCNE1 binds and activates the core Toggle kinase CDK2.">
+    <g class="im-edge" data-from="CCNE1" data-to="CDK2" data-kind="activate" data-tip="CCNE1 binds and activates the S-phase switch kinase CDK2.">
       <path class="im-edge-hit" d="M 888 674 L 844 674" fill="none" stroke="transparent" stroke-width="18"/>
       <path class="im-edge-halo" d="M 868 674 L 854 674" stroke="#f8ecd7" stroke-width="6" stroke-linecap="butt" fill="none" pointer-events="none"/>
       <path class="im-edge-path" d="M 888 674 L 844 674" fill="none" stroke="#c25934" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" opacity="0.9" marker-end="url(#im-arr-c25934)"/>
@@ -193,7 +193,7 @@
       </g>
       <text x="400.0" y="306.0" class="im-gene-label">RB1</text>
     </g>
-    <g class="im-node" data-id="CDK4" data-kind="gene" data-label="CDK4" data-tone-color="#8a4b0f" data-chapter="2" data-tip="CDK4: Integrator kinase paired with CCND1 to mono-phosphorylate RB1 and prime the gene lock for release.">
+    <g class="im-node" data-id="CDK4" data-kind="gene" data-label="CDK4" data-tone-color="#8a4b0f" data-chapter="2" data-tip="CDK4: G1 kinase paired with CCND1 to mono-phosphorylate RB1 and prime the gene lock for release.">
       <g class="im-portrait-wrap">
         <image href="https://img.brinedew.bio/portraits/v1/65/655f536ba507e2c46507d3d801f23a34fb5c9d1fece4ed6bdd8a3881e7ff0793/small.webp" x="608.0" y="158.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-1)" data-gene="CDK4"/>
       </g>
@@ -241,13 +241,13 @@
       </g>
       <text x="250.0" y="758.0" class="im-gene-label">CHEK2</text>
     </g>
-    <g class="im-node" data-id="CDC25A" data-kind="gene" data-label="CDC25A" data-tone-color="#8a4b0f" data-chapter="4" data-tip="CDC25A: Activating phosphatase that removes inhibitory phosphates from CDK2 and serves as the Fast brake's rapid kill switch.">
+    <g class="im-node" data-id="CDC25A" data-kind="gene" data-label="CDC25A" data-tone-color="#8a4b0f" data-chapter="4" data-tip="CDC25A: Activating phosphatase that removes inhibitory phosphates from CDK2 and serves as the rapid target of the damage kinases.">
       <g class="im-portrait-wrap">
         <image href="https://img.brinedew.bio/portraits/v1/e7/e71a77930c39dfc32a731bf5b3ecc9d854bb40887166c45db12ad211ea2ad551/small.webp" x="556.0" y="610.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-9)" data-gene="CDC25A"/>
       </g>
       <text x="604.0" y="758.0" class="im-gene-label">CDC25A</text>
     </g>
-    <g class="im-node" data-id="CDK2" data-kind="gene" data-label="CDK2" data-tone-color="#8a4b0f" data-chapter="3" data-tip="CDK2: Core S-phase toggle kinase that hyper-phosphorylates RB1, degrades CDKN1B and CDT1, inhibits FZR1, and fires TICRR.">
+    <g class="im-node" data-id="CDK2" data-kind="gene" data-label="CDK2" data-tone-color="#8a4b0f" data-chapter="3" data-tip="CDK2: Core S-phase switch kinase that hyper-phosphorylates RB1, degrades CDKN1B and CDT1, inhibits FZR1, and fires TICRR.">
       <g class="im-portrait-wrap">
         <image href="https://img.brinedew.bio/portraits/v1/f9/f9c1570baad747c660ca3cca00ba8df9e8a44e998eaa1335ef5a4bcde0b9c752/small.webp" x="742.0" y="610.0" width="96" height="128" preserveAspectRatio="xMidYMid meet" clip-path="url(#im-clip-10)" data-gene="CDK2"/>
       </g>

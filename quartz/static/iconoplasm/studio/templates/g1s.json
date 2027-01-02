@@ -209,7 +209,7 @@
       "width": 96,
       "height": 128,
       "step": 2,
-      "note": "CDK4: Integrator kinase paired with CCND1 to mono-phosphorylate RB1 and prime the gene lock for release.",
+      "note": "CDK4: G1 kinase paired with CCND1 to mono-phosphorylate RB1 and prime the gene lock for release.",
       "asset": {
         "type": "gene_blot",
         "symbol": "CDK4",
@@ -409,7 +409,7 @@
       "width": 96,
       "height": 128,
       "step": 4,
-      "note": "CDC25A: Activating phosphatase that removes inhibitory phosphates from CDK2 and serves as the Fast brake's rapid kill switch.",
+      "note": "CDC25A: Activating phosphatase that removes inhibitory phosphates from CDK2 and serves as the rapid target of the damage kinases.",
       "asset": {
         "type": "gene_blot",
         "symbol": "CDC25A",
@@ -434,7 +434,7 @@
       "width": 96,
       "height": 128,
       "step": 3,
-      "note": "CDK2: Core S-phase toggle kinase that hyper-phosphorylates RB1, degrades CDKN1B and CDT1, inhibits FZR1, and fires TICRR.",
+      "note": "CDK2: Core S-phase switch kinase that hyper-phosphorylates RB1, degrades CDKN1B and CDT1, inhibits FZR1, and fires TICRR.",
       "asset": {
         "type": "gene_blot",
         "symbol": "CDK2",
@@ -996,7 +996,7 @@
       "vertices": [],
       "evidence": {
         "reference": "",
-        "note": "CCNE1 binds and activates the core Toggle kinase CDK2."
+        "note": "CCNE1 binds and activates the S-phase switch kinase CDK2."
       }
     },
     {

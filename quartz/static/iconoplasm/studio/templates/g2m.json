@@ -705,7 +705,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -749,7 +749,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -793,7 +793,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 128.8
@@ -849,7 +849,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -858,7 +858,12 @@
         "dx": 99.8,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 833.8,
+          "y": 585
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDC25B removes inhibitory phosphates from an initial pool of CDK1 to spark the positive-feedback loop."
@@ -884,7 +889,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 70
@@ -893,7 +898,12 @@
         "dx": -6,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 701.5,
+          "y": 738
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CDC25C strips inhibitory Thr14/Tyr15 phosphates off CDK1 to unleash full mitotic activity."
@@ -919,7 +929,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 50.4
@@ -928,7 +938,12 @@
         "dx": 111,
         "dy": 50.4
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 701.5,
+          "y": 718.4
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active CDK1 phosphorylates and hyper-activates CDC25C in a self-amplifying positive-feedback loop."
@@ -954,7 +969,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 37.8,
         "dy": -6
@@ -1002,16 +1017,21 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
-        "dx": 4,
+        "dx": 4.6,
         "dy": 146
       },
       "target_anchor": {
-        "dx": 24,
+        "dx": 24.6,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 738.6,
+          "y": 914.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Explosive CDK1 activation phosphorylates hundreds of substrates to launch nuclear breakdown and condensation."
@@ -1037,7 +1057,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 128.8
@@ -1081,7 +1101,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -1137,7 +1157,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 5.3,
         "dy": -6
@@ -1146,7 +1166,12 @@
         "dx": 5.3,
         "dy": 146
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 909.3,
+          "y": 292
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Late-S/G2 CCNA2 complexes phosphorylate BORA to trigger centrosomal PLK1 activation."
@@ -1172,7 +1197,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 5.3,
         "dy": 146
@@ -1212,7 +1237,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 70
@@ -1221,7 +1246,12 @@
         "dx": -6,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 701.5,
+          "y": 152
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "AURKA phosphorylates the activation loop of BORA-bound PLK1 to switch on the mitotic trigger kinase."
@@ -1247,7 +1277,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 70
@@ -1256,7 +1286,12 @@
         "dx": 111,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 871.5,
+          "y": 152
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "BORA binds PLK1 and relieves autoinhibition so AURKA can reach PLK1's activation loop."
@@ -1282,7 +1317,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -1291,7 +1326,12 @@
         "dx": 99.8,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 833.8,
+          "y": 292
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Active PLK1 stimulates CDC25B to kick-start the first burst of CDK1 dephosphorylation."
@@ -1369,7 +1409,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 5.3,
         "dy": 146
@@ -1413,7 +1453,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 74,
         "dy": 44
@@ -1422,7 +1462,12 @@
         "dx": 53,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 99,
+          "y": 651.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Exposed single-stranded DNA at unfinished forks recruits and activates ATR."
@@ -1448,7 +1493,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 70
@@ -1457,7 +1502,12 @@
         "dx": -6,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 178.5,
+          "y": 738
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "ATR phosphorylates and activates CHEK1 to enforce immediate G2 arrest until replication finishes."
@@ -1483,7 +1533,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 81.9,
         "dy": -6
@@ -1527,7 +1577,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 96.6,
         "dy": -6
@@ -1575,7 +1625,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 67.8,
         "dy": 44
@@ -1584,7 +1634,12 @@
         "dx": 52.8,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 98.8,
+          "y": 952.5
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Double-strand breaks recruit and activate ATM immediately in G2."
@@ -1610,7 +1665,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 99.8,
         "dy": 146
@@ -1662,7 +1717,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 70
@@ -1671,7 +1726,12 @@
         "dx": -6,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 522.5,
+          "y": 738
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CHEK2 phosphorylates CDC25C to sequester it out of the nucleus and silence CDK1 activation."
@@ -1697,7 +1757,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 70
@@ -1706,7 +1766,12 @@
         "dx": -6,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 178.5,
+          "y": 1040
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "ATM phosphorylates TP53 directly, disrupting MDM2 binding so TP53 accumulates immediately."
@@ -1732,7 +1797,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 5.3,
         "dy": 146
@@ -1741,7 +1806,12 @@
         "dx": 5.3,
         "dy": -6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 211.3,
+          "y": 889
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "CHEK1 phosphorylates TP53 under persistent replication stress to engage sustained arrest."
@@ -1767,7 +1837,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 128.8
@@ -1867,7 +1937,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 128.8
@@ -1915,7 +1985,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": 111,
         "dy": 70
@@ -1924,7 +1994,12 @@
         "dx": -6,
         "dy": 70
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 343.5,
+          "y": 1040
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "TP53 transcribes fresh MDM2 in a delayed negative-feedback loop that resets arrest once breaks are repaired."
@@ -1950,7 +2025,7 @@
       "label_size": 21,
       "label_background": true,
       "end": "",
-      "manual_route": false,
+      "manual_route": true,
       "source_anchor": {
         "dx": -6,
         "dy": 89.6
@@ -1959,7 +2034,12 @@
         "dx": 111,
         "dy": 89.6
       },
-      "vertices": [],
+      "vertices": [
+        {
+          "x": 343.5,
+          "y": 1059.6
+        }
+      ],
       "evidence": {
         "reference": "",
         "note": "Constitutive MDM2 ubiquitinates TP53 for proteasomal degradation, holding unstressed baseline near zero."
